@@ -1,3 +1,44 @@
+## v0.4.122 — Derived Stats alignment and consistent HUD panel headers
+
+- Kept the shared numeric alignment in Derived Stats while narrowing each label/value pair into a compact fixed label column and a closely adjacent value column.
+- Matched the title typography and title-bar treatment of Combat Stats, Skill Matrix, Active Features & Edges, and Derived Stats.
+- Restyled Active Features & Edges with the same graphite card surface, border, radius, and restrained inset highlight as Combat Stats.
+- Preserved responsive sizing and all calculations, rules, catalogue data, and validation behavior.
+
+## v0.4.121 — Derived Stats category hierarchy and value alignment
+
+- Gave EVASION, MOVEMENT, and RANGE a clearer category treatment using a restrained warm accent rail and subtle background tint.
+- Converted each metric into a two-column label/value layout; numeric values now share a consistent right edge within each metric column.
+- Preserved the compact layout, readable labels, existing calculations, and mobile adaptation.
+- No rules, catalogue data, or validation behavior changed.
+
+## v0.4.120 — Derived Stats label readability
+
+- Increased the size and legibility of metric labels in Derived Stats, including a compact mobile adjustment.
+- Replaced edge-to-edge label/value distribution with a close, left-aligned pairing so each number sits beside its label rather than at the far end of its cell.
+- Preserved the compact three-row layout, existing values, calculations, and visual palette.
+- No rules, catalogue data, or validation behavior changed.
+
+## v0.4.114 — Remove class-card gradient overlap
+
+- Removed the legacy 104 px decorative gradient attached to the full class card. Its diagonal lower edge extended beyond the class header and visibly overlaid the metadata and description.
+- Kept the restrained header-only warm-metal treatment and the slim vertical class accent; the description area now retains its uniform card background.
+- No rules, catalogue data, or validation behavior changed.
+
+## v0.4.113 — Skill rank readability and class-card accent refinement
+
+- Increased the visual size, contrast, and clarity of effective Skill rank labels (Pathetic, Untrained, Novice, etc.) without changing Skill ranks, dice pools, or progression meters.
+- Refined the Class card header treatment: replaced the broad warm gradient with a restrained warm-metal fade and a slim vertical accent, keeping the class description area visually clear.
+- No rules, catalogue data, or validation behavior changed.
+
+## v0.4.112 — Second typography and readability pass
+
+- Restored the primary navigation to a clearly readable 15 px desktop size and 13 px compact-layout size; removed the previous late overrides that had reduced it to 10–11 px.
+- Raised dense secondary text across Trainer identity, stats, Skills, Classes, Features, Edges, Orders, party, inventory and wallpaper controls to a consistent 11–14 px range.
+- Increased class tab names and supporting labels while preserving the existing card layout and color hierarchy.
+- Enlarged dependency-tree text and increased node height and layout geometry together to prevent text clipping and node overlap.
+- No rules, stored data structures, or character calculations changed.
+
 ## v0.4.110 — Separate Background Skill allocation from Skill Edges
 
 - Restricted the Skill Creation Engine to player-assigned base Skill ranks only; it no longer accepts, inspects, or validates Edge selections or effective ranks.
@@ -124,3 +165,40 @@ The Stat bar restores the original orange gradient for base + user allocation (`
 
 - Set the default wallpaper intensity to 80%; existing saved intensity preferences remain unchanged.
 - Moved the bundled Roboto Condensed font files into `assets/fonts/` and updated the CSS font URLs.
+
+
+## v0.4.111 — Typography and readability pass
+
+- Raised undersized labels, helper text, validation messages, skill/edge metadata, and class-tree status text to more readable sizes while preserving the existing visual hierarchy and color system.
+- Increased dependency-tree node height to 136px and synchronized both layout-engine paths so larger prerequisite and activation text has room without clipping or overlap.
+- Removed the redundant Skills instruction line and moved its useful explanation to a tooltip on each displayed dice pool. No rules, data, or validation behavior changed.
+
+
+## v0.4.115 — Derived Stats placement and readability
+
+- Moved the Derived Stats panel out of the Combat Stats column and placed it directly below Trainer Identity in the Trainer HUD.
+- Increased the panel heading, labels, and values for a clearer visual hierarchy; long rows can wrap naturally at narrower widths.
+- Kept the panel limited to the Trainer HUD tab and adjusted its grid placement for desktop, tablet, and mobile layouts. No calculations or rules changed.
+
+
+## v0.4.116 — HUD hierarchy and panel placement
+- Nested Derived Stats directly inside the Trainer Identity column, immediately beneath Trainer Identity, eliminating the grid-row gap caused by the taller neighboring panels.
+- Removed the redundant COMBAT PROFILE and SKILLS & EDGES section headers from the Trainer HUD. Promoted COMBAT STATS and SKILL MATRIX to first-level panels while preserving their contents and behavior.
+- No rules, catalog data, or calculations changed.
+
+
+## v0.4.117 — HUD panel independence and visual consistency
+- Derived Stats is now a separate sibling panel, positioned immediately below Trainer Identity with a small visual gap; it no longer shares or visually merges with the identity card.
+- Restored the standalone card surfaces of Combat Stats and Skill Matrix after promoting them to first-level panels, removing generic panel overlays that changed their appearance.
+- Applied a consistent independent-card treatment to the promoted HUD panels while preserving their individual established color treatments.
+- No rules, catalog data, or calculations changed.
+
+## v0.4.118 — Derived Stats refinement and Combat Stats sizing
+- Reorganized Derived Stats into clearly labeled Evasion, Movement, and Range groups with consistent labels and values.
+- Decoupled Combat Stats height from the adjacent identity/derived column using intrinsic content sizing and start alignment.
+
+
+## v0.4.119 — Compact Derived Stats layout
+- Reworked the three Derived Stats categories into compact, aligned rows: category labels occupy a consistent left rail and their metrics share the remaining width.
+- Reduced internal padding, vertical gaps, and label/value spacing; retained the existing slate panel, warm orange category accents, and readable metric values.
+- Added a narrower-screen adjustment without changing any calculations or rules.

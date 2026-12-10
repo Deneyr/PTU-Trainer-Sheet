@@ -833,7 +833,7 @@ body{background:#202d37}
   border-radius:10px;background:linear-gradient(145deg,#193c45 0%,#142e3a 52%,#102631 100%);
   box-shadow:inset 4px 0 0 var(--class-accent),0 9px 22px #0004;
 }
-.classes-build-panel .class-entry-card:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:104px;border-radius:9px 9px 0 0;background:linear-gradient(105deg,color-mix(in srgb,var(--class-accent) 24%,#263744),#1a303b 63%,transparent);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);pointer-events:none}
+/* The former 104px card-level gradient overlapped class metadata and descriptions. */
 .classes-build-panel .class-entry-card:nth-child(3n+2){--class-accent:#e77e78}
 .classes-build-panel .class-entry-card:nth-child(3n){--class-accent:#78bdc7}
 .classes-build-panel .class-entry-header{
@@ -2238,3 +2238,277 @@ body::after{z-index:-1;background:
 .skill-creation-validation.is-invalid strong{color:#ffaaa3}
 .skill-creation-validation.is-valid:not(:empty){border-left-color:#8ba995;background:rgba(139,169,149,.08);color:#b9c9bd}
 .skill-creation-validation.is-valid strong{color:#a9c5b0}
+
+
+/* v0.4.112 — second readability pass: prioritize legibility over micro-label density. */
+:root{--type-meta:12px;--type-body:14px;--type-label:13px}
+/* Primary navigation: restore a clear, stable hierarchy at every viewport. */
+.system-nav{min-height:48px}
+.system-nav a{font-size:15px!important;letter-spacing:.2px;padding:0 12px}
+.nav-hint,.status,.version,.version-footer,.device-status{font-size:12px}
+.topbar button,.topbar .import-label,button,.ghost,.primary{font-size:13px}
+.eyebrow,.section-head .eyebrow,.section-code,.readout-label,.hero-foot,.xp-line,.level-badge>span{font-size:12px}
+/* Trainer identity and resource readouts. */
+.avatar,.avatar span,.portrait-upload,.class-subtitle,.class-tag,.profile-details summary,.trainer-id-strip,.trainer-id-strip input{font-size:12px}
+.profile-meta span,.field>span,.profile-details .identity-fields-grid .field>span{font-size:12px}
+.field input,.field textarea,.profile-details .identity-fields-grid input,.profile-details .identity-fields-grid select,.profile-details .identity-fields-grid textarea{font-size:14px}
+.hp-summary-title small,.hp-summary-controls,.hp-injury-summary>span,.hp-injury-foot,.vital-head>span,.vital-foot,.vital-controls small{font-size:12px!important;line-height:1.4}
+.hp-stat-row,.hp-stat-details summary{font-size:12px}
+/* Stats, skills and validation. */
+.allocation,.allocation span,.allocation-footer,.combat-stat-top label,.combat-stat small,.derived-card span,.derived-card small,.derived-line,.radar-label,.stats-validation,.validation,.group-validation{font-size:12px!important;line-height:1.45}
+.skill-name{font-size:13px!important}
+.skill-category-head small,.skill-cat,.skill-row select,.skill-dice,.dice,.skill-legend,.skill-legend span{font-size:12px!important;line-height:1.4}
+.skill-row select{padding:7px 6px}
+.skill-creation-validation{font-size:12px;line-height:1.5}
+/* Class and feature cards. */
+.entry-detail{font-size:13px;line-height:1.5}
+.entry-detail>span,.entry-detail>small,.entry-detail small,.entry-level span,.catalog-count,.note{font-size:12px!important;line-height:1.45}
+.entry-row input,.compact-list .entry-row input{font-size:13px!important}
+.compact-list .entry-detail small,.entry-detail>span,.feature-picker label,.feature-picker select{font-size:12px!important}
+.class-feature-heading,.class-feature-child-head,.class-feature-child small,.class-feature-empty{font-size:12px!important;line-height:1.45}
+.class-header-copy small,.class-tab-copy small,.class-card-meta,.class-card-prereq span,.class-card-prereq strong,.class-requirement-status,.class-tree-head small,.class-source-note,.class-source-note strong,.class-card-skills span{font-size:12px!important;line-height:1.4}
+.class-grant-strip small,.grant-tag,.class-header-index{font-size:11px!important}
+.classes-build-panel .class-tab-item{min-height:72px}
+.classes-build-panel .class-tab-copy strong{font-size:15px}
+.classes-build-panel .class-tab-copy small{font-size:12px}
+.classes-build-panel .class-add-tab{font-size:12px}
+/* Dependency tree: allow larger text without clipping or changing node positions inconsistently. */
+.tree-node{height:156px!important;gap:6px;padding:10px 11px 11px}
+.tree-node-state{font-size:11px!important;line-height:1.25;padding:3px 5px}
+.tree-node-activation{font-size:11px!important;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+.tree-node-summary{font-size:12px!important;line-height:1.4;-webkit-line-clamp:3}
+.tree-node-note,.tree-node-invalid-reason{font-size:11px!important;line-height:1.35}
+.tree-legend{font-size:12px!important;line-height:1.45;gap:14px}
+.tree-node.active-invalid .prerequisite-missing>span,.tree-node.active-review .prerequisite-review>span,.tree-node.active-invalid .prerequisite-review>span{font-size:11px!important;line-height:1.3;padding:2px 4px}
+.tree-node.active-invalid .prerequisite-missing>strong,.tree-node.active-review .prerequisite-review>strong,.tree-node.active-invalid .prerequisite-review>strong{font-size:11px!important;line-height:1.35!important}
+.tree-node .stat-feature-choice>span,.tree-node .stat-feature-choice select{font-size:11px!important}
+/* Edges, Orders, party and inventory. */
+.skill-edge-edit label,.skill-edge-edit label input,.skill-edge-kicker,.skill-edge-title small,.skill-edge-footer,.skill-edge-section-head small,.skill-edge-chain>header small,.skill-edge-chain-stepno,.skill-edge-subhead,.skill-edge-target>span,.skill-edge-double-target label>span,.skill-edge-bonus-label,.edge-add-control>label,.edge-category-heading small,.edge-category-count{font-size:12px!important;line-height:1.4}
+.skill-edge-summary,.skill-edge-invalid,.skill-edge-entry .validation-item{font-size:13px!important;line-height:1.5}
+.skill-edge-chain>header strong,.skill-edge-section-head strong{font-size:13px!important}
+.order-card-copy small,.order-card-summary,.order-validation-alert{font-size:12px!important;line-height:1.45}
+.party-roster-intro small,.roster-capacity,.party-slot .slot-number,.party-slot .slot-copy small,.party-slot .slot-state,.party-panel>.note{font-size:12px!important;line-height:1.45}
+.resource-card>span,.resource-card small,.resource-copy small,.inventory-hint{font-size:12px!important;line-height:1.45}
+.stat-feature-choice>span,.druid-oath-choice small,.stat-legend{font-size:12px!important;line-height:1.45}
+/* Wallpaper controls and footer copy. */
+.wallpaper-preview,.wallpaper-upload,.wallpaper-intensity,.wallpaper-search,.wallpaper-card small,.wallpaper-gallery-empty{font-size:12px!important;line-height:1.45}
+/* Keep iconography and compact status glyphs small; text labels remain readable. */
+.slot-number,.tree-node-emblem,.class-tab-status,.class-add-tab span{line-height:1.1}
+@media(max-width:680px){
+ .tree-node{height:156px!important}
+ .system-nav{min-height:46px}
+ .system-nav a{font-size:13px!important;padding:0 9px}
+ .tree-legend{justify-content:flex-start}
+ .party-slot .slot-copy small{font-size:11px!important}
+}
+
+
+/* v0.4.113 — clearer Skill rank labels and restrained class-card accent. */
+.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-readout{
+  max-width:92px;overflow:visible;text-overflow:clip;
+  color:#f0e5d4;font:600 11px/1.15 var(--mono);letter-spacing:.15px;
+  opacity:1;padding:2px 4px;border-radius:3px;
+  background:linear-gradient(90deg,#ffffff0b,#ffffff03);
+}
+.classes-build-panel .class-entry-header{
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--class-accent) 15%,#46535e) 0%,
+    #3b4853 26%,#303c47 76%) !important;
+  border-bottom-color:color-mix(in srgb,var(--class-accent) 34%,#64717b) !important;
+}
+.classes-build-panel .class-entry-header:before{
+  right:auto !important;left:0 !important;top:17% !important;width:3px !important;height:66% !important;
+  clip-path:none !important;border-radius:0 2px 2px 0;
+  background:linear-gradient(180deg,transparent,var(--class-accent),transparent) !important;
+  opacity:.9;
+}
+.classes-build-panel .class-entry-header:after{display:none !important}
+
+
+/* v0.4.116 — Derived Stats is nested directly below Trainer Identity. */
+.dashboard[data-active-tab="trainerHud"] .identity-panel{grid-column:1;grid-row:1;gap:0}
+.dashboard[data-active-tab="trainerHud"] .derived-panel{width:100%;margin:0;padding:0;align-self:stretch;border-radius:0 0 7px 7px;border-top:0;box-shadow:none}
+.derived-panel>.card-title{height:36px;padding:0 14px;font-size:19px;letter-spacing:.45px}
+.derived-panel .derived-list{padding:9px 13px}
+.derived-panel .derived-line{font-size:14px;line-height:1.55;letter-spacing:0;white-space:normal;padding:7px 2px}
+.derived-panel .derived-line span{font-size:14px;font-weight:700;color:#fff}
+.derived-panel .derived-line b{font-size:17px;font-weight:700;color:#fff}
+.derived-panel .derived-line i{font-size:13px;margin:0 4px}
+.dashboard[data-active-tab="trainerHud"] .attributes-panel{grid-column:2;grid-row:1}
+@media(max-width:1250px){.dashboard[data-active-tab="trainerHud"] .identity-panel{grid-column:1;grid-row:1}.dashboard[data-active-tab="trainerHud"] .attributes-panel{grid-column:2;grid-row:1}}
+@media(max-width:900px){.dashboard[data-active-tab="trainerHud"] .identity-panel{grid-column:1;grid-row:1}.dashboard[data-active-tab="trainerHud"] .attributes-panel{grid-column:2;grid-row:1}}
+@media(max-width:620px){.dashboard[data-active-tab="trainerHud"] .identity-panel,.dashboard[data-active-tab="trainerHud"] .attributes-panel{grid-column:1;grid-row:auto}}
+.dashboard[data-active-tab="trainerHud"] .identity-panel>.profile-details{margin-top:8px}
+
+
+/* v0.4.117 — keep Derived Stats as a separate adjacent panel; restore the
+   original standalone-card treatment for first-level HUD panels. */
+.dashboard[data-active-tab="trainerHud"] .identity-stack{
+  grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:8px;
+  min-width:0;align-self:start;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel{
+  width:100%;margin:0;padding:0;
+  background:#34424d;border:1px solid #68757e;border-radius:8px;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;
+  overflow:hidden;
+}
+.dashboard[data-active-tab="trainerHud"] .identity-panel{width:100%;grid-column:auto;grid-row:auto}
+.dashboard[data-active-tab="trainerHud"] .combat-card{
+  background:#303c47;border:1px solid #5c6973;border-radius:9px;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;
+  display:block;gap:0;padding:0;overflow:hidden;
+}
+.dashboard[data-active-tab="trainerHud"] .skill-matrix-card{
+  background:#34424d;border:1px solid #68757e;border-radius:8px;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;
+  display:block;gap:0;padding:0;overflow:hidden;
+}
+.dashboard[data-active-tab="trainerHud"] .combat-card:before,
+.dashboard[data-active-tab="trainerHud"] .skill-matrix-card:before,
+.dashboard[data-active-tab="trainerHud"] .derived-panel:before{display:none}
+@media(max-width:1250px){
+  .dashboard[data-active-tab="trainerHud"] .identity-stack{grid-column:1;grid-row:1}
+}
+@media(max-width:900px){
+  .dashboard[data-active-tab="trainerHud"] .identity-stack{grid-column:1;grid-row:1}
+}
+@media(max-width:620px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel{grid-column:1;grid-row:auto;margin-top:8px}
+}
+
+@media(max-width:620px){.dashboard[data-active-tab="trainerHud"] .identity-stack{grid-column:1;grid-row:auto}}
+.dashboard[data-active-tab="trainerClasses"] .identity-stack{grid-column:1;grid-row:1 / span 3;position:sticky;top:10px}
+@media(max-width:1120px){.dashboard[data-active-tab="trainerClasses"] .identity-stack{grid-column:1;grid-row:1 / span 3}}
+@media(max-width:760px){.dashboard[data-active-tab="trainerClasses"] .identity-stack{grid-column:1;grid-row:auto;position:static}}
+
+/* v0.4.118 — clearer Derived Stats hierarchy and independent Combat Stats height. */
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:8px 13px 10px;
+}
+.derived-panel .derived-group{min-width:0;padding:7px 0;border-bottom:1px solid #53616b}
+.derived-panel .derived-group:last-child{border-bottom:0}
+.derived-panel .derived-group-title{font:700 10px/1.2 var(--mono);letter-spacing:1.15px;color:#e6ad76;margin-bottom:7px}
+.derived-panel .derived-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 9px}
+.derived-panel .derived-range .derived-metrics{grid-template-columns:1fr}
+.derived-panel .derived-metric{display:flex;flex-direction:column;gap:3px;min-width:0}
+.derived-panel .derived-metric span{font:500 11px/1.2 Inter,Arial,sans-serif;color:#c0cbd2;white-space:normal}
+.derived-panel .derived-metric b{font:700 18px/1 var(--display);color:#fff;letter-spacing:.2px}
+.dashboard[data-active-tab="trainerHud"] .attributes-panel,
+.dashboard[data-active-tab="trainerHud"] .combat-card{align-self:start;height:max-content;min-height:0}
+.dashboard[data-active-tab="trainerHud"] .combat-card{width:100%}
+@media(max-width:620px){.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-list{grid-template-columns:1fr}.derived-panel .derived-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* v0.4.119 — compact, aligned Derived Stats rows without wasted panel space. */
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-list{
+  display:flex;flex-direction:column;gap:0;padding:5px 11px 6px;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group{
+  display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;
+  min-width:0;padding:5px 0;border-bottom:1px solid #53616b;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group:last-child{border-bottom:0;padding-bottom:2px}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group-title{
+  margin:0;padding:0;border:0;font:700 9px/1.2 var(--mono);letter-spacing:.85px;color:#e6ad76;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metrics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 9px;min-width:0;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-range .derived-metrics{grid-template-columns:minmax(0,1fr)}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{
+  display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:5px;
+  min-width:0;padding:2px 0;border-bottom:1px solid #46535d;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric:last-child{border-bottom:0}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{
+  min-width:0;font:500 10px/1.2 Inter,Arial,sans-serif;color:#c0cbd2;white-space:nowrap;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{
+  flex:0 0 auto;font:700 16px/1 var(--display);color:#fff;letter-spacing:.1px;
+}
+@media(max-width:620px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-list{padding:5px 10px 6px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group{grid-template-columns:68px minmax(0,1fr);gap:7px;padding:4px 0}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metrics{gap:1px 7px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{font-size:9px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{font-size:15px}
+}
+
+
+/* v0.4.120 — clearer Derived Stats labels and tighter label/value pairing. */
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{
+  justify-content:flex-start;gap:10px;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{
+  font-size:12px;line-height:1.25;font-weight:500;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{
+  font-size:17px;
+}
+@media(max-width:620px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{gap:8px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{font-size:11px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{font-size:16px}
+}
+
+
+/* v0.4.121 — stronger category hierarchy and consistent value columns. */
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group{
+  grid-template-columns:78px minmax(0,1fr);gap:10px;padding:5px 0;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group-title{
+  align-self:stretch;display:flex;align-items:center;justify-content:flex-start;
+  padding:5px 5px 5px 7px;border-left:2px solid #d99a5c;
+  background:linear-gradient(90deg,rgba(217,154,92,.13),rgba(217,154,92,.025));
+  color:#f0bd87;font:700 10px/1.2 var(--mono);letter-spacing:.9px;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metrics{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;
+  justify-content:initial;gap:6px;min-height:20px;padding:2px 0;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{
+  font-size:12px;line-height:1.2;font-weight:500;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{
+  min-width:2.4em;text-align:right;font-size:17px;font-variant-numeric:tabular-nums;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-range .derived-metrics{grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group{grid-template-columns:70px minmax(0,1fr);gap:8px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group-title{font-size:9px;letter-spacing:.65px;padding-left:5px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metrics{gap:2px 8px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{font-size:11px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{font-size:16px;min-width:2.2em}
+}
+
+
+/* v0.4.122 — tighter aligned Derived Stats values and consistent HUD panel headers. */
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{
+  grid-template-columns:minmax(0,68px) 2.8em;justify-content:start;column-gap:5px;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{white-space:nowrap}
+.dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{min-width:0;text-align:right}
+.dashboard[data-active-tab="trainerHud"] .combat-card>.card-title,
+.dashboard[data-active-tab="trainerHud"] .skill-matrix-card>.card-title,
+.dashboard[data-active-tab="trainerHud"] .hud-build-summary>.card-title,
+.dashboard[data-active-tab="trainerHud"] .derived-panel>.card-title{
+  height:36px;padding:0 14px;font:700 19px/1 'PTURobotoCondensed',var(--display);
+  letter-spacing:.45px;background:#46545f;color:#f2f4f5;
+}
+.dashboard[data-active-tab="trainerHud"] .hud-build-summary{
+  padding:0;background:#303c47;border:1px solid #5c6973;border-radius:9px;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;overflow:hidden;
+}
+.dashboard[data-active-tab="trainerHud"] .hud-build-summary>.summary-block{padding:7px 10px;border-bottom:1px solid #56636d}
+.dashboard[data-active-tab="trainerHud"] .hud-build-summary>.summary-block:last-child{border-bottom:0}
+@media(max-width:620px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{grid-template-columns:minmax(0,62px) 2.6em;column-gap:4px}
+  .dashboard[data-active-tab="trainerHud"] .combat-card>.card-title,
+  .dashboard[data-active-tab="trainerHud"] .skill-matrix-card>.card-title,
+  .dashboard[data-active-tab="trainerHud"] .hud-build-summary>.card-title,
+  .dashboard[data-active-tab="trainerHud"] .derived-panel>.card-title{height:34px;font-size:18px}
+}
