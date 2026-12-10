@@ -10,6 +10,7 @@
   const FROM={'Basic Skills':[0,1],'Adept Skills':[2],'Expert Skills':[3],'Master Skills':[4]};
 
   function calculate(skills={},edges=[],trainerLevel=1,requiredLevels={}){
+    trainerLevel=Math.max(1,Number(trainerLevel)||1);
     const boosts={},issues={},progression={};
     const entries=(Array.isArray(edges)?edges:[])
       .map((edge,index)=>({edge,index,tier:ORDER.indexOf(edge?.name)}))
@@ -38,6 +39,11 @@
       }
 
       const base=baseRanks[skill];
+      if(trainerLevel===1&&edge.name==='Basic Skills'&&base===0){
+        issues[index]=`${skill} was lowered to Pathetic by the Background and cannot be raised by Basic Skills during character creation.`;
+        progression[skill].push({edgeIndex:index,edgeName:edge.name,valid:false,from:'Pathetic',reason:issues[index]});
+        continue;
+      }
       const current=Math.min(RANKS.length-1,base+(boosts[skill]||0));
       if(!FROM[edge.name].includes(current)){
         const expected=edge.name==='Basic Skills'?'Pathetic or Untrained':RANKS[FROM[edge.name][0]];
@@ -47,6 +53,11 @@
       }
 
       const next=Math.min(RANKS.length-1,current+1);
+      if(trainerLevel===1&&next>2){
+        issues[index]=`Skill Edges cannot raise a Skill above Novice during character creation (would become ${RANKS[next]}).`;
+        progression[skill].push({edgeIndex:index,edgeName:edge.name,valid:false,from:RANKS[current],to:RANKS[next],reason:issues[index]});
+        continue;
+      }
       boosts[skill]=(boosts[skill]||0)+1;
       progression[skill].push({edgeIndex:index,edgeName:edge.name,valid:true,from:RANKS[current],to:RANKS[next]});
     }

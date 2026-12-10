@@ -11,7 +11,8 @@ const files = [
   'app.js',
   'catalog.js',
   'prerequisite-engine.js',
-  'skill-edge-engine.js'
+  'skill-edge-engine.js',
+  'skill-creation-engine.js'
 ];
 
 function copyRequiredFile(relativePath) {

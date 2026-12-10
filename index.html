@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.108</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.110</span>
     </div>
   </header>
   <main class="shell">
@@ -87,7 +87,7 @@
       <aside class="right-column" id="skillsAndEdges">
         <section class="panel skills-panel" data-tab-panel="trainerHud">
           <div class="column-title"><h2>SKILLS & EDGES</h2></div>
-          <div class="skill-matrix-card"><div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div></div>
+          <div class="skill-matrix-card"><div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div></div><div id="skillCreationValidation" class="skill-creation-validation" aria-live="polite"></div>
           <div class="skill-legend"><span>ROLL THE DISPLAYED d6 POOL FOR EACH SKILL CHECK</span></div>
         </section>
         <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">ACTIVE FEATURES & EDGES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div></section>
@@ -107,7 +107,7 @@
 
       <section class="panel resources-panel" id="itemsGear" data-tab-panel="itemsGear"><div class="section-head"><div><div class="eyebrow">06 / EQUIPMENT DATABASE</div><h2>Items & Gear</h2></div><span class="section-code">SESSION RESOURCES</span></div><div class="resource-grid"><div class="resource-card"><span class="resource-icon">◉</span><div class="resource-copy"><span>MONEY / CAMPAIGN FUNDS</span><small>Current trainer cash</small></div><div class="resource-value money"><strong>$</strong><input id="money" type="number" min="0" value="5000"></div></div></div><div class="inventory"><label class="field inventory-card"><span><i>▤</i> INVENTORY / EQUIPMENT</span><small class="inventory-hint">GEAR · ITEMS · HELD EQUIPMENT</small><textarea id="inventory" rows="4" placeholder="Pokédex, Poké Balls, equipment..."></textarea></label><label class="field inventory-card moves-card"><span><i>✦</i> MOVES & ABILITIES</span><small class="inventory-hint">TRAINER TECHNIQUES · ABILITIES</small><textarea id="movesAbilities" rows="4" placeholder="Trainer Moves / Trainer Abilities"></textarea></label></div></section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.108</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.110</span></div></footer>
   </main>
   <dialog id="wallpaperDialog" class="wallpaper-dialog" aria-labelledby="wallpaperTitle">
     <form method="dialog" class="wallpaper-dialog-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
@@ -125,6 +125,7 @@
   <script src="catalog.js"></script>
   <script src="prerequisite-engine.js"></script>
   <script src="skill-edge-engine.js"></script>
+  <script src="skill-creation-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

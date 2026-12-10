@@ -51,6 +51,17 @@ result=engine.calculate({Athletics:'Untrained',Stealth:'Novice'},[
 ],2,levels);
 assert.equal(result.effectiveRanks.Athletics,'Novice','progression is tracked independently for each Skill');
 assert.equal(result.effectiveRanks.Stealth,'Adept','second Skill receives its own valid progression');
+
+result=engine.calculate({Athletics:'Pathetic'},[{name:'Basic Skills',skillName:'Athletics'}],1,levels);
+assert.equal(result.boosts.Athletics,undefined,'a Level 1 Basic Skills Edge cannot raise a Background-Pathetic Skill');
+assert.match(result.issues[0],/lowered to Pathetic by the Background/,'the Background restriction is explained in the Skill Edge engine');
+result=engine.calculate({Athletics:'Pathetic'},[{name:'Basic Skills',skillName:'Athletics'}],2,levels);
+assert.equal(result.effectiveRanks.Athletics,'Untrained','the Background-only restriction no longer applies after character creation');
+result=engine.calculate({Athletics:'Novice'},[{name:'Adept Skills',skillName:'Athletics'}],1,{...levels,'Adept Skills':1});
+assert.equal(result.boosts.Athletics,undefined,'a Level 1 Skill Edge cannot raise a Skill above Novice');
+assert.match(result.issues[0],/cannot raise a Skill above Novice/,'the character-creation rank cap is explained in the Skill Edge engine');
+result=engine.calculate({Athletics:'Novice'},[{name:'Adept Skills',skillName:'Athletics'}],2,levels);
+assert.equal(result.effectiveRanks.Athletics,'Adept','the Novice cap no longer applies after character creation');
 const withEdge=engine.calculate({Athletics:'Untrained'},[{name:'Basic Skills',skillName:'Athletics'}],1,levels);
 const afterRemoval=engine.calculate({Athletics:'Untrained'},[],1,levels);
 assert.equal(withEdge.effectiveRanks.Athletics,'Novice','acquired Basic Skills Edge raises the effective rank');

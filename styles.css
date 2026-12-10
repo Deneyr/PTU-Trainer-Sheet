@@ -2228,3 +2228,13 @@ body::after{z-index:-1;background:
 .wallpaper-card small{color:#aab8c0;font:8px var(--mono);letter-spacing:.5px;text-transform:uppercase}
 .wallpaper-gallery-empty{margin:0 0 12px;padding:14px;text-align:center;border:1px dashed #596b77;border-radius:5px;color:#aab8c0;font:9px var(--mono);letter-spacing:.7px}
 @media(max-width:620px){.wallpaper-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px}}
+
+/* Starting Skill allocation validation (PTU Core 1.05, pp. 13-14). */
+.skill-creation-validation{margin-top:8px;padding:0;font:9px/1.45 var(--mono)}
+.skill-creation-validation:not(:empty){padding:8px 10px;border-left:2px solid #d59a5b;background:rgba(213,154,91,.08);color:#d9c6ad}
+.skill-creation-validation strong{display:block;margin-bottom:3px;letter-spacing:.7px;color:#e9b875}
+.skill-creation-validation .validation-item{margin:3px 0;color:#ffb0ac}
+.skill-creation-validation.is-invalid:not(:empty){border-left-color:#df7772;background:rgba(223,119,114,.12);color:#ffd0ca}
+.skill-creation-validation.is-invalid strong{color:#ffaaa3}
+.skill-creation-validation.is-valid:not(:empty){border-left-color:#8ba995;background:rgba(139,169,149,.08);color:#b9c9bd}
+.skill-creation-validation.is-valid strong{color:#a9c5b0}

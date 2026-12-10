@@ -1,3 +1,18 @@
+## v0.4.110 — Separate Background Skill allocation from Skill Edges
+
+- Restricted the Skill Creation Engine to player-assigned base Skill ranks only; it no longer accepts, inspects, or validates Edge selections or effective ranks.
+- Moved the Level 1 restrictions into the Skill Edge Engine: Basic Skills cannot raise a Skill lowered to Pathetic by the Background, and Skill Edges cannot raise any Skill above Novice during character creation.
+- Kept the Background allocation checks and Skill Edge progression checks independent, with their feedback shown in their respective sections.
+- Added regression tests for Level 1 restrictions and their behavior after character creation.
+
+## v0.4.109 — Starting Skill allocation validation
+
+- Added a dedicated, data-independent validation engine for Level 1 Skill Background allocation, based on PTU Core 1.05 Character Creation (pp. 13–14; Quick-Start p. 18).
+- Validates exactly one Adept Skill, one different Novice Skill, three different Pathetic Skills, and no Expert/Master starting Skills; omitted Skills are treated as Untrained.
+- Validates that Basic Skills Edges do not raise a Skill reduced to Pathetic by the Background, and that Skill Edges do not raise any Skill above Novice at character creation.
+- Displays actionable validation feedback beneath the Skill Matrix. The creation-only rule is automatically inactive after Level 1; it does not block editing or alter saved Skill ranks.
+- Added unit tests and included the new engine in the GitHub Pages build.
+
 ## v0.4.108 — Default bundled wallpaper
 
 - Added a manifest-level `default: true` flag for the bundled wallpaper and use its `src` on first launch and after reset.
