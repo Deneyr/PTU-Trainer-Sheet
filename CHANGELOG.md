@@ -1,0 +1,105 @@
+## v0.4.107 — GitHub repository and Pages deployment
+
+- Added a GitHub Actions workflow that validates the project on pushes and pull requests and deploys to GitHub Pages after successful validation on `main`.
+- Added a dedicated static-site build that publishes only the runtime application files and `assets/`, with checks for missing local entry-point assets.
+- Added Node.js validation scripts, repository hygiene files, contribution guidance, publication notices, and a complete GitHub Pages setup guide.
+- Kept the application dependency-free at runtime; no gameplay rules or character-sheet behavior changed.
+
+## v0.4.106 — Simplified assets and Class Feature HUD tags
+
+- Simplified the wallpaper library to a single `assets/backgrounds/` folder. Add image files there and register them in `manifest.js`; the selector continues to search names, categories and tags.
+- Fixed the ACTIVE FEATURES HUD: selecting an ordinary Class now displays a tag for its automatically granted root Class Feature. Type Ace remains explicit and only appears when its root Feature is actually acquired for a specialization.
+- Existing Feature acquisition data and PTU rules are unchanged; duplicate root tags are prevented.
+
+## v0.4.103 — Expanded wallpaper intensity range
+
+- Expanded the background image intensity control from 8–48% to 0–100%, allowing the wallpaper to be fully hidden or displayed at full source opacity.
+- Preserved the default 26% setting and correctly supports saving/restoring a 0% value.
+- No gameplay rules or character-sheet calculations changed.
+
+## v0.4.103 — Sculpted atmospheric wallpaper gradient
+
+- Replaced the uniform dark overlay with a layered, asymmetric treatment: a soft central aperture, deep vignette, diagonal shadow sweep, warm amber bloom, cool steel bounce, and a quiet lower fade.
+- Preserved the existing wallpaper intensity control, image positioning, panel layout, and text contrast strategy. No rule or character-sheet logic changed.
+
+## v0.4.103 — Custom background image
+
+- Added a WALLPAPER control with image selection, preview, adjustable image intensity, and restore-default action.
+- The background is resized and compressed locally, then stored in this browser; no image upload or external service is involved.
+- A multi-layer dark gradient, subtle warm highlights, and restrained blur integrate the image behind the existing HUD without changing its layout.
+
+## v0.4.103 — Current Hit Points field width
+
+- The editable current HP field now sizes itself to the number of digits it contains, including while typing; the separator and maximum stay evenly spaced.
+
+## v0.4.98 — Even spacing in Hit Points display
+
+The current HP value, slash separator and injury-adjusted maximum now use a shared inline-flex group with a uniform 5px gap, ensuring equal spacing on both sides of the separator.
+
+## v0.4.98 — Discreet Hit Points input
+
+- Removed the visible border, orange underline, and shadow from the editable current HP value. Focus feedback is now a very subtle background tint.
+
+## v0.4.96 — Stat breakdown in tooltip
+
+- Removed the inline `(allocated + Feature bonus)` breakdown beside each Stat total.
+- The Stat total now shows that breakdown in its tooltip when Feature bonuses apply.
+
+## v0.4.96 — Compact single-line Stat breakdown
+
+Stat totals and the orange/green allocation breakdown now stay on one fixed-height line. The breakdown uses a compact inline layout and cannot wrap, so the Stat rows do not grow when Feature bonuses are present.
+
+## v0.4.96 — Inline Stat bonus breakdown
+
+- Combat Stats now show the effective total followed inline by its breakdown, e.g. `9 (7 + 2)`. The allocated value keeps the orange color and the Feature bonus uses the same emerald green as its bar segment.
+
+## v0.4.92 — Rewarding Feature bonus color
+
+- Removed the verbose base/user and Feature text labels from Combat Stat bars, including the redundant legend.
+- Feature bonuses are now shown only as a small, right-aligned numeric `+N` beneath the relevant bar; no label is shown when the bonus is zero.
+
+## v0.4.89 — Stat allocation and bar colors
+
+- Clarified and centralized manual Stat allocation reads: the allocation budget, per-Stat cap, and +/- controls use base-plus-user points only. Feature bonuses never count as already allocated points, even when the effective Attack / Special Attack value is higher.
+- The per-acquisition choice for alternative Stat tags remains available independently of effective totals.
+- Recolored the allocation segment in warm burnt orange and the Feature bonus segment in bright golden yellow.
+
+## v0.4.89 — Feature-granted Combat Stats
+
+- Combat Stats now separate the manual/base value from bonuses granted by acquired Class Features and General Features. Feature bonuses are derived from acquisition records and are reversible when an acquisition is removed.
+- `[+Stat]`, `[+Any Stat]`, and `[+Attack or Special Attack]` are applied to the correct Trainer Stat. Choices are saved on the relevant Class or Feature acquisition.
+- Druid's Flower, Fungal, and Wood Oaths map `[+Special]` to Special Attack, Special Defense, and Attack respectively; that bonus applies to the Druid Class Feature and each acquired Druid Feature, as specified in *Game of Throhs* p. 79.
+- Feature bonuses do not increase the manual Stat allocation budget. The radar, derived calculations, and Trainer HP use effective Stats.
+- The stat bars show the base-plus-user segment followed by the Feature bonus segment.
+- No catalogue entries were rewritten.
+
+## v0.4.89 — Trainer Identity specialization separator
+
+- In the Trainer Identity class summary, Type Ace specializations are now separated by commas (e.g. `TYPE ACE · FLYING, GROUND / AURA GUARDIAN`). The slash remains reserved for separating distinct Classes.
+
+## v0.4.85 — Move Sync prerequisite revalidation and specialization labels
+
+- Move Sync prerequisite validation excludes Move Sync itself from its own `3 Type Ace Features` count. Removing another Type Ace Feature therefore correctly invalidates the acquired Move Sync node when fewer than three qualifying Features remain.
+- The `ACTIVE FEATURES & EDGES` HUD now appends the owning specialization Type to each non-shared Type Ace Feature tag (for example, `Type Ace · Fire`). Shared Type Ace Features remain global and have no specialization suffix.
+- No changes to non-Type Ace class behavior.
+
+# PTU Trainer Sheet — v0.4.106
+
+Bundled background images belong in `assets/backgrounds/`. The searchable wallpaper picker is populated through `assets/backgrounds/manifest.js`; see `assets/backgrounds/README.md` for the folder layout and the exact steps to add images.
+
+Pokémon Tabletop United 1.05 Trainer Sheet.
+
+### v0.4.88
+Type Ace is invalid until at least one specialization's Type Ace Class Feature root is acquired. Merely selecting a Type tab does not count as choosing/acquiring a specialization.
+
+### v0.4.88
+The Trainer Identity class list now separates Type Ace specializations with commas while retaining ` / ` exclusively between distinct Classes. Example: `TYPE ACE · FLYING, GROUND / AURA GUARDIAN`.
+
+### v0.4.92
+The Stat bar restores the original orange gradient for base + user allocation (`#d78348` → `#f3b66f`). Feature-granted Stat points use a contrasting, muted steel-blue gradient (`#647f9f` → `#a8bdd8`).
+
+
+## v0.4.106 — Wallpaper default and asset organization
+
+- Set the default wallpaper intensity to 80%; existing saved intensity preferences remain unchanged.
+- Moved the bundled Roboto Condensed font files into `assets/fonts/` and updated the CSS font URLs.

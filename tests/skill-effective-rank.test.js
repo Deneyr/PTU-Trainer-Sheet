@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const app=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+assert.match(app,/function effectiveSkillIndex\(n\)\{const effects=skillEdgeEffects\(\);return Math\.min\(5,RANKS\.indexOf\(effects\.effectiveRanks\[n\]\|\|state\.skills\[n\]\|\|'Untrained'\)\)\}/,'all shared rank consumers use the final validated Skill rank');
+assert.match(app,/skillRank:name=>SKILLS\.some\(x=>x\[0\]===name\)\?rank\(name\):null/,'structured Feature prerequisites use the effective Skill rank');
+assert.match(app,/return rank\(skill\[0\]\)>=RANKS\.findIndex/,'textual Edge and Feature prerequisites use the effective Skill rank');
+assert.match(app,/class=\"skill-rank-readout\" aria-label=\"Effective rank\"/,'Skill rank label displays the effective rank');
+assert.doesNotMatch(app,/skill-edge-bonus-label|EDGE BOOST|SKILL TO BOOST/,'redundant Skill Edge boost labels are removed');
+assert.match(app,/Granted by Skill Edge/,'gold rank compartments identify Edge-granted increases accessibly');
+console.log('Effective Skill rank integration: 6 assertions passed.');

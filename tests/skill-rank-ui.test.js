@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const app=fs.readFileSync(require('node:path').join(__dirname,'..','app.js'),'utf8');
+const css=fs.readFileSync(require('node:path').join(__dirname,'..','styles.css'),'utf8');
+assert.match(app,/data-skill-rank="\$\{esc\(name\)\}" data-rank-index="\$\{index\}"/,'each rank compartment is an interactive rank target');
+assert.match(app,/state\.skills\[skill\]=RANKS\[index\]/,'clicking a compartment updates the stored base Skill rank');
+assert.match(app,/refreshPrerequisiteViews\(\);save\(\);return;/,'rank changes refresh prerequisite views and persist');
+assert.match(app,/class="skill-rank-readout"/,'the selected base rank is displayed as a readout');
+assert.doesNotMatch(app,/data-skill="\$\{esc\(name\)\}"[^`]*<select/,'the old editable Skill-rank combo box is removed');
+assert.match(app,/type==='edges'\?`<div class="entry-row edge-entry-row">/,'Edge entry controls use the compact no-level row');
+assert.match(app,/delete edge\.level/,'legacy Edge acquisition-level values are discarded on load/import');
+assert.match(app,/b\.dataset\.add==='edges'\?\{name:''\}/,'new Edge records are created without an acquisition level');
+const edgeStart=app.indexOf(":type==='edges'?",app.indexOf('const header=type===')); const edgeEnd=app.indexOf(':`<div class=\"entry-row\">',edgeStart); const edgeHeader=app.slice(edgeStart,edgeEnd); assert.doesNotMatch(edgeHeader,/data-key=\"level\"|>LVL</,'Edge acquisition-level inputs are removed from Edge entry controls');
+assert.match(css,/\.skill-rank-segment:focus-visible/,'rank compartments have keyboard focus styling');
+assert.match(css,/\.skill-rank-segment\.is-edge-boosted/,'Edge-granted ranks retain distinct gold styling');
+console.log('Skill rank UI: 11 assertions passed.');

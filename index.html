@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071a22" />
+  <title>Pokémon Tabletop United // Trainer Profile</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="pokeball-logo" aria-hidden="true"><span></span></div>
+      <div class="brand-title">POKÉMON TABLETOP UNITED <i>//</i> TRAINER PROFILE</div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="wallpaperBtn" type="button" aria-haspopup="dialog">WALLPAPER</button>
+      <button class="ghost" id="resetBtn">RESET</button>
+      <button class="ghost" id="exportBtn">EXPORT ↗</button>
+      <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
+      <span class="version">PTU v1.05 · SHEET v0.4.107</span>
+    </div>
+  </header>
+  <main class="shell">
+    <nav class="system-nav" aria-label="Trainer profile sections">
+      <a class="active" href="#trainerHud">[TRAINER]</a>
+      <a href="#trainerClasses">[CLASSES & FEATURES]</a>
+      <a href="#skillsAndEdges">[SKILLS & EDGES]</a>
+      <a href="#partyManagement">[POKÉMON PARTY]</a>
+      <a href="#itemsGear">[INVENTORY]</a>
+    </nav>
+
+    <div class="dashboard" id="dashboard" data-active-tab="trainerHud">
+      <section class="panel identity-panel" id="trainerHud" data-tab-panel="trainerHud trainerClasses skillsAndEdges partyManagement itemsGear">
+        <div class="trainer-portrait">
+          <div class="avatar" id="avatarPreview"><div class="avatar-symbol">＋</div><span>SET TRAINER PORTRAIT</span></div>
+          <label class="portrait-upload" title="Choose a Trainer portrait">EDIT PORTRAIT<input id="portraitInput" type="file" accept="image/*" hidden></label>
+          <div class="portrait-overlay">
+            <div class="portrait-title-row">
+              <div class="portrait-name-block"><input id="name" class="portrait-name-input" aria-label="Trainer name" placeholder="TRAINER" autocomplete="off"><div id="classSubtitle" class="class-subtitle">UNASSIGNED TRAINER</div></div>
+              <div class="level-badge"><span>LEVEL</span><strong id="levelDisplay">01</strong></div>
+            </div>
+            <div class="portrait-data">
+              <div class="xp-block"><div class="xp-line"><span>EXPERIENCE</span><strong><span id="experienceDisplay">0 / 10 XP</span><span class="xp-controls"><button type="button" data-xp-step="-1" aria-label="Remove one XP">−</button><button type="button" data-xp-step="1" aria-label="Add one XP">＋</button></span></strong></div><div class="xp-track" role="img" aria-label="Experience progress from zero to ten"><span id="xpFill"></span></div><input id="experience" type="number" min="0" max="9" value="0" aria-hidden="true" tabindex="-1"></div>
+              <div class="profile-meta">
+                <div><span>CASH</span><strong id="profileMoney">$5,000</strong></div>
+                <div class="ap-profile"><span>AP</span><strong id="apValue">5 / 5</strong><div class="vital-track"><div id="apBar" class="vital-fill ap-fill"></div></div><div class="ap-controls"><button data-resource="ap" data-delta="-1" aria-label="Spend one Action Point">−</button><button data-resource="ap" data-delta="1" aria-label="Restore one Action Point">＋</button></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span id="profileAP" class="visually-hidden">5 / 5</span>
+        <details class="profile-details"><summary>TRAINER IDENTITY</summary>
+          <div class="identity-fields-grid">
+            <label class="field"><span>TRAINER ID</span><input id="trainerId" placeholder="#PTU-00001" autocomplete="off"></label>
+            <label class="field"><span>REGION</span><input id="region" placeholder="KANTO" autocomplete="off"></label>
+            <label class="field"><span>SEX</span><select id="sex"><option value="">NOT SPECIFIED</option><option value="Male">MALE</option><option value="Female">FEMALE</option><option value="Other">OTHER</option><option value="Prefer not to say">PREFER NOT TO SAY</option></select></label>
+            <label class="field"><span>AGE</span><input id="age" type="number" min="0" max="150" placeholder="—"></label>
+            <label class="field"><span>HEIGHT</span><input id="height" placeholder="e.g. 175 cm" autocomplete="off"></label>
+            <label class="field"><span>WEIGHT</span><input id="weight" placeholder="e.g. 68 kg" autocomplete="off"></label>
+            <label class="field background-field"><span>BACKGROUND</span><textarea id="background" rows="3" placeholder="Describe your Trainer's background..."></textarea></label>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel attributes-panel" data-tab-panel="trainerHud">
+        <div class="column-title"><h2>COMBAT & DERIVED STATS</h2></div>
+        <div class="combat-card">
+          <div class="card-title">COMBAT STATS</div>
+          <div class="attributes-content">
+            <div class="radar-side"><div id="statRadar" class="stat-radar" aria-label="Combat stats radar chart"></div></div>
+            <div class="stats-side">
+              <div class="hp-summary hp-summary-compact">
+                <div class="hp-summary-title"><span>HIT POINTS</span><strong class="hp-value-group"><input id="hpValue" class="hp-current-input" type="number" min="0" max="42" step="1" value="42" inputmode="numeric" title="Edit current Hit Points" aria-label="Current Hit Points"><span class="hp-separator">/</span><b id="hpLimitInline">42</b></strong></div>
+                <div class="hp-capacity-track" aria-label="Unified HP capacity"><div id="hpCurrentSegment" class="hp-capacity-current"></div><div id="hpRecoverableSegment" class="hp-capacity-recoverable"></div><div id="hpInjurySegment" class="hp-capacity-injury"></div></div>
+                <div class="hp-summary-controls"><span>INJURIES <b id="injuryState">0 / 9</b></span><div class="injury-controls"><button id="injuryMinus" aria-label="Remove one Injury">−</button><button id="injuryPlus" aria-label="Add one Injury">＋</button></div><small id="hpBaseLabel">BASE 42</small></div>
+                <div id="injuryLimitLabel" class="hp-injury-foot">Each Injury reduces maximum HP by 10% of base HP.</div>
+              </div>
+              <div id="combatStats" class="combat-stats"></div>
+            </div>
+          </div>
+          <div class="allocation-footer"><span>ALLOCATED POINTS</span><strong id="allocatedPoints">0 / 10</strong><span id="allocationMessage">POINTS REMAINING: 10</span></div><div id="statMilestoneControls" class="stat-milestone-controls"></div><div id="statsValidation" class="validation" aria-live="polite"></div>
+        </div>
+        <div class="derived-card-panel"><div class="card-title">DERIVED STATS</div><div class="derived-list" id="derivedGrid"></div></div>
+      </section>
+
+      <aside class="right-column" id="skillsAndEdges">
+        <section class="panel skills-panel" data-tab-panel="trainerHud">
+          <div class="column-title"><h2>SKILLS & EDGES</h2></div>
+          <div class="skill-matrix-card"><div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div></div>
+          <div class="skill-legend"><span>ROLL THE DISPLAYED d6 POOL FOR EACH SKILL CHECK</span></div>
+        </section>
+        <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">ACTIVE FEATURES & EDGES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div></section>
+        <section class="panel active-features-panel classes-build-panel" id="trainerClasses" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / CLASS PATH</div><h2>Classes & Class Features</h2></div><span class="section-code">CLASS CATALOGUE</span></div><div id="classTabs" class="class-tabs" aria-label="Class navigation"></div><div class="class-list-wrap"><div id="classesList" class="compact-list" role="tabpanel" aria-live="polite"></div></div><div id="classesValidation" class="validation"></div></section>
+        <section class="panel general-features-panel" id="generalFeatures" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / GENERAL OPTIONS</div><h2>General Features</h2></div><span class="section-code" id="featureSlotCount">4 + 1 TRAINING</span></div><div class="feature-list-wrap"><div id="featuresList" class="compact-list"></div></div><button class="add-btn" data-add="features">＋ ADD GENERAL FEATURE</button><div id="featuresValidation" class="validation"></div><small class="catalog-count">General and Training Features · Core 1.05</small></section><section class="panel orders-panel" id="ordersPanel" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">COMMAND & TACTICS</div><h2>Orders</h2></div><span class="section-code">ORDER OPTIONS</span></div><div id="ordersList" class="orders-list"></div><small class="catalog-count">Orders and Training & Orders · Core 1.05</small></section>
+        <section class="panel edges-panel" data-tab-panel="skillsAndEdges"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD</div><h2>Edges <small id="edgeSlotCount">4 AVAILABLE</small></h2></div><span class="section-code">GENERAL & SKILL EDGES</span></div><div id="edgesList" class="compact-list"></div><div id="edgesValidation" class="validation"></div><div id="edgesAddControl" class="edges-add-footer"></div><small class="catalog-count">Core 1.05 · progression slots</small></section>
+      </aside>
+
+      <section class="panel party-panel" id="partyManagement" data-tab-panel="trainerHud partyManagement"><div class="section-head"><div><div class="eyebrow">TRAINER COMPANIONS</div><h2>Party Roster</h2></div><span class="section-code">0 / 6</span></div><div class="party-roster-intro"><span class="roster-emblem">◈</span><strong>ACTIVE TEAM</strong><span class="roster-capacity">06 SLOTS</span></div><div class="party-slots">
+        <div class="party-slot"><span class="slot-number">1</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div><span class="slot-state">STANDBY</span></div>
+        <div class="party-slot"><span class="slot-number">2</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div><span class="slot-state">STANDBY</span></div>
+        <div class="party-slot"><span class="slot-number">3</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div><span class="slot-state">STANDBY</span></div>
+        <div class="party-slot"><span class="slot-number">4</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div><span class="slot-state">STANDBY</span></div>
+        <div class="party-slot"><span class="slot-number">5</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div><span class="slot-state">STANDBY</span></div>
+        <div class="party-slot"><span class="slot-number">6</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div><span class="slot-state">STANDBY</span></div>
+      </div><p class="note">Pokémon management is not yet available.</p></section>
+
+      <section class="panel resources-panel" id="itemsGear" data-tab-panel="itemsGear"><div class="section-head"><div><div class="eyebrow">06 / EQUIPMENT DATABASE</div><h2>Items & Gear</h2></div><span class="section-code">SESSION RESOURCES</span></div><div class="resource-grid"><div class="resource-card"><span class="resource-icon">◉</span><div class="resource-copy"><span>MONEY / CAMPAIGN FUNDS</span><small>Current trainer cash</small></div><div class="resource-value money"><strong>$</strong><input id="money" type="number" min="0" value="5000"></div></div></div><div class="inventory"><label class="field inventory-card"><span><i>▤</i> INVENTORY / EQUIPMENT</span><small class="inventory-hint">GEAR · ITEMS · HELD EQUIPMENT</small><textarea id="inventory" rows="4" placeholder="Pokédex, Poké Balls, equipment..."></textarea></label><label class="field inventory-card moves-card"><span><i>✦</i> MOVES & ABILITIES</span><small class="inventory-hint">TRAINER TECHNIQUES · ABILITIES</small><textarea id="movesAbilities" rows="4" placeholder="Trainer Moves / Trainer Abilities"></textarea></label></div></section>
+    </div>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.107</span></div></footer>
+  </main>
+  <dialog id="wallpaperDialog" class="wallpaper-dialog" aria-labelledby="wallpaperTitle">
+    <form method="dialog" class="wallpaper-dialog-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
+    <div class="wallpaper-preview" id="wallpaperPreview"><span id="wallpaperPreviewEmpty">NO CUSTOM BACKGROUND</span></div>
+    <p class="wallpaper-description">Browse the built-in background library or choose a personal image. A layered dark gradient blends it into the interface while keeping panels readable.</p>
+    <label class="wallpaper-search"><span>BACKGROUND LIBRARY</span><input id="wallpaperSearch" type="search" placeholder="Search by name, category or tag…" autocomplete="off"></label>
+    <div class="wallpaper-gallery" id="wallpaperGallery" aria-live="polite"></div><p class="wallpaper-gallery-empty" id="wallpaperGalleryEmpty">NO BACKGROUNDS IN THE LIBRARY YET</p>
+    <div class="wallpaper-controls">
+      <label class="wallpaper-upload primary" for="wallpaperInput">＋ CHOOSE IMAGE<input id="wallpaperInput" type="file" accept="image/*" hidden></label>
+      <label class="wallpaper-intensity"><span>IMAGE INTENSITY <strong id="wallpaperIntensityValue">26%</strong></span><input id="wallpaperIntensity" type="range" min="0" max="100" value="26" step="1"></label>
+      <button class="ghost wallpaper-reset" id="wallpaperReset" type="button">RESTORE DEFAULT</button>
+    </div>
+  </dialog>
+  <script src="assets/backgrounds/manifest.js"></script>
+  <script src="catalog.js"></script>
+  <script src="prerequisite-engine.js"></script>
+  <script src="skill-edge-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

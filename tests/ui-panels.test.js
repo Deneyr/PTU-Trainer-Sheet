@@ -1,0 +1,47 @@
+const fs=require('fs');
+const vm=require('vm');
+const assert=require('assert');
+const context={window:{}};
+vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
+const catalog=context.window.PTU_CATALOG;
+const categories=[...new Set(catalog.edges.map(edge=>edge.category||'Other'))].sort();
+for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(categories.includes(category),`Missing Edge category ${category}`);
+const app=fs.readFileSync('app.js','utf8');
+const styles=fs.readFileSync('styles.css','utf8');
+for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(app.includes(category==='Pokémon Training'?"'Pokémon Training':":`${category}:`),`No Edge panel metadata for ${category}`);
+const html=fs.readFileSync('index.html','utf8');
+for(const id of ['edgesList','partyManagement','itemsGear','inventory','movesAbilities','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
+assert(html.includes('party-roster-intro'));
+assert(html.includes('skill-edge-engine.js'), 'Skill Edge rank engine is loaded before the app');
+assert(!app.includes('UNASSIGNED EDGE'), 'Unassigned Edge category has been removed');
+assert(app.includes('edgeToAdd'), 'catalogue Edge text field is placed in the parent panel above Add Edge');
+assert(app.includes('datalist id=\"edgeCatalogOptions\"'), 'Edge text field offers catalogue autocomplete');
+assert(app.includes('x.name.toLowerCase()===value.toLowerCase()'), 'Add Edge resolves typed names against the catalogue');
+assert(!app.includes('<select id=\"edgeToAdd\"'), 'Edge acquisition is not a combo box');
+assert(app.includes('skill-edge-chain'), 'rank-up Skill Edges are grouped into per-Skill progression chains');
+assert(app.includes('skillCategory') && app.includes('skillNameA') && app.includes('skillNameB'), 'Skill Check bonus Edge choices are configurable');
+assert(app.includes('skillCheckBonuses'), 'Skill Check bonuses are surfaced in the Skills panel');
+assert(app.includes('data-key=\"skillName\"'), 'rank-increasing Skill Edges expose a Skill selector');
+assert(app.includes('is-edge-boosted'), 'Skill Edge rank compartments have a distinct visual state');
+assert(html.includes('inventory-card'));
+assert(app.includes("categories.map(renderCategory).join('')"), 'Edge category panels render independently from the acquisition footer');
+assert(app.includes("const addControl=$('edgesAddControl');if(addControl)addControl.innerHTML=selector"), 'Edge acquisition UI is rendered into its dedicated footer container');
+assert(html.indexOf('id="edgesValidation"') < html.indexOf('id="edgesAddControl"'), 'Edge acquisition footer is placed below the global validation notice');
+assert(app.includes("if(removedType==='edges'){renderSkills();renderDerived()}"), 'removing an Edge refreshes Skill ranks and derived values');
+assert(app.includes('featureEntryInvalid'), 'General Features expose an invalid state when prerequisites or level are unmet');
+assert(!/type==='features'&&t\.dataset\.key==='name'\)\{const selected=/.test(app), 'General Feature selection is no longer rejected by prerequisite checks');
+assert(app.includes("type==='features'?'':`<label class="), 'General Feature rows no longer render an acquisition-level control');
+console.log(`UI panel structure: ${categories.length} catalog categories, 6 preserved data targets verified.`);
+
+assert(app.includes("const rankSkillEdge=['Basic Skills','Adept Skills','Expert Skills','Master Skills'].includes(item.name)"), 'rank progression Skill Edges can be acquired more than once for different Skills');
+assert(app.includes('class="entry-name">${esc(item.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
+assert(app.includes("if(t.dataset.key==='name'&&String(entry?.name||'').trim())return"), 'acquired catalogue names cannot be edited in place');
+assert(stylesHasClassFlow(), 'Class cards use a stable vertical flow so a newly added class cannot be hidden by grid sizing');
+function stylesHasClassFlow(){const css=fs.readFileSync('styles.css','utf8');return css.includes('.dashboard[data-active-tab="trainerClasses"] .classes-build-panel #classesList{\n  display:flex !important;flex-direction:column;align-items:stretch;gap:18px !important;');}
+assert(fs.readFileSync('styles.css','utf8').includes('.edges-panel .entry-card .validation-item'), 'Edge prerequisite alerts share the General Feature validation treatment');
+
+assert(html.includes('id="classTabs"'), 'Class panel provides a dedicated tab navigation host');
+assert(app.includes('data-class-tab'), 'Class tabs select one active specialization');
+assert(app.includes('selectedClassIndex'), 'Class selection is maintained independently of rendering');
+assert(app.includes('const activeCard=renderedCards.find'), 'Only the selected Class card is rendered in the content panel');
+assert(app.includes('data-class-tab="${i}"'), 'Class tab controls retain stable state indices');

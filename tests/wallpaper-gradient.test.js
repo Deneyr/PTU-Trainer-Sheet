@@ -1,0 +1,13 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+const overlay = css.match(/body::after\{z-index:-1;background:([\s\S]*?)\}\n\.topbar/);
+assert(overlay, 'Wallpaper overlay must be defined');
+const value = overlay[1];
+assert((value.match(/radial-gradient\(/g) || []).length >= 3, 'Overlay should use multiple radial layers');
+assert((value.match(/linear-gradient\(/g) || []).length >= 2, 'Overlay should include directional shading');
+assert.match(value, /220,145,86/, 'Warm amber bloom should remain subtle and present');
+assert.match(value, /105,137,163/, 'Cool steel bounce should balance the warm bloom');
+assert.match(css, /body::before\{[^}]*opacity:var\(--wallpaper-opacity/, 'User intensity control must remain active');
+console.log('Wallpaper gradient tests passed');
