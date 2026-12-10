@@ -23,7 +23,7 @@ test('wallpaper picker has a searchable built-in gallery', () => {
 });
 
 test('bundled background paths persist while personal image import remains compatible', () => {
-  assert.match(js, /imagePath:typeof saved\.imagePath==='string'\?saved\.imagePath:''/);
+  assert.match(js, /const imagePath=typeof saved\.imagePath==='string'\?saved\.imagePath:''/);
   assert.match(js, /wallpaper\.imagePath=''/);
   assert.match(js, /wallpaper\.dataUrl\|\|wallpaper\.imagePath/);
   assert.match(guide, /manifest\.js/);
@@ -32,4 +32,18 @@ test('bundled background paths persist while personal image import remains compa
   for (const folder of ['landscape', 'portrait', 'abstract']) {
     assert.equal(fs.existsSync(path.join(root, 'assets', 'backgrounds', folder)), false, 'The library stays flat without category subfolders');
   }
+});
+
+
+test('manifest default wallpaper is used on first launch and reset', () => {
+  assert.match(manifest, /src:\s*'assets\/backgrounds\/background\.png'/);
+  assert.match(manifest, /default:\s*true/);
+  assert.match(js, /find\(item=>item\.default===true\)/);
+  assert.match(js, /imagePath:defaultWallpaperPath,opacity:80/);
+  assert.match(js, /imagePath:\(dataUrl\|\|imagePath\)\?imagePath:defaultWallpaperPath/);
+});
+
+test('wallpaper reset restores the bundled default without overwriting existing saved choices', () => {
+  assert.match(js, /wallpaper=\{dataUrl:'',imagePath:defaultWallpaperPath,opacity:80\}/);
+  assert.match(js, /localStorage\.removeItem\(WALLPAPER_KEY\)/);
 });

@@ -1,4 +1,10 @@
-## v0.4.107 — GitHub repository and Pages deployment
+## v0.4.108 — Default bundled wallpaper
+
+- Added a manifest-level `default: true` flag for the bundled wallpaper and use its `src` on first launch and after reset.
+- Preserve previously saved personal wallpapers and their opacity; legacy empty wallpaper preferences now fall back to the bundled default.
+- Reset restores the bundled wallpaper at 80% opacity.
+
+## v0.4.108 — GitHub repository and Pages deployment
 
 - Added a GitHub Actions workflow that validates the project on pushes and pull requests and deploys to GitHub Pages after successful validation on `main`.
 - Added a dedicated static-site build that publishes only the runtime application files and `assets/`, with checks for missing local entry-point assets.

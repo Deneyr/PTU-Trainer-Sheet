@@ -3,8 +3,10 @@ const SKILLS=[['Acrobatics','Body'],['Athletics','Body'],['Combat','Body'],['Int
 const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
 const state={level:1,injuries:0,ap:5,hp:42,classes:[],classSpecializations:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
 const WALLPAPER_KEY='ptu-trainer-wallpaper-v1';
-let wallpaper={dataUrl:'',imagePath:'',opacity:80};
 const wallpaperCatalog=Array.isArray(window.PTU_BACKGROUNDS)?window.PTU_BACKGROUNDS:[];
+const defaultWallpaper=wallpaperCatalog.find(item=>item.default===true)||null;
+const defaultWallpaperPath=defaultWallpaper?.src||'';
+let wallpaper={dataUrl:'',imagePath:defaultWallpaperPath,opacity:80};
 function applyWallpaper(){
  const rawOpacity=Number(wallpaper.opacity);
  const value=Math.max(0,Math.min(100,Number.isFinite(rawOpacity)?rawOpacity:80));
@@ -30,7 +32,7 @@ function renderWallpaperCatalog(query=''){
  if(empty){empty.hidden=matches.length>0;empty.textContent=wallpaperCatalog.length?'NO MATCHING BACKGROUNDS':'NO BACKGROUNDS IN THE LIBRARY YET';}
  applyWallpaper();
 }
-function loadWallpaper(){try{const saved=JSON.parse(localStorage.getItem(WALLPAPER_KEY)||'null');if(saved&&typeof saved==='object'){wallpaper={dataUrl:typeof saved.dataUrl==='string'?saved.dataUrl:'',imagePath:typeof saved.imagePath==='string'?saved.imagePath:'',opacity:Number.isFinite(Number(saved.opacity))?Number(saved.opacity):80};}}catch{}applyWallpaper();}
+function loadWallpaper(){try{const saved=JSON.parse(localStorage.getItem(WALLPAPER_KEY)||'null');if(saved&&typeof saved==='object'){const dataUrl=typeof saved.dataUrl==='string'?saved.dataUrl:'';const imagePath=typeof saved.imagePath==='string'?saved.imagePath:'';wallpaper={dataUrl,imagePath:(dataUrl||imagePath)?imagePath:defaultWallpaperPath,opacity:Number.isFinite(Number(saved.opacity))?Number(saved.opacity):80};}}catch{wallpaper={dataUrl:'',imagePath:defaultWallpaperPath,opacity:80};}applyWallpaper();}
 async function readWallpaper(file){
  if(!file)return;
  if(!file.type.startsWith('image/')){alert('Please select an image file.');return;}
@@ -579,7 +581,7 @@ $('wallpaperBtn').addEventListener('click',()=>{$('wallpaperDialog').showModal()
 $('wallpaperSearch').addEventListener('input',e=>renderWallpaperCatalog(e.target.value));
 $('wallpaperInput').addEventListener('change',async e=>{await readWallpaper(e.target.files?.[0]);e.target.value='';});
 $('wallpaperIntensity').addEventListener('input',e=>{wallpaper.opacity=Number(e.target.value);applyWallpaper();saveWallpaper();});
-$('wallpaperReset').addEventListener('click',()=>{wallpaper={dataUrl:'',imagePath:'',opacity:80};applyWallpaper();localStorage.removeItem(WALLPAPER_KEY);});
+$('wallpaperReset').addEventListener('click',()=>{wallpaper={dataUrl:'',imagePath:defaultWallpaperPath,opacity:80};applyWallpaper();localStorage.removeItem(WALLPAPER_KEY);});
 renderWallpaperCatalog();
 loadWallpaper();
 

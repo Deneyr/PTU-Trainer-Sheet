@@ -1,6 +1,6 @@
 {
   "name": "ptu-trainer-sheet",
-  "version": "0.4.107",
+  "version": "0.4.108",
   "private": true,
   "description": "A browser-based Pokémon Tabletop United 1.05 Trainer Sheet.",
   "scripts": {

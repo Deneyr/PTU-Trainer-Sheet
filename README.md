@@ -1,2 +1,136 @@
-# PTU-Trainer-Sheet
-Character sheet for the PTU (pokemon tabletop united) rolling playing game
+# Pokémon Tabletop United — Trainer Sheet
+
+A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. The interface is a static HTML/CSS/JavaScript application: it can run locally and can be published with GitHub Pages without a backend.
+
+> Unofficial fan-made project. See [NOTICE.md](NOTICE.md) for trademark and source-material notices.
+
+## Features
+
+- Trainer identity, level and progression, combat Stats, Hit Points, derived values and skill ranks.
+- Class and Class Feature trees, General Features, Edges, prerequisites and validation.
+- Type Ace specializations with separate acquisition state.
+- Feature-granted Stat bonuses and saved choices where applicable.
+- Import/export of Trainer profiles as JSON.
+- Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.
+- Browser-local persistence. The application does not currently provide accounts or cloud synchronization.
+
+## Run locally
+
+The project has no runtime package dependencies. Use Node.js 20+ for tests and validation.
+
+1. Download or clone this repository.
+2. Start a static web server from the repository root:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+3. Open [http://localhost:8000](http://localhost:8000).
+
+Serving over HTTP is recommended instead of opening `index.html` directly, so browser storage and asset loading behave consistently.
+
+## Validate and build
+
+```bash
+npm run validate
+```
+
+Individual commands:
+
+```bash
+npm run check       # JavaScript syntax checks
+npm test            # Regression test suite
+npm run build:pages # Prepare the static site in dist/
+```
+
+The Pages build copies only the files needed to run the application and its `assets/` directory. It also checks that local files referenced by `index.html` exist. Generated `dist/` output is ignored by Git.
+
+## Publish with GitHub Pages
+
+### 1. Create the repository
+
+Create a repository on GitHub (for example, `ptu-trainer-sheet`). For a public website on GitHub Free, the repository must be public. Review [NOTICE.md](NOTICE.md) and make sure you have the right to publish the catalogue and any assets before choosing a public repository.
+
+### 2. Push this project
+
+From the project root, run the following commands, replacing the placeholder with your own repository URL:
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial PTU Trainer Sheet project"
+git remote add origin https://github.com/<YOUR-ACCOUNT>/<YOUR-REPOSITORY>.git
+git push -u origin main
+```
+
+If Git reports that the repository already has a Git history, do not run `git init` again; add the remote and push the existing `main` branch instead.
+
+### 3. Enable GitHub Pages
+
+In the GitHub repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The included workflow is `.github/workflows/pages.yml`.
+
+Every push to `main` will:
+
+1. Check JavaScript syntax.
+2. Run the regression tests.
+3. Build the static site into `dist/`.
+4. Deploy the site to GitHub Pages, but only if validation succeeds.
+
+Pull requests run validation but do not publish the site. You can also start a deployment manually from **Actions → Validate and deploy GitHub Pages → Run workflow**.
+
+After the first successful deployment, GitHub displays the website URL in **Settings → Pages** and in the workflow deployment environment. It will normally look like:
+
+`https://<YOUR-ACCOUNT>.github.io/<YOUR-REPOSITORY>/`
+
+### 4. Update the published site
+
+Make changes locally, validate them, then commit and push:
+
+```bash
+npm run validate
+git add .
+git commit -m "Describe the change"
+git push
+```
+
+GitHub Actions will publish the new version automatically after the checks pass.
+
+## Project layout
+
+```text
+.
+├── .github/workflows/pages.yml  # Validation and Pages deployment
+├── assets/
+│   ├── backgrounds/             # Wallpaper files and manifest
+│   └── fonts/                   # Bundled fonts and license
+├── scripts/build-pages.js       # Creates the deployable dist/ site
+├── tests/                       # Node.js regression tests
+├── app.js                       # Application behavior and UI rendering
+├── catalog.js / catalog.json    # PTU catalogue data
+├── prerequisite-engine.js       # Prerequisite evaluation
+├── skill-edge-engine.js         # Skill and Edge calculations
+├── index.html
+└── styles.css
+```
+
+## Wallpapers
+
+Place images directly in `assets/backgrounds/` and register them in `assets/backgrounds/manifest.js`. The selector reads the manifest; it cannot enumerate arbitrary files in a browser-hosted directory. See [assets/backgrounds/README.md](assets/backgrounds/README.md).
+
+## Data, privacy and limitations
+
+- Trainer profiles and personal wallpaper settings are stored in the current browser's local storage.
+- Export a JSON backup regularly. Clearing browser data or switching browsers/devices does not transfer the profile.
+- Import/export files are handled in the browser; this project does not send them to a server.
+- GitHub Pages is static hosting. Accounts, online synchronization and shared campaign storage would require a separate backend.
+- A public GitHub repository makes its committed source and assets visible to everyone. Never commit personal character sheets, secrets or private files.
+
+## Project documentation
+
+- [Changelog](CHANGELOG.md)
+- [Audit report](AUDIT_REPORT.md)
+- [Catalogue notes](CATALOG_NOTES.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Notices](NOTICE.md)
+
+There is intentionally no blanket open-source license in this repository yet. Do not assume that the catalogue or third-party game material can be reused or redistributed independently of its source terms.
