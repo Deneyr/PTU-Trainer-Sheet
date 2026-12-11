@@ -1,3 +1,27 @@
+## v0.4.133
+- Moved the General Features capacity indicator out of the panel's right-hand section-code position and placed it beside the General Features title, matching the Edges badge placement and bronze gradient treatment.
+- Replaced the former right-hand capacity indicator with the `GENERAL FEATURE CATALOGUE` label, mirroring `CLASS CATALOGUE` in the Classes panel.
+- Preserved the dynamic `4 + 1 TRAINING` count, acquisition controls, categories, and validation behavior.
+
+## v0.4.132
+- Moved the General Features and Edges validation summaries above their respective acquisition controls so rule and slot errors are visible before interacting with the pickers.
+- Matched the General Features `4 + 1 TRAINING` capacity indicator to the metallic bronze badge used for the Edges available-slot count.
+- Kept validation updates connected to the dedicated panel-level containers and preserved live announcements.
+
+## v0.4.131
+- Corrected the Trainer Classes workspace grid: General Features now occupies its own right-hand column beside (not beneath or over) Classes & Class Features.
+- Reclassified Commander’s Voice and Focused Command under Orders. The Core rulebook presents them as Order-related Features; “Training and Orders” was an artificial overlapping category, not a useful separate group.
+- Consolidated the catalogue into five functional groups: Pokémon Raising and Battling, Training, Orders, Combat, and Other.
+- Kept the four dual-use Training Features together in Training and explicitly identified their Training / Orders dual use in the category subtitle.
+- Suppressed empty category panels; only categories containing acquired Features are shown, with one concise empty state when none are selected.
+- Kept acquisition, removal, prerequisites, and Training Feature slot counting unchanged.
+
+## v0.4.130
+- Unified General Features, Training Features, and Orders into one General Features catalogue panel.
+- Added a fixed search-and-add control and grouped acquired cards by their catalogue category.
+- Removed the standalone Orders panel; Orders now use the same acquisition, removal, and validation flow as other General Features.
+- Kept the entire workspace in the right-hand column beside Classes & Class Features, with a single-column category stack and restrained graphite/steel/warm-metal styling.
+
 ## v0.4.129 — Simplify the Skill Edges section
 
 - Removed the redundant “SKILL PROGRESSION TRACKS” intermediate panel; per-Skill progression panels now sit directly inside the Skill Edges parent panel.

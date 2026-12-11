@@ -12,7 +12,7 @@ test('Edge acquisition control remains above the growing category list', () => {
   const panel = html.match(/<section class="panel edges-panel"[\s\S]*?<\/section>/)?.[0];
   assert.ok(panel, 'Edges panel exists');
   assert.ok(panel.indexOf('id="edgesAddControl"') < panel.indexOf('id="edgesList"'), 'picker must precede the Edge list');
-  assert.ok(panel.indexOf('id="edgesList"') < panel.indexOf('id="edgesValidation"'), 'validation remains below the category list');
+  assert.ok(panel.indexOf('id="edgesValidation"') < panel.indexOf('id="edgesAddControl"'), 'validation must precede the Edge picker');
   assert.match(panel, /<span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE<\/span>/);
   assert.match(app, /edgeLabel\.textContent=`\$\{p\.edges\} AVAILABLE`/);
 });
@@ -38,4 +38,26 @@ test('Skill Edges contains the Skill tracks directly with balanced parent paddin
 test('Available Edge slots retain their distinct title badge treatment', () => {
   assert.match(css, /\.edges-panel \.edge-slot-count\{[\s\S]*border:1px solid #c5a16e/);
   assert.match(css, /\.edges-panel \.edge-slot-count\{[\s\S]*background:linear-gradient\(/);
+});
+
+
+test('General Features and Edges show panel validation before their acquisition controls', () => {
+  const features = html.match(/<section class="panel general-features-panel"[\s\S]*?<\/section>/)?.[0];
+  const edges = html.match(/<section class="panel edges-panel"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(features && edges, 'both panels exist');
+  assert.ok(features.indexOf('id="featuresValidation"') < features.indexOf('id="featuresAddControl"'));
+  assert.ok(edges.indexOf('id="edgesValidation"') < edges.indexOf('id="edgesAddControl"'));
+  assert.match(app, /\(type==='features'\|\|type==='edges'\)\?\$\(type\+'Validation'\)/);
+  assert.match(css, /#featuresValidation:not\(:empty\),\.edges-panel>#edgesValidation:not\(:empty\)/);
+});
+
+test('General Feature capacity badge mirrors the Edge available-slot badge', () => {
+  const panel = html.match(/<section class="panel general-features-panel"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(panel, 'General Features panel exists');
+  assert.match(panel, /<h2>General Features <span class="feature-slot-count" id="featureSlotCount">4 \+ 1 TRAINING<\/span><\/h2>/);
+  assert.match(panel, /<span class="section-code">GENERAL FEATURE CATALOGUE<\/span>/);
+  assert.ok(panel.indexOf('featureSlotCount') < panel.indexOf('GENERAL FEATURE CATALOGUE'), 'capacity badge sits beside the title, not in the catalogue label position');
+  assert.match(css, /\.general-features-panel \.feature-slot-count\{[\s\S]*border:1px solid #c5a16e[\s\S]*background:linear-gradient\(145deg,#665238/);
+  assert.match(css, /\.general-features-panel \.feature-slot-count\{[\s\S]*font:800 10px\/1 var\(--mono\)/);
+  assert.match(css, /\.general-features-panel \.section-head h2\{display:flex;align-items:center;flex-wrap:wrap/);
 });
