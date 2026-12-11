@@ -1,3 +1,47 @@
+## v0.4.129 — Simplify the Skill Edges section
+
+- Removed the redundant “SKILL PROGRESSION TRACKS” intermediate panel; per-Skill progression panels now sit directly inside the Skill Edges parent panel.
+- Increased and regularized the parent panel's inner padding so the Skill panels have consistent breathing room from the outer edges and from one another.
+- Preserved the existing per-Skill panel styling, progression order, Edge cards, responsive layout, acquisition behavior, and validation.
+
+## v0.4.128 — Skill Edges hierarchy and spacing refinement
+
+- Moved Skill Edges beneath Crafting, Pokémon Training, Combat, and Other so the shorter categories appear first and the densest section anchors the bottom of the panel.
+- Added a distinct Skill Progression Tracks subheader inside the Skill Edges panel, clarifying the relationship between the parent category and its per-Skill progression panels.
+- Increased visual separation and breathing room for each Skill track through clearer headers, stronger surfaces, more generous spacing, and more legible progression markers.
+- Kept the two-column desktop arrangement and responsive single-column behavior; Edge acquisition, data, validation, and progression logic are unchanged.
+
+## v0.4.127 — Edge panel hierarchy and acquisition control
+
+- Moved the EDGE NAME acquisition control to the top of the Edges panel so it remains fixed above the growing Edge lists.
+- Restyled the available Edge-slot count as a compact, high-contrast badge integrated into the panel title.
+- Reworked the category layout: Skill Edges now occupy a full-width feature area with skill progression groups arranged in two columns; the four shorter categories flow below in balanced columns without stretching to match the Skill panel height.
+- Preserved Edge acquisition, validation, progression, catalogue data, and responsive single-column behavior.
+
+## v0.4.126 — Match the three panels to the Classes & Class Features reference
+
+- Matched the outer panel surface, gradient, border, radius, shadow, heading divider, title, eyebrow, and section-code treatment of Edges, Party Roster, and Items & Gear to the current Classes & Class Features panelStyle1.
+- Left Classes & Class Features unchanged; it remains the sole visual reference.
+- Preserved panel content, inner cards, layout, and all gameplay behavior.
+
+## v0.4.125 — Correct panelStyle1 reference direction
+
+- Restored the original Classes & Class Features panel appearance; it is no longer targeted by any shared-background override.
+- Updated only Edges, Pokémon Party Roster, and Items & Gear to use the exact existing panelStyle1 gradient (`#172b38` → `#101f2c` → `#0c1924`).
+- No gameplay rules, calculations, or data changed.
+
+## v0.4.124 — Exact panelStyle1 background matching
+
+- Unified the background paint of Trainer Classes, Edges, Pokémon Party Roster, and Items & Gear through one shared CSS variable.
+- The three secondary panels now use the exact same gradient stops and angle as the Classes & Class Features panel.
+
+## v0.4.123 — Panel style consistency and Party Roster cleanup
+
+- Applied panelStyle1 (Classes & Class Features) to Edges, the Pokémon Party Party Roster, and Items & Gear.
+- Applied panelStyle2 (Combat Stats / Skill Matrix) to the Trainer HUD Party Roster.
+- Removed the redundant STANDBY labels and moved the 0 / 6 completion indicator into the ACTIVE TEAM header, with a redesigned team emblem.
+- Preserved existing party placeholder content and all gameplay behavior; the completion indicator remains a display-only status because Pokémon management is not yet available.
+
 ## v0.4.122 — Derived Stats alignment and consistent HUD panel headers
 
 - Kept the shared numeric alignment in Derived Stats while narrowing each label/value pair into a compact fixed label column and a closely adjacent value column.

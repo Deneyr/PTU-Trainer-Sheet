@@ -25,8 +25,8 @@ assert(app.includes('data-key=\"skillName\"'), 'rank-increasing Skill Edges expo
 assert(app.includes('is-edge-boosted'), 'Skill Edge rank compartments have a distinct visual state');
 assert(html.includes('inventory-card'));
 assert(app.includes("categories.map(renderCategory).join('')"), 'Edge category panels render independently from the acquisition footer');
-assert(app.includes("const addControl=$('edgesAddControl');if(addControl)addControl.innerHTML=selector"), 'Edge acquisition UI is rendered into its dedicated footer container');
-assert(html.indexOf('id="edgesValidation"') < html.indexOf('id="edgesAddControl"'), 'Edge acquisition footer is placed below the global validation notice');
+assert(app.includes("const addControl=$('edgesAddControl');if(addControl)addControl.innerHTML=selector"), 'Edge acquisition UI is rendered into its dedicated header container');
+assert(html.indexOf('id="edgesAddControl"') < html.indexOf('id="edgesList"'), 'Edge acquisition control is placed above the growing Edge category list');
 assert(app.includes("if(removedType==='edges'){renderSkills();renderDerived()}"), 'removing an Edge refreshes Skill ranks and derived values');
 assert(app.includes('featureEntryInvalid'), 'General Features expose an invalid state when prerequisites or level are unmet');
 assert(!/type==='features'&&t\.dataset\.key==='name'\)\{const selected=/.test(app), 'General Feature selection is no longer rejected by prerequisite checks');

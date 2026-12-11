@@ -1,6 +1,6 @@
 {
   "name": "ptu-trainer-sheet",
-  "version": "0.4.122",
+  "version": "0.4.129",
   "private": true,
   "description": "A browser-based Pok\u00e9mon Tabletop United 1.05 Trainer Sheet.",
   "scripts": {

@@ -20,7 +20,7 @@ test('Derived Stats is a separate sibling panel directly below Trainer Identity'
   assert.match(html.slice(derivedStart, derivedClose), /id="derivedGrid"/);
   assert.match(css, /\.identity-stack\{[^}]*grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:8px/);
   assert.match(css, /\.derived-panel\{width:100%;margin:0/);
-  assert.match(html, /SHEET v0\.4\.122/);
+  assert.match(html, /SHEET v0\.4\.129/);
 });
 
 test('Promoted HUD panels retain standalone card styling without generic panel overlays', () => {

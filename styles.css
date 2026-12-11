@@ -2512,3 +2512,166 @@ body::after{z-index:-1;background:
   .dashboard[data-active-tab="trainerHud"] .hud-build-summary>.card-title,
   .dashboard[data-active-tab="trainerHud"] .derived-panel>.card-title{height:34px;font-size:18px}
 }
+
+/* v0.4.123 — apply the two named panel styles consistently across secondary tabs. */
+/* panelStyle1: Classes & Class Features outer shell. */
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel,
+.dashboard[data-active-tab="partyManagement"] .party-panel,
+.dashboard[data-active-tab="itemsGear"] .resources-panel{
+  background:linear-gradient(145deg,#172b38 0%,#101f2c 60%,#0c1924 100%);
+  border:1px solid #53616a;border-radius:8px;
+  box-shadow:inset 0 1px #ffffff0a,0 10px 26px #0003;
+  color:var(--text);padding:12px;overflow:hidden;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head,
+.dashboard[data-active-tab="partyManagement"] .party-panel .section-head,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-head{
+  border-bottom:1px solid #52616a;margin-bottom:12px;padding-bottom:9px;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head h2,
+.dashboard[data-active-tab="partyManagement"] .party-panel .section-head h2,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-head h2{
+  color:#eef2f3;font:700 23px/1.05 var(--display);letter-spacing:.35px;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head .eyebrow,
+.dashboard[data-active-tab="partyManagement"] .party-panel .section-head .eyebrow,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-head .eyebrow{color:#9eafb7}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-code,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-code{
+  color:#b6c4ca;border-color:#63727a;background:#202c33;
+}
+/* panelStyle2: the Trainer HUD Party Roster matches Combat Stats and Skill Matrix. */
+.dashboard[data-active-tab="trainerHud"] .party-panel{
+  background:#303c47;border:1px solid #5c6973;border-radius:9px;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;
+  display:block;gap:0;padding:0;overflow:hidden;
+}
+.dashboard[data-active-tab="trainerHud"] .party-panel>.section-head{
+  display:flex;align-items:center;min-height:36px;margin:0;padding:0 14px;
+  border:0;border-bottom:1px solid #5c6973;background:#46545f;
+}
+.dashboard[data-active-tab="trainerHud"] .party-panel>.section-head h2{
+  color:#f2f4f5;font:700 19px/1 'PTURobotoCondensed',var(--display);letter-spacing:.45px;
+}
+.dashboard[data-active-tab="trainerHud"] .party-panel>.section-head .eyebrow{display:none}
+.dashboard[data-active-tab="trainerHud"] .party-panel>.party-roster-intro{margin:9px 10px 8px}
+.dashboard[data-active-tab="trainerHud"] .party-panel>.party-slots{margin:0 10px 10px}
+/* Shared active-team header and completion marker. */
+.party-panel .party-roster-intro{gap:9px;min-height:46px}
+.party-panel .roster-emblem{
+  position:relative;width:36px;height:36px;flex:0 0 36px;
+  border:1px solid #d2ad78;border-radius:10px;
+  background:linear-gradient(145deg,#88704e,#4b5150 68%,#303b42);
+  color:#ffe0ae;font-size:19px;box-shadow:inset 0 1px #fff4,0 3px 8px #0005;
+}
+.party-panel .roster-emblem:before{content:"";position:absolute;inset:4px;border:1px solid #f4d8aa66;border-radius:6px;transform:rotate(45deg)}
+.party-panel .roster-emblem>span{position:relative;z-index:1;text-shadow:0 1px 4px #0008}
+.party-panel .roster-completion{
+  display:flex;align-items:baseline;gap:3px;margin-left:auto;padding:4px 9px;
+  border:1px solid #8a795f;border-radius:5px;background:#27343b;
+  color:#e7c28c;font:700 11px var(--mono);font-variant-numeric:tabular-nums;
+}
+.party-panel .roster-completion strong{color:#fff0d4;font:800 17px/1 var(--display)}
+.party-panel .roster-completion span{color:#d2b88e;font-size:10px}
+.party-panel .party-slot .slot-state{display:none!important}
+.dashboard[data-active-tab="partyManagement"] .party-panel .party-slots{margin:0}
+.dashboard[data-active-tab="partyManagement"] .party-panel .party-slot{border-color:#53616a}
+.dashboard[data-active-tab="partyManagement"] .party-panel .party-slot .pokemon-placeholder{border-color:#75838d;background:#303b43;color:#d9b27b}
+.dashboard[data-active-tab="partyManagement"] .party-panel>.note{border-left:2px solid #d5a45f;background:#202a31;color:#aebbc0}
+.dashboard[data-active-tab="itemsGear"] .resources-panel .resource-grid{margin:10px 0}
+.dashboard[data-active-tab="itemsGear"] .resources-panel .inventory-card{border-color:#53616a;background:linear-gradient(145deg,#303a3f 0%,#273239 48%,#222d34 100%);box-shadow:inset 1px 0 #ffffff0b,0 5px 13px #0003}
+.dashboard[data-active-tab="itemsGear"] .resources-panel .resource-card{border-color:#63727a;background:linear-gradient(105deg,#303a3f,#273239 65%,#222d34);box-shadow:inset 0 1px #ffffff0a,0 5px 13px #0003}
+
+
+
+/* v0.4.125 — preserve Classes & Class Features as the untouched panelStyle1 reference. */
+
+
+/* v0.4.126 — make the three secondary panels match the current Classes & Class Features shell exactly. */
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel,
+.dashboard[data-active-tab="partyManagement"] .party-panel,
+.dashboard[data-active-tab="itemsGear"] .resources-panel{
+  background:linear-gradient(180deg,#303c47 0%,#2d3944 100%) !important;
+  border:1px solid #5c6973 !important;
+  border-radius:9px !important;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12 !important;
+  color:#edf1f3;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head,
+.dashboard[data-active-tab="partyManagement"] .party-panel .section-head,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-head{
+  border-bottom:1px solid #64717b !important;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head h2,
+.dashboard[data-active-tab="partyManagement"] .party-panel .section-head h2,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-head h2{color:#f1f3f4 !important}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .eyebrow,
+.dashboard[data-active-tab="partyManagement"] .party-panel .eyebrow,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .eyebrow{color:#b2bec5 !important}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-code,
+.dashboard[data-active-tab="partyManagement"] .party-panel .section-code,
+.dashboard[data-active-tab="itemsGear"] .resources-panel .section-code{
+  color:#c2cbd0 !important;border-color:#64717b !important;background:#28343e !important;
+}
+
+
+/* v0.4.127 — Edge panel hierarchy: fixed acquisition control, emphasized capacity, balanced category flow. */
+.edges-panel .edge-slot-count{
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  min-height:25px;margin-left:9px;padding:4px 9px;
+  border:1px solid #c5a16e;border-radius:5px;
+  background:linear-gradient(145deg,#665238 0%,#493d30 58%,#343b3e 100%);
+  color:#ffe0ad;font:800 10px/1 var(--mono);letter-spacing:.8px;
+  text-shadow:0 1px 3px #0008;box-shadow:inset 0 1px #ffffff20,0 2px 6px #0004;
+}
+.edges-panel .edges-add-header{margin:12px 0 14px}
+.edges-panel .edges-add-header .edge-add-control{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:end;
+  margin:0;padding:11px 12px;border:1px solid #657680;border-radius:7px;
+  background:linear-gradient(110deg,#3b4851 0%,#303d46 58%,#293640 100%);
+  box-shadow:inset 0 1px #ffffff14,0 4px 10px #0003;
+}
+.edges-panel .edges-add-header .edge-add-control>label{grid-column:1/-1;color:#e0bd88;font:700 9px var(--mono);letter-spacing:1px}
+.edges-panel .edges-add-header .edge-add-control>input{min-height:39px;padding:9px 11px;border:1px solid #71818a;border-radius:4px;background:#172832;color:#f1e7d5;font:12px Inter,Arial,sans-serif}
+.edges-panel .edges-add-header .edge-add-control>.add-btn{min-height:39px;min-width:132px;margin:0;padding:9px 12px;border:1px solid #9a805e!important;border-radius:4px;background:linear-gradient(145deg,#5b4b38,#39454c)!important;color:#f5d6a5!important;font:700 9px var(--mono);letter-spacing:.65px}
+.edges-panel .edges-add-header .edge-add-control>.add-btn:hover{border-color:#e1bd87!important;background:linear-gradient(145deg,#725a3c,#45535b)!important}
+#edgesList{display:block;column-count:2;column-gap:13px;column-fill:balance;margin:0 0 12px}
+#edgesList>.edge-category-panel{display:inline-block;width:100%;margin:0 0 13px;vertical-align:top;break-inside:avoid;page-break-inside:avoid}
+#edgesList>.edge-category-skill{display:block;column-span:all;width:100%;margin-bottom:14px}
+#edgesList .skill-edge-chain-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+#edgesList .skill-edge-chain{min-width:0}
+#edgesList .skill-edge-chain-track{align-content:start}
+#edgesList .skill-edge-other .edge-category-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){#edgesList{column-count:1}#edgesList>.edge-category-skill{column-span:none}#edgesList .skill-edge-chain-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .edges-panel .edges-add-header .edge-add-control{grid-template-columns:1fr}
+  .edges-panel .edges-add-header .edge-add-control>label{grid-column:1}
+  .edges-panel .edges-add-header .edge-add-control>.add-btn{width:100%}
+  #edgesList .skill-edge-chain-list,#edgesList .skill-edge-other .edge-category-cards{grid-template-columns:1fr}
+}
+
+
+/* v0.4.128 — Skill Edges become a distinct, spacious lower-level section. */
+#edgesList{column-count:2;column-gap:15px;column-fill:balance}
+#edgesList>.edge-category-skill{margin-top:2px;margin-bottom:16px}
+#edgesList>.edge-category-skill>.edge-category-head{padding:15px 16px;gap:12px;background:linear-gradient(105deg,#64533b 0%,#3b4549 48%,#2c3941 100%);border-bottom-color:#b08b59}
+#edgesList>.edge-category-skill .edge-category-emblem{width:42px;height:42px;flex-basis:42px;font-size:23px;border-radius:11px}
+#edgesList>.edge-category-skill .edge-category-heading{gap:4px}
+#edgesList>.edge-category-skill .edge-category-heading strong{font-size:15px;letter-spacing:1.15px}
+#edgesList>.edge-category-skill .edge-category-heading small{font-size:9px;letter-spacing:.7px}
+#edgesList>.edge-category-skill .edge-category-count{padding:6px 9px;font-size:9px;background:#1e2b33;border-color:#a88b62}
+#edgesList>.edge-category-skill>.edge-category-cards{display:block;padding:20px 21px 22px;background:linear-gradient(145deg,#29363e,#222f37 70%,#202c34)}
+#edgesList .skill-edge-chain-list{gap:14px;align-items:stretch}
+#edgesList .skill-edge-chain{border:1px solid #81745e;border-radius:9px;background:linear-gradient(145deg,#3b474f,#303c44 62%,#29353d);box-shadow:inset 0 1px #ffffff16,0 5px 12px #0004}
+#edgesList .skill-edge-chain>header{min-height:43px;padding:9px 11px;background:linear-gradient(100deg,#64543d 0%,#3e494d 58%,#344149 100%);border-bottom-color:#8e795b}
+#edgesList .skill-edge-chain-icon{width:27px;height:27px;border-radius:7px;font-size:17px}
+#edgesList .skill-edge-chain>header strong{font-size:12px;letter-spacing:1px}
+#edgesList .skill-edge-chain>header small{font-size:8px;color:#e0c18f}
+#edgesList .skill-edge-chain-track{gap:9px;padding:10px}
+#edgesList .skill-edge-chain-step{grid-template-columns:20px minmax(0,1fr);gap:8px}
+#edgesList .skill-edge-chain-stepno{width:20px;height:20px;font-size:9px;margin-top:3px}
+#edgesList .skill-edge-chain-step>.entry-card{border-radius:8px!important}
+#edgesList .skill-edge-other{margin-top:13px;padding-top:11px;border-top:1px solid #7c7769}
+#edgesList .skill-edge-subhead{padding:0 2px 9px;color:#e3c28e;letter-spacing:1px}
+@media(max-width:900px){#edgesList>.edge-category-skill{column-span:none}#edgesList .skill-edge-chain-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#edgesList>.edge-category-skill>.edge-category-cards{padding:13px 12px 15px}#edgesList .skill-edge-chain-list{grid-template-columns:1fr;gap:12px}}

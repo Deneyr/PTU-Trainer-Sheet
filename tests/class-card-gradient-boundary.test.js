@@ -12,5 +12,5 @@ test('class-card decoration is confined to the header and cannot overlap descrip
   assert.match(css, /\.classes-build-panel\s+\.class-entry-header:before\s*\{[\s\S]*?width:3px\s*!important/);
   assert.match(css, /\.classes-build-panel\s+\.class-entry-header:after\s*\{display:none\s*!important\}/);
   assert.match(css, /\.classes-build-panel\s+\.class-card-description\s*\{[\s\S]*?color:/);
-  assert.match(html, /SHEET v0\.4\.122/);
+  assert.match(html, /SHEET v0\.4\.129/);
 });
