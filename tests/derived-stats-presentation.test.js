@@ -16,13 +16,27 @@ test('Derived Stats uses consistent labeled metric groups', () => {
   assert.match(css, /border-left:2px solid #d99a5c/);
 });
 
+test('Capabilities shows the computed Trainer Power value', () => {
+  assert.match(app, /capabilityPower'\)\.textContent=String\(power\)/);
+  assert.match(app, /const power=4\+\(ath>=3\?1:0\)\+\(com>=4\?1:0\)/);
+  assert.match(css, /\.capability-metric\{[\s\S]*grid-template-columns:minmax\(0,1fr\) max-content/);
+});
+
+test('Narrow Derived Stats cards keep category labels beside full-height metrics', () => {
+  assert.match(css, /@container \(max-width: 360px\)[\s\S]*?grid-template-columns:minmax\(46px,\.7fr\) minmax\(0,1fr\)/);
+  assert.match(css, /@container \(max-width: 276px\)[\s\S]*?\.derived-panel,[\s\S]*?\.capabilities-panel\{grid-column:1\/-1\}/);
+  assert.match(css, /\.identity-stack\{\s*display:grid;grid-template-columns:minmax\(0,2fr\) minmax\(0,1fr\)/);
+  assert.match(css, /derived-group-title\{[\s\S]*font-size:12px/);
+  assert.match(css, /derived-metric span\{[\s\S]*font-size:12px;line-height:1\.15/);
+});
+
 test('Combat Stats height is content-driven and top-aligned independently', () => {
   assert.match(css, /\.dashboard\[data-active-tab="trainerHud"\] \.combat-card\{align-self:start;height:max-content;min-height:0\}/);
 });
 
 
 test('HUD panel headings share Derived Stats typography and Active Features shares Combat Stats card styling', () => {
-  for (const selector of ['.combat-card>.card-title', '.skill-matrix-card>.card-title', '.hud-build-summary>.card-title', '.derived-panel>.card-title']) {
+  for (const selector of ['.combat-card>.card-title', '.skill-matrix-card>.card-title', '.hud-build-summary>.card-title', '.derived-panel>.card-title', '.capabilities-panel>.card-title']) {
     assert.ok(css.includes(selector), `Missing shared heading selector: ${selector}`);
   }
   assert.match(css, /\.hud-build-summary\{\s*padding:0;background:#303c47;border:1px solid #5c6973;border-radius:9px/);

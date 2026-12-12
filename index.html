@@ -31,6 +31,7 @@
     </nav>
 
     <div class="dashboard" id="dashboard" data-active-tab="trainerHud">
+      <div class="skills-identity-column">
       <div class="identity-stack">
       <section class="panel identity-panel" id="trainerHud" data-tab-panel="trainerHud trainerClasses skillsAndEdges partyManagement itemsGear">
         <div class="trainer-portrait">
@@ -68,6 +69,20 @@
           <div class="card-title">DERIVED STATS</div>
           <div class="derived-list" id="derivedGrid"></div>
       </section>
+      <section class="panel derived-card-panel capabilities-panel" data-tab-panel="trainerHud" aria-label="Trainer Capabilities">
+        <div class="card-title">CAPABILITIES</div>
+        <div class="capabilities-content">
+          <div class="capability-metric" title="Base 4; +1 at Adept Athletics and +1 at Expert Combat."><span>Power</span><b id="capabilityPower">4</b></div>
+        </div>
+      </section>
+      </div>
+
+      <div class="skill-matrix-stack">
+        <section class="panel skills-panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">
+          <div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div><div id="skillCreationValidation" class="skill-creation-validation" aria-live="polite"></div>
+        </section>
+        <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">ACTIVE FEATURES & EDGES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div></section>
+      </div>
       </div>
 
       <section class="panel attributes-panel combat-card" data-tab-panel="trainerHud">
@@ -88,10 +103,6 @@
       </section>
 
       <aside class="right-column" id="skillsAndEdges">
-        <section class="panel skills-panel skill-matrix-card" data-tab-panel="trainerHud">
-          <div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div><div id="skillCreationValidation" class="skill-creation-validation" aria-live="polite"></div>
-        </section>
-        <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">ACTIVE FEATURES & EDGES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div></section>
         <section class="panel active-features-panel classes-build-panel" id="trainerClasses" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / CLASS PATH</div><h2>Classes & Class Features</h2></div><span class="section-code">CLASS CATALOGUE</span></div><div id="classTabs" class="class-tabs" aria-label="Class navigation"></div><div class="class-list-wrap"><div id="classesList" class="compact-list" role="tabpanel" aria-live="polite"></div></div><div id="classesValidation" class="validation"></div></section>
         <section class="panel general-features-panel" id="generalFeatures" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / GENERAL OPTIONS</div><h2>General Features <span class="feature-slot-count" id="featureSlotCount">4 + 1 TRAINING</span></h2></div><span class="section-code">GENERAL FEATURE CATALOGUE</span></div><div id="featuresValidation" class="group-validation validation" aria-live="polite"></div><div id="featuresAddControl" class="features-add-header"></div><div class="feature-list-wrap"><div id="featuresList" class="compact-list"></div></div><small class="catalog-count">General, Training & Orders · Core 1.05</small></section>
         <section class="panel edges-panel" data-tab-panel="skillsAndEdges"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD</div><h2>Edges <span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE</span></h2></div><span class="section-code">GENERAL & SKILL EDGES</span></div><div id="edgesValidation" class="group-validation validation" aria-live="polite"></div><div id="edgesAddControl" class="edges-add-header"></div><div id="edgesList" class="compact-list"></div><small class="catalog-count">Core 1.05 · progression slots</small></section>

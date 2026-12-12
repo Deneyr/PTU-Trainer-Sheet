@@ -30,3 +30,11 @@ test('v0.4.113 Skill rank labels remain readable after the class-card correction
   assert.match(css, /\.classes-build-panel \.class-entry-header:after\{display:none !important\}/);
   assert.match(html, /SHEET v0\.4\.133/);
 });
+
+test('narrow topbar content wraps without overlapping the section navigation', () => {
+  assert.match(css, /@media\(max-width:800px\)\{\s*\.topbar\{\s*height:auto;min-height:0;flex-direction:column;align-items:stretch/);
+  assert.match(css, /\.brand-title\{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1\.1\}/);
+  assert.match(css, /\.top-actions\{width:100%;min-width:0;flex-wrap:wrap;gap:5px\}/);
+  assert.match(css, /\.top-actions \.version\{flex:0 0 100%;width:100%;margin:2px 0 0;white-space:normal\}/);
+  assert.match(html, /<header class="topbar">[\s\S]*?<\/header>\s*<main class="shell">\s*<nav class="system-nav"/);
+});

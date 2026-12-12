@@ -1713,43 +1713,43 @@ body{background:#202d37}
 
 
 /* v0.4.56 — discrete skill-rank compartments in the Trainer HUD */
-.dashboard[data-active-tab="trainerHud"] .skill-row{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row{
   display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto 7px;
   align-items:center;column-gap:7px;row-gap:5px;min-height:39px;padding:5px 7px;
   background:#3c4a55!important;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-meter{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-meter{
   grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
   gap:3px;height:7px;min-width:0;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment{
   display:block;min-width:0;height:7px;border:1px solid #71808a;border-radius:1px;
   background:#26333d;box-shadow:inset 0 1px 1px #0004;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment.is-filled{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment.is-filled{
   background:var(--skill-tint);border-color:#a6aeb2;
   box-shadow:inset 0 0 0 1px #ffffff12,0 0 4px #0003;
 }
 @media(max-width:620px){
-  .dashboard[data-active-tab="trainerHud"] .skill-row{min-height:40px;row-gap:5px}
-  .dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-meter{gap:2px}
+  :is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row{min-height:40px;row-gap:5px}
+  :is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-meter{gap:2px}
 }
 
 /* v0.4.57 — shared Skill iconography and premium Skill Edge cards */
-.dashboard[data-active-tab="trainerHud"] .skill-row{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row{
   grid-template-columns:18px minmax(0,1fr) auto auto;grid-template-rows:auto 7px;
   column-gap:6px;row-gap:5px;padding:5px 7px;min-height:42px;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-icon{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-icon{
   grid-column:1;grid-row:1;display:grid;place-items:center;width:17px;height:17px;
   border-radius:5px;background:linear-gradient(145deg,#59636b,#35414b);
   border:1px solid #87919a;color:#f1c18b;font-size:11px;line-height:1;
   filter:drop-shadow(0 1px 2px #0008);
 }
-.dashboard[data-active-tab="trainerHud"] .skill-name{grid-column:2;grid-row:1;text-align:left;font-size:10px;}
-.dashboard[data-active-tab="trainerHud"] .skill-dice{grid-column:3;grid-row:1;color:#f0c18c;font:700 8px var(--mono);white-space:nowrap;}
-.dashboard[data-active-tab="trainerHud"] .skill-row select{grid-column:4;grid-row:1;max-width:70px;}
-.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-meter{grid-column:1/-1;grid-row:2;}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-name{grid-column:2;grid-row:1;text-align:left;font-size:10px;}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-dice{grid-column:3;grid-row:1;color:#f0c18c;font:700 8px var(--mono);white-space:nowrap;}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row select{grid-column:4;grid-row:1;max-width:70px;}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-meter{grid-column:1/-1;grid-row:2;}
 .edges-panel .skill-edge-entry{
   position:relative;margin:7px 0;padding:0;overflow:hidden;border:1px solid #82785f;border-radius:8px;
   background:linear-gradient(145deg,#3b4852 0%,#303c46 58%,#28343e 100%);
@@ -1904,40 +1904,40 @@ body{background:#202d37}
 .skill-edge-invalid{margin-top:7px;padding:6px 8px;border-left:2px solid #d56f65;background:#542f31;color:#ffd2c9;font:9px/1.4 Inter,Arial,sans-serif}
 .skill-edge-entry.is-invalid{border-color:#c56d64!important;box-shadow:0 0 0 1px #c56d6433,inset 0 1px #ffffff12}
 .skill-edge-bonus-label{display:inline-block;margin-left:5px;color:#e9bd73;font:700 7px var(--mono);letter-spacing:.45px;vertical-align:middle}
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment.is-edge-boosted{background:linear-gradient(180deg,#f2d18a,#bb8247);border-color:#f0c77e;box-shadow:inset 0 0 0 1px #fff3,0 0 6px #dca85a88}
-.dashboard[data-active-tab="trainerHud"] .skill-row.has-edge-boost .skill-dice{color:#f0c77e;text-shadow:0 0 7px #dba85a55}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment.is-edge-boosted{background:linear-gradient(180deg,#f2d18a,#bb8247);border-color:#f0c77e;box-shadow:inset 0 0 0 1px #fff3,0 0 6px #dca85a88}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row.has-edge-boost .skill-dice{color:#f0c77e;text-shadow:0 0 7px #dba85a55}
 
 /* v0.4.63 — direct Skill rank selection through the segmented meter */
-.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-readout{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-readout{
   margin-left:auto;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   color:#aeb8bd;font:500 7px var(--mono);letter-spacing:.35px;text-transform:uppercase;
   opacity:.78;background:transparent;border:0;padding:0 2px;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-meter{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-meter{
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;height:9px;min-width:0;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment{
   appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;height:9px;
   margin:0;padding:0;border:1px solid #71808a;border-radius:2px;background:#26333d;
   box-shadow:inset 0 1px 1px #0005;cursor:pointer;transition:background .14s,border-color .14s,box-shadow .14s,transform .14s;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment.is-filled{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment.is-filled{
   background:var(--skill-tint);border-color:#a6aeb2;box-shadow:inset 0 0 0 1px #ffffff18,0 0 4px #0003;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment.is-edge-boosted{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment.is-edge-boosted{
   background:linear-gradient(180deg,#f2d18a,#bb8247);border-color:#f0c77e;
   box-shadow:inset 0 0 0 1px #fff3,0 0 6px #dca85a88;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment:hover{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment:hover{
   transform:translateY(-1px);border-color:#f3d49a;box-shadow:0 0 0 1px #f3d49a55,0 0 7px #e6b96b77;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-rank-segment:focus-visible{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-rank-segment:focus-visible{
   outline:2px solid #f3d49a;outline-offset:2px;z-index:1;
 }
 .edge-entry-row{grid-template-columns:minmax(0,1fr) 25px!important}
 .edge-entry-row .entry-remove{min-width:25px}
-.dashboard[data-active-tab="trainerHud"] .skill-row{flex-wrap:wrap}
-.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-meter{flex:0 0 100%;width:100%;order:5}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row{flex-wrap:wrap}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-meter{flex:0 0 100%;width:100%;order:5}
 
 /* v0.4.65 — catalogue-first Edge acquisition, per-Skill progression groups and visible check bonuses */
 .edge-add-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;align-items:end;margin:0 0 12px;padding:10px;border:1px solid #6f7b80;border-radius:9px;background:linear-gradient(145deg,#39464e,#2a363e);box-shadow:inset 0 1px #ffffff18,0 5px 12px #0003}
@@ -1960,7 +1960,7 @@ body{background:#202d37}
 .skill-edge-double-target{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .skill-edge-double-target label{display:grid;gap:5px;min-width:0}
 .skill-check-bonus{display:inline-flex;align-items:center;justify-content:center;min-width:22px;margin-left:6px;padding:2px 5px;border:1px solid #d5aa62;border-radius:4px;background:linear-gradient(180deg,#80623a,#51402b);color:#ffe0a2;font:800 8px var(--mono);letter-spacing:.2px;vertical-align:middle;box-shadow:0 0 7px #dca85a35}
-.dashboard[data-active-tab="trainerHud"] .skill-row.has-check-bonus .skill-name{color:#f2e5ce}
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row.has-check-bonus .skill-name{color:#f2e5ce}
 @media(max-width:620px){.edge-add-control{grid-template-columns:1fr}.edge-add-control>label{grid-column:1}.edge-add-control>.add-btn{width:100%}.skill-edge-double-target{grid-template-columns:1fr}}
 
 /* v0.4.67 — Edge acquisition footer and invalid General Feature states */
@@ -2304,7 +2304,7 @@ body::after{z-index:-1;background:
 
 
 /* v0.4.113 — clearer Skill rank labels and restrained class-card accent. */
-.dashboard[data-active-tab="trainerHud"] .skill-row .skill-rank-readout{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-row .skill-rank-readout{
   max-width:92px;overflow:visible;text-overflow:clip;
   color:#f0e5d4;font:600 11px/1.15 var(--mono);letter-spacing:.15px;
   opacity:1;padding:2px 4px;border-radius:3px;
@@ -2359,13 +2359,14 @@ body::after{z-index:-1;background:
   box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;
   display:block;gap:0;padding:0;overflow:hidden;
 }
-.dashboard[data-active-tab="trainerHud"] .skill-matrix-card{
+:is(.dashboard[data-active-tab="trainerHud"],.dashboard[data-active-tab="skillsAndEdges"]) .skill-matrix-card{
   background:#34424d;border:1px solid #68757e;border-radius:8px;
   box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;
   display:block;gap:0;padding:0;overflow:hidden;
 }
 .dashboard[data-active-tab="trainerHud"] .combat-card:before,
 .dashboard[data-active-tab="trainerHud"] .skill-matrix-card:before,
+.dashboard[data-active-tab="skillsAndEdges"] .skill-matrix-card:before,
 .dashboard[data-active-tab="trainerHud"] .derived-panel:before{display:none}
 @media(max-width:1250px){
   .dashboard[data-active-tab="trainerHud"] .identity-stack{grid-column:1;grid-row:1}
@@ -2494,6 +2495,7 @@ body::after{z-index:-1;background:
 .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{min-width:0;text-align:right}
 .dashboard[data-active-tab="trainerHud"] .combat-card>.card-title,
 .dashboard[data-active-tab="trainerHud"] .skill-matrix-card>.card-title,
+.dashboard[data-active-tab="skillsAndEdges"] .skill-matrix-card>.card-title,
 .dashboard[data-active-tab="trainerHud"] .hud-build-summary>.card-title,
 .dashboard[data-active-tab="trainerHud"] .derived-panel>.card-title{
   height:36px;padding:0 14px;font:700 19px/1 'PTURobotoCondensed',var(--display);
@@ -2509,6 +2511,7 @@ body::after{z-index:-1;background:
   .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{grid-template-columns:minmax(0,62px) 2.6em;column-gap:4px}
   .dashboard[data-active-tab="trainerHud"] .combat-card>.card-title,
   .dashboard[data-active-tab="trainerHud"] .skill-matrix-card>.card-title,
+  .dashboard[data-active-tab="skillsAndEdges"] .skill-matrix-card>.card-title,
   .dashboard[data-active-tab="trainerHud"] .hud-build-summary>.card-title,
   .dashboard[data-active-tab="trainerHud"] .derived-panel>.card-title{height:34px;font-size:18px}
 }
@@ -2780,3 +2783,107 @@ body::after{z-index:-1;background:
 .general-features-panel .section-head h2{display:flex;align-items:center;flex-wrap:wrap;gap:0}
 .general-features-panel>#featuresValidation:empty,.edges-panel>#edgesValidation:empty{display:none}
 .general-features-panel>#featuresValidation:not(:empty),.edges-panel>#edgesValidation:not(:empty){margin:7px 0 10px}
+
+/* Keep the derived readouts side by side while letting each card reflow to its own width. */
+.dashboard[data-active-tab="trainerHud"] .identity-stack{
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;container-type:inline-size;
+}
+.dashboard[data-active-tab="trainerHud"] .identity-panel{grid-column:1/-1}
+.dashboard[data-active-tab="trainerHud"] .derived-panel,
+.dashboard[data-active-tab="trainerHud"] .capabilities-panel{
+  grid-column:auto;grid-row:auto;width:100%;min-width:0;margin:0;align-self:start;
+  padding:0;background:#34424d;border:1px solid #68757e;border-radius:8px;
+  box-shadow:0 3px 8px #1118204d,inset 0 1px #ffffff12;overflow:hidden;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel>.card-title,
+.dashboard[data-active-tab="trainerHud"] .capabilities-panel>.card-title{
+  height:36px;padding:0 10px;font:700 17px/1 'PTURobotoCondensed',var(--display);
+  letter-spacing:.35px;background:#46545f;color:#f2f4f5;
+}
+.dashboard[data-active-tab="trainerHud"] .capabilities-panel>.card-title{
+  justify-content:center;padding:0 5px;font-size:clamp(12px,5cqi,17px);letter-spacing:.25px;
+}
+.dashboard[data-active-tab="trainerHud"] .derived-panel{container-type:inline-size}
+.dashboard[data-active-tab="trainerHud"] .capabilities-content{padding:9px 10px 10px}
+.dashboard[data-active-tab="trainerHud"] .capability-metric{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;gap:6px;
+  padding:2px 0 7px;border-bottom:1px solid #53616b;
+}
+.dashboard[data-active-tab="trainerHud"] .capability-metric span{
+  color:#c0cbd2;font:500 12px/1.2 Inter,Arial,sans-serif;
+}
+.dashboard[data-active-tab="trainerHud"] .capability-metric b{
+  color:#fff;font:700 19px/1 var(--display);font-variant-numeric:tabular-nums;
+}
+.dashboard[data-active-tab="trainerHud"] .capabilities-content small{
+  display:block;margin-top:7px;color:#aab8c0;font:9px/1.4 var(--mono);
+}
+.dashboard[data-active-tab="trainerHud"] .capabilities-panel:before{display:none}
+@container (max-width: 360px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-list{padding:6px 9px}
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group{
+    display:grid;grid-template-columns:minmax(46px,.7fr) minmax(0,1fr);
+    align-items:stretch;gap:5px;padding:4px 0;
+  }
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-group-title{
+    align-self:stretch;justify-content:center;margin:0;padding:3px 4px;
+    text-align:center;font-size:12px;letter-spacing:.35px;overflow-wrap:anywhere;
+  }
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metrics{
+    grid-template-columns:minmax(0,1fr);gap:1px 0;align-content:center;
+  }
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric{
+    grid-template-columns:minmax(0,1fr) max-content;column-gap:4px;min-height:19px;
+  }
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric span{
+    white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.15;
+  }
+  .dashboard[data-active-tab="trainerHud"] .derived-panel .derived-metric b{
+    min-width:0;font-size:14px;
+  }
+}
+@media(max-width:380px){
+  .dashboard[data-active-tab="trainerHud"] .identity-stack{grid-template-columns:minmax(0,1fr)}
+  .dashboard[data-active-tab="trainerHud"] .identity-panel{grid-column:1}
+}
+@container (max-width: 276px){
+  .dashboard[data-active-tab="trainerHud"] .derived-panel,
+  .dashboard[data-active-tab="trainerHud"] .capabilities-panel{grid-column:1/-1}
+}
+
+.skills-identity-column{display:contents}
+.dashboard[data-active-tab="trainerHud"] .right-column{display:contents}
+.skill-matrix-stack{display:contents}
+.dashboard[data-active-tab="trainerHud"] .skill-matrix-stack{
+  grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:8px;
+  min-width:0;align-self:start;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .skills-identity-column{
+  grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:8px;
+  min-width:0;align-self:start;
+}
+.dashboard[data-active-tab="skillsAndEdges"] .identity-stack{display:block;min-width:0}
+.dashboard[data-active-tab="skillsAndEdges"] .skill-matrix-card{grid-column:auto;grid-row:auto}
+.dashboard[data-active-tab="skillsAndEdges"] .skills-grid,
+.dashboard[data-active-tab="skillsAndEdges"] .skill-category-items{grid-template-columns:minmax(0,1fr)}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel{grid-column:2;grid-row:1}
+@media(max-width:620px){
+  .dashboard[data-active-tab="skillsAndEdges"] .skills-identity-column{grid-column:1;grid-row:1}
+  .dashboard[data-active-tab="skillsAndEdges"] .edges-panel{grid-column:1;grid-row:2}
+}
+@media(max-width:900px){
+  .dashboard[data-active-tab="trainerHud"] .combat-card{grid-column:1/-1;grid-row:2}
+  .dashboard[data-active-tab="trainerHud"] .skill-matrix-stack{grid-column:1/-1;grid-row:3}
+}
+
+@media(max-width:800px){
+  .topbar{
+    height:auto;min-height:0;flex-direction:column;align-items:stretch;
+    justify-content:flex-start;gap:8px;padding:8px 12px;
+  }
+  .brand{width:100%;min-width:0;gap:9px}
+  .brand-title{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+  .pokeball-logo{flex:0 0 29px}
+  .top-actions{width:100%;min-width:0;flex-wrap:wrap;gap:5px}
+  .top-actions .version{flex:0 0 100%;width:100%;margin:2px 0 0;white-space:normal}
+}

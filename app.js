@@ -135,6 +135,7 @@ function renderDerived(){
  const physical=Math.min(6,Math.floor(s.Defense/5)),special=Math.min(6,Math.floor(s['Special Defense']/5)),speed=Math.min(6,Math.floor(s.Speed/5));
  const power=4+(ath>=3?1:0)+(com>=4?1:0),high=(ac>=4?1:0)+(ac>=6?1:0),long=fmt(ac/2),over=fmt(3+(ath+ac)/2),swim=fmt((3+(ath+ac)/2)/2),throwing=4+ath;
  $('derivedGrid').innerHTML=`<div class="derived-group"><div class="derived-group-title">EVASION</div><div class="derived-metrics"><div class="derived-metric"><span>Physical</span><b>+${physical}</b></div><div class="derived-metric"><span>Special</span><b>+${special}</b></div><div class="derived-metric"><span>Speed</span><b>+${speed}</b></div></div></div><div class="derived-group"><div class="derived-group-title">MOVEMENT</div><div class="derived-metrics"><div class="derived-metric"><span>Overland</span><b>${over}</b></div><div class="derived-metric"><span>Swim</span><b>${swim}</b></div><div class="derived-metric"><span>High Jump</span><b>${high}m</b></div><div class="derived-metric"><span>Long Jump</span><b>${long}m</b></div></div></div><div class="derived-group derived-range"><div class="derived-group-title">RANGE</div><div class="derived-metrics"><div class="derived-metric"><span>Throwing</span><b>${throwing}m</b></div></div></div>`;
+ $('capabilityPower').textContent=String(power);
  state.injuries=Math.max(0,Math.min(9,Math.floor(Number(state.injuries)||0)));
  $('injuryState').textContent=`${state.injuries} / 9`;
  const hpMax=effectiveMaxHP(); state.hp=Math.max(0,Math.min(Number.isFinite(+state.hp)?+state.hp:hpMax,hpMax));
