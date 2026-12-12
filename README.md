@@ -10,6 +10,7 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 - Class and Class Feature trees, General Features, Edges, prerequisites and validation.
 - Type Ace specializations with separate acquisition state.
 - Feature-granted Stat bonuses and saved choices where applicable.
+- Custom equipment cards with descriptions and selectable Combat Stat increases; drag cards onto equipment sockets to apply their bonuses.
 - Import/export of Trainer profiles as JSON.
 - Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.
 - Browser-local persistence. The application does not currently provide accounts or cloud synchronization.
@@ -109,6 +110,7 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── catalog.js / catalog.json    # PTU catalogue data
 ├── prerequisite-engine.js       # Prerequisite evaluation
 ├── skill-edge-engine.js         # Skill and Edge calculations
+├── equipment-engine.js         # Custom equipment normalization and Stat bonuses
 ├── index.html
 └── styles.css
 ```

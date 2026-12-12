@@ -26,7 +26,7 @@ const features=[
  {id:'druid-green-path',name:'Green Path',classId:'druid',className:'Druid',tags:['+Special']},
  {id:'druid-call',name:"Druid's Call",classId:'druid',className:'Druid',tags:['+Special']}
 ];
-const state={level:3,stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5},classes:[
+const state={level:3,stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5},equipmentCards:[],equipmentLoadout:{},classes:[
  {name:'Capture Specialist'},
  {name:'Aura Guardian',statChoice:'Special Attack'},
  {name:'Type Ace'},
@@ -43,7 +43,8 @@ const state={level:3,stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special
  {name:'Green Path',featureId:'druid-green-path',classId:'druid',className:'Druid'},
  {name:"Druid's Call",featureId:'druid-call',classId:'druid',className:'Druid'}
 ]};
-const ctx={STAT_NAMES,state,catalogFor:kind=>kind==='classes'?classes:features,listFeature:id=>features.find(x=>x.id===id),window:{PTU_CATALOG:{classFeatureTrees:{'capture-specialist':['capture-specialist-root'],'aura-guardian':['aura-guardian-root'],'type-ace':['type-ace-root'],'druid':['druid-root']}}},milestoneChoices:()=>[]};
+const equipmentBonuses=Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]));
+const ctx={STAT_NAMES,EQUIPMENT_SLOTS:[{id:'head'}],state,catalogFor:kind=>kind==='classes'?classes:features,listFeature:id=>features.find(x=>x.id===id),window:{PTU_CATALOG:{classFeatureTrees:{'capture-specialist':['capture-specialist-root'],'aura-guardian':['aura-guardian-root'],'type-ace':['type-ace-root'],'druid':['druid-root']}},PTUEquipmentEngine:{calculateBonuses:()=>equipmentBonuses}},milestoneChoices:()=>[]};
 const helpers=vm.runInNewContext(`${source}\n({statTagOptions,statTagBonuses,statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,allocatedStatPoints,statBudget,druidStatForOath})`,ctx);
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Any Stat'])),STAT_NAMES,'+Any Stat exposes all six Trainer Combat Stats');
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Attack or Special Attack'])),['Attack','Special Attack'],'alternative Stat tags expose only the two allowed Stats');
@@ -55,6 +56,9 @@ assert.strictEqual(bonuses.Attack,4,'A second +Any Stat acquisition and two Drui
 assert.strictEqual(bonuses.Defense,1,'Acquired Class Features contribute their own Stat tags');
 assert.strictEqual(bonuses['Special Defense'],0,'Unselected or absent bonuses do not add Stats');
 assert.strictEqual(helpers.effectiveStats().HP,11,'Effective Stats include Feature bonuses without mutating allocated Stats');
+equipmentBonuses.HP=2;
+assert.strictEqual(helpers.effectiveStats().HP,13,'Effective Stats add equipped gear separately from Feature bonuses');
+equipmentBonuses.HP=0;
 assert.strictEqual(state.stats.HP,10,'Feature bonus calculation leaves manually allocated Stats unchanged');
 assert.strictEqual(helpers.statBudget(),12,'Feature Stat tags do not inflate the Trainer progression allocation budget');
 state.stats.Attack=10;

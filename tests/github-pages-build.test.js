@@ -31,6 +31,7 @@ test('Pages build contains only runtime files and preserves relative asset paths
   for (const file of [
     'index.html', 'styles.css', 'app.js', 'catalog.js',
     'prerequisite-engine.js', 'skill-edge-engine.js', 'skill-creation-engine.js',
+    'equipment-engine.js',
     'assets/backgrounds/manifest.js',
     'assets/fonts/RobotoCondensed-Regular.ttf', '.nojekyll'
   ]) {
@@ -45,6 +46,7 @@ test('Pages build contains only runtime files and preserves relative asset paths
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /src="assets\/backgrounds\/manifest\.js"/);
   assert.match(html, /src="skill-creation-engine\.js"/);
+  assert.match(html, /src="equipment-engine\.js"/);
   const css = fs.readFileSync(path.join(output, 'styles.css'), 'utf8');
   assert.match(css, /url\('assets\/fonts\/RobotoCondensed-Regular\.ttf'\)/);
 });

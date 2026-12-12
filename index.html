@@ -149,7 +149,8 @@
           <div class="trainer-move-list" id="trainerMoveList"></div>
         </section>
         <section class="panel inventory-bag-panel" aria-labelledby="inventoryBagTitle">
-          <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button></div>
+          <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><div class="inventory-header-actions"><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button><button class="equipment-add-button inventory-create-gear" type="button" data-add-custom-equipment>＋ CREATE GEAR</button></div></div>
+          <div class="custom-equipment-list" id="customEquipmentList" aria-label="Custom equipment cards" aria-live="polite"></div>
           <div class="inventory-category-tabs" id="inventoryCategoryTabs" role="tablist" aria-label="Inventory categories"></div>
           <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div>
         </section>
@@ -174,6 +175,7 @@
   <script src="prerequisite-engine.js"></script>
   <script src="skill-edge-engine.js"></script>
   <script src="skill-creation-engine.js"></script>
+  <script src="equipment-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
