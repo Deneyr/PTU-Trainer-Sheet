@@ -2948,7 +2948,7 @@ body::after{z-index:-1;background:
 .trainer-move-card input::placeholder,
 .trainer-move-card textarea::placeholder,
 .inventory-item input::placeholder{color:#b4bec2;opacity:.8}
-.equipment-silhouette-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(23%,124px);aspect-ratio:761 / 2067}
+.equipment-silhouette-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(23%,124px);aspect-ratio:39 / 97}
 .equipment-silhouette{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 7px #d8ae7938);pointer-events:none}
 .equipment-sockets{position:absolute;inset:0;z-index:4}
 .equipment-socket{

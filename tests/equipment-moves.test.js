@@ -33,7 +33,7 @@ test('equipment silhouettes are bundled, selectable in edit mode, and persisted'
  assert.match(app,/state\.equipmentLayout\.silhouetteId=button\.dataset\.selectEquipmentSilhouette/);
  assert.match(app,/silhouetteChoices\.hidden=!equipmentLayoutEditing/);
  assert.match(app,/data-select-equipment-silhouette="\$\{item\.id\}"/);
- assert.match(css,/\.equipment-silhouette-wrap\{[^}]*aspect-ratio:761 \/ 2067/);
+ assert.match(css,/\.equipment-silhouette-wrap\{[^}]*aspect-ratio:39 \/ 97/);
 });
 
 test('equipment, trainer moves, and inventory entries are persisted with the Trainer profile',()=>{
