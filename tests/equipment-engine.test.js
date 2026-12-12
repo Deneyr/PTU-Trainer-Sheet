@@ -41,9 +41,9 @@ test('equipment cards normalize persisted data and retain only valid unique stat
 
 test('loadout keeps each equipment card in at most one socket and bonuses sum only when equipped', () => {
   const cards = engine.normalizeCards([
-    { id: 'helm', name: 'Trail Hood', bonuses: [{ stat: 'Speed', value: 1 }] },
-    { id: 'vest', name: 'Ranger Vest', bonuses: [{ stat: 'Defense', value: 2 }, { stat: 'HP', value: 4 }] }
-  ]);
+    { id: 'helm', name: 'Trail Hood', categoryId: 'head', bonuses: [{ stat: 'Speed', value: 1 }] },
+    { id: 'vest', name: 'Ranger Vest', categoryId: 'mainHand', bonuses: [{ stat: 'Defense', value: 2 }, { stat: 'HP', value: 4 }] }
+  ], slots, 'head');
   const loadout = engine.normalizeLoadout({
     head: 'helm',
     body: 'helm',
@@ -67,5 +67,33 @@ test('loadout keeps each equipment card in at most one socket and bonuses sum on
     'Special Attack': 0,
     'Special Defense': 0,
     Speed: 0
+  });
+});
+
+test('equipment card categories migrate safely and loadouts enforce matching sockets', () => {
+  const categoryIds = ['head', 'body', 'custom-socket'];
+  const cards = engine.normalizeCards([
+    { id: 'stored', name: 'Stored Hood', categoryId: 'head' },
+    { id: 'legacy', name: 'Legacy Vest' },
+    { id: 'unassigned', name: 'Loose Gear' },
+    { id: 'custom', name: 'Custom Gear', categoryId: 'custom-socket' }
+  ], categoryIds, 'body', { legacy: 'head' });
+
+  assert.deepEqual(Array.from(cards, card => [card.id, card.categoryId]), [
+    ['stored', 'head'],
+    ['legacy', 'head'],
+    ['unassigned', 'body'],
+    ['custom', 'custom-socket']
+  ]);
+  const loadout = engine.normalizeLoadout({
+    head: 'stored',
+    body: 'stored',
+    'custom-socket': 'custom'
+  }, cards, categoryIds);
+
+  assert.deepEqual({ ...loadout }, {
+    head: 'stored',
+    body: null,
+    'custom-socket': 'custom'
   });
 });

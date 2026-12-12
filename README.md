@@ -10,7 +10,9 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 - Class and Class Feature trees, General Features, Edges, prerequisites and validation.
 - Type Ace specializations with separate acquisition state.
 - Feature-granted Stat bonuses and saved choices where applicable.
-- Custom equipment cards with descriptions and selectable Combat Stat increases; drag cards onto equipment sockets to apply their bonuses.
+- Create and edit equipment in a separate editor, with a description, socket category and selectable Combat Stat increases.
+- Browse equipment cards grouped by the currently visible sockets, then drag a card onto its matching socket. Empty sockets show a drop hint; equipped cards can be removed with the red × button. Assigned bonuses apply to the Trainer's Stats.
+- Existing free-text equipment entries migrate into categorized cards when a profile is loaded. A socket cannot be hidden or removed while its category still contains cards.
 - Import/export of Trainer profiles as JSON.
 - Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.
 - Browser-local persistence. The application does not currently provide accounts or cloud synchronization.

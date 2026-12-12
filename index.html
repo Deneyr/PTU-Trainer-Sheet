@@ -121,7 +121,7 @@
       <section class="panel resources-panel" id="itemsGear" data-tab-panel="itemsGear"><div class="section-head"><div><div class="eyebrow">06 / EQUIPMENT DATABASE</div><h2>Items & Gear</h2></div><span class="section-code">SESSION RESOURCES</span></div><div class="resource-grid"><div class="resource-card"><span class="resource-icon">◉</span><div class="resource-copy"><span>MONEY / CAMPAIGN FUNDS</span><small>Current trainer cash</small></div><div class="resource-value money"><strong>$</strong><input id="money" type="number" min="0" value="5000"></div></div></div><div class="inventory"><label class="field inventory-card"><span><i>▤</i> INVENTORY / EQUIPMENT</span><small class="inventory-hint">GEAR · ITEMS · HELD EQUIPMENT</small><textarea id="inventory" rows="4" placeholder="Pokédex, Poké Balls, equipment..."></textarea></label><label class="field inventory-card moves-card"><span><i>✦</i> MOVES & ABILITIES</span><small class="inventory-hint">TRAINER TECHNIQUES · ABILITIES</small><textarea id="movesAbilities" rows="4" placeholder="Trainer Moves / Trainer Abilities"></textarea></label></div></section>
 
       <section class="panel equipment-slots-panel" id="equipmentMoves" data-tab-panel="equipmentMoves" aria-labelledby="equipmentTitle">
-        <div class="equipment-panel-head"><div><span class="eyebrow">PTU MANUAL SLOTS</span><h2 id="equipmentTitle">Equipped Gear & Sockets</h2></div><span class="equipment-count" id="equipmentSlotCount">0 / 6 EQUIPPED</span></div>
+        <div class="equipment-panel-head"><div><span class="eyebrow">EQUIPMENT SOCKETS</span><h2 id="equipmentTitle">Equipped Gear & Sockets</h2></div><span class="equipment-count" id="equipmentSlotCount">0 / 6 EQUIPPED</span></div>
         <div class="equipment-board">
           <svg class="equipment-connectors" id="equipmentConnectors" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
           <div class="equipment-slot-column" id="equipmentLeftSlots" aria-label="Head, main hand, and feet equipment"></div>
@@ -132,7 +132,7 @@
           <div class="equipment-slot-column" id="equipmentRightSlots" aria-label="Body, off-hand, and accessory equipment"></div>
         </div>
         <div class="equipment-panel-foot">
-          <span>MANUAL EQUIPMENT SLOTS</span><strong id="equipmentSlotSummary">0 / 6 EQUIPPED</strong><span id="equipmentCustomCount" hidden>0 CUSTOM</span>
+          <span>EQUIPMENT LOADOUT</span><strong id="equipmentSlotSummary">0 / 6 EQUIPPED</strong><span id="equipmentCustomCount" hidden>0 CUSTOM</span>
           <div class="equipment-editor-actions">
             <div class="equipment-silhouette-choices" id="equipmentSilhouetteChoices" role="group" aria-label="Choose trainer silhouette" hidden></div>
             <button class="equipment-add-button" id="restoreEquipmentSlots" type="button" data-restore-equipment-slots hidden>RESTORE SLOTS</button>
@@ -149,7 +149,7 @@
           <div class="trainer-move-list" id="trainerMoveList"></div>
         </section>
         <section class="panel inventory-bag-panel" aria-labelledby="inventoryBagTitle">
-          <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><div class="inventory-header-actions"><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button><button class="equipment-add-button inventory-create-gear" type="button" data-add-custom-equipment>＋ CREATE GEAR</button></div></div>
+          <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><div class="inventory-header-actions"><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button><button class="equipment-add-button inventory-create-gear" type="button" data-add-custom-equipment>＋ ADD EQUIPMENT</button></div></div>
           <div class="custom-equipment-list" id="customEquipmentList" aria-label="Custom equipment cards" aria-live="polite"></div>
           <div class="inventory-category-tabs" id="inventoryCategoryTabs" role="tablist" aria-label="Inventory categories"></div>
           <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div>
@@ -158,6 +158,23 @@
     </div>
     <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.133</span></div></footer>
   </main>
+  <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
+    <form id="equipmentCardForm" class="equipment-card-form">
+      <header class="equipment-card-form-head">
+        <div><span class="eyebrow">INVENTORY WORKSHOP</span><h2 id="equipmentCardDialogTitle">Create Equipment</h2></div>
+        <button class="equipment-card-form-close" type="button" data-close-equipment-editor aria-label="Close equipment editor">×</button>
+      </header>
+      <label class="equipment-editor-field"><span>NAME</span><input id="equipmentEditorName" type="text" maxlength="60" required autocomplete="off" placeholder="e.g. Reinforced Field Coat"></label>
+      <label class="equipment-editor-field"><span>DESCRIPTION</span><textarea id="equipmentEditorDescription" rows="3" maxlength="500" placeholder="Describe this equipment…"></textarea></label>
+      <label class="equipment-editor-field"><span>SOCKET CATEGORY</span><select id="equipmentEditorCategory" required></select><small id="equipmentEditorCategoryNote"></small></label>
+      <section class="equipment-editor-bonus-section" aria-labelledby="equipmentEditorBonusTitle">
+        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">COMBAT PROFILE</span><h3 id="equipmentEditorBonusTitle">Stat Increases</h3></div><button class="equipment-editor-add-bonus" type="button" data-add-editor-bonus>＋ ADD STAT</button></div>
+        <div id="equipmentEditorBonuses"></div>
+      </section>
+      <p class="equipment-editor-error" id="equipmentEditorError" role="alert" hidden></p>
+      <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-equipment-editor>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE EQUIPMENT</button></footer>
+    </form>
+  </dialog>
   <dialog id="wallpaperDialog" class="wallpaper-dialog" aria-labelledby="wallpaperTitle">
     <form method="dialog" class="wallpaper-dialog-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
     <div class="wallpaper-preview" id="wallpaperPreview"><span id="wallpaperPreviewEmpty">NO CUSTOM BACKGROUND</span></div>
