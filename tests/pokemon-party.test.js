@@ -59,6 +59,36 @@ test('storage grows by capacity-sized accessible tabs and shows only the selecte
  assert.match(css,/\.pokemon-storage-tabs\{display:flex/);
 });
 
+test('party and storage cards move by drag-and-drop, swapping occupied party slots',()=>{
+ assert.match(app,/draggable="true" data-drag-storage-pokemon="\$\{esc\(pokemon\.id\)\}"/);
+ assert.match(app,/draggable="true" data-drag-party-pokemon="\$\{esc\(pokemon\.id\)\}"/);
+ assert.match(app,/data-party-drop-slot="\$\{index\}"/);
+ assert.match(app,/pokemonStorageList'\)\.dataset\.storageDropBox=String\(selectedStorageBoxIndex\)/);
+ assert.match(app,/function movePokemonFromStorageToParty\(pokemonId,slotIndex\)/);
+ assert.match(app,/pokemonParty\.storage\[storageIndex\]=displacedPokemonId/);
+ assert.match(app,/pokemonParty\.activeParty\[slotIndex\]=pokemonId/);
+ assert.match(app,/function movePokemonFromPartyToStorage\(pokemonId,boxIndex\)/);
+ assert.match(app,/pokemonParty\.activeParty\.splice\(partyIndex,1\)/);
+ assert.match(app,/pokemonParty\.storage\.splice\(storageIndex,0,pokemonId\)/);
+ assert.match(app,/pokemonPartyView\.addEventListener\('dragstart'/);
+ assert.match(app,/pokemonPartyView\.addEventListener\('dragover'/);
+ assert.match(app,/pokemonPartyView\.addEventListener\('drop'/);
+ assert.match(css,/\.party-deck-slot\.is-pokemon-drop-target/);
+ assert.match(css,/\.pokemon-storage-list\.is-pokemon-drop-target/);
+});
+
+test('dragging onto another Pokémon in the party or storage swaps their positions',()=>{
+ assert.match(app,/data-storage-pokemon-slot="\$\{storageStart\+index\}"/);
+ assert.match(app,/function swapPokemonInParty\(pokemonId,slotIndex\)/);
+ assert.match(app,/pokemonParty\.activeParty\[sourceIndex\]=targetId;[\s\S]*pokemonParty\.activeParty\[slotIndex\]=pokemonId/);
+ assert.match(app,/function swapPokemonInStorage\(pokemonId,storageIndex\)/);
+ assert.match(app,/pokemonParty\.storage\[sourceIndex\]=targetId;[\s\S]*pokemonParty\.storage\[storageIndex\]=pokemonId/);
+ assert.match(app,/target\.closest\('\[data-storage-drop-box\]'\)/);
+ assert.match(app,/swapPokemonInStorage\(activePokemonDrag\.id,Number\(target\.dataset\.storagePokemonSlot\)\)/);
+ assert.match(app,/swapPokemonInParty\(activePokemonDrag\.id,Number\(target\.dataset\.partyDropSlot\)\)/);
+ assert.match(css,/\.pokemon-storage-entry\.is-pokemon-drop-target/);
+});
+
 test('party interactions are scoped to this tab and layout reflows for tablet and mobile widths',()=>{
  assert.match(app,/pokemonPartyView\.addEventListener\('click'/);
  assert.match(app,/const slots=Array\.from\(\{length:capacity\},\(_,index\)=>pokemonById\.get\(pokemonParty\.activeParty\[index\]\)\|\|null\)/);

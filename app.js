@@ -1455,13 +1455,14 @@ function renderPokemonStorage(){
   return `<button class="pokemon-storage-tab ${selected?'is-active':''}" type="button" role="tab" id="pokemonStorageTab-${index}" aria-selected="${selected}" aria-controls="pokemonStorageList" tabindex="${selected?'0':'-1'}" data-storage-box="${index}">${esc(label)}</button>`;
  }).join('');
  $('pokemonStorageList').setAttribute('aria-labelledby',`pokemonStorageTab-${selectedStorageBoxIndex}`);
+ $('pokemonStorageList').dataset.storageDropBox=String(selectedStorageBoxIndex);
  $('storageBoxName').textContent=boxLabel;
  $('storageSummary').textContent=`${boxPokemon.length} / ${pokemonStorageCapacity}`;
  $('storageCount').textContent=`${boxPokemon.length} / ${pokemonStorageCapacity} (${boxLabel})`;
- $('pokemonStorageList').innerHTML=boxPokemon.map(id=>{
+ $('pokemonStorageList').innerHTML=boxPokemon.map((id,index)=>{
   const pokemon=pokemonById.get(id);
   if(!pokemon)return '';
-  return `<button class="pokemon-storage-entry" type="button" data-select-party-pokemon="${esc(pokemon.id)}" aria-label="Inspect ${esc(pokemon.name)}, level ${pokemon.level}"><span class="storage-mon-mark" aria-hidden="true">${esc(pokemon.name.slice(0,1))}</span><strong>${esc(pokemon.name)}</strong><small>Lv.${esc(pokemon.level)}</small></button>`;
+  return `<button class="pokemon-storage-entry" type="button" draggable="true" data-drag-storage-pokemon="${esc(pokemon.id)}" data-storage-pokemon-slot="${storageStart+index}" data-select-party-pokemon="${esc(pokemon.id)}" aria-label="Drag ${esc(pokemon.name)} to the party, or click to inspect, level ${pokemon.level}"><span class="storage-mon-mark" aria-hidden="true">${esc(pokemon.name.slice(0,1))}</span><strong>${esc(pokemon.name)}</strong><small>Lv.${esc(pokemon.level)}</small></button>`;
  }).join('')||'<p class="pokemon-storage-empty">No Pokémon currently listed in this box.</p>';
 }
 function pokemonTypeTag(type){return `<span class="pokemon-type-tag type-${esc(type).toLowerCase()}">${esc(type)}</span>`;}
@@ -1488,6 +1489,62 @@ function addPartyPokemonFromStorage(){
  selectedPartyPokemonId=addedId;
  renderPokemonParty();
 }
+function pokemonStorageDropIndex(boxIndex){
+ if(!Number.isInteger(boxIndex)||boxIndex<0||boxIndex>=pokemonStorageBoxCount())return null;
+ const boxStart=boxIndex*pokemonStorageCapacity;
+ const boxLength=Math.max(0,Math.min(pokemonStorageCapacity,pokemonParty.storage.length-boxStart));
+ if(boxLength<pokemonStorageCapacity)return boxStart+boxLength;
+ return pokemonParty.storage.length;
+}
+function movePokemonFromStorageToParty(pokemonId,slotIndex){
+ const storageIndex=pokemonParty.storage.indexOf(pokemonId);
+ if(storageIndex<0||!Number.isInteger(slotIndex)||slotIndex<0||slotIndex>=pokemonParty.partyLimit)return false;
+ const displacedPokemonId=pokemonParty.activeParty[slotIndex];
+ if(displacedPokemonId){
+  pokemonParty.storage[storageIndex]=displacedPokemonId;
+  pokemonParty.activeParty[slotIndex]=pokemonId;
+ }else{
+  if(slotIndex!==pokemonParty.activeParty.length||pokemonParty.activeParty.length>=pokemonParty.partyLimit)return false;
+  pokemonParty.storage.splice(storageIndex,1);
+  pokemonParty.activeParty.push(pokemonId);
+ }
+ pokemonParty.capturedCount=pokemonParty.storage.length;
+ selectedPartyPokemonId=pokemonId;
+ renderPokemonParty();
+ return true;
+}
+function movePokemonFromPartyToStorage(pokemonId,boxIndex){
+ const partyIndex=pokemonParty.activeParty.indexOf(pokemonId);
+ const storageIndex=pokemonStorageDropIndex(boxIndex);
+ if(partyIndex<0||storageIndex===null)return false;
+ pokemonParty.activeParty.splice(partyIndex,1);
+ pokemonParty.storage.splice(storageIndex,0,pokemonId);
+ pokemonParty.capturedCount=pokemonParty.storage.length;
+ if(selectedPartyPokemonId===pokemonId&&pokemonParty.activeParty.length){
+  selectedPartyPokemonId=pokemonParty.activeParty[Math.min(partyIndex,pokemonParty.activeParty.length-1)];
+ }
+ selectedStorageBoxIndex=Math.min(Math.floor(storageIndex/pokemonStorageCapacity),pokemonStorageBoxCount()-1);
+ renderPokemonParty();
+ return true;
+}
+function swapPokemonInParty(pokemonId,slotIndex){
+ const sourceIndex=pokemonParty.activeParty.indexOf(pokemonId);
+ const targetId=pokemonParty.activeParty[slotIndex];
+ if(sourceIndex<0||!Number.isInteger(slotIndex)||slotIndex<0||slotIndex>=pokemonParty.activeParty.length||!targetId||targetId===pokemonId)return false;
+ pokemonParty.activeParty[sourceIndex]=targetId;
+ pokemonParty.activeParty[slotIndex]=pokemonId;
+ renderPokemonParty();
+ return true;
+}
+function swapPokemonInStorage(pokemonId,storageIndex){
+ const sourceIndex=pokemonParty.storage.indexOf(pokemonId);
+ const targetId=pokemonParty.storage[storageIndex];
+ if(sourceIndex<0||!Number.isInteger(storageIndex)||storageIndex<0||storageIndex>=pokemonParty.storage.length||!targetId||targetId===pokemonId)return false;
+ pokemonParty.storage[sourceIndex]=targetId;
+ pokemonParty.storage[storageIndex]=pokemonId;
+ renderPokemonParty();
+ return true;
+}
 function renderPokemonParty(){
  const selected=pokemonById.get(selectedPartyPokemonId)||pokemonById.get(pokemonParty.activeParty[0]);
  if(!selected)return;
@@ -1501,9 +1558,9 @@ function renderPokemonParty(){
  $('dossierPokemonName').textContent=selected.name;
  $('partyDeckSlots').innerHTML=Array.from({length:capacity},(_,index)=>{
   const pokemonId=active[index],pokemon=pokemonById.get(pokemonId);
-  if(!pokemon)return `<button class="party-deck-slot is-empty" type="button" data-add-from-storage aria-label="Add a Pokémon from storage to party slot ${index+1}" ${pokemonParty.storage.length?'':'disabled'}><span class="party-empty-plus">＋</span><span class="party-empty-copy">ADD FROM STORAGE</span></button>`;
+  if(!pokemon)return `<button class="party-deck-slot is-empty" type="button" data-party-drop-slot="${index}" data-add-from-storage aria-label="Drop a Pokémon from storage here, or click to add one to party slot ${index+1}"><span class="party-empty-plus">＋</span><span class="party-empty-copy">DROP FROM STORAGE</span></button>`;
   const name=pokemonDisplayName(pokemon);
-  return `<button class="party-deck-slot ${pokemon.id===selected.id?'is-selected':''}" type="button" data-select-party-pokemon="${esc(pokemon.id)}" aria-pressed="${pokemon.id===selected.id}" aria-label="Select ${esc(name)}, level ${pokemon.level}"><span class="party-slot-art" aria-hidden="true">${esc(name.slice(0,1))}</span><span class="party-slot-copy"><strong>${esc(name)}</strong><small>Lv. ${esc(pokemon.level)} · ${esc(pokemon.gender)} · ${esc(pokemon.nickname)}</small><small>HP: ${esc(pokemon.hp)}/${esc(pokemon.maxHp)} · Held: ${esc(pokemon.heldItem)}</small><span class="party-slot-tags">${pokemon.types.map(pokemonTypeTag).join('')}</span></span><span class="party-capture-mark" aria-hidden="true">●</span></button>`;
+  return `<button class="party-deck-slot ${pokemon.id===selected.id?'is-selected':''}" type="button" draggable="true" data-drag-party-pokemon="${esc(pokemon.id)}" data-party-drop-slot="${index}" data-select-party-pokemon="${esc(pokemon.id)}" aria-pressed="${pokemon.id===selected.id}" aria-label="Drag ${esc(name)} to storage, or click to select, level ${esc(pokemon.level)}"><span class="party-slot-art" aria-hidden="true">${esc(name.slice(0,1))}</span><span class="party-slot-copy"><strong>${esc(name)}</strong><small>Lv. ${esc(pokemon.level)} · ${esc(pokemon.gender)} · ${esc(pokemon.nickname)}</small><small>HP: ${esc(pokemon.hp)}/${esc(pokemon.maxHp)} · Held: ${esc(pokemon.heldItem)}</small><span class="party-slot-tags">${pokemon.types.map(pokemonTypeTag).join('')}</span></span><span class="party-capture-mark" aria-hidden="true">●</span></button>`;
  }).join('');
  const statNames=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
  const statValues=statNames.map(name=>Number(selected.stats?.[name])||0);
@@ -1528,6 +1585,44 @@ function selectPokemonStorageBox(index){
  selectedStorageBoxIndex=index;
  renderPokemonStorage();
  return true;
+}
+let activePokemonDrag=null;
+function pokemonDropTargetFor(element){
+ if(!(element instanceof Element))return null;
+ const target=element.closest('[data-party-drop-slot],[data-storage-pokemon-slot],[data-storage-drop-box],[data-storage-box]');
+ return activePokemonDrag?.source==='party'&&target?.hasAttribute('data-storage-pokemon-slot')
+  ?target.closest('[data-storage-drop-box]')
+  :target;
+}
+function canDropPokemon(target){
+ if(!activePokemonDrag||!target)return false;
+ if(activePokemonDrag.source==='storage'&&target.hasAttribute('data-storage-pokemon-slot')){
+  const sourceIndex=pokemonParty.storage.indexOf(activePokemonDrag.id);
+  const targetIndex=Number(target.dataset.storagePokemonSlot);
+  return sourceIndex>=0&&Number.isInteger(targetIndex)&&targetIndex>=0&&targetIndex<pokemonParty.storage.length&&sourceIndex!==targetIndex;
+ }
+ if(activePokemonDrag.source==='storage'&&target.hasAttribute('data-party-drop-slot')){
+  const slotIndex=Number(target.dataset.partyDropSlot);
+  return pokemonParty.storage.includes(activePokemonDrag.id)
+   &&Number.isInteger(slotIndex)
+   &&slotIndex>=0
+   &&slotIndex<pokemonParty.partyLimit
+   &&(slotIndex<pokemonParty.activeParty.length
+    ||slotIndex===pokemonParty.activeParty.length&&pokemonParty.activeParty.length<pokemonParty.partyLimit);
+ }
+ if(activePokemonDrag.source==='party'){
+ if(target.hasAttribute('data-party-drop-slot')){
+  const slotIndex=Number(target.dataset.partyDropSlot);
+  const sourceIndex=pokemonParty.activeParty.indexOf(activePokemonDrag.id);
+  return sourceIndex>=0&&Number.isInteger(slotIndex)&&slotIndex>=0&&slotIndex<pokemonParty.activeParty.length&&pokemonParty.activeParty[slotIndex]!==activePokemonDrag.id;
+ }
+  const boxIndex=Number(target.dataset.storageDropBox??target.dataset.storageBox);
+  return pokemonParty.activeParty.includes(activePokemonDrag.id)&&pokemonStorageDropIndex(boxIndex)!==null;
+ }
+ return false;
+}
+function clearPokemonDropTargets(){
+ pokemonPartyView.querySelectorAll('.is-pokemon-drop-target').forEach(target=>target.classList.remove('is-pokemon-drop-target'));
 }
 const hudPartyList=$('hudPartyList');
 hudPartyList.addEventListener('click',event=>{
@@ -1565,6 +1660,52 @@ pokemonPartyView.addEventListener('keydown',event=>{
  event.preventDefault();
  selectPokemonStorageBox(next);
  $(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();
+});
+pokemonPartyView.addEventListener('dragstart',event=>{
+ const source=event.target instanceof Element?event.target.closest('[data-drag-storage-pokemon],[data-drag-party-pokemon]'):null;
+ if(!source)return;
+ const isStorageSource=source.dataset.dragStoragePokemon!==undefined;
+ const pokemonId=isStorageSource?source.dataset.dragStoragePokemon:source.dataset.dragPartyPokemon;
+ if(!pokemonById.has(pokemonId)){event.preventDefault();return;}
+ activePokemonDrag={id:pokemonId,source:isStorageSource?'storage':'party'};
+ event.dataTransfer.effectAllowed='move';
+ event.dataTransfer.setData('text/plain',pokemonId);
+ source.classList.add('is-dragging');
+});
+pokemonPartyView.addEventListener('dragend',()=>{
+ activePokemonDrag=null;
+ pokemonPartyView.querySelectorAll('.is-dragging').forEach(source=>source.classList.remove('is-dragging'));
+ clearPokemonDropTargets();
+});
+pokemonPartyView.addEventListener('dragover',event=>{
+ const target=pokemonDropTargetFor(event.target);
+ const canDrop=canDropPokemon(target);
+ pokemonPartyView.querySelectorAll('.is-pokemon-drop-target').forEach(dropTarget=>{
+  if(dropTarget!==target)dropTarget.classList.remove('is-pokemon-drop-target');
+ });
+ if(!canDrop){target?.classList.remove('is-pokemon-drop-target');return;}
+ event.preventDefault();
+ event.dataTransfer.dropEffect='move';
+ target.classList.add('is-pokemon-drop-target');
+});
+pokemonPartyView.addEventListener('dragleave',event=>{
+ const target=pokemonDropTargetFor(event.target);
+ if(target&&!target.contains(event.relatedTarget))target.classList.remove('is-pokemon-drop-target');
+});
+pokemonPartyView.addEventListener('drop',event=>{
+ const target=pokemonDropTargetFor(event.target);
+ if(!canDropPokemon(target))return;
+ event.preventDefault();
+ if(activePokemonDrag.source==='storage'){
+  if(target.hasAttribute('data-storage-pokemon-slot'))swapPokemonInStorage(activePokemonDrag.id,Number(target.dataset.storagePokemonSlot));
+  else movePokemonFromStorageToParty(activePokemonDrag.id,Number(target.dataset.partyDropSlot));
+ }else if(target.hasAttribute('data-party-drop-slot')){
+  swapPokemonInParty(activePokemonDrag.id,Number(target.dataset.partyDropSlot));
+ }else{
+  const boxIndex=Number(target.dataset.storageDropBox??target.dataset.storageBox);
+  movePokemonFromPartyToStorage(activePokemonDrag.id,boxIndex);
+ }
+ clearPokemonDropTargets();
 });
 function activateTab(tab){
  const allowed=['trainerHud','equipmentMoves','partyManagement','trainerClasses','skillsAndEdges','itemsGear'];

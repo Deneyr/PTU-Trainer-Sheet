@@ -321,6 +321,10 @@ body{background:radial-gradient(ellipse at 50% -18%,#17414b 0,transparent 42%),#
 .party-deck-slot.is-empty{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:82px;border:1px dashed #77858e;background:#303b45;color:#bac5cb;text-align:center}
 .party-deck-slot.is-empty:hover:not(:disabled){color:#fff;border-color:#e9a365}
 .party-deck-slot.is-empty:disabled{opacity:.55;cursor:not-allowed}
+.party-deck-slot[draggable="true"],.pokemon-storage-entry[draggable="true"]{cursor:grab}
+.party-deck-slot[draggable="true"]:active,.pokemon-storage-entry[draggable="true"]:active{cursor:grabbing}
+.party-deck-slot.is-dragging,.pokemon-storage-entry.is-dragging{opacity:.45}
+.party-deck-slot.is-pokemon-drop-target{border-color:#8ce5dc;box-shadow:0 0 0 2px #8ce5dc66,0 0 14px #83e8df66}
 .party-empty-plus{font:500 27px/1 var(--display);color:#bac5cb}
 .party-empty-copy{font:8px var(--display);color:#bdc7cc}
 .pokemon-party-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:12px;min-width:0}
@@ -373,6 +377,9 @@ body{background:radial-gradient(ellipse at 50% -18%,#17414b 0,transparent 42%),#
 .pokemon-storage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px}
 .pokemon-storage-entry{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:4px;min-width:0;padding:4px;background:#3b4751;border:1px solid #68757e;border-radius:4px;text-align:left;text-transform:none;letter-spacing:0}
 .pokemon-storage-entry:hover{border-color:#e9a365;color:#fff}
+.pokemon-storage-list.is-pokemon-drop-target{background:#344a49;box-shadow:inset 0 0 0 2px #8ce5dc}
+.pokemon-storage-entry.is-pokemon-drop-target{border-color:#8ce5dc;background:#435a58;box-shadow:0 0 10px #83e8df66}
+.pokemon-storage-tab.is-pokemon-drop-target{border-color:#8ce5dc;background:#435a58;color:#fff;box-shadow:0 0 10px #83e8df66}
 .storage-mon-mark{display:grid;place-items:center;width:18px;height:18px;border:1px solid #89969d;border-radius:50%;background:linear-gradient(145deg,#465b5c,#303b45);color:#e1d8bd;font:700 10px var(--display)}
 .pokemon-storage-entry strong{overflow:hidden;color:#e8edef;font:600 10px var(--display);text-overflow:ellipsis;white-space:nowrap}
 .pokemon-storage-entry small{color:#c3ccd1;font:8px var(--display);white-space:nowrap}
