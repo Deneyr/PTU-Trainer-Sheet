@@ -6,10 +6,9 @@ const path = require('node:path');
 const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
 const dist = fs.readFileSync(path.join(__dirname, '..', 'dist', 'styles.css'), 'utf8');
 
-test('Edges, Party Roster, and Items & Gear share the exact panelStyle1 outer treatment', () => {
+test('Edges and Items & Gear retain the panelStyle1 outer treatment beside the new party workspace', () => {
   const selectors = [
     '.dashboard[data-active-tab="skillsAndEdges"] .edges-panel',
-    '.dashboard[data-active-tab="partyManagement"] .party-panel',
     '.dashboard[data-active-tab="itemsGear"] .resources-panel',
   ];
   for (const selector of selectors) assert.ok(css.includes(selector), `missing ${selector}`);
@@ -23,5 +22,6 @@ test('Edges, Party Roster, and Items & Gear share the exact panelStyle1 outer tr
     'color:#b2bec5 !important',
     'background:#28343e !important',
   ]) assert.ok(css.includes(declaration), `missing ${declaration}`);
+  assert.match(css, /\.pokemon-party-card\{min-width:0;overflow:hidden;background:#303c47;border:1px solid #5c6973;border-radius:9px/);
   assert.equal(dist, css, 'built stylesheet must match source stylesheet');
 });

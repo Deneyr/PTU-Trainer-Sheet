@@ -6,11 +6,12 @@ const html=fs.readFileSync('index.html','utf8');
 const app=fs.readFileSync('app.js','utf8');
 const css=fs.readFileSync('styles.css','utf8');
 
-test('Equipment & Moves is a separate tab and reuses the shared Trainer identity panel',()=>{
- assert.match(html,/href="#trainerHud"[\s\S]*href="#equipmentMoves"[\s\S]*href="#trainerClasses"/);
- assert.match(html,/id="trainerHud" data-tab-panel="trainerHud equipmentMoves trainerClasses skillsAndEdges partyManagement itemsGear"/);
+test('Equipment & Moves is followed by the independent Pokémon & Party tab',()=>{
+ assert.match(html,/href="#trainerHud"[\s\S]*href="#equipmentMoves"[\s\S]*href="#partyManagement"[\s\S]*href="#trainerClasses"/);
+ assert.match(html,/id="trainerHud" data-tab-panel="trainerHud equipmentMoves trainerClasses skillsAndEdges itemsGear"/);
+ assert.match(html,/id="partyManagement" data-tab-panel="partyManagement"/);
  assert.equal((html.match(/id="equipmentMoves"/g)||[]).length,1);
- assert.match(app,/const allowed=\['trainerHud','equipmentMoves','trainerClasses'/);
+ assert.match(app,/const allowed=\['trainerHud','equipmentMoves','partyManagement','trainerClasses'/);
 });
 
 test('equipment socket locations are centralized and all configured slots render',()=>{

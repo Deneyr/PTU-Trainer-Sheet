@@ -11,7 +11,7 @@ const styles=fs.readFileSync('styles.css','utf8');
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(app.includes(category==='Pokémon Training'?"'Pokémon Training':":`${category}:`),`No Edge panel metadata for ${category}`);
 const html=fs.readFileSync('index.html','utf8');
 for(const id of ['edgesList','partyManagement','itemsGear','inventory','movesAbilities','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
-assert(html.includes('party-roster-intro'));
+assert(html.includes('pokemon-party-view'));
 const generalPanel=html.match(/<section class=\"panel general-features-panel\"[\s\S]*?<\/section>/)?.[0]||'';
 assert(generalPanel.includes('id=\"featuresAddControl\"'), 'General Features owns a fixed catalogue acquisition control');
 assert(generalPanel.includes('id=\"featuresList\"'), 'General Features owns the category list');

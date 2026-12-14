@@ -25,16 +25,16 @@
     <nav class="system-nav" aria-label="Trainer profile sections">
       <a class="active" href="#trainerHud">[TRAINER]</a>
       <a href="#equipmentMoves">[EQUIPMENT & MOVES]</a>
+      <a href="#partyManagement">[POKÉMONS & PARTY]</a>
       <a href="#trainerClasses">[CLASSES & FEATURES]</a>
       <a href="#skillsAndEdges">[SKILLS & EDGES]</a>
-      <a href="#partyManagement">[POKÉMON PARTY]</a>
       <a href="#itemsGear">[INVENTORY]</a>
     </nav>
 
     <div class="dashboard" id="dashboard" data-active-tab="trainerHud">
       <div class="skills-identity-column">
       <div class="identity-stack">
-      <section class="panel identity-panel" id="trainerHud" data-tab-panel="trainerHud equipmentMoves trainerClasses skillsAndEdges partyManagement itemsGear">
+      <section class="panel identity-panel" id="trainerHud" data-tab-panel="trainerHud equipmentMoves trainerClasses skillsAndEdges itemsGear">
         <div class="trainer-portrait">
           <div class="avatar" id="avatarPreview"><div class="avatar-symbol">＋</div><span>SET TRAINER PORTRAIT</span></div>
           <label class="portrait-upload" title="Choose a Trainer portrait">EDIT PORTRAIT<input id="portraitInput" type="file" accept="image/*" hidden></label>
@@ -103,20 +103,19 @@
           <div class="allocation-footer"><span>ALLOCATED POINTS</span><strong id="allocatedPoints">0 / 10</strong><span id="allocationMessage">POINTS REMAINING: 10</span></div><div id="statMilestoneControls" class="stat-milestone-controls"></div><div id="statsValidation" class="validation" aria-live="polite"></div>
       </section>
 
+      <section class="panel party-panel hud-party-roster" id="hudPartyRoster" data-tab-panel="trainerHud" aria-label="Trainer party roster">
+        <div class="section-head">
+          <div><div class="eyebrow">TRAINER COMPANIONS</div><h2>Party Roster</h2></div>
+          <span class="roster-capacity"><strong id="hudPartyCount">3</strong> / 6</span>
+        </div>
+        <div class="hud-party-list" id="hudPartyList"></div>
+      </section>
+
       <aside class="right-column" id="skillsAndEdges">
         <section class="panel active-features-panel classes-build-panel" id="trainerClasses" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / CLASS PATH</div><h2>Classes & Class Features</h2></div><span class="section-code">CLASS CATALOGUE</span></div><div id="classTabs" class="class-tabs" aria-label="Class navigation"></div><div class="class-list-wrap"><div id="classesList" class="compact-list" role="tabpanel" aria-live="polite"></div></div><div id="classesValidation" class="validation"></div></section>
         <section class="panel general-features-panel" id="generalFeatures" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / GENERAL OPTIONS</div><h2>General Features <span class="feature-slot-count" id="featureSlotCount">4 + 1 TRAINING</span></h2></div><span class="section-code">GENERAL FEATURE CATALOGUE</span></div><div id="featuresValidation" class="group-validation validation" aria-live="polite"></div><div id="featuresAddControl" class="features-add-header"></div><div class="feature-list-wrap"><div id="featuresList" class="compact-list"></div></div><small class="catalog-count">General, Training & Orders · Core 1.05</small></section>
         <section class="panel edges-panel" data-tab-panel="skillsAndEdges"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD</div><h2>Edges <span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE</span></h2></div><span class="section-code">GENERAL & SKILL EDGES</span></div><div id="edgesValidation" class="group-validation validation" aria-live="polite"></div><div id="edgesAddControl" class="edges-add-header"></div><div id="edgesList" class="compact-list"></div><small class="catalog-count">Core 1.05 · progression slots</small></section>
       </aside>
-
-      <section class="panel party-panel" id="partyManagement" data-tab-panel="trainerHud partyManagement"><div class="section-head"><div><div class="eyebrow">TRAINER COMPANIONS</div><h2>Party Roster</h2></div></div><div class="party-roster-intro"><span class="roster-emblem" aria-hidden="true"><span>✦</span></span><strong>ACTIVE TEAM</strong><span class="roster-completion" aria-label="0 of 6 team slots filled"><strong>0</strong><span>/ 6</span></span></div><div class="party-slots">
-        <div class="party-slot"><span class="slot-number">1</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div></div>
-        <div class="party-slot"><span class="slot-number">2</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div></div>
-        <div class="party-slot"><span class="slot-number">3</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div></div>
-        <div class="party-slot"><span class="slot-number">4</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div></div>
-        <div class="party-slot"><span class="slot-number">5</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div></div>
-        <div class="party-slot"><span class="slot-number">6</span><div class="pokemon-placeholder">＋</div><div class="slot-copy"><strong>EMPTY SLOT</strong></div></div>
-      </div><p class="note">Pokémon management is not yet available.</p></section>
 
       <section class="panel resources-panel" id="itemsGear" data-tab-panel="itemsGear"><div class="section-head"><div><div class="eyebrow">06 / EQUIPMENT DATABASE</div><h2>Items & Gear</h2></div><span class="section-code">SESSION RESOURCES</span></div><div class="resource-grid"><div class="resource-card"><span class="resource-icon">◉</span><div class="resource-copy"><span>MONEY / CAMPAIGN FUNDS</span><small>Current trainer cash</small></div><div class="resource-value money"><strong>$</strong><input id="money" type="number" min="0" value="5000"></div></div></div><div class="inventory"><label class="field inventory-card"><span><i>▤</i> INVENTORY / EQUIPMENT</span><small class="inventory-hint">GEAR · ITEMS · HELD EQUIPMENT</small><textarea id="inventory" rows="4" placeholder="Pokédex, Poké Balls, equipment..."></textarea></label><label class="field inventory-card moves-card"><span><i>✦</i> MOVES & ABILITIES</span><small class="inventory-hint">TRAINER TECHNIQUES · ABILITIES</small><textarea id="movesAbilities" rows="4" placeholder="Trainer Moves / Trainer Abilities"></textarea></label></div></section>
 
@@ -155,6 +154,47 @@
           <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div>
         </section>
       </div>
+
+      <section class="pokemon-party-view" id="partyManagement" data-tab-panel="partyManagement" aria-label="Pokémons & Party">
+        <div class="pokemon-party-status">
+          <span>ACTIVE PARTY: <strong id="partyCount">3 / 6 POKÉMON</strong></span><i></i>
+          <span>CAPTURED STORAGE: <strong id="storageCount">6 / 30 (BOX 1: WILDS)</strong></span><i></i>
+          <span>SELECTED: <strong id="selectedPokemonName">CYNDAQUIL</strong></span>
+        </div>
+        <div class="pokemon-party-top">
+          <section class="pokemon-party-card party-deck" aria-labelledby="partyDeckTitle">
+            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(3 / 6)</span></h2>
+            <div class="party-deck-slots" id="partyDeckSlots"></div>
+          </section>
+          <section class="pokemon-party-card pokemon-storage" aria-labelledby="pokemonStorageTitle">
+            <h2 class="pokemon-card-title" id="pokemonStorageTitle">CAPTURED STORAGE (<span id="storageBoxName">BOX 1: WILDS</span> · <span id="storageSummary">6 / 30</span>)</h2>
+            <div class="pokemon-storage-tabs" id="pokemonStorageTabs" role="tablist" aria-label="Storage boxes"></div>
+            <div class="pokemon-storage-list" id="pokemonStorageList" role="tabpanel"></div>
+          </section>
+        </div>
+        <div class="pokemon-party-columns">
+          <section class="pokemon-party-card pokemon-dossier" aria-labelledby="pokemonDossierTitle">
+            <h2 class="pokemon-card-title" id="pokemonDossierTitle">SELECTED POKÉMON DOSSIER: <span id="dossierPokemonName">CYNDAQUIL</span></h2>
+            <div class="pokemon-dossier-body" id="pokemonDossier"></div>
+          </section>
+          <div class="pokemon-party-right">
+            <section class="pokemon-party-card pokemon-moves" aria-labelledby="pokemonMovesTitle">
+              <h2 class="pokemon-card-title" id="pokemonMovesTitle">ACTIVE MOVES & CAPABILITIES (PTU SYSTEM)</h2>
+              <div class="pokemon-move-grid" id="pokemonMoveGrid"></div>
+            </section>
+            <div class="pokemon-party-bottom">
+              <section class="pokemon-party-card pokemon-abilities" aria-labelledby="pokemonAbilitiesTitle">
+                <h2 class="pokemon-card-title" id="pokemonAbilitiesTitle">ABILITIES</h2>
+                <div class="pokemon-abilities-content" id="pokemonAbilitiesContent"></div>
+              </section>
+              <section class="pokemon-party-card pokemon-skills" aria-labelledby="pokemonSkillsTitle">
+                <h2 class="pokemon-card-title" id="pokemonSkillsTitle">INTRINSIC CAPABILITIES & SKILLS</h2>
+                <div class="pokemon-skills-content" id="pokemonSkillsContent"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
     <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.133</span></div></footer>
   </main>
@@ -193,6 +233,103 @@
   <script src="skill-edge-engine.js"></script>
   <script src="skill-creation-engine.js"></script>
   <script src="equipment-engine.js"></script>
+  <script type="application/json" id="pokemonPartyData">
+  {
+    "partyLimit": 6,
+    "storageCapacity": 30,
+    "capturedCount": 6,
+    "storageBox": "BOX 1: WILDS",
+    "activeParty": ["cyndaquil", "bellsprout", "geodude"],
+    "selectedPokemonId": "cyndaquil",
+    "pokemon": [
+      {
+        "id": "cyndaquil", "name": "CYNDAQUIL", "nickname": "Ignis", "species": "Fire Mouse Pokémon", "level": 14, "gender": "♂",
+        "types": ["FIRE"], "nature": "Brave (+ATK, -SPD)", "ability": "Blaze", "heldItem": "Charcoal",
+        "hp": 48, "maxHp": 48, "injuries": 0, "captureRate": 5,
+        "stats": {"HP": 48, "Attack": 14, "Defense": 9, "Special Attack": 12, "Special Defense": 10, "Speed": 11},
+        "capabilities": ["Overland Speed: 5", "Swim Speed: 2", "Power: 2", "High Jump: 1m", "Long Jump: 1m", "Size: Small (0.5m)", "Weight Class: 1 (7.9 kg)", "Evasion: Physical +1", "Special +1", "Speed +1"],
+        "intrinsicCapabilities": ["Fire Starter", "Heatsink", "Underdog", "Scent Tracker"],
+        "skills": ["Combat [Novice]", "Perception [Novice]", "Athletics [Novice]", "Stealth [Adept]"],
+        "moves": [
+          {"name": "TACKLE", "type": "Normal", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 4 (1d8+6)", "description": "Melee · Standard. Basic strike.", "icon": "◉"},
+          {"name": "QUICK ATTACK", "type": "Normal", "category": "Physical", "range": "EOT", "accuracy": "AC 2 · DB 4 (1d8+6)", "description": "Melee · Priority +1. Fast strike.", "icon": "⚔"},
+          {"name": "EMBER", "type": "Fire", "category": "Special", "range": "At-Will", "accuracy": "AC 2 · DB 4 (1d8+6)", "description": "Range 4 · Burn 18%. Small flames.", "icon": "♨"},
+          {"name": "FLAME WHEEL", "type": "Fire", "category": "Physical", "range": "Scene", "accuracy": "AC 2 · DB 6 (2d6+8)", "description": "Pass-Through · Burn 19%. Spin attack.", "icon": "◉"},
+          {"name": "SMOKESCREEN", "type": "Normal", "category": "Status", "range": "EOT", "accuracy": "AC 2 · Range 4, 1 Target.", "description": "Blinds area, -2 Accuracy.", "icon": "☷"}
+        ]
+      },
+      {
+        "id": "bellsprout", "name": "BELLSPROUT", "nickname": "Bellsprout", "species": "Flower Pokémon", "level": 10, "gender": "♀",
+        "types": ["GRASS", "POISON"], "nature": "Mild", "ability": "Chlorophyll", "heldItem": "Miracle Seed",
+        "hp": 36, "maxHp": 36, "injuries": 0, "captureRate": 4,
+        "stats": {"HP": 36, "Attack": 10, "Defense": 7, "Special Attack": 11, "Special Defense": 8, "Speed": 9},
+        "capabilities": ["Overland Speed: 3", "Swim Speed: 1", "Power: 1", "High Jump: 0m", "Long Jump: 1m", "Size: Small"],
+        "intrinsicCapabilities": ["Photosynthesis", "Vine Grip"],
+        "skills": ["Stealth [Novice]", "Perception [Novice]"],
+        "moves": [{"name": "VINE WHIP", "type": "Grass", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Melee · Pull 1.", "icon": "❧"}, {"name": "ACID", "type": "Poison", "category": "Special", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Range 4 · Special Defense down.", "icon": "◉"}]
+      },
+      {
+        "id": "geodude", "name": "GEODUDE", "nickname": "Pebble", "species": "Rock Pokémon", "level": 8, "gender": "♂",
+        "types": ["ROCK", "GROUND"], "nature": "Hardy", "ability": "Sturdy", "heldItem": "None",
+        "hp": 32, "maxHp": 32, "injuries": 0, "captureRate": 3,
+        "stats": {"HP": 32, "Attack": 11, "Defense": 12, "Special Attack": 6, "Special Defense": 7, "Speed": 5},
+        "capabilities": ["Overland Speed: 2", "Swim Speed: 0", "Power: 3", "High Jump: 0m", "Long Jump: 0m", "Size: Small"],
+        "intrinsicCapabilities": ["Rock Climber", "Sinker"],
+        "skills": ["Athletics [Novice]", "Combat [Novice]"],
+        "moves": [{"name": "ROCK THROW", "type": "Rock", "category": "Physical", "range": "At-Will", "accuracy": "AC 3 · DB 5", "description": "Range 6 · Rock hit.", "icon": "◆"}, {"name": "DEFENSE CURL", "type": "Normal", "category": "Status", "range": "EOT", "accuracy": "AC 2", "description": "Raises Defense.", "icon": "◉"}]
+      },
+      {
+        "id": "rattata", "name": "RATTATA", "nickname": "Dash", "species": "Mouse Pokémon", "level": 6, "gender": "♀",
+        "types": ["NORMAL"], "nature": "Hasty", "ability": "Run Away", "heldItem": "None",
+        "hp": 24, "maxHp": 24, "injuries": 0, "captureRate": 2,
+        "stats": {"HP": 24, "Attack": 8, "Defense": 6, "Special Attack": 5, "Special Defense": 6, "Speed": 10},
+        "capabilities": ["Overland Speed: 5", "Power: 1", "Size: Small"], "intrinsicCapabilities": ["Scent Tracker"], "skills": ["Athletics [Novice]"],
+        "moves": [{"name": "QUICK ATTACK", "type": "Normal", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 3", "description": "Priority +1.", "icon": "⚔"}]
+      },
+      {
+        "id": "zubat", "name": "ZUBAT", "nickname": "Echo", "species": "Bat Pokémon", "level": 5, "gender": "♂",
+        "types": ["POISON", "FLYING"], "nature": "Timid", "ability": "Inner Focus", "heldItem": "None",
+        "hp": 20, "maxHp": 20, "injuries": 0, "captureRate": 2,
+        "stats": {"HP": 20, "Attack": 6, "Defense": 5, "Special Attack": 6, "Special Defense": 5, "Speed": 9},
+        "capabilities": ["Overland Speed: 3", "Sky Speed: 4", "Power: 1"], "intrinsicCapabilities": ["Darkvision", "Stealth"], "skills": ["Perception [Novice]"],
+        "moves": [{"name": "BITE", "type": "Dark", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Melee · Flinch.", "icon": "◉"}]
+      },
+      {
+        "id": "caterpie", "name": "CATERPIE", "nickname": "Sprout", "species": "Worm Pokémon", "level": 4, "gender": "♀",
+        "types": ["BUG"], "nature": "Gentle", "ability": "Shield Dust", "heldItem": "None",
+        "hp": 18, "maxHp": 18, "injuries": 0, "captureRate": 2,
+        "stats": {"HP": 18, "Attack": 4, "Defense": 5, "Special Attack": 4, "Special Defense": 5, "Speed": 6},
+        "capabilities": ["Overland Speed: 2", "Power: 1", "Size: Small"], "intrinsicCapabilities": ["Threaded"], "skills": ["Stealth [Novice]"],
+        "moves": [{"name": "STRING SHOT", "type": "Bug", "category": "Status", "range": "At-Will", "accuracy": "AC 2 · Range 4", "description": "Lowers Speed.", "icon": "☷"}]
+      },
+      {
+        "id": "sandshrew", "name": "SANDSHREW", "nickname": "Dune", "species": "Mouse Pokémon", "level": 8, "gender": "♂",
+        "types": ["GROUND"], "nature": "Impish", "ability": "Sand Veil", "heldItem": "None",
+        "hp": 30, "maxHp": 30, "injuries": 0, "captureRate": 3,
+        "stats": {"HP": 30, "Attack": 10, "Defense": 11, "Special Attack": 5, "Special Defense": 7, "Speed": 6},
+        "capabilities": ["Overland Speed: 3", "Power: 2", "Size: Small"], "intrinsicCapabilities": ["Burrower"], "skills": ["Athletics [Novice]"],
+        "moves": [{"name": "SCRATCH", "type": "Normal", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 3", "description": "Melee strike.", "icon": "⚔"}]
+      },
+      {
+        "id": "spearow", "name": "SPEAROW", "nickname": "Kite", "species": "Tiny Bird Pokémon", "level": 7, "gender": "♀",
+        "types": ["NORMAL", "FLYING"], "nature": "Rash", "ability": "Keen Eye", "heldItem": "None",
+        "hp": 26, "maxHp": 26, "injuries": 0, "captureRate": 3,
+        "stats": {"HP": 26, "Attack": 9, "Defense": 6, "Special Attack": 7, "Special Defense": 6, "Speed": 9},
+        "capabilities": ["Overland Speed: 3", "Sky Speed: 4", "Power: 1"], "intrinsicCapabilities": ["Flight"], "skills": ["Perception [Novice]"],
+        "moves": [{"name": "PECK", "type": "Flying", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 3", "description": "Melee strike.", "icon": "➶"}]
+      },
+      {
+        "id": "poliwag", "name": "POLIWAG", "nickname": "Ripple", "species": "Tadpole Pokémon", "level": 9, "gender": "♂",
+        "types": ["WATER"], "nature": "Calm", "ability": "Water Absorb", "heldItem": "None",
+        "hp": 34, "maxHp": 34, "injuries": 0, "captureRate": 3,
+        "stats": {"HP": 34, "Attack": 7, "Defense": 7, "Special Attack": 8, "Special Defense": 8, "Speed": 10},
+        "capabilities": ["Overland Speed: 3", "Swim Speed: 5", "Power: 1"], "intrinsicCapabilities": ["Amphibious"], "skills": ["Athletics [Novice]"],
+        "moves": [{"name": "BUBBLE", "type": "Water", "category": "Special", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Range 4 · Speed down.", "icon": "≈"}]
+      }
+    ],
+    "storage": ["rattata", "zubat", "caterpie", "sandshrew", "spearow", "poliwag"]
+  }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
