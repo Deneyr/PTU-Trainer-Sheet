@@ -72,12 +72,18 @@ test('custom equipment can be created, assigned to sockets, and contributes stat
  assert.doesNotMatch(socketRenderer,/<small>/);
  assert.match(app,/categoryCards\.length/);
  assert.match(app,/data-drag-custom-equipment/);
+ assert.match(app,/data-custom-equipment-card="\$\{card\.id\}" data-drag-custom-equipment="\$\{card\.id\}" draggable="\$\{canEquip\}" tabindex="\$\{canEquip\?'0':'-1'\}"/);
+ assert.doesNotMatch(app,/button class="custom-equipment-drag"/);
+ assert.match(app,/customEquipmentList\.addEventListener\('pointerdown'/);
+ assert.match(app,/customEquipmentDragSource\?\.closest\('button,input,textarea,select,a,\[contenteditable="true"\]'\)/);
  assert.match(app,/equipmentBoard\.addEventListener\('drop'/);
  assert.match(app,/data-equipment-drop-slot/);
  assert.match(app,/item\.categoryId!==target\.dataset\.equipmentDropSlot/);
  assert.match(app,/Move or delete all \$\{categoryCards\.length\}/);
  assert.match(app,/stat-equipment-fill/);
  assert.match(css,/\.custom-equipment-card\{/);
+ assert.match(css,/\.custom-equipment-card\[draggable="true"\]\{cursor:grab\}/);
+ assert.doesNotMatch(css,/\.custom-equipment-drag/);
  assert.match(css,/\.custom-equipment-category\{/);
  assert.match(app,/custom-equipment-card\$\{equippedSlot\?' is-equipped':''\}/);
  assert.match(app,/NO STAT INCREASES/);

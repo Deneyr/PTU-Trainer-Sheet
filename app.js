@@ -1005,11 +1005,10 @@ function renderCustomEquipmentCard(card,categories){
  const bonusContent=card.bonuses.length
   ?`<div class="custom-equipment-bonuses">${card.bonuses.map(bonus=>`<span>+${bonus.value} ${esc(bonus.stat)}</span>`).join('')}</div>`
   :'<span class="custom-equipment-no-bonuses">NO STAT INCREASES</span>';
- return `<article class="custom-equipment-card${equippedSlot?' is-equipped':''}" data-custom-equipment-card="${card.id}">
+ return `<article class="custom-equipment-card${equippedSlot?' is-equipped':''}" data-custom-equipment-card="${card.id}" data-drag-custom-equipment="${card.id}" draggable="${canEquip}" tabindex="${canEquip?'0':'-1'}" aria-label="Drag ${esc(card.name||'equipment')} onto its ${esc(category?.label||'equipment')} socket">
   <header class="custom-equipment-card-head">
    <span class="custom-equipment-emblem" aria-hidden="true">✦</span>
    <h4>${esc(card.name||'Unnamed equipment')}</h4>
-   <button class="custom-equipment-drag" type="button" draggable="${canEquip}" data-drag-custom-equipment="${card.id}" aria-label="Drag ${esc(card.name||'equipment')} onto its ${esc(category?.label||'equipment')} socket" ${canEquip?'':'disabled'}>⠿</button>
    <button class="inventory-remove" type="button" data-remove-custom-equipment="${card.id}" aria-label="Delete ${esc(card.name||'equipment')}">×</button>
   </header>
   ${card.description?`<p class="custom-equipment-description">${esc(card.description)}</p>`:''}
@@ -1123,18 +1122,27 @@ window.addEventListener('resize',()=>{
 });
 const customEquipmentList=$('customEquipmentList');
 let activeCustomEquipmentDragId=null;
+let customEquipmentDragSource=null;
+customEquipmentList.addEventListener('pointerdown',event=>{
+ customEquipmentDragSource=event.target instanceof Element?event.target:null;
+});
+customEquipmentList.addEventListener('pointerup',()=>{customEquipmentDragSource=null;});
+customEquipmentList.addEventListener('pointercancel',()=>{customEquipmentDragSource=null;});
 customEquipmentList.addEventListener('dragstart',event=>{
- const handle=event.target.closest('[data-drag-custom-equipment]');
- if(!handle)return;
- const item=getCustomEquipment(handle.dataset.dragCustomEquipment);
+ const card=event.target.closest('[data-drag-custom-equipment]');
+ const startedOnControl=customEquipmentDragSource?.closest('button,input,textarea,select,a,[contenteditable="true"]');
+ customEquipmentDragSource=null;
+ if(!card||startedOnControl){event.preventDefault();return;}
+ const item=getCustomEquipment(card.dataset.dragCustomEquipment);
  if(!item?.name.trim()){event.preventDefault();return;}
  activeCustomEquipmentDragId=item.id;
  event.dataTransfer.effectAllowed='move';
  event.dataTransfer.setData('text/plain',item.id);
- handle.closest('.custom-equipment-card')?.classList.add('is-dragging');
+ card.classList.add('is-dragging');
 });
 customEquipmentList.addEventListener('dragend',()=>{
  activeCustomEquipmentDragId=null;
+ customEquipmentDragSource=null;
  customEquipmentList.querySelectorAll('.is-dragging').forEach(card=>card.classList.remove('is-dragging'));
  equipmentBoard.querySelectorAll('.is-drop-target').forEach(card=>card.classList.remove('is-drop-target'));
 });
