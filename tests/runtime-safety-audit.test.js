@@ -52,9 +52,6 @@ for (const feature of catalog.features) {
   for (const field of ['tags', 'skills', 'choiceOptions']) {
     if (feature[field] !== undefined) assert.ok(Array.isArray(feature[field]), `${feature.id}.${field} is an array when present`);
   }
-  for (const field of ['rankPrerequisites', 'prerequisiteLogic']) {
-    if (feature[field] !== undefined) assert.ok(feature[field] && typeof feature[field] === 'object' && !Array.isArray(feature[field]), `${feature.id}.${field} is an object when present`);
-  }
 }
 for (const cls of catalog.classes) {
   for (const field of ['tags', 'skills']) {

@@ -1,0 +1,93 @@
+# Pokémon Tabletop United 1.05 Core: Trickster
+
+id: trickster
+name: Trickster
+group: Battling Style
+tags: [Class]
+description: Status moves, battlefield hazards and tactical disruption.
+skills: [Guile]
+skillsLabel: Guile
+featureTreeStatus: transcribed
+classDirectoryPages: "68"
+classFeaturePage: "108"
+prerequisites: Novice Guile
+relations:
+  requires:
+    - {skill: Guile, rank: Novice}
+features:
+  - id: trickster-trickster
+    name: Trickster
+    tags: [Class]
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon hits a foe with a Status-Class Move or a foe triggers your Pokémon’s Hazard
+    summary: When your Pokémon hits a foe with a Status-Class Move or a foe triggers its Hazard, it may perform a
+      Dirty Trick or Manipulate Maneuver against that foe after the Move resolves. The Maneuver is a Free
+      Action and automatically hits, but the target must be in range; use your Guile for Manipulate Rolls.
+    sourcePage: "108"
+
+  - id: trickster-bag-of-tricks
+    name: Bag of Tricks
+    tags: [Ranked 2]
+    activation: Static
+    summary: Gain two Trickster Techniques of your choice; the techniques are listed on Core p. 109.
+    sourcePage: "108"
+    prerequisites: "Rank 1: Trickster; Rank 2: Trickster"
+    relations:
+      requiresByRank:
+        1:
+          - feature: trickster-trickster
+        2:
+          - feature: trickster-trickster
+
+  - id: trickster-flourish
+    name: Flourish
+    tags: []
+    activation: Static
+    summary: Your Pokémon’s Status-Class Moves affecting foes ignore non-Stat Evasion and may Critical Hit on a
+      20; choose one of the listed additional effects on such a Critical Hit.
+    sourcePage: "108"
+    prerequisites: Trickster
+    relations:
+      requires:
+        - feature: trickster-trickster
+
+  - id: trickster-stacked-deck
+    name: Stacked Deck
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon hits a foe suffering from a Status Affliction or another listed condition
+    summary: Choose a Status Affliction or listed condition affecting the target; it suffers the corresponding
+      additional effect. Once per Scene per foe.
+    sourcePage: "108"
+    prerequisites: Trickster, Adept Guile
+    relations:
+      requires:
+        - feature: trickster-trickster
+        - {skill: Guile, rank: Adept}
+
+  - id: trickster-encore-performance
+    name: Encore Performance
+    tags: []
+    activation: Daily x3 – Free Action
+    trigger: Your Pokémon uses a Status-Class Move that does not target foes
+    summary: When your Pokémon uses a Status-Class Move that does not target foes, choose one of the listed
+      additional effects.
+    sourcePage: "108"
+    prerequisites: 3 Trickster Features, Expert Guile
+    relations:
+      requires:
+        - {classFeatures: trickster, count: 3}
+        - {skill: Guile, rank: Expert}
+
+  - id: trickster-sleight
+    name: Sleight
+    tags: []
+    activation: Scene x2 – Free Action
+    summary: Your Pokémon may activate Sleight as an Interrupt to immediately take its turn and use a Status-Class
+      Move as a Standard Action.
+    sourcePage: "108"
+    prerequisites: 4 Trickster Features, Master Guile
+    relations:
+      requires:
+        - {classFeatures: trickster, count: 4}
+        - {skill: Guile, rank: Master}

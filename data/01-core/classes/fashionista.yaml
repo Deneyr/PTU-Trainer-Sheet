@@ -1,0 +1,97 @@
+# Pokémon Tabletop United 1.05 Core: Fashionista
+
+id: fashionista
+name: Fashionista
+group: Professional
+tags: [Class]
+description: Creates and optimizes equipment and Held Items.
+skills: [Charm, Command, Guile, Intimidate, Intuition]
+skillsLabel: Charm, Command, Guile, Intimidate, Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: 69–70
+classFeaturePage: "137"
+prerequisites: Two of Charm, Command, Guile, Intimidate, or Intuition at Novice
+relations:
+  requires:
+    - {skill: [Charm, Command, Guile, Intimidate, Intuition], count: 2, rank: Novice}
+features:
+  - id: fashionista-fashionista
+    name: Fashionista
+    tags: [Class]
+    activation: At-Will – Extended Action
+    summary: Choose two Fashionista Skills and craft eligible Fashionista Recipes.
+    sourcePage: "137"
+
+  - id: dashing-makeover-fashionista
+    name: Dashing Makeover
+    tags: []
+    activation: Bind 2 AP – Extended Action
+    summary: Bind the effects of an Equipment or Held Item you can create to a Trainer or Pokémon.
+    sourcePage: "137"
+    prerequisites: Fashionista
+    relations:
+      requires:
+        - feature: fashionista-fashionista
+
+  - id: style-is-eternal-fashionista
+    name: Style is Eternal
+    tags: []
+    activation: 1 AP – Free Action
+    summary: Prevent your Pokémon from losing its Held Item; once per Scene per Pokémon.
+    sourcePage: "137"
+    prerequisites: Fashionista
+    relations:
+      requires:
+        - feature: fashionista-fashionista
+
+  - id: accessorize-fashionista
+    name: Accessorize
+    tags: []
+    activation: Static
+    summary: You may benefit from two different Accessory Slot Items at once.
+    sourcePage: "137"
+    prerequisites: Dashing Makeover, one Fashionista Skill at Adept
+    relations:
+      requires:
+        - feature: dashing-makeover-fashionista
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Adept}
+        - manual: It must be one of your chosen Fashionista Skills
+
+  - id: versatile-wardrobe-fashionista
+    name: Versatile Wardrobe
+    tags: []
+    activation: At-Will – Extended Action
+    summary: Spend 2 Tutor Points to make a Pokémon Chic, granting two inactive Held Item slots for quick swapping.
+    sourcePage: "137"
+    prerequisites: Fashionista, two Fashionista Skills at Adept
+    relations:
+      requires:
+        - feature: fashionista-fashionista
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], count: 2, rank: Adept}
+        - manual: They must be two of your chosen Fashionista Skills
+
+  - id: parfumier-fashionista
+    name: Parfumier
+    tags: []
+    activation: Static
+    summary: When creating Incense, choose Sweet Scent or Aromatic Mist; the holder adds that Move to its Move List.
+    sourcePage: "137"
+    prerequisites: Fashionista, one Fashionista Skill at Expert
+    relations:
+      requires:
+        - feature: fashionista-fashionista
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Expert}
+        - manual: It must be one of your chosen Fashionista Skills
+
+  - id: dress-to-impress-fashionista
+    name: Dress to Impress
+    tags: [Orders]
+    activation: Scene x2 – Standard Action
+    summary: Your Chic Pokémon temporarily gains the effects of all items in its extra slots.
+    sourcePage: "137"
+    prerequisites: Versatile Wardrobe, two Fashionista Skills at Expert
+    relations:
+      requires:
+        - feature: versatile-wardrobe-fashionista
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], count: 2, rank: Expert}
+        - manual: They must be two of your chosen Fashionista Skills

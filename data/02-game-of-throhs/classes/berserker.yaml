@@ -1,0 +1,102 @@
+# Game of Throhs: Berserker
+
+id: berserker
+name: Berserker
+group: Game of Throhs
+tags: [Class, +HP, Weapon]
+skills: [Combat, Intimidate]
+skillsLabel: Combat, Intimidate
+featureTreeStatus: transcribed
+classFeaturePage: "49"
+prerequisites: Novice Combat, Novice Intimidate
+relations:
+  requires:
+    - {skill: Combat, rank: Novice}
+    - {skill: Intimidate, rank: Novice}
+features:
+  - id: berserker-berserker
+    name: Berserker
+    tags: [Class, Weapon, +HP]
+    activation: Static
+    summary: You learn the Moves Rage and Flail. You may use these Moves as Weapon Attacks while wielding Melee
+      Weapons.
+    sourcePage: "49"
+
+  - id: berserker-power-of-rage
+    name: Power of Rage
+    tags: [+HP]
+    activation: Static
+    summary: Choose Enduring Rage or White Flame. You gain the chosen Ability.
+    sourcePage: "49"
+    prerequisites: Berserker
+    relations:
+      requires:
+        - feature: berserker-berserker
+
+  - id: berserker-lessons-in-rage-pain
+    name: Lessons In Rage & Pain
+    tags: [+HP]
+    activation: Static
+    summary: While you have at least 1 Injury, add your Intimidate Rank plus your number of Injuries to Damage
+      Rolls with Rage, Flail, Fury Swipes, Thrash and Weapon Attacks. You do not lose HP from being Heavily
+      Injured, and Injuries beyond the fifth do not reduce your Maximum Hit Points.
+    sourcePage: "49"
+    prerequisites: Berserker, Adept Intimidate
+    relations:
+      requires:
+        - feature: berserker-berserker
+        - {skill: Intimidate, rank: Adept}
+
+  - id: berserker-frenzy
+    name: Frenzy
+    tags: [+HP]
+    activation: Scene x2 – Free Action
+    summary: "Condition: You must be Enraged. You may immediately take your turn with Priority; if you do, you are
+      cured of Slowed and Stuck for this turn and gain +2 Critical Hit Range, Movement Speed, and Acrobatics,
+      Athletics, Combat and Intimidate Checks."
+    sourcePage: "49"
+    prerequisites: Berserker, Adept Combat
+    relations:
+      requires:
+        - feature: berserker-berserker
+        - {skill: Combat, rank: Adept}
+
+  - id: berserker-fight-on-and-on
+    name: Fight On and On
+    tags: [+HP]
+    activation: Daily – Free Action
+    summary: "Trigger: Your Hit Points are lowered to or below 0 while Enraged. You do not Faint until reaching
+      -50% of your Max Hit Points. If you have 5 or more Injuries, this Feature may be used regardless of
+      Frequency."
+    sourcePage: "49"
+    prerequisites: Lessons In Rage & Pain, Adept Combat
+    relations:
+      requires:
+        - feature: berserker-lessons-in-rage-pain
+        - {skill: Combat, rank: Adept}
+
+  - id: berserker-crash-and-smash
+    name: Crash and Smash
+    tags: [Weapon, +HP]
+    activation: Static
+    summary: You learn Double Edge and Thrash. You may use these Moves as Weapon Attacks when wielding Melee Weapons.
+    sourcePage: "49"
+    prerequisites: Frenzy, Expert Combat
+    relations:
+      requires:
+        - feature: berserker-frenzy
+        - {skill: Combat, rank: Expert}
+
+  - id: berserker-push-it-to-the-limit
+    name: Push it to the Limit
+    tags: [+HP]
+    activation: At-Will – Free Action
+    summary: "Trigger: You hit with a Berserker Move or Weapon Attack. Before resolving the attack, gain one
+      Injury and a Tick of Temporary Hit Points; you may also cure a Persistent Status Affliction. The
+      triggering attack doubles the damage bonus from Lessons In Rage & Pain."
+    sourcePage: "49"
+    prerequisites: Lessons in Rage and Pain, Expert Intimidate
+    relations:
+      requires:
+        - feature: berserker-lessons-in-rage-pain
+        - {skill: Intimidate, rank: Expert}

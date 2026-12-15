@@ -1,0 +1,74 @@
+# Rules data
+
+These YAML files are the only place to edit rules data. `catalog.js` and `catalog.json` are generated from them.
+
+```bash
+npm install          # once
+npm run build:data   # check the data and regenerate the catalogue
+```
+
+The build stops on a YAML error, an unknown or missing field, a duplicate, or a link to an element that doesn't exist. Each message names the file and the element.
+
+## Layout
+
+```text
+trunk.yaml                  Official rules versions, oldest first
+01-core/
+  pack.yaml                 Source book, and the display order of its Classes
+  edges.yaml
+  general-features.yaml
+  orders.yaml               Orders that can only be gained through a Feature (optional)
+  classes/<class-id>.yaml   One Class with all of its Features
+02-game-of-throhs/          Same layout
+```
+
+## Conventions
+
+- **`id` is permanent.** Saved characters refer to it. Never rename an id or reuse an old one. The displayed `name` can change.
+- **The order of entries matters.** It is the display order in the app.
+- **`sourcePage` is the printed page** of the book, in quotes.
+- **`activation`** is written `<frequency> – <action>`, for example `Scene x2 – Free Action`. It can be left out for an Edge, which is Static unless the book says otherwise.
+- **`tags`** are the printed ones, without brackets: `[Class, +Speed, Ranked 3]`.
+- **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.
+- **Don't repeat what the build adds**: the source book, the Class name, and the prerequisites of the Class Feature that shares its Class's name.
+- **Errata** already applied to this base are explained in `prerequisiteNotes` (Class) or `dataNote` (Class Feature), with what the book prints.
+- Put quotes around text that contains `: ` or ` #`, or that starts with a symbol such as `[` or `*`.
+
+## Relations
+
+The `relations` block holds an element's links to other elements. The build publishes them apart from the elements, in `catalog.relations`.
+
+- `requires` is a list of conditions that must all be met.
+- `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
+- `grants` lists what the element gives: `order: id` or `feature: id`. Use `oneOf: [...]` when the player chooses one.
+
+```yaml
+relations:
+  requires:
+    - feature: sage-sage
+    - {skill: [Focus, Command], rank: Master}   # one of these Skills
+    - any:
+        - edge: basic-balls
+        - edge: apricorn-balls
+```
+
+| Condition | Meaning |
+|---|---|
+| `feature: id` | Owns the Feature. Add `rank: 2` for a minimum Rank. For a Class, use its Class Feature |
+| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: chosenType` for Type Ace |
+| `skill: Focus`, `rank: Expert` | Has the Skill at that Rank. Use a list for alternatives, `any` for every Skill, and `count: 2` to need several |
+| `level: 20` | Trainer Level |
+| `classFeatures: class-id`, `count: 4` | Owns that many Features of the Class |
+| `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant |
+| `stat: Speed`, `min: 20` | Has the Stat total |
+| `chosenType: Bug`, `typeLinkedSkill: Adept` | Type Ace specialization |
+| `any: [...]`, `all: [...]` | Groups conditions |
+| `manual: text` | The sheet can't check it. It is shown for manual review |
+
+The accepted fields are listed in `FIELDS` in [`scripts/build-catalog.js`](../scripts/build-catalog.js).
+
+## Adding a Class
+
+1. Create `classes/<class-id>.yaml`. An existing Class file is a good model. Its first Feature is the Class Feature, with the same name as the Class.
+2. Add the id to `classes` in `pack.yaml`.
+3. Run `npm run build:data`, then `npm run validate`.

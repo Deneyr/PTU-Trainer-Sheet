@@ -1,0 +1,160 @@
+# Pokémon Tabletop United 1.05 Core: Capture Specialist
+
+id: capture-specialist
+name: Capture Specialist
+group: Introductory
+tags: [Class, +Speed]
+description: Capture techniques, field skills and Poké Ball use.
+skills: [Acrobatics, Athletics, Stealth, Survival, Perception, Guile]
+skillsLabel: Acrobatics, Athletics, Stealth, Survival, Perception, Guile
+featureTreeStatus: transcribed
+classDirectoryPages: "67"
+classFeaturePage: "78"
+prerequisites: Acrobatics, Athletics, Stealth, or Survival at Novice; Guile, or Perception at Novice
+relations:
+  requires:
+    - {skill: [Acrobatics, Athletics, Stealth, Survival], rank: Novice}
+    - {skill: [Guile, Perception], rank: Novice}
+features:
+  - id: capture-specialist-capture-specialist
+    name: Capture Specialist
+    tags: [Class, +Speed]
+    activation: Static
+    summary: Gain two Capture Techniques of your choice, meeting each technique’s prerequisites.
+    sourcePage: "78"
+
+  - id: advanced-capture-techniques-capture-specialist
+    name: Advanced Capture Techniques
+    tags: [+Speed, Ranked 4]
+    activation: Static
+    summary: "At each Rank, gain two Capture Techniques. Eligible Skills: Acrobatics, Athletics, Stealth,
+      Survival, Guile, Perception."
+    sourcePage: "78"
+    prerequisites: "Rank 1: Capture Specialist; Rank 2: Capture Specialist, any 2 Skills at Adept Rank; Rank 3:
+      Capture Specialist, any 2 Skills at Expert Rank; Rank 4: Capture Specialist, any 3 Skills at Expert
+      Rank"
+    relations:
+      requiresByRank:
+        1:
+          - feature: capture-specialist-capture-specialist
+        2:
+          - feature: capture-specialist-capture-specialist
+          - {skill: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], count: 2, rank: Adept}
+        3:
+          - feature: capture-specialist-capture-specialist
+          - {skill: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], count: 2, rank: Expert}
+        4:
+          - feature: capture-specialist-capture-specialist
+          - {skill: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], count: 3, rank: Expert}
+
+  - id: captured-momentum-capture-specialist
+    name: Captured Momentum
+    tags: [+Speed]
+    activation: At-Will – Free Action
+    summary: "After a successful capture, choose: +2 to your or your Pokémon’s next Accuracy Roll this combat;
+      subtract your highest eligible Skill Rank from your next Capture Roll this combat; or gain 1 Temporary
+      AP that expires after one full round."
+    sourcePage: "78"
+    prerequisites: Advanced Capture Techniques Rank 2
+    relations:
+      requires:
+        - {feature: advanced-capture-techniques-capture-specialist, rank: 2}
+
+  - id: gotta-catch-em-all-capture-specialist
+    name: Gotta Catch ‘Em All
+    tags: [+Speed]
+    activation: Daily x3 – Swift Action
+    summary: When making a Capture Roll, switch the digits on the 1d100 result. A 1 does not become a Natural 100.
+    sourcePage: "78"
+    prerequisites: Advanced Capture Techniques Rank 3
+    relations:
+      requires:
+        - {feature: advanced-capture-techniques-capture-specialist, rank: 3}
+
+  - id: capture-skills-capture-specialist
+    name: Capture Skills
+    tags: []
+    activation: Static
+    summary: Gain a Skill Edge you qualify for, applied to Acrobatics, Athletics, Stealth, Survival, Guile, or
+      Perception. May be taken twice.
+    sourcePage: "78"
+    prerequisites: None
+
+  - id: curve-ball-capture-specialist
+    name: Curve Ball
+    tags: []
+    activation: Static
+    summary: When a Poké Ball hits a target, you may deal damage as a Struggle Attack before the Ball’s functions
+      resolve.
+    sourcePage: "78"
+    prerequisites: None
+
+  - id: devitalizing-throw-capture-specialist
+    name: Devitalizing Throw
+    tags: []
+    activation: 1 AP – Free Action
+    summary: "When a Pokémon escapes from your thrown Poké Ball, choose: Slowed, -1 Combat Stage in a chosen Stat,
+      or -3 to its next Save Roll."
+    sourcePage: "78"
+    prerequisites: None
+
+  - id: fast-pitch-capture-specialist
+    name: Fast Pitch
+    tags: []
+    activation: 1 AP – Standard Action, Priority (Advanced)
+    summary: Immediately throw a Poké Ball.
+    sourcePage: "78"
+    prerequisites: None
+
+  - id: snare-capture-specialist
+    name: Snare
+    tags: []
+    activation: Static
+    summary: Apply -10 to Capture Rolls against Pokémon drawn by Bait and distracted by it, or currently
+      restrained by specified capture tools.
+    sourcePage: "78"
+    prerequisites: None
+
+  - id: tools-of-the-trade-capture-specialist
+    name: Tools of the Trade
+    tags: []
+    activation: Static
+    summary: +2 to Accuracy Rolls with Poké Balls, Hand Nets, Lassos, Weighted Nets and Glue Cannons; +2 to
+      relevant Fishing Rod Athletics Checks; +4 to 1d20 attraction rolls for Bait/Fishing Lure.
+    sourcePage: "78"
+    prerequisites: None
+
+  - id: catch-combo-capture-specialist
+    name: Catch Combo
+    tags: []
+    activation: Daily – Free Action
+    summary: When your Pokémon faints a Wild Pokémon, immediately throw a Poké Ball; it can be captured while
+      KO’d. Calculate Capture Rate as if it had 1 HP.
+    sourcePage: "78"
+    prerequisites: 3 of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception Skills at Expert Rank
+    relations:
+      requires:
+        - {skill: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], count: 3, rank: Expert}
+
+  - id: false-strike-capture-specialist
+    name: False Strike
+    tags: []
+    activation: Scene x2 – Free Action
+    summary: When you or your Pokémon faints a Wild Pokémon, it is instead reduced to 1 HP.
+    sourcePage: "78"
+    prerequisites: 3 of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception at Expert Rank
+    relations:
+      requires:
+        - {skill: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], count: 3, rank: Expert}
+
+  - id: relentless-pursuit-capture-specialist
+    name: Relentless Pursuit
+    tags: []
+    activation: 2 AP – Free Action, Interrupt
+    summary: When a foe attempts to flee, one of your Pokémon may Shift and make a Struggle Attack as an
+      Interrupt; on hit, the target is Tripped.
+    sourcePage: "78"
+    prerequisites: 3 of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception Skills at Expert Rank
+    relations:
+      requires:
+        - {skill: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], count: 3, rank: Expert}

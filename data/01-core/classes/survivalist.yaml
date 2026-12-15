@@ -1,0 +1,124 @@
+# Pokémon Tabletop United 1.05 Core: Survivalist
+
+id: survivalist
+name: Survivalist
+group: Professional
+tags: [Class, +HP]
+description: Wilderness expertise, terrain adaptation and field utility.
+skills: [Survival]
+skillsLabel: Survival
+featureTreeStatus: transcribed
+classDirectoryPages: 69–70
+classFeaturePage: "149"
+featureTreePages: 149–151
+prerequisites: Novice Survival
+relations:
+  requires:
+    - {skill: Survival, rank: Novice}
+features:
+  - id: survivalist-survivalist
+    name: Survivalist
+    tags: [Class, +HP]
+    activation: One-Time Use – Extended Action
+    summary: Choose a terrain where you have spent at least three nights; gain Naturewalk for that terrain and +2
+      to Athletics, Acrobatics, Stealth, Perception, and Survival Checks there. At 2, 4, and 6 Survivalist
+      Features, choose an additional terrain.
+    sourcePage: "149"
+
+  - id: survivalist-natural-fighter
+    name: Natural Fighter
+    tags: [+HP]
+    activation: 1 AP – Special
+    summary: "You or your Pokémon may activate this Feature as a Standard Action to use the Move for the current
+      terrain: Grassland—Cotton Spore; Forest—Grass Whistle; Wetlands—Mud Slap; Ocean—Aqua Ring; Tundra—Haze;
+      Mountain—Smack Down; Cave—Astonish; Urban—Fling; Desert—Sand Attack. Normal Move Frequency limits still
+      apply."
+    sourcePage: "149"
+    prerequisites: Survivalist
+    relations:
+      requires:
+        - feature: survivalist-survivalist
+
+  - id: survivalist-trapper
+    name: Trapper
+    tags: [+HP]
+    activation: Daily x2 – Extended Action
+    summary: "Create a consumable item that lays 8 meters of Hazard within 6 meters; all 8 meters must be adjacent
+      to at least one other Hazard space. A foe entering it is Slowed until the end of its next turn, then the
+      Hazard is destroyed after resolving its terrain effect: Dust Trap (Grassland/Desert)—Blinded; Tangle
+      Trap (Forest/Wetlands)—must stop Shifting and is Stuck instead of Slowed; Slick Trap
+      (Ocean/Tundra)—Vulnerable; Abrasion Trap (Mountain/Cave/Urban)—Defense and Special Defense each decrease
+      by 1 Combat Stage. Affected foes receive the condition until the end of their next turn. Naturewalk for
+      the associated terrain grants immunity. Use the item on the day it is created."
+    sourcePage: "149"
+    prerequisites: Survivalist, Adept Survival
+    relations:
+      requires:
+        - feature: survivalist-survivalist
+        - {skill: Survival, rank: Adept}
+
+  - id: survivalist-wilderness-guide
+    name: Wilderness Guide
+    tags: [Orders, +HP]
+    activation: Scene x3 – Standard Action
+    summary: "For one full round, all allies gain a benefit based on your terrain: Grassland/Forest—Stealth
+      Capability and +2 Overland Speed; Ocean/Wetlands—5 Damage Reduction and +2 Swim Speed; Desert/Tundra—do
+      not lose HP from Weather and ignore foes’ Sand Veil and Snow Cloak; Mountain/Cave—do not trigger Hazards
+      and are not Blinded in Low-Light; Urban—+1 Evasion and +2 to Accuracy Rolls and Skill Checks for Dirty
+      Trick and Manipulate Combat Maneuvers."
+    sourcePage: "150"
+    prerequisites: Survivalist, Expert Survival
+    relations:
+      requires:
+        - feature: survivalist-survivalist
+        - {skill: Survival, rank: Expert}
+
+  - id: survivalist-adaptive-geography
+    name: Adaptive Geography
+    tags: [+HP]
+    activation: Scene x2 – Free Action
+    trigger: You or your Pokémon gain Initiative
+    summary: When you or your Pokémon gain Initiative, the triggering target takes its turn as if in a terrain
+      adjacent to its current terrain. This affects Survivalist Features, Naturewalk, and Moves with the
+      Environ Keyword.
+    sourcePage: "150"
+    prerequisites: 4 Survivalist Features, Master Survival
+    relations:
+      requires:
+        - {classFeatures: survivalist, count: 4}
+        - {skill: Survival, rank: Master}
+
+  - id: survivalist-terrain-talent
+    name: Terrain Talent
+    tags: [+HP, Ranked 2]
+    activation: Static
+    summary: Each Rank grants two Terrain Talents chosen from terrains for which you gained Naturewalk from
+      Survivalist. Terrain Talents work everywhere; you do not need to be in the corresponding terrain.
+    sourcePage: "150"
+    choiceOptions:
+      - {name: Plains Runner, terrain: Grassland, sourcePage: "151"}
+
+      - {name: Forest Ranger, terrain: Forest, sourcePage: "151"}
+
+      - {name: Marsh Stomper, terrain: Wetlands, sourcePage: "151"}
+
+      - {name: Deep Diver, terrain: Ocean, sourcePage: "151"}
+
+      - {name: Arctic Pilgrim, terrain: Tundra, sourcePage: "151"}
+
+      - {name: Surefooted, terrain: Mountain, sourcePage: "151"}
+
+      - {name: Cave Dweller, terrain: Cave, sourcePage: "151"}
+
+      - {name: Traceur, terrain: Urban, sourcePage: "151"}
+
+      - {name: Dune Walker, terrain: Desert, sourcePage: "151"}
+    prerequisites: "Rank 1: Survivalist, 2 Mastered Terrains; Rank 2: Survivalist, 4 Mastered Terrains"
+    relations:
+      requiresByRank:
+        1:
+          - feature: survivalist-survivalist
+          - manual: 2 Mastered Terrains
+        2:
+          - feature: survivalist-survivalist
+          - manual: 4 Mastered Terrains

@@ -1,0 +1,95 @@
+# Pokémon Tabletop United 1.05 Core: Aura Guardian
+
+id: aura-guardian
+name: Aura Guardian
+group: Supernatural
+tags: [Class, +Attack or Special Attack]
+description: Aura perception and Fighting-oriented powers.
+skills: [Intuition]
+skillsLabel: Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "177"
+prerequisites: Elemental Connection (Fighting)
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Fighting}
+features:
+  - id: aura-guardian-aura-guardian
+    name: Aura Guardian
+    tags: [Class, +Attack or Special Attack]
+    activation: Static
+    summary: Choose two of Detect, Vacuum Wave, or Force Palm. You learn the chosen Moves.
+    sourcePage: "177"
+
+  - id: aura-guardian-aura-reader
+    name: Aura Reader
+    tags: [+Attack or Special Attack]
+    activation: 2 AP – Swift Action
+    summary: You gain the Aura Reader Capability for the rest of the scene. If your Intuition is Adept Rank or
+      higher, you also gain the Aura Pulse Capability.
+    sourcePage: "177"
+    prerequisites: Aura Guardian
+    relations:
+      requires:
+        - feature: aura-guardian-aura-guardian
+
+  - id: aura-guardian-the-power-of-aura
+    name: The Power of Aura
+    tags: [+Attack or Special Attack, Ranked 2]
+    activation: Static
+    summary: At each Rank, choose Scrappy or Aura Storm; you gain the chosen Ability. Rank 1 requires Aura
+      Guardian; Rank 2 also requires Expert Intuition.
+    sourcePage: "177"
+    prerequisites: "Rank 1: Aura Guardian; Rank 2: Aura Guardian, Expert Intuition"
+    relations:
+      requiresByRank:
+        1:
+          - feature: aura-guardian-aura-guardian
+        2:
+          - feature: aura-guardian-aura-guardian
+          - {skill: Intuition, rank: Expert}
+
+  - id: aura-guardian-sword-of-body-and-soul
+    name: Sword of Body and Soul
+    tags: [+Attack or Special Attack]
+    activation: 2 AP – Swift Action
+    trigger: You use a damaging Aura Guardian Move against an adjacent foe
+    summary: When you use a damaging Aura Guardian Move against an adjacent foe, choose whether it deals Physical
+      or Special damage; add both Attack and Special Attack to the Damage Roll, and ignore Damage Reduction.
+      Does not stack with Twisted Power.
+    sourcePage: "177"
+    prerequisites: Aura Guardian, Adept Intuition
+    relations:
+      requires:
+        - feature: aura-guardian-aura-guardian
+        - {skill: Intuition, rank: Adept}
+
+  - id: aura-guardian-ambient-aura
+    name: Ambient Aura
+    tags: [+Attack or Special Attack]
+    activation: Scene x2 – Swift Action
+    trigger: You use a Move with the Aura keyword
+    summary: "When you use a Move with the Aura keyword, gain an Aura Blessing that can be spent as a Free Action
+      Interrupt. Choose one effect: a barrier granting Damage Reduction equal to triple your Intuition Rank to
+      you or an ally within 5 meters until your next turn; cure your Volatile Status Affliction; or gain
+      Blindsense until the end of the Scene. You may have only one Aura Blessing at a time and need Aura Pulse
+      to use this Feature."
+    sourcePage: "177"
+    prerequisites: Aura Reader, Expert Intuition
+    relations:
+      requires:
+        - feature: aura-guardian-aura-reader
+        - {skill: Intuition, rank: Expert}
+
+  - id: aura-guardian-aura-mastery
+    name: Aura Mastery
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: Choose two of Aura Sphere, Focus Blast, Drain Punch, or Focus Punch; you learn the chosen Moves.
+    sourcePage: "177"
+    prerequisites: Aura Guardian, Expert Intuition
+    relations:
+      requires:
+        - feature: aura-guardian-aura-guardian
+        - {skill: Intuition, rank: Expert}

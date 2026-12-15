@@ -1,0 +1,121 @@
+# Pokémon Tabletop United 1.05 Core: Taskmaster
+
+id: taskmaster
+name: Taskmaster
+group: Battling Style
+tags: [Class]
+description: High-risk training and offensive pressure.
+skills: [Intimidate]
+skillsLabel: Intimidate
+featureTreeStatus: transcribed
+classDirectoryPages: "68"
+classFeaturePage: "105"
+prerequisites: Brutal Training, Novice Intimidate
+relations:
+  requires:
+    - feature: brutal-training
+    - {skill: Intimidate, rank: Novice}
+features:
+  - id: taskmaster-taskmaster
+    name: Taskmaster
+    tags: [Class]
+    activation: At-Will – Free Action
+    trigger: You apply Brutal Training as a Training action
+    summary: "When you apply Brutal Training, you may give your Pokémon up to three Injuries. A Pokémon with at
+      least one Injury becomes Hardened, gaining benefits based on its Injury count: it avoids HP loss from
+      acting while Heavily Injured, gains combat bonuses at higher Injury thresholds, and eventually gains
+      increased damage resistance and protection from HP-loss effects."
+    sourcePage: "105"
+
+  - id: taskmaster-quick-healing
+    name: Quick Healing
+    tags: []
+    activation: At-Will – Extended Action
+    summary: Your Hardened Pokémon may remove up to three Injuries and gains two Ticks of Hit Points for each
+      Injury removed.
+    sourcePage: "105"
+    prerequisites: Taskmaster
+    relations:
+      requires:
+        - feature: taskmaster-taskmaster
+
+  - id: taskmaster-pain-resistance
+    name: Pain Resistance
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon with 1 or more injuries takes Damage
+    summary: The Pokémon gains Damage Reduction equal to its Tick Value multiplied by its number of Injuries; once
+      per Scene per Pokémon.
+    sourcePage: "105"
+    prerequisites: Taskmaster, Adept Intimidate
+    relations:
+      requires:
+        - feature: taskmaster-taskmaster
+        - {skill: Intimidate, rank: Adept}
+
+  - id: taskmaster-savage-strike
+    name: Savage Strike
+    tags: []
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points
+    summary: The target loses 2 Tutor Points and gains the Cruelty Ability.
+    sourcePage: "105"
+    prerequisites: Taskmaster
+    relations:
+      requires:
+        - feature: taskmaster-taskmaster
+
+  - id: taskmaster-press-on
+    name: Press On!
+    tags: []
+    activation: Static
+    summary: Hardened Pokémon gain additional benefits at Expert and Master Intimidate ranks.
+    sourcePage: "105"
+    prerequisites: Taskmaster, Expert Intimidate
+    relations:
+      requires:
+        - feature: taskmaster-taskmaster
+        - {skill: Intimidate, rank: Expert}
+
+  - id: taskmaster-strike-of-the-whip
+    name: Strike of the Whip
+    tags: []
+    activation: At-Will – Swift Action
+    trigger: You use Press
+    summary: "When you use Press, apply one or more listed effects to the Pokémon hit: give it an Injury and
+      Temporary Hit Points, spend 1 AP to cure specified Volatile Status, or use a known [Order] as a Free
+      Action."
+    sourcePage: "105"
+    prerequisites: Taskmaster, Press
+    relations:
+      requires:
+        - feature: taskmaster-taskmaster
+        - feature: press
+
+  - id: taskmaster-desperate-strike
+    name: Desperate Strike
+    tags: []
+    activation: Scene x2 – Free Action
+    trigger: Your Pokémon triggers Cruelty, or scores a Critical Hit with a damaging attack
+    summary: Your Pokémon may apply Cruelty’s effects to the attack without expending Cruelty’s Frequency;
+      purchase effects as if the foe had additional Injuries equal to the user’s Injuries.
+    sourcePage: "106"
+    prerequisites: Savage Strike, Expert Intimidate
+    relations:
+      requires:
+        - feature: taskmaster-savage-strike
+        - {skill: Intimidate, rank: Expert}
+
+  - id: taskmaster-deadly-gambit
+    name: Deadly Gambit
+    tags: []
+    activation: Scene – Free Action
+    trigger: Your Pokémon is the target of a foe’s damaging melee attack
+    summary: The triggering melee attack automatically hits as a Critical Hit; before damage, your Pokémon may
+      make a 1-target damaging attack as an Interrupt, also automatically hitting as a Critical Hit.
+    sourcePage: "106"
+    prerequisites: 5 Taskmaster Features, Master Intimidate
+    relations:
+      requires:
+        - {classFeatures: taskmaster, count: 5}
+        - {skill: Intimidate, rank: Master}

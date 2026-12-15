@@ -1,0 +1,101 @@
+# Pokémon Tabletop United 1.05 Core: Dancer
+
+id: dancer
+name: Dancer
+group: Fighter
+tags: [Class, +Speed]
+description: Mobility and Combat Stage support.
+skills: [Acrobatics, Charm]
+skillsLabel: Acrobatics, Charm
+featureTreeStatus: transcribed
+classDirectoryPages: 70–71
+classFeaturePage: "157"
+prerequisites: Novice Acrobatics; Novice Athletics or Charm
+relations:
+  requires:
+    - {skill: Acrobatics, rank: Novice}
+    - {skill: [Athletics, Charm], rank: Novice}
+features:
+  - id: dancer-dancer
+    name: Dancer
+    tags: [Class, +Speed]
+    activation: Static
+    summary: Choose Spinning Dance or Own Tempo; Dance Moves can be created through Dance Form.
+    sourcePage: "157"
+
+  - id: dancer-dance-form
+    name: Dance Form
+    tags: [+Speed]
+    activation: Static
+    summary: Create and learn two Dance Moves, plus one for each other Dancer Feature; gain another whenever you
+      gain a Dancer Feature.
+    sourcePage: "157"
+    prerequisites: Dancer
+    relations:
+      requires:
+        - feature: dancer-dancer
+
+  - id: dancer-beguiling-dance
+    name: Beguiling Dance
+    tags: [+Speed]
+    activation: Static
+    summary: "When creating Dance Moves, you may use the Beguiling Dance template: range 4, one target, AC 3, and
+      a chosen Combat Stat is lowered by 2 Combat Stages; Contest Effect becomes Excitement."
+    sourcePage: "157"
+    prerequisites: Dance Form
+    relations:
+      requires:
+        - feature: dancer-dance-form
+
+  - id: dancer-choreographer
+    name: Choreographer
+    tags: [+Speed]
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points
+    summary: Teach a Dance Move you created to a Pokémon with at least 2 Tutor Points, spending 2 of its Tutor Points.
+    sourcePage: "157"
+    prerequisites: Dance Form; Adept Acrobatics, Athletics, or Charm
+    relations:
+      requires:
+        - feature: dancer-dance-form
+        - {skill: [Acrobatics, Athletics, Charm], rank: Adept}
+
+  - id: dancer-power-pirouette
+    name: Power Pirouette
+    tags: [+Speed]
+    activation: Scene x2 – Swift Action
+    summary: "When you perform a Dance Move, choose one: Confuse all adjacent targets; gain +1 Combat Stage in a
+      Stat not raised by the Move; or destroy Hazards within 5 meters and remove Leech Seed, Trapped, and
+      Stuck from yourself."
+    sourcePage: "157"
+    prerequisites: Dance Form; Expert Acrobatics, Athletics, or Charm
+    relations:
+      requires:
+        - feature: dancer-dance-form
+        - {skill: [Acrobatics, Athletics, Charm], rank: Expert}
+
+  - id: dancer-dance-practice
+    name: Dance Practice
+    tags: [+Speed]
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points
+    summary: Teach one Pokémon with at least 2 Tutor Points either Spinning Dance or Own Tempo, spending 2 of its
+      Tutor Points; each Pokémon can be targeted only once.
+    sourcePage: "157"
+    prerequisites: Dancer
+    relations:
+      requires:
+        - feature: dancer-dancer
+
+  - id: dancer-passing-waltz
+    name: Passing Waltz
+    tags: [+Speed]
+    activation: 1 AP – Free Action
+    summary: When you or a Pokémon with Own Tempo or Spinning Dance uses a Dance Move, an ally within 3 meters of
+      the user gains the Combat Stages from that Move instead.
+    sourcePage: "157"
+    prerequisites: Dance Practice; Master Acrobatics, Athletics, or Charm
+    relations:
+      requires:
+        - feature: dancer-dance-practice
+        - {skill: [Acrobatics, Athletics, Charm], rank: Master}

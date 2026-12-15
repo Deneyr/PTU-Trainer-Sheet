@@ -7,6 +7,7 @@
   'use strict';
   const ORDER=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
   const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
+  const VIRTUOSO='Virtuoso',VIRTUOSO_RANK=8;
   const FROM={'Basic Skills':[0,1],'Adept Skills':[2],'Expert Skills':[3],'Master Skills':[4]};
 
   function calculate(skills={},edges=[],trainerLevel=1,requiredLevels={}){
@@ -66,9 +67,21 @@
     Object.keys(baseRanks).forEach(skill=>{
       effectiveRanks[skill]=RANKS[Math.min(RANKS.length-1,baseRanks[skill]+(boosts[skill]||0))];
     });
-    return {boosts,issues,baseRanks,effectiveRanks,progression};
+    // Virtuoso (Core p. 52) changes what a Skill counts as for effects, not its Rank or its dice.
+    const effectRanks=Object.fromEntries(Object.entries(effectiveRanks).map(([skill,rank])=>[skill,RANKS.indexOf(rank)+1]));
+    (Array.isArray(edges)?edges:[]).forEach((edge,index)=>{
+      if(edge?.name!==VIRTUOSO)return;
+      const skill=String(edge.skillName||'').trim(),requiredLevel=Number(requiredLevels[VIRTUOSO])||1;
+      if(requiredLevel>trainerLevel)issues[index]=`Requires Trainer Level ${requiredLevel}.`;
+      else if(!Object.prototype.hasOwnProperty.call(effectiveRanks,skill))issues[index]='Choose a Skill at Master Rank.';
+      else if(effectRanks[skill]===VIRTUOSO_RANK)issues[index]=`Virtuoso already applies to ${skill}; choose a different Skill.`;
+      else if(effectiveRanks[skill]!=='Master')issues[index]=`Requires ${skill} at Master Rank.`;
+      else effectRanks[skill]=VIRTUOSO_RANK;
+    });
+    return {boosts,issues,baseRanks,effectiveRanks,effectRanks,progression};
   }
-  function calculateBonuses(edges=[],trainerLevel=1,skillDefinitions=[]){
+  // edgeDefinitions: catalogue Edges; those with skillCheckBonuses grant fixed bonuses, once each.
+  function calculateBonuses(edges=[],trainerLevel=1,skillDefinitions=[],edgeDefinitions=[]){
     const bonuses={},issues={},categorySkills={Body:[],Mind:[],Spirit:[]};
     (Array.isArray(skillDefinitions)?skillDefinitions:[]).forEach(([name,category])=>{if(categorySkills[category])categorySkills[category].push(name);});
     const usedEnhancements=new Set();
@@ -88,6 +101,10 @@
         usedEnhancements.add(a);usedEnhancements.add(b);
         bonuses[a]=(bonuses[a]||0)+2;bonuses[b]=(bonuses[b]||0)+2;
       }
+    });
+    const owned=new Set((Array.isArray(edges)?edges:[]).map(edge=>String(edge?.name||'').toLowerCase()));
+    (Array.isArray(edgeDefinitions)?edgeDefinitions:[]).filter(item=>item?.skillCheckBonuses&&owned.has(item.name.toLowerCase())).forEach(item=>{
+      Object.entries(item.skillCheckBonuses).forEach(([skill,value])=>bonuses[skill]=(bonuses[skill]||0)+value);
     });
     return {bonuses,issues};
   }

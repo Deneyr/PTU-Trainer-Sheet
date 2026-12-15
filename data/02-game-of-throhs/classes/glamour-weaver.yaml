@@ -1,0 +1,103 @@
+# Game of Throhs: Glamour Weaver
+
+id: glamour-weaver
+name: Glamour Weaver
+group: Game of Throhs
+tags: [Class, +Special Attack]
+skills: [Charm, Occult Education]
+skillsLabel: Charm, Occult Education
+featureTreeStatus: transcribed
+classFeaturePage: "71"
+prerequisites: Elemental Connection (Fairy), Novice Charm, Novice Occult Education
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Fairy}
+    - {skill: Charm, rank: Novice}
+    - {skill: Occult Education, rank: Novice}
+features:
+  - id: glamour-weaver-glamour-weaver
+    name: Glamour Weaver
+    tags: [Class, +Special Attack]
+    activation: Static
+    summary: You learn the Moves Sweet Kiss and Disarming Voice.
+    sourcePage: "71"
+
+  - id: glamour-weaver-fey-law
+    name: Fey Law
+    tags: [+Special Attack]
+    activation: 1 AP – Swift Action
+    trigger: You hit a foe with a damaging Fairy attack
+    summary: "Trigger: You hit a foe with a damaging Fairy attack. Choose Status-Class, Combat Maneuver, attacks
+      with an unmodified Damage Base 10 or higher, or an Elemental Type. The foe is Bound and takes a penalty
+      to all rolls to use attacks with that trait equal to half your Charm or Occult Education Rank until the
+      end of the Scene. You may Unbind them as a Free Action; a target cannot have multiple Bound instances."
+    sourcePage: "71"
+    prerequisites: Glamour Weaver
+    relations:
+      requires:
+        - feature: glamour-weaver-glamour-weaver
+
+  - id: glamour-weaver-enchanting-transformation
+    name: Enchanting Transformation
+    tags: [+Special Attack]
+    activation: Bind 2 AP – Shift Action
+    summary: "While Bound, you gain +5 Damage Resistance against Dragon-, Fighting-, Dark- and Bug-Typed attacks,
+      and your Glamour Weaver Moves gain additional effects: Sweet Kiss ignores Speed Evasion; Disarming Voice
+      may be Line 4 or Cone 2; Dazzling Gleam lowers Accuracy by 1 on even-numbered rolls; Draining Kiss
+      grants an additional Tick of HP; Moonblast makes missed targets lose a Tick of HP; Aromatic Mist grants
+      affected allies +2 to their next Save Check."
+    sourcePage: "71"
+    prerequisites: Glamour Weaver
+    relations:
+      requires:
+        - feature: glamour-weaver-glamour-weaver
+
+  - id: glamour-weaver-passionato-harmony
+    name: Passionato Harmony
+    tags: [+Special Attack]
+    activation: Static
+    summary: You learn Dazzling Gleam and Draining Kiss.
+    sourcePage: "71"
+    prerequisites: Glamour Weaver, Expert Charm or Occult Education
+    relations:
+      requires:
+        - feature: glamour-weaver-glamour-weaver
+        - {skill: [Charm, Occult Education], rank: Expert}
+
+  - id: glamour-weaver-lucky-clover-grand-finale
+    name: Lucky Clover Grand Finale
+    tags: [+Special Attack]
+    activation: Static
+    summary: You learn Moonblast and Aromatic Mist.
+    sourcePage: "71"
+    prerequisites: Passionato Harmony, Master Charm or Occult Education
+    relations:
+      requires:
+        - feature: glamour-weaver-passionato-harmony
+        - {skill: [Charm, Occult Education], rank: Master}
+
+  - id: glamour-weaver-glamour-mastery
+    name: Glamour Mastery
+    tags: [+Special Attack]
+    activation: Static
+    summary: Choose Magic Guard or Magic Bounce. You gain the chosen Ability.
+    sourcePage: "71"
+    prerequisites: 4 Glamour Weaver Features
+    relations:
+      requires:
+        - {classFeatures: glamour-weaver, count: 4}
+
+  - id: glamour-weaver-magical-burst
+    name: Magical Burst
+    tags: [+Special Attack]
+    activation: Scene – Standard Action
+    summary: "Condition: Enchanting Transformation must be Bound. Use a Glamour Weaver Move as Burst 3, Friendly,
+      Exhaust, Smite. Allies in the area gain a Tick of Temporary Hit Points or cure one Volatile Affliction.
+      Enchanting Transformation immediately becomes Unbound, and its Bind AP is spent rather than becoming
+      available again."
+    sourcePage: "71"
+    prerequisites: Enchanting Transformation, Passionato Harmony
+    relations:
+      requires:
+        - feature: glamour-weaver-enchanting-transformation
+        - feature: glamour-weaver-passionato-harmony

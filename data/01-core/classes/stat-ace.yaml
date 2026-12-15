@@ -1,0 +1,131 @@
+# Pokémon Tabletop United 1.05 Core: Stat Ace
+
+id: stat-ace
+name: Stat Ace
+group: Specialist Team
+tags: [Class, Branch]
+description: Specializes in Pokémon with a chosen Combat Stat.
+skills: [Command, Focus]
+skillsLabel: Command, Focus
+featureTreeStatus: transcribed
+classDirectoryPages: "69"
+classFeaturePage: "112"
+classFeaturePages: 112-113
+prerequisites: Ace Trainer or Style Expert, 1 Pokémon with the chosen stat of 15 or more, Novice Command or
+  Focus; OR 3 Pokémon with the chosen stat at 20 or higher, Novice Command or Focus
+relations:
+  requires:
+    - any:
+        - all:
+            - any:
+                - feature: ace-trainer-ace-trainer
+                - feature: style-expert-style-expert
+            - manual: 1 Pokémon with the chosen stat of 15 or more
+            - {skill: [Command, Focus], rank: Novice}
+        - all:
+            - manual: 3 Pokémon with the chosen stat at 20 or higher
+            - {skill: [Command, Focus], rank: Novice}
+features:
+  - id: stat-ace-stat-ace
+    name: Stat Ace
+    tags: [Class, Branch]
+    activation: Static
+    summary: Choose Attack, Defense, Special Attack, Special Defense, or Speed. Your Pokémon gain +1 to the chosen
+      Base Stat, plus +1 for every 10 Pokémon Levels. They may ignore Base Stat Relations when adding to that
+      chosen Stat. If qualifying through Style Expert, the chosen Stat must correspond to the chosen Contest
+      Stat. This Class Feature may be taken multiple times, choosing a different Stat each time.
+    sourcePage: "112"
+
+  - id: stat-ace-stat-link
+    name: Stat Link
+    tags: [Branch]
+    activation: 1 AP – Free Action
+    trigger: At the end of your Pokémon’s turn, their Chosen Stat is at its default number of Combat Stages or less.
+    summary: At the end of the Pokémon’s turn, if its Chosen Stat is at or below its default Combat Stage, it
+      gains +1 Combat Stage in that Stat.
+    sourcePage: "112"
+    prerequisites: Stat Ace
+    relations:
+      requires:
+        - feature: stat-ace-stat-ace
+
+  - id: stat-ace-stat-training
+    name: Stat Training
+    tags: [Branch]
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 1 Tutor Point
+    summary: "Your Pokémon with at least 1 Tutor Point loses 1 Tutor Point and learns one of two Moves associated
+      with your Chosen Stat: Attack—Swords Dance or Rage; Defense—Iron Defense or Reflect; Special
+      Attack—Nasty Plot or Hidden Power; Special Defense—Amnesia or Light Screen; Speed—Agility or After You."
+    sourcePage: "112"
+    prerequisites: Stat Ace
+    relations:
+      requires:
+        - feature: stat-ace-stat-ace
+
+  - id: stat-ace-stat-maneuver
+    name: Stat Maneuver
+    tags: [Branch]
+    activation: Scene – Free Action
+    summary: "Its effect depends on your Chosen Stat: Attack lets a Physical Melee 1-Target Move use Melee, Pass
+      or Melee, 3-Targets range; Defense treats an incoming Physical Attack as if Defense Combat Stages were
+      +6; Special Attack changes a Special area Move’s range to Burst 1, Cone 2, Close Blast 2, or Line 4;
+      Special Defense treats an incoming Special Attack as if Special Defense Combat Stages were +6; Speed
+      lets a Move be used as Priority or a Priority Move as Priority (Advanced)."
+    sourcePage: "112"
+    prerequisites: Stat Ace, Adept Command or Focus
+    relations:
+      requires:
+        - feature: stat-ace-stat-ace
+        - {skill: [Command, Focus], rank: Adept}
+
+  - id: stat-ace-stat-mastery
+    name: Stat Mastery
+    tags: [Branch]
+    activation: Static
+    summary: "Its effect depends on your Chosen Stat: Attack—successful Push, Disarm, or Dirty Trick Maneuvers
+      make the target lose a Tick of Hit Points; Defense—if your Pokémon does not Shift during its turn, it
+      gains +5 Damage Reduction for one full round; Special Attack—increases the range of Special non-Melee
+      Moves by 2, without increasing area size; Special Defense—reduces Hit Point loss from Status
+      Afflictions, Weather, or other effects by 5, to a minimum of 1; Speed—Disengage Maneuvers become Swift
+      Actions."
+    sourcePage: "113"
+    prerequisites: Stat Maneuver
+    relations:
+      requires:
+        - feature: stat-ace-stat-maneuver
+
+  - id: stat-ace-stat-stratagem
+    name: Stat Stratagem
+    tags: [Branch, Orders, Stratagem]
+    activation: 2 AP – Standard Action
+    target: Your Pokémon
+    summary: "While Bound to your Pokémon, grants a bonus based on the Chosen Stat and its positive Combat Stages:
+      Attack increases Critical Hit Range of damaging Melee Attacks (maximum +3); Defense improves Save Checks
+      against Paralysis, Sleep, and Freeze (maximum +6); Special Attack increases Effect Range of damaging
+      Ranged Attacks (maximum +3); Special Defense improves Save Checks against Confusion, Rage, and
+      Infatuation (maximum +6); Speed increases Movement Capabilities (maximum +3)."
+    sourcePage: "113"
+    prerequisites: Stat Link, Stat Training, Master Focus or Command
+    relations:
+      requires:
+        - feature: stat-ace-stat-link
+        - feature: stat-ace-stat-training
+        - {skill: [Focus, Command], rank: Master}
+
+  - id: stat-ace-stat-embodiment
+    name: Stat Embodiment
+    tags: [Branch]
+    activation: 1 AP – Swift Action, Priority (Limited)
+    target: Your Pokémon
+    summary: "Your Pokémon gains an Ability associated with the Chosen Stat for the remainder of the Scene, even
+      if switched out. Only one Ability from this Feature may affect a Pokémon at a time; using it again
+      replaces the previous one. Attack: Sheer Force or Defiant; Defense: Filter or Battle Armor; Special
+      Attack: Tinted Lens or Competitive; Special Defense: Multiscale or Tolerance; Speed: Speed Boost or
+      Vanguard."
+    sourcePage: "113"
+    prerequisites: 4 Stat Ace Features, Expert Command or Focus
+    relations:
+      requires:
+        - {classFeatures: stat-ace, count: 4}
+        - {skill: [Command, Focus], rank: Expert}

@@ -1,0 +1,64 @@
+# Pokémon Tabletop United 1.05 Core: Hobbyist
+
+id: hobbyist
+name: Hobbyist
+group: Introductory
+tags: [Class]
+description: Broad, flexible talents across several disciplines.
+skills: [General Education, Perception]
+skillsLabel: General Education, Perception
+featureTreeStatus: transcribed
+classDirectoryPages: "67"
+classFeaturePage: "86"
+prerequisites: Novice General Education, Novice Perception
+relations:
+  requires:
+    - {skill: General Education, rank: Novice}
+    - {skill: Perception, rank: Novice}
+features:
+  - id: hobbyist-hobbyist
+    name: Hobbyist
+    tags: [Class]
+    activation: Static
+    summary: Gain three Skill Edges for which you qualify. Hobbyist Features may count as General Features when an
+      effect grants a General Feature.
+    sourcePage: "86"
+
+  - id: dilettante-hobbyist
+    name: Dilettante
+    tags: [Ranked 4]
+    activation: Static
+    summary: Each Rank grants one Edge and one General Feature from the book’s specified lists. Skill Rank
+      applications/Skill Checks mandated directly by these choices may instead use General Education or
+      Perception.
+    sourcePage: "86"
+    prerequisites: Hobbyist
+    relations:
+      requires:
+        - feature: hobbyist-hobbyist
+
+  - id: dabbler-hobbyist
+    name: Dabbler
+    tags: []
+    activation: Static
+    summary: At Level 5, 10, 20, 30 and 40 milestones, if choosing Bonus Stats also gain a qualifying Edge; if
+      choosing Bonus Edges or Features, also gain +2 Attack or Special Attack (retroactive).
+    sourcePage: "86"
+    prerequisites: Hobbyist, Expert General Education or Perception
+    relations:
+      requires:
+        - feature: hobbyist-hobbyist
+        - {skill: [General Education, Perception], rank: Expert}
+
+  - id: look-and-learn-hobbyist
+    name: Look and Learn
+    tags: []
+    activation: x2 Uses – Extended Action
+    summary: Gain one eligible class Feature without its normal prerequisites, but meet the listed special
+      prerequisite. One use for a Scene Feature and one for an Action Point Feature.
+    sourcePage: "86"
+    prerequisites: Hobbyist, Expert General Education or Perception
+    relations:
+      requires:
+        - feature: hobbyist-hobbyist
+        - {skill: [General Education, Perception], rank: Expert}

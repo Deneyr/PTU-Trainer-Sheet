@@ -1,0 +1,100 @@
+# Game of Throhs: Fortress
+
+id: fortress
+name: Fortress
+group: Game of Throhs
+tags: [Class, +Defense, Weapon]
+skills: [Combat, Focus]
+skillsLabel: Combat, Focus
+featureTreeStatus: transcribed
+classFeaturePage: "57"
+prerequisites: Novice Combat, Novice Focus
+relations:
+  requires:
+    - {skill: Combat, rank: Novice}
+    - {skill: Focus, rank: Novice}
+features:
+  - id: fortress-fortress
+    name: Fortress
+    tags: [Class, Weapon, +Defense]
+    activation: At-Will – Free Action
+    trigger: You target an enemy with a Struggle attack or Weapon Attack and end your turn adjacent to the target.
+    summary: Mark all targets of the triggering attack until the end of your next turn. Marked foes take a penalty
+      to Attack Rolls against targets other than you equal to your Focus Rank. A Mark from another source
+      overwrites yours.
+    sourcePage: "57"
+
+  - id: fortress-slow-or-steady
+    name: Slow or Steady
+    tags: [+Defense]
+    activation: Static
+    summary: Choose Analytic or Battle Armor. You gain the chosen Ability.
+    sourcePage: "57"
+    prerequisites: Fortress
+    relations:
+      requires:
+        - feature: fortress-fortress
+
+  - id: fortress-stalwart-bastion
+    name: Stalwart Bastion
+    tags: [+Defense]
+    activation: Bind 2 AP – Standard Action
+    summary: While this Feature is Bound, you and all cardinally adjacent allies gain Damage Reduction equal to
+      your Combat or Focus Rank.
+    sourcePage: "57"
+    prerequisites: Fortress
+    relations:
+      requires:
+        - feature: fortress-fortress
+
+  - id: fortress-shield-bearer
+    name: Shield Bearer
+    tags: [+Defense]
+    activation: 1 AP – Swift Action
+    summary: Immediately ready a Shield without becoming Slowed. You may grant an adjacent ally your shield’s
+      Evasion and Damage Reduction bonuses instead; they apply only while the ally remains adjacent. If that
+      ally Shifts, you may Shift alongside them as a Shift Action Interrupt. This cannot exceed your normal
+      Movement.
+    sourcePage: "57"
+    prerequisites: Stalwart Bastion
+    relations:
+      requires:
+        - feature: fortress-stalwart-bastion
+
+  - id: fortress-wall-of-iron
+    name: Wall of Iron
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the moves Iron Defense and Protect.
+    sourcePage: "57"
+    prerequisites: Fortress, Adept Combat or Focus
+    relations:
+      requires:
+        - feature: fortress-fortress
+        - {skill: [Combat, Focus], rank: Adept}
+
+  - id: fortress-guardians-punishment
+    name: Guardian's Punishment
+    tags: [+Defense]
+    activation: Scene x2 – Swift Action
+    trigger: You hit a Marked Foe with a Damaging Weapon attack
+    summary: Add your Defense Stat to the Damage Roll. The Marked Foe takes a penalty to Damage Rolls equal to
+      your Combat or Focus Rank for 1 full round.
+    sourcePage: "57"
+    prerequisites: Fortress, Expert Combat or Focus
+    relations:
+      requires:
+        - feature: fortress-fortress
+        - {skill: [Combat, Focus], rank: Expert}
+
+  - id: fortress-unstoppable-will
+    name: Unstoppable Will
+    tags: [+Defense]
+    activation: Static
+    summary: You gain the Discipline Ability.
+    sourcePage: "57"
+    prerequisites: Slow or Steady, Expert Combat or Focus
+    relations:
+      requires:
+        - feature: fortress-slow-or-steady
+        - {skill: [Combat, Focus], rank: Expert}

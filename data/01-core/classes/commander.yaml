@@ -1,0 +1,105 @@
+# Pokémon Tabletop United 1.05 Core: Commander
+
+id: commander
+name: Commander
+group: Introductory
+tags: [Class]
+description: Efficient tactical Orders and battlefield coordination.
+skills: [Command]
+skillsLabel: Command
+featureTreeStatus: transcribed
+classDirectoryPages: "67"
+classFeaturePage: "81"
+prerequisites: Novice Command
+relations:
+  requires:
+    - {skill: Command, rank: Novice}
+  grants:
+    - oneOf:
+        - feature: ravager-orders
+        - feature: marksman-orders
+        - feature: trickster-orders
+        - feature: guardian-orders
+        - feature: precision-orders
+features:
+  - id: commander-commander
+    name: Commander
+    tags: [Class]
+    activation: Static
+    summary: "Choose one: Ravager Orders, Marksman Orders, Trickster Orders, Guardian Orders, or Precision Orders.
+      Gain it even if you do not meet its prerequisites."
+    sourcePage: "81"
+
+  - id: mobilize-commander
+    name: Mobilize
+    tags: [Orders]
+    activation: At-Will – Free Action
+    summary: Target an Ally; it cannot provoke Attacks of Opportunity on its next turn. Once per encounter per Ally.
+    sourcePage: "81"
+    prerequisites: Commander
+    relations:
+      requires:
+        - feature: commander-commander
+
+  - id: leadership-commander
+    name: Leadership
+    tags: []
+    activation: Static
+    summary: Your targeted [Orders] may target any Ally, even if normally limited to your own Pokémon; other
+      conditions still apply.
+    sourcePage: "81"
+    prerequisites: Commander
+    relations:
+      requires:
+        - feature: commander-commander
+
+  - id: battle-conductor-commander
+    name: Battle Conductor
+    tags: []
+    activation: At-Will – Swift Action
+    summary: When giving targeted At-Will [Orders], target up to two additional Allies. Pay AP separately for each
+      target when applicable.
+    sourcePage: "81"
+    prerequisites: Leadership
+    relations:
+      requires:
+        - feature: leadership-commander
+
+  - id: complex-orders-commander
+    name: Complex Orders
+    tags: []
+    activation: At-Will – Shift Action
+    summary: When giving targeted [Orders], choose a different Order for each target; pay all AP costs and obey
+      all Frequency restrictions.
+    sourcePage: "81"
+    dataNote: "Erratum: Core p. 81 prints “Mastermind”, the former name of Commander."
+    prerequisites: Commander, at least two Features with the [Orders] Tag that have targets
+    relations:
+      requires:
+        - feature: commander-commander
+        # "That have targets" needs no check: Commander always gives two Orders with a target.
+        - {taggedFeatures: Orders, count: 2}
+
+  - id: tip-the-scales-commander
+    name: Tip the Scales
+    tags: []
+    activation: 2 AP – Swift Action
+    summary: When giving targeted At-Will [Orders], they instead target all allies within 10 meters.
+    sourcePage: "81"
+    prerequisites: Commander, Expert Command
+    relations:
+      requires:
+        - feature: commander-commander
+        - {skill: Command, rank: Expert}
+
+  - id: scheme-twist-commander
+    name: Scheme Twist
+    tags: []
+    activation: Scene x2 – Swift Action
+    summary: When giving targeted Daily or Scene [Orders], target up to two additional Allies.
+    sourcePage: "81"
+    prerequisites: Commander, Master Command
+    relations:
+      requires:
+        - feature: commander-commander
+        - {skill: Command, rank: Master}

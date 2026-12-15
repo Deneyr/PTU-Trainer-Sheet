@@ -1,0 +1,95 @@
+# Pokémon Tabletop United 1.05 Core: Chef
+
+id: chef
+name: Chef
+group: Professional
+tags: [Class]
+description: Crafts food with useful effects for Trainers and Pokémon.
+skills: [Intuition]
+skillsLabel: Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: 69–70
+classFeaturePage: "131"
+prerequisites: Basic Cooking, Novice Intuition
+relations:
+  requires:
+    - edge: basic-cooking
+    - {skill: Intuition, rank: Novice}
+features:
+  - id: chef-chef
+    name: Chef
+    tags: [Class]
+    activation: At-Will – Extended Action
+    summary: You may use any Chef Recipe for which you qualify.
+    sourcePage: "131"
+
+  - id: hits-the-spot-chef
+    name: Hits the Spot
+    tags: []
+    activation: 1 AP – Free Action
+    summary: When a Digestion Buff is traded in, the target gains Temporary Hit Points equal to twice your
+      Intuition Rank.
+    sourcePage: "131"
+    prerequisites: Chef
+    relations:
+      requires:
+        - feature: chef-chef
+
+  - id: culinary-appreciation-chef
+    name: Culinary Appreciation
+    tags: []
+    activation: At-Will – Extended Action
+    summary: Trade 2 Tutor Points from your Pokémon to grant it the Gluttony Ability.
+    sourcePage: "131"
+    prerequisites: Chef
+    relations:
+      requires:
+        - feature: chef-chef
+
+  - id: accentuated-taste-chef
+    name: Accentuated Taste
+    tags: []
+    activation: Static
+    summary: Assign a Taste to Snacks you create; matching Digestion Buffs grant additional effects.
+    sourcePage: "131"
+    prerequisites: Chef, Adept Intuition
+    relations:
+      requires:
+        - feature: chef-chef
+        - {skill: Intuition, rank: Adept}
+
+  - id: complex-aftertaste-chef
+    name: Complex Aftertaste
+    tags: []
+    activation: 1 AP – Free Action
+    summary: When a Digestion Buff from a snack with a Taste is traded in, the target gains the corresponding
+      basic Tasty Snack effect.
+    sourcePage: "131"
+    prerequisites: Accentuated Taste
+    relations:
+      requires:
+        - feature: accentuated-taste-chef
+
+  - id: dietician-chef
+    name: Dietician
+    tags: []
+    activation: Static
+    summary: Your Pokémon can benefit from up to seven Vitamins.
+    sourcePage: "131"
+    prerequisites: Chef, Expert Intuition
+    relations:
+      requires:
+        - feature: chef-chef
+        - {skill: Intuition, rank: Expert}
+
+  - id: dumplings-chef
+    name: Dumplings
+    tags: []
+    activation: At-Will – Extended Action
+    summary: Combine two different eligible ingredients into one Snack with both effects.
+    sourcePage: "131"
+    prerequisites: 4 Chef Features, Master Intuition
+    relations:
+      requires:
+        - {classFeatures: chef, count: 4}
+        - {skill: Intuition, rank: Master}

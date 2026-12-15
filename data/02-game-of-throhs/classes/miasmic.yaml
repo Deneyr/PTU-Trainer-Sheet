@@ -1,0 +1,99 @@
+# Game of Throhs: Miasmic
+
+id: miasmic
+name: Miasmic
+group: Game of Throhs
+tags: [Class, +Defense]
+skills: [Guile, Stealth]
+skillsLabel: Guile, Stealth
+featureTreeStatus: transcribed
+classFeaturePage: "87"
+prerequisites: Elemental Connection (Poison), Novice Stealth, Novice Guile
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Poison}
+    - {skill: Stealth, rank: Novice}
+    - {skill: Guile, rank: Novice}
+features:
+  - id: miasmic-miasmic
+    name: Miasmic
+    tags: [Class, +Defense]
+    activation: Static
+    summary: You learn the Moves Acid and Clear Smog.
+    sourcePage: "87"
+
+  - id: miasmic-corrupt-blood
+    name: Corrupt Blood
+    tags: [+Defense]
+    activation: Static
+    summary: You are immune to the Poisoned and Badly Poisoned statuses, and resist Poison-type attacks one step
+      further.
+    sourcePage: "87"
+    prerequisites: Miasmic
+    relations:
+      requires:
+        - feature: miasmic-miasmic
+
+  - id: miasmic-flexible-form
+    name: Flexible Form
+    tags: [+Defense]
+    activation: Static
+    summary: You do not gain Injuries from Massive damage. You gain a +2 bonus to Acrobatics or Athletics Checks
+      to bend, squeeze, contort your body, or avoid Trip or Grapple maneuvers.
+    sourcePage: "87"
+    prerequisites: Miasmic
+    relations:
+      requires:
+        - feature: miasmic-miasmic
+
+  - id: miasmic-vile-body
+    name: Vile Body
+    tags: [+Defense]
+    activation: Static
+    summary: Choose Absorb Force, Poison Point, or Poison Touch. You gain the chosen Ability.
+    sourcePage: "87"
+    prerequisites: Adept Guile or Stealth
+    relations:
+      requires:
+        - {skill: [Guile, Stealth], rank: Adept}
+
+  - id: miasmic-miasma-s-call
+    name: Miasma’s Call
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Acid Armor and Sludge Bomb.
+    sourcePage: "87"
+    prerequisites: Vile Body, Expert Stealth or Guile
+    relations:
+      requires:
+        - feature: miasmic-vile-body
+        - {skill: [Stealth, Guile], rank: Expert}
+
+  - id: miasmic-miasma-unleashed
+    name: Miasma Unleashed
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Sludge Wave and Toxic.
+    sourcePage: "87"
+    prerequisites: Miasma’s Call, Master Stealth or Guile
+    relations:
+      requires:
+        - feature: miasmic-miasma-s-call
+        - {skill: [Stealth, Guile], rank: Master}
+
+  - id: miasmic-miasmic-spray
+    name: Miasmic Spray
+    tags: [+Defense]
+    activation: 2 AP – Swift Action
+    summary: "Trigger: You hit with Acid, Clear Smog, Sludge Bomb, Sludge Wave, or Toxic; or use Acid Armor. Acid:
+      instead lowers all targets hit’s Special Defense by 2 Combat Stages. Clear Smog: its target loses 5 HP
+      for each Combat Stage lost. Sludge Bomb: target takes -3 to Accuracy Rolls until end of your next turn.
+      Sludge Wave: all targets in its Burst are Slowed until end of their next turn. Toxic: target’s Badly
+      Poison HP loss starts at 10 instead of 5. Acid Armor: you are not Slowed while liquefied and resist all
+      Special damage one step."
+    sourcePage: "87"
+    prerequisites: Miasma’s Call, Master Stealth or Guile
+    relations:
+      requires:
+        - feature: miasmic-miasma-s-call
+        - {skill: [Stealth, Guile], rank: Master}

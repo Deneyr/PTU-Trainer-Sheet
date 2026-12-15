@@ -1,0 +1,101 @@
+# Game of Throhs: Apparition
+
+id: apparition
+name: Apparition
+group: Game of Throhs
+tags: [Class, +Attack, Weapon]
+skills: [Intimidate, Occult Education]
+skillsLabel: Intimidate, Occult Education
+featureTreeStatus: transcribed
+classFeaturePage: "77"
+prerequisites: Elemental Connection (Ghost), Novice Intimidate, Novice Occult Education
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Ghost}
+    - {skill: Intimidate, rank: Novice}
+    - {skill: Occult Education, rank: Novice}
+features:
+  - id: apparition-apparition
+    name: Apparition
+    tags: [Class, Weapon, +Attack]
+    activation: Static
+    summary: When wielding Melee Weapons, use Occult Education or Intimidate instead of Combat to determine
+      Struggle Attack Damage Base, resist Disarm Maneuvers and qualify for a Weapon’s Moves. Your Weapon
+      Attacks always have Reach, and foes cannot activate Reaction effects that specify being hit by a Melee
+      Attack.
+    sourcePage: "77"
+
+  - id: apparition-shadow-arms
+    name: Shadow Arms
+    tags: [Weapon, +Attack]
+    activation: Static
+    summary: Learn Shadow Punch and Shadow Sneak. You may use them as Weapon Attacks when wielding Melee Weapons.
+    sourcePage: "77"
+    prerequisites: Apparition
+    relations:
+      requires:
+        - feature: apparition-apparition
+
+  - id: apparition-too-spooky
+    name: Too Spooky
+    tags: [+Attack]
+    activation: Static
+    summary: Choose Pressure or Frighten. You gain the chosen Ability.
+    sourcePage: "77"
+    prerequisites: Apparition
+    relations:
+      requires:
+        - feature: apparition-apparition
+
+  - id: apparition-silent-assassin
+    name: Silent Assassin
+    tags: [Weapon, +Attack]
+    activation: Bind 2 AP – Standard Action
+    summary: While Bound, your Struggle Attacks and Weapon Attacks deal Ghost-Type Damage, and you gain the Dead
+      Silent Capability.
+    sourcePage: "77"
+    prerequisites: Apparition, Adept Intimidate or Occult Education
+    relations:
+      requires:
+        - feature: apparition-apparition
+        - {skill: [Intimidate, Occult Education], rank: Adept}
+
+  - id: apparition-phantom-menace
+    name: Phantom Menace
+    tags: [Weapon, +Attack]
+    activation: Static
+    summary: Learn Shadow Claw and Phantom Force. You may use them as Weapon Attacks when wielding Melee Weapons.
+    sourcePage: "77"
+    prerequisites: Shadow Arms, Expert Intimidate or Occult Education
+    relations:
+      requires:
+        - feature: apparition-shadow-arms
+        - {skill: [Intimidate, Occult Education], rank: Expert}
+
+  - id: apparition-haunted-wounds
+    name: Haunted Wounds
+    tags: [Weapon, +Attack]
+    activation: Scene x2 – Free Action
+    trigger: You hit with an Apparition Move or Ghost-Type Weapon Attack.
+    summary: Repeat the triggering attack against one target after one full round, regardless of range. If it
+      hits, it deals damage as if resisted one step further. A target can be affected only once per Scene.
+    sourcePage: "77"
+    prerequisites: Shadow Arms, Master Intimidate or Occult Education
+    relations:
+      requires:
+        - feature: apparition-shadow-arms
+        - {skill: [Intimidate, Occult Education], rank: Master}
+
+  - id: apparition-shadow-form
+    name: Shadow Form
+    tags: [+Attack]
+    activation: Bind 2 AP – Swift Action
+    summary: While Bound, your Weaknesses, Resistances and Immunities become those of the Ghost Type; you are
+      immune to Cursed and gain Phasing. If already Cursed, you are cured. Unbind as a Swift Action to return
+      to normal appearance.
+    sourcePage: "77"
+    prerequisites: Silent Assassin, Expert Intimidate or Occult Education
+    relations:
+      requires:
+        - feature: apparition-silent-assassin
+        - {skill: [Intimidate, Occult Education], rank: Expert}

@@ -1,0 +1,79 @@
+# Game of Throhs: Wind Runner
+
+id: wind-runner
+name: Wind Runner
+group: Game of Throhs
+tags: [Class, +Speed]
+skills: [Acrobatics, Perception]
+skillsLabel: Acrobatics, Perception
+featureTreeStatus: transcribed
+classFeaturePage: "75"
+prerequisites: Elemental Connection (Flying), Novice Acrobatics, Novice Perception
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Flying}
+    - {skill: Acrobatics, rank: Novice}
+    - {skill: Perception, rank: Novice}
+features:
+  - id: wind-runner-wind-runner
+    name: Wind Runner
+    tags: [Class, +Speed]
+    activation: Static
+    summary: You gain the Levitate Ability. Your total Levitate Speed equals 4 plus half the higher of your
+      Acrobatics or Perception Rank.
+    sourcePage: "75"
+
+  - id: wind-runner-one-with-the-winds
+    name: One With the Winds
+    tags: [+Speed]
+    activation: Bind 2 AP – Standard Action
+    summary: "Summon a breeze that follows you; perceive the shape and texture of objects through it, even through
+      small cracks and holes. Range: Acrobatics Rank + Perception Rank meters."
+    sourcePage: "75"
+    prerequisites: Adept Perception
+    relations:
+      requires:
+        - {skill: Perception, rank: Adept}
+
+  - id: wind-runner-flight
+    name: Flight
+    tags: [+Speed]
+    activation: 1 AP – Swift Action
+    summary: Gain Sky Speed equal to your Levitate Speed plus your Acrobatics or Perception Rank for the remainder
+      of the round.
+    sourcePage: "75"
+    prerequisites: One With the Winds, Adept Acrobatics
+    relations:
+      requires:
+        - feature: wind-runner-one-with-the-winds
+        - {skill: Acrobatics, rank: Adept}
+
+  - id: wind-runner-raging-winds
+    name: Raging Winds
+    tags: [+Speed, Ranked 3]
+    activation: Static
+    summary: "Ranked 3. Learn two Moves from the Raging Winds list, each at the Rank gained or lower. Rank 1:
+      Aerial Ace, Air Cutter, Gust, Tailwind. Rank 2: Air Slash, Bounce, Defog, Feather Dance. Rank 3: Brave
+      Bird, Hurricane, Mirror Move, Sky Attack."
+    sourcePage: "75"
+    prerequisites: "Rank 1: Wind Runner; Rank 2: Expert Acrobatics or Perception; Rank 3: Master Acrobatics or Perception"
+    relations:
+      requiresByRank:
+        1:
+          - feature: wind-runner-wind-runner
+        2:
+          - {skill: [Acrobatics, Perception], rank: Expert}
+        3:
+          - {skill: [Acrobatics, Perception], rank: Master}
+
+  - id: wind-runner-gale-speed
+    name: Gale Speed
+    tags: [+Speed]
+    activation: Static
+    summary: Choose Celebrate or Gale Wings. You gain the chosen Ability.
+    sourcePage: "75"
+    prerequisites: Raging Winds Rank 1, Master Acrobatics or Perception
+    relations:
+      requires:
+        - {feature: wind-runner-raging-winds, rank: 1}
+        - {skill: [Acrobatics, Perception], rank: Master}

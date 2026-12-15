@@ -2776,17 +2776,16 @@ body::after{z-index:-1;background:
 #edgesList .skill-edge-chain{min-width:0}
 #edgesList .skill-edge-chain-track{align-content:start}
 #edgesList .skill-edge-other .edge-category-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:900px){#edgesList{column-count:1}#edgesList>.edge-category-skill{column-span:none}#edgesList .skill-edge-chain-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#edgesList{column-count:1}#edgesList>.edge-category-skill{column-span:none}#edgesList .skill-edge-chain-list,#edgesList .skill-edge-other .edge-category-cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){
   .edges-panel .edges-add-header .edge-add-control{grid-template-columns:1fr}
   .edges-panel .edges-add-header .edge-add-control>label{grid-column:1}
   .edges-panel .edges-add-header .edge-add-control>.add-btn{width:100%}
-  #edgesList .skill-edge-chain-list,#edgesList .skill-edge-other .edge-category-cards{grid-template-columns:1fr}
 }
 
 
 /* v0.4.128 — Skill Edges become a distinct, spacious lower-level section. */
-#edgesList{column-count:2;column-gap:15px;column-fill:balance}
+#edgesList{column-gap:15px}
 #edgesList>.edge-category-skill{margin-top:2px;margin-bottom:16px}
 #edgesList>.edge-category-skill>.edge-category-head{padding:15px 16px;gap:12px;background:linear-gradient(105deg,#64533b 0%,#3b4549 48%,#2c3941 100%);border-bottom-color:#b08b59}
 #edgesList>.edge-category-skill .edge-category-emblem{width:42px;height:42px;flex-basis:42px;font-size:23px;border-radius:11px}
@@ -2807,8 +2806,7 @@ body::after{z-index:-1;background:
 #edgesList .skill-edge-chain-step>.entry-card{border-radius:8px!important}
 #edgesList .skill-edge-other{margin-top:13px;padding-top:11px;border-top:1px solid #7c7769}
 #edgesList .skill-edge-subhead{padding:0 2px 9px;color:#e3c28e;letter-spacing:1px}
-@media(max-width:900px){#edgesList>.edge-category-skill{column-span:none}#edgesList .skill-edge-chain-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){#edgesList>.edge-category-skill>.edge-category-cards{padding:13px 12px 15px}#edgesList .skill-edge-chain-list{grid-template-columns:1fr;gap:12px}}
+@media(max-width:620px){#edgesList>.edge-category-skill>.edge-category-cards{padding:13px 12px 15px}#edgesList .skill-edge-chain-list{gap:12px}}
 
 /* v0.4.131 — keep General Features in the independent right-hand workspace column. */
 .dashboard[data-active-tab="trainerClasses"] .general-features-panel{

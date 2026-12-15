@@ -12,6 +12,9 @@ Desktop.ini
 *.swp
 *.swo
 
+# Copyrighted rulebooks kept locally for reference
+/documentation/
+
 # Logs and temporary files
 *.log
 npm-debug.log*

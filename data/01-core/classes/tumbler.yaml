@@ -1,0 +1,98 @@
+# Pokémon Tabletop United 1.05 Core: Tumbler
+
+id: tumbler
+name: Tumbler
+group: Fighter
+tags: [Class, +Speed]
+description: Mobile combat and evasive movement.
+skills: [Acrobatics]
+skillsLabel: Acrobatics
+featureTreeStatus: transcribed
+classDirectoryPages: 70–71
+classFeaturePage: "173"
+prerequisites: Acrobat
+relations:
+  requires:
+    - edge: acrobat
+features:
+  - id: tumbler-tumbler
+    name: Tumbler
+    tags: [Class, +Speed]
+    activation: Static
+    summary: You gain the Run Away Ability.
+    sourcePage: "173"
+
+  - id: tumbler-aerialist
+    name: Aerialist
+    tags: [+Speed]
+    activation: Static
+    summary: You learn the Moves Aerial Ace and Splash.
+    sourcePage: "173"
+    prerequisites: Tumbler
+    relations:
+      requires:
+        - feature: tumbler-tumbler
+
+  - id: tumbler-quick-gymnastics
+    name: Quick Gymnastics
+    tags: [+Speed]
+    activation: 1 AP – Free Action
+    summary: After hitting with an Attack, making a Jump, or standing up from being Tripped, you may Shift 2
+      meters. Until the end of your next turn, you do not count as Flanked or trigger Attacks of Opportunity;
+      the triggering action also does not provoke Attacks of Opportunity.
+    sourcePage: "173"
+    prerequisites: Tumbler
+    relations:
+      requires:
+        - feature: tumbler-tumbler
+
+  - id: tumbler-quick-reflexes
+    name: Quick Reflexes
+    tags: [+Speed]
+    activation: Static
+    summary: You gain the Dodge Ability.
+    sourcePage: "173"
+    prerequisites: Tumbler, Expert Acrobatics
+    relations:
+      requires:
+        - feature: tumbler-tumbler
+        - {skill: Acrobatics, rank: Expert}
+
+  - id: tumbler-death-from-above
+    name: Death From Above
+    tags: [+Speed]
+    activation: Static
+    summary: You learn the Moves Acrobatics and Bounce.
+    sourcePage: "173"
+    prerequisites: Aerialist, Expert Acrobatics
+    relations:
+      requires:
+        - feature: tumbler-aerialist
+        - {skill: Acrobatics, rank: Expert}
+
+  - id: tumbler-flip-out
+    name: Flip Out
+    tags: [+Speed]
+    activation: Static
+    summary: "Your Tumbler Moves gain additional effects: Aerial Ace may gain Pass if you forgo its Critical Hit
+      test; Splash can act as an Interrupt once per Scene and grant Damage Reduction; Acrobatics can gain its
+      extra damage while holding an Item; Bounce avoids triggering Hazards and can destroy nearby Hazards."
+    sourcePage: "173"
+    prerequisites: Aerialist, Adept Acrobatics
+    relations:
+      requires:
+        - feature: tumbler-aerialist
+        - {skill: Acrobatics, rank: Adept}
+
+  - id: tumbler-burst-of-speed
+    name: Burst of Speed
+    tags: [+Speed]
+    activation: Scene – Free Action
+    summary: At the end of your turn, choose an Initiative Count no greater than half your Initiative; you may
+      take an extra turn at that point in the round.
+    sourcePage: "173"
+    prerequisites: 5 Tumbler Features, Master Acrobatics
+    relations:
+      requires:
+        - {classFeatures: tumbler, count: 5}
+        - {skill: Acrobatics, rank: Master}

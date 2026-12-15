@@ -1,0 +1,102 @@
+# Pokémon Tabletop United 1.05 Core: Warper
+
+id: warper
+name: Warper
+group: Supernatural
+tags: [Class, +Speed]
+description: Spatial manipulation and teleportation.
+skills: [Focus, Guile]
+skillsLabel: Focus, Guile
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "195"
+prerequisites: Elemental Connection (Psychic), Novice Guile
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Psychic}
+    - {skill: Guile, rank: Novice}
+features:
+  - id: warper-warper
+    name: Warper
+    tags: [Class, +Speed]
+    activation: Static
+    summary: You gain the Probability Control Ability.
+    sourcePage: "195"
+
+  - id: warper-space-distortion
+    name: Space Distortion
+    tags: [+Speed]
+    activation: Static
+    summary: You learn the Moves Teleport and Ally Switch.
+    sourcePage: "195"
+    prerequisites: Warper
+    relations:
+      requires:
+        - feature: warper-warper
+
+  - id: warper-warping-ground
+    name: Warping Ground
+    tags: [+Speed]
+    activation: Static
+    summary: You learn the Moves Gravity and Trick.
+    sourcePage: "195"
+    prerequisites: Warper
+    relations:
+      requires:
+        - feature: warper-warper
+
+  - id: warper-strange-energy
+    name: Strange Energy
+    tags: [+Speed]
+    activation: Static
+    summary: You learn the Moves Heal Block and Magic Coat.
+    sourcePage: "195"
+    prerequisites: Warping Ground, Space Distortion
+    relations:
+      requires:
+        - feature: warper-warping-ground
+        - feature: warper-space-distortion
+
+  - id: warper-farcast
+    name: Farcast
+    tags: [+Speed]
+    activation: Daily x3 – Free Action
+    summary: "Trigger: You use Teleport or activate the Teleporter Capability. Choose one: activate Teleporter as
+      if your Teleporter value were tripled, or take one willing Pokémon or Trainer with you while teleporting
+      if they are touching you when you activate Farcast. You may expend two uses at once to choose both
+      effects."
+    sourcePage: "195"
+    prerequisites: Space Distortion, Expert Guile
+    relations:
+      requires:
+        - feature: warper-space-distortion
+        - {skill: Guile, rank: Expert}
+
+  - id: warper-warped-transmission
+    name: Warped Transmission
+    tags: [+Speed]
+    activation: 2 AP – Swift Action
+    summary: "Trigger: You activate the Teleporter Capability or use Ally Switch. All adjacent foes to the square
+      where you end have Evasion lowered by 3 for one full round and cannot trigger Attacks of Opportunity
+      against you for Shifting until the end of your next turn."
+    sourcePage: "195"
+    prerequisites: Farcast, Master Guile
+    relations:
+      requires:
+        - feature: warper-farcast
+        - {skill: Guile, rank: Master}
+
+  - id: warper-reality-bender
+    name: Reality Bender
+    tags: [+Speed]
+    activation: Daily – Free Action
+    summary: "You may influence a random in-world event: the GM offers two possible outcomes and you choose which
+      occurs. You may also produce a common item worth $250 or less that you would normally possess, but only
+      when you have none available and intend to use it immediately; created items cannot be stored. This
+      applies to in-world events, not dice rolls used to play the game."
+    sourcePage: "195"
+    prerequisites: Warper, Expert Guile
+    relations:
+      requires:
+        - feature: warper-warper
+        - {skill: Guile, rank: Expert}

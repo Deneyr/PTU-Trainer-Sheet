@@ -1,0 +1,85 @@
+# Pokémon Tabletop United 1.05 Core: Martial Artist
+
+id: martial-artist
+name: Martial Artist
+group: Fighter
+tags: [Class]
+description: Direct combat and specialized fighting styles.
+skills: [Combat]
+skillsLabel: Combat
+featureTreeStatus: transcribed
+classDirectoryPages: 70–71
+classFeaturePage: "161"
+prerequisites: Basic Martial Arts, Novice Combat
+relations:
+  requires:
+    - edge: basic-martial-arts
+    - {skill: Combat, rank: Novice}
+features:
+  - id: martial-artist-martial-artist
+    name: Martial Artist
+    tags: [Class]
+    activation: Static
+    summary: Choose one listed Martial Artist Ability and gain its associated tags; later Martial Artist Features
+      grant those tags as well.
+    sourcePage: "161"
+
+  - id: martial-artist-martial-training
+    name: Martial Training
+    tags: [Ranked 3]
+    activation: Static
+    summary: Learn two Martial Artist Moves of the selected Rank or lower; you must meet each Move’s prerequisites.
+    sourcePage: "161"
+    prerequisites: "Rank 1: Martial Artist; Rank 2: Martial Artist, Expert Combat; Rank 3: Martial Artist, Master Combat"
+    relations:
+      requiresByRank:
+        1:
+          - feature: martial-artist-martial-artist
+        2:
+          - feature: martial-artist-martial-artist
+          - {skill: Combat, rank: Expert}
+        3:
+          - feature: martial-artist-martial-artist
+          - {skill: Combat, rank: Master}
+
+  - id: martial-artist-my-kung-fu-is-stronger
+    name: My Kung-Fu is Stronger
+    tags: []
+    activation: At-Will – Free Action
+    summary: When a foe provokes an Attack of Opportunity, you may use Rock Smash instead of an unarmed Struggle
+      Attack; if you do, its Effect Range increases by 2.
+    sourcePage: "162"
+    prerequisites: Martial Training Rank 1
+    relations:
+      requires:
+        - {feature: martial-artist-martial-training, rank: 1}
+
+  - id: martial-artist-second-strike
+    name: Second Strike
+    tags: []
+    activation: At-Will – Free Action
+    summary: After failing a Grapple, Push, Trip, or Disarm Opposed Roll, immediately use Rock Smash or a Struggle
+      Attack against the target as a Free Action.
+    sourcePage: "162"
+    prerequisites: Martial Artist
+    relations:
+      requires:
+        - feature: martial-artist-martial-artist
+
+  - id: martial-artist-martial-achievement
+    name: Martial Achievement
+    tags: []
+    activation: Static
+    summary: Gain a Martial Achievement corresponding to your chosen Martial Artist Ability.
+    sourcePage: "162"
+    choiceOptions:
+      - Wrestlemania (Guts)
+      - Bend Like the Willow (Limber)
+      - Heightened Intensity (Inner Focus)
+      - Soft Landing (Reckless)
+      - Pummeling Momentum (Iron Fist)
+      - Whirlwind Strikes (Technician)
+    prerequisites: Martial Artist
+    relations:
+      requires:
+        - feature: martial-artist-martial-artist

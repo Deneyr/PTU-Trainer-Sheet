@@ -5,7 +5,7 @@ const assert=require('assert');
 const vm=require('vm');
 const app=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
 const start=app.indexOf('function classFeatureCount(');
-const end=app.indexOf('\nfunction evaluatePrerequisite',start);
+const end=app.indexOf('\nfunction prerequisiteContext',start);
 assert(start>=0&&end>start,'The production Class Feature counter is available');
 const context={
  state:{classes:[{name:'Ace Trainer'},{name:'Commander'}],features:[{featureId:'ace-extra',name:'Ace Extra',classId:'ace-trainer'}]},

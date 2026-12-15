@@ -1,0 +1,82 @@
+# Game of Throhs: Swarmlord
+
+id: swarmlord
+name: Swarmlord
+group: Game of Throhs
+tags: [Class]
+skills: [Command, Survival]
+skillsLabel: Command, Survival
+featureTreeStatus: transcribed
+classFeaturePage: "63"
+prerequisites: Elemental Connection (Bug), Novice Survival, Novice Command
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Bug}
+    - {skill: Survival, rank: Novice}
+    - {skill: Command, rank: Novice}
+features:
+  - id: swarmlord-swarmlord
+    name: Swarmlord
+    tags: [Class]
+    activation: Static
+    summary: Choose either Arachnid's Embrace or Monarch's Embrace. You gain the Ability and Stat Tag associated
+      with that Embrace, and gain the same Stat Tag whenever you gain another Swarmlord Feature.
+    sourcePage: "63"
+
+  - id: swarmlord-how-to-shoot-web
+    name: How To Shoot Web
+    tags: []
+    activation: Static
+    summary: You gain the Threaded and Wallclimber Capabilities.
+    sourcePage: "63"
+    prerequisites: Swarmlord
+    relations:
+      requires:
+        - feature: swarmlord-swarmlord
+
+  - id: swarmlord-enhanced-embrace
+    name: Enhanced Embrace
+    tags: [Ranked 3]
+    activation: Static
+    summary: "Learn two Moves from the list below at the Rank of Enhanced Embrace you are taking or lower. Moves
+      marked with an Embrace require that Embrace to be chosen. Rank 1: Defend Order, Fury Cutter, Fell
+      Needle; Struggle Bug (Monarch); Sticky Web (Arachnid). Rank 2: Infestation, Signal Beam, Steamroller;
+      Attack Order (Arachnid); Powder (Monarch). Rank 3: Bug Buzz, Mega Horn; Quiver Dance (Monarch); Spider
+      Web (Arachnid)."
+    sourcePage: "63"
+    prerequisites: "Rank 1: Swarmlord; Rank 2: Adept Command or Survival; Rank 3: Expert Command or Survival"
+    relations:
+      requiresByRank:
+        1:
+          - feature: swarmlord-swarmlord
+        2:
+          - {skill: [Command, Survival], rank: Adept}
+        3:
+          - {skill: [Command, Survival], rank: Expert}
+
+  - id: swarmlord-broodlord
+    name: Broodlord
+    tags: []
+    activation: Static
+    summary: "You gain the following Ability based on your Embrace: Arachnid’s Embrace grants Tinted Lens;
+      Monarch’s Embrace grants Compound Eyes."
+    sourcePage: "63"
+    prerequisites: Enhanced Embrace Rank 2, Expert Command or Survival
+    relations:
+      requires:
+        - {feature: swarmlord-enhanced-embrace, rank: 2}
+        - {skill: [Command, Survival], rank: Expert}
+
+  - id: swarmlord-pheromone-markers
+    name: Pheromone Markers
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: You hit a foe with a damaging Bug-Type attack
+    summary: "The triggering foe gains 1 Pheromone Stack. Your Bug-Type attacks gain +2 to Accuracy Rolls and +1
+      Critical Hit range against foes for each Pheromone Stack they have. Once per Scene per foe, when they
+      gain their third or higher Pheromone Stack, roll 1d6: 1–2 Confused; 3–4 Suppressed; 5–6 Enraged."
+    sourcePage: "63"
+    prerequisites: Enhanced Embrace Rank 1
+    relations:
+      requires:
+        - {feature: swarmlord-enhanced-embrace, rank: 1}

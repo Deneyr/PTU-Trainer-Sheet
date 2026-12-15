@@ -1,43 +1,34 @@
+'use strict';
+
+const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
+const { trainer, catalog } = require('./helpers/prerequisites.js');
 
-const root = require('node:path').join(__dirname, '..');
-const window = {};
-vm.runInNewContext(fs.readFileSync(require('node:path').join(root, 'catalog.js'), 'utf8'), { window });
-const source = fs.readFileSync(require('node:path').join(root, 'app.js'), 'utf8');
-const start = source.indexOf('function prereqStatus(');
-const end = source.indexOf('function missingPrerequisiteMarkup', start);
-const skillNames = ['Acrobatics','Athletics','Combat','Intimidate','Stealth','Survival','General Education','Medicine Education','Occult Education','Pokémon Education','Technology Education','Guile','Perception','Charm','Command','Focus','Intuition'];
-const ranks = ['Pathetic','Untrained','Novice','Adept','Expert','Master'];
-const state = { level: 1, skills: Object.fromEntries(skillNames.map(name => [name, 'Untrained'])), features: [], edges: [], classes: [] };
-const context = {
-  state,
-  SKILLS: skillNames.map(name => [name]),
-  RANKS: ranks,
-  rank: name => ranks.indexOf(state.skills[name] || 'Untrained') + 1,
-  catalogFor: type => window.PTU_CATALOG[type] || [],
-  ownedFeature: id => state.features.some(item => item.featureId === id),
-  evaluatePrerequisite: () => ({ ok: false, unknown: true, missing: ['manual review'] })
-};
-vm.runInNewContext(source.slice(start, end), context);
+test('a new Trainer qualifies for no Class, and only Pokémon-specific ones need review', () => {
+  const beginner = trainer();
+  assert.equal(catalog.classes.length, 61);
+  const results = Array.from(catalog.classes, item => [item.name, beginner.check(item.id)]);
+  assert.deepEqual(results.filter(([, result]) => result.ok).map(([name]) => name), []);
+  assert.deepEqual(results.filter(([, result]) => result.unknown).map(([name]) => name).sort(), ['Style Expert', 'Type Ace']);
+});
 
-const classes = window.PTU_CATALOG.classes;
-assert.equal(classes.length, 61, 'all 61 catalogued Classes are audited');
-const statuses = classes.map(item => ({ name: item.name, ...context.prereqStatus(item) }));
-assert.equal(statuses.filter(item => item.ok).length, 0, 'an empty Trainer cannot pass a Class prerequisite set');
-const review = statuses.filter(item => item.unknown).map(item => item.name).sort();
-assert.equal(review.join(', '), 'Style Expert, Type Ace', 'only Pokémon-specific Class requirements remain manual review');
-const arcanist = statuses.find(item => item.name === 'Arcanist');
-assert.equal(arcanist.unknown, false, 'Arcanist no longer has an unrecognized prerequisite');
-assert.ok(arcanist.missing.includes('Arcane Training'), 'Arcanist identifies its missing General Feature');
-const arcaneTraining = window.PTU_CATALOG.features.find(item => item.id === 'arcane-training');
-assert.ok(arcaneTraining, 'Arcane Training exists in the source-backed Feature catalogue');
-assert.equal(context.prereqStatus(arcaneTraining).unknown, false, 'Arcane Training prerequisites are parsed as known Skill and Edge requirements');
-state.skills['Occult Education'] = 'Novice';
-state.edges.push({ name: 'Mystic Senses' });
-assert.equal(context.prereqStatus(arcaneTraining).ok, true, 'Arcane Training is valid when Occult Education and Mystic Senses are present');
-state.features.push({ featureId: 'arcane-training', name: 'Arcane Training' });
-assert.equal(context.prereqStatus(classes.find(item => item.name === 'Arcanist')).ok, true, 'Arcanist is valid when Arcane Training is owned');
+test('Arcanist follows Arcane Training', () => {
+  assert.ok(trainer().check('arcanist').missing.includes('Arcane Training'));
+  assert.equal(trainer({ skills: { 'Occult Education': 'Novice' }, edges: ['Mystic Senses'] }).check('arcane-training').ok, true);
+  assert.equal(trainer({ features: ['arcane-training'] }).check('arcanist').ok, true);
+});
 
-console.log('Class prerequisite audit: 8 assertions passed across 61 Classes.');
+test('Class Features have their own prerequisites and tags, not a copy of the Class ones', () => {
+  const { requires, requiresByRank } = catalog.relations;
+  for (const item of catalog.classes) {
+    const own = JSON.stringify(requires[item.id]);
+    for (const feature of catalog.features.filter(entry => entry.classId === item.id && entry.name !== item.name)) {
+      assert.notEqual(JSON.stringify(requires[feature.id]), own, `${feature.id} repeats the prerequisites of ${item.name}`);
+      assert.ok(!feature.tags.includes('Class'), `${feature.id} is not a Class`);
+    }
+  }
+  // Core pp. 75, 78, 155.
+  assert.equal(JSON.stringify(requires['signature-technique-ace-trainer']), JSON.stringify([{ feature: 'elite-trainer-ace-trainer' }, { skill: 'Command', rank: 'Expert' }]));
+  assert.equal(JSON.stringify(requires['gotta-catch-em-all-capture-specialist']), JSON.stringify([{ feature: 'advanced-capture-techniques-capture-specialist', rank: 3 }]));
+  assert.equal(JSON.stringify(requiresByRank['athletic-moves-athlete'][3]), JSON.stringify([{ feature: 'athlete-athlete' }, { skill: 'Athletics', rank: 'Master' }]));
+});

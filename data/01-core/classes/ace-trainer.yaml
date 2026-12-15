@@ -1,0 +1,100 @@
+# Pokémon Tabletop United 1.05 Core: Ace Trainer
+
+id: ace-trainer
+name: Ace Trainer
+group: Introductory
+tags: [Class]
+description: General-purpose Pokémon training and team development.
+skills: [Command]
+skillsLabel: Command
+featureTreeStatus: transcribed
+classDirectoryPages: "67"
+classFeaturePage: "75"
+prerequisites: Novice Command
+relations:
+  requires:
+    - {skill: Command, rank: Novice}
+features:
+  - id: ace-trainer-ace-trainer
+    name: Ace Trainer
+    tags: [Class]
+    activation: Drain 1 AP – Extended Action
+    trigger: You spend at least half an hour training your Pokémon
+    summary: After at least 30 minutes training, choose one non-HP Stat for each trained Pokémon; it becomes
+      Trained until an Extended Rest. Trained defaults to +1 Combat Stage. One Trained Stat per Pokémon.
+    sourcePage: "75"
+
+  - id: perseverance-ace-trainer
+    name: Perseverance
+    tags: []
+    activation: 1 AP – Free Action
+    summary: When your Pokémon would gain an Injury, it does not. Once per Scene per target.
+    sourcePage: "75"
+    prerequisites: Ace Trainer
+    relations:
+      requires:
+        - feature: ace-trainer-ace-trainer
+
+  - id: elite-trainer-ace-trainer
+    name: Elite Trainer
+    tags: []
+    activation: Static
+    summary: Choose Agility Training, Brutal Training, Focused Training, or Inspired Training; gain it even
+      without its prerequisites. During training, apply up to two different Training Features to each Pokémon.
+    sourcePage: "75"
+    prerequisites: Ace Trainer
+    relations:
+      requires:
+        - feature: ace-trainer-ace-trainer
+
+  - id: critical-moment-ace-trainer
+    name: Critical Moment
+    tags: [Orders]
+    activation: Scene x2 – Standard Action
+    summary: Target a Pokémon with Training Features applied; triple their bonuses until the end of your next turn.
+    sourcePage: "75"
+    prerequisites: Elite Trainer, Adept Command
+    relations:
+      requires:
+        - feature: elite-trainer-ace-trainer
+        - {skill: Command, rank: Adept}
+
+  - id: top-percentage-ace-trainer
+    name: Top Percentage
+    tags: []
+    activation: At-Will – Free Action
+    summary: When a Pokémon reaches a Level divisible by 5, it gains an extra Tutor Point. Maximum four uses per
+      Pokémon; after the fourth, increase each Base Stat by +1.
+    sourcePage: "75"
+    prerequisites: Ace Trainer, Expert Command
+    relations:
+      requires:
+        - feature: ace-trainer-ace-trainer
+        - {skill: Command, rank: Expert}
+
+  - id: signature-technique-ace-trainer
+    name: Signature Technique
+    tags: []
+    activation: At-Will – Extended Action
+    summary: A Pokémon with at least 2 Tutor Points spends 2 Tutor Points to designate one known Move as its
+      Signature Technique and apply one eligible modification. One at a time; replacing/forgetting it refunds
+      1 Tutor Point.
+    sourcePage: "75"
+    prerequisites: Elite Trainer, Expert Command
+    relations:
+      requires:
+        - feature: elite-trainer-ace-trainer
+        - {skill: Command, rank: Expert}
+
+  - id: champ-in-the-making-ace-trainer
+    name: Champ in the Making
+    tags: []
+    activation: Drain 1 AP – Free Action
+    summary: When using Ace Trainer to give Trained Stats, choose two Trained Stats per Pokémon instead of one.
+      Maximum two.
+    sourcePage: "75"
+    prerequisites: 4 Ace Trainer Features, Master Command
+    relations:
+      requires:
+        - {classFeatures: ace-trainer, count: 4}
+        - {skill: Command, rank: Master}

@@ -1,0 +1,102 @@
+# Pokémon Tabletop United 1.05 Core: Enduring Soul
+
+id: enduring-soul
+name: Enduring Soul
+group: Battling Style
+tags: [Class]
+description: Durability and defensive support for Pokémon.
+skills: [Athletics, Focus]
+skillsLabel: Athletics, Focus
+featureTreeStatus: transcribed
+classDirectoryPages: "68"
+classFeaturePage: "99"
+prerequisites: Novice Athletics and Focus
+relations:
+  requires:
+    - {skill: Athletics, rank: Novice}
+    - {skill: Focus, rank: Novice}
+features:
+  - id: enduring-soul-enduring-soul
+    name: Enduring Soul
+    tags: [Class]
+    activation: Static
+    summary: When your Pokémon level up, you may increase their HP stat without applying Base Relation, and you do
+      not need to correct other Stats to account for the increased HP.
+    sourcePage: "99"
+
+  - id: enduring-soul-staying-power
+    name: Staying Power
+    tags: []
+    activation: Scene – Free Action
+    trigger: Your Pokémon Takes a Breather
+    summary: Your Pokémon may Take a Breather while Confused or Enraged, without Tripping or shifting away; you
+      choose whether Combat Stages reset.
+    sourcePage: "99"
+    prerequisites: Enduring Soul
+    relations:
+      requires:
+        - feature: enduring-soul-enduring-soul
+
+  - id: enduring-soul-resilience
+    name: Resilience
+    tags: []
+    activation: 2 AP – Free Action
+    trigger: Your Pokémon is hit by a Critical Hit or gains a Status Affliction (or both)
+    summary: The Pokémon does not gain the triggering Status Affliction, and the triggering attack deals damage as
+      if it were not a Critical Hit. Once per target per Scene.
+    sourcePage: "99"
+    prerequisites: Awareness, Expert Athletics or Focus
+    relations:
+      requires:
+        - feature: enduring-soul-awareness
+        - {skill: [Athletics, Focus], rank: Expert}
+
+  - id: enduring-soul-shrug-off
+    name: Shrug Off
+    tags: []
+    activation: Static
+    summary: Once per day, each Pokémon may spend a Shift Action to remove 1 Injury; this may also be activated as
+      a Free Action when it Takes a Breather.
+    sourcePage: "99"
+    prerequisites: Staying Power
+    relations:
+      requires:
+        - feature: enduring-soul-staying-power
+
+  - id: enduring-soul-awareness
+    name: Awareness
+    tags: []
+    activation: Static
+    summary: Your Pokémon gain +2 to all Save Checks.
+    sourcePage: "99"
+    prerequisites: Enduring Soul, 3 Pokémon with a Defensive Ability*
+    relations:
+      requires:
+        - feature: enduring-soul-enduring-soul
+        - manual: 3 Pokémon with a Defensive Ability
+
+  - id: enduring-soul-not-yet
+    name: Not Yet!
+    tags: []
+    activation: Scene – Free Action
+    trigger: Your Pokémon is Fainted, but is not at less than -100% Hit Points
+    summary: Before fainting, the Pokémon gains an Injury and may use a Move as an Interrupt, then immediately faints.
+    sourcePage: "99"
+    prerequisites: Enduring Soul, Expert Athletics or Focus
+    relations:
+      requires:
+        - feature: enduring-soul-enduring-soul
+        - {skill: [Athletics, Focus], rank: Expert}
+
+  - id: enduring-soul-vim-and-vigor
+    name: Vim and Vigor
+    tags: []
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points
+    summary: The target loses 2 Tutor Points and gains the Vigor Ability.
+    sourcePage: "99"
+    prerequisites: Shrug Off, Master Athletics or Focus
+    relations:
+      requires:
+        - feature: enduring-soul-shrug-off
+        - {skill: [Athletics, Focus], rank: Master}

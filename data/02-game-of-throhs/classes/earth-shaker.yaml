@@ -1,0 +1,85 @@
+# Game of Throhs: Earth Shaker
+
+id: earth-shaker
+name: Earth Shaker
+group: Game of Throhs
+tags: [Class, +Defense]
+skills: [Focus, Intuition]
+skillsLabel: Focus, Intuition
+featureTreeStatus: transcribed
+classFeaturePage: "81"
+prerequisites: Elemental Connection (Ground), Novice Intuition, Novice Focus
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Ground}
+    - {skill: Intuition, rank: Novice}
+    - {skill: Focus, rank: Novice}
+features:
+  - id: earth-shaker-earth-shaker
+    name: Earth Shaker
+    tags: [Class, +Defense]
+    activation: Static
+    summary: Choose two of Bulldoze, Mud Shot, or Sand-Attack. You learn the chosen Moves.
+    sourcePage: "81"
+
+  - id: earth-shaker-earthen-bond
+    name: Earthen Bond
+    tags: [+Defense]
+    activation: Static
+    summary: You gain Tremorsense and Naturewalk (Cave, Mountain, and Desert).
+    sourcePage: "81"
+    prerequisites: Earth Shaker
+    relations:
+      requires:
+        - feature: earth-shaker-earth-shaker
+
+  - id: earth-shaker-ground-out
+    name: Ground Out
+    tags: [+Defense]
+    activation: Static
+    summary: Choose two of Drill Run, Magnitude, or Mud Bomb. You learn the chosen Moves.
+    sourcePage: "81"
+    prerequisites: Earth Shaker, Expert Focus or Intuition
+    relations:
+      requires:
+        - feature: earth-shaker-earth-shaker
+        - {skill: [Focus, Intuition], rank: Expert}
+
+  - id: earth-shaker-earth-mother-s-blessing
+    name: Earth Mother’s Blessing
+    tags: [+Defense, Ranked 2]
+    activation: Static
+    summary: Each Rank, choose Arena Trap or Lightning Rod. You gain the chosen Ability. Rank 2 requires Ground Out.
+    sourcePage: "81"
+    prerequisites: "Rank 1: Adept Focus or Intuition; Rank 2: Ground Out, Master Focus or Intuition"
+    relations:
+      requiresByRank:
+        1:
+          - {skill: [Focus, Intuition], rank: Adept}
+        2:
+          - feature: earth-shaker-ground-out
+          - {skill: [Focus, Intuition], rank: Master}
+
+  - id: earth-shaker-tectonic-shift
+    name: Tectonic Shift
+    tags: [+Defense]
+    activation: Static
+    summary: Choose two of Earthquake, Earth Power, or Sand Tomb. You learn the chosen Moves.
+    sourcePage: "81"
+    prerequisites: Ground Out, Master Focus or Intuition
+    relations:
+      requires:
+        - feature: earth-shaker-ground-out
+        - {skill: [Focus, Intuition], rank: Master}
+
+  - id: earth-shaker-earthshifter
+    name: Earthshifter
+    tags: [+Defense]
+    activation: 2 AP – Swift Action
+    summary: "Trigger: You hit with a damaging Ground-Type Move. Initiate a Trip Maneuver against one target of
+      the Move; it automatically hits, and you may use Focus or Intuition for the opposed check."
+    sourcePage: "81"
+    prerequisites: Ground Out
+    relations:
+      requires:
+        - feature: earth-shaker-ground-out

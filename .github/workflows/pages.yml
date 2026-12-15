@@ -26,8 +26,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      - name: Check JavaScript syntax
+      - name: Install development dependencies
+        run: npm ci
+
+      - name: Check catalogue data and JavaScript syntax
         run: npm run check
 
       - name: Run regression tests

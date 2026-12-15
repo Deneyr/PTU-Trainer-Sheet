@@ -1,0 +1,108 @@
+# Pokémon Tabletop United 1.05 Core: Hunter
+
+id: hunter
+name: Hunter
+group: Fighter
+tags: [Class, +Speed]
+description: Cooperative pursuit and attacks alongside Pokémon.
+skills: [Stealth, Survival]
+skillsLabel: Stealth, Survival
+prerequisiteNotes: The Core manual prints “Survial”; this appears to be a typographical error for “Survival”.
+  The printed wording is preserved here.
+featureTreeStatus: transcribed
+classDirectoryPages: 70–71
+classFeaturePage: "159"
+prerequisites: Novice Survial, Novice Stealth
+relations:
+  requires:
+    - {skill: Survival, rank: Novice}
+    - {skill: Stealth, rank: Novice}
+features:
+  - id: hunter-hunter
+    name: Hunter
+    tags: [Class, +Speed]
+    activation: Static
+    summary: Choose Teamwork or Pack Hunt; you and your Pokémon coordinate to restrict and pursue targets.
+    sourcePage: "159"
+
+  - id: hunter-pack-tactics
+    name: Pack Tactics
+    tags: [+Speed]
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points
+    summary: Teach one Pokémon with at least 2 Tutor Points either Pack Hunt or Teamwork, spending 2 of its Tutor
+      Points; each Pokémon can be targeted only once.
+    sourcePage: "159"
+    prerequisites: Hunter
+    relations:
+      requires:
+        - feature: hunter-hunter
+
+  - id: hunter-finisher
+    name: Finisher
+    tags: [+Speed]
+    activation: Static
+    summary: You and your Pokémon gain +5 to Damage Rolls against targets that are Fainted, Flinched, Sleeping,
+      Stuck, Slowed, Trapped, or Tripped.
+    sourcePage: "159"
+    prerequisites: Hunter, Adept Stealth, Adept Survival
+    relations:
+      requires:
+        - feature: hunter-hunter
+        - {skill: Stealth, rank: Adept}
+        - {skill: Survival, rank: Adept}
+
+  - id: hunter-surprise
+    name: Surprise!
+    tags: [+Speed]
+    activation: X AP – Swift Action
+    summary: Against a foe that does not anticipate the attack, or is adjacent to your Pokémon with Pack Hunt or
+      Teamwork, roll twice for the triggering attack and use the better result; if both hit, the target is
+      Flinched. Once per Scene per target.
+    sourcePage: "159"
+    prerequisites: Hunter, Adept Stealth or Survival
+    relations:
+      requires:
+        - feature: hunter-hunter
+        - {skill: [Stealth, Survival], rank: Adept}
+
+  - id: hunter-hunters-reflexes
+    name: Hunter’s Reflexes
+    tags: [+Speed]
+    activation: Static
+    summary: You and your Pokémon may make up to three Attacks of Opportunity each round; your attacks count as
+      adjacent and Melee for specified Pack Hunt and Teamwork interactions.
+    sourcePage: "159"
+    prerequisites: Hunter, Adept Stealth or Survival
+    relations:
+      requires:
+        - feature: hunter-hunter
+        - {skill: [Stealth, Survival], rank: Adept}
+
+  - id: hunter-dont-look-away
+    name: Don’t Look Away
+    tags: [+Speed]
+    activation: 1 AP – Free Action
+    summary: When you or a Pokémon with Pack Hunt or Teamwork hits with an Attack of Opportunity, the target loses
+      a Tick of Hit Points and is Slowed for 1 round; once per round.
+    sourcePage: "159"
+    prerequisites: Pack Tactics, Adept Stealth, Adept Survival
+    relations:
+      requires:
+        - feature: hunter-pack-tactics
+        - {skill: Stealth, rank: Adept}
+        - {skill: Survival, rank: Adept}
+
+  - id: hunter-pack-master
+    name: Pack Master
+    tags: [+Speed]
+    activation: Static
+    summary: Improves Teamwork; successful Pack Hunt hits grant you and your Pokémon +2 Accuracy and +5 Damage
+      against that foe until the end of the next turn.
+    sourcePage: "159"
+    prerequisites: Pack Tactics, Expert Stealth, Expert Survival
+    relations:
+      requires:
+        - feature: hunter-pack-tactics
+        - {skill: Stealth, rank: Expert}
+        - {skill: Survival, rank: Expert}

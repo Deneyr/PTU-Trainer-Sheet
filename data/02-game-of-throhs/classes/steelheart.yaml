@@ -1,0 +1,101 @@
+# Game of Throhs: Steelheart
+
+id: steelheart
+name: Steelheart
+group: Game of Throhs
+tags: [Class, +Defense, Weapon]
+skills: [Athletics, Focus]
+skillsLabel: Athletics, Focus
+featureTreeStatus: transcribed
+classFeaturePage: "91"
+prerequisites: Elemental Connection (Steel), Novice Athletics, Novice Focus
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Steel}
+    - {skill: Athletics, rank: Novice}
+    - {skill: Focus, rank: Novice}
+features:
+  - id: steelheart-steelheart
+    name: Steelheart
+    tags: [Class, Weapon, +Defense]
+    activation: Static
+    summary: When wielding metal Melee Weapons, you may use Athletics or Focus instead of Combat to determine your
+      Struggle Attack Damage Base, qualify for a Weapon’s Moves, and resist Disarm Checks. When your Weapon
+      Attack hits a foe who hit you with a Melee attack earlier in the same round, that foe loses a Tick of
+      Hit Points.
+    sourcePage: "91"
+
+  - id: steelheart-champion-of-steel
+    name: Champion of Steel
+    tags: [Weapon, +Defense]
+    activation: 1 AP – Free Action
+    summary: "Trigger: You make a Weapon Attack. The attack or Move increases your Defense by 1 Combat Stage on
+      16+, and you may have it deal Steel-Type Damage."
+    sourcePage: "91"
+    prerequisites: Steelheart
+    relations:
+      requires:
+        - feature: steelheart-steelheart
+
+  - id: steelheart-steel-wind
+    name: Steel Wind
+    tags: [Weapon, +Defense]
+    activation: Static
+    summary: You learn Bullet Punch and Metal Claw. You may use these Moves as Weapon Attacks when wielding Melee
+      Weapons.
+    sourcePage: "91"
+    prerequisites: Steelheart
+    relations:
+      requires:
+        - feature: steelheart-steelheart
+
+  - id: steelheart-reactive-armour
+    name: Reactive Armour
+    tags: [+Defense]
+    activation: Scene x2 – Free Action
+    summary: "Trigger: You gain an Injury or take a Critical Hit while wearing metallic Armor. All foes within
+      Burst 1 lose HP equal to double your Athletics or Focus Rank, and you gain Damage Reduction equal to
+      double that Rank for one full round."
+    sourcePage: "91"
+    prerequisites: Steelheart, Adept Athletics or Focus
+    relations:
+      requires:
+        - feature: steelheart-steelheart
+        - {skill: [Athletics, Focus], rank: Adept}
+
+  - id: steelheart-impenetrable
+    name: Impenetrable
+    tags: [+Defense]
+    activation: Static
+    summary: You gain the Bulletproof Ability.
+    sourcePage: "91"
+    prerequisites: Steelheart, Expert Athletics or Focus
+    relations:
+      requires:
+        - feature: steelheart-steelheart
+        - {skill: [Athletics, Focus], rank: Expert}
+
+  - id: steelheart-master-of-arms
+    name: Master of Arms
+    tags: [Weapon, +Defense]
+    activation: Static
+    summary: You learn the Call to Arms and Unlimited Steel Works Talents.
+    sourcePage: "91"
+    prerequisites: Steelheart, Expert Athletics or Focus
+    relations:
+      requires:
+        - feature: steelheart-steelheart
+        - {skill: [Athletics, Focus], rank: Expert}
+
+  - id: steelheart-man-of-steel
+    name: Man of Steel
+    tags: [Weapon, +Defense]
+    activation: Static
+    summary: You learn Meteor Mash and King’s Shield. You may use these Moves as Weapon Attacks when wielding
+      Melee Weapons.
+    sourcePage: "91"
+    prerequisites: Steelheart, Master Athletics or Focus
+    relations:
+      requires:
+        - feature: steelheart-steelheart
+        - {skill: [Athletics, Focus], rank: Master}

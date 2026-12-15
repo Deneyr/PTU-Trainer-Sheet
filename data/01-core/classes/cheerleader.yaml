@@ -1,0 +1,103 @@
+# Pokémon Tabletop United 1.05 Core: Cheerleader
+
+id: cheerleader
+name: Cheerleader
+group: Battling Style
+tags: [Class]
+description: Motivational Orders and ally support.
+skills: [Charm]
+skillsLabel: Charm
+featureTreeStatus: transcribed
+classDirectoryPages: "68"
+classFeaturePage: "93"
+prerequisites: Inspired Training, Novice Charm
+relations:
+  requires:
+    - feature: inspired-training
+    - {skill: Charm, rank: Novice}
+features:
+  - id: cheerleader-cheerleader
+    name: Cheerleader
+    tags: [Class]
+    activation: X AP – Free Action
+    trigger: You use Orders
+    summary: "When you use Orders, choose Cheered, Excited, or Motivated; allies affected by that Order gain the
+      chosen condition. The AP cost depends on the number of allies affected: 0 AP for one ally, 1 AP for two
+      or more."
+    sourcePage: "93"
+
+  - id: cheerleader-cheer-brigade
+    name: Cheer Brigade
+    tags: []
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points remaining
+    summary: The target Pokémon loses 2 Tutor Points and gains the Friend Guard Ability.
+    sourcePage: "93"
+    prerequisites: Cheerleader
+    relations:
+      requires:
+        - feature: cheerleader-cheerleader
+
+  - id: cheerleader-moment-of-action
+    name: Moment of Action
+    tags: [Orders]
+    activation: At-Will – Standard Action
+    target: Up to two Allied Trainers
+    summary: Each target gains 1 Temporary Action Point; these Action Points disappear after one full Round.
+    sourcePage: "93"
+    prerequisites: Cheerleader
+    relations:
+      requires:
+        - feature: cheerleader-cheerleader
+
+  - id: cheerleader-gleeful-interference
+    name: Gleeful Interference
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon with Friend Guard hits a foe with a damaging attack
+    summary: The triggering foe takes a -2 penalty to Accuracy for one full Round.
+    sourcePage: "93"
+    prerequisites: Cheer Brigade, Adept Charm
+    relations:
+      requires:
+        - feature: cheerleader-cheer-brigade
+        - {skill: Charm, rank: Adept}
+
+  - id: cheerleader-inspirational-support
+    name: Inspirational Support
+    tags: []
+    activation: Static
+    summary: You may trigger Cheerleader as a Free Action when your Pokémon with Friend Guard activates an Ability
+      or Status Move that affects only allies.
+    sourcePage: "93"
+    prerequisites: Cheer Brigade, Adept Charm
+    relations:
+      requires:
+        - feature: cheerleader-cheer-brigade
+        - {skill: Charm, rank: Adept}
+
+  - id: cheerleader-go-fight-win
+    name: Go, Fight, Win!
+    tags: [Orders]
+    activation: At-Will – Standard Action + Swift Action
+    summary: Choose and perform one of three cheers; each Cheer may be performed only once per Scene.
+    sourcePage: "93"
+    prerequisites: Moment of Action, Expert Charm
+    relations:
+      requires:
+        - feature: cheerleader-moment-of-action
+        - {skill: Charm, rank: Expert}
+
+  - id: cheerleader-keep-fighting
+    name: Keep Fighting!
+    tags: []
+    activation: Daily x2 – Free Action
+    trigger: Your Pokémon or an Ally Trainer with over 1 Hit Point is reduced to 0 Hit Points or lower
+    summary: When an ally with more than 1 Hit Point would be reduced to 0 or fewer Hit Points, it is reduced to 1
+      Hit Point instead and gains Temporary Hit Points equal to double your Charm Rank.
+    sourcePage: "94"
+    prerequisites: 5 Cheerleader Features, Master Charm
+    relations:
+      requires:
+        - {classFeatures: cheerleader, count: 5}
+        - {skill: Charm, rank: Master}

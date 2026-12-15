@@ -1,0 +1,53 @@
+'use strict';
+
+// Runs the sheet's real prerequisite code against the real catalogue for a given Trainer.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..', '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const app = read('app.js');
+const window = {};
+for (const file of ['catalog.js', 'prerequisite-engine.js']) vm.runInNewContext(read(file), { window });
+const catalog = window.PTU_CATALOG;
+
+function slice(from, to) {
+  const start = app.indexOf(`function ${from}(`), end = app.indexOf(`function ${to}(`, start);
+  assert.ok(start >= 0 && end > start, `app.js functions ${from} to ${to} are present`);
+  return app.slice(start, end);
+}
+const source = `${slice('ownedFeature', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'typeAceEntryFor').replace(/let selectedClassIndex[\s\S]*$/, '')}
+({ prereqStatus, classFeatureGraph, prerequisiteConditions })`;
+
+const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
+const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
+
+// Ranks and names are the ones shown in the app; features are catalogue ids.
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5 } = {}) {
+  const state = {
+    level, classes: classes.map(name => ({ name })),
+    features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
+    edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
+  };
+  const api = vm.runInNewContext(source, {
+    window, state, SKILLS: SKILLS.map(name => [name]),
+    rank: name => RANKS.indexOf(skills[name] || 'Untrained') + 1,
+    catalogFor: type => catalog[type] || [],
+    listFeature: id => catalog.features.find(item => item.id === id),
+    allocatedStatValue: name => name === 'Speed' ? speed : 5,
+    statFeatureBonuses: () => ({ Speed: 0 })
+  });
+  const item = id => {
+    const found = [...catalog.classes, ...catalog.edges, ...catalog.features].find(entry => entry.id === id);
+    assert.ok(found, `unknown catalogue id: ${id}`);
+    return found;
+  };
+  return {
+    check: (id, context) => api.prereqStatus(item(id), context),
+    tree: id => api.classFeatureGraph(item(id))
+  };
+}
+
+module.exports = { trainer, catalog, app };

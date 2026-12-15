@@ -35,13 +35,15 @@ Serving over HTTP is recommended instead of opening `index.html` directly, so br
 ## Validate and build
 
 ```bash
+npm install          # once: installs the YAML parser used by the data build
 npm run validate
 ```
 
 Individual commands:
 
 ```bash
-npm run check       # JavaScript syntax checks
+npm run build:data  # Regenerate the catalogue from data/
+npm run check       # Catalogue freshness and JavaScript syntax checks
 npm test            # Regression test suite
 npm run build:pages # Prepare the static site in dist/
 ```
@@ -74,7 +76,7 @@ In the GitHub repository, open **Settings → Pages** and set **Build and deploy
 
 Every push to `main` will:
 
-1. Check JavaScript syntax.
+1. Check the catalogue data and JavaScript syntax.
 2. Run the regression tests.
 3. Build the static site into `dist/`.
 4. Deploy the site to GitHub Pages, but only if validation succeeds.
@@ -106,13 +108,16 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── assets/
 │   ├── backgrounds/             # Wallpaper files and manifest
 │   └── fonts/                   # Bundled fonts and license
+├── data/                        # PTU rules data in YAML (edit here)
+├── scripts/build-catalog.js     # Checks data/ and generates the catalogue
 ├── scripts/build-pages.js       # Creates the deployable dist/ site
 ├── tests/                       # Node.js regression tests
 ├── app.js                       # Application behavior and UI rendering
-├── catalog.js / catalog.json    # PTU catalogue data
+├── catalog.js / catalog.json    # Generated from data/; do not edit
 ├── prerequisite-engine.js       # Prerequisite evaluation
 ├── skill-edge-engine.js         # Skill and Edge calculations
 ├── equipment-engine.js         # Custom equipment normalization and Stat bonuses
+├── capability-engine.js        # Trainer Capabilities from Skill Ranks and Edges
 ├── index.html
 └── styles.css
 ```
@@ -131,10 +136,21 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 
 ## Project documentation
 
+- [Rules data format](data/README.md)
 - [Changelog](CHANGELOG.md)
 - [Audit report](AUDIT_REPORT.md)
 - [Catalogue notes](CATALOG_NOTES.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Notices](NOTICE.md)
+
+## Rulebook credits and copyright
+
+This is an unofficial, non-commercial fan project. The rules text and game data come from *Pokémon Tabletop United 1.05 Core* and its supplement *Game of Throhs*. They remain the property of their authors: Paradox (aka Doxy), system lead; castfromhp and zoofman, design team; KujiUn, data manager; and the contributors credited on page 2 of each book. Official site: <http://pokemontabletop.com/>.
+
+Both books carry this notice (p. 2):
+
+> Pokémon® is a trademark of Nintendo and does not sponsor, authorize or endorse Pokémon: Tabletop United. Pokémon: Tabletop United is a free use fan distribution by fans, for fans of both tabletop RPGs and Pokémon®.
+
+This project is not affiliated with or endorsed by the PTU authors, Nintendo, Game Freak or The Pokémon Company. Rights holders can request the removal of any content by opening an issue on this repository.
 
 There is intentionally no blanket open-source license in this repository yet. Do not assume that the catalogue or third-party game material can be reused or redistributed independently of its source terms.

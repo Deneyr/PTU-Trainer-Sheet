@@ -1,0 +1,617 @@
+# Pokémon Tabletop United 1.05 Core: Edges
+
+- id: basic-skills
+  name: Basic Skills
+  category: Skill
+  summary: Raises a Skill from Pathetic to Untrained, or Untrained to Novice.
+  sourcePage: "52"
+  prerequisites: None
+
+- id: adept-skills
+  name: Adept Skills
+  category: Skill
+  summary: Raises a Skill from Novice to Adept.
+  sourcePage: "52"
+  prerequisites: Level 2
+  relations:
+    requires:
+      - level: 2
+
+- id: expert-skills
+  name: Expert Skills
+  category: Skill
+  summary: Raises a Skill from Adept to Expert.
+  sourcePage: "52"
+  prerequisites: Level 6
+  relations:
+    requires:
+      - level: 6
+
+- id: master-skills
+  name: Master Skills
+  category: Skill
+  summary: Raises a Skill from Expert to Master.
+  sourcePage: "52"
+  prerequisites: Level 12
+  relations:
+    requires:
+      - level: 12
+
+- id: skill-stunt
+  name: Skill Stunt
+  category: Skill
+  summary: Trades one die for a +6 bonus in a narrowly defined, GM-approved use.
+  sourcePage: "52"
+  prerequisites: A Skill at Novice Rank or higher
+  relations:
+    requires:
+      - {skill: any, rank: Novice}
+
+- id: categoric-inclination
+  name: Categoric Inclination
+  category: Skill
+  summary: Adds +1 to Skill Checks in one chosen category.
+  sourcePage: "52"
+  prerequisites: None
+
+- id: skill-enhancement
+  name: Skill Enhancement
+  category: Skill
+  summary: Adds +2 to each of two chosen Skills.
+  sourcePage: "52"
+  prerequisites: None
+
+- id: virtuoso
+  name: Virtuoso
+  category: Skill
+  summary: Treats one Master Skill as Rank 8 for qualifying effects.
+  sourcePage: "52"
+  prerequisites: A Skill at Master Rank, Level 20
+  relations:
+    requires:
+      - {skill: any, rank: Master}
+      - level: 20
+
+- id: apricorn-balls
+  name: Apricorn Balls
+  category: Crafting
+  summary: Crafts Apricorn Poké Balls with the required tool box.
+  sourcePage: "53"
+  prerequisites: Novice Survival or Adept Technology Education
+  relations:
+    requires:
+      - any:
+          - {skill: Survival, rank: Novice}
+          - {skill: Technology Education, rank: Adept}
+
+- id: basic-balls
+  name: Basic Balls
+  category: Crafting
+  summary: Crafts Basic and Great Balls at listed costs.
+  sourcePage: "53"
+  prerequisites: Novice Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Novice}
+
+- id: basic-cooking
+  name: Basic Cooking
+  category: Crafting
+  summary: Prepares basic food items.
+  sourcePage: "53"
+  prerequisites: Novice Intuition
+  relations:
+    requires:
+      - {skill: Intuition, rank: Novice}
+
+- id: gem-lore
+  name: Gem Lore
+  category: Crafting
+  summary: Processes Shards into Gems and certain evolution stones.
+  sourcePage: "53"
+  prerequisites: Novice Occult Education
+  relations:
+    requires:
+      - {skill: Occult Education, rank: Novice}
+
+- id: green-thumb
+  name: Green Thumb
+  category: Crafting
+  summary: Grows Apricorns and Tier 1 Berries with suitable equipment.
+  sourcePage: "53"
+  prerequisites: Novice General Education or Novice Survival
+  relations:
+    requires:
+      - {skill: [General Education, Survival], rank: Novice}
+
+- id: pok-ball-repair
+  name: Poké Ball Repair
+  category: Crafting
+  summary: Attempts to repair failed Poké Balls with a Technology Check.
+  sourcePage: "53"
+  prerequisites: Basic Balls or Apricorn Balls
+  relations:
+    requires:
+      - any:
+          - edge: basic-balls
+          - edge: apricorn-balls
+
+- id: repel-crafter
+  name: Repel Crafter
+  category: Crafting
+  summary: Crafts Repels using a Chemistry Set.
+  sourcePage: "53"
+  prerequisites: Novice Medicine or Technology Edu
+  relations:
+    requires:
+      - {skill: [Medicine Education, Technology Education], rank: Novice}
+
+- id: tag-scribe
+  name: Tag Scribe
+  category: Crafting
+  activation: Special – Extended Action
+  summary: Creates Cleanse Tags.
+  sourcePage: "53"
+  prerequisites: Novice Occult Education
+  relations:
+    requires:
+      - {skill: Occult Education, rank: Novice}
+
+- id: beast-master
+  name: Beast Master
+  category: Pokémon Training
+  summary: Uses Intimidate in place of Command for specified low-Loyalty Pokémon and training limits.
+  sourcePage: "53"
+  prerequisites: Novice Intimidate
+  relations:
+    requires:
+      - {skill: Intimidate, rank: Novice}
+
+- id: breeder
+  name: Breeder
+  category: Pokémon Training
+  summary: Can facilitate compatible Pokémon breeding with a check.
+  sourcePage: "53"
+  prerequisites: Novice Pokémon Education
+  relations:
+    requires:
+      - {skill: Pokémon Education, rank: Novice}
+
+- id: grace
+  name: Grace
+  category: Pokémon Training
+  summary: Expands the benefits Pokémon can gain from Poffins.
+  sourcePage: "53"
+  prerequisites: Novice Charm, Command, Guile, Intimidate, or Intuition
+  relations:
+    requires:
+      - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Novice}
+
+- id: groomer
+  name: Groomer
+  category: Pokémon Training
+  summary: Grooms Pokémon and can combine grooming with certain training benefits.
+  sourcePage: "54"
+  prerequisites: Novice Pokémon Education
+  relations:
+    requires:
+      - {skill: Pokémon Education, rank: Novice}
+
+- id: paleontologist
+  name: Paleontologist
+  category: Pokémon Training
+  summary: Identifies fossils and operates reanimation equipment.
+  sourcePage: "54"
+  prerequisites: Novice Pokémon Education or Novice Survival
+  relations:
+    requires:
+      - {skill: [Pokémon Education, Survival], rank: Novice}
+
+- id: train-the-reserves
+  name: Train the Reserves
+  category: Pokémon Training
+  summary: Increases the number of Pokémon eligible for Experience Training.
+  sourcePage: "54"
+  prerequisites: Novice Command
+  relations:
+    requires:
+      - {skill: Command, rank: Novice}
+
+- id: trainer-of-champions
+  name: Trainer of Champions
+  category: Pokémon Training
+  summary: Adds bonus Experience when applying Experience Training.
+  sourcePage: "54"
+  prerequisites: Expert Command
+  relations:
+    requires:
+      - {skill: Command, rank: Expert}
+
+- id: athletic-initiative
+  name: Athletic Initiative
+  category: Combat
+  summary: Learns Agility.
+  sourcePage: "54"
+  prerequisites: Adept Athletics
+  relations:
+    requires:
+      - {skill: Athletics, rank: Adept}
+
+- id: bad-mood
+  name: Bad Mood
+  category: Combat
+  summary: Improves Critical Hit Range while suffering Status Afflictions.
+  sourcePage: "54"
+  prerequisites: Expert Intimidate
+  relations:
+    requires:
+      - {skill: Intimidate, rank: Expert}
+
+- id: confidence-artist
+  name: Confidence Artist
+  category: Combat
+  summary: Learns Confide.
+  sourcePage: "54"
+  prerequisites: Novice Guile
+  relations:
+    requires:
+      - {skill: Guile, rank: Novice}
+
+- id: demoralize
+  name: Demoralize
+  category: Combat
+  summary: Critical Hits can leave foes Vulnerable.
+  sourcePage: "54"
+  prerequisites: Adept Intimidate
+  relations:
+    requires:
+      - {skill: Intimidate, rank: Adept}
+
+- id: basic-martial-arts
+  name: Basic Martial Arts
+  category: Combat
+  summary: Learns Rock Smash.
+  sourcePage: "54"
+  prerequisites: Novice Combat
+  relations:
+    requires:
+      - {skill: Combat, rank: Novice}
+
+- id: basic-psionics
+  name: Basic Psionics
+  category: Combat
+  summary: Learns Confusion.
+  sourcePage: "54"
+  prerequisites: Elemental Connection (Psychic)
+  relations:
+    requires:
+      - {edge: elemental-connection, choice: Psychic}
+
+- id: charmer
+  name: Charmer
+  category: Combat
+  summary: Learns Baby-Doll Eyes.
+  sourcePage: "54"
+  prerequisites: Novice Charm
+  relations:
+    requires:
+      - {skill: Charm, rank: Novice}
+
+- id: dynamism
+  name: Dynamism
+  category: Combat
+  summary: Adds Guile Rank to Initiative.
+  sourcePage: "54"
+  prerequisites: Novice Guile
+  relations:
+    requires:
+      - {skill: Guile, rank: Novice}
+
+- id: expert-manipulator
+  name: Expert Manipulator
+  category: Combat
+  summary: Improves Manipulate Maneuvers.
+  sourcePage: "54"
+  prerequisites: Adept Guile
+  relations:
+    requires:
+      - {skill: Guile, rank: Adept}
+
+- id: expert-trickster
+  name: Expert Trickster
+  category: Combat
+  summary: Improves Dirty Trick Maneuvers.
+  sourcePage: "55"
+  prerequisites: Adept Stealth
+  relations:
+    requires:
+      - {skill: Stealth, rank: Adept}
+
+- id: flustering-charisma
+  name: Flustering Charisma
+  category: Combat
+  summary: Weakens foes’ resistance to Volatile Status after Social Moves.
+  sourcePage: "55"
+  prerequisites: Adept Charm or Guile
+  relations:
+    requires:
+      - {skill: [Charm, Guile], rank: Adept}
+
+- id: intimidating-presence
+  name: Intimidating Presence
+  category: Combat
+  summary: Learns Leer.
+  sourcePage: "55"
+  prerequisites: Novice Intimidate
+  relations:
+    requires:
+      - {skill: Intimidate, rank: Novice}
+
+- id: kip-up
+  name: Kip Up
+  category: Combat
+  summary: Can stand from Tripped as a Swift Action.
+  sourcePage: "55"
+  prerequisites: Expert Acrobatics
+  relations:
+    requires:
+      - {skill: Acrobatics, rank: Expert}
+
+- id: leader
+  name: Leader
+  category: Combat
+  summary: Learns After You.
+  sourcePage: "55"
+  prerequisites: Adept Command
+  relations:
+    requires:
+      - {skill: Command, rank: Adept}
+
+- id: nimble-movement
+  name: Nimble Movement
+  category: Combat
+  summary: Improves movement when Disengaging.
+  sourcePage: "55"
+  prerequisites: Adept Acrobatics or Stealth
+  relations:
+    requires:
+      - {skill: [Acrobatics, Stealth], rank: Adept}
+
+- id: slippery
+  name: Slippery
+  category: Combat
+  summary: Can use Stealth to defend against certain physical Maneuvers.
+  sourcePage: "55"
+  prerequisites: Novice Stealth
+  relations:
+    requires:
+      - {skill: Stealth, rank: Novice}
+
+- id: smooth
+  name: Smooth
+  category: Combat
+  summary: Improves defenses against Social Moves and certain conditions.
+  sourcePage: "55"
+  prerequisites: Expert Charm or Expert Focus
+  relations:
+    requires:
+      - {skill: [Charm, Focus], rank: Expert}
+
+- id: sneak-s-tricks
+  name: Sneak’s Tricks
+  category: Combat
+  summary: Learns Astonish.
+  sourcePage: "55"
+  prerequisites: Adept Stealth
+  relations:
+    requires:
+      - {skill: Stealth, rank: Adept}
+
+- id: stamina
+  name: Stamina
+  category: Combat
+  summary: Gains Temporary Hit Points after specified strenuous events.
+  sourcePage: "55"
+  prerequisites: Expert Athletics or Expert Combat
+  relations:
+    requires:
+      - {skill: [Athletics, Combat], rank: Expert}
+
+- id: survival-drive
+  name: Survival Drive
+  category: Combat
+  summary: Learns Bulk Up.
+  sourcePage: "55"
+  prerequisites: Adept Survival
+  relations:
+    requires:
+      - {skill: Survival, rank: Adept}
+
+- id: throwing-masteries
+  name: Throwing Masteries
+  category: Combat
+  summary: Increases Throwing Range.
+  sourcePage: "55"
+  capabilityBonuses: {throwing: 2}
+  prerequisites: Adept Acrobatics
+  relations:
+    requires:
+      - {skill: Acrobatics, rank: Adept}
+
+- id: weapon-of-choice
+  name: Weapon of Choice
+  category: Combat
+  summary: Improves ability to retain a chosen weapon.
+  sourcePage: "55"
+  prerequisites: A Feature with the [Weapon] tag
+  relations:
+    requires:
+      - {taggedFeatures: Weapon, count: 1}
+
+- id: work-up
+  name: Work Up
+  category: Combat
+  summary: Learns Work Up.
+  sourcePage: "55"
+  prerequisites: Adept Focus
+  relations:
+    requires:
+      - {skill: Focus, rank: Adept}
+
+- id: acrobat
+  name: Acrobat
+  category: Other
+  summary: Improves Jump and Long Jump Capabilities.
+  sourcePage: "56"
+  capabilityBonuses: {highJump: 1, longJump: 1}
+  prerequisites: Novice Acrobatics
+  relations:
+    requires:
+      - {skill: Acrobatics, rank: Novice}
+
+- id: art-of-stealth
+  name: Art of Stealth
+  category: Other
+  summary: Grants the Stealth Capability.
+  sourcePage: "56"
+  prerequisites: Expert Stealth
+  relations:
+    requires:
+      - {skill: Stealth, rank: Expert}
+
+- id: elemental-connection
+  name: Elemental Connection
+  category: Other
+  summary: Choose a Type and gain bonuses to selected social Skill Checks targeting it.
+  sourcePage: "56"
+  prerequisites: None
+
+- id: instinctive-aptitude
+  name: Instinctive Aptitude
+  category: Other
+  summary: Improves the AP bonus on the Trainer’s qualifying rolls.
+  sourcePage: "56"
+  prerequisites: Adept Intuition
+  relations:
+    requires:
+      - {skill: Intuition, rank: Adept}
+
+- id: instruction
+  name: Instruction
+  category: Other
+  summary: Improves assistance with Education Skill Checks.
+  sourcePage: "56"
+  prerequisites: Novice General Education
+  relations:
+    requires:
+      - {skill: General Education, rank: Novice}
+
+- id: iron-mind
+  name: Iron Mind
+  category: Other
+  summary: Provides protection/awareness against telepathic intrusion.
+  sourcePage: "56"
+  prerequisites: Novice Focus
+  relations:
+    requires:
+      - {skill: Focus, rank: Novice}
+
+- id: medic-training
+  name: Medic Training
+  category: Other
+  summary: Enables medical treatment and unlocks related options.
+  sourcePage: "56"
+  prerequisites: Novice Medicine Education
+  relations:
+    requires:
+      - {skill: Medicine Education, rank: Novice}
+
+- id: mystic-senses
+  name: Mystic Senses
+  category: Other
+  summary: Uses Intuition to improve disposition of Wild Pokémon; mutually exclusive with Elemental Connection.
+  sourcePage: "56"
+  prerequisites: Novice Intuition
+  relations:
+    requires:
+      - {skill: Intuition, rank: Novice}
+
+- id: pok-psychologist
+  name: PokéPsychologist
+  category: Other
+  summary: Uses Pokémon Education for certain Pokémon interaction checks.
+  sourcePage: "56"
+  prerequisites: Novice Pokémon Education
+  relations:
+    requires:
+      - {skill: Pokémon Education, rank: Novice}
+
+- id: power-boost
+  name: Power Boost
+  category: Other
+  summary: Increases Power Capability.
+  sourcePage: "56"
+  capabilityBonuses: {power: 2}
+  prerequisites: Expert Athletics
+  relations:
+    requires:
+      - {skill: Athletics, rank: Expert}
+
+- id: scholar
+  name: Scholar
+  category: Other
+  summary: Adds a bonus to selected Education and Survival checks.
+  sourcePage: "56"
+  skillCheckBonuses:
+    General Education: 1
+    Medicine Education: 1
+    Occult Education: 1
+    Pokémon Education: 1
+    Technology Education: 1
+    Survival: 1
+  prerequisites: Expert General Education
+  relations:
+    requires:
+      - {skill: General Education, rank: Expert}
+
+- id: swimmer
+  name: Swimmer
+  category: Other
+  summary: Improves Swim Speed and underwater endurance.
+  sourcePage: "56"
+  capabilityBonuses: {swim: 2}
+  prerequisites: Novice Athletics or Survival
+  relations:
+    requires:
+      - {skill: [Athletics, Survival], rank: Novice}
+
+- id: traveler
+  name: Traveler
+  category: Other
+  summary: Uses Survival in place of selected movement-related Skills for certain capabilities.
+  sourcePage: "56"
+  capabilitySkillSubstitute: Survival
+  prerequisites: Novice Survival
+  relations:
+    requires:
+      - {skill: Survival, rank: Novice}
+
+- id: mounted-prowess
+  name: Mounted Prowess
+  category: Other
+  summary: Improves mounting and remaining mounted on a Pokémon.
+  sourcePage: "56"
+  prerequisites: Novice Acrobatics or Athletics
+  relations:
+    requires:
+      - {skill: [Acrobatics, Athletics], rank: Novice}
+
+- id: wallrunner
+  name: Wallrunner
+  category: Other
+  summary: Allows running along vertical surfaces for a limited distance.
+  sourcePage: "56"
+  prerequisites: Expert Acrobatics
+  relations:
+    requires:
+      - {skill: Acrobatics, rank: Expert}

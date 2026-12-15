@@ -18,7 +18,7 @@ test('Derived Stats uses consistent labeled metric groups', () => {
 
 test('Capabilities shows the computed Trainer Power value', () => {
   assert.match(app, /capabilityPower'\)\.textContent=String\(power\)/);
-  assert.match(app, /const power=4\+\(ath>=3\?1:0\)\+\(com>=4\?1:0\)/);
+  assert.match(app, /\{power,[^}]*\}=trainerCapabilities\(\)/);
   assert.match(css, /\.capability-metric\{[\s\S]*grid-template-columns:minmax\(0,1fr\) max-content/);
 });
 

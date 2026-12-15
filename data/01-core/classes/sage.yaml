@@ -1,0 +1,104 @@
+# Pokémon Tabletop United 1.05 Core: Sage
+
+id: sage
+name: Sage
+group: Supernatural
+tags: [Class, +HP]
+description: Protective and blessing-oriented powers.
+skills: [Occult Education]
+skillsLabel: Occult Education
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "189"
+prerequisites: Novice Occult Education
+relations:
+  requires:
+    - {skill: Occult Education, rank: Novice}
+features:
+  - id: sage-sage
+    name: Sage
+    tags: [Class, +HP]
+    activation: At-Will – Standard Action
+    target: An ally within 5 meters
+    summary: As a Standard Action, grant an ally within 5 meters Damage Reduction equal to twice your Occult
+      Education Rank or the ally's Tick Value, whichever is higher, for one full round. Multiple Sages' uses
+      do not stack on the same target.
+    sourcePage: "189"
+
+  - id: sage-sacred-shield
+    name: Sacred Shield
+    tags: [+HP]
+    activation: Static
+    summary: You learn the Moves Reflect and Lucky Chant.
+    sourcePage: "189"
+    prerequisites: Sage
+    relations:
+      requires:
+        - feature: sage-sage
+
+  - id: sage-mystic-defense
+    name: Mystic Defense
+    tags: [+HP]
+    activation: Static
+    summary: You learn the Moves Light Screen and Safeguard.
+    sourcePage: "189"
+    prerequisites: Sage
+    relations:
+      requires:
+        - feature: sage-sage
+
+  - id: sage-sage-s-benediction
+    name: Sage’s Benediction
+    tags: [+HP]
+    activation: 1 AP – Free Action
+    summary: "When an ally activates one of your Moves with the Blessing Keyword, that ally gains an additional
+      benefit after the Blessing and triggering attack resolve: Reflect grants +1 Defense Combat Stage; Light
+      Screen grants +1 Sp. Defense Combat Stage; Safeguard grants +1 Evasion; Lucky Chant grants +1 Accuracy."
+    sourcePage: "189"
+    prerequisites: Sacred Shield or Mystic Defense, Adept Occult Education
+    relations:
+      requires:
+        - any:
+            - feature: sage-sacred-shield
+            - feature: sage-mystic-defense
+        - {skill: Occult Education, rank: Adept}
+
+  - id: sage-lay-on-hands
+    name: Lay on Hands
+    tags: [+HP]
+    activation: Static
+    summary: Choose Blessed Touch or Healer. You gain the chosen Ability.
+    sourcePage: "189"
+    prerequisites: Sage, Expert Occult Education
+    relations:
+      requires:
+        - feature: sage-sage
+        - {skill: Occult Education, rank: Expert}
+
+  - id: sage-highly-responsive-to-prayers
+    name: Highly Responsive to Prayers
+    tags: [+HP]
+    activation: Scene x3 – Free Action
+    summary: When you use Blessed Touch or Healer on an ally, or an ally receives an Injury, you may use the Sage
+      Feature as a Free Action targeting that ally. Multiple instances of the Sage effect you use may stack
+      when used this way.
+    sourcePage: "189"
+    prerequisites: Lay on Hands
+    relations:
+      requires:
+        - feature: sage-lay-on-hands
+
+  - id: sage-divine-wind
+    name: Divine Wind
+    tags: [+HP]
+    activation: 2 AP – Free Action, Interrupt
+    target: Blessings you generated with a Sage Move
+    summary: Choose a type of Blessing you can generate with a Sage Move. All Blessings you generated of another
+      type become the chosen type. This cannot increase the number of uses beyond those created by the
+      original Move, and each Blessing type may be chosen only once per Scene.
+    sourcePage: "189"
+    prerequisites: Sage’s Benediction, Master Occult Education
+    relations:
+      requires:
+        - feature: sage-sage-s-benediction
+        - {skill: Occult Education, rank: Master}

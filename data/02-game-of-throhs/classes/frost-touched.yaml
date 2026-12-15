@@ -1,0 +1,86 @@
+# Game of Throhs: Frost Touched
+
+id: frost-touched
+name: Frost Touched
+group: Game of Throhs
+tags: [Class, +Attack or Special Attack]
+skills: [Athletics, Survival]
+skillsLabel: Athletics, Survival
+featureTreeStatus: transcribed
+classFeaturePage: "83"
+prerequisites: Elemental Connection (Ice), Novice Athletics, Novice Survival
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Ice}
+    - {skill: Athletics, rank: Novice}
+    - {skill: Survival, rank: Novice}
+features:
+  - id: frost-touched-frost-touched
+    name: Frost Touched
+    tags: [Class, +Attack or Special Attack]
+    activationStatus: not stated in source entry
+    summary: Choose two of Haze, Ice Shard, Mist, or Powder Snow. You learn the chosen Moves.
+    sourcePage: "83"
+    dataNote: No frequency/action line is present in the Frost Touched base Class Feature entry on p. 83.
+
+  - id: frost-touched-the-cold-never-bothered-me-anyway
+    name: The Cold Never Bothered Me Anyway
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: You gain Naturewalk (Tundra), are immune to being Frozen, and do not lose Hit Points from Hail.
+    sourcePage: "83"
+    prerequisites: Frost Touched
+    relations:
+      requires:
+        - feature: frost-touched-frost-touched
+
+  - id: frost-touched-glacial-defense
+    name: Glacial Defense
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: Choose Ice Shield or Winter’s Kiss. You gain the chosen Ability.
+    sourcePage: "83"
+    prerequisites: Frost Touched
+    relations:
+      requires:
+        - feature: frost-touched-frost-touched
+
+  - id: frost-touched-frozen-domain
+    name: Frozen Domain
+    tags: [+Attack or Special Attack]
+    activation: 2 AP – Standard Action
+    summary: Set six square meters of Frozen Domain within range 6, all connected. Legal targets passing through
+      must pass an Acrobatics check (DC 4 + twice your Survival Rank) or be Tripped. Flying, levitating, and
+      Tundra-Naturewalk targets are immune. While standing in it, you may act as if in Hail. A Fire-Type
+      attack originating from or targeting a square melts that square. Frozen Domain is a Hazard.
+    sourcePage: "83"
+    prerequisites: Expert Athletics or Survival
+    relations:
+      requires:
+        - {skill: [Athletics, Survival], rank: Expert}
+
+  - id: frost-touched-winter-is-coming
+    name: Winter is Coming
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: You gain the Frostbite Ability.
+    sourcePage: "83"
+    prerequisites: Master Athletics or Survival
+    relations:
+      requires:
+        - {skill: [Athletics, Survival], rank: Master}
+
+  - id: frost-touched-winter-s-herald
+    name: Winter’s Herald
+    tags: [+Attack or Special Attack, Ranked 2]
+    activation: Static
+    summary: "You learn two Moves from the rank-gated list: Rank 1—Freeze-Dry, Ice Punch, Ice Beam, Icicle Crash;
+      Rank 2—Avalanche, Blizzard, Frost Breath, Icicle Spear."
+    sourcePage: "83"
+    prerequisites: "Rank 1: Expert Athletics or Survival; Rank 2: Master Athletics or Survival"
+    relations:
+      requiresByRank:
+        1:
+          - {skill: [Athletics, Survival], rank: Expert}
+        2:
+          - {skill: [Athletics, Survival], rank: Master}

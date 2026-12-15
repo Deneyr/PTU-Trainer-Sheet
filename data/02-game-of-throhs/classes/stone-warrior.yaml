@@ -1,0 +1,89 @@
+# Game of Throhs: Stone Warrior
+
+id: stone-warrior
+name: Stone Warrior
+group: Game of Throhs
+tags: [Class, +Defense]
+skills: [Combat, Survival]
+skillsLabel: Combat, Survival
+featureTreeStatus: transcribed
+classFeaturePage: "89"
+prerequisites: Elemental Connection (Rock), Novice Combat, Novice Survival
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Rock}
+    - {skill: Combat, rank: Novice}
+    - {skill: Survival, rank: Novice}
+features:
+  - id: stone-warrior-stone-warrior
+    name: Stone Warrior
+    tags: [Class, +Defense]
+    activation: Static
+    summary: You learn the Moves Rock Tomb and Wide Guard.
+    sourcePage: "89"
+
+  - id: stone-warrior-stone-stance
+    name: Stone Stance
+    tags: [+Defense]
+    activation: Bind 2 AP – Standard Action
+    summary: "While this Feature remains bound, choose one stance. You may switch the active stance as a Standard
+      Action without rebinding AP. Stances do not apply unless standing on a solid surface (not deep mud or
+      snow), and do not apply while swimming or flying. Falling Boulder: +5 to all Damage Rolls, but lose 5 HP
+      from Recoil whenever you hit with an attack. Moon Mountain: -5 Initiative, gain 5 Damage Reduction, and
+      immunity to Push or Pull effects. Roiling Earth: after a successful Intercept, you may make a Struggle
+      Attack against a foe within range."
+    sourcePage: "89"
+    prerequisites: Stone Warrior
+    relations:
+      requires:
+        - feature: stone-warrior-stone-warrior
+
+  - id: stone-warrior-rock-power
+    name: Rock Power
+    tags: [+Defense, Ranked 2]
+    activation: Static
+    summary: Each Rank, choose Sturdy, Rock Head, Run Up, or Sand Veil. You gain the chosen Ability. If you choose
+      Sand Veil, sand counts as a solid surface for Stone Stance.
+    sourcePage: "89"
+    prerequisites: "Rank 1: Adept Combat or Survival; Rank 2: Expert Combat or Survival"
+    relations:
+      requiresByRank:
+        1:
+          - {skill: [Combat, Survival], rank: Adept}
+        2:
+          - {skill: [Combat, Survival], rank: Expert}
+
+  - id: stone-warrior-shards-of-stone
+    name: Shards of Stone
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Rock Slide and Stealth Rock.
+    sourcePage: "89"
+    prerequisites: Expert Combat or Survival
+    relations:
+      requires:
+        - {skill: [Combat, Survival], rank: Expert}
+
+  - id: stone-warrior-stone-cold-finish
+    name: Stone Cold Finish
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Stone Edge and Head Smash.
+    sourcePage: "89"
+    prerequisites: Shards of Stone, Master Combat or Survival
+    relations:
+      requires:
+        - feature: stone-warrior-shards-of-stone
+        - {skill: [Combat, Survival], rank: Master}
+
+  - id: stone-warrior-stone-stance-mastery
+    name: Stone Stance Mastery
+    tags: [+Defense]
+    activation: Static
+    summary: Whenever you bind Stone Stance, you may choose two stances and apply both effects.
+    sourcePage: "89"
+    prerequisites: Stone Stance, Master Combat or Survival
+    relations:
+      requires:
+        - feature: stone-warrior-stone-stance
+        - {skill: [Combat, Survival], rank: Master}

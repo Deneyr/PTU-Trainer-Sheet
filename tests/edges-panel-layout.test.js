@@ -61,3 +61,9 @@ test('General Feature capacity badge mirrors the Edge available-slot badge', () 
   assert.match(css, /\.general-features-panel \.feature-slot-count\{[\s\S]*font:800 10px\/1 var\(--mono\)/);
   assert.match(css, /\.general-features-panel \.section-head h2\{display:flex;align-items:center;flex-wrap:wrap/);
 });
+
+test('no later rule cancels the single column used below 900px', () => {
+  const after = css.slice(css.indexOf('@media(max-width:900px){#edgesList{column-count:1}') + 1);
+  assert.doesNotMatch(after, /#edgesList\{[^}]*column-count:[2-9]/);
+  assert.doesNotMatch(after, /#edgesList \.skill-edge-(?:chain-list|other \.edge-category-cards)\{[^}]*repeat\(2/);
+});

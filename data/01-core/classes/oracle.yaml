@@ -1,0 +1,104 @@
+# Pokémon Tabletop United 1.05 Core: Oracle
+
+id: oracle
+name: Oracle
+group: Supernatural
+tags: [Class, +Special Defense]
+description: Foresight, divination and investigative abilities.
+skills: [Intuition, Perception]
+skillsLabel: Intuition, Perception
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "186"
+prerequisites: Mystic Senses, Novice Perception
+relations:
+  requires:
+    - edge: mystic-senses
+    - {skill: Perception, rank: Novice}
+features:
+  - id: oracle-oracle
+    name: Oracle
+    tags: [Class, +Special Defense]
+    activation: Static
+    summary: You gain the Pickup Ability.
+    sourcePage: "186"
+
+  - id: oracle-divination
+    name: Divination
+    tags: [+Special Defense]
+    activation: Daily x3 – Extended Action
+    summary: You may perform an Augury or Scrying. Augury provides a vision, dream, or similar that may depict
+      past, present, or future events; its clarity and recall are at the GM’s discretion. Scrying shows
+      visions of what happened to an item you are touching or your current location over the previous 24
+      hours; images may be jumbled or unclear.
+    sourcePage: "186"
+    prerequisites: Oracle
+    relations:
+      requires:
+        - feature: oracle-oracle
+
+  - id: oracle-unveiled-sight
+    name: Unveiled Sight
+    tags: [+Special Defense]
+    activation: Static
+    summary: You see through Illusions, are immune to Moves with the Illusion keyword, prevent Double Team from
+      being activated against you, and bypass Substitutes. As a Standard Action, you may create a Burst 4 that
+      dispels all Illusion effects within.
+    sourcePage: "186"
+    prerequisites: Oracle
+    relations:
+      requires:
+        - feature: oracle-oracle
+
+  - id: oracle-small-prophecies
+    name: Small Prophecies
+    tags: [+Special Defense]
+    activation: 1 AP – Swift Action
+    summary: Roll 1d20 and note the result. Until the end of your next turn, you may replace one d20 roll made by
+      you or a willing ally with that result.
+    sourcePage: "186"
+    prerequisites: Divination, Adept Perception
+    relations:
+      requires:
+        - feature: oracle-divination
+        - {skill: Perception, rank: Adept}
+
+  - id: oracle-mark-of-vision
+    name: Mark of Vision
+    tags: [+Special Defense]
+    activation: Bind 1 AP – Extended Action
+    target: A willing Trainer
+    summary: Mark a willing Trainer to perceive the world through their senses while you concentrate. You may
+      maintain a number of Marks equal to half your Perception Rank, but concentrate on only one at a time. A
+      target may end the effect or temporarily deny access to their senses; you have a rough sense of each
+      marked target’s distance and direction.
+    sourcePage: "186"
+    prerequisites: Oracle, Adept Perception
+    relations:
+      requires:
+        - feature: oracle-oracle
+        - {skill: Perception, rank: Adept}
+
+  - id: oracle-two-second-preview
+    name: Two-Second Preview
+    tags: [+Special Defense]
+    activation: Static
+    summary: You gain the Instinct Ability.
+    sourcePage: "186"
+    prerequisites: 3 Oracle Features, Expert Perception
+    relations:
+      requires:
+        - {classFeatures: oracle, count: 3}
+        - {skill: Perception, rank: Expert}
+
+  - id: oracle-prescience
+    name: Prescience
+    tags: [+Special Defense]
+    activation: Scene – Free Action
+    summary: When you are hit by an attack, the attack instead misses.
+    sourcePage: "186"
+    prerequisites: Unveiled Sight, Master Perception
+    relations:
+      requires:
+        - feature: oracle-unveiled-sight
+        - {skill: Perception, rank: Master}

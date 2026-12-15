@@ -1,0 +1,104 @@
+# Pokémon Tabletop United 1.05 Core: Juggler
+
+id: juggler
+name: Juggler
+group: Battling Style
+tags: [Class, +Speed]
+description: Rapid team rotation and switching tactics.
+skills: [Acrobatics]
+skillsLabel: Acrobatics
+featureTreeStatus: transcribed
+classDirectoryPages: "68"
+classFeaturePage: "101"
+prerequisites: Quick Switch, Novice Acrobatics, Novice Guile
+relations:
+  requires:
+    - feature: quick-switch
+    - {skill: Acrobatics, rank: Novice}
+    - {skill: Guile, rank: Novice}
+features:
+  - id: juggler-juggler
+    name: Juggler
+    tags: [Class, +Speed]
+    activation: Static
+    summary: Quick Switch costs only 1 AP. Whenever you send a Pokémon into an encounter from a Poké Ball, it
+      gains +10 Initiative for that round.
+    sourcePage: "101"
+
+  - id: juggler-bounce-shot
+    name: Bounce Shot
+    tags: [+Speed]
+    activation: At-Will – Free Action
+    trigger: You throw a Poké Ball
+    summary: After the Poké Ball hits its mark or lands, it bounces 3 meters in any direction; capture or release
+      may trigger before or after the bounce.
+    sourcePage: "101"
+    prerequisites: Juggler
+    relations:
+      requires:
+        - feature: juggler-juggler
+
+  - id: juggler-tag-in
+    name: Tag In
+    tags: [+Speed]
+    activation: 1 AP – Free Action
+    trigger: You recall a Pokémon
+    summary: The next Pokémon sent out is treated as if the recalled Pokémon had used Baton Pass.
+    sourcePage: "101"
+    prerequisites: Round Trip, Expert Acrobatics or Guile
+    relations:
+      requires:
+        - feature: juggler-round-trip
+        - {skill: [Acrobatics, Guile], rank: Expert}
+
+  - id: juggler-juggling-show
+    name: Juggling Show
+    tags: [+Speed]
+    activation: Static
+    summary: During the Introduction Stage of a Contest, roll an additional Xd6, where X is half your Acrobatics
+      Rank; choose any Contest Stat for the roll.
+    sourcePage: "101"
+    prerequisites: Juggler
+    relations:
+      requires:
+        - feature: juggler-juggler
+
+  - id: juggler-emergency-release
+    name: Emergency Release
+    tags: [+Speed]
+    activation: 2 AP – Shift Action, Interrupt
+    summary: You may Release a Pokémon as an Interrupt.
+    sourcePage: "101"
+    prerequisites: Juggler, Expert Acrobatics or Guile
+    relations:
+      requires:
+        - feature: juggler-juggler
+        - {skill: [Acrobatics, Guile], rank: Expert}
+
+  - id: juggler-round-trip
+    name: Round Trip
+    tags: [+Speed]
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon uses a Move
+    summary: Immediately switch the Pokémon that just used a Move for another Pokémon; this permits switching
+      while Trapped.
+    sourcePage: "101"
+    prerequisites: Juggler, Adept Acrobatics or Guile
+    relations:
+      requires:
+        - feature: juggler-juggler
+        - {skill: [Acrobatics, Guile], rank: Adept}
+
+  - id: juggler-first-blood
+    name: First Blood
+    tags: [+Speed]
+    activation: Scene – Free Action
+    trigger: You release a Pokémon from its Poké Ball
+    summary: If a Pokémon turn is available this round or next, the Pokémon may use a Move as an Interrupt when
+      sent out; this consumes that Pokémon turn.
+    sourcePage: "101"
+    prerequisites: Tag In, Master Acrobatics or Guile
+    relations:
+      requires:
+        - feature: juggler-tag-in
+        - {skill: [Acrobatics, Guile], rank: Master}

@@ -31,7 +31,7 @@ test('Pages build contains only runtime files and preserves relative asset paths
   for (const file of [
     'index.html', 'styles.css', 'app.js', 'catalog.js',
     'prerequisite-engine.js', 'skill-edge-engine.js', 'skill-creation-engine.js',
-    'equipment-engine.js',
+    'equipment-engine.js', 'capability-engine.js',
     'assets/backgrounds/manifest.js',
     'assets/fonts/RobotoCondensed-Regular.ttf', '.nojekyll'
   ]) {

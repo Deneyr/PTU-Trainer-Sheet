@@ -1,0 +1,108 @@
+# Pokémon Tabletop United 1.05 Core: Duelist
+
+id: duelist
+name: Duelist
+group: Battling Style
+tags: [Class]
+description: Momentum control and focused single-Pokémon tactics.
+skills: [Focus]
+skillsLabel: Focus
+featureTreeStatus: transcribed
+classDirectoryPages: "68"
+classFeaturePage: "96"
+prerequisites: Focused Training, Novice Focus
+relations:
+  requires:
+    - feature: focused-training
+    - {skill: Focus, rank: Novice}
+features:
+  - id: duelist-duelist
+    name: Duelist
+    tags: [Class]
+    activation: At-Will – Swift Action
+    target: A Pokémon or Trainer
+    summary: As a Swift Action, Tag or untag a foe (only one foe can be Tagged this way). Your Pokémon under
+      Focused Training gain a bonus to Accuracy and Evasion against Tagged foes equal to half their Momentum,
+      rounded up; Momentum builds each round and when they hit a Tagged foe, up to 6, and is lost when they
+      faint, are recalled, or combat ends.
+    sourcePage: "96"
+
+  - id: duelist-expend-momentum
+    name: Expend Momentum
+    tags: [Orders]
+    activation: At-Will – Standard Action
+    target: Your Pokémon under the effects of Focused Training
+    summary: Spend 1, 2, or 3 Momentum to restore an EOT Move, set one d20 roll on the Pokémon’s next turn to 11,
+      or restore a Scene Frequency Move (once per Scene per Pokémon).
+    sourcePage: "96"
+    prerequisites: Duelist
+    relations:
+      requires:
+        - feature: duelist-duelist
+
+  - id: duelist-effective-methods
+    name: Effective Methods
+    tags: []
+    activation: At-Will – Extended Action
+    target: Your Pokémon with at least 2 Tutor Points remaining
+    summary: The target loses 2 Tutor Points and gains either the Exploit or Tolerance Ability. A Pokémon may only
+      be targeted once.
+    sourcePage: "96"
+    prerequisites: Duelist
+    relations:
+      requires:
+        - feature: duelist-duelist
+
+  - id: duelist-directed-focus
+    name: Directed Focus
+    tags: []
+    activation: Static
+    summary: Your Pokémon with Exploit or Tolerance gains +1 Momentum after being targeted by an [Order], dealing
+      Super-Effective Damage, or taking Super-Effective Damage.
+    sourcePage: "96"
+    prerequisites: Effective Methods
+    relations:
+      requires:
+        - feature: duelist-effective-methods
+
+  - id: duelist-type-methodology
+    name: Type Methodology
+    tags: []
+    activation: Scene x2 – Free Action
+    trigger: See Effect
+    summary: Spend 2 Momentum when the stated Tolerance or Exploit condition occurs to improve resistance or
+      attack effectiveness by one step.
+    sourcePage: "96"
+    prerequisites: Effective Methods, Adept Focus
+    relations:
+      requires:
+        - feature: duelist-effective-methods
+        - {skill: Focus, rank: Adept}
+
+  - id: duelist-duelists-manual
+    name: Duelist’s Manual
+    tags: [Orders]
+    activation: 2 AP – Standard Action
+    target: Your Pokémon under the effects of Focused Training
+    summary: Choose an effect based on the Pokémon’s current Momentum; the Feature does not spend Momentum.
+    sourcePage: "97"
+    prerequisites: Expend Momentum, Effective Methods, Expert Focus
+    relations:
+      requires:
+        - feature: duelist-expend-momentum
+        - feature: duelist-effective-methods
+        - {skill: Focus, rank: Expert}
+
+  - id: duelist-seize-the-moment
+    name: Seize The Moment
+    tags: []
+    activation: Scene x2 – Free Action
+    trigger: Your Pokémon would gain Momentum while already at 6 Momentum
+    summary: When the Pokémon would gain Momentum at 6 Momentum, it resets to 1 and may immediately make an
+      Interrupt attack against a Tagged foe.
+    sourcePage: "97"
+    prerequisites: Duelist, Master Focus
+    relations:
+      requires:
+        - feature: duelist-duelist
+        - {skill: Focus, rank: Master}

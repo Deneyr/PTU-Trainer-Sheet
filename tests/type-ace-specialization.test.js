@@ -17,7 +17,7 @@ assert(/state\.classes\.length>=4/.test(app), 'The four-slot limit remains appli
 assert(/typeAceFeatureIsDuplicate/.test(app) && /includes\('Branch'\)/.test(app), 'Branch Features can repeat across specializations but not within one');
 assert(/data-type-ace-root/.test(app) && /ACQUIRE CLASS FEATURE/.test(app), 'The root Class Feature remains an explicit, per-specialization choice');
 assert(/Pokémon count\/type for \$\{type\} cannot yet be verified/.test(app), 'Untracked Pokémon counts remain explicit manual review');
-assert(/3 Type Ace Features/.test(app) && /typeAceFeatureCount\(\)/.test(app), 'Move Sync counts acquired Type Ace Features across specializations');
+assert(/3 Type Ace Features/.test(app) && /typeAceFeatureCount\(node\.id\)/.test(app), 'Move Sync counts acquired Type Ace Features across specializations');
 assert(/Only one Type Ace specialization per Chosen Type/.test(app), 'Duplicate Types are validated at specialization level');
 assert(/legacyMigration:true/.test(app) && /byLegacyId\.get/.test(app), 'Legacy Type Ace acquisitions and Feature ownership are migrated');
 assert(/typeAceRootOwned\(typeAceSpec\)/.test(app), 'The displayed root state is scoped to the selected specialization');

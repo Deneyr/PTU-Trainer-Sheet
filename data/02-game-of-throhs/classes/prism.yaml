@@ -1,0 +1,97 @@
+# Game of Throhs: Prism
+
+id: prism
+name: Prism
+group: Game of Throhs
+tags: [Class, +Special Attack]
+skills: [Charm, General Education]
+skillsLabel: Charm, General Education
+featureTreeStatus: transcribed
+classFeaturePage: "85"
+prerequisites: Elemental Connection (Normal), Novice General Education, Novice Charm
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Normal}
+    - {skill: General Education, rank: Novice}
+    - {skill: Charm, rank: Novice}
+features:
+  - id: prism-prism
+    name: Prism
+    tags: [Class, +Special Attack]
+    activation: Static
+    summary: You learn the Moves Flash and Swift.
+    sourcePage: "85"
+
+  - id: prism-blinding-brightness
+    name: Blinding Brightness
+    tags: [+Special Attack]
+    activation: Static
+    summary: You gain the Illuminate Ability.
+    sourcePage: "85"
+    prerequisites: Prism
+    relations:
+      requires:
+        - feature: prism-prism
+
+  - id: prism-sparkle
+    name: Sparkle
+    tags: [+Special Attack]
+    activation: Static
+    summary: You learn Tri-Attack and Weather Ball.
+    sourcePage: "85"
+    prerequisites: Prism, Expert Charm or General Education
+    relations:
+      requires:
+        - feature: prism-prism
+        - {skill: [Charm, General Education], rank: Expert}
+
+  - id: prism-rainbow-surge
+    name: Rainbow Surge
+    tags: [+Special Attack]
+    activation: Static
+    summary: You learn Hyper Beam and Morning Sun.
+    sourcePage: "85"
+    prerequisites: Sparkle, Master Charm or General Education
+    relations:
+      requires:
+        - feature: prism-sparkle
+        - {skill: [Charm, General Education], rank: Master}
+
+  - id: prism-lucent-mirage
+    name: Lucent Mirage
+    tags: [+Special Attack]
+    activation: Static
+    summary: You gain the Illusionist Capability.
+    sourcePage: "85"
+    prerequisites: Prism
+    relations:
+      requires:
+        - feature: prism-prism
+
+  - id: prism-luminous-aura
+    name: Luminous Aura
+    tags: [+Special Attack]
+    activation: Static
+    summary: Choose Starlight or Sunglow. You gain the chosen Ability.
+    sourcePage: "85"
+    prerequisites: Blinding Brightness, Adept Charm or General Education
+    relations:
+      requires:
+        - feature: prism-blinding-brightness
+        - {skill: [Charm, General Education], rank: Adept}
+
+  - id: prism-prismatic-alignment
+    name: Prismatic Alignment
+    tags: [+Special Attack]
+    activation: 2 AP – Swift Action
+    summary: "Trigger: You use a Prism Move. Once per Scene per triggering Move, modify it: Flash also Blinds
+      targets until end of their next turn; Swift becomes Range 8, 3 Targets; Tri-Attack rolls Accuracy twice
+      and takes the better result, and you choose its Effect Range result; Weather Ball uses weather of your
+      choice; Hyper Beam becomes Burst 2, Smite or Range 10, Ranged Blast 3, Smite; Morning Sun acts as in
+      Sunny weather and may cure one Status Affliction."
+    sourcePage: "85"
+    prerequisites: 4 Prism Features, Master Charm or General Education
+    relations:
+      requires:
+        - {classFeatures: prism, count: 4}
+        - {skill: [Charm, General Education], rank: Master}

@@ -1,0 +1,83 @@
+# Pokémon Tabletop United 1.05 Core: Athlete
+
+id: athlete
+name: Athlete
+group: Fighter
+tags: [Class, +HP]
+description: Direct physical combat and personal Stat development.
+skills: [Athletics]
+skillsLabel: Athletics
+featureTreeStatus: transcribed
+classDirectoryPages: 70–71
+classFeaturePage: "155"
+prerequisiteNotes: "Erratum: Core p. 155 prints “Athletic Prowess” instead of Athletic Initiative."
+prerequisites: Novice Athletics, One of Athletic Initiative, Mounted Prowess, Power Boost, Stamina, or Swimmer
+relations:
+  requires:
+    - {skill: Athletics, rank: Novice}
+    - any:
+        - edge: athletic-initiative
+        - edge: mounted-prowess
+        - edge: power-boost
+        - edge: stamina
+        - edge: swimmer
+features:
+  - id: athlete-athlete
+    name: Athlete
+    tags: [Class, +HP]
+    activation: At-Will – Extended Action
+    summary: After an hour of exercise, choose two Stats other than HP as Trained Stats.
+    sourcePage: "155"
+
+  - id: training-regime-athlete
+    name: Training Regime
+    tags: [+HP]
+    activation: Static
+    summary: Gain passive bonuses based on your chosen Trained Stats.
+    sourcePage: "155"
+    prerequisites: Athlete
+    relations:
+      requires:
+        - feature: athlete-athlete
+
+  - id: coaching-athlete
+    name: Coaching
+    tags: [+HP]
+    activation: 1 AP – Free Action
+    summary: When your Pokémon uses a Combat Maneuver, grant it a situational bonus.
+    sourcePage: "155"
+    prerequisites: Training Regime
+    relations:
+      requires:
+        - feature: training-regime-athlete
+
+  - id: adrenaline-rush-athlete
+    name: Adrenaline Rush
+    tags: [+HP]
+    activation: Daily x3 – Free Action
+    summary: When reduced to half HP or less, gain Combat Stages in your Trained Stats and recover from some
+      conditions.
+    sourcePage: "155"
+    prerequisites: Athlete, Expert Athletics
+    relations:
+      requires:
+        - feature: athlete-athlete
+        - {skill: Athletics, rank: Expert}
+
+  - id: athletic-moves-athlete
+    name: Athletic Moves
+    tags: [+HP, Ranked 3]
+    activation: Static
+    summary: Learn two Athlete Moves of the chosen Rank or lower (Ranked 3).
+    sourcePage: "155"
+    prerequisites: "Rank 1: Athlete; Rank 2: Athlete, Expert Athletics; Rank 3: Athlete, Master Athletics"
+    relations:
+      requiresByRank:
+        1:
+          - feature: athlete-athlete
+        2:
+          - feature: athlete-athlete
+          - {skill: Athletics, rank: Expert}
+        3:
+          - feature: athlete-athlete
+          - {skill: Athletics, rank: Master}

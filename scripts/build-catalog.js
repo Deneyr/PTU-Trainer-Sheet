@@ -1,0 +1,266 @@
+'use strict';
+
+/* Builds catalog.js and catalog.json from the YAML files in data/.
+ *   node scripts/build-catalog.js          writes both files
+ *   node scripts/build-catalog.js --check  fails if they are out of date
+ * The data format is documented in data/README.md.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const YAML = require('yaml');
+
+require('../prerequisite-engine.js');
+
+const root = path.resolve(__dirname, '..');
+const { kinds: CONDITION_KINDS, RANKS } = globalThis.PTUPrerequisiteEngine;
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// Accepted fields, in their canonical order. `!` marks a required field.
+const RULE_FIELDS = {
+  id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
+  trigger: 'string', target: 'string', summary: 'string!', sourcePage: 'string!', sourceSection: 'string',
+  prerequisites: 'string!', relations: 'object'
+};
+const omit = (fields, ...names) => Object.fromEntries(Object.entries(fields).filter(([name]) => !names.includes(name)));
+const FIELDS = {
+  version: { id: 'string!', name: 'string!', packs: 'array!' },
+  pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string!', classes: 'array!' },
+  edge: {
+    ...omit(RULE_FIELDS, 'tags', 'sourceSection'),
+    capabilityBonuses: 'object', capabilitySkillSubstitute: 'string', skillCheckBonuses: 'object'
+  },
+  generalFeature: { ...RULE_FIELDS, tags: 'array!' },
+  order: { ...omit(RULE_FIELDS, 'category', 'sourceSection', 'prerequisites', 'relations'), tags: 'array!', activation: 'string!' },
+  class: {
+    id: 'string!', name: 'string!', group: 'string!', tags: 'array!', description: 'string', skills: 'array!',
+    skillsLabel: 'string!', typeLinkedSkills: 'object', prerequisites: 'string!', prerequisiteNotes: 'string', relations: 'object',
+    featureTreeStatus: 'string!', classDirectoryPages: 'string', classFeaturePage: 'string!',
+    classFeaturePages: 'string', featureTreePages: 'string', typeAceBranches: 'array', features: 'array!'
+  },
+  classFeature: {
+    ...omit(RULE_FIELDS, 'category'), tags: 'array!', prerequisites: 'string',
+    fieldStudy: 'string', fieldSelectionRule: 'string', typeAceType: 'string', sharedAcrossSpecializations: 'boolean',
+    typeLinkedSkills: 'object', choiceOptions: 'array', specialRules: 'string', dataNote: 'string'
+  }
+};
+
+const SKILLS = [
+  'Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education',
+  'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'
+];
+const STAT = '(?:HP|Attack|Defense|Special Attack|Special Defense|Speed)';
+const TAG = new RegExp(`^(?:Class|Branch|Orders|Stratagem|Training|Weapon|Special|Ranked [2-9]|\\+(?:Any Stat|Special|${STAT}(?: or ${STAT})?))$`);
+// "<frequency> – <action>[, modifier]", as printed in the books.
+const ACTION = '(?:(?:Free|Swift|Shift|Standard|Full|Extended) Action|Special)';
+const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Daily x\\d|X Daily|(?:Bind |Drain )?(?:\\d|X) AP|One-Time Use(?: x\\d)?|x\\d Uses|Special)(?: – ${ACTION}(?: \\+ ${ACTION})?(?:, (?:Interrupt|Special|Priority(?: \\((?:Advanced|Limited)\\))?))?)?)$`);
+// Extra fields of each condition kind. `!` marks a required field.
+const CONDITION_FIELDS = {
+  feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
+  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, stat: { min: 'number!' }
+};
+
+const typeOf = value => Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
+
+function loadCatalog(dataDir = path.join(root, 'data')) {
+  const problems = [];
+  const report = (where, message) => problems.push(`${where}: ${message}`);
+
+  function read(file) {
+    const full = path.join(dataDir, file);
+    if (!fs.existsSync(full)) { report(file, 'file is missing'); return null; }
+    const document = YAML.parseDocument(fs.readFileSync(full, 'utf8'));
+    for (const issue of [...document.errors, ...document.warnings]) report(file, issue.message);
+    return document.errors.length ? null : document.toJS();
+  }
+  function checkRecord(kind, record, file) {
+    const where = `${file} › ${record?.id ?? '(no id)'}`;
+    if (typeOf(record) !== 'object') { report(file, `expected a ${kind}, found ${typeOf(record)}`); return false; }
+    for (const [field, value] of Object.entries(record)) {
+      const expected = FIELDS[kind][field]?.replace('!', '').split('|');
+      if (!expected) report(where, `unknown field "${field}"`);
+      else if (!expected.includes(typeOf(value))) report(where, `"${field}" must be ${expected.join(' or ')}, found ${typeOf(value)}`);
+    }
+    for (const [field, type] of Object.entries(FIELDS[kind])) {
+      if (type.endsWith('!') && record[field] === undefined) report(where, `missing field "${field}"`);
+    }
+    if (typeof record.id === 'string' && !ID.test(record.id)) report(where, 'id must be lowercase words joined by hyphens');
+    for (const tag of Array.isArray(record.tags) ? record.tags : []) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
+    if (typeof record.activation === 'string' && !ACTIVATION.test(record.activation)) report(where, `unreadable activation "${record.activation}"`);
+    return true;
+  }
+  function readList(kind, file) {
+    const list = read(file);
+    if (list === null) return [];
+    if (!Array.isArray(list)) { report(file, 'must contain a list'); return []; }
+    return list.filter(record => checkRecord(kind, record, file)).map(record => ({ record, file }));
+  }
+
+  const versions = readList('version', 'trunk.yaml');
+  const packDirs = versions.flatMap(({ record }) => record.packs || []);
+  const sources = [], classes = [], edges = [], features = [], orders = [];
+
+  for (const dir of packDirs) {
+    const packFile = `${dir}/pack.yaml`, pack = read(packFile);
+    if (!pack || !checkRecord('pack', pack, packFile)) continue;
+    const source = pack.id;
+    sources.push({ id: source, name: pack.name, scope: pack.scope, pages: pack.pages });
+
+    for (const { record, file } of readList('edge', `${dir}/edges.yaml`)) {
+      // Edges are always Static (Core p. 52).
+      edges.push({ file, record: { activation: 'Static', ...record, source, sourceSection: `${record.category} Edges` } });
+    }
+    for (const { record, file } of readList('generalFeature', `${dir}/general-features.yaml`)) {
+      features.push({ file, record: { ...record, source } });
+    }
+    const orderFile = `${dir}/orders.yaml`;
+    for (const { record, file } of fs.existsSync(path.join(dataDir, orderFile)) ? readList('order', orderFile) : []) {
+      orders.push({ file, record: { ...record, source } });
+    }
+    const classDir = path.join(dataDir, dir, 'classes'), listed = pack.classes || [];
+    for (const name of fs.existsSync(classDir) ? fs.readdirSync(classDir) : []) {
+      if (!listed.includes(name.replace(/\.yaml$/, ''))) report(`${dir}/classes/${name}`, 'is not listed in pack.yaml');
+    }
+    for (const id of listed) {
+      const file = `${dir}/classes/${id}.yaml`, entry = read(file);
+      if (!entry || !checkRecord('class', entry, file)) continue;
+      if (entry.id !== id) report(file, `id "${entry.id}" does not match the file name`);
+      const { features: own, ...item } = entry;
+      classes.push({ file, record: { ...item, source, category: pack.label } });
+      let hasRoot = false;
+      for (const feature of Array.isArray(own) ? own : []) {
+        if (!checkRecord('classFeature', feature, file)) continue;
+        const inherited = { prerequisites: item.prerequisites, relations: item.relations }, isRoot = feature.name === item.name;
+        hasRoot ||= isRoot;
+        for (const field of Object.keys(inherited)) {
+          if (isRoot && feature[field] !== undefined) report(`${file} › ${feature.id}`, `"${field}" comes from the Class and must not be repeated`);
+        }
+        if (!isRoot && feature.prerequisites === undefined) report(`${file} › ${feature.id}`, 'missing field "prerequisites"');
+        features.push({ file, record: { ...feature, ...(isRoot && inherited), source, category: 'Class Feature', classId: item.id, className: item.name } });
+      }
+      if (!hasRoot) report(file, 'needs a Class Feature with the same name as the Class');
+    }
+  }
+
+  const classFeatureTrees = Object.fromEntries(classes.map(({ record }) => [record.id, []]));
+  for (const { record } of features) if (record.classId) classFeatureTrees[record.classId].push(record.id);
+
+  // Links are only checked once every pack is loaded, so they may cross files.
+  const everything = [...classes, ...edges, ...features, ...orders];
+  for (const [key, lists] of [['id', [everything, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, features, orders]]]) {
+    for (const list of lists) {
+      const seen = new Map();
+      for (const { record, file } of list) {
+        const value = String(record[key]).toLowerCase();
+        if (seen.has(value)) report(`${file} › ${record.id}`, `duplicate ${key} "${record[key]}" (also in ${seen.get(value)})`);
+        else seen.set(value, file);
+      }
+    }
+  }
+  const ids = list => new Set(list.map(({ record }) => record.id));
+  const featureIds = ids(features), edgeIds = ids(edges), classIds = ids(classes);
+  const oneOf = (allowed, label) => value => allowed.includes(value) ? null : `unknown ${label} "${value}"`;
+  const linkTo = (known, label) => value => known.has(value) ? null : `unknown ${label} "${value}"`;
+  const VALUES = {
+    feature: linkTo(featureIds, 'feature'), edge: linkTo(edgeIds, 'edge'), classFeatures: linkTo(classIds, 'class'),
+    skill: value => value === 'any' ? null : [].concat(value).map(oneOf(SKILLS, 'Skill')).find(Boolean) || null,
+    typeLinkedSkill: oneOf(RANKS, 'rank'),
+    level: value => Number.isInteger(value) ? null : 'level must be a whole number',
+    manual: value => typeof value === 'string' ? null : 'manual must be text'
+  };
+  function checkCondition(condition, where) {
+    const kind = CONDITION_KINDS.find(name => condition?.[name] !== undefined);
+    if (!kind) { report(where, `unknown condition ${JSON.stringify(condition)}`); return; }
+    if (kind === 'all' || kind === 'any') { checkConditions(condition[kind], where); }
+    else { const problem = VALUES[kind]?.(condition[kind]); if (problem) report(where, problem); }
+    const fields = CONDITION_FIELDS[kind] || {};
+    for (const [field, value] of Object.entries(condition)) {
+      if (field === kind) continue;
+      if (!fields[field]) report(where, `unknown field "${field}" in a "${kind}" condition`);
+      else if (fields[field].replace('!', '') !== typeOf(value)) report(where, `"${field}" must be ${fields[field].replace('!', '')} in a "${kind}" condition`);
+    }
+    for (const [field, type] of Object.entries(fields)) {
+      if (type.endsWith('!') && condition[field] === undefined) report(where, `missing "${field}" in a "${kind}" condition`);
+    }
+    if (kind === 'skill' && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
+  }
+  function checkConditions(list, where) {
+    if (!Array.isArray(list) || !list.length) { report(where, 'conditions must be a non-empty list'); return; }
+    list.forEach(condition => checkCondition(condition, where));
+  }
+
+  // A grant is {feature: id}, {order: id}, or {oneOf: [grants]} when the player chooses one.
+  const GRANTS = { feature: VALUES.feature, order: linkTo(ids(orders), 'order') };
+  function checkGrants(list, where, nested = false) {
+    if (!Array.isArray(list) || !list.length) { report(where, 'grants must be a non-empty list'); return; }
+    for (const grant of list) {
+      const [kind, ...extra] = Object.keys(grant || {});
+      if (kind === 'oneOf' && !extra.length && !nested) checkGrants(grant.oneOf, where, true);
+      else if (!GRANTS[kind] || extra.length) report(where, `unknown grant ${JSON.stringify(grant)}`);
+      else { const problem = GRANTS[kind](grant[kind]); if (problem) report(where, problem); }
+    }
+  }
+
+  // Objects and relations are edited together but published apart.
+  const relations = { requires: {}, requiresByRank: {}, grants: {} };
+  for (const { record, file } of everything) {
+    const where = `${file} › ${record.id}`, own = record.relations || {};
+    delete record.relations;
+    const expected = !/^none$/i.test(record.prerequisites || 'None');
+    if (expected !== Boolean(own.requires || own.requiresByRank)) report(where, expected ? 'prerequisites text has no matching relations' : 'relations need a prerequisites text');
+    if (own.requires && own.requiresByRank) report(where, 'use either requires or requiresByRank');
+    for (const [name, value] of Object.entries(own)) {
+      if (!relations[name]) { report(where, `unknown relation "${name}"`); continue; }
+      if (name === 'requires') checkConditions(value, where);
+      else if (name === 'grants') checkGrants(value, where);
+      else {
+        const ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 0), listed = Object.keys(value || {});
+        if (listed.join() !== Array.from({ length: ranks }, (_, index) => index + 1).join()) report(where, `requiresByRank must list ranks 1 to ${ranks} (tag "Ranked ${ranks}")`);
+        Object.values(value || {}).forEach(list => checkConditions(list, where));
+      }
+      relations[name][record.id] = value;
+    }
+  }
+
+  if (problems.length) throw new Error(`${problems.length} problem(s) in data/:\n- ${problems.join('\n- ')}`);
+  const records = list => list.map(({ record }) => record);
+  return {
+    schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
+    classes: records(classes), edges: records(edges), features: records(features), orders: records(orders), relations, classFeatureTrees
+  };
+}
+
+// One record per line, so a data change gives a readable Git diff.
+function serialize(catalog) {
+  const line = value => JSON.stringify(value);
+  return `{\n${Object.entries(catalog).map(([key, value]) => {
+    if (Array.isArray(value)) return `${line(key)}:[\n${value.map(line).join(',\n')}\n]`;
+    if (typeof value === 'object') return `${line(key)}:{\n${Object.entries(value).map(([id, item]) => `${line(id)}:${line(item)}`).join(',\n')}\n}`;
+    return `${line(key)}:${line(value)}`;
+  }).join(',\n')}\n}`;
+}
+
+function outputs(catalog) {
+  const json = serialize(catalog);
+  return {
+    'catalog.js': `/* Generated from data/ by scripts/build-catalog.js. Do not edit. */\nwindow.PTU_CATALOG = ${json};\n`,
+    'catalog.json': `${json}\n`
+  };
+}
+
+function main() {
+  const catalog = loadCatalog(), check = process.argv.includes('--check');
+  for (const [file, content] of Object.entries(outputs(catalog))) {
+    const target = path.join(root, file);
+    if (!check) fs.writeFileSync(target, content);
+    else if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== content) {
+      throw new Error(`${file} is out of date. Run "npm run build:data".`);
+    }
+  }
+  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.orders.length} orders.`);
+}
+
+if (require.main === module) {
+  try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; }
+}
+
+module.exports = { loadCatalog, outputs, FIELDS };

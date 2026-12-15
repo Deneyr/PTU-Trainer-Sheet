@@ -1,0 +1,30 @@
+# The classes list sets their display order. Each one has a file in classes/.
+
+id: game-of-throhs
+name: Game of Throhs
+label: Game of Throhs
+scope: Optional supplement; not part of the Core rules
+pages: Class Features pp. 49–93.
+classes:
+  - berserker
+  - rune-master
+  - arcanist
+  - fortress
+  - marksman
+  - skirmisher
+  - swarmlord
+  - shade-caller
+  - herald-of-pride
+  - spark-master
+  - glamour-weaver
+  - fire-bringer
+  - wind-runner
+  - apparition
+  - druid
+  - earth-shaker
+  - frost-touched
+  - prism
+  - miasmic
+  - stone-warrior
+  - steelheart
+  - maelstrom

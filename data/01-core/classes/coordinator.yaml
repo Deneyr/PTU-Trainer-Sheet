@@ -1,0 +1,99 @@
+# Pokémon Tabletop United 1.05 Core: Coordinator
+
+id: coordinator
+name: Coordinator
+group: Introductory
+tags: [Class]
+description: Pokémon Contests and performance-oriented support.
+skills: [Charm, Command, Guile, Intimidate, Intuition]
+skillsLabel: Charm, Command, Guile, Intimidate, Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: "67"
+classFeaturePage: "83"
+prerequisites: Grace, Novice Charm, Command, Guile, Intimidate, or Intuition
+relations:
+  requires:
+    - edge: grace
+    - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Novice}
+features:
+  - id: coordinator-coordinator
+    name: Coordinator
+    tags: [Class]
+    activation: At-Will – Free Action
+    summary: Your Pokémon may reroll one Appeal Roll or Damage Roll. Once per Contest and once per Pokémon per Scene.
+    sourcePage: "83"
+
+  - id: decisive-director-coordinator
+    name: Decisive Director
+    tags: [Orders]
+    activation: At-Will – Standard Action
+    summary: Target a Pokémon; add or subtract twice your Charm Rank from its Initiative until the end of your
+      next turn.
+    sourcePage: "83"
+    prerequisites: Coordinator
+    relations:
+      requires:
+        - feature: coordinator-coordinator
+
+  - id: adaptable-performance-coordinator
+    name: Adaptable Performance
+    tags: []
+    activation: Scene – Free Action
+    summary: "On your Pokémon’s Contest Move turn, choose two of its Moves: use the Contest Typing of one and the
+      effects of the other. Neither chosen Move may be used next round. Once per Contest."
+    sourcePage: "83"
+    prerequisites: Coordinator
+    relations:
+      requires:
+        - feature: coordinator-coordinator
+
+  - id: flexible-preparations-coordinator
+    name: Flexible Preparations
+    tags: []
+    activation: Daily – Extended Action
+    summary: A Pokémon with Poffin-derived Contest Stats reallocates up to 2d6 of those stats between Contest
+      Stats until end of day.
+    sourcePage: "83"
+    prerequisites: Adaptable Performance, Adept Charm, Command, Guile, Intimidate, or Intuition
+    relations:
+      requires:
+        - feature: adaptable-performance-coordinator
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Adept}
+
+  - id: innovation-coordinator
+    name: Innovation
+    tags: []
+    activation: Daily – Extended Action
+    summary: A Pokémon with at least 1 Tutor Point spends 1 Tutor Point to learn a Move you create using the
+      Innovation rules. Only one Innovation Move per Pokémon.
+    sourcePage: "83"
+    prerequisites: Adaptable Performance
+    relations:
+      requires:
+        - feature: adaptable-performance-coordinator
+
+  - id: nuanced-performance-coordinator
+    name: Nuanced Performance
+    tags: []
+    activation: 1 AP – Free Action
+    summary: When your Pokémon misses all targets with a Move, that Move’s Frequency is not expended. Does not
+      work with Moves that can fail to activate.
+    sourcePage: "83"
+    prerequisites: Coordinator, Expert Charm, Command, Guile, Intimidate, or Intuition
+    relations:
+      requires:
+        - feature: coordinator-coordinator
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Expert}
+
+  - id: reliable-performance-coordinator
+    name: Reliable Performance
+    tags: []
+    activation: 2 AP – Free Action
+    summary: For an Appeal Roll, gain 1 Appeal Point per die instead of rolling; for Accuracy Checks, treat result
+      as 10; for Skill Checks, use floor(3.5 × Pokémon Skill Rank). Apply modifiers normally.
+    sourcePage: "83"
+    prerequisites: Nuanced Performance, Master Charm, Command, Guile, Intimidate, or Intuition
+    relations:
+      requires:
+        - feature: nuanced-performance-coordinator
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Master}

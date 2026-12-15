@@ -1,0 +1,47 @@
+# The classes list sets their display order. Each one has a file in classes/.
+
+id: core
+name: Pokémon Tabletop United 1.05 Core
+label: Core
+scope: Core rules
+pages: Edges pp. 52–56; General Features pp. 59–64; Class directory pp. 67–72; Class Features pp. 75–195.
+classes:
+  - ace-trainer
+  - capture-specialist
+  - commander
+  - coordinator
+  - hobbyist
+  - mentor
+  - cheerleader
+  - duelist
+  - enduring-soul
+  - juggler
+  - rider
+  - taskmaster
+  - trickster
+  - stat-ace
+  - style-expert
+  - type-ace
+  - chef
+  - chronicler
+  - fashionista
+  - researcher
+  - survivalist
+  - athlete
+  - dancer
+  - hunter
+  - martial-artist
+  - musician
+  - provocateur
+  - rogue
+  - roughneck
+  - tumbler
+  - aura-guardian
+  - channeler
+  - hex-maniac
+  - ninja
+  - oracle
+  - sage
+  - telekinetic
+  - telepath
+  - warper

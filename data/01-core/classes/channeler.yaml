@@ -1,0 +1,113 @@
+# Pokémon Tabletop United 1.05 Core: Channeler
+
+id: channeler
+name: Channeler
+group: Supernatural
+tags: [Class]
+description: Mystical bonds and synergy with Pokémon.
+skills: [Intuition]
+skillsLabel: Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "179"
+prerequisites: Mystic Senses
+relations:
+  requires:
+    - edge: mystic-senses
+features:
+  - id: channeler-channeler
+    name: Channeler
+    tags: [Class]
+    activation: At-Will – Swift Action
+    target: A Pokémon.
+    summary: As a Swift Action, Channel a Pokémon. Channeling a Hostile Pokémon requires an Intuition Check (DC
+      15). You may end the Channel as a Free Action, may Channel a number of Pokémon up to your Intuition
+      Rank, and lose the Channel if the Pokémon moves more than 20 meters away.
+    sourcePage: "179"
+
+  - id: channeler-shared-senses
+    name: Shared Senses
+    tags: []
+    activation: Bind 1 AP – Swift Action
+    target: A Channeled Pokémon
+    summary: Imprint a Channeled Pokémon for the duration of this Feature and receive all of its sensory
+      information. Imprinted Pokémon ignore the Channeling distance limit. If multiple Pokémon are Imprinted,
+      you may concentrate on only one at a time and choose only one per round; stopping Channeling also ends
+      its Imprint.
+    sourcePage: "179"
+    prerequisites: Channeler
+    relations:
+      requires:
+        - feature: channeler-channeler
+
+  - id: channeler-spirit-boost
+    name: Spirit Boost
+    tags: [Orders, Stratagem]
+    activation: Bind 2 AP – Standard Action
+    target: A Channeled Pokémon
+    summary: "Choose a Channeled Pokémon (optionally as the target). While Bound, it gains an effect based on its
+      highest Combat Stat: Attack or Special Attack grants Bonus Damage for the corresponding attack type;
+      Defense or Special Defense grants matching Damage Reduction; Speed grants an Initiative bonus. Each
+      bonus equals your Intuition Rank."
+    sourcePage: "179"
+    prerequisites: Channeler
+    relations:
+      requires:
+        - feature: channeler-channeler
+
+  - id: channeler-battle-synchronization
+    name: Battle Synchronization
+    tags: [Orders]
+    activation: Scene x3 – Standard Action
+    summary: For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain
+      +1 Accuracy and +1 Evasion against that foe for the duration of this Feature.
+    sourcePage: "179"
+    prerequisites: Channeler
+    relations:
+      requires:
+        - feature: channeler-channeler
+
+  - id: channeler-power-conduit
+    name: Power Conduit
+    tags: []
+    activation: 2 AP – Swift Action
+    target: Channeled Pokémon
+    summary: "Choose one effect targeting Channeled Pokémon: trade all Combat Stages for one Stat between two
+      Channeled Pokémon; transfer a Coat between them; or expend a willing Pokémon’s Scene or Daily Move use
+      to refresh another Channeled Pokémon’s Scene Move. The refresh option can affect each Pokémon only once
+      per Scene."
+    sourcePage: "180"
+    prerequisites: Channeler, Adept Intuition
+    relations:
+      requires:
+        - feature: channeler-channeler
+        - {skill: Intuition, rank: Adept}
+
+  - id: channeler-pain-dampening
+    name: Pain Dampening
+    tags: []
+    activation: Scene x2 – Free Action
+    trigger: A Channeled Pokémon would be Fainted by a damaging attack
+    summary: When a Channeled Pokémon would be Fainted by a damaging attack, choose any number of Channeled
+      Pokémon including the triggering one. Divide the attack damage among them; for each that Resists or is
+      Immune to the attack Type, reduce the damage by your Intuition Rank before calculations.
+    sourcePage: "180"
+    prerequisites: Channeler, Expert Intuition
+    relations:
+      requires:
+        - feature: channeler-channeler
+        - {skill: Intuition, rank: Expert}
+
+  - id: channeler-soothing-connection
+    name: Soothing Connection
+    tags: []
+    activation: Daily x2 – Standard Action
+    target: Channeled Pokémon
+    summary: Distribute 5 points in any way among Pokémon you are Channeling. Each point assigned to a Pokémon
+      grants it one Tick of Hit Points.
+    sourcePage: "180"
+    prerequisites: Pain Dampening, Master Intuition
+    relations:
+      requires:
+        - feature: channeler-pain-dampening
+        - {skill: Intuition, rank: Master}

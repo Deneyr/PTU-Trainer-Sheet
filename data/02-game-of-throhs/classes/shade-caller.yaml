@@ -1,0 +1,98 @@
+# Game of Throhs: Shade Caller
+
+id: shade-caller
+name: Shade Caller
+group: Game of Throhs
+tags: [Class, +Attack or Special Attack]
+skills: [Guile, Stealth]
+skillsLabel: Guile, Stealth
+featureTreeStatus: transcribed
+classFeaturePage: "65"
+prerequisites: Elemental Connection (Dark), Novice Guile, Novice Stealth
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Dark}
+    - {skill: Guile, rank: Novice}
+    - {skill: Stealth, rank: Novice}
+features:
+  - id: shade-caller-shade-caller
+    name: Shade Caller
+    tags: [Class, +Attack or Special Attack]
+    activation: Static
+    summary: You learn the Moves Faint Attack and Snarl.
+    sourcePage: "65"
+
+  - id: shade-caller-twisted-soul
+    name: Twisted Soul
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: You gain the Twisted Power Ability.
+    sourcePage: "65"
+    prerequisites: Shade Caller
+    relations:
+      requires:
+        - feature: shade-caller-shade-caller
+
+  - id: shade-caller-living-shadow
+    name: Living Shadow
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: "Your Shadow can attack others: your Dark-Type Moves may originate from any Square adjacent to you.
+      In complete darkness, they may originate from any completely dark square within X meters, where X is the
+      higher of your Guile or Stealth Rank. Attacks originating from Living Shadow do not trigger effects that
+      rely on being hit with a melee attack."
+    sourcePage: "65"
+    prerequisites: Shade Caller
+    relations:
+      requires:
+        - feature: shade-caller-shade-caller
+
+  - id: shade-caller-sharpen-shadows
+    name: Sharpen Shadows
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: You learn Dark Pulse and Night Slash.
+    sourcePage: "65"
+    prerequisites: Shade Caller, Expert Guile or Stealth
+    relations:
+      requires:
+        - feature: shade-caller-shade-caller
+        - {skill: [Guile, Stealth], rank: Expert}
+
+  - id: shade-caller-heart-of-darkness
+    name: Heart of Darkness
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: You learn Night Daze and Punishment.
+    sourcePage: "65"
+    prerequisites: Sharpen Shadows, Master Guile or Stealth
+    relations:
+      requires:
+        - feature: shade-caller-sharpen-shadows
+        - {skill: [Guile, Stealth], rank: Master}
+
+  - id: shade-caller-world-of-darkness
+    name: World of Darkness
+    tags: [+Attack or Special Attack]
+    activation: 2 AP – Standard Action
+    summary: Create a zone of Shifting Darkness in a Burst 2 around you until the end of the encounter. Targets
+      without Darkvision attacking from or into the Shifting Darkness take -3 to Accuracy. You may count
+      Shifting Darkness as complete darkness for Living Shadow. As a Static effect, you also gain Darkvision.
+    sourcePage: "65"
+    prerequisites: Shade Caller, Adept Guile or Stealth
+    relations:
+      requires:
+        - feature: shade-caller-shade-caller
+        - {skill: [Guile, Stealth], rank: Adept}
+
+  - id: shade-caller-dark-soul
+    name: Dark Soul
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: Choose Shadow Tag or Super Luck. You gain the chosen Ability.
+    sourcePage: "65"
+    prerequisites: Shade Caller, Master Guile or Stealth
+    relations:
+      requires:
+        - feature: shade-caller-shade-caller
+        - {skill: [Guile, Stealth], rank: Master}

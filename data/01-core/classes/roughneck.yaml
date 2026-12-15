@@ -1,0 +1,100 @@
+# Pokémon Tabletop United 1.05 Core: Roughneck
+
+id: roughneck
+name: Roughneck
+group: Fighter
+tags: [Class, +Defense]
+description: Fear-based pressure and personal resilience.
+skills: [Intimidate]
+skillsLabel: Intimidate
+featureTreeStatus: transcribed
+classDirectoryPages: 70–71
+classFeaturePage: "171"
+prerequisites: Novice Athletics, Intimidating Presence
+relations:
+  requires:
+    - {skill: Athletics, rank: Novice}
+    - edge: intimidating-presence
+features:
+  - id: roughneck-roughneck
+    name: Roughneck
+    tags: [Class, +Defense]
+    activation: 1 AP – Swift Action
+    trigger: You hit a foe with an Attack
+    summary: When you hit a foe with an Attack, you may spend 1 AP as a Swift Action to lower one Combat Stage of
+      your choice on that foe.
+    sourcePage: "171"
+
+  - id: roughneck-menace
+    name: Menace
+    tags: [+Defense]
+    activation: At-Will – Swift Action
+    summary: After hitting a foe with the Terrorize Manipulation, the target’s Initiative is reduced to 0 until
+      their next turn; for one full round, attacks against them gain an increased Flinch chance.
+    sourcePage: "171"
+    prerequisites: Roughneck
+    relations:
+      requires:
+        - feature: roughneck-roughneck
+
+  - id: roughneck-mettle
+    name: Mettle
+    tags: [+Defense]
+    activation: Scene x2 – Free Action
+    summary: When you take Massive Damage or Intercept a Damaging Attack, resolve the damage as if the attack were
+      resisted one step; the attacker then loses 2 Combat Stages in the Attack Stat used.
+    sourcePage: "171"
+    prerequisites: Roughneck
+    relations:
+      requires:
+        - feature: roughneck-roughneck
+
+  - id: roughneck-malice
+    name: Malice
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Mean Look and Chip Away.
+    sourcePage: "171"
+    prerequisites: Roughneck, Adept Intimidate
+    relations:
+      requires:
+        - feature: roughneck-roughneck
+        - {skill: Intimidate, rank: Adept}
+
+  - id: roughneck-fearsome-display
+    name: Fearsome Display
+    tags: [+Defense]
+    activation: 2 AP – Swift Action
+    summary: "When you use Leer or a Roughneck Move, that Move gains the listed additional effect: Leer improves
+      Critical Range against affected foes; Chip Away treats the target as Vulnerable; Headbutt sets
+      Initiative to 0; Glare removes 2 Speed Combat Stages; Mean Look Suppresses; Endure grants Temporary Hit
+      Points; Slack Off cures one Status Affliction."
+    sourcePage: "171"
+    prerequisites: Malice
+    relations:
+      requires:
+        - feature: roughneck-malice
+
+  - id: roughneck-cruel-gaze
+    name: Cruel Gaze
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Glare and Headbutt.
+    sourcePage: "171"
+    prerequisites: Roughneck, Expert Intimidate
+    relations:
+      requires:
+        - feature: roughneck-roughneck
+        - {skill: Intimidate, rank: Expert}
+
+  - id: roughneck-tough-as-nails
+    name: Tough as Nails
+    tags: [+Defense]
+    activation: Static
+    summary: You learn the Moves Endure and Slack Off.
+    sourcePage: "171"
+    prerequisites: 3 Roughneck Features, Master Intimidate
+    relations:
+      requires:
+        - {classFeatures: roughneck, count: 3}
+        - {skill: Intimidate, rank: Master}

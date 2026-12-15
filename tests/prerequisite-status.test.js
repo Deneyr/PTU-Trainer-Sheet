@@ -1,73 +1,103 @@
+'use strict';
+
+const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
+const { trainer } = require('./helpers/prerequisites.js');
 
-const source = fs.readFileSync(require('node:path').join(__dirname, '..', 'app.js'), 'utf8');
-const start = source.indexOf('function prereqStatus(');
-const end = source.indexOf('function missingPrerequisiteMarkup', start);
-assert.ok(start >= 0 && end > start, 'prerequisite status function is present');
-const SKILLS = ['Acrobatics','Athletics','Combat','Intimidate','Stealth','Survival','General Education','Medicine Education','Occult Education','Pokémon Education','Technology Education','Guile','Perception','Charm','Command','Focus','Intuition'];
-const RANKS = ['Pathetic','Untrained','Novice','Adept','Expert','Master'];
-const state = {
-  level: 1,
-  skills: Object.fromEntries(SKILLS.map(name => [name, 'Untrained'])),
-  features: [], edges: [], classes: []
-};
-const catalog = {
-  features: [{ id: 'inspired-training', name: 'Inspired Training' }],
-  edges: [{ id: 'grace', name: 'Grace' }, { id: 'elemental-connection', name: 'Elemental Connection' }, { id: 'confidence-artist', name: 'Confidence Artist' }, { id: 'intimidating-presence', name: 'Intimidating Presence' }, { id: 'charmer', name: 'Charmer' }],
-  classes: []
-};
-const context = {
-  state, SKILLS: SKILLS.map(name => [name]), RANKS,
-  rank: name => RANKS.indexOf(state.skills[name] || 'Untrained') + 1,
-  catalogFor: type => catalog[type] || [],
-  ownedFeature: id => state.features.some(item => item.featureId === id),
-  evaluatePrerequisite: () => ({ ok: false, unknown: true, reason: 'manual review', missing: ['manual review'] })
-};
-vm.runInNewContext(source.slice(start, end), context);
-const check = expression => context.prereqStatus(expression);
+const state = result => result.ok ? 'ok' : result.unknown ? 'unknown' : 'invalid';
 
-state.skills.Athletics = 'Novice';
-let result = check('Novice Athletics and Focus');
-assert.equal(result.ok, false, 'a second skill in a shared-rank requirement is checked');
-assert.equal(result.unknown, false, 'known skill-rank failures are confirmed invalidity');
-assert.ok(result.missing.includes('Novice Focus'), 'the exact missing skill rank is reported');
+test('a shared rank applies to every Skill it lists', () => {
+  const result = trainer({ skills: { Athletics: 'Novice' } }).check('enduring-soul');
+  assert.equal(state(result), 'invalid');
+  assert.deepEqual([...result.missing], ['Novice Focus']);
+});
 
-state.skills.Charm = 'Novice';
-result = check('Two of Charm, Intimidate, Intuition, or Pokémon Education at Novice Rank');
-assert.equal(result.ok, false, 'two-of skill requirement fails with only one qualifying skill');
-assert.ok(result.missing[0].includes('2 of Charm'), 'the two-of requirement is identified');
-state.skills.Intuition = 'Novice';
-assert.equal(check('Two of Charm, Intimidate, Intuition, or Pokémon Education at Novice Rank').ok, true, 'two-of skill requirement succeeds with two qualifying skills');
+test('"two of" needs two qualifying Skills', () => {
+  const one = trainer({ skills: { Charm: 'Novice' } }).check('mentor');
+  assert.match(one.missing[0], /^2 of Charm, /);
+  assert.equal(trainer({ skills: { Charm: 'Novice', Intuition: 'Adept' } }).check('mentor').ok, true);
+});
 
-state.edges.push({ name: 'Grace' });
-assert.equal(check('Grace').ok, true, 'Edge prerequisites are recognized as owned');
-state.edges = [];
-result = check('Grace; OR Inspired Training');
-assert.equal(result.ok, false, 'an OR between prerequisite branches fails when both known branches are unmet');
-assert.equal(result.unknown, false, 'fully known failed OR branches are confirmed invalidity');
-state.features.push({ featureId: 'inspired-training' });
-assert.equal(check('Grace; OR Inspired Training').ok, true, 'one satisfied branch satisfies the class prerequisite');
-state.features = [];
-result = check('Grace, Own 2 Unown; OR 3 Pokémon with the chosen stat at 20 or higher');
-assert.equal(result.unknown, true, 'an untracked alternative branch prevents a false invalidity result');
-state.edges.push({ name: 'Grace' });
-assert.equal(check('One of Confidence Artist, Intimidating Presence, or Charmer').ok, false, 'a one-of Edge prerequisite is validated');
-state.edges.push({ name: 'Intimidating Presence' });
-assert.equal(check('One of Confidence Artist, Intimidating Presence, or Charmer').ok, true, 'a selected one-of Edge satisfies the requirement');
-state.edges.push({ name: 'Elemental Connection' });
-result = check('Elemental Connection (Psychic)');
-assert.equal(result.ok, false, 'an untyped Elemental Connection does not satisfy a type-specific requirement');
-assert.equal(result.unknown, true, 'the selected Elemental Connection Type remains manual review until recorded');
-assert.equal(result.missing.length, 0, 'unverified Type selection is not falsely labelled as a confirmed missing prerequisite');
-assert.ok(result.review.length > 0, 'unverified Type selection is shown as manual review');
+test('"or" lists need only one Skill beside their other conditions', () => {
+  assert.equal(trainer({ edges: ['Grace'], skills: { Intuition: 'Novice' } }).check('coordinator').ok, true);
+  assert.equal(state(trainer({ skills: { Intuition: 'Novice' } }).check('coordinator')), 'invalid');
+  assert.equal(trainer({ skills: { 'Occult Education': 'Novice' } }).check('researcher').ok, true);
+});
 
-result = check('Novice Focus; Own 2 Unown');
-assert.equal(result.unknown, false, 'a known unmet AND prerequisite remains invalid even beside an untracked condition');
-assert.ok(result.missing.includes('Novice Focus'), 'the known unmet AND condition is still identified');
+test('one-of Edges are checked by ownership', () => {
+  assert.equal(state(trainer().check('provocateur')), 'invalid');
+  assert.equal(trainer({ edges: ['Intimidating Presence'] }).check('provocateur').ok, true);
+});
 
-state.skills['General Education'] = 'Novice';
-assert.equal(check('An Education Skill at Novice Rank').ok, true, 'generic Education Skill requirement is recognized');
+test('an Elemental Connection must have the required Type', () => {
+  const connection = type => trainer({ edges: [{ name: 'Elemental Connection', type }] }).check('aura-guardian');
+  assert.equal(connection('Fighting').ok, true);
+  assert.equal(state(connection('Fire')), 'invalid');
+  assert.equal(state(connection(undefined)), 'unknown');
+  assert.equal(state(trainer().check('aura-guardian')), 'invalid');
+});
 
-console.log('Prerequisite status: 22 assertions passed.');
+test('untracked conditions stay in manual review, beside confirmed ones', () => {
+  const ready = trainer({ skills: { 'Occult Education': 'Novice' } }).check('rune-master');
+  assert.equal(state(ready), 'unknown');
+  assert.deepEqual([...ready.review], ['Own 2 Unown']);
+  const unready = trainer().check('rune-master');
+  assert.equal(state(unready), 'invalid');
+  assert.deepEqual([...unready.missing], ['Novice Occult Education']);
+});
+
+test('alternative branches: one that may be met prevents a false failure', () => {
+  assert.equal(state(trainer({ skills: { Command: 'Novice' } }).check('stat-ace')), 'unknown');
+  assert.equal(state(trainer().check('stat-ace')), 'invalid');
+});
+
+test('Class roots, Class Feature counts and tags are counted', () => {
+  const skills = { Command: 'Master' };
+  const features = ['perseverance-ace-trainer', 'elite-trainer-ace-trainer'];
+  const short = trainer({ classes: ['Ace Trainer'], features, skills }).check('champ-in-the-making-ace-trainer');
+  assert.deepEqual([...short.missing], ['4 Ace Trainer Features (3/4)']);
+  assert.equal(trainer({ classes: ['Ace Trainer'], features: [...features, 'top-percentage-ace-trainer'], skills }).check('champ-in-the-making-ace-trainer').ok, true);
+  assert.equal(trainer({ features: ['agility-training', 'focused-training'] }).check('commander-s-voice').ok, true);
+  assert.deepEqual([...trainer({ features: ['agility-training'] }).check('commander-s-voice').missing], ['2 [Orders] Features (1/2)']);
+});
+
+test('Orders granted by a Feature count, whichever one Commander chose', () => {
+  assert.equal(trainer({ features: ['ravager-orders'] }).check('commander-s-voice').ok, true);
+  assert.equal(trainer({ classes: ['Commander'] }).check('commander-s-voice').ok, true);
+  assert.equal(trainer({ classes: ['Commander'] }).check('complex-orders-commander').ok, true, 'Mastermind is Commander');
+  assert.deepEqual([...trainer({ features: ['ravager-orders'] }).check('complex-orders-commander').missing], ['Commander']);
+});
+
+test('Athlete accepts Athletic Initiative, printed "Athletic Prowess"', () => {
+  assert.equal(trainer({ skills: { Athletics: 'Adept' }, edges: ['Athletic Initiative'] }).check('athlete').ok, true);
+});
+
+test('each Rank has its own conditions, and an unrecorded Rank is reviewed, not refused', () => {
+  const skills = { Acrobatics: 'Adept', Stealth: 'Adept' }, act = 'advanced-capture-techniques-capture-specialist';
+  const hunter = trainer({ classes: ['Capture Specialist'], features: [act], skills });
+  assert.equal(hunter.check(act).ok, true);
+  assert.equal(hunter.check(act, { rank: 2 }).ok, true);
+  assert.equal(state(hunter.check(act, { rank: 3 })), 'invalid');
+  assert.equal(state(hunter.check('captured-momentum-capture-specialist')), 'unknown');
+  const ranked = rank => trainer({ classes: ['Capture Specialist'], features: [{ featureId: act, rank }] });
+  assert.equal(ranked(2).check('captured-momentum-capture-specialist').ok, true);
+  assert.equal(state(ranked(1).check('captured-momentum-capture-specialist')), 'invalid');
+});
+
+test('Trainer Level and Stat totals are compared', () => {
+  assert.equal(state(trainer({ level: 5 }).check('expert-skills')), 'invalid');
+  assert.equal(trainer({ level: 6 }).check('expert-skills').ok, true);
+  assert.deepEqual([...trainer({ skills: { Acrobatics: 'Master' }, speed: 19 }).check('multi-tasking').missing], ['20 Speed Stat']);
+  assert.equal(trainer({ skills: { Acrobatics: 'Master' }, speed: 20 }).check('multi-tasking').ok, true);
+});
+
+test('Type Ace conditions use the selected specialization', () => {
+  const ace = trainer({ features: ['type-ace-type-ace', 'type-ace-insectoid-utility'], skills: { Survival: 'Adept' } });
+  assert.equal(ace.check('type-ace-iterative-evolution', { specialization: { type: 'Bug' } }).ok, true);
+  assert.equal(state(ace.check('type-ace-chitin-shield', { specialization: { type: 'Bug' } })), 'invalid');
+  assert.equal(state(ace.check('type-ace-clever-ruse', { specialization: { type: 'Bug' } })), 'invalid');
+});
+
+test('no prerequisite means available', () => {
+  assert.equal(trainer().check('let-me-help-you-with-that').ok, true);
+});

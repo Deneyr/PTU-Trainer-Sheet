@@ -1,0 +1,99 @@
+# Game of Throhs: Skirmisher
+
+id: skirmisher
+name: Skirmisher
+group: Game of Throhs
+tags: [Class, +Speed, Weapon]
+skills: [Acrobatics, Combat]
+skillsLabel: Acrobatics, Combat
+featureTreeStatus: transcribed
+classFeaturePage: "61"
+prerequisites: Novice Combat, Novice Acrobatics
+relations:
+  requires:
+    - {skill: Combat, rank: Novice}
+    - {skill: Acrobatics, rank: Novice}
+features:
+  - id: skirmisher-skirmisher
+    name: Skirmisher
+    tags: [Class, Weapon, +Speed]
+    activation: Static
+    summary: Choose Flutter or Vanguard. You gain the chosen Ability.
+    sourcePage: "61"
+
+  - id: skirmisher-nimble-steps
+    name: Nimble Steps
+    tags: [+Speed]
+    activation: Static
+    summary: You may perform the Disengage Maneuver as a Swift Action.
+    sourcePage: "61"
+    prerequisites: Skirmisher
+    relations:
+      requires:
+        - feature: skirmisher-skirmisher
+
+  - id: skirmisher-counter-stance
+    name: Counter Stance
+    tags: [+Speed]
+    activation: At-Will – Free Action, Interrupt
+    trigger: An adjacent foe misses you with an attack
+    summary: You perform an Attack of Opportunity against the foe.
+    sourcePage: "61"
+    prerequisites: Skirmisher
+    relations:
+      requires:
+        - feature: skirmisher-skirmisher
+
+  - id: skirmisher-harrier
+    name: Harrier
+    tags: [+Speed]
+    activation: At-Will – Free Action
+    trigger: You hit a foe with a damaging Attack
+    summary: Until the end of your next turn, the foe is Flanked, Slowed, and cannot take actions as Priority or
+      Interrupt. Harrier may only be used on a foe once per Scene.
+    sourcePage: "61"
+    prerequisites: Skirmisher
+    relations:
+      requires:
+        - feature: skirmisher-skirmisher
+
+  - id: skirmisher-weapon-finesse
+    name: Weapon Finesse
+    tags: [Weapon, +Speed]
+    activation: 2 AP – Swift Action
+    trigger: You hit a foe with a Weapon Attack
+    summary: After the attack resolves, you may immediately use a Disarm, Trip, or Push Maneuver against that foe
+      as a Free Action. The Maneuver automatically hits, but you must still make an Opposed Roll.
+    sourcePage: "61"
+    prerequisites: Counter Stance, Adept Combat or Acrobatics
+    relations:
+      requires:
+        - feature: skirmisher-counter-stance
+        - {skill: [Combat, Acrobatics], rank: Adept}
+
+  - id: skirmisher-outmaneuver
+    name: Outmaneuver
+    tags: [+Speed]
+    activation: Scene x3 – Free Action
+    trigger: You use a damaging Attack
+    summary: Add half your Evasion to your Accuracy Roll for the attack. All foes hit by the attack have their
+      Initiative reduced by your full Evasion value.
+    sourcePage: "61"
+    prerequisites: Harrier, Adept Combat or Acrobatics
+    relations:
+      requires:
+        - feature: skirmisher-harrier
+        - {skill: [Combat, Acrobatics], rank: Adept}
+
+  - id: skirmisher-swift-strikes
+    name: Swift Strikes
+    tags: [Weapon, +Speed]
+    activation: 1 AP – Standard Action, Special
+    summary: Use a Weapon Attack as if it had the Priority Keyword. If the Move already had Priority, use it as if
+      it had Priority (Advanced) instead.
+    sourcePage: "61"
+    prerequisites: 4 Skirmisher Features, Master Combat or Acrobatics
+    relations:
+      requires:
+        - {classFeatures: skirmisher, count: 4}
+        - {skill: [Combat, Acrobatics], rank: Master}

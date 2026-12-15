@@ -1,0 +1,101 @@
+# Pokémon Tabletop United 1.05 Core: Ninja
+
+id: ninja
+name: Ninja
+group: Supernatural
+tags: [Class, +Speed]
+description: Stealth, hazards, illusions and poisoned tools.
+skills: [Combat, Stealth]
+skillsLabel: Combat, Stealth
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "184"
+prerequisites: Novice Stealth, Novice Combat
+relations:
+  requires:
+    - {skill: Stealth, rank: Novice}
+    - {skill: Combat, rank: Novice}
+features:
+  - id: ninja-ninja
+    name: Ninja
+    tags: [Class, +Speed]
+    activation: Static
+    summary: You learn the Moves Double Team and Poison Powder.
+    sourcePage: "184"
+
+  - id: ninja-ninja-s-arsenal
+    name: Ninja’s Arsenal
+    tags: []
+    activation: At-Will – Extended Action
+    summary: You may craft an Antidote, Smoke Ball, Caltrops, or Toxic Caltrops for $100.
+    sourcePage: "184"
+    prerequisites: Ninja
+    relations:
+      requires:
+        - feature: ninja-ninja
+
+  - id: ninja-poison-weapons
+    name: Poison Weapons
+    tags: [Weapon, +Speed]
+    activation: 1 AP – Free Action
+    summary: When you make a Weapon Attack, the attack or Move Poisons its targets on 16+; you may choose to have
+      it deal Poison-Type Damage instead.
+    sourcePage: "184"
+    prerequisites: Ninja, Adept Stealth
+    relations:
+      requires:
+        - feature: ninja-ninja
+        - {skill: Stealth, rank: Adept}
+
+  - id: ninja-genjutsu
+    name: Genjutsu
+    tags: [+Speed]
+    activation: At-Will – Standard Action
+    summary: Create an illusion around yourself to conceal yourself in darkness or appear as a mundane object. It
+      can fool Aura Sight, requires complete concentration, and breaks if you take any action. A creature that
+      directly interacts with it may identify it with an Occult Education or Intuition Check (DC 10 + your
+      Stealth Rank).
+    sourcePage: "184"
+    prerequisites: Ninja, Adept Stealth
+    relations:
+      requires:
+        - feature: ninja-ninja
+        - {skill: Stealth, rank: Adept}
+
+  - id: ninja-utility-drop
+    name: Utility Drop
+    tags: [+Speed]
+    activation: At-Will – Swift Action
+    summary: When you Shift, you may use a Smoke Ball, Caltrops, or Toxic Caltrops as a Free Action, leaving one
+      square of the corresponding Smokescreen, Spikes, or Toxic Spikes on each square you leave. You may place
+      up to 8 meters in total.
+    sourcePage: "184"
+    prerequisites: Ninja’s Arsenal, Expert Stealth
+    relations:
+      requires:
+        - feature: ninja-ninja-s-arsenal
+        - {skill: Stealth, rank: Expert}
+
+  - id: ninja-weightless-step
+    name: Weightless Step
+    tags: [+Speed]
+    activation: Static
+    summary: You gain the Infiltrator Ability.
+    sourcePage: "184"
+    prerequisites: Ninja, Expert Stealth
+    relations:
+      requires:
+        - feature: ninja-ninja
+        - {skill: Stealth, rank: Expert}
+
+  - id: ninja-kinjutsu
+    name: Kinjutsu
+    tags: [+Speed]
+    activation: Static
+    summary: You learn the Moves Substitute and Toxic.
+    sourcePage: "184"
+    prerequisites: Poison Weapons, Master Stealth
+    relations:
+      requires:
+        - feature: ninja-poison-weapons
+        - {skill: Stealth, rank: Master}

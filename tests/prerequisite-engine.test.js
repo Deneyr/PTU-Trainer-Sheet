@@ -1,63 +1,73 @@
+'use strict';
+
+const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
+require('../prerequisite-engine.js');
 
-const window = {};
-vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '..', 'prerequisite-engine.js'), 'utf8'), { window });
-const engine = window.PTUPrerequisiteEngine;
+const { evaluate, requiredLevel, featureLinks } = globalThis.PTUPrerequisiteEngine;
 const context = {
-  hasFeature: id => id === 'owned-feature' || id === 'metamagic',
-  skillRank: skill => ({ Focus: 6, Command: 2, 'Occult Education': 4 })[skill] ?? null,
-  trainerLevel: 12,
-  classFeatureCount: () => 3,
-  featureRank: id => id === 'ranked' ? 2 : null
+  hasFeature: id => ['owned', 'ranked'].includes(id),
+  featureName: id => id,
+  featureRank: id => id === 'ranked' ? 2 : null,
+  skillNames: ['Focus', 'Command'],
+  skillRank: name => ({ Focus: 6, Command: 2 })[name],
+  trainerLevel: 12
 };
+const owned = { feature: 'owned' }, missing = { feature: 'missing' }, manual = { manual: 'Ask the GM' };
+const focus = { skill: 'Focus', rank: 'Expert' }, command = { skill: 'Command', rank: 'Master' };
 
-assert.equal(engine.evaluate({ type: 'all', conditions: [
-  { type: 'feature', id: 'owned-feature' },
-  { type: 'skillRank', skill: 'Focus', rank: 'Expert' }
-]}, context).ok, true, 'AND succeeds when every condition is met');
+test('AND needs every condition and reports each failure', () => {
+  assert.equal(evaluate({ all: [owned, focus] }, context).ok, true);
+  const failed = evaluate({ all: [missing, command, manual] }, context);
+  assert.equal(failed.invalid, true);
+  assert.equal(failed.unknown, false);
+  assert.deepEqual(failed.missing, ['missing', 'Master Command']);
+  assert.deepEqual(failed.review, ['Ask the GM']);
+});
 
-assert.equal(engine.evaluate({ type: 'any', conditions: [
-  { type: 'feature', id: 'missing-feature' },
-  { type: 'skillRank', skill: 'Focus', rank: 'Master' }
-]}, context).ok, true, 'OR succeeds when one alternative is met');
+test('OR needs one condition and reports the alternatives together', () => {
+  assert.equal(evaluate({ any: [missing, focus] }, context).ok, true);
+  assert.deepEqual(evaluate({ any: [missing, command] }, context).missing, ['One of: missing / Master Command']);
+  const uncertain = evaluate({ any: [missing, manual] }, context);
+  assert.equal(uncertain.unknown, true);
+  assert.deepEqual(uncertain.missing, []);
+});
 
-const failedAnd = engine.evaluate({ type: 'all', conditions: [
-  { type: 'feature', id: 'missing-feature' },
-  { type: 'skillRank', skill: 'Command', rank: 'Master' }
-]}, context);
-assert.equal(failedAnd.ok, false, 'AND fails when a required condition is unmet');
-assert.equal(failedAnd.missing.length, 2, 'AND reports every missing prerequisite');
-assert.ok(failedAnd.missing.some(x => x.includes('missing-feature')), 'AND identifies the missing Feature');
-assert.ok(failedAnd.missing.some(x => x.includes('Master Command')), 'AND identifies the missing Skill Rank');
-const failedOr = engine.evaluate({ type: 'any', conditions: [
-  { type: 'feature', id: 'missing-feature' },
-  { type: 'skillRank', skill: 'Command', rank: 'Master' }
-]}, context);
-assert.equal(failedOr.ok, false, 'OR fails when no alternative is met');
-assert.equal(failedOr.missing.length, 2, 'OR reports the unmet alternatives');
+test('Skill conditions support lists, counts and any Skill', () => {
+  assert.equal(evaluate({ skill: ['Focus', 'Command'], rank: 'Master' }, context).ok, true);
+  assert.equal(evaluate({ skill: ['Focus', 'Command'], rank: 'Master', count: 2 }, context).ok, false);
+  assert.equal(evaluate({ skill: 'any', rank: 'Untrained', count: 2 }, context).ok, true);
+});
 
-const unknownSkill = engine.evaluate({ type: 'skillRank', skill: 'Unknown Skill', rank: 'Adept' }, context);
-assert.equal(unknownSkill.unknown, true, 'unknown skill is not treated as satisfied');
-assert.equal(unknownSkill.missing, undefined, 'unknown requirements are not reported as confirmed missing');
-assert.ok(unknownSkill.review.length, 'unknown requirements are separated into manual review details');
-assert.equal(engine.evaluate({ type: 'trainerLevel', level: 10 }, context).ok, true, 'Trainer Level condition is supported');
-assert.equal(engine.evaluate({ type: 'classFeatureCount', count: 3 }, context).ok, true, 'Class Feature count condition is supported');
-assert.equal(engine.evaluate({ type: 'featureRank', id: 'ranked', rank: 2 }, context).ok, true, 'Feature rank condition is supported');
-assert.equal(engine.evaluate({ type: 'rankedFeature', rankPrerequisites: {
-  '1': { type: 'feature', id: 'metamagic' },
-  '2': { type: 'feature', id: 'missing-feature' }
-}}, context, 2).ok, false, 'rank-specific prerequisite is enforced');
-assert.equal(engine.evaluate({ type: 'rankedFeature', rankPrerequisites: {
-  '1': { type: 'feature', id: 'metamagic' },
-  '2': { type: 'feature', id: 'missing-feature' }
-}}, context, 1).ok, true, 'lower rank does not require higher-rank prerequisite');
+test('Feature Ranks are compared, or reviewed when the Rank is not recorded', () => {
+  assert.equal(evaluate({ feature: 'ranked', rank: 2 }, context).ok, true);
+  assert.equal(evaluate({ feature: 'ranked', rank: 3 }, context).invalid, true);
+  assert.equal(evaluate({ feature: 'owned', rank: 2 }, context).unknown, true);
+  assert.equal(evaluate({ feature: 'missing', rank: 2 }, context).invalid, true);
+});
 
-const refs = engine.collectFeatureRefs({ type: 'all', conditions: [
-  { type: 'feature', id: 'one' },
-  { type: 'any', conditions: [ { type: 'feature', id: 'two' }, { type: 'feature', id: 'three' } ] }
-]});
-assert.equal(JSON.stringify(refs.map(x => [x.id, x.operator])), JSON.stringify([['one', 'AND'], ['two', 'OR'], ['three', 'OR']]), 'graph references retain AND/OR grouping');
+test('an unsupported condition is never treated as met', () => {
+  assert.equal(evaluate({ moon: 'full' }, context).unknown, true);
+});
 
-console.log('Prerequisite engine: 14 assertions passed.');
+test('requiredLevel reads nested conditions', () => {
+  assert.equal(requiredLevel({ all: [{ level: 9 }, owned] }), 9);
+  assert.equal(requiredLevel({ any: [{ level: 9 }, { level: 5 }] }), 5);
+  assert.equal(requiredLevel({ all: [] }), 1);
+});
+
+test('featureLinks keeps the AND/OR grouping', () => {
+  assert.deepEqual(featureLinks({ all: [{ feature: 'one' }, { any: [{ feature: 'two' }, { feature: 'three', rank: 2 }] }] }),
+    [{ id: 'one', rank: null, operator: 'AND' }, { id: 'two', rank: null, operator: 'OR' }, { id: 'three', rank: 2, operator: 'OR' }]);
+});
+
+test('a granted choice counts its smallest option, unless one is already owned', () => {
+  const { countTagged } = globalThis.PTUPrerequisiteEngine;
+  const tags = { a: ['Orders'], b: ['Orders'], c: ['Orders'] };
+  const grants = { pick: [{ oneOf: [{ feature: 'one' }, { feature: 'two' }] }], one: [{ order: 'a' }], two: [{ order: 'b' }, { order: 'c' }] };
+  const count = (...owned) => countTagged('Orders', owned, id => tags[id], grants);
+  assert.equal(count('one', 'two'), 3);
+  assert.equal(count('pick'), 1);
+  assert.equal(count('pick', 'two'), 2);
+  assert.equal(count('one', 'a'), 1);
+});

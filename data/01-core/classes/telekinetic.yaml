@@ -1,0 +1,100 @@
+# Pokémon Tabletop United 1.05 Core: Telekinetic
+
+id: telekinetic
+name: Telekinetic
+group: Supernatural
+tags: [Class, +Special Attack]
+description: Psychic manipulation of objects and combat space.
+skills: [Focus]
+skillsLabel: Focus
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "191"
+prerequisites: Elemental Connection (Psychic), Iron Mind
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Psychic}
+    - edge: iron-mind
+features:
+  - id: telekinetic-telekinetic
+    name: Telekinetic
+    tags: [Class, +Special Attack]
+    activation: Static
+    summary: You gain the Telekinetic Capability.
+    sourcePage: "191"
+
+  - id: telekinetic-pk-alpha
+    name: PK Alpha
+    tags: [+Special Attack]
+    activation: Static
+    summary: You learn the Moves Kinesis and Barrier.
+    sourcePage: "191"
+    prerequisites: Telekinetic
+    relations:
+      requires:
+        - feature: telekinetic-telekinetic
+
+  - id: telekinetic-pk-omega
+    name: PK Omega
+    tags: [+Special Attack]
+    activation: Static
+    summary: You learn the Moves Telekinesis and Psychic.
+    sourcePage: "191"
+    prerequisites: PK Alpha, Expert Focus
+    relations:
+      requires:
+        - feature: telekinetic-pk-alpha
+        - {skill: Focus, rank: Expert}
+
+  - id: telekinetic-power-of-the-mind
+    name: Power of the Mind
+    tags: [+Special Attack]
+    activation: Static
+    summary: Choose Interference or Levitate. You gain the chosen Ability.
+    sourcePage: "191"
+    prerequisites: Telekinetic
+    relations:
+      requires:
+        - feature: telekinetic-telekinetic
+
+  - id: telekinetic-pk-combat
+    name: PK Combat
+    tags: [Weapon, +Special Attack]
+    activation: Bind 1 AP – Standard Action
+    summary: While this Feature is Bound, you may wield weapons and items with Telekinesis at a range limited by
+      that Capability, provided you can lift them. When wielding Weapons this way, use Focus instead of Combat
+      to qualify for Moves and add Special Attack instead of Attack; attacks remain Physical.
+    sourcePage: "191"
+    prerequisites: Telekinetic, Adept Focus
+    relations:
+      requires:
+        - feature: telekinetic-telekinetic
+        - {skill: Focus, rank: Adept}
+
+  - id: telekinetic-telekinetic-burst
+    name: Telekinetic Burst
+    tags: [+Special Attack]
+    activation: 1 AP – Swift Action
+    summary: You perform a Disarm, Trip, or Push Maneuver using your Telekinetic Capability.
+    sourcePage: "191"
+    prerequisites: PK Combat, Expert Focus
+    relations:
+      requires:
+        - feature: telekinetic-pk-combat
+        - {skill: Focus, rank: Expert}
+
+  - id: telekinetic-psionic-overload
+    name: Psionic Overload
+    tags: [+Special Attack]
+    activation: 2 AP – Swift Action
+    summary: "Trigger: You hit with Psychic or use another Telekinetic Move. The effect depends on the triggering
+      Move: Kinesis Confuses the user of the triggering attack; Barrier places 2 additional segments anywhere
+      within 6 meters of you, not necessarily contiguous or touching you; Psychic makes the target Vulnerable
+      for one full round; Telekinesis causes a Lifted target to lose a Tick of Hit Points at the end of each
+      turn it remains Lifted."
+    sourcePage: "191"
+    prerequisites: PK Omega, Master Focus
+    relations:
+      requires:
+        - feature: telekinetic-pk-omega
+        - {skill: Focus, rank: Master}

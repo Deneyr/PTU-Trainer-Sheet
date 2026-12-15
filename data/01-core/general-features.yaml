@@ -1,0 +1,429 @@
+# Pokémon Tabletop United 1.05 Core: General Features
+
+- id: command-versatility
+  name: Command Versatility
+  category: Pokémon Raising and Battling
+  tags: []
+  activation: 1 AP – Free Action
+  trigger: Your Pokémon takes its turn.
+  summary: Give up a Scene or Daily Move to regain a used Scene or Daily Move; a Daily Move may restore a Scene
+    Move, but not vice versa. Once per Scene per Pokémon.
+  sourcePage: "59"
+  sourceSection: Pokémon Raising and Battling Features
+  prerequisites: Adept Command, Guile, or Pokémon Education
+  relations:
+    requires:
+      - {skill: [Command, Guile, Pokémon Education], rank: Adept}
+
+- id: press
+  name: Press
+  category: Pokémon Raising and Battling
+  tags: []
+  activation: At-Will – Standard Action
+  target: Your own Pokémon.
+  summary: A forceful Order that trades HP for temporary combat-stage boosts and obedience.
+  sourcePage: "59"
+  sourceSection: Pokémon Raising and Battling Features
+  prerequisites: Adept Intimidate
+  relations:
+    requires:
+      - {skill: Intimidate, rank: Adept}
+
+- id: quick-switch
+  name: Quick Switch
+  category: Pokémon Raising and Battling
+  tags: []
+  activation: 2 AP – Free Action
+  trigger: Your Pokémon Faints; or an opponent sends out a Pokémon.
+  summary: Enables a rapid Pokémon switch under specified triggers.
+  sourcePage: "59"
+  sourceSection: Pokémon Raising and Battling Features
+  prerequisites: Novice Acrobatics or Novice Guile
+  relations:
+    requires:
+      - {skill: [Acrobatics, Guile], rank: Novice}
+
+- id: species-savant
+  name: Species Savant
+  category: Pokémon Raising and Battling
+  tags: []
+  activation: Static
+  summary: Each Pokémon in one chosen evolutionary family gains +1 to each Base Stat.
+  sourcePage: "59"
+  sourceSection: Pokémon Raising and Battling Features
+  prerequisites: 3 different individual Pokémon of the same evolutionary line
+  relations:
+    requires:
+      - manual: 3 different individual Pokémon of the same evolutionary line
+
+- id: tutoring
+  name: Tutoring
+  category: Pokémon Raising and Battling
+  tags: []
+  activation: One-Time Use x3 – Extended Action
+  summary: Master a Move and teach it to eligible Pokémon by spending Tutor Points.
+  sourcePage: "59"
+  sourceSection: Pokémon Raising and Battling Features
+  prerequisites: Novice General Education, Special (See Effect)
+  relations:
+    requires:
+      - {skill: General Education, rank: Novice}
+      - manual: Special (See Effect)
+
+- id: agility-training
+  name: Agility Training
+  category: Training
+  tags: [Orders, Training]
+  activation: At-Will – Special
+  summary: Training/Order that makes the target Agile.
+  sourcePage: "60"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Novice Athletics; Untrained Command
+  relations:
+    requires:
+      - {skill: Athletics, rank: Novice}
+      - {skill: Command, rank: Untrained}
+
+- id: focused-training
+  name: Focused Training
+  category: Training
+  tags: [Orders, Training]
+  activation: At-Will – Special
+  summary: Training/Order that makes the target Focused.
+  sourcePage: "60"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Novice Command
+  relations:
+    requires:
+      - {skill: Command, rank: Novice}
+
+- id: brutal-training
+  name: Brutal Training
+  category: Training
+  tags: [Orders, Training]
+  activation: At-Will – Special
+  summary: Training/Order that makes the target Brutal.
+  sourcePage: "60"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Novice Intimidate; Untrained Command
+  relations:
+    requires:
+      - {skill: Intimidate, rank: Novice}
+      - {skill: Command, rank: Untrained}
+
+- id: inspired-training
+  name: Inspired Training
+  category: Training
+  tags: [Orders, Training]
+  activation: At-Will – Special
+  summary: Training/Order that makes the target Inspired.
+  sourcePage: "60"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Novice Charm; Untrained Command
+  relations:
+    requires:
+      - {skill: Charm, rank: Novice}
+      - {skill: Command, rank: Untrained}
+
+- id: commander-s-voice
+  name: Commander’s Voice
+  category: Orders
+  tags: []
+  activation: Static
+  summary: Give two different Orders as one Standard Action, or one set of Orders as a Swift Action, subject to
+    its special restriction on Focused Command.
+  sourcePage: "60"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Two Features with the [Orders] tag
+  relations:
+    requires:
+      - {taggedFeatures: Orders, count: 2}
+
+- id: focused-command
+  name: Focused Command
+  category: Orders
+  tags: [Orders]
+  activation: At-Will – Standard Action + Swift Action
+  summary: A second Pokémon may take a turn; both Pokémon are restricted to At-Will actions and take -5 to
+    Damage Rolls unless AP is spent to remove either or both restrictions.
+  sourcePage: "60"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Master Command, one of Focus, Guile, Intimidate, or Pokémon Education at Expert
+  relations:
+    requires:
+      - {skill: Command, rank: Master}
+      - {skill: [Focus, Guile, Intimidate, Pokémon Education], rank: Expert}
+
+- id: ravager-orders
+  name: Ravager Orders
+  category: Orders
+  tags: []
+  activation: Static
+  summary: Unlocks Reckless Advance and Strike Again! Orders.
+  sourcePage: "61"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Expert Command or Intimidate
+  relations:
+    requires:
+      - {skill: [Command, Intimidate], rank: Expert}
+    grants:
+      - order: reckless-advance
+      - order: strike-again
+
+- id: marksman-orders
+  name: Marksman Orders
+  category: Orders
+  tags: []
+  activation: Static
+  summary: Unlocks Trick Shot and Long Shot Orders.
+  sourcePage: "61"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Expert Perception or Guile
+  relations:
+    requires:
+      - {skill: [Perception, Guile], rank: Expert}
+    grants:
+      - order: trick-shot
+      - order: long-shot
+
+- id: trickster-orders
+  name: Trickster Orders
+  category: Orders
+  tags: []
+  activation: Static
+  summary: Unlocks Capricious Whirl and Dazzling Dervish Orders.
+  sourcePage: "62"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Expert Charm or Guile
+  relations:
+    requires:
+      - {skill: [Charm, Guile], rank: Expert}
+    grants:
+      - order: capricious-whirl
+      - order: dazzling-dervish
+
+- id: precision-orders
+  name: Precision Orders
+  category: Orders
+  tags: []
+  activation: Static
+  summary: Unlocks Pinpoint Strike and Perfect Aim Orders.
+  sourcePage: "62"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Expert Command or Perception
+  relations:
+    requires:
+      - {skill: [Command, Perception], rank: Expert}
+    grants:
+      - order: pinpoint-strike
+      - order: perfect-aim
+
+- id: guardian-orders
+  name: Guardian Orders
+  category: Orders
+  tags: []
+  activation: Static
+  summary: Unlocks Brace for Impact and Sentinel Stance Orders.
+  sourcePage: "62"
+  sourceSection: Pokémon Training and Order Features
+  prerequisites: Expert Charm or Intimidate
+  relations:
+    requires:
+      - {skill: [Charm, Intimidate], rank: Expert}
+    grants:
+      - order: brace-for-impact
+      - order: sentinel-stance
+
+- id: blur
+  name: Blur
+  category: Combat
+  tags: [+Speed]
+  activation: Static
+  summary: Attacks and Moves targeting you that do not normally require an Accuracy Check now require one; only
+    half your Evasion applies.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Expert Acrobatics; Expert Stealth
+  relations:
+    requires:
+      - {skill: Acrobatics, rank: Expert}
+      - {skill: Stealth, rank: Expert}
+
+- id: defender
+  name: Defender
+  category: Combat
+  tags: [+HP]
+  activation: Static
+  summary: Your Intercept Maneuvers require only a Shift Action Interrupt.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Adept Athletics
+  relations:
+    requires:
+      - {skill: Athletics, rank: Adept}
+
+- id: dive
+  name: Dive
+  category: Combat
+  tags: [+Speed]
+  activation: Scene x2 – Shift Action, Interrupt
+  trigger: You are targeted by a Ranged 1-Target Attack, or are in a Cone, Burst, Blast, or Line.
+  summary: Shift 1 meter when targeted by a Ranged 1-Target Attack or caught in an area attack; you become Tripped.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Adept Acrobatics
+  relations:
+    requires:
+      - {skill: Acrobatics, rank: Adept}
+
+- id: fighter-s-versatility
+  name: Fighter’s Versatility
+  category: Combat
+  tags: [+Any Stat]
+  activation: Scene – Free Action
+  trigger: You gain Initiative.
+  summary: Trades one qualifying Move use for another.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Learned two Scene or Daily Moves
+  relations:
+    requires:
+      - manual: Learned two Scene or Daily Moves
+
+- id: multi-tasking
+  name: Multi-Tasking
+  category: Combat
+  tags: [+Speed]
+  activation: Scene x2 – Swift Action
+  summary: Allows two Standard Actions with At-Will restrictions.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: 20 Speed Stat, Master Acrobatics
+  relations:
+    requires:
+      - {stat: Speed, min: 20}
+      - {skill: Acrobatics, rank: Master}
+
+- id: signature-move
+  name: Signature Move
+  category: Combat
+  tags: [+Any Stat]
+  activation: Static
+  summary: Choose a Move you know and increase its Frequency one step, as if using a PP Up; the choice cannot be
+    changed.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Learned four Moves
+  relations:
+    requires:
+      - manual: Learned four Moves
+
+- id: type-expertise
+  name: Type Expertise
+  category: Combat
+  tags: [+Any Stat, Ranked 2]
+  activation: Static
+  summary: Choose a Type each Rank; gain STAB for that Type. STAB does not apply to Struggle Attacks.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Level 9, 3 Moves of the Chosen Type in your Move List
+  relations:
+    requires:
+      - level: 9
+      - manual: 3 Moves of the Chosen Type in your Move List
+
+- id: walk-it-off
+  name: Walk It Off
+  category: Combat
+  tags: [+HP]
+  activation: Daily – Extended Action
+  summary: Remove one Injury and regain 1/4 of your maximum Hit Points.
+  sourcePage: "63"
+  sourceSection: Combat Features
+  prerequisites: Adept Athletics; Novice Focus
+  relations:
+    requires:
+      - {skill: Athletics, rank: Adept}
+      - {skill: Focus, rank: Novice}
+
+- id: first-aid-expertise
+  name: First Aid Expertise
+  category: Other
+  tags: []
+  activation: Daily x3 – Extended Action
+  target: Pokémon or Trainers.
+  summary: The target removes one Injury, restores all Hit Points, and is cured of all Status Afflictions.
+  sourcePage: "64"
+  sourceSection: Other Features
+  prerequisites: Medic Training; Expert Medicine Education
+  relations:
+    requires:
+      - edge: medic-training
+      - {skill: Medicine Education, rank: Expert}
+
+- id: let-me-help-you-with-that
+  name: Let Me Help You With That
+  category: Other
+  tags: []
+  activation: Daily x3 – Full Action, Interrupt
+  trigger: An allied Trainer fails a Skill Check in a Skill you have Ranked at Novice or higher.
+  summary: An allied Trainer who fails a Skill Check may reroll it with a bonus equal to your Skill Rank.
+  sourcePage: "64"
+  sourceSection: Other Features
+  prerequisites: None
+
+- id: pok-ball-crafter
+  name: Poké Ball Crafter
+  category: Other
+  tags: []
+  activation: Static
+  summary: Craft Dusk, Dive, Heal, Luxury, Net, Nest, Quick, Repeat, or Timer Balls for $700.
+  sourcePage: "64"
+  sourceSection: Other Features
+  prerequisites: Basic Balls, Poké Ball Repair, Expert Technology
+  relations:
+    requires:
+      - edge: basic-balls
+      - edge: pok-ball-repair
+      - {skill: Technology Education, rank: Expert}
+
+- id: pok-maniac
+  name: PokéManiac
+  category: Other
+  tags: []
+  activation: At-Will – Standard Action
+  target: A Pokémon.
+  summary: On a successful Pokémon Education Check, determine a Pokémon’s Level, Types, Nature, and Abilities.
+  sourcePage: "64"
+  sourceSection: Other Features
+  prerequisites: Adept Pokémon Education
+  relations:
+    requires:
+      - {skill: Pokémon Education, rank: Adept}
+
+- id: psionic-sight
+  name: Psionic Sight
+  category: Other
+  tags: [+Special Defense]
+  activation: Static
+  summary: Makes Psychic Residue visible to the Trainer.
+  sourcePage: "64"
+  sourceSection: Other Features
+  prerequisites: Elemental Connection (Psychic)
+  relations:
+    requires:
+      - {edge: elemental-connection, choice: Psychic}
+
+- id: skill-monkey
+  name: Skill Monkey
+  category: Other
+  tags: []
+  activation: Daily x3 – Free Action
+  trigger: You make a Skill Check.
+  summary: Reroll a Skill Check with +2; a specific roll can only be rerolled once.
+  sourcePage: "64"
+  sourceSection: Other Features
+  prerequisites: Three Skills at Adept or higher
+  relations:
+    requires:
+      - {skill: any, count: 3, rank: Adept}

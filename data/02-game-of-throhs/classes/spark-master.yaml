@@ -1,0 +1,82 @@
+# Game of Throhs: Spark Master
+
+id: spark-master
+name: Spark Master
+group: Game of Throhs
+tags: [Class, +Speed]
+skills: [Acrobatics, Focus]
+skillsLabel: Acrobatics, Focus
+featureTreeStatus: transcribed
+classFeaturePage: "69"
+prerequisites: Elemental Connection (Electric), Novice Focus, Novice Acrobatics
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Electric}
+    - {skill: Focus, rank: Novice}
+    - {skill: Acrobatics, rank: Novice}
+features:
+  - id: spark-master-spark-master
+    name: Spark Master
+    tags: [Class, +Speed]
+    activation: Static
+    summary: Choose Static or Electrodash. You gain the chosen Ability.
+    sourcePage: "69"
+
+  - id: spark-master-magnetize
+    name: Magnetize
+    tags: [+Speed]
+    activation: Static
+    summary: You gain the Magnetic Capability. You may use magnetism to stick to surfaces with significant metal
+      content and traverse them with Overland, including vertically or upside down. You may choose not to be
+      Pushed while on such a surface.
+    sourcePage: "69"
+    prerequisites: Storm Wizard Rank 1, Adept Acrobatics
+    relations:
+      requires:
+        - {feature: spark-master-storm-wizard, rank: 1}
+        - {skill: Acrobatics, rank: Adept}
+
+  - id: spark-master-body-of-lightning
+    name: Body of Lightning
+    tags: [+Speed]
+    activation: Static
+    summary: Choose Volt Absorb or Motor Drive. You gain the chosen Ability.
+    sourcePage: "69"
+    prerequisites: Master Acrobatics or Focus
+    relations:
+      requires:
+        - {skill: [Acrobatics, Focus], rank: Master}
+
+  - id: spark-master-bottled-lightning
+    name: Bottled Lightning
+    tags: [+Speed]
+    activation: 2 AP – Standard Action
+    summary: "Target: An item made of conductive material. Choose one of your Electric-Type Moves with a target
+      and Charge the item with it. This counts as using the Move for frequency. As a Swift Action, expend the
+      Charge to use that Move originating from the item. If a Trainer or Pokémon touches the charged item, you
+      may activate this Swift Action as if it had Priority. Charges end at the end of a Scene; you may have up
+      to half your Focus Rank items Charged at once."
+    sourcePage: "69"
+    prerequisites: Storm Wizard Rank 1, Adept Focus
+    relations:
+      requires:
+        - {feature: spark-master-storm-wizard, rank: 1}
+        - {skill: Focus, rank: Adept}
+
+  - id: spark-master-storm-wizard
+    name: Storm Wizard
+    tags: [+Speed, Ranked 3]
+    activation: Static
+    summary: "Ranked 3. Learn two Moves from the Storm Wizard list at the Rank gained or lower. Rank 1: Charge
+      Beam, Eerie Impulse, Shock Wave, Spark. Rank 2: Charge, Thunder Punch, Thunderbolt. Rank 3: Discharge,
+      Thunder, Thunder Wave, Volt Tackle."
+    sourcePage: "69"
+    prerequisites: "Rank 1: Spark Master; Rank 2: Expert Acrobatics or Focus; Rank 3: Master Acrobatics or Focus"
+    relations:
+      requiresByRank:
+        1:
+          - feature: spark-master-spark-master
+        2:
+          - {skill: [Acrobatics, Focus], rank: Expert}
+        3:
+          - {skill: [Acrobatics, Focus], rank: Master}

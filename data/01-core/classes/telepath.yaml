@@ -1,0 +1,103 @@
+# Pokémon Tabletop United 1.05 Core: Telepath
+
+id: telepath
+name: Telepath
+group: Supernatural
+tags: [Class, +Special Defense]
+description: Mind reading and mental investigation or attacks.
+skills: [Focus, Intuition]
+skillsLabel: Focus, Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: 71–72
+classFeaturePage: "193"
+prerequisites: Elemental Connection (Psychic), Iron Mind, Novice Intuition
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Psychic}
+    - edge: iron-mind
+    - {skill: Intuition, rank: Novice}
+features:
+  - id: telepath-telepath
+    name: Telepath
+    tags: [Class, +Special Defense]
+    activation: 2 AP – Swift Action
+    summary: Spend 2 AP as a Swift Action to gain the Telepathy Capability for the rest of the Scene.
+    sourcePage: "193"
+
+  - id: telepath-honed-mind
+    name: Honed Mind
+    tags: [+Special Defense]
+    activation: Static
+    summary: You learn the Moves Mind Reader and Calm Mind.
+    sourcePage: "193"
+    prerequisites: Telepath
+    relations:
+      requires:
+        - feature: telepath-telepath
+
+  - id: telepath-telepathic-awareness
+    name: Telepathic Awareness
+    tags: [+Special Defense]
+    activation: Static
+    summary: Choose Gentle Vibe or Telepathy. You gain the chosen Ability.
+    sourcePage: "193"
+    prerequisites: Telepath
+    relations:
+      requires:
+        - feature: telepath-telepath
+
+  - id: telepath-thought-detection
+    name: Thought Detection
+    tags: [+Special Defense]
+    activation: Scene – Standard Action
+    summary: You become aware of the number of living Humans or Pokémon within a radius equal to three times your
+      Focus Rank. Pokémon or Trainers with Mindlock are not detected. You may use this Feature only while you
+      have the Telepathy Capability.
+    sourcePage: "193"
+    prerequisites: Telepathic Awareness
+    relations:
+      requires:
+        - feature: telepath-telepathic-awareness
+
+  - id: telepath-telepathic-warning
+    name: Telepathic Warning
+    tags: [+Special Defense]
+    activation: 1 AP – Free Action
+    summary: "Trigger: You or an Ally use an Attack. All allies that would be hit may take a Shift Action as an
+      Interrupt to move out of the attack’s area of effect. This leaves discoverable Psychic Residue on each
+      affected ally; you may use this Feature only while you have the Telepath Capability."
+    sourcePage: "193"
+    prerequisites: Telepathic Awareness, Expert Focus or Intuition
+    relations:
+      requires:
+        - feature: telepath-telepathic-awareness
+        - {skill: [Focus, Intuition], rank: Expert}
+
+  - id: telepath-mental-assault
+    name: Mental Assault
+    tags: [+Special Defense]
+    activation: Static
+    summary: You learn the Moves Extrasensory and Psyshock.
+    sourcePage: "193"
+    prerequisites: Telepath, Expert Focus or Intuition
+    relations:
+      requires:
+        - feature: telepath-telepath
+        - {skill: [Focus, Intuition], rank: Expert}
+
+  - id: telepath-suggestion
+    name: Suggestion
+    tags: [+Special Defense]
+    activation: Bind 1 AP – Standard Action
+    target: Pokémon or Trainers
+    summary: "Target: Pokémon or Trainers. While this Feature is Bound, you plant a thought in the target’s mind;
+      they naturally assume it was their own, but may not act on it if it is against their nature. A specific
+      planted thought may draw related surface thoughts. Use leaves discoverable psychic residue. You may use
+      Suggestion only while you have the Telepathy Capability, but may keep it Bound without Telepathy
+      active."
+    sourcePage: "193"
+    prerequisites: Honed Mind, Master Focus or Intuition
+    relations:
+      requires:
+        - feature: telepath-honed-mind
+        - {skill: [Focus, Intuition], rank: Master}

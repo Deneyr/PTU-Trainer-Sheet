@@ -14,7 +14,9 @@ Thanks for helping improve the PTU Trainer Sheet. Keep changes focused and prese
 
 - Use Node.js 20 or newer for validation.
 - Serve the project root with a local static server, for example `python -m http.server 8000`, then open `http://localhost:8000`.
-- Run `npm run validate` before submitting. This checks JavaScript syntax, runs the test suite, and builds the same static site artifact used by GitHub Pages.
+- Run `npm install` once to get the YAML parser used by the data build.
+- Edit rules data in `data/`, never in `catalog.js` or `catalog.json`, then run `npm run build:data`. See [data/README.md](data/README.md).
+- Run `npm run validate` before submitting. This checks the catalogue and JavaScript syntax, runs the test suite, and builds the same static site artifact used by GitHub Pages.
 
 ## Adding a wallpaper
 

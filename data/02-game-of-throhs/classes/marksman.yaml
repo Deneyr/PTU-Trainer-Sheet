@@ -1,0 +1,105 @@
+# Game of Throhs: Marksman
+
+id: marksman
+name: Marksman
+group: Game of Throhs
+tags: [Class, +Attack, Weapon]
+skills: [Combat, Perception]
+skillsLabel: Combat, Perception
+featureTreeStatus: transcribed
+classFeaturePage: "59"
+prerequisites: Novice Combat, Novice Perception
+relations:
+  requires:
+    - {skill: Combat, rank: Novice}
+    - {skill: Perception, rank: Novice}
+features:
+  - id: marksman-marksman
+    name: Marksman
+    tags: [Class, Weapon, +Attack]
+    activation: Static
+    summary: You gain the Sniper Ability.
+    sourcePage: "59"
+
+  - id: marksman-aiming-down-the-sights
+    name: Aiming Down The Sights
+    tags: [Weapon, +Attack]
+    activation: At-Will – Shift Action
+    summary: Your next Weapon Attack with a long-range Weapon gains +2 to its Accuracy Roll and Critical Hit
+      Range. This lasts until used or until the start of your next turn.
+    sourcePage: "59"
+    prerequisites: Marksman
+    relations:
+      requires:
+        - feature: marksman-marksman
+
+  - id: marksman-double-shot
+    name: Double Shot
+    tags: [Weapon, +Attack]
+    activation: 1 AP – Standard Action
+    summary: Make two Struggle Attacks against the same foe, each with a -2 Accuracy penalty. If the first attack
+      benefits from Aiming Down the Sights or Clear Shot, the second gains the same benefit for free.
+    sourcePage: "59"
+    prerequisites: Marksman, Adept Combat
+    relations:
+      requires:
+        - feature: marksman-marksman
+        - {skill: Combat, rank: Adept}
+
+  - id: marksman-overwatch
+    name: Overwatch
+    tags: [Weapon, +Attack]
+    activation: At-Will – Standard Action
+    summary: Create a Line X and place a Blast 3 overlapping the Line’s area by at least three meters; X equals
+      your Weapon’s Range. For one full round, when a foe moves into or out of that area, you may make a
+      Ranged Weapon attack against it as a Free Action, subject to Frequency. You cannot attack the same foe
+      more than once per round this way. Moving from your current location ends the effect.
+    sourcePage: "59"
+    prerequisites: Marksman, Adept Perception or Combat
+    relations:
+      requires:
+        - feature: marksman-marksman
+        - {skill: [Perception, Combat], rank: Adept}
+
+  - id: marksman-clear-shot
+    name: Clear Shot
+    tags: [Weapon, +Attack]
+    activation: Scene x2 – Swift Action
+    trigger: You make a ranged Weapon Attack against a target with no other combatants or Rough or Blocking
+      Terrain within 2 meters
+    summary: The target is Vulnerable against this attack, and your Critical Hit range increases by +4 for this
+      attack.
+    sourcePage: "59"
+    prerequisites: Marksman, Expert Perception or Combat
+    relations:
+      requires:
+        - feature: marksman-marksman
+        - {skill: [Perception, Combat], rank: Expert}
+
+  - id: marksman-crippling-shot
+    name: Crippling Shot
+    tags: [Weapon, +Attack]
+    activation: 2 AP – Full Action
+    summary: Make a Ranged Struggle Attack with a -2 Accuracy penalty. On a hit, the attack deals damage as if
+      resisted one step; the target becomes Slowed, loses 1 Speed Combat Stage, and you initiate a Trip
+      Maneuver against it. You may use Perception to resolve the Opposed Check.
+    sourcePage: "59"
+    prerequisites: Marksman, Expert Perception or Combat
+    relations:
+      requires:
+        - feature: marksman-marksman
+        - {skill: [Perception, Combat], rank: Expert}
+
+  - id: marksman-dead-eye-shot
+    name: Dead-Eye Shot
+    tags: [Weapon, +Attack]
+    activation: Scene x2 – Standard Action, Priority
+    summary: Declare this at the start of the round; nothing happens immediately. At the end of the round, you may
+      use your Shift Action, then make a Ranged Weapon Attack and roll twice for Accuracy. Choose either
+      result. If you choose the lower result and hit, the attack is automatically a Critical Hit.
+    sourcePage: "59"
+    prerequisites: Marksman, Master Combat or Perception
+    relations:
+      requires:
+        - feature: marksman-marksman
+        - {skill: [Combat, Perception], rank: Master}

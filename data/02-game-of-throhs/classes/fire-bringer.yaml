@@ -1,0 +1,88 @@
+# Game of Throhs: Fire Bringer
+
+id: fire-bringer
+name: Fire Bringer
+group: Game of Throhs
+tags: [Class, +Attack or Special Attack]
+skills: [Combat, Focus]
+skillsLabel: Combat, Focus
+featureTreeStatus: transcribed
+classFeaturePage: "73"
+prerequisites: Elemental Connection (Fire), Novice Combat
+relations:
+  requires:
+    - {edge: elemental-connection, choice: Fire}
+    - {skill: Combat, rank: Novice}
+features:
+  - id: fire-bringer-fire-bringer
+    name: Fire Bringer
+    tags: [Class, +Attack or Special Attack]
+    activation: Static
+    summary: Choose two of Flame Burst, Flame Wheel, Flame Charge, or Will-O-Wisp. You learn the chosen Moves.
+    sourcePage: "73"
+
+  - id: fire-bringer-fiery-soul
+    name: Fiery Soul
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: You gain the Heater Capability and are immune to the Burn condition.
+    sourcePage: "73"
+    prerequisites: Fire Bringer
+    relations:
+      requires:
+        - feature: fire-bringer-fire-bringer
+
+  - id: fire-bringer-firebrand
+    name: Firebrand
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: Your Fire-Type Moves inflict Burn on a roll of 19+. If a Move already has a chance to Burn foes,
+      Firebrand increases its effect range by 2.
+    sourcePage: "73"
+    prerequisites: Fire Bringer, Adept Focus or Combat
+    relations:
+      requires:
+        - feature: fire-bringer-fire-bringer
+        - {skill: [Focus, Combat], rank: Adept}
+
+  - id: fire-bringer-burning-passion
+    name: Burning Passion
+    tags: [+Attack or Special Attack]
+    activation: Static
+    summary: Choose Flash Fire or Flame Body. You gain the chosen Ability.
+    sourcePage: "73"
+    prerequisites: Fire Bringer, Expert Focus or Combat
+    relations:
+      requires:
+        - feature: fire-bringer-fire-bringer
+        - {skill: [Focus, Combat], rank: Expert}
+
+  - id: fire-bringer-fire-breather
+    name: Fire Breather
+    tags: [+Attack or Special Attack, Ranked 2]
+    activation: Static
+    summary: "Ranked 2. Learn two Fire Bringer Moves from the list at the Rank gained or lower. Rank 1:
+      Flamethrower, Fire Punch, Fire Spin, Sunny Day. Rank 2: Blaze Kick, Fiery Dance, Flare Blitz, Heat
+      Wave."
+    sourcePage: "73"
+    prerequisites: "Rank 1: Expert Focus or Combat; Rank 2: Master Focus or Combat"
+    relations:
+      requiresByRank:
+        1:
+          - {skill: [Focus, Combat], rank: Expert}
+        2:
+          - {skill: [Focus, Combat], rank: Master}
+
+  - id: fire-bringer-blazing-inferno
+    name: Blazing Inferno
+    tags: [+Attack or Special Attack]
+    activation: 2 AP – Swift Action
+    summary: Become Blazing. While Blazing, whenever your Fire-Type Moves inflict Burn, the target immediately
+      loses a Tick of HP and an additional Combat Stage in Defense. When you hit with a damaging Fire-Type
+      Move, you may automatically Burn one target; if you do, Blazing ends after the Move resolves.
+    sourcePage: "73"
+    prerequisites: Fire Breather Rank 2, Master Focus or Combat
+    relations:
+      requires:
+        - {feature: fire-bringer-fire-breather, rank: 2}
+        - {skill: [Focus, Combat], rank: Master}

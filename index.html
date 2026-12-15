@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.133</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.134</span>
     </div>
   </header>
   <main class="shell">
@@ -73,7 +73,7 @@
       <section class="panel derived-card-panel capabilities-panel" data-tab-panel="trainerHud" aria-label="Trainer Capabilities">
         <div class="card-title">CAPABILITIES</div>
         <div class="capabilities-content">
-          <div class="capability-metric" title="Base 4; +1 at Adept Athletics and +1 at Expert Combat."><span>Power</span><b id="capabilityPower">4</b></div>
+          <div class="capability-metric" title="Base 4; +1 at Novice Athletics and +1 at Adept Combat."><span>Power</span><b id="capabilityPower">4</b></div>
         </div>
       </section>
       </div>
@@ -196,7 +196,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.133</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.134</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -233,6 +233,7 @@
   <script src="skill-edge-engine.js"></script>
   <script src="skill-creation-engine.js"></script>
   <script src="equipment-engine.js"></script>
+<script src="capability-engine.js"></script>
   <script type="application/json" id="pokemonPartyData">
   {
     "partyLimit": 6,

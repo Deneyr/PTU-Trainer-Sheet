@@ -1,0 +1,92 @@
+# Game of Throhs: Arcanist
+
+id: arcanist
+name: Arcanist
+group: Game of Throhs
+tags: [Class, +Special Attack, Weapon]
+skills: [Occult Education]
+skillsLabel: Occult Education
+featureTreeStatus: transcribed
+classFeaturePage: "54"
+prerequisites: Arcane Training
+relations:
+  requires:
+    - feature: arcane-training
+features:
+  - id: arcanist-arcanist
+    name: Arcanist
+    tags: [Class, Weapon, +Special Attack]
+    activation: At-Will – Extended Action
+    target: An Arcane Weapon
+    summary: As an Extended Action, create a Soul Bond with an Arcane Weapon. You can have only one Soul Bond at a
+      time; creating another ends the previous bond. A Soul Bonded Weapon improves the Damage Base and Effect
+      Range of your Struggle Attacks and Arcane Weapon Moves according to your Occult Education Rank, and can
+      be beckoned to your hand from up to 10 meters away.
+    sourcePage: "54"
+
+  - id: arcanist-metamagic
+    name: Metamagic
+    tags: [+Special Attack]
+    activation: 1 AP – Swift Action
+    summary: "Trigger: You use a Special Move. You may apply a Rank 1 Power Manipulation to the attack."
+    sourcePage: "54"
+    prerequisites: Arcanist, Adept Occult Education
+    relations:
+      requires:
+        - feature: arcanist-arcanist
+        - {skill: Occult Education, rank: Adept}
+
+  - id: arcanist-recoup-energy
+    name: Recoup Energy
+    tags: [+Special Attack]
+    activation: Scene x2 – Free Action
+    summary: "Trigger: Your Special Move misses all targets. You do not expend the triggering Move’s Frequency. If
+      you applied a Power Manipulation, its AP is refunded or its Frequency is not expended."
+    sourcePage: "54"
+    prerequisites: Arcanist, Expert Occult Education
+    relations:
+      requires:
+        - feature: arcanist-arcanist
+        - {skill: Occult Education, rank: Expert}
+
+  - id: arcanist-authentic-thaumaturgy
+    name: Authentic Thaumaturgy
+    tags: [+Special Attack]
+    activation: Scene x2 – Swift Action
+    summary: "Trigger: You use a Special Move. You may apply a Rank 2 Power Manipulation to the attack."
+    sourcePage: "54"
+    prerequisites: Arcanist, Expert Occult Education
+    relations:
+      requires:
+        - feature: arcanist-arcanist
+        - {skill: Occult Education, rank: Expert}
+
+  - id: arcanist-signature-manipulations
+    name: Signature Manipulations
+    tags: [+Special Attack, Ranked 2]
+    activation: Static
+    summary: Each Rank, select a Power Manipulation of the same Signature Manipulation Rank or lower. Rank 1
+      Manipulations may be used twice per Scene without spending AP; Rank 2 Manipulations may be used once per
+      Scene without activating Authentic Thaumaturgy’s Frequency.
+    sourcePage: "54"
+    prerequisites: "Rank 1: Metamagic; Rank 2: Authentic Thaumaturgy"
+    relations:
+      requiresByRank:
+        1:
+          - feature: arcanist-metamagic
+        2:
+          - feature: arcanist-authentic-thaumaturgy
+
+  - id: arcanist-soul-investment
+    name: Soul Investment
+    tags: [Weapon, +Special Attack]
+    activation: Bind 2 AP – Extended Action
+    summary: "Target: Your Soul Bonded Weapon. Choose one Novice and one Expert Arcane Weapon Move; the weapon
+      adds them to its Move List while this Feature is Bound. Only one instance may be Bound at a time, and
+      duplicate Moves are not allowed."
+    sourcePage: "54"
+    prerequisites: Arcanist, Master Occult Education
+    relations:
+      requires:
+        - feature: arcanist-arcanist
+        - {skill: Occult Education, rank: Master}

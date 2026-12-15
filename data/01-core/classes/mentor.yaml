@@ -1,0 +1,150 @@
+# Pokémon Tabletop United 1.05 Core: Mentor
+
+id: mentor
+name: Mentor
+group: Introductory
+tags: [Class]
+description: Pokémon care, development and teaching.
+skills: [Charm, Intuition, Intimidate, Pokémon Education]
+skillsLabel: Charm, Intuition, Intimidate, Pokémon Education
+featureTreeStatus: transcribed
+classDirectoryPages: "67"
+classFeaturePage: "88"
+prerequisites: Two of Charm, Intimidate, Intuition, or Pokémon Education at Novice Rank
+relations:
+  requires:
+    - {skill: [Charm, Intimidate, Intuition, Pokémon Education], count: 2, rank: Novice}
+features:
+  - id: mentor-mentor
+    name: Mentor
+    tags: [Class]
+    activation: Daily x3 – Extended Action
+    target: A Pokémon with at least 1 Tutor Point remaining
+    summary: A Pokémon with at least 1 Tutor Point spends 1 to learn a tutor-list Move marked (N), or a level-up
+      Move at a level up to its current Level plus the sum of your two chosen Mentor Skill Ranks. Choose two
+      qualifying Mentor Skills when taking the Class.
+    sourcePage: "88"
+
+  - id: lessons-mentor
+    name: Lessons
+    tags: []
+    activation: Daily x3 – Extended Action
+    summary: You may perform any Mentor Lesson for which you qualify.
+    sourcePage: "88"
+    prerequisites: Mentor
+    relations:
+      requires:
+        - feature: mentor-mentor
+
+  - id: expand-horizons-mentor
+    name: Expand Horizons
+    tags: []
+    activation: At-Will – Extended Action
+    summary: Your Pokémon gains 3 Tutor Points. Each Pokémon may be targeted only once.
+    sourcePage: "88"
+    prerequisites: Mentor
+    relations:
+      requires:
+        - feature: mentor-mentor
+
+  - id: guidance-mentor
+    name: Guidance
+    tags: []
+    activation: Static
+    summary: Increase your Pokémon’s base Move List Limit by +1.
+    sourcePage: "88"
+    prerequisites: Mentor
+    relations:
+      requires:
+        - feature: mentor-mentor
+
+  - id: move-tutor-mentor
+    name: Move Tutor
+    tags: []
+    activation: Daily – Extended Action
+    summary: A Pokémon with at least 2 Tutor Points spends 2 to learn any Move from its Tutor List.
+    sourcePage: "88"
+    prerequisites: Mentor, one Mentor Skill at Expert Rank
+    relations:
+      requires:
+        - feature: mentor-mentor
+        - {skill: [Charm, Intimidate, Intuition, Pokémon Education], rank: Expert}
+        - manual: It must be one of your chosen Mentor Skills
+
+  - id: egg-tutor-mentor
+    name: Egg Tutor
+    tags: []
+    activation: Daily – Extended Action
+    summary: A Pokémon with at least 2 Tutor Points spends 2 to learn any Egg Move. Each Pokémon may be targeted
+      only once.
+    sourcePage: "88"
+    prerequisites: Move Tutor
+    relations:
+      requires:
+        - feature: move-tutor-mentor
+
+  - id: lifelong-learning-mentor
+    name: Lifelong Learning
+    tags: []
+    activation: Static
+    summary: Your Pokémon may have up to 4 Moves from its Move List sourced from TMs or Move Tutors.
+    sourcePage: "88"
+    prerequisites: Move Tutor, one Mentor Skill at Master Rank
+    relations:
+      requires:
+        - feature: move-tutor-mentor
+        - {skill: [Charm, Intimidate, Intuition, Pokémon Education], rank: Master}
+        - manual: It must be one of your chosen Mentor Skills
+
+  - id: changing-viewpoints-mentor
+    name: Changing Viewpoints
+    tags: []
+    summary: A Pokémon with at least 1 Tutor Point spends 1 to change its Nature to one that raises the same Stat
+      or lowers the same Stat as its current Nature.
+    sourcePage: "88"
+    prerequisites: Mentor, Intuition as a Mentor Skill
+    relations:
+      requires:
+        - feature: mentor-mentor
+        - {skill: Intuition, rank: Novice}
+        - manual: Intuition chosen as a Mentor Skill
+
+  - id: empowered-development-mentor
+    name: Empowered Development
+    tags: []
+    summary: A Pokémon with at least 1 Tutor Point spends 1 and gains three chosen Poké Edges from Skill
+      Improvement, Advanced Mobility, Capability Training, ignoring their Skill prerequisites but obeying
+      other limitations.
+    sourcePage: "88"
+    prerequisites: Mentor, Charm as a Mentor Skill
+    relations:
+      requires:
+        - feature: mentor-mentor
+        - {skill: Charm, rank: Novice}
+        - manual: Charm chosen as a Mentor Skill
+
+  - id: corrective-learning-mentor
+    name: Corrective Learning
+    tags: []
+    summary: A Pokémon that spent Tutor Points on a Poké Edge or Feature effect loses one such effect and refunds
+      all Tutor Points spent on it.
+    sourcePage: "88"
+    prerequisites: Mentor, Intimidate as a Mentor Skill
+    relations:
+      requires:
+        - feature: mentor-mentor
+        - {skill: Intimidate, rank: Novice}
+        - manual: Intimidate chosen as a Mentor Skill
+
+  - id: versatile-teachings-mentor
+    name: Versatile Teachings
+    tags: []
+    summary: A Pokémon with at least 1 Tutor Point spends 1 to exchange one Basic Ability for another Basic
+      Ability of its species, or one Advanced Ability for a Basic or Advanced Ability of its species.
+    sourcePage: "88"
+    prerequisites: Mentor, Pokémon Education as a Mentor Skill
+    relations:
+      requires:
+        - feature: mentor-mentor
+        - {skill: Pokémon Education, rank: Novice}
+        - manual: Pokémon Education chosen as a Mentor Skill

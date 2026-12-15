@@ -1,0 +1,19 @@
+# Game of Throhs: General Features
+
+- id: arcane-training
+  name: Arcane Training
+  category: Other
+  tags: [Weapon, +Special Attack]
+  activation: Static
+  summary: Allows the use of Arcane Weapons. Their attacks use the Type of your Elemental Connection, or deal
+    Normal Type Damage if you qualify through Mystic Senses. The Feature also grants the listed damage and
+    Effect Range bonuses in qualifying cases, and lets you resist Disarm Maneuvers with Occult Education.
+  sourcePage: "47"
+  sourceSection: General Trainer Features
+  prerequisites: Novice Occult Education, Elemental Connection or Mystic Senses
+  relations:
+    requires:
+      - {skill: Occult Education, rank: Novice}
+      - any:
+          - edge: elemental-connection
+          - edge: mystic-senses

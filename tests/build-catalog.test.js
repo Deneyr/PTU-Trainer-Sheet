@@ -1,0 +1,101 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const { loadCatalog, outputs } = require('../scripts/build-catalog.js');
+
+// Copies data/, applies one text change, and returns the resulting error.
+function errorAfter(t, file, change) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ptu-data-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.cpSync(path.join(root, 'data'), dir, { recursive: true });
+  const target = path.join(dir, file);
+  const before = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+  const after = change(before);
+  assert.notEqual(after, before, 'the test must change the data');
+  fs.writeFileSync(target, after);
+  try { loadCatalog(dir); } catch (error) { return error.message; }
+  return assert.fail('invalid data was accepted');
+}
+const edges = '01-core/edges.yaml', martialArtist = '01-core/classes/martial-artist.yaml';
+
+test('catalog.js and catalog.json match the YAML data', () => {
+  for (const [file, content] of Object.entries(outputs(loadCatalog()))) {
+    assert.ok(fs.readFileSync(path.join(root, file), 'utf8') === content, `${file} is out of date: run "npm run build:data"`);
+  }
+});
+
+test('derived fields come from the pack and the Class file', () => {
+  const catalog = loadCatalog();
+  const feature = catalog.features.find(item => item.id === 'martial-artist-second-strike');
+  assert.equal(feature.classId, 'martial-artist');
+  assert.equal(feature.className, 'Martial Artist');
+  assert.equal(feature.source, 'core');
+  assert.equal(feature.relations, undefined, 'relations are published apart from the objects');
+  assert.deepEqual(catalog.relations.requires[feature.id], [{ feature: 'martial-artist-martial-artist' }]);
+  assert.deepEqual(catalog.relations.requires['martial-artist-martial-artist'], catalog.relations.requires['martial-artist'], 'a Class root shares the Class conditions');
+  assert.equal(catalog.classes.find(item => item.id === 'druid').category, 'Game of Throhs');
+  assert.equal(catalog.edges.find(item => item.id === 'acrobat').activation, 'Static');
+});
+
+test('a misspelled field is rejected with its file and element', t => {
+  const message = errorAfter(t, edges, text => text.replace('capabilityBonuses: {power: 2}', 'capabilityBonus: {power: 2}'));
+  assert.match(message, /01-core\/edges\.yaml › power-boost: unknown field "capabilityBonus"/);
+});
+
+test('missing fields and wrong types are rejected', t => {
+  const message = errorAfter(t, edges, text => text.replace('  name: Swimmer\n', '')
+    .replace('capabilityBonuses: {swim: 2}', 'capabilityBonuses: two'));
+  assert.match(message, /swimmer: missing field "name"/);
+  assert.match(message, /swimmer: "capabilityBonuses" must be object, found string/);
+});
+
+test('duplicate ids are rejected', t => {
+  assert.match(errorAfter(t, edges, text => text.replace('id: swimmer', 'id: scholar')), /duplicate id "scholar"/);
+});
+
+test('links to missing elements are rejected', t => {
+  assert.match(errorAfter(t, martialArtist, text => text.replace('{feature: martial-artist-martial-training, rank: 1}', '{feature: martial-artist-gone, rank: 1}')),
+    /my-kung-fu-is-stronger: unknown feature "martial-artist-gone"/);
+  assert.match(errorAfter(t, edges, text => text.replace('- edge: basic-balls', '- edge: basic-ball')), /unknown edge "basic-ball"/);
+});
+
+test('grants link Features to the Orders they give', t => {
+  const { relations, orders } = loadCatalog(), general = '01-core/general-features.yaml';
+  assert.deepEqual(relations.grants['ravager-orders'], [{ order: 'reckless-advance' }, { order: 'strike-again' }]);
+  assert.equal(relations.grants['commander-commander'][0].oneOf.length, 5);
+  const granted = Object.values(relations.grants).flat().map(grant => grant.order).filter(Boolean);
+  assert.deepEqual(granted.sort(), orders.map(order => order.id).sort(), 'every Order is given by exactly one Feature');
+  assert.match(errorAfter(t, general, text => text.replace('- order: strike-again', '- order: strike-twice')), /ravager-orders: unknown order "strike-twice"/);
+  assert.match(errorAfter(t, general, text => text.replace('- order: strike-again', '- gives: strike-again')), /ravager-orders: unknown grant/);
+});
+
+test('malformed conditions are rejected', t => {
+  const broken = (from, to) => errorAfter(t, martialArtist, text => text.replace(from, to));
+  assert.match(broken('{skill: Combat, rank: Expert}', '{skill: Combat, rank: Great}'), /unknown rank "Great"/);
+  assert.match(broken('{skill: Combat, rank: Expert}', '{skill: Fighting, rank: Expert}'), /unknown Skill "Fighting"/);
+  assert.match(broken('{skill: Combat, rank: Expert}', '{skil: Combat, rank: Expert}'), /unknown condition/);
+  assert.match(broken('Ranked 3', 'Ranked 2'), /must list ranks 1 to 2/);
+});
+
+test('tags and activations follow the printed vocabulary', t => {
+  assert.match(errorAfter(t, martialArtist, text => text.replace('tags: [Class]', 'tags: ["[Class]"]')), /unknown tag "\[Class\]"/);
+  assert.match(errorAfter(t, martialArtist, text => text.replace('activation: At-Will – Free Action', 'activation: At Will - Free Action')), /unreadable activation/);
+});
+
+test('prerequisites text and relations go together', t => {
+  assert.match(errorAfter(t, edges, text => text.replace('  relations:\n    requires:\n      - level: 6\n', '')), /expert-skills: prerequisites text has no matching relations/);
+});
+
+test('a Class file must be listed in its pack', t => {
+  assert.match(errorAfter(t, '01-core/classes/new-class.yaml', () => 'id: new-class\n'), /new-class\.yaml: is not listed in pack\.yaml/);
+});
+
+test('YAML syntax errors name the file', t => {
+  assert.match(errorAfter(t, edges, text => text.replace('name: Swimmer', 'name: Swimmer: fast')), /01-core\/edges\.yaml: /);
+});

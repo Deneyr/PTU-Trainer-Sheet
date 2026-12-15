@@ -1,0 +1,84 @@
+# Pokémon Tabletop United 1.05 Core: Chronicler
+
+id: chronicler
+name: Chronicler
+group: Professional
+tags: [Class]
+description: Records Pokémon, Moves and places for later analysis.
+skills: [Perception]
+skillsLabel: Perception
+featureTreeStatus: transcribed
+classDirectoryPages: 69–70
+classFeaturePage: "134"
+prerequisites: Novice Perception
+relations:
+  requires:
+    - {skill: Perception, rank: Novice}
+features:
+  - id: chronicler-chronicler
+    name: Chronicler
+    tags: [Class]
+    activation: 1 AP – Swift Action, Interrupt
+    target: A Pokémon, Trainer, Move, or Location.
+    summary: Make Records of Pokémon, Trainers, Moves, and Locations; gain one Archive.
+    sourcePage: "134"
+
+  - id: archival-training-chronicler
+    name: Archival Training
+    tags: [Ranked 2]
+    activation: Static
+    summary: Gain one additional Archive per Rank (Ranked 2).
+    sourcePage: "134"
+    prerequisites: Chronicler
+    relations:
+      requires:
+        - feature: chronicler-chronicler
+
+  - id: archive-tutor-chronicler
+    name: Archive Tutor
+    tags: []
+    activation: Daily – Extended Action
+    summary: Teach a Pokémon a recorded Move it can learn, spending 2 Tutor Points.
+    sourcePage: "134"
+    prerequisites: Technique Archive, Expert Perception
+    relations:
+      requires:
+        - manual: Technique Archive
+        - {skill: Perception, rank: Expert}
+
+  - id: targeted-profiling-chronicler
+    name: Targeted Profiling
+    tags: [Orders]
+    activation: 2 AP – Standard Action
+    summary: Give your Pokémon Mold Breaker-like benefits and an Accuracy bonus against recorded targets.
+    sourcePage: "134"
+    prerequisites: Profile Archive, Expert Perception
+    relations:
+      requires:
+        - manual: Profile Archive
+        - {skill: Perception, rank: Expert}
+
+  - id: observation-party-chronicler
+    name: Observation Party
+    tags: []
+    activation: Static
+    summary: Your Pokémon gain the chosen Archive Ability and a bonus to environmental Perception Checks in
+      recorded locations.
+    sourcePage: "134"
+    prerequisites: Travel Archive, Adept Perception
+    relations:
+      requires:
+        - manual: Travel Archive
+        - {skill: Perception, rank: Adept}
+
+  - id: cinematic-analysis-chronicler
+    name: Cinematic Analysis
+    tags: []
+    activation: Daily x3 – Free Action
+    summary: Analyze a Record for an archive-specific tactical or investigative effect.
+    sourcePage: "134"
+    prerequisites: 4 Chronicler Features, Master Perception
+    relations:
+      requires:
+        - {classFeatures: chronicler, count: 4}
+        - {skill: Perception, rank: Master}

@@ -1,0 +1,293 @@
+# Pokémon Tabletop United 1.05 Core: Style Expert
+
+id: style-expert
+name: Style Expert
+group: Specialist Team
+tags: [Class, Branch]
+description: Contest specialization with matching battle options.
+skills: [Charm, Command, Guile, Intimidate, Intuition]
+skillsLabel: Charm, Command, Guile, Intimidate, Intuition
+featureTreeStatus: transcribed
+classDirectoryPages: "69"
+classFeaturePage: "115"
+classFeaturePages: 115-117
+prerequisites: 3 Pokémon with 3d6 in a specific certain Contest Stat from Poffins; OR Coordinator, 1 Pokémon
+  with 3d6 in a specific certain Contest Stat from Poffins
+relations:
+  requires:
+    - any:
+        - all:
+            - manual: 3 Pokémon with 3d6 in a specific Contest Stat from Poffins
+        - all:
+            - feature: coordinator-coordinator
+            - manual: 1 Pokémon with 3d6 in a specific Contest Stat from Poffins
+features:
+  - id: style-expert-style-expert
+    name: Style Expert
+    tags: [Class, Branch]
+    activation: Static
+    summary: Choose Beauty, Cool, Cute, Smart, or Tough. Your Pokémon gain +2d6 to that Contest Stat, counted as
+      dice from Poffins. This Class Feature may be taken multiple times, choosing a different Contest Stat
+      each time.
+    sourcePage: "115"
+
+  - id: style-expert-style-flourish
+    name: Style Flourish
+    tags: [Branch]
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon uses a Move of your Chosen Type
+    summary: When your Pokémon uses a Move of your Chosen Type, its Contest Effect rerolls all dice showing 1
+      (once per Contest). In battle, the target gains +1 Combat Stage in the Stat corresponding to your chosen
+      Contest Type after the Move and its effects resolve; a target can be affected only once per Scene.
+    sourcePage: "115"
+    prerequisites: 3 Style Expert Features
+    relations:
+      requires:
+        - {classFeatures: style-expert, count: 3}
+
+  - id: style-expert-style-entrainment
+    name: Style Entrainment
+    tags: [Branch]
+    activation: 1 AP – Swift Action, Priority (Limited)
+    target: Your Pokémon
+    summary: "Your Pokémon gains an Ability associated with the chosen Contest Stat for the rest of the Scene,
+      even if switched out. Only one Ability from this Feature may affect a Pokémon at a time; using it again
+      replaces the previous one. Beauty: Gentle Vibe or Serene Grace; Cool: Defiant or Sniper; Cute: Cute
+      Charm or Cute Tears; Smart: Analytic or Anticipation; Tough: Sturdy or Intimidate."
+    sourcePage: "115"
+    prerequisites: 4 Style Expert Features
+    relations:
+      requires:
+        - {classFeatures: style-expert, count: 4}
+
+  - id: style-expert-beautiful-ballet
+    name: Beautiful Ballet
+    tags: [Ranked 2]
+    activation: 1 AP – Special
+    summary: "Ranked 2. A Pokémon with at least 3d6 Beauty from Poffins may use a Standard Action to perform
+      selected Moves, subject to their normal frequency limits. Rank 1: Captivate or Mist. Rank 2: Lovely Kiss
+      or Mean Look."
+    sourcePage: "115"
+    prerequisites: "Rank 1: Style Expert, Beauty as Chosen Stat, Novice Intuition; Rank 2: Expert Intuition"
+    relations:
+      requiresByRank:
+        1:
+          - feature: style-expert-style-expert
+          - manual: Beauty as Chosen Stat
+          - {skill: Intuition, rank: Novice}
+        2:
+          - {skill: Intuition, rank: Expert}
+
+  - id: style-expert-fabulous-max
+    name: Fabulous Max
+    tags: []
+    activation: At-Will – Free Action
+    trigger: Your Pokémon uses a Beauty-Type Move
+    summary: When your Pokémon uses a Beauty-Type Move, its Contest Effect is treated as one step more aligned
+      (opposing becomes neutral; neutral becomes matching), once per Contest. In battle, the Move gains Burst
+      1 if Melee or Blast 2 if ranged; an existing Burst, Blast, or Cone has its range size increased by 1. It
+      does not hit a target multiple times. Once per Pokémon per Scene.
+    sourcePage: "115"
+    prerequisites: Beautiful Ballet Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-beautiful-ballet, rank: 1}
+
+  - id: style-expert-enticing-beauty
+    name: Enticing Beauty
+    tags: []
+    activation: Scene – Free Action
+    target: Your Pokémon
+    summary: Your Pokémon acts as a Bait item with the Alluring Capability. Add its Beauty Dice from Poffins as a
+      bonus to d20 lure rolls.
+    sourcePage: "115"
+    prerequisites: Beautiful Ballet Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-beautiful-ballet, rank: 1}
+
+  - id: style-expert-cool-conduct
+    name: Cool Conduct
+    tags: [Ranked 2]
+    activation: 1 AP – Special
+    summary: "Ranked 2. A Pokémon with at least 3d6 Cool from Poffins may use a Standard Action to perform
+      selected Moves, subject to normal frequency limits. Rank 1: Focus Energy or Noble Roar. Rank 2: Roar or
+      Double Team."
+    sourcePage: "116"
+    prerequisites: "Rank 1: Style Expert, Cool as Chosen Stat, Novice Command; Rank 2: Expert Command"
+    relations:
+      requiresByRank:
+        1:
+          - feature: style-expert-style-expert
+          - manual: Cool as Chosen Stat
+          - {skill: Command, rank: Novice}
+        2:
+          - {skill: Command, rank: Expert}
+
+  - id: style-expert-rule-of-cool
+    name: Rule of Cool
+    tags: []
+    activation: At-Will – Free Action
+    trigger: Your Pokémon uses a Cool-Type Move
+    summary: When your Pokémon uses a Cool-Type Move, its Contest Effect is treated as one step more aligned
+      (opposing becomes neutral; neutral becomes matching), once per Contest. In battle, the triggering Move’s
+      Critical Hit Range increases by 3, and Moves with the Interrupt Keyword cannot be activated in reaction.
+      Once per Pokémon per Scene.
+    sourcePage: "116"
+    prerequisites: Cool Conduct Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-cool-conduct, rank: 1}
+
+  - id: style-expert-action-hero-stunt
+    name: Action Hero Stunt
+    tags: []
+    activation: Daily x2 – Free Action
+    trigger: Your Pokémon makes a Skill Check for a dramatic, high risk action
+    summary: When your Pokémon makes a Skill Check for a dramatic, high-risk action, it may roll its Cool Dice
+      from Poffins instead of using a Skill, adding its Cool Dice from Stats as a modifier. Checks invoked by
+      Intercepting attacks, Combat Maneuvers, Moves, and Abilities do not trigger this Feature.
+    sourcePage: "116"
+    prerequisites: Cool Conduct Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-cool-conduct, rank: 1}
+
+  - id: style-expert-cute-cuddle
+    name: Cute Cuddle
+    tags: [Ranked 2]
+    activation: 1 AP – Special
+    summary: "Ranked 2. A Pokémon with at least 3d6 Cute from Poffins may use a Standard Action to perform
+      selected Moves, subject to normal frequency limits. Rank 1: Charm or Block. Rank 2: Teeter Dance or
+      Attract."
+    sourcePage: "116"
+    prerequisites: "Rank 1: Style Expert, Cute as Chosen Stat, Novice Charm; Rank 2: Expert Charm"
+    relations:
+      requiresByRank:
+        1:
+          - feature: style-expert-style-expert
+          - manual: Cute as Chosen Stat
+          - {skill: Charm, rank: Novice}
+        2:
+          - {skill: Charm, rank: Expert}
+
+  - id: style-expert-gleeful-steps
+    name: Gleeful Steps
+    tags: []
+    activation: At-Will – Free Action
+    trigger: Your Pokémon uses a Cute-Type Move
+    summary: When your Pokémon uses a Cute-Type Move, its Contest Effect is treated as one step more aligned
+      (opposing becomes neutral; neutral becomes matching), once per Contest. In battle, after the attack
+      resolves, the Pokémon may immediately Shift up to half its Movement speed in meters in any direction.
+      Once per Pokémon per Scene.
+    sourcePage: "116"
+    prerequisites: Cute Cuddle Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-cute-cuddle, rank: 1}
+
+  - id: style-expert-lets-be-friends
+    name: Let’s Be Friends!
+    tags: []
+    activation: Scene – Free Action
+    target: Your Pokémon
+    summary: Your Pokémon may attempt to improve a Wild Pokémon’s disposition as if making a Charm Check, rolling
+      its Cute Dice from Poffins and adding its Cute Dice from Stats as a modifier.
+    sourcePage: "116"
+    prerequisites: Cute Cuddle Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-cute-cuddle, rank: 1}
+
+  - id: style-expert-smart-scheme
+    name: Smart Scheme
+    tags: [Ranked 2]
+    activation: 1 AP – Special
+    summary: "Ranked 2. A Pokémon with at least 3d6 Smart from Poffins may use a Standard Action to perform
+      selected Moves, subject to normal frequency limits. Rank 1: Fake Tears or Calm Mind. Rank 2: Taunt or
+      Flatter."
+    sourcePage: "117"
+    prerequisites: "Rank 1: Style Expert, Smart as Chosen Stat, Novice Guile; Rank 2: Expert Guile"
+    relations:
+      requiresByRank:
+        1:
+          - feature: style-expert-style-expert
+          - manual: Smart as Chosen Stat
+          - {skill: Guile, rank: Novice}
+        2:
+          - {skill: Guile, rank: Expert}
+
+  - id: style-expert-calculated-assault
+    name: Calculated Assault
+    tags: []
+    activation: At-Will – Free Action
+    trigger: Your Pokémon uses a Smart-Type Move
+    summary: "When your Pokémon uses a Smart-Type Move, its Contest Effect is treated as one step more aligned
+      (opposing becomes neutral; neutral becomes matching), once per Contest. In battle, choose one: the
+      triggering Pokémon gains +1 Accuracy per ally that hit a target of its Move this round, or all allies
+      gain +1 Accuracy against targets of that Move until the Pokémon’s next turn. Once per Pokémon per
+      Scene."
+    sourcePage: "117"
+    prerequisites: Smart Scheme Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-smart-scheme, rank: 1}
+
+  - id: style-expert-learn-from-your-mistakes
+    name: Learn From Your Mistakes
+    tags: []
+    activation: Daily x3 – Free Action
+    trigger: Your Pokémon fails a Skill Check
+    summary: When your Pokémon fails a Skill Check, it may reroll the Check with a bonus equal to its number of
+      Smart Dice from Poffins.
+    sourcePage: "117"
+    prerequisites: Smart Scheme Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-smart-scheme, rank: 1}
+
+  - id: style-expert-tough-tumble
+    name: Tough Tumble
+    tags: [Ranked 2]
+    activation: 1 AP – Special
+    summary: "Ranked 2. A Pokémon with at least 3d6 Tough from Poffins may use a Standard Action to perform
+      selected Moves, subject to normal frequency limits. Rank 1: Scary Face or Spite. Rank 2: Glare or Bide."
+    sourcePage: "117"
+    prerequisites: "Rank 1: Style Expert, Tough as Chosen Stat, Novice Intimidate; Rank 2: Expert Intimidate"
+    relations:
+      requiresByRank:
+        1:
+          - feature: style-expert-style-expert
+          - manual: Tough as Chosen Stat
+          - {skill: Intimidate, rank: Novice}
+        2:
+          - {skill: Intimidate, rank: Expert}
+
+  - id: style-expert-macho-charge
+    name: Macho Charge
+    tags: []
+    activation: At-Will – Free Action
+    trigger: Your Pokémon uses a Tough-Type Move
+    summary: When your Pokémon uses a Tough-Type Move, its Contest Effect is treated as one step more aligned
+      (opposing becomes neutral; neutral becomes matching), once per Contest. In battle, all targets hit by
+      the Move are pushed 3 meters away from the triggering Pokémon. Once per Pokémon per Scene.
+    sourcePage: "117"
+    prerequisites: Tough Tumble Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-tough-tumble, rank: 1}
+
+  - id: style-expert-endurance
+    name: Endurance
+    tags: []
+    activation: Scene – Free Action
+    trigger: Your Pokémon takes falling damage, begins to suffocate, or is Heavily Injured
+    summary: When your Pokémon takes falling damage, begins to suffocate, or is Heavily Injured, it can use half
+      its Tough Dice from Poffins (X) to ignore up to X meters of falling for damage calculation, act X
+      additional rounds before suffocating, or ignore Hit Point loss from acting while Heavily Injured for X
+      rounds.
+    sourcePage: "117"
+    prerequisites: Tough Tumble Rank 1
+    relations:
+      requires:
+        - {feature: style-expert-tough-tumble, rank: 1}
