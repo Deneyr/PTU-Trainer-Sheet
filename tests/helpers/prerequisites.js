@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..', '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = read('app.js');
 const window = {};
-for (const file of ['catalog.js', 'prerequisite-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'prerequisite-engine.js', 'feature-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 function slice(from, to) {
@@ -18,8 +18,8 @@ function slice(from, to) {
   assert.ok(start >= 0 && end > start, `app.js functions ${from} to ${to} are present`);
   return app.slice(start, end);
 }
-const source = `${slice('ownedFeature', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'typeAceEntryFor').replace(/let selectedClassIndex[\s\S]*$/, '')}
-({ prereqStatus, classFeatureGraph, prerequisiteConditions })`;
+const source = `${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'typeAceEntryFor').replace(/let selectedClassIndex[\s\S]*$/, '')}
+({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount })`;
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
@@ -27,7 +27,7 @@ const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 // Ranks and names are the ones shown in the app; features are catalogue ids.
 function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5 } = {}) {
   const state = {
-    level, classes: classes.map(name => ({ name })),
+    level, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
     features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
     edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
   };
@@ -35,7 +35,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     window, state, SKILLS: SKILLS.map(name => [name]),
     rank: name => RANKS.indexOf(skills[name] || 'Untrained') + 1,
     catalogFor: type => catalog[type] || [],
-    listFeature: id => catalog.features.find(item => item.id === id),
+    listFeature: id => [...catalog.features, ...catalog.grantedFeatures].find(item => item.id === id),
     allocatedStatValue: name => name === 'Speed' ? speed : 5,
     statFeatureBonuses: () => ({ Speed: 0 })
   });
@@ -46,6 +46,8 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
   };
   return {
     check: (id, context) => api.prereqStatus(item(id), context),
+    owns: id => api.ownedFeatureIds().has(id),
+    classFeatureCount: id => api.classFeatureCount(id),
     tree: id => api.classFeatureGraph(item(id))
   };
 }

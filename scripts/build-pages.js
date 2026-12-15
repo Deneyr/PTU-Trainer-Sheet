@@ -14,7 +14,8 @@ const files = [
   'skill-edge-engine.js',
   'skill-creation-engine.js',
   'equipment-engine.js',
-  'capability-engine.js'
+  'capability-engine.js',
+  'feature-engine.js'
 ];
 
 function copyRequiredFile(relativePath) {

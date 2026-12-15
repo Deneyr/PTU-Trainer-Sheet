@@ -40,7 +40,7 @@ test('equipment silhouettes are bundled, selectable in edit mode, and persisted'
 test('equipment, trainer moves, and inventory entries are persisted with the Trainer profile',()=>{
  for(const field of ['equipmentSlots','equipmentCards','equipmentLoadout','trainerMoves','equipmentInventory'])assert.match(app,new RegExp(`${field}:`));
  for(const handler of ['data-unequip-equipment','data-trainer-move-name','data-trainer-move-details','data-inventory-name','data-inventory-quantity'])assert.ok(app.includes(handler),`missing ${handler} editing handler`);
- assert.match(app,/localStorage\.setItem\('ptu-trainer-sheet-v1',JSON\.stringify\(state\)\)/);
+ assert.match(app,/localStorage\.setItem\(TRAINER_KEY,JSON\.stringify\(state\)\)/);
  assert.match(html,/id="itemsGear" data-tab-panel="itemsGear"[^>]*>[\s\S]*id="inventory"[\s\S]*id="movesAbilities"/);
 });
 

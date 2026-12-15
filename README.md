@@ -116,8 +116,10 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── catalog.js / catalog.json    # Generated from data/; do not edit
 ├── prerequisite-engine.js       # Prerequisite evaluation
 ├── skill-edge-engine.js         # Skill and Edge calculations
-├── equipment-engine.js         # Custom equipment normalization and Stat bonuses
-├── capability-engine.js        # Trainer Capabilities from Skill Ranks and Edges
+├── skill-creation-engine.js     # Level 1 Background Skills
+├── equipment-engine.js          # Custom equipment normalization and Stat bonuses
+├── capability-engine.js         # Trainer Capabilities from Skill Ranks and Edges
+├── feature-engine.js            # Feature Ranks and granted Features
 ├── index.html
 └── styles.css
 ```
@@ -138,8 +140,6 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 
 - [Rules data format](data/README.md)
 - [Changelog](CHANGELOG.md)
-- [Audit report](AUDIT_REPORT.md)
-- [Catalogue notes](CATALOG_NOTES.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Notices](NOTICE.md)
 

@@ -4,12 +4,45 @@ id: martial-artist
 name: Martial Artist
 group: Fighter
 tags: [Class]
-description: Direct combat and specialized fighting styles.
+roles: [Trainer Combat]
+description: A front-line fighter that can specialize in a variety of fighting styles and excels at Fighting-Type offense.
+introduction: >-
+  Martial Artists strive to learn the arts of physical combat, admiring the power of Fighting-Type Pokémon. Some may
+  practice Martial Arts as a sport; others out of necessity and survival. Whatever the motivation, these trainers hone
+  their bodies into powerful weapons through practice and dedication, and can show Pokémon how to do the same.
+
+  There are many different styles of Martial Arts, and many emulate various Pokémon. Some trainers learn to punch like a
+  Hitmonchan; others to kick like a Hitmonlee. And while the forms and variations are many, they all turn Martial Artists
+  into powerful opponents to be feared and respected.
+
+  Note: The various Abilities and their associated Moves do in fact correspond to various martial arts in some ways; they
+  may not reflect reality, but rather how the styles have been interpreted through various Pokémon in the franchise.
+
+  Guts: Inspired by Throh, this style resembles Judo or Wrestling.
+
+  Inner Focus: Inspired by Sawk, this style resembles Karate.
+
+  Iron Fist: Inspired by Hitmonchan, this style resembles Boxing.
+
+  Limber: Inspired by Medicham, this style aims to exploit pressure points and focus Aura.
+
+  Reckless: Inspired by Hitmonlee, this style resembles Taekwondo.
+
+  Technician: Inspired by Hitmontop, this style resembles Capoeira.
 skills: [Combat]
 skillsLabel: Combat
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "71"
 classFeaturePage: "161"
+choice:
+  label: Ability
+  options:
+    - {name: Guts, tags: [+HP]}
+    - {name: Inner Focus, tags: [+Speed]}
+    - {name: Iron Fist, tags: [+Defense]}
+    - {name: Limber, tags: [+Speed]}
+    - {name: Reckless, tags: [+Attack]}
+    - {name: Technician, tags: [+Speed]}
 prerequisites: Basic Martial Arts, Novice Combat
 relations:
   requires:
@@ -20,15 +53,43 @@ features:
     name: Martial Artist
     tags: [Class]
     activation: Static
-    summary: Choose one listed Martial Artist Ability and gain its associated tags; later Martial Artist Features
-      grant those tags as well.
+    effect: Choose one of the abilities listed below. You gain the chosen Ability, and its associated tags. Whenever you
+      gain any Martial Artist Feature, you also gain the associated tags.
     sourcePage: "161"
 
   - id: martial-artist-martial-training
     name: Martial Training
     tags: [Ranked 3]
     activation: Static
-    summary: Learn two Martial Artist Moves of the selected Rank or lower; you must meet each Move’s prerequisites.
+    effect: Learn two Martial Artist Moves. You may choose any Move marked with the Martial Training Rank you are taking or
+      lower. You must meet a Move’s Prerequisites to choose that Move.
+    moveList:
+      1:
+        - {move: Acupressure, choice: Limber}
+        - {move: Arm Thrust, choice: Technician}
+        - Double Kick
+        - Focus Energy
+        - {move: Karate Chop, choice: Inner Focus}
+        - Low Sweep
+        - {move: Mach Punch, choice: Iron Fist}
+        - {move: Rolling Kick, choice: Reckless}
+        - {move: Vital Throw, choice: Guts}
+      2:
+        - Brick Break
+        - {move: Circle Throw, choice: Guts}
+        - {move: Comet Punch, choice: Iron Fist}
+        - {move: Counter, choice: Limber}
+        - {move: Low Kick, choice: Inner Focus}
+        - {move: Jump Kick, choice: Reckless}
+        - {move: Power Trick, choice: Limber}
+        - {move: Quick Guard, choice: Technician}
+      3:
+        - {move: Cross Chop, choice: Inner Focus}
+        - Close Combat
+        - {move: Triple Kick, choice: Technician}
+        - {move: High Jump Kick, choice: Reckless}
+        - {move: Sky Uppercut, choice: Iron Fist}
+        - {move: Storm Throw, choice: Guts}
     sourcePage: "161"
     prerequisites: "Rank 1: Martial Artist; Rank 2: Martial Artist, Expert Combat; Rank 3: Martial Artist, Master Combat"
     relations:
@@ -46,8 +107,9 @@ features:
     name: My Kung-Fu is Stronger
     tags: []
     activation: At-Will – Free Action
-    summary: When a foe provokes an Attack of Opportunity, you may use Rock Smash instead of an unarmed Struggle
-      Attack; if you do, its Effect Range increases by 2.
+    trigger: A foe provokes an Attack of Opportunity
+    effect: You may use Rock Smash instead of an unarmed Struggle Attack. If you do, Rock Smash’s Effect Range is increased
+      by +2.
     sourcePage: "162"
     prerequisites: Martial Training Rank 1
     relations:
@@ -58,8 +120,8 @@ features:
     name: Second Strike
     tags: []
     activation: At-Will – Free Action
-    summary: After failing a Grapple, Push, Trip, or Disarm Opposed Roll, immediately use Rock Smash or a Struggle
-      Attack against the target as a Free Action.
+    trigger: You attempt to use a Grapple, Push, Trip, or Disarm Combat Maneuver but fail the Opposed Roll
+    effect: You may immediately use Rock Smash or a Struggle Attack against your target as a Free Action.
     sourcePage: "162"
     prerequisites: Martial Artist
     relations:
@@ -70,16 +132,77 @@ features:
     name: Martial Achievement
     tags: []
     activation: Static
-    summary: Gain a Martial Achievement corresponding to your chosen Martial Artist Ability.
+    effect: You gain a Martial Achievement based on your Chosen Ability.
     sourcePage: "162"
-    choiceOptions:
-      - Wrestlemania (Guts)
-      - Bend Like the Willow (Limber)
-      - Heightened Intensity (Inner Focus)
-      - Soft Landing (Reckless)
-      - Pummeling Momentum (Iron Fist)
-      - Whirlwind Strikes (Technician)
     prerequisites: Martial Artist
     relations:
       requires:
         - feature: martial-artist-martial-artist
+      grants:
+        - byChoice:
+            Guts: martial-artist-wrestlemania
+            Inner Focus: martial-artist-heightened-intensity
+            Iron Fist: martial-artist-pummeling-momentum
+            Limber: martial-artist-bend-like-the-willow
+            Reckless: martial-artist-soft-landing
+            Technician: martial-artist-whirlwind-strikes
+
+# Martial Achievements
+grantedFeatures:
+  - id: martial-artist-wrestlemania
+    name: Wrestlemania
+    tags: []
+    activation: 1 AP – Swift Action
+    trigger: You begin your turn with Dominance in a Grapple
+    effect: This turn, you may perform two different Grappling Effects as a Full Action instead of just one.
+    sourcePage: "162"
+    prerequisites: Guts Ability
+
+  - id: martial-artist-heightened-intensity
+    name: Heightened Intensity
+    tags: []
+    activation: 2 AP – Shift Action
+    effect: You may use Focus Energy as a Free Action
+    sourcePage: "162"
+    prerequisites: Inner Focus Ability
+
+  - id: martial-artist-pummeling-momentum
+    name: Pummeling Momentum
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: You hit a foe with a Move affected by Iron Fist
+    effect: You Tag the triggering foe and gain a +1 bonus to your Accuracy Rolls and Evasion against that foe. Each
+      subsequent time that you hit the Tagged foe with a Move affected by Iron Fist, this bonus increases by +1, to a
+      maximum of your Combat Rank. If you ever spend a turn without successfully hitting your Tagged foe, the foe loses
+      their Tag and the bonus is lost.
+    sourcePage: "162"
+    prerequisites: Iron Fist Ability
+
+  - id: martial-artist-bend-like-the-willow
+    name: Bend Like the Willow
+    tags: []
+    activation: 2 AP – Free Action, Interrupt
+    trigger: An adjacent foe initiates a Disarm, Grapple, Push, or Trip Maneuver against you, and either misses or fails the
+      Opposed Check.
+    effect: You may attempt the same Combat Maneuver against the triggering foe as a Free Action.
+    sourcePage: "162"
+    prerequisites: Limber Ability
+
+  - id: martial-artist-soft-landing
+    name: Soft Landing
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: You take fall damage, or miss with Jump Kick or High Jump Kick
+    effect: When taking fall damage, calculate the result as if you had fallen X meters less, where X is half your Combat
+      Rank. If you miss with Jump Kick or High Jump Kick, you lose no Hit Points as a result.
+    sourcePage: "162"
+    prerequisites: Reckless Ability
+
+  - id: martial-artist-whirlwind-strikes
+    name: Whirlwind Strikes
+    tags: []
+    activation: 1 AP – Full Action
+    effect: You may use Rock Smash, targeting against any number of adjacent foes. You do not count as Flanked for one full
+      round.
+    sourcePage: "162"
+    prerequisites: Technician

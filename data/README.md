@@ -17,7 +17,7 @@ trunk.yaml                  Official rules versions, oldest first
   pack.yaml                 Source book, and the display order of its Classes
   edges.yaml
   general-features.yaml
-  orders.yaml               Orders that can only be gained through a Feature (optional)
+  granted-features.yaml     Features only gained through another Feature, such as Orders (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
 ```
@@ -29,6 +29,11 @@ trunk.yaml                  Official rules versions, oldest first
 - **`sourcePage` is the printed page** of the book, in quotes.
 - **`activation`** is written `<frequency> – <action>`, for example `Scene x2 – Free Action`. It can be left out for an Edge, which is Static unless the book says otherwise.
 - **`tags`** are the printed ones, without brackets: `[Class, +Speed, Ranked 3]`.
+- **`effect`** is the full text of the book, with its printed `trigger`, `target` and `note`. Entries not transcribed yet have a short `summary` instead. An element has one or the other.
+- **`moveList`** gives the Moves a Feature teaches, by Rank. Write `{move: Counter, choice: Limber}` for a Move that needs a given Class choice.
+- **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page.
+- **`choice`** (Class) is the option picked with the Class, such as a Martial Artist Ability. The `tags` of the option apply to every Feature of the Class.
+- **`grantedFeatures`** (Class) holds the Features that only another Feature of that Class gives. Their printed prerequisites stay as text, because they are gained automatically.
 - **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.
 - **Don't repeat what the build adds**: the source book, the Class name, and the prerequisites of the Class Feature that shares its Class's name.
 - **Errata** already applied to this base are explained in `prerequisiteNotes` (Class) or `dataNote` (Class Feature), with what the book prints.
@@ -40,7 +45,7 @@ The `relations` block holds an element's links to other elements. The build publ
 
 - `requires` is a list of conditions that must all be met.
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
-- `grants` lists what the element gives: `order: id` or `feature: id`. Use `oneOf: [...]` when the player chooses one.
+- `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`.
 
 ```yaml
 relations:

@@ -1,0 +1,68 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const start = app.indexOf('let saveFailureReported='), end = app.indexOf('document.addEventListener(', start);
+const choices = app.slice(app.indexOf('function normalizeClassChoices('), app.indexOf('function normalizeTrainerProgression('));
+const source = `${choices}\n${app.slice(start, end)}\n({ save, load, applyTrainerData })`;
+
+function sheet({ stored = null, full = false } = {}) {
+  const inputs = { name: { value: '' }, experience: { value: '0' }, money: { value: '5000' } };
+  const alerts = [], storage = { value: stored, full };
+  const state = { name: 'Old', avatarData: 'old', classes: [{ name: 'Druid' }], leftover: true };
+  const api = vm.runInNewContext(source, {
+    state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
+    DEFAULT_STATE: { avatarData: '', classes: [], skills: {} },
+    $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
+    normalizeTypeAceInstances() {}, normalizeTrainerProgression() {}, normalizeEquipmentState: () => 0,
+    localStorage: {
+      getItem: () => storage.value,
+      setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }
+    }
+  });
+  return { ...api, state, inputs, alerts, storage };
+}
+
+test('applying a Trainer keeps nothing from the previous one', () => {
+  const { applyTrainerData, state, inputs } = sheet();
+  applyTrainerData({ name: 'Lisa' });
+  assert.deepEqual(JSON.parse(JSON.stringify(state)), { avatarData: '', classes: [], skills: {}, name: 'Lisa', statMilestones: {} });
+  assert.equal(inputs.name.value, 'Lisa');
+  state.classes.push({ name: 'Rider' });
+  applyTrainerData({});
+  assert.equal(state.classes.length, 0, 'defaults are copied, never shared');
+});
+
+test('a Druid Oath saved before Class choices were shared is kept', () => {
+  const { applyTrainerData, state } = sheet();
+  applyTrainerData({ classes: [{ name: 'Druid', statOath: 'Wood Oath' }] });
+  assert.deepEqual(JSON.parse(JSON.stringify(state.classes)), [{ name: 'Druid', choice: 'Wood Oath' }]);
+});
+
+test('load restores the save and survives unreadable data', () => {
+  const saved = sheet({ stored: '{"name":"Lisa"}' });
+  saved.load();
+  assert.equal(saved.state.name, 'Lisa');
+  const broken = sheet({ stored: '{oops' });
+  broken.load();
+  assert.equal(broken.state.classes.length, 0);
+});
+
+test('a failed save is reported once, and again only after a success', () => {
+  const page = sheet({ full: true });
+  page.save(); page.save();
+  assert.equal(page.alerts.length, 1);
+  page.storage.full = false; page.save();
+  page.storage.full = true; page.save();
+  assert.equal(page.alerts.length, 2);
+});
+
+test('portraits are compressed before being stored, and escaped when shown', () => {
+  assert.match(app, /'portraitInput'\)\.addEventListener\('change',async e=>\{\s*const dataUrl=await compressImage\(/);
+  assert.match(app, /<img src="\$\{esc\(state\.avatarData\)\}"/);
+});

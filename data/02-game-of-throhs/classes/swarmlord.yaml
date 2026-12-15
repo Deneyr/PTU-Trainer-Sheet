@@ -8,6 +8,11 @@ skills: [Command, Survival]
 skillsLabel: Command, Survival
 featureTreeStatus: transcribed
 classFeaturePage: "63"
+choice:
+  label: Embrace
+  options:
+    - {name: Arachnid’s Embrace, ability: Unnerve, tags: [+Attack]}
+    - {name: Monarch’s Embrace, ability: Shield Dust, tags: [+Special Attack]}
 prerequisites: Elemental Connection (Bug), Novice Survival, Novice Command
 relations:
   requires:

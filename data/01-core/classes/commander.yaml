@@ -4,37 +4,57 @@ id: commander
 name: Commander
 group: Introductory
 tags: [Class]
-description: Efficient tactical Orders and battlefield coordination.
+roles: [Active Pokémon Support]
+description: A leader and expert at using Orders with efficiency to coordinate their allies on the battlefield. They
+  may stand in the back of a fight, but they definitely take an active role in ensuring their party’s victory.
+introduction: >-
+  Commanders are authoritative trainers that focus on Pokémon battling. Commanders prefer to stand in the back lines,
+  and direct their allies through battle, like a conductor leading a grand orchestra. Their versatility is their
+  greatest strength, and one they are often eager and proud to use.
+
+  Commanders tend to be fond of complex plans and tactical set-ups; as such, they make more effective and efficient use
+  of the Orders Features that are available to all Trainers through General Features and synergize well with other
+  Classes that have their own Orders too. They are experts at organizing deadly and well-coordinated assaults.
 skills: [Command]
 skillsLabel: Command
 featureTreeStatus: transcribed
 classDirectoryPages: "67"
 classFeaturePage: "81"
+choice:
+  label: Order Feature
+  options:
+    - name: Ravager Orders
+    - name: Marksman Orders
+    - name: Trickster Orders
+    - name: Guardian Orders
+    - name: Precision Orders
 prerequisites: Novice Command
 relations:
   requires:
     - {skill: Command, rank: Novice}
   grants:
-    - oneOf:
-        - feature: ravager-orders
-        - feature: marksman-orders
-        - feature: trickster-orders
-        - feature: guardian-orders
-        - feature: precision-orders
+    - byChoice:
+        Ravager Orders: ravager-orders
+        Marksman Orders: marksman-orders
+        Trickster Orders: trickster-orders
+        Guardian Orders: guardian-orders
+        Precision Orders: precision-orders
 features:
   - id: commander-commander
     name: Commander
     tags: [Class]
     activation: Static
-    summary: "Choose one: Ravager Orders, Marksman Orders, Trickster Orders, Guardian Orders, or Precision Orders.
-      Gain it even if you do not meet its prerequisites."
+    effect: Choose one of Ravager Orders, Marksman Orders, Trickster Orders, Guardian Orders, or Precision Orders. You
+      gain the chosen Feature, even if you do not meet its prerequisites.
     sourcePage: "81"
 
   - id: mobilize-commander
     name: Mobilize
     tags: [Orders]
     activation: At-Will – Free Action
-    summary: Target an Ally; it cannot provoke Attacks of Opportunity on its next turn. Once per encounter per Ally.
+    target: Any Ally
+    effect: The target cannot provoke Attacks of Opportunity on their next turn. Mobilize may target an Ally only once
+      per encounter.
     sourcePage: "81"
     prerequisites: Commander
     relations:
@@ -45,8 +65,8 @@ features:
     name: Leadership
     tags: []
     activation: Static
-    summary: Your targeted [Orders] may target any Ally, even if normally limited to your own Pokémon; other
-      conditions still apply.
+    effect: You may use [Orders] that have targets to target any Ally, even if normally those [Orders] would only let you
+      apply the effect to your own Pokemon. Any other conditions still apply.
     sourcePage: "81"
     prerequisites: Commander
     relations:
@@ -57,8 +77,10 @@ features:
     name: Battle Conductor
     tags: []
     activation: At-Will – Swift Action
-    summary: When giving targeted At-Will [Orders], target up to two additional Allies. Pay AP separately for each
-      target when applicable.
+    trigger: You give [Orders] with a Frequency of At-Will that have targets
+    effect: You may target up to two additional Allies with the [Orders].
+    note: This may be used with [Orders] that are have AP costs, but the AP Cost must be paid separately for each target
+      if so.
     sourcePage: "81"
     prerequisites: Leadership
     relations:
@@ -69,22 +91,24 @@ features:
     name: Complex Orders
     tags: []
     activation: At-Will – Shift Action
-    summary: When giving targeted [Orders], choose a different Order for each target; pay all AP costs and obey
-      all Frequency restrictions.
+    trigger: You give [Orders] that have targets.
+    effect: You may choose a different Order to give to each Target. You must pay all AP costs and follow Frequency
+      restrictions for all Orders used in this way.
     sourcePage: "81"
     dataNote: "Erratum: Core p. 81 prints “Mastermind”, the former name of Commander."
     prerequisites: Commander, at least two Features with the [Orders] Tag that have targets
     relations:
       requires:
         - feature: commander-commander
-        # "That have targets" needs no check: Commander always gives two Orders with a target.
+        # "That have targets" needs no check: the Feature chosen with Commander gives two Orders with a target.
         - {taggedFeatures: Orders, count: 2}
 
   - id: tip-the-scales-commander
     name: Tip the Scales
     tags: []
     activation: 2 AP – Swift Action
-    summary: When giving targeted At-Will [Orders], they instead target all allies within 10 meters.
+    trigger: You give [Orders] that have targets.
+    effect: Your [Orders] with an At-Will Frequency instead target all allies within 10 Meters.
     sourcePage: "81"
     prerequisites: Commander, Expert Command
     relations:
@@ -96,7 +120,8 @@ features:
     name: Scheme Twist
     tags: []
     activation: Scene x2 – Swift Action
-    summary: When giving targeted Daily or Scene [Orders], target up to two additional Allies.
+    trigger: You give [Orders] with a Daily or Scene Frequency that have Targets.
+    effect: You may target up to two additional Allies with the [Orders].
     sourcePage: "81"
     prerequisites: Commander, Master Command
     relations:

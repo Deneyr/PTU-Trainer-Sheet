@@ -8,6 +8,12 @@ skills: [General Education, Survival]
 skillsLabel: General Education, Survival
 featureTreeStatus: transcribed
 classFeaturePage: "79"
+choice:
+  label: Oath
+  options:
+    - {name: Flower Oath, ability: Aroma Veil, tags: [+Special Attack]}
+    - {name: Fungal Oath, ability: Effect Spore, tags: [+Special Defense]}
+    - {name: Wood Oath, ability: Life Force, tags: [+Attack]}
 prerequisites: Elemental Connection (Grass), Novice Survival, Novice General Education
 relations:
   requires:
@@ -26,7 +32,7 @@ features:
 
   - id: druid-green-path
     name: Green Path
-    tags: [+Special]
+    tags: []
     activation: Static
     summary: Gain Naturewalk (Grassland) and Naturewalk (Forest), and become immune to Moves with the Powder keyword.
     sourcePage: "79"
@@ -37,7 +43,7 @@ features:
 
   - id: druid-druids-call
     name: Druid's Call
-    tags: [+Special]
+    tags: []
     activation: Scene x2 – Standard Action
     summary: Grow six small saplings, flowery bushes or mushroom patches (depending on your oath) within 6 meters.
       Each occupies 1 square; they last until encounter end, act as rough terrain and block line of sight for
@@ -51,7 +57,7 @@ features:
 
   - id: druid-overgrowth
     name: Overgrowth
-    tags: [+Special]
+    tags: []
     activation: 2 AP – Swift Action
     trigger: You hit with a Druid Move.
     summary: "One target of the triggering Druid Move is afflicted with Overgrowth: it becomes one step less
@@ -66,7 +72,7 @@ features:
 
   - id: druid-natures-embrace
     name: Nature’s Embrace
-    tags: [+Special, Ranked 3]
+    tags: [Ranked 3]
     activation: Static
     summary: "Ranked 3. Learn two Moves from the list at the Rank gained or lower. Rank 1: Cotton Spore (no
       prerequisite), Ingrain (Wood Oath), Mega Drain (none), Razor Leaf (none), Stun Spore (Fungal Oath),

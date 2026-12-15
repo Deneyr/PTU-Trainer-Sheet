@@ -167,8 +167,8 @@
     requires:
       - {skill: [Command, Intimidate], rank: Expert}
     grants:
-      - order: reckless-advance
-      - order: strike-again
+      - feature: reckless-advance
+      - feature: strike-again
 
 - id: marksman-orders
   name: Marksman Orders
@@ -183,8 +183,8 @@
     requires:
       - {skill: [Perception, Guile], rank: Expert}
     grants:
-      - order: trick-shot
-      - order: long-shot
+      - feature: trick-shot
+      - feature: long-shot
 
 - id: trickster-orders
   name: Trickster Orders
@@ -199,8 +199,8 @@
     requires:
       - {skill: [Charm, Guile], rank: Expert}
     grants:
-      - order: capricious-whirl
-      - order: dazzling-dervish
+      - feature: capricious-whirl
+      - feature: dazzling-dervish
 
 - id: precision-orders
   name: Precision Orders
@@ -215,8 +215,8 @@
     requires:
       - {skill: [Command, Perception], rank: Expert}
     grants:
-      - order: pinpoint-strike
-      - order: perfect-aim
+      - feature: pinpoint-strike
+      - feature: perfect-aim
 
 - id: guardian-orders
   name: Guardian Orders
@@ -231,8 +231,8 @@
     requires:
       - {skill: [Charm, Intimidate], rank: Expert}
     grants:
-      - order: brace-for-impact
-      - order: sentinel-stance
+      - feature: brace-for-impact
+      - feature: sentinel-stance
 
 - id: blur
   name: Blur

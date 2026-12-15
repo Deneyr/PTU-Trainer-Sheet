@@ -65,14 +65,18 @@ test('links to missing elements are rejected', t => {
   assert.match(errorAfter(t, edges, text => text.replace('- edge: basic-balls', '- edge: basic-ball')), /unknown edge "basic-ball"/);
 });
 
-test('grants link Features to the Orders they give', t => {
-  const { relations, orders } = loadCatalog(), general = '01-core/general-features.yaml';
-  assert.deepEqual(relations.grants['ravager-orders'], [{ order: 'reckless-advance' }, { order: 'strike-again' }]);
-  assert.equal(relations.grants['commander-commander'][0].oneOf.length, 5);
-  const granted = Object.values(relations.grants).flat().map(grant => grant.order).filter(Boolean);
-  assert.deepEqual(granted.sort(), orders.map(order => order.id).sort(), 'every Order is given by exactly one Feature');
-  assert.match(errorAfter(t, general, text => text.replace('- order: strike-again', '- order: strike-twice')), /ravager-orders: unknown order "strike-twice"/);
-  assert.match(errorAfter(t, general, text => text.replace('- order: strike-again', '- gives: strike-again')), /ravager-orders: unknown grant/);
+test('grants link Features to the Features they give', t => {
+  const { relations, grantedFeatures, classes } = loadCatalog(), general = '01-core/general-features.yaml';
+  assert.deepEqual(relations.grants['ravager-orders'], [{ feature: 'reckless-advance' }, { feature: 'strike-again' }]);
+  assert.equal(relations.grants['commander-commander'][0].byChoice['Ravager Orders'], 'ravager-orders');
+  const granted = new Set(Object.values(relations.grants).flat().flatMap(grant => grant.byChoice ? Object.values(grant.byChoice) : grant.feature));
+  assert.deepEqual(grantedFeatures.filter(item => !granted.has(item.id)), [], 'every granted Feature is given by something');
+  assert.equal(classes.find(item => item.id === 'martial-artist').choice.options.length, 6);
+  assert.match(errorAfter(t, martialArtist, text => text.replace('Guts: martial-artist-wrestlemania', 'Gut: martial-artist-wrestlemania')), /byChoice must list every option/);
+  assert.match(errorAfter(t, martialArtist, text => text.replace('choice: Limber}', 'choice: Limbo}')), /invalid Move/);
+  assert.match(errorAfter(t, martialArtist, text => text.replace('    effect: Learn two', '    summary: x\n    effect: Learn two')), /either "effect"/);
+  assert.match(errorAfter(t, general, text => text.replace('- feature: strike-again', '- feature: strike-twice')), /ravager-orders: unknown feature "strike-twice"/);
+  assert.match(errorAfter(t, general, text => text.replace('- feature: strike-again', '- gives: strike-again')), /ravager-orders: unknown grant/);
 });
 
 test('malformed conditions are rejected', t => {

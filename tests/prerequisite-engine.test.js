@@ -60,14 +60,3 @@ test('featureLinks keeps the AND/OR grouping', () => {
   assert.deepEqual(featureLinks({ all: [{ feature: 'one' }, { any: [{ feature: 'two' }, { feature: 'three', rank: 2 }] }] }),
     [{ id: 'one', rank: null, operator: 'AND' }, { id: 'two', rank: null, operator: 'OR' }, { id: 'three', rank: 2, operator: 'OR' }]);
 });
-
-test('a granted choice counts its smallest option, unless one is already owned', () => {
-  const { countTagged } = globalThis.PTUPrerequisiteEngine;
-  const tags = { a: ['Orders'], b: ['Orders'], c: ['Orders'] };
-  const grants = { pick: [{ oneOf: [{ feature: 'one' }, { feature: 'two' }] }], one: [{ order: 'a' }], two: [{ order: 'b' }, { order: 'c' }] };
-  const count = (...owned) => countTagged('Orders', owned, id => tags[id], grants);
-  assert.equal(count('one', 'two'), 3);
-  assert.equal(count('pick'), 1);
-  assert.equal(count('pick', 'two'), 2);
-  assert.equal(count('one', 'a'), 1);
-});

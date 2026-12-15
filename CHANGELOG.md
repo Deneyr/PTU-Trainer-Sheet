@@ -1,3 +1,19 @@
+## v0.4.136
+- Commander, Athlete and Martial Artist now have the full text of the book (Core pp. 80–81, 154–155, 160–162), including their Moves and the six Martial Achievements.
+- Select a Feature's name to read its full rules.
+- [Ranked X] Features can be raised Rank by Rank. Each Rank checks its prerequisites, uses a Feature slot, applies the tags again and has its own Stat choice (Core p. 58).
+- Martial Artist Abilities and Swarmlord Embraces are chosen with the Class and apply their Stat tags to each of its Features. Druid Oaths use the same choice, and saved ones are kept.
+- Commander's Order Feature is chosen with the Class. The Features and Orders it gives, like Martial Achievements, appear on the profile without using a slot.
+- Rank and Stat choices of Class Features moved below the tree.
+- Manual review messages now name the condition to check.
+
+## v0.4.135
+- Importing a Trainer no longer keeps the portrait, Classes or other data of the previous one, and a failed import restores it.
+- A full or blocked browser storage is now reported instead of silently losing changes.
+- Portraits are resized and compressed before being saved, like wallpapers.
+- Removed about 460 unused style rules.
+- Removed the outdated audit report and catalogue notes; this changelog is the only history.
+
 ## v0.4.134
 - Rounded Overland, Swim and Long Jump down, as the Core rules require (pp. 16, 219).
 - Applied the Acrobat, Power Boost, Swimmer, Throwing Masteries and Traveler Edges to Trainer Capabilities, and the Scholar Edge to Skill Checks (pp. 55–56).

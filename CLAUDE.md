@@ -27,19 +27,20 @@ Node 20+. On this Windows machine, `git` and `python` are not on PATH.
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the five engines → inline `#pokemonPartyData` JSON → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the six engines → inline `#pokemonPartyData` JSON → `app.js`
 
 | File | Role |
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 550 features, 10 orders, `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 550 features, 16 `grantedFeatures` (only gained through another Feature), `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
 | `skill-creation-engine.js` | `PTUSkillCreationEngine`: level 1 Background allocation |
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement and Throwing Range. Edges declare `capabilityBonuses` / `capabilitySkillSubstitute` in the catalogue |
+| `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, and Features given by other Features |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
@@ -50,7 +51,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 
 There is one mutable global, `state`, saved to localStorage under `ptu-trainer-sheet-v1`. The wallpaper has its own key, `ptu-trainer-wallpaper-v1`.
 
-- **Startup:** `load()` → `normalizeTypeAceInstances()` → `normalizeTrainerProgression()` → `normalizeEquipmentState()` → `render()`. JSON import runs the same normalisers. Old saves must keep loading, so any change to the state shape needs a migration there.
+- **Startup:** `load()` → `applyTrainerData()`, which resets `state` to its defaults, applies the save, then runs `normalizeTypeAceInstances()` → `normalizeTrainerProgression()` → `normalizeEquipmentState()` → `render()`. JSON import uses the same function. Old saves must keep loading, so any change to the state shape needs a migration there.
 - **Change:** delegated `click`/`change`/`input` listeners read `data-*` attributes → mutate `state` → call the relevant `render*()` → `save()`. Rendering replaces `innerHTML`.
 - `refreshPrerequisiteViews()` re-renders everything that depends on prerequisites. Call it after changing level, Skills, Edges, Features or Classes.
 - Store only player choices. Derive everything else on render.
@@ -59,15 +60,16 @@ Values that must not be confused:
 
 - **Skills:** `state.skills` is the *base* (Background) rank. `rank(name)` returns the *effective* rank, 1–6, including Edges. Use `rank()` for rules. `effectRanks()` is the same except that a Virtuoso Skill counts as 8: use it only for effects that scale with a Rank, never for dice or prerequisites.
 - **Stats:** `state.stats` is the *manual allocation*, including the 10/5 baseline. `effectiveStats()` adds Feature and equipment bonuses. The budget and caps use only the allocation; HP, Evasion and the radar use effective values.
-- **Acquisitions** are records such as `{name, featureId, classId, className, level, statChoice}`. Match on `featureId`; name matching exists only for legacy saves.
-- **Class roots:** taking a Class implicitly grants its root Feature, which is *not* stored in `state.features`. `ownedFeature`, `classFeatureCount`, `statFeatureBonuses`, `renderProfile` and `renderValidation` each account for this.
+- **Acquisitions** are records such as `{name, featureId, classId, className, level, rank, statChoice, statChoice2}`. `rank` defaults to 1, and each Rank has its own Stat choice. A Class entry keeps its option (Ability, Oath, Order Feature…) in `choice`. Match on `featureId`; name matching exists only for legacy saves.
+- **Class roots:** taking a Class implicitly grants its root Feature, which is *not* stored in `state.features`. `acquiredFeatureIds`, `classFeatureCount`, `statFeatureBonuses`, `renderProfile` and `renderValidation` each account for this.
+- **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features.
 - **Type Ace** is the exception: one `state.classes` entry, Types in `state.classSpecializations`, and a root Feature acquired explicitly per Type via `specializationId`. Selecting a Type tab is only navigation.
 
 ### Prerequisites
 
-Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists what an element gives; `[Orders]` counts include granted Orders. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`.
+Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features an element gives; `[Orders]` counts include them. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`.
 
-`prereqStatus(item)` evaluates them, and Class trees are drawn from the same links (`prerequisiteLinks`). Results have three states: `ok`, `invalid` (confirmed unmet) and `unknown` (needs manual review). Never turn `unknown` into pass or fail: what the sheet doesn't track (Pokémon, unrecorded Ranks, choices such as Mentor Skills) is `unknown`.
+`prereqStatus(item)` evaluates them, and Class trees are drawn from the same links (`prerequisiteLinks`). Results have three states: `ok`, `invalid` (confirmed unmet) and `unknown` (needs manual review). Never turn `unknown` into pass or fail: what the sheet doesn't track (Pokémon, choices such as Mentor Skills) is `unknown`.
 
 Validation is advisory: the sheet reports over- or under-spending rather than blocking most edits.
 
@@ -80,14 +82,13 @@ The party tab is driven by demo data embedded in `index.html`. Moves between par
 - **Tests slice `app.js` source by function name** (`app.indexOf('function prereqStatus(')` up to the next function) and run it in `vm`. Renaming, reordering or reformatting functions can break them, as can calling a new helper from inside a sliced range. Others assert exact HTML/CSS strings, even a CSS comment. Search `tests/` first, and update a test only when the intent really changed.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.
 - **Catalogue ids are permanent**: saves refer to them.
-- **`styles.css` is a stack of versioned overrides** (about 3,500 lines, 460 `!important`, 100 media queries), so the same selector appears many times. Find the rule that currently wins and edit it instead of appending another override. Main breakpoints: 1250, 900, 700 and 620px. `app.js` also uses 620px for the equipment board.
-- **A new persisted text field** must be added to the id lists in `save()`, `load()`, the `input` listener and the import handler.
+- **`styles.css` is a stack of versioned overrides** (about 3,200 lines, 400 `!important`), so the same selector appears many times. Find the rule that currently wins and edit it instead of appending another override. A test rejects classes that the page never uses. Main breakpoints: 1250, 900, 700 and 620px. `app.js` also uses 620px for the equipment board.
+- **A new persisted text field** only needs an input whose id is listed in `TRAINER_TEXT_FIELDS`.
 - **A new tab** needs a nav link, `data-tab-panel` (space-separated tab ids) and an entry in `activateTab()`.
-- Escape user and imported text with `esc()` before `innerHTML`. `state.avatarData` is currently inserted unescaped in `renderProfile()`.
-- `save()` doesn't catch localStorage quota errors, and portraits are stored uncompressed.
+- Escape user and imported text with `esc()` before `innerHTML`.
 - The class-tree layout exists twice: `classFeatureGraph()` and `compactClassTreeGraph()`. Node sizes must match in both.
 - Files use LF and UTF-8 without BOM. Some tests depend on LF.
-- On release, update the version in `package.json`, twice in `index.html`, and in `CHANGELOG.md`.
+- On release, update the version in `package.json`, `package-lock.json` (twice), `index.html` (twice) and `CHANGELOG.md`. `tests/version.test.js` checks that they agree.
 - `documentation/` is git-ignored. The PDFs are copyrighted and large: never commit them.
 
 ## Rules database roadmap
@@ -96,9 +97,11 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. Proofread and complete the Classes and the remaining `grants` relations (the Orders are done), then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: Commander, Athlete and Martial Artist are in full text (`effect`); the others still have a `summary`. Proofread and complete the Classes and the remaining `grants` relations (the Orders are done), then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
+
+The remaining technical debt comes after the site complies with the database and the books (steps above and "Known gaps"): the `styles.css` override stack, panel by panel, then the 1.8 MB default wallpaper (existing saves point to its path). Until then, only fix debt that blocks the current work.
 
 Each character stores its rules version; the site setting is only the default for new ones. Packs will be stacked in the browser by a pure engine. Elements removed by a version are flagged on the character, never deleted.
 
@@ -158,16 +161,16 @@ Check against the book's example, level 1 with Adept Athletics and Novice Acroba
 
 ## Known gaps between the app and the rules
 
-Verified against the code. Some may be deliberate, so confirm with the user before changing them.
+Verified against the code. None is deliberate: all are to be fixed, following the books strictly. Ask only when a book is ambiguous.
 
 - The free Training Feature is flagged when its prerequisites are unmet, and extra Training Features are reported as over the limit instead of using regular slots.
-- `[Ranked X]` Features can't be taken beyond rank 1. The engine supports ranks, but the UI never sets one.
 - Several Type Ace Types count as a single Class slot. Other Branch Classes can't hold per-specialization copies of their Features.
 - Type Refresh and Move Sync are treated as shared across Types, although the book tags them `[Branch]` (p. 119).
 - Skill Stunt, Skill Enhancement, Virtuoso and Tutoring are repeatable in the book but blocked after the first.
 - Virtuoso only affects Capabilities. Features that change Capabilities (e.g. Maelstrom, +2 Swim) aren't passed to the capability engine.
 - Not enforced: milestone Stat points restricted to Attack / Special Attack, and the level 2 / 6 / 12 bonus Edge restrictions.
 - Edges or Features granted by other Features (e.g. Researcher, Breadth of Knowledge) don't raise the slot totals. Researcher Fields of Study aren't tracked.
-- Swarmlord's Embrace and Martial Artist's Ability Stat bonuses aren't implemented. Smith and Type Sync are missing from the catalogue.
+- The Athlete's Trained Stats aren't tracked, as Combat Stages aren't modelled. Moves learned from Features aren't recorded until Moves are in the database.
+- Smith and Type Sync are missing from the catalogue.
 - After level 1, the per-Stat cap (5 + points gained since) is the app's own rule, not the book's.
 - Bound and Drained AP, Weight Class and equipment effects other than Stat bonuses aren't modelled.

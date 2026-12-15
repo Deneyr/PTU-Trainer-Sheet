@@ -61,10 +61,13 @@ test('Class roots, Class Feature counts and tags are counted', () => {
   assert.deepEqual([...trainer({ features: ['agility-training'] }).check('commander-s-voice').missing], ['2 [Orders] Features (1/2)']);
 });
 
-test('Orders granted by a Feature count, whichever one Commander chose', () => {
+test('Orders given by a Feature count, including the one chosen with Commander', () => {
+  const commander = { name: 'Commander', choice: 'Ravager Orders' };
   assert.equal(trainer({ features: ['ravager-orders'] }).check('commander-s-voice').ok, true);
-  assert.equal(trainer({ classes: ['Commander'] }).check('commander-s-voice').ok, true);
-  assert.equal(trainer({ classes: ['Commander'] }).check('complex-orders-commander').ok, true, 'Mastermind is Commander');
+  assert.equal(trainer({ classes: [commander] }).check('commander-s-voice').ok, true);
+  assert.equal(trainer({ classes: [commander] }).check('complex-orders-commander').ok, true, 'Mastermind is Commander');
+  assert.equal(trainer({ classes: [commander] }).owns('strike-again'), true);
+  assert.equal(trainer({ classes: ['Commander'] }).check('complex-orders-commander').ok, false, 'no Order is guessed before the choice');
   assert.deepEqual([...trainer({ features: ['ravager-orders'] }).check('complex-orders-commander').missing], ['Commander']);
 });
 
@@ -72,16 +75,24 @@ test('Athlete accepts Athletic Initiative, printed "Athletic Prowess"', () => {
   assert.equal(trainer({ skills: { Athletics: 'Adept' }, edges: ['Athletic Initiative'] }).check('athlete').ok, true);
 });
 
-test('each Rank has its own conditions, and an unrecorded Rank is reviewed, not refused', () => {
+test('each Rank has its own conditions, and an acquisition without a Rank is Rank 1', () => {
   const skills = { Acrobatics: 'Adept', Stealth: 'Adept' }, act = 'advanced-capture-techniques-capture-specialist';
   const hunter = trainer({ classes: ['Capture Specialist'], features: [act], skills });
   assert.equal(hunter.check(act).ok, true);
   assert.equal(hunter.check(act, { rank: 2 }).ok, true);
   assert.equal(state(hunter.check(act, { rank: 3 })), 'invalid');
-  assert.equal(state(hunter.check('captured-momentum-capture-specialist')), 'unknown');
+  assert.equal(state(hunter.check('captured-momentum-capture-specialist')), 'invalid');
   const ranked = rank => trainer({ classes: ['Capture Specialist'], features: [{ featureId: act, rank }] });
   assert.equal(ranked(2).check('captured-momentum-capture-specialist').ok, true);
   assert.equal(state(ranked(1).check('captured-momentum-capture-specialist')), 'invalid');
+});
+
+test('each Rank counts as a Feature of its Class, and granted Features do not', () => {
+  const features = [{ featureId: 'martial-artist-martial-training', rank: 3 }, 'martial-artist-martial-achievement'];
+  const artist = trainer({ classes: [{ name: 'Martial Artist', choice: 'Guts' }], features });
+  assert.equal(artist.classFeatureCount('martial-artist'), 5);
+  assert.equal(artist.owns('martial-artist-wrestlemania'), true);
+  assert.equal(artist.owns('martial-artist-soft-landing'), false);
 });
 
 test('Trainer Level and Stat totals are compared', () => {

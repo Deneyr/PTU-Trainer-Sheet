@@ -19,7 +19,7 @@ test('wallpaper customization is exposed through a dedicated dialog', () => {
 test('wallpaper is resized, compressed and persisted locally, separately from trainer data', () => {
   assert.match(js, /ptu-trainer-wallpaper-v1/);
   assert.match(js, /createImageBitmap\(file\)/);
-  assert.match(js, /1920\/bitmap\.width/);
+  assert.match(js, /compressImage\(file,1920,1400\)/);
   assert.match(js, /toDataURL\('image\/webp',\.76\)/);
   assert.match(js, /localStorage\.setItem\(WALLPAPER_KEY/);
   assert.match(js, /localStorage\.removeItem\(WALLPAPER_KEY\)/);

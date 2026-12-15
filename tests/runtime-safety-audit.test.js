@@ -4,33 +4,36 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
-const start = app.indexOf('function ownedFeature(');
+const start = app.indexOf('function sameName(');
 const end = app.indexOf('\nfunction classFeatureCount(', start);
-assert.ok(start >= 0 && end > start, 'ownedFeature implementation is present');
+assert.ok(start >= 0 && end > start, 'Feature ownership implementation is present');
 
 const catalogContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf8'), catalogContext);
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'feature-engine.js'), 'utf8'), catalogContext);
 const catalog = catalogContext.window.PTU_CATALOG;
 const featuresById = new Map(catalog.features.map(feature => [feature.id, feature]));
 const state = { features: [], classes: [{ name: 'Juggler' }] };
 const context = {
-  state,
+  state, window: catalogContext.window,
   listFeature: id => featuresById.get(id),
+  catalogFor: type => catalog[type] || [],
 };
 vm.runInNewContext(app.slice(start, end), context);
+const owned = id => context.ownedFeatureIds().has(id);
 
 const quickSwitch = catalog.features.find(feature => feature.id === 'quick-switch');
 assert.ok(quickSwitch, 'Quick Switch exists in the catalogue');
 assert.equal(Object.hasOwn(quickSwitch, 'className'), false, 'Quick Switch correctly has no className');
-assert.doesNotThrow(() => context.ownedFeature('quick-switch'), 'General Feature ownership check must not throw when className is absent');
-assert.equal(context.ownedFeature('quick-switch'), false, 'A selected Juggler Class does not implicitly grant Quick Switch');
+assert.doesNotThrow(() => owned('quick-switch'), 'General Feature ownership check must not throw when className is absent');
+assert.equal(owned('quick-switch'), false, 'A selected Juggler Class does not implicitly grant Quick Switch');
 state.features.push({ featureId: 'quick-switch', name: quickSwitch.name });
-assert.equal(context.ownedFeature('quick-switch'), true, 'An explicitly acquired General Feature is owned');
+assert.equal(owned('quick-switch'), true, 'An explicitly acquired General Feature is owned');
 
 const jugglerRoot = catalog.features.find(feature => feature.className === 'Juggler' && feature.name === 'Juggler');
 assert.ok(jugglerRoot, 'Juggler root Class Feature exists');
 state.features = [];
-assert.equal(context.ownedFeature(jugglerRoot.id), true, 'Selecting Juggler implicitly grants its eponymous root Class Feature');
+assert.equal(owned(jugglerRoot.id), true, 'Selecting Juggler implicitly grants its eponymous root Class Feature');
 
 for (const collectionName of ['classes', 'features', 'edges']) {
   const collection = catalog[collectionName];

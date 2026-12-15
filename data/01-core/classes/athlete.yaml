@@ -4,11 +4,19 @@ id: athlete
 name: Athlete
 group: Fighter
 tags: [Class, +HP]
-description: Direct physical combat and personal Stat development.
+roles: [Trainer Combat, Passive Pokémon Support]
+description: A front-line fighter who specializes in training themselves and boosting their Stats.
+introduction: >-
+  Athletes understand that the body is a tool that will go to rust if not taken care of. They endeavor to push the limits
+  of their bodies and become better fighters for it.
+
+  Many Athletes tend to not only get plenty of exercise, but often tend to eat healthy and be aware of fitness concepts.
+  Others come into the practice through an occupation – dedicated hikers, sport coaches, or even Rangers. Dedicated
+  Martial Artists come easily into the Athlete lifestyle.
 skills: [Athletics]
 skillsLabel: Athletics
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "70"
 classFeaturePage: "155"
 prerequisiteNotes: "Erratum: Core p. 155 prints “Athletic Prowess” instead of Athletic Initiative."
 prerequisites: Novice Athletics, One of Athletic Initiative, Mounted Prowess, Power Boost, Stamina, or Swimmer
@@ -26,14 +34,28 @@ features:
     name: Athlete
     tags: [Class, +HP]
     activation: At-Will – Extended Action
-    summary: After an hour of exercise, choose two Stats other than HP as Trained Stats.
+    effect: After an hour of exercise, an Athlete may choose two different Stats besides HP; both of those stats become
+      Trained Stats. The default State of Trained Stats is +1 Combat Stages instead of 0. An Athlete may have two Trained
+      Stats at a time.
     sourcePage: "155"
 
   - id: training-regime-athlete
     name: Training Regime
     tags: [+HP]
     activation: Static
-    summary: Gain passive bonuses based on your chosen Trained Stats.
+    effect: >-
+      You gain additional static bonuses based on your Trained Stats.
+
+      » Attack: You gain a +2 Bonus on Accuracy Checks to hit with Combat Maneuvers.
+
+      » Defense: You gain 5 Damage Reduction when Intercepting attacks.
+
+      » Special Attack: You may add half your Special Attack Stat to Damaging Athlete Moves. This does not stack with
+      Twisted Power.
+
+      » Special Defense: You gain a +2 Bonus to Opposed Checks to resist Combat Maneuvers.
+
+      » Speed: When you Sprint, you double your Movement Capability instead of increasing by 50%.
     sourcePage: "155"
     prerequisites: Athlete
     relations:
@@ -44,7 +66,19 @@ features:
     name: Coaching
     tags: [+HP]
     activation: 1 AP – Free Action
-    summary: When your Pokémon uses a Combat Maneuver, grant it a situational bonus.
+    trigger: Your Pokémon makes a Combat Maneuver
+    effect: >-
+      Your Pokémon gains a bonus based on the type of Combat maneuver they are making. This Feature may be triggered once
+      per Scene per Pokémon.
+
+      » Your Pokémon gains a +1d6 bonus to Opposed Acrobatics, Athletics, Combat, or Stealth Skill Checks.
+
+      » If your Pokémon was Sprinting, they double their Movement Capabilities instead of increasing by 50%.
+
+      » If your Pokémon was making an Attack of Opportunity, they automatically hit.
+
+      » You may also activate this Feature to let them Intercept for any Ally regardless of Loyalty, and they
+      automatically succeed on the Skill Check to do so.
     sourcePage: "155"
     prerequisites: Training Regime
     relations:
@@ -55,8 +89,9 @@ features:
     name: Adrenaline Rush
     tags: [+HP]
     activation: Daily x3 – Free Action
-    summary: When reduced to half HP or less, gain Combat Stages in your Trained Stats and recover from some
-      conditions.
+    trigger: You are lowered to half or your Maximum Hit Points or less
+    effect: You gain +1 Combat Stage in each of your Trained Stats, are cured of up to two Status Afflictions, and gain a
+      Tick of Temporary Hit Points. Adrenaline Rush may be used only once per Scene
     sourcePage: "155"
     prerequisites: Athlete, Expert Athletics
     relations:
@@ -68,7 +103,11 @@ features:
     name: Athletic Moves
     tags: [+HP, Ranked 3]
     activation: Static
-    summary: Learn two Athlete Moves of the chosen Rank or lower (Ranked 3).
+    effect: You learn two Athlete Moves marked with the Rank of this Feature you are taking or lower.
+    moveList:
+      1: [Bind, Block, Slam, Strength]
+      2: [Body Slam, Take Down, Extreme Speed]
+      3: [Mega Kick, Facade, Retaliate]
     sourcePage: "155"
     prerequisites: "Rank 1: Athlete; Rank 2: Athlete, Expert Athletics; Rank 3: Athlete, Master Athletics"
     relations:

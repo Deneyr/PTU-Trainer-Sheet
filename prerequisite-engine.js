@@ -92,27 +92,5 @@
     return [];
   }
 
-  // Elements carrying a tag among the owned ones and everything they grant, each counted once.
-  // The sheet doesn't record which `oneOf` grant was chosen: if an option is already owned it is taken as the
-  // choice, otherwise the option giving the fewest elements is assumed.
-  function countTagged(tag,ownedIds,tagsOf,grants={}){
-    const found=new Set(),choices=[];
-    const collect=(id,into)=>{
-      if(into.has(id))return;
-      into.add(id);
-      for(const grant of grants[id]||[]){
-        if(grant.oneOf)choices.push({options:grant.oneOf.map(grantId),into});
-        else collect(grantId(grant),into);
-      }
-    };
-    const tagged=ids=>[...ids].filter(id=>tagsOf(id)?.includes(tag)).length;
-    for(const id of ownedIds)collect(id,found);
-    const open=choices.filter(choice=>choice.into===found&&!choice.options.some(id=>found.has(id)));
-    return tagged(found)+open.reduce((sum,{options})=>sum+Math.min(...options.map(id=>{
-      const gained=new Set(found);collect(id,gained);return tagged(gained)-tagged(found);
-    })),0);
-  }
-  const grantId=grant=>grant.feature||grant.order;
-
-  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,countTagged,kinds:Object.freeze(Object.keys(KINDS)),RANKS:Object.freeze(RANKS)});
+  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,kinds:Object.freeze(Object.keys(KINDS)),RANKS:Object.freeze(RANKS)});
 })(typeof window!=='undefined'?window:globalThis);

@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.134</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.136</span>
     </div>
   </header>
   <main class="shell">
@@ -196,7 +196,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.134</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.136</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -214,6 +214,10 @@
       <p class="equipment-editor-error" id="equipmentEditorError" role="alert" hidden></p>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-equipment-editor>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE EQUIPMENT</button></footer>
     </form>
+  </dialog>
+  <dialog id="featureRulesDialog" class="wallpaper-dialog feature-rules-dialog" aria-labelledby="featureRulesTitle">
+    <form method="dialog" class="wallpaper-dialog-head"><span class="eyebrow" id="featureRulesTitle">FEATURE RULES</span><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
+    <div id="featureRulesContent"></div>
   </dialog>
   <dialog id="wallpaperDialog" class="wallpaper-dialog" aria-labelledby="wallpaperTitle">
     <form method="dialog" class="wallpaper-dialog-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
@@ -234,6 +238,7 @@
   <script src="skill-creation-engine.js"></script>
   <script src="equipment-engine.js"></script>
 <script src="capability-engine.js"></script>
+<script src="feature-engine.js"></script>
   <script type="application/json" id="pokemonPartyData">
   {
     "partyLimit": 6,
