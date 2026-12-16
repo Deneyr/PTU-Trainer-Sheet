@@ -2925,6 +2925,9 @@ body::after{z-index:-1;background:
 .equipment-editor-bonus-row label{display:grid;gap:3px;color:#c3cdd1;font:700 8px var(--mono);letter-spacing:.4px}
 .equipment-editor-bonus-row select,.equipment-editor-bonus-row input{height:32px;padding:5px 7px}
 .equipment-editor-bonus-row .inventory-remove{height:30px}
+.equipment-editor-weapon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:9px}
+.equipment-editor-weapon p{grid-column:1/-1;margin:0;color:#b8c5c9;font:11px/1.4 Inter,Arial,sans-serif}
+.equipment-card-rules{display:block;margin-top:5px;color:#d0dadd;font:12px/1.4 var(--display)}
 .equipment-editor-no-bonuses{margin:0;color:#bdc9cd;font:11px Inter,Arial,sans-serif}
 .equipment-editor-error{margin:0;padding:8px;border:1px solid #a7675d;border-radius:4px;background:#4a3537;color:#ffd9d3;font:12px/1.4 Inter,Arial,sans-serif}
 .equipment-card-form-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid #5b6972}

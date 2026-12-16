@@ -162,6 +162,7 @@ items:
     category: battle
     slots: [Accessory, Head, Main Hand, Off-Hand]
     variants: Stat
+    equipped: {statBonus: 5, unique: Focus}
     effect: >-
       This item has the same effect as a Focus, except that as an Extended Action, any Trainer with Expert Occult Education
       Rank or higher may change which Stat the Rainbow Amulet is attuned to.

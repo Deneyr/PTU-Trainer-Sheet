@@ -9,7 +9,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 ## Once Trainers record their own Moves
 
 - **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count as Moves to review in `knownMoves`.
-- **Weapon Moves** (Core pp. 288–291, GoT pp. 44–45) are in the catalogue and entered by hand: they come from a weapon, so link them to it with the gear cards. Soul Investment adds one Novice and one Expert Arcane Weapon Move while it is Bound (GoT p. 54).
+- **Soul Investment** (GoT p. 54) adds one Novice and one Expert Arcane Weapon Move to the weapon while it is Bound.
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
 - **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
@@ -36,19 +36,18 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Enduring Soul** (Core p. 99): HP added on level up ignores Base Relations, and other Stats need no correction.
 - **Pokémon changed by a Feature**: Dietician, up to 7 Vitamins (Core p. 131); Versatile Wardrobe, two extra Held Item slots (Core p. 137); Fossil Restoration, 2 fewer Tutor Points (Core p. 146); Pusher, free Poké Edges, and Re-Balancing, Base Stats (Core p. 147).
 
-## Once equipped gear applies its effects
+## Equipped gear: what remains
 
-Items are in the catalogue, but a gear card only adds the Stat bonuses typed on it.
+Gear cards apply the permanent effects of their item (`equipped` in `data/`). These effects are only shown.
 
-- **Gear cards** don't know their item: link them, with the `slots`, `twoHanded` and chosen variant of the catalogue.
-- **Equipment** (Core pp. 293–295): Evasion of Shields, Speed and Skill bonuses of shoes and clothes with their maximum, Capabilities of goggles and boots, and Focus, one at a time (p. 295). Damage Reduction and Default Combat Stages also need combat.
-- **Held Items used by Trainers** (Core pp. 296–297): Stat Boosters and the others with a printed slot. The book prints none for Razor Claw and Shock Collar.
-- **Weapons** (Core p. 287): changes to Struggle Attacks, and their `weaponMoves` at Adept and Master Combat.
+- **Equipment that depends on the situation** (Core pp. 293–294): Flippers while submerged, Snow Boots on ice, Stealth Clothes, readied Shields, and a Shield used two-handed as a Small Melee Weapon.
+- **Capabilities** of goggles and boots, such as Naturewalk or Darkvision: see the next section.
+- **Held Items used by Trainers** (Core pp. 296–297): only the Evasion of a Stat Booster is applied. Default Combat Stages, Accuracy and the others need combat.
+- **Alchemized Items** (GoT pp. 41–43): the Abilities, Moves and Capabilities they grant.
 - **Dashing Makeover** (Fashionista, Core p. 137): the effects of an item without its slot.
-
 - **Weapon of Choice** (Core p. 55): the weapon type is free text on the sheet: list the types instead.
 - **Smith** (GoT p. 47): its links list the example weapons of each quality. The Moves of another weapon are decided with the Game Master.
-- **Arcane Weapons** (GoT pp. 44–45): their Struggle Attacks, Novice and Expert Moves, and Soul Bond (Arcanist, GoT p. 54).
+- **Arcane Weapons** (GoT pp. 44–47): wielding one requires Arcane Training, which the sheet doesn't check. Soul Bond (Arcanist, GoT p. 54) isn't applied.
 - **Accessorize** (Core p. 137): a second Accessory Slot Item, of another type.
 - **Hearty Meal** (Core p. 132): +2 maximum Action Points until the end of the next Extended Rest.
 - **Crafting costs**: the cost is shown, but crafting doesn't change the cash or the inventory. Scrap pays for one category of items (Core p. 285).

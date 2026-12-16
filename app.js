@@ -21,6 +21,7 @@ let equipmentLayoutEditing=false;
 let selectedEquipmentSlotId=null;
 let equipmentEditorCardId=null;
 let equipmentEditorBonuses=[];
+let equipmentEditorWeapon=null;
 const TRAINER_KEY='ptu-trainer-sheet-v1';
 const WALLPAPER_KEY='ptu-trainer-wallpaper-v1';
 const wallpaperCatalog=Array.isArray(window.PTU_BACKGROUNDS)?window.PTU_BACKGROUNDS:[];
@@ -86,7 +87,7 @@ function normalizeSpecializations(){
 // Druid Oaths were saved apart before every Class choice shared the same field.
 function normalizeClassChoices(){state.classes.forEach(entry=>{if(entry.statOath&&!entry.choice)entry.choice=entry.statOath;delete entry.statOath;});}
 function normalizeTrainerProgression(){state.level=Math.max(1,Math.min(50,Math.floor(Number(state.level)||1)));let xp=Math.max(0,Math.floor(Number(state.experience)||0));while(xp>=10&&state.level<50){state.level++;xp-=10}state.experience=state.level>=50?Math.min(9,xp):xp;(state.edges||[]).forEach(edge=>{if(edge&&typeof edge==='object')delete edge.level});}
-function baseSkillIndex(n){return Math.max(0,RANKS.indexOf(state.skills[n]||'Untrained'))}function skillEdgeEffects(){const requiredLevels=Object.fromEntries(catalogFor('edges').map(item=>[item.name,requiredLevel(item)]));return window.PTUSkillEdgeEngine.calculate(state.skills,state.edges,state.level,requiredLevels)}function skillCheckBonuses(){const result=window.PTUSkillEdgeEngine.calculateBonuses(state.edges,state.level,SKILLS,catalogFor('edges'));return result}function effectiveSkillIndex(n){const effects=skillEdgeEffects();return Math.min(5,RANKS.indexOf(effects.effectiveRanks[n]||state.skills[n]||'Untrained'))}function rank(n){return effectiveSkillIndex(n)+1}function effectRanks(){return skillEdgeEffects().effectRanks}function requiredLevel(item){return window.PTUPrerequisiteEngine.requiredLevel({all:prerequisiteConditions(item)})}function levelAvailable(item){return requiredLevel(item)<=state.level}function milestoneChoices(){const defs=[{level:5,choices:['stats','feature']},{level:10,choices:['stats','edges']},{level:20,choices:['stats','edges']},{level:30,choices:['stats','edges','feature']},{level:40,choices:['stats','edges','feature']}];return defs.filter(x=>state.level>=x.level)}
+function baseSkillIndex(n){return Math.max(0,RANKS.indexOf(state.skills[n]||'Untrained'))}function skillEdgeEffects(){const requiredLevels=Object.fromEntries(catalogFor('edges').map(item=>[item.name,requiredLevel(item)]));return window.PTUSkillEdgeEngine.calculate(state.skills,state.edges,state.level,requiredLevels)}function skillCheckBonuses(){const result=window.PTUSkillEdgeEngine.calculateBonuses(state.edges,state.level,SKILLS,catalogFor('edges'));return {...result,bonuses:window.PTUEquipmentEngine.addSkillBonuses(result.bonuses,equipmentEffects().skillBonuses)}}function effectiveSkillIndex(n){const effects=skillEdgeEffects();return Math.min(5,RANKS.indexOf(effects.effectiveRanks[n]||state.skills[n]||'Untrained'))}function rank(n){return effectiveSkillIndex(n)+1}function effectRanks(){return skillEdgeEffects().effectRanks}function requiredLevel(item){return window.PTUPrerequisiteEngine.requiredLevel({all:prerequisiteConditions(item)})}function levelAvailable(item){return requiredLevel(item)<=state.level}function milestoneChoices(){const defs=[{level:5,choices:['stats','feature']},{level:10,choices:['stats','edges']},{level:20,choices:['stats','edges']},{level:30,choices:['stats','edges','feature']},{level:40,choices:['stats','edges','feature']}];return defs.filter(x=>state.level>=x.level)}
 function statTagOptions(tags){const choices=[];for(const raw of tags||[]){const tag=String(raw).replace(/[\[\]]/g,'').trim();if(/^\+Any Stat$/i.test(tag))choices.push([...STAT_NAMES]);else{const match=tag.match(/^\+(.+?)\s+or\s+(.+)$/i);if(match){const pair=[match[1].trim(),match[2].trim()];if(pair.every(x=>STAT_NAMES.some(n=>n.toLowerCase()===x.toLowerCase())))choices.push(pair.map(x=>STAT_NAMES.find(n=>n.toLowerCase()===x.toLowerCase())));}}}return choices.flat().filter((x,i,a)=>a.indexOf(x)===i);}
 function statTagBonuses(tags,choice){const result=Object.fromEntries(STAT_NAMES.map(n=>[n,0]));for(const raw of tags||[]){const tag=String(raw).replace(/[\[\]]/g,'').trim();const fixed=tag.match(/^\+(.+)$/);if(!fixed)continue;const value=fixed[1].trim();if(STAT_NAMES.some(n=>n.toLowerCase()===value.toLowerCase())){const stat=STAT_NAMES.find(n=>n.toLowerCase()===value.toLowerCase());result[stat]++;continue;}const options=/^Any Stat$/i.test(value)?STAT_NAMES:(value.match(/^(.+?)\s+or\s+(.+)$/i)||[]).slice(1).map(x=>STAT_NAMES.find(n=>n.toLowerCase()===String(x).trim().toLowerCase())).filter(Boolean);if(options.length&&options.includes(choice))result[choice]++;}return result;}
 // Options chosen with a Class: a Martial Artist Ability, two Mentor Skills, the specialization of a [Branch] Class…
@@ -140,7 +141,12 @@ function statFeatureBonuses(){
  });
  return total;
 }
-function equipmentStatBonuses(){const hidden=new Set(state.equipmentLayout?.hiddenSlots||[]),custom=state.equipmentLayout?.customCards||[],slotIds=[...EQUIPMENT_SLOTS.filter(slot=>!hidden.has(slot.id)).map(slot=>slot.id),...custom.map(card=>card.id)];return window.PTUEquipmentEngine.calculateBonuses(state.equipmentCards,state.equipmentLoadout,slotIds);}
+function visibleSlotIds(){const hidden=new Set(state.equipmentLayout?.hiddenSlots||[]),custom=state.equipmentLayout?.customCards||[];return [...EQUIPMENT_SLOTS.filter(slot=>!hidden.has(slot.id)).map(slot=>slot.id),...custom.map(card=>card.id)];}
+// Item of the books linked to a gear card, if any.
+function gearItem(card){return card?.itemId?listElement('item',{id:card.itemId}):undefined;}
+function equippedGear(){return visibleSlotIds().map(slotId=>({slotId,card:state.equipmentCards.find(card=>card.id===state.equipmentLoadout[slotId])})).filter(entry=>entry.card).map(entry=>({...entry,item:gearItem(entry.card)}));}
+function equipmentEffects(){return window.PTUEquipmentEngine.equipmentEffects(equippedGear());}
+function equipmentStatBonuses(){const own=window.PTUEquipmentEngine.calculateBonuses(state.equipmentCards,state.equipmentLoadout,visibleSlotIds()),effects=equipmentEffects();return Object.fromEntries(STAT_NAMES.map(name=>[name,own[name]+effects.stats[name]]));}
 function allocatedStatValue(name){const baseline=name==='HP'?10:5;const value=Number(state.stats?.[name]);return Number.isFinite(value)?value:baseline;}
 function allocatedStatExtra(name){return allocatedStatValue(name)-(name==='HP'?10:5);}
 function allocatedStatPoints(){return STAT_NAMES.reduce((sum,name)=>sum+allocatedStatExtra(name),0);}
@@ -190,7 +196,7 @@ function renderSkills(){
  const icons={Body:'◈',Mind:'✧',Spirit:'✦'};const skillBonuses=skillCheckBonuses().bonuses;
  const skillIcons={'Acrobatics':'🤸','Athletics':'🏃','Combat':'⚔️','Intimidate':'🗯️','Stealth':'🌙','Survival':'🔥','General Education':'📚','Medicine Education':'⚕️','Occult Education':'🔮','Pokémon Education':'◉','Technology Education':'⚙️','Guile':'🎭','Perception':'👁️','Charm':'💠','Command':'📯','Focus':'🧘','Intuition':'✨'};
  const order={Body:['Survival','Athletics','Combat','Intimidate','Stealth','Acrobatics'],Mind:['Pokémon Education','General Education','Medicine Education','Occult Education','Technology Education','Guile','Perception'],Spirit:['Command','Charm','Focus','Intuition']};
- $('skillsGrid').innerHTML=['Body','Mind','Spirit'].map(cat=>`<div class="skill-category"><div class="skill-category-head"><span><span class="category-icon">${icons[cat]}</span>${cat.toUpperCase()}</span></div><div class="skill-category-items">${order[cat].map(name=>{const baseCount=baseSkillIndex(name)+1,effectiveCount=effectiveSkillIndex(name)+1,boosted=effectiveCount>baseCount,effectiveRank=RANKS[effectiveCount-1];const tint={Body:'rgba(224,153,91,.58)',Mind:'rgba(190,166,126,.58)',Spirit:'rgba(184,143,111,.58)'}[cat];const checkBonus=skillBonuses[name]||0;const bonusBadge=checkBonus?`<span class="skill-check-bonus" title="${checkBonus} bonus to Skill Checks from acquired Edges">+${checkBonus}</span>`:'';return `<div class="skill-row ${boosted?'has-edge-boost':''} ${checkBonus?'has-check-bonus':''}" style="--skill-tint:${tint}"><span class="skill-icon" aria-hidden="true">${skillIcons[name]||'✦'}</span><span class="skill-name">${name}${bonusBadge}</span><span class="skill-dice" title="Roll this many d6 for the Skill Check">${effectiveCount}d6</span><span class="skill-rank-readout" aria-label="Effective rank">${esc(effectiveRank)}</span><div class="skill-rank-meter" role="group" aria-label="Set ${esc(name)} base rank; gold compartments represent valid Skill Edge increases">${RANKS.map((rankName,index)=>`<button type="button" class="skill-rank-segment${index<baseCount?' is-filled':''}${index>=baseCount&&index<effectiveCount?' is-edge-boosted':''}" data-skill-rank="${esc(name)}" data-rank-index="${index}" aria-label="Set ${esc(name)} base rank to ${rankName}" aria-pressed="${index===baseCount-1?'true':'false'}" title="${rankName}${index>=baseCount&&index<effectiveCount?' · Granted by Skill Edge':''}"></button>`).join('')}</div></div>`}).join('')}</div></div>`).join('');
+ $('skillsGrid').innerHTML=['Body','Mind','Spirit'].map(cat=>`<div class="skill-category"><div class="skill-category-head"><span><span class="category-icon">${icons[cat]}</span>${cat.toUpperCase()}</span></div><div class="skill-category-items">${order[cat].map(name=>{const baseCount=baseSkillIndex(name)+1,effectiveCount=effectiveSkillIndex(name)+1,boosted=effectiveCount>baseCount,effectiveRank=RANKS[effectiveCount-1];const tint={Body:'rgba(224,153,91,.58)',Mind:'rgba(190,166,126,.58)',Spirit:'rgba(184,143,111,.58)'}[cat];const checkBonus=skillBonuses[name]||0;const bonusBadge=checkBonus?`<span class="skill-check-bonus" title="${checkBonus} bonus to Skill Checks from acquired Edges and equipped gear">+${checkBonus}</span>`:'';return `<div class="skill-row ${boosted?'has-edge-boost':''} ${checkBonus?'has-check-bonus':''}" style="--skill-tint:${tint}"><span class="skill-icon" aria-hidden="true">${skillIcons[name]||'✦'}</span><span class="skill-name">${name}${bonusBadge}</span><span class="skill-dice" title="Roll this many d6 for the Skill Check">${effectiveCount}d6</span><span class="skill-rank-readout" aria-label="Effective rank">${esc(effectiveRank)}</span><div class="skill-rank-meter" role="group" aria-label="Set ${esc(name)} base rank; gold compartments represent valid Skill Edge increases">${RANKS.map((rankName,index)=>`<button type="button" class="skill-rank-segment${index<baseCount?' is-filled':''}${index>=baseCount&&index<effectiveCount?' is-edge-boosted':''}" data-skill-rank="${esc(name)}" data-rank-index="${index}" aria-label="Set ${esc(name)} base rank to ${rankName}" aria-pressed="${index===baseCount-1?'true':'false'}" title="${rankName}${index>=baseCount&&index<effectiveCount?' · Granted by Skill Edge':''}"></button>`).join('')}</div></div>`}).join('')}</div></div>`).join('');
  const validation=window.PTUSkillCreationEngine.validate({skills:state.skills,skillNames:SKILLS.map(([name])=>name),level:state.level});const validationNode=$('skillCreationValidation');if(validationNode){validationNode.className=`skill-creation-validation ${validation.valid?'is-valid':'is-invalid'}`;validationNode.innerHTML=validation.applicable?(validation.valid?`<strong>STARTING SKILLS · VALID</strong><span>${esc(validation.summary)} One Adept, one Novice, three Pathetic; all remaining Skills Untrained.</span>`:`<strong>STARTING SKILLS · INVALID</strong>${validation.issues.map(issue=>`<div class="validation-item">${esc(issue)}</div>`).join('')}`):'';}
 }
 function renderStats(){
@@ -225,18 +231,18 @@ function renderRadar(){
 }
 function trainerCapabilities(){
  const owned=new Set(state.edges.map(entry=>String(entry?.name||'').toLowerCase()));
- return window.PTUCapabilityEngine.calculate(effectRanks(),[...catalogFor('edges').filter(item=>owned.has(item.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature),...trainerMoves().keys()]);
+ return window.PTUCapabilityEngine.calculate(effectRanks(),[...catalogFor('edges').filter(item=>owned.has(item.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature),...trainerMoves().keys(),equipmentEffects()]);
 }
-// Stats give at most +6 Evasion. An Ability such as Instinct adds to it, but Evasion from all sources never raises an
+// Stats give at most +6 Evasion. An Ability such as Instinct or a Shield adds to it, but Evasion from all sources never raises an
 // Accuracy Check by more than +9 (Core p. 234).
 function trainerEvasion(stats){
- const bonus=[...trainerAbilities().keys()].reduce((sum,ability)=>sum+(ability.evasionBonus||0),0),evasion=name=>Math.min(9,Math.min(6,Math.floor(stats[name]/5))+bonus);
+ const bonus=[...trainerAbilities().keys()].reduce((sum,ability)=>sum+(ability.evasionBonus||0),equipmentEffects().evasion),evasion=name=>Math.min(9,Math.min(6,Math.floor(stats[name]/5))+bonus);
  return {physical:evasion('Defense'),special:evasion('Special Defense'),speed:evasion('Speed')};
 }
 function renderDerived(){
  const s=effectiveStats(),{power,highJump,longJump,overland,swim,throwing}=trainerCapabilities();
- const {physical,special,speed}=trainerEvasion(s);
- $('derivedGrid').innerHTML=`<div class="derived-group"><div class="derived-group-title">EVASION</div><div class="derived-metrics"><div class="derived-metric"><span>Physical</span><b>+${physical}</b></div><div class="derived-metric"><span>Special</span><b>+${special}</b></div><div class="derived-metric"><span>Speed</span><b>+${speed}</b></div></div></div><div class="derived-group"><div class="derived-group-title">MOVEMENT</div><div class="derived-metrics"><div class="derived-metric"><span>Overland</span><b>${overland}</b></div><div class="derived-metric"><span>Swim</span><b>${swim}</b></div><div class="derived-metric"><span>High Jump</span><b>${highJump}m</b></div><div class="derived-metric"><span>Long Jump</span><b>${longJump}m</b></div></div></div><div class="derived-group derived-range"><div class="derived-group-title">RANGE</div><div class="derived-metrics"><div class="derived-metric"><span>Throwing</span><b>${throwing}m</b></div></div></div>`;
+ const {physical,special,speed}=trainerEvasion(s),{damageReduction}=equipmentEffects();
+ $('derivedGrid').innerHTML=`<div class="derived-group"><div class="derived-group-title">EVASION</div><div class="derived-metrics"><div class="derived-metric"><span>Physical</span><b>+${physical}</b></div><div class="derived-metric"><span>Special</span><b>+${special}</b></div><div class="derived-metric"><span>Speed</span><b>+${speed}</b></div>${damageReduction?`<div class="derived-metric"><span>Damage Reduction</span><b>${damageReduction}</b></div>`:''}</div></div><div class="derived-group"><div class="derived-group-title">MOVEMENT</div><div class="derived-metrics"><div class="derived-metric"><span>Overland</span><b>${overland}</b></div><div class="derived-metric"><span>Swim</span><b>${swim}</b></div><div class="derived-metric"><span>High Jump</span><b>${highJump}m</b></div><div class="derived-metric"><span>Long Jump</span><b>${longJump}m</b></div></div></div><div class="derived-group derived-range"><div class="derived-group-title">RANGE</div><div class="derived-metrics"><div class="derived-metric"><span>Throwing</span><b>${throwing}m</b></div></div></div>`;
  $('capabilityPower').textContent=String(power);
  state.injuries=Math.max(0,Math.min(9,Math.floor(Number(state.injuries)||0)));
  $('injuryState').textContent=`${state.injuries} / 9`;
@@ -767,9 +773,9 @@ function trainerMoves(){
  return moves;
 }
 function isKnownMove(name){const {learned,written}=knownMoves();return [...learned,...written].some(move=>sameName(move.name,name));}
-// learned: from the sheet. written: the other ones entered by hand, such as weapon Moves; without a Frequency when unknown.
+// learned: from the sheet. written: those of the equipped Weapons and the ones entered by hand; without a Frequency when unknown.
 function knownMoves(){
- const learned=[...trainerMoves().keys()],names=(state.trainerMoves||[]).map(move=>String(move.name||'').trim()).filter(Boolean);
+ const learned=[...trainerMoves().keys()],names=[...weaponMoves().map(({move})=>move.name),...(state.trainerMoves||[]).map(move=>String(move.name||'').trim())].filter(Boolean);
  return {learned,written:names.map(name=>listElement('move',{name})||{name}).filter((move,index,list)=>!learned.includes(move)&&list.findIndex(other=>sameName(other.name,move.name))===index)};
 }
 function rulesText(item){return String(item?.effect||item?.summary||item?.description||'').trim();}
@@ -828,7 +834,7 @@ function moveRulesMarkup(move){
 function itemRulesMarkup(item,variant=null,nested=false){
  const engine=window.PTUItemEngine,move=item.move&&listElement('move',{id:item.move}),section=catalogFor('itemSections').find(entry=>entry.id===item.section),names=engine.variantsOf(item).map(entry=>entry.name+(entry.cost?` ${engine.costText(item,entry)}`:'')),also=item.also,alsoIn=also&&catalogFor('itemSections').find(entry=>entry.id===also.section);
  const weaponMoves=Object.entries(item.weaponMoves||{}).map(([rank,id])=>[`${rank.toUpperCase()} MOVE`,listElement('move',{id})?.name]);
- const lines=[['COST',engine.costText(item,variant)],['MODIFIER',item.modifier],['SLOT',item.twoHanded?'Main Hand and Off-Hand':item.slots?.join(' or ')],['WEAPON',item.weaponType],...weaponMoves,['REAGENTS',item.reagents],[typeof item.variants==='string'?item.variants.toUpperCase():'VARIETY',variant?.name||names.join(', ')],['EFFECT',item.effect],['NOTE',item.note],['SOURCE NOTE',item.dataNote],...(also?[[`ALSO IN ${alsoIn.name.toUpperCase()}`,[also.effect,also.cost&&engine.costText(also),also.note,`p. ${also.sourcePage}`].filter(Boolean).join(' · ')]]:[])];
+ const lines=[['COST',engine.costText(item,variant)],['MODIFIER',item.modifier],['SLOT',item.twoHanded?'Main Hand and Off-Hand':item.slots?.join(' or ')],['WEAPON',item.weaponType&&`${item.weaponType}${item.arcane?' Arcane':''}`],...weaponMoves,['REAGENTS',item.reagents],[typeof item.variants==='string'?item.variants.toUpperCase():'VARIETY',variant?.name||names.join(', ')],['EFFECT',item.effect],['NOTE',item.note],['SOURCE NOTE',item.dataNote],...(also?[[`ALSO IN ${alsoIn.name.toUpperCase()}`,[also.effect,also.cost&&engine.costText(also),also.note,`p. ${also.sourcePage}`].filter(Boolean).join(' · ')]]:[])];
  const entry=(title,text,list=[])=>`<details class="rules-entry"><summary>${esc(title)} <small>section rules</small></summary>${text?`<p class="feature-rules-text">${esc(text)}</p>`:''}${list.length?`<dl>${list.map(row=>rulesLine(row.name,row.text)).join('')}</dl>`:''}</details>`;
  return `<dl>${lines.map(([label,text])=>rulesLine(label,text)).join('')}</dl>${move?`<h4>${esc(move.name)}</h4>${moveRulesMarkup(move)}`:''}${nested?'':(section.effect?entry(section.name,section.effect):'')+(section.details||[]).map(detail=>entry(detail.title,detail.text,detail.items)).join('')}${sourceLine(item)}`;
 }
@@ -1179,6 +1185,36 @@ function createCustomEquipmentId(){
 function getCustomEquipment(id){
  return state.equipmentCards.find(card=>card.id===id)||null;
 }
+// Labels of what a card gives: its own Stat increases, then its book item and Weapon.
+function gearLabels(card){
+ const weapon=card.weapon&&`${card.weapon.type}${card.weapon.arcane?' Arcane':''} Weapon`;
+ return [...card.bonuses.map(bonus=>`+${bonus.value} ${bonus.stat}`),...window.PTUEquipmentEngine.effectLabels(card,gearItem(card)),weapon].filter(Boolean);
+}
+function gearRulesMarkup(card){
+ const item=gearItem(card);if(!item)return '';
+ const name=card.itemVariant?`${item.name} (${card.itemVariant})`:item.name;
+ return `<span class="equipment-card-rules">${sameName(card.name,item.name)?'':`${esc(name)} · `}<button type="button" class="feature-rules-link" data-item-rules="${esc(name)}" aria-label="Read the rules of ${esc(item.name)}">Full rules</button></span>`;
+}
+function editorItem(){return window.PTUItemEngine.findItem(catalogFor('items').filter(item=>item.slots),$('equipmentEditorItem').value);}
+function renderEquipmentEditorVariant(selected=''){
+ const found=editorItem(),item=found?.item,names=item?window.PTUItemEngine.variantsOf(item).map(variant=>variant.name):[];
+ $('equipmentEditorVariantField').hidden=!names.length;
+ $('equipmentEditorVariantLabel').textContent=typeof item?.variants==='string'?item.variants.toUpperCase():'VARIETY';
+ $('equipmentEditorVariant').innerHTML=`<option value="">CHOOSE…</option>${names.map(name=>`<option value="${esc(name)}" ${name===(selected||found?.variant?.name)?'selected':''}>${esc(name)}</option>`).join('')}`;
+}
+function renderEquipmentEditorWeapon(){
+ const {WEAPON_TYPES,weaponRanks}=window.PTUEquipmentEngine,weapon=equipmentEditorWeapon,{skill,ranks}=weaponRanks(weapon);
+ const moveField=rank=>`<label class="equipment-editor-field"><span>${rank.toUpperCase()} MOVE</span><select data-editor-weapon-move="${rank}"><option value="">NONE</option>${catalogFor('moves').filter(move=>move.weaponRank===rank).map(move=>`<option value="${esc(move.id)}" ${weapon.moves[rank]===move.id?'selected':''}>${esc(move.name)}${move.limitation&&move.limitation!=='None'?` · ${esc(move.limitation)}`:''}</option>`).join('')}</select></label>`;
+ $('equipmentEditorWeapon').innerHTML=`<label class="equipment-editor-field"><span>WEAPON TYPE</span><select data-editor-weapon-type><option value="">NOT A WEAPON</option>${WEAPON_TYPES.map(type=>`<option value="${type}" ${weapon?.type===type?'selected':''}>${type}</option>`).join('')}</select></label>${weapon?`<label class="equipment-editor-field"><span>KIND</span><select data-editor-weapon-kind><option value="">Weapon</option><option value="arcane" ${weapon.arcane?'selected':''}>Arcane Weapon</option></select></label>${ranks.map(moveField).join('')}<p>A Simple Weapon grants one Move, at ${ranks[0]} ${skill}, and a Fine Weapon a second one, at ${ranks[1]}.${weapon.arcane?' Wielding it requires the Feature Arcane Training (GoT p. 44).':''}</p>`:''}`;
+}
+// Starts the card from the item: whatever the player already wrote is kept.
+function fillEquipmentEditor(){
+ const item=editorItem()?.item;renderEquipmentEditorVariant();if(!item)return;
+ if(!$('equipmentEditorName').value.trim())$('equipmentEditorName').value=item.name;
+ const category=$('equipmentEditorCategory'),open=item.slots.map(label=>EQUIPMENT_SLOTS.find(slot=>slot.label===label).id).filter(id=>getEquipmentSlotIds().includes(id));
+ if(!category.value&&open.length)category.value=open[0];
+ if(item.weaponType&&!equipmentEditorWeapon){equipmentEditorWeapon={type:item.weaponType,arcane:!!item.arcane,moves:{...item.weaponMoves}};renderEquipmentEditorWeapon();}
+}
 function renderEquipmentEditorBonuses(){
  const container=$('equipmentEditorBonuses');
  const addButton=document.querySelector('[data-add-editor-bonus]');
@@ -1211,6 +1247,9 @@ function openEquipmentEditor(cardId=null){
  }
  equipmentEditorCardId=card?.id||null;
  equipmentEditorBonuses=card?card.bonuses.map(bonus=>({...bonus})):[];
+ equipmentEditorWeapon=card?.weapon?structuredClone(card.weapon):null;
+ if(!$('gearNames').options.length)$('gearNames').innerHTML=catalogFor('items').filter(item=>item.slots).map(item=>`<option value="${esc(item.name)}"></option>`).join('');
+ $('equipmentEditorItem').value=gearItem(card)?.name||'';renderEquipmentEditorVariant(card?.itemVariant);renderEquipmentEditorWeapon();
  $('equipmentCardDialogTitle').textContent=card?'Edit Equipment':'Create Equipment';
  $('equipmentEditorName').value=card?.name||'';
  $('equipmentEditorDescription').value=card?.description||'';
@@ -1244,6 +1283,14 @@ equipmentCardDialog.addEventListener('click',event=>{
 });
 equipmentCardDialog.addEventListener('change',event=>{
  const field=event.target;
+ if(field.id==='equipmentEditorItem'){fillEquipmentEditor();return;}
+ if(field.dataset.editorWeaponMove!==undefined){equipmentEditorWeapon.moves[field.dataset.editorWeaponMove]=field.value;return;}
+ if(field.dataset.editorWeaponType!==undefined||field.dataset.editorWeaponKind!==undefined){
+  // The Moves of the other kind of Weapon are not the same.
+  if(field.dataset.editorWeaponKind!==undefined)equipmentEditorWeapon={...equipmentEditorWeapon,arcane:field.value==='arcane',moves:{}};
+  else equipmentEditorWeapon=field.value?{arcane:false,moves:{},...equipmentEditorWeapon,type:field.value}:null;
+  renderEquipmentEditorWeapon();return;
+ }
  if(field.dataset.equipmentEditorStat!==undefined){
   const index=Number(field.dataset.equipmentEditorStat),bonus=equipmentEditorBonuses[index];
   if(!bonus)return;
@@ -1268,33 +1315,34 @@ $('equipmentCardForm').addEventListener('submit',event=>{
  const error=$('equipmentEditorError');
  if(!name){error.textContent='Enter a name for this equipment.';error.hidden=false;$('equipmentEditorName').focus();return;}
  if(!getEquipmentSlotIds().includes(categoryId)){error.textContent='Choose a category that still has a visible socket.';error.hidden=false;$('equipmentEditorCategory').focus();return;}
+ const found=editorItem(),variant=$('equipmentEditorVariant');
+ if($('equipmentEditorItem').value.trim()&&!found){error.textContent='This item is not in the books. Leave the field empty for your own design.';error.hidden=false;$('equipmentEditorItem').focus();return;}
+ if(found?.item.equipped?.statBonus&&!variant.value){error.textContent=`Choose the Stat of the ${found.item.name}.`;error.hidden=false;variant.focus();return;}
  const current=equipmentEditorCardId?getCustomEquipment(equipmentEditorCardId):null;
  const equippedSlot=current&&getEquipmentSlotIds().find(id=>state.equipmentLoadout[id]===current.id);
  if(equippedSlot&&categoryId!==current.categoryId){error.textContent='Unequip this card before changing its category.';error.hidden=false;return;}
  const id=current?.id||createCustomEquipmentId();
  const normalized=window.PTUEquipmentEngine.normalizeCards([{
-  id,name,description,categoryId,bonuses:equipmentEditorBonuses
+  id,name,description,categoryId,bonuses:equipmentEditorBonuses,itemId:found?.item.id,itemVariant:found?variant.value:'',weapon:equipmentEditorWeapon
  }],getEquipmentSlotIds(),getEquipmentSlotIds()[0])[0];
  if(current)state.equipmentCards[state.equipmentCards.indexOf(current)]=normalized;
  else state.equipmentCards.push(normalized);
- renderEquipment();renderStats();renderDerived();save();
+ if(equippedSlot)state.equipmentLoadout=window.PTUEquipmentEngine.equip(state.equipmentLoadout,equippedSlot,id,twoHandedIds());
+ refreshEquipmentEffects();
  equipmentCardDialog.close();
  requestAnimationFrame(()=>document.querySelector(`[data-edit-custom-equipment="${id}"]`)?.focus());
 });
+function twoHandedIds(){return new Set(state.equipmentCards.filter(card=>window.PTUEquipmentEngine.isTwoHanded(card,gearItem(card))).map(card=>card.id));}
 function refreshEquipmentEffects(){
  renderEquipment();
- renderStats();
- renderDerived();
+ refreshPrerequisiteViews();
  save();
 }
 function equipCustomEquipment(cardId,slotId){
  const card=getCustomEquipment(cardId);
  const slot=getEquipmentCards().find(item=>item.id===slotId);
  if(!card||!card.name.trim()||!slot||card.categoryId!==slotId)return false;
- Object.keys(state.equipmentLoadout).forEach(id=>{
-  if(state.equipmentLoadout[id]===cardId)state.equipmentLoadout[id]=null;
- });
- state.equipmentLoadout[slotId]=cardId;
+ state.equipmentLoadout=window.PTUEquipmentEngine.equip(state.equipmentLoadout,slotId,cardId,twoHandedIds());
  setSelectedEquipmentSlot(slotId);
  refreshEquipmentEffects();
  return true;
@@ -1321,8 +1369,8 @@ function renderCustomEquipmentCard(card,categories){
  const category=categories.find(slot=>slot.id===card.categoryId);
  const equippedSlot=categories.find(slot=>state.equipmentLoadout[slot.id]===card.id);
  const canEquip=!!card.name.trim();
- const bonusContent=card.bonuses.length
-  ?`<div class="custom-equipment-bonuses">${card.bonuses.map(bonus=>`<span>+${bonus.value} ${esc(bonus.stat)}</span>`).join('')}</div>`
+ const labels=gearLabels(card),bonusContent=labels.length
+  ?`<div class="custom-equipment-bonuses">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</div>`
   :'<span class="custom-equipment-no-bonuses">NO STAT INCREASES</span>';
  return `<article class="custom-equipment-card${equippedSlot?' is-equipped':''}" data-custom-equipment-card="${card.id}" data-drag-custom-equipment="${card.id}" draggable="${canEquip}" tabindex="${canEquip?'0':'-1'}" aria-label="Drag ${esc(card.name||'equipment')} onto its ${esc(category?.label||'equipment')} socket">
   <header class="custom-equipment-card-head">
@@ -1331,6 +1379,7 @@ function renderCustomEquipmentCard(card,categories){
    <button class="inventory-remove" type="button" data-remove-custom-equipment="${card.id}" aria-label="Delete ${esc(card.name||'equipment')}">×</button>
   </header>
   ${card.description?`<p class="custom-equipment-description">${esc(card.description)}</p>`:''}
+  ${gearRulesMarkup(card)}
   <footer class="custom-equipment-card-foot">
    ${bonusContent}
    <span class="custom-equipment-location${equippedSlot?' is-equipped':''}">${equippedSlot?`EQUIPPED · ${esc(equippedSlot.label.toUpperCase())}`:'IN INVENTORY'}</span>
@@ -1343,14 +1392,17 @@ function renderEquipmentCard(card){
  const heading=equipmentLayoutEditing
   ?`<label class="equipment-card-title"><span class="visually-hidden">Equipment card label</span><input type="text" value="${esc(card.label)}" maxlength="40" data-equipment-card-label="${card.id}" aria-label="Equipment card label"></label><button type="button" class="equipment-card-drag-handle" data-drag-equipment-card="${card.id}" aria-label="Move ${esc(card.label)} card; use arrow keys to position">⠿</button><button type="button" class="equipment-card-remove" data-remove-equipment-card="${card.id}" aria-label="Remove ${esc(card.label)} card">×</button>`
   :`<span>[${esc(card.label.toUpperCase())}]</span>`;
+ const labels=card.equippedGear?gearLabels(card.equippedGear):[],ignored=card.equippedGear&&equipmentEffects().ignored.includes(card.equippedGear.id);
+ const otherHand={mainHand:'offHand',offHand:'mainHand'}[card.id],held=otherHand&&getCustomEquipment(state.equipmentLoadout[otherHand]),bothHands=held&&twoHandedIds().has(held.id);
  const equippedGearMarkup=card.equippedGear?`<div class="equipment-equipped-gear">
   <strong>${esc(card.equippedGear.name)}</strong>
   ${card.equippedGear.description?`<p>${esc(card.equippedGear.description)}</p>`:''}
-  ${card.equippedGear.bonuses.length?`<div class="equipment-equipped-bonuses">${card.equippedGear.bonuses.map(bonus=>`<span>+${bonus.value} ${esc(bonus.stat)}</span>`).join('')}</div>`:''}
+  ${labels.length?`<div class="equipment-equipped-bonuses">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</div>`:''}
+  ${ignored?`<p>Only one ${esc(gearItem(card.equippedGear).equipped.unique)} applies.</p>`:''}
   <button type="button" class="equipment-unequip" data-unequip-equipment="${card.id}" aria-label="Unequip ${esc(card.equippedGear.name)} from ${esc(card.label)}" title="Unequip equipment">×</button>
  </div>`:`<div class="equipment-drop-hint" role="status" aria-label="Empty ${esc(card.label)} socket. Drag and drop equipment here." tabindex="-1">
-  <strong>EMPTY SOCKET</strong>
-  <span>Drag and drop gear here</span>
+  <strong>${bothHands?'BOTH HANDS':'EMPTY SOCKET'}</strong>
+  <span>${bothHands?`Used by ${esc(held.name)}`:'Drag and drop gear here'}</span>
  </div>`;
  return `<article class="${classes}" data-equipment-card="${card.id}" data-equipment-drop-slot="${card.id}" style="--slot-accent:${card.accent};--card-x:${card.cardPosition.x}%;--card-y:${card.cardPosition.y}%">
   <div class="equipment-slot-label">${heading}</div>
@@ -1406,7 +1458,20 @@ function renderEquipment(){
  renderInventory();
  updateEquipmentSummary();
 }
-// Moves learned from Features and Edges first, then the ones entered by hand, which the catalogue completes when it knows them.
+// Moves granted by the equipped Weapons at the current Ranks, with the figures the Weapon gives them (Core p. 287).
+function weaponMoves(){
+ const engine=window.PTUEquipmentEngine;
+ return equippedGear().filter(({card})=>card.weapon).flatMap(({card,slotId})=>engine.weaponMoveIds(card.weapon,slotId,rank).map(({id,rank:needed})=>({card,slotId,needed,move:listElement('move',{id})})).filter(entry=>entry.move).map(entry=>({...entry,attack:{...entry.move,...engine.weaponAttack(entry.move,card.weapon,slotId)}})));
+}
+function weaponCards(button){
+ const engine=window.PTUEquipmentEngine,moves=weaponMoves();
+ return equippedGear().filter(({card})=>card.weapon).flatMap(({card,slotId})=>{
+  const {weapon,name}=card,offHand=slotId==='offHand'&&!engine.isTwoHanded(card),note=offHand?' · Off-Hand: −2 to Accuracy Rolls':'';
+  const struggle={type:weapon.arcane?'':'Normal',damageClass:weapon.arcane?'Special':'Physical',...engine.struggleAttack(rank(engine.weaponRanks(weapon).skill),weapon,slotId)};
+  return [['<strong>Struggle Attack</strong>',struggle,name],...moves.filter(entry=>entry.card===card).map(({move,attack,needed})=>[`<strong>${button(move)}</strong>`,weapon.arcane?{...attack,type:''}:attack,`${name} · ${needed}`])].map(([title,attack,source])=>`<article class="trainer-move-card is-learned">${title}<p>${esc(moveLine(attack))}</p><small>${esc(source+note)}</small></article>`);
+ });
+}
+// Moves learned from Features and Edges first, then the attacks of the equipped Weapons, then the ones entered by hand, which the catalogue completes when it knows them.
 function renderTrainerMoves(){
  const button=move=>`<button type="button" class="feature-rules-link" data-move-rules="${esc(move.id)}" aria-label="Read the rules of ${esc(move.name)}">${esc(move.name)}</button>`;
  const learned=[...trainerMoves()].map(([move,sources])=>`<article class="trainer-move-card is-learned"><strong>${button(move)}</strong><p>${esc(moveLine(move))}</p><small>${esc(sources.join(', '))}</small></article>`);
@@ -1415,7 +1480,7 @@ function renderTrainerMoves(){
   ${known?`<p>${esc(moveLine(known))} · <button type="button" class="feature-rules-link" data-move-rules="${esc(known.id)}" aria-label="Read the rules of ${esc(known.name)}">Full rules</button></p>`:''}
   <label class="trainer-move-details"><span class="visually-hidden">Move details</span><textarea rows="2" placeholder="Type, action, range, effect…" data-trainer-move-details="${index}" aria-label="Move details">${esc(move.details)}</textarea></label>
  </article>`;});
- $('trainerMoveList').innerHTML=[...learned,...written].join('')||'<p class="equipment-empty-state">Moves learned from Features and Edges appear here. Add the other ones, such as weapon Moves, to keep them at hand.</p>';
+ $('trainerMoveList').innerHTML=[...learned,...weaponCards(button),...written].join('')||'<p class="equipment-empty-state">Moves learned from Features and Edges appear here, with the attacks of your equipped Weapons. Add any other one to keep it at hand.</p>';
  if(!$('moveNames').options.length)$('moveNames').innerHTML=catalogFor('moves').map(move=>`<option value="${esc(move.name)}"></option>`).join('');
  const {learned:own,written:other}=knownMoves();$('knownMoveNames').innerHTML=[...own,...other].map(move=>`<option value="${esc(move.name)}"></option>`).join('');
 }

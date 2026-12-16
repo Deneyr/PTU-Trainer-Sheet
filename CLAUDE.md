@@ -38,7 +38,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
 | `skill-creation-engine.js` | `PTUSkillCreationEngine`: level 1 Background allocation |
-| `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses |
+| `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses, applies the effects of linked items, and gives the attacks of Weapons |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement and Throwing Range. Edges declare `capabilityBonuses` / `capabilitySkillSubstitute` in the catalogue |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
@@ -67,7 +67,8 @@ Values that must not be confused:
 - **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features (agreed with the user for Martial Achievements).
 - **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition. A source with a `scope` is made in one entry of a `[Branch]` Class (Researcher's Field Feature).
 - **Abilities and Moves of the Trainer** are derived by `trainerAbilities()` and `trainerMoves()`, never stored: the options chosen in a `choice` with `of: ability` or `of: move`, the `ability` of a chosen option (Embrace, Oath), and the `ability` and `move` links in `grants`. `state.trainerMoves` only holds what is entered by hand, such as weapon Moves. `elementsOf(kind, item)` also returns the ones meant for a Pokémon (`pokemon`) or for a time (`temporary`), which only appear in the rules.
-- **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate, and not linked to items yet.
+- **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate.
+- **Gear cards** are the player's own design: name, description, socket and Stat bonuses. `itemId`, `itemVariant` and `weapon` (`{type, arcane, moves}`) are optional, and a name alone never links a card. `equipmentEffects()` sums the `equipped` effects of the linked items worn, and `weaponMoves()` derives the Moves of equipped Weapons.
 - **Free Training Feature:** derived by `freeTrainingEntry()`, never stored. It is the first Training Feature whose prerequisites are unmet, or else the first one.
 - **Repeatable elements** (`repeatable: true`, such as Skill Stunt or Tutoring) have one entry each time they are taken, and each uses a slot.
 - **Recipes** are granted Features of category `Recipe`, given "if qualified" by the Feature that opens them. They are listed under the Class tree, not on the profile.
@@ -106,7 +107,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: every Class, Feature, Edge, Ability, Move and item of both books is in full text (`effect`). Next, apply the effects of equipped gear, then add Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: every Class, Feature, Edge, Ability, Move and item of both books is in full text (`effect`). Equipped gear applies its permanent effects. Next, add Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 
@@ -177,4 +178,4 @@ Rules that wait for an unfinished part of the sheet (Abilities, Moves, Pokémon,
 - Virtuoso only affects Capabilities.
 - Not enforced: milestone Stat points restricted to Attack / Special Attack, and the level 2 / 6 / 12 bonus Edge restrictions.
 - After level 1, the per-Stat cap (5 + points gained since) is the app's own rule, not the book's.
-- Weight Class and equipment effects other than Stat bonuses aren't modelled.
+- Weight Class isn't modelled. Equipment effects that depend on the situation are only shown (`PENDING.md`).

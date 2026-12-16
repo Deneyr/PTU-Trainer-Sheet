@@ -41,6 +41,7 @@ items:
     name: Light Armor
     cost: 8000
     slots: [Body]
+    equipped: {damageReduction: 5}
     effect: Grants 5 Damage Reduction
     sourcePage: "293"
 
@@ -48,6 +49,7 @@ items:
     name: Heavy Armor
     cost: 12000
     slots: [Body]
+    equipped: {damageReduction: 10}
     effect: Heavy Armor grants +10 Damage Reduction. Heavy Armor causes the wearer’s Speed’s Default Combat Stage to be -1.
     sourcePage: "293"
 
@@ -110,6 +112,7 @@ items:
     name: Sunglasses
     cost: 2000
     slots: [Head]
+    equipped: {skillBonus: {skills: [Charm, Guile, Intimidate], bonus: 1, maxTotal: 3}}
     effect: +1 to Charm, Guile, and Intimidate Checks, to a maximum total modifier of +3.
     sourcePage: "293"
 
@@ -126,6 +129,7 @@ items:
     name: Running Shoes
     cost: 2000
     slots: [Feet]
+    equipped: {capabilityBonuses: {overland: 1}, skillBonus: {skills: [Athletics], bonus: 2, maxTotal: 3}}
     effect: >-
       Running Shoes grant a +2 bonus to Athletics Checks, to a maximum total modifier of +3, and increase your Overland
       Speed by +1.
@@ -221,6 +225,7 @@ items:
     name: Light Shield
     cost: 3000
     slots: [Off-Hand]
+    equipped: {evasionBonus: 2}
     effect: >-
       A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Light Shields grant +2 Evasion. They may
       be readied as a Standard Action to instead grant +4 Evasion and 10 Damage Reduction until the end of your next turn,
@@ -232,6 +237,7 @@ items:
     name: Heavy Shield
     cost: 4500
     slots: [Off-Hand]
+    equipped: {evasionBonus: 2}
     effect: >-
       A Shield is an Off-Hand defensive item held in one hand or braced to an arm. Heavy Shields grant +2 Evasion and may be
       readied as a Standard Action to grant +6 Evasion and 15 Damage Reduction until the end of your next turn, but also
@@ -258,6 +264,7 @@ items:
     cost: 6000
     slots: [Accessory, Head, Main Hand, Off-Hand]
     variants: Stat
+    equipped: {statBonus: 5, unique: Focus}
     effect: >-
       A Focus grants +5 Bonus to a Stat, chosen when crafted. This Bonus is applied AFTER Combat Stages. Focuses are often
       Accessory-Slot Items, but may be crafted as Head-Slot, Hand or Off-Hand Slot Items as well; a Trainer may only benefit

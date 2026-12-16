@@ -136,7 +136,7 @@ test('selection highlights one matching card, connector, and node independently 
  assert.match(app,/link\.classList\.toggle\('is-selected',link\.dataset\.equipmentLink===selectedEquipmentSlotId\)/);
  assert.match(app,/document\.addEventListener\('click',event=>[\s\S]*if\(selectedEquipmentSlotId!==null\)setSelectedEquipmentSlot\(null\)/);
  assert.match(app,/aria-pressed="\$\{card\.id===selectedEquipmentSlotId\}"/);
- assert.match(app,/state\.equipmentLoadout\[slotId\]=cardId;\s*setSelectedEquipmentSlot\(slotId\)/);
+ assert.match(app,/PTUEquipmentEngine\.equip\(state\.equipmentLoadout,slotId,cardId,twoHandedIds\(\)\);\s*setSelectedEquipmentSlot\(slotId\)/);
  assert.match(css,/\.equipment-slot-card\.is-selected\{--slot-color:#83e8df/);
  assert.match(css,/\.equipment-socket\.is-selected\{background:#83e8df/);
  assert.match(css,/\.equipment-connector\.is-selected \.equipment-connector-line/);

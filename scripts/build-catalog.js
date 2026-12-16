@@ -60,7 +60,7 @@ const FIELDS = {
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
     id: 'string!', name: 'string!', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
-    weaponType: 'string', weaponMoves: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
+    weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
     note: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
   }
 };
@@ -285,11 +285,22 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
       const where = `${file} › ${record.id}`, { category, slots = [], weaponType, weaponMoves = {}, variants = [], aliases = [], also, twoHanded } = record;
       const checks = [[ITEM_CATEGORIES.includes(category), 'category'], [slots.every(slot => SLOTS.includes(slot)), 'slots'], [!twoHanded || slots.join() === 'Main Hand', 'twoHanded'],
         [weaponType === undefined || WEAPON_TYPES.includes(weaponType), 'weaponType'], [Object.keys(weaponMoves).every(rank => weaponType && RANKS.includes(rank)), 'weaponMoves'],
-        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
+        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
         [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote].some(value => value !== undefined), 'effect']];
       for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
       for (const move of [...Object.values(weaponMoves), ...(record.move === undefined ? [] : [record.move])]) { const problem = knownMove(move); if (problem) report(where, problem); }
     }
+  }
+  // What the sheet applies while a Trainer wears the item. The other effects stay in its text.
+  function equippedIsValid({ equipped, slots, variants }) {
+    if (equipped === undefined) return true;
+    const whole = value => value === undefined || Number.isInteger(value);
+    const valid = ({ statBonus, unique, evasionBonus, damageReduction, capabilityBonuses = {}, skillBonus, ...unknown }) => !Object.keys(unknown).length
+      && [statBonus, evasionBonus, damageReduction].every(whole) && (statBonus === undefined || variants === 'Stat') && [undefined, 'string'].includes(unique && typeof unique)
+      && Object.entries(capabilityBonuses).every(([name, value]) => CAPABILITIES.includes(name) && Number.isInteger(value))
+      && (!skillBonus || (Object.keys(skillBonus).sort().join() === 'bonus,maxTotal,skills' && skillBonus.skills.every(skill => SKILLS.includes(skill)) && whole(skillBonus.bonus) && whole(skillBonus.maxTotal)));
+    const { byVariant = {}, ...always } = equipped;
+    return Boolean(slots?.length) && valid(always) && Object.entries(byVariant).every(([name, effects]) => Array.isArray(variants) && variants.some(variant => (variant.name ?? variant) === name) && valid(effects));
   }
   function checkDetails(details, where) {
     const text = value => value === undefined || typeof value === 'string';

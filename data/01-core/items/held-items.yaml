@@ -201,6 +201,7 @@ items:
   - id: razor-claw
     name: Razor Claw
     cost: 3000
+    slots: [Accessory]
     held: true
     effect: The holder’s damaging attacks have their Critical Hit Range extended by +1.
     also:
@@ -208,7 +209,7 @@ items:
       effect: Evolves Sneasel
       cost: 3000
       sourcePage: "298"
-    dataNote: The book doesn’t print the slot it takes when used by a Trainer.
+    dataNote: The book doesn’t print its slot. Most Held Items are Accessory Slot Items for Trainers (Core p. 286).
     sourcePage: "297"
 
   - id: razor-fang
@@ -243,12 +244,13 @@ items:
   - id: shock-collar
     name: Shock Collar
     cost: 3500
+    slots: [Accessory]
     held: true
     effect: >-
       Comes with a remote activator, which when pressed, causes the Pokémon or Trainer wearing the shock collar to lose Hit
       Points equal to 1/6th of their Max Hit Points. This may be used to activate the “Press” Feature. Collars that work on
       Ground Type Pokémon are available for an additional $500.
-    dataNote: The book doesn’t print the slot it takes when used by a Trainer.
+    dataNote: The book doesn’t print its slot. Most Held Items are Accessory Slot Items for Trainers (Core p. 286).
     sourcePage: "297"
 
   - id: stat-booster
@@ -257,6 +259,7 @@ items:
     slots: [Accessory]
     held: true
     variants: [Attack, Defense, Special Attack, Special Defense, Speed, Evasion, Accuracy]
+    equipped: {byVariant: {Evasion: {evasionBonus: 1}}}
     effect: >-
       These items have a chosen Stat, either Attack, Defense, Special Attack, Special Defense, Speed, Evasion, or Accuracy.
       These items cause the default Stage of their linked Stat to be +1 Combat Stage instead of 0, or simply +1 for Accuracy

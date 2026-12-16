@@ -151,6 +151,7 @@ items:
     twoHanded: true
     weaponType: Large Melee
     reagents: Fine Staff Weapon + Fire Plate + 3x Fire Gem
+    arcane: true
     effect: Large Arcane Weapon, grants Flame Burst and the Fox Fire Ability.
     sourcePage: "41"
 
@@ -171,6 +172,7 @@ items:
     group: Example Alchemized Items
     slots: [Body]
     reagents: Light Armor + Really Freaking Good Altaria Cloud Fluff + 3x Chesto Berry
+    equipped: {damageReduction: 5}
     effect: Light Armor, grants the Cloud Nine Ability, +2 to Save Checks vs Sleep.
     sourcePage: "41"
 
@@ -259,6 +261,7 @@ items:
     group: Legendary Alchemy Items
     slots: [Off-Hand]
     reagents: Heavy Shield + Regice Core + 3x Occa Berry
+    equipped: {evasionBonus: 2}
     effect: >-
       Heavy Shield, user has immunity to Burn and to Fire Type attacks, allies within 2 meters resist Fire one step further.
     sourcePage: "43"

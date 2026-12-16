@@ -57,7 +57,8 @@ trunk.yaml                  Official rules versions, oldest first
   `cost` is the printed price, left out when there is none. `slots` are the Equipment slots a Trainer can use for it, and `twoHanded: true` takes both hands. `held: true` marks a Held Item.
   `variants` lists its kinds, such as `[Red, Orange]` or `{name: Old Rod, cost: 1000}`, or is `Type`, `Stat`, `Contest Stat` or `Species`. `aliases` are other printed names.
   `note: treat` shows a footnote written once in the `notes` of the section. `also` holds what another section prints about the same item.
-  A weapon has a `weaponType` and its `weaponMoves` by Combat Rank. A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
+  A weapon has a `weaponType` and its `weaponMoves` by Combat Rank; `arcane: true` marks an Arcane Weapon.
+   `equipped` holds what the sheet applies while a Trainer wears the item: `evasionBonus`, `damageReduction`, `capabilityBonuses`, `skillBonus: {skills, bonus, maxTotal}`, `statBonus` (the Stat is the variant), `unique` (only one item with this name applies) and `byVariant: {name: effects}`. Only put permanent effects there: one that depends on the situation stays in the text. A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.

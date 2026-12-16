@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.150</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.151</span>
     </div>
   </header>
   <main class="shell">
@@ -196,7 +196,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.150</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.151</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -205,11 +205,17 @@
         <button class="equipment-card-form-close" type="button" data-close-equipment-editor aria-label="Close equipment editor">×</button>
       </header>
       <label class="equipment-editor-field"><span>NAME</span><input id="equipmentEditorName" type="text" maxlength="60" required autocomplete="off" placeholder="e.g. Reinforced Field Coat"></label>
+      <label class="equipment-editor-field"><span>BOOK ITEM · OPTIONAL</span><input id="equipmentEditorItem" type="text" list="gearNames" autocomplete="off" placeholder="Leave empty for your own design"><small>Adds the effects of an item of the books to this card. Its name, description and Stat increases stay yours.</small></label><datalist id="gearNames"></datalist>
+      <label class="equipment-editor-field" id="equipmentEditorVariantField" hidden><span id="equipmentEditorVariantLabel"></span><select id="equipmentEditorVariant"></select></label>
       <label class="equipment-editor-field"><span>DESCRIPTION</span><textarea id="equipmentEditorDescription" rows="3" maxlength="500" placeholder="Describe this equipment…"></textarea></label>
       <label class="equipment-editor-field"><span>SOCKET CATEGORY</span><select id="equipmentEditorCategory" required></select><small id="equipmentEditorCategoryNote"></small></label>
       <section class="equipment-editor-bonus-section" aria-labelledby="equipmentEditorBonusTitle">
         <div class="equipment-editor-bonus-head"><div><span class="eyebrow">COMBAT PROFILE</span><h3 id="equipmentEditorBonusTitle">Stat Increases</h3></div><button class="equipment-editor-add-bonus" type="button" data-add-editor-bonus>＋ ADD STAT</button></div>
         <div id="equipmentEditorBonuses"></div>
+      </section>
+      <section class="equipment-editor-bonus-section" aria-labelledby="equipmentEditorWeaponTitle">
+        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">ATTACKS</span><h3 id="equipmentEditorWeaponTitle">Weapon</h3></div></div>
+        <div class="equipment-editor-weapon" id="equipmentEditorWeapon"></div>
       </section>
       <p class="equipment-editor-error" id="equipmentEditorError" role="alert" hidden></p>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-equipment-editor>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE EQUIPMENT</button></footer>

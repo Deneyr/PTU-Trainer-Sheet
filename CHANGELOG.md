@@ -1,3 +1,10 @@
+## v0.4.151
+- A gear card can be linked to an item of the books. While equipped, it applies the permanent effects of that item: Evasion of Shields, Damage Reduction of armor, Speed and Skill bonuses of clothes and shoes up to their maximum, Evasion of a Stat Booster, and the +5 of a Focus or Rainbow Gem, one at a time (Core pp. 293–297).
+- Cards of your own design work as before. The link is optional, and the name, description and Stat increases stay yours.
+- A gear card can be a Weapon, Arcane or not, with the Moves you choose. Trainer Moves then lists its Struggle Attack and its Moves at the current Ranks, with the figures of the Weapon (Core pp. 240, 287; GoT p. 44).
+- A two-handed item takes both hands.
+- Razor Claw and Shock Collar are Accessory Slot Items for Trainers (Core p. 286).
+
 ## v0.4.150
 - Added the 411 items of the Core book (Core pp. 271–302, and those made by Classes pp. 132–149), and the 18 Alchemized Items of Game of Throhs (pp. 41–43), with the rules of each section.
 - The Inventory Bag offers the names of the items as you type. A known item shows its price, goes to its category, and opens its full rules.

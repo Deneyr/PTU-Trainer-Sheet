@@ -13,6 +13,25 @@
   const MAX_NAME_LENGTH = 60;
   const MAX_DESCRIPTION_LENGTH = 500;
   const MAX_BONUS = 100;
+  const ID = /^[a-z0-9-]{1,80}$/;
+  // Changes a Weapon makes to the attacks used with it (Core p. 287).
+  const WEAPONS = Object.freeze({
+    'Small Melee': { ac: 0, damageBase: 1, range: 'Melee' },
+    'Large Melee': { ac: 1, damageBase: 2, range: 'Melee', twoHanded: true },
+    'Short Range': { ac: 0, damageBase: 0, range: '4 meters' },
+    'Long Range': { ac: 1, damageBase: 1, range: '12 meters, not within 4', twoHanded: true }
+  });
+
+  // Skill and Ranks that open the two Moves of a Weapon (Core p. 287, GoT p. 44).
+  function weaponRanks(weapon) {
+    return weapon?.arcane ? { skill: 'Occult Education', ranks: ['Novice', 'Expert'] } : { skill: 'Combat', ranks: ['Adept', 'Master'] };
+  }
+  function normalizeWeapon(value) {
+    if (!value || typeof value !== 'object' || !Object.hasOwn(WEAPONS, value.type)) return null;
+    const weapon = { type: value.type, arcane: value.arcane === true, moves: {} };
+    weaponRanks(weapon).ranks.forEach(rank => { const id = value.moves?.[rank]; if (typeof id === 'string' && ID.test(id)) weapon.moves[rank] = id; });
+    return weapon;
+  }
 
   function normalizeCards(value, categoryIds = [], fallbackCategoryId = null, legacyCategories = {}) {
     if (!Array.isArray(value)) return [];
@@ -51,7 +70,11 @@
         name: String(card.name || '').trim().slice(0, MAX_NAME_LENGTH),
         description: String(card.description || '').trim().slice(0, MAX_DESCRIPTION_LENGTH),
         categoryId,
-        bonuses
+        bonuses,
+        // Both are optional: a card without them is gear of the player's own design.
+        itemId: typeof card.itemId === 'string' && ID.test(card.itemId) ? card.itemId : '',
+        itemVariant: typeof card.itemVariant === 'string' ? card.itemVariant.slice(0, MAX_NAME_LENGTH) : '',
+        weapon: normalizeWeapon(card.weapon)
       };
     });
   }
@@ -84,9 +107,90 @@
     return totals;
   }
 
+  function isTwoHanded(card, item) {
+    return Boolean(WEAPONS[card?.weapon?.type]?.twoHanded || item?.twoHanded);
+  }
+  // Puts a card in its slot, and empties the other hand when either one needs both (Core p. 287).
+  function equip(loadout, slotId, cardId, twoHandedIds) {
+    const result = Object.fromEntries(Object.entries(loadout).map(([id, current]) => [id, current === cardId ? null : current]));
+    result[slotId] = cardId;
+    const other = { mainHand: 'offHand', offHand: 'mainHand' }[slotId];
+    if (other && result[other] && [cardId, result[other]].some(id => twoHandedIds.has(id))) result[other] = null;
+    return result;
+  }
+
+  // Effects that the linked item of a card has while worn, for the variant chosen on the card.
+  function itemEffects(card, item) {
+    const { byVariant = {}, statBonus, ...always } = item?.equipped || {}, effects = { ...always, ...byVariant[card.itemVariant] };
+    return { ...effects, ...(statBonus && STAT_NAMES.includes(card.itemVariant) && { stat: { stat: card.itemVariant, value: statBonus } }) };
+  }
+  // equipped: [{card, item}], in the order of the slots. Of the items sharing a `unique` name, such as the Focus
+  // (Core p. 295), only the first one applies; the cards of the others are listed in `ignored`.
+  function equipmentEffects(equipped) {
+    const total = { stats: Object.fromEntries(STAT_NAMES.map(stat => [stat, 0])), evasion: 0, damageReduction: 0, capabilityBonuses: {}, skillBonuses: [], ignored: [] }, seen = new Set();
+    equipped.forEach(({ card, item }) => {
+      const { unique, stat, evasionBonus = 0, damageReduction = 0, capabilityBonuses = {}, skillBonus } = itemEffects(card, item);
+      if (unique && seen.has(unique)) { total.ignored.push(card.id); return; }
+      if (unique) seen.add(unique);
+      if (stat) total.stats[stat.stat] += stat.value;
+      total.evasion += evasionBonus;
+      total.damageReduction += damageReduction;
+      Object.entries(capabilityBonuses).forEach(([name, value]) => { total.capabilityBonuses[name] = (total.capabilityBonuses[name] || 0) + value; });
+      if (skillBonus) total.skillBonuses.push(skillBonus);
+    });
+    return total;
+  }
+  // "+2 to Athletics Checks, to a maximum total modifier of +3": the item never lowers a modifier that is already higher.
+  function addSkillBonuses(current, skillBonuses) {
+    const result = { ...current };
+    skillBonuses.forEach(({ skills, bonus, maxTotal }) => skills.forEach(skill => {
+      const own = result[skill] || 0, total = Math.max(own, Math.min(own + bonus, maxTotal));
+      if (total) result[skill] = total;
+    }));
+    return result;
+  }
+  function effectLabels(card, item) {
+    const { stat, evasionBonus, damageReduction, capabilityBonuses = {}, skillBonus } = itemEffects(card, item), signed = value => `${value > 0 ? '+' : '−'}${Math.abs(value)}`;
+    return [
+      stat && `${signed(stat.value)} ${stat.stat}`, evasionBonus && `${signed(evasionBonus)} Evasion`, damageReduction && `${damageReduction} Damage Reduction`,
+      ...Object.entries(capabilityBonuses).map(([name, value]) => `${signed(value)} ${name.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase())}`),
+      skillBonus && `${signed(skillBonus.bonus)} ${skillBonus.skills.join(', ')}`
+    ].filter(Boolean);
+  }
+
+  // AC, Damage Base and Range of an attack used with a Weapon. Worn on the feet, it has 1 more AC (Core p. 287).
+  function weaponAttack({ ac, damageBase, range = 'WR' }, weapon, slotId) {
+    const change = WEAPONS[weapon.type];
+    return {
+      ac: typeof ac === 'number' ? ac + change.ac + (slotId === 'feet' ? 1 : 0) : ac,
+      damageBase: typeof damageBase === 'number' ? damageBase + change.damageBase : damageBase,
+      range: range.replace(/\bWR\b/g, change.range)
+    };
+  }
+  // Struggle Attack (Core p. 240), with the Rank that its Weapon uses.
+  function struggleAttack(rank, weapon, slotId) {
+    return weaponAttack(rank >= 5 ? { ac: 3, damageBase: 5 } : { ac: 4, damageBase: 4 }, weapon, slotId);
+  }
+  // Moves a Weapon grants at these effective Ranks, 1 to 6: {Skill: rank}. In the Off-Hand slot, a one-handed Weapon
+  // doesn't grant its second one (Core p. 287).
+  function weaponMoveIds(weapon, slotId, ranksOf) {
+    const { skill, ranks } = weaponRanks(weapon), RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
+    return ranks.filter((rank, index) => weapon.moves[rank] && ranksOf(skill) > RANKS.indexOf(rank) && !(index === 1 && slotId === 'offHand' && !WEAPONS[weapon.type].twoHanded)).map(rank => ({ rank: `${rank} ${skill}`, id: weapon.moves[rank] }));
+  }
+
   global.PTUEquipmentEngine = Object.freeze({
     STAT_NAMES,
     MAX_CARDS,
+    WEAPON_TYPES: Object.freeze(Object.keys(WEAPONS)),
+    weaponRanks,
+    isTwoHanded,
+    equip,
+    equipmentEffects,
+    addSkillBonuses,
+    effectLabels,
+    weaponAttack,
+    struggleAttack,
+    weaponMoveIds,
     normalizeCards,
     normalizeLoadout,
     calculateBonuses
