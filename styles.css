@@ -3214,6 +3214,12 @@ body::after{z-index:-1;background:
 .feature-rules-list small{color:#b9c5cb;font-size:12px}
 .feature-rules-list .is-unavailable{opacity:.5;text-decoration:line-through}
 .feature-rules-list .is-chosen{color:#f0d3a5;font-weight:700}
+.ability-rules{margin:0 0 6px;padding:7px 10px;border:1px solid #65757f;border-radius:6px;background:#ffffff08}
+.ability-rules summary{font:700 15px/1.4 var(--display);cursor:pointer}
+.ability-rules summary small{color:#b9c5cb;font-weight:400;font-size:12px}
+.ability-rules summary.is-chosen{color:#f0d3a5}
+button.summary-tag{min-height:0;letter-spacing:normal;text-align:left;text-transform:none;text-decoration:underline dotted 1px rgba(255,255,255,.4);text-underline-offset:2px}
+button.summary-tag:hover{background:#4b5a65}
 .feature-rules.is-nested{margin-top:16px;padding-top:14px;border-top:1px solid #65757f}
 .feature-rules.is-nested h3{font-size:18px}
 .class-introduction{margin:0 10px 8px;font:14px/1.5 var(--display);color:#d5e3e7}

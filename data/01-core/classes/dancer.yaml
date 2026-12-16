@@ -24,6 +24,7 @@ skills: [Acrobatics, Athletics, Charm]
 skillsLabel: Acrobatics, Athletics, Charm
 choice:
   label: Ability
+  of: ability
   options:
     - name: Spinning Dance
     - name: Own Tempo
@@ -141,6 +142,9 @@ features:
     relations:
       requires:
         - feature: dancer-dancer
+      grants:
+        - {ability: spinning-dance, pokemon: true}
+        - {ability: own-tempo, pokemon: true}
 
   - id: dancer-passing-waltz
     name: Passing Waltz

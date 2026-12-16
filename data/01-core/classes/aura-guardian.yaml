@@ -65,6 +65,7 @@ features:
     effect: Each Rank, choose Scrappy or Aura Storm. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Scrappy

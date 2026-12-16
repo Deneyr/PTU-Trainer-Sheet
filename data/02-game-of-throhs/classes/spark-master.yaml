@@ -16,6 +16,7 @@ skills: [Acrobatics, Focus]
 skillsLabel: Acrobatics, Focus
 choice:
   label: Ability
+  of: ability
   plural: Abilities
   options:
     - name: Static
@@ -60,6 +61,7 @@ features:
     effect: Choose Volt Absorb or Motor Drive. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Volt Absorb

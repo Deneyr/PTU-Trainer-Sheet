@@ -58,6 +58,26 @@ relations:
             - {edge: elemental-connection, choice: specialization}
             - manual: 1 Pokémon of the chosen Type
             - specializationSkill: Novice
+  grants:
+    - {ability: type-strategist, pokemon: true}
+    - {ability: swarm, choice: Bug, pokemon: true}
+    - {ability: dark-art, choice: Dark, pokemon: true}
+    - {ability: pure-blooded, choice: Dragon, pokemon: true}
+    - {ability: overcharge, choice: Electric, pokemon: true}
+    - {ability: miracle-mile, choice: Fairy, pokemon: true}
+    - {ability: focus, choice: Fighting, pokemon: true}
+    - {ability: blaze, choice: Fire, pokemon: true}
+    - {ability: mach-speed, choice: Flying, pokemon: true}
+    - {ability: haunt, choice: Ghost, pokemon: true}
+    - {ability: overgrow, choice: Grass, pokemon: true}
+    - {ability: landslide, choice: Ground, pokemon: true}
+    - {ability: freezing-point, choice: Ice, pokemon: true}
+    - {ability: last-chance, choice: Normal, pokemon: true}
+    - {ability: venom, choice: Poison, pokemon: true}
+    - {ability: mind-mold, choice: Psychic, pokemon: true}
+    - {ability: mountain-peak, choice: Rock, pokemon: true}
+    - {ability: unbreakable, choice: Steel, pokemon: true}
+    - {ability: torrent, choice: Water, pokemon: true}
 features:
   - id: type-ace-type-ace
     name: Type Ace
@@ -959,6 +979,9 @@ features:
       requires:
         - feature: type-ace-type-ace
         - specialization: Normal
+      grants:
+        - {ability: last-chance, pokemon: true}
+        - {ability: type-strategist, pokemon: true}
 
   - id: type-ace-plainly-perfect
     name: Plainly Perfect

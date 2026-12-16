@@ -64,6 +64,7 @@ features:
     effect: Choose Drown Out or Soundproof. You gain the chosen Ability.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Drown Out
         - name: Soundproof

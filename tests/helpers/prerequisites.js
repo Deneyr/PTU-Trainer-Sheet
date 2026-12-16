@@ -20,9 +20,11 @@ function slice(from, to) {
 }
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
 const source = `${line('acquiredIndex')}\n${line('isOrphan')}\n${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('choiceControl', 'milestoneStatControl')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'compactClassTreeGraph')}
+${slice('listAbility', 'rulesText')}
+${slice('trainerEvasion', 'renderDerived')}
 ${slice('normalizeSpecializations', 'normalizeClassChoices')}
 ({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount, pickSources, pickChoices, pickIssues, setPick, prunePicks, normalizeGrantedPicks, acquisitionContext,
-   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, choiceIssue, choiceControl, freeTrainingEntry, featuresOfClass })`;
+   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, choiceIssue, choiceControl, freeTrainingEntry, abilitiesOf, trainerAbilities, trainerEvasion, featuresOfClass })`;
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];

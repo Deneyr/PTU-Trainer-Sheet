@@ -25,6 +25,7 @@ prerequisiteNotes: The Core manual prints “Survial”; this appears to be a ty
   The printed wording is preserved here.
 choice:
   label: Ability
+  of: ability
   options:
     - name: Teamwork
     - name: Pack Hunt
@@ -57,6 +58,9 @@ features:
     relations:
       requires:
         - feature: hunter-hunter
+      grants:
+        - {ability: pack-hunt, pokemon: true}
+        - {ability: teamwork, pokemon: true}
 
   - id: hunter-finisher
     name: Finisher

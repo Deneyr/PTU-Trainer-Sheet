@@ -105,6 +105,9 @@ features:
       requires:
         - {feature: swarmlord-enhanced-embrace, rank: 2}
         - {skill: [Command, Survival], rank: Expert}
+      grants:
+        - {ability: tinted-lens, choice: Arachnid’s Embrace}
+        - {ability: compound-eyes, choice: Monarch’s Embrace}
 
   - id: swarmlord-pheromone-markers
     name: Pheromone Markers

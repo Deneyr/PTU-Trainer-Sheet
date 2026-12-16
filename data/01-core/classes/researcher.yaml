@@ -120,6 +120,8 @@ features:
     relations:
       requires:
         - {skill: General Education, rank: Expert}
+      grants:
+        - {ability: forewarn, pokemon: true}
 
   - id: researcher-live-and-learn
     name: Live and Learn
@@ -426,6 +428,8 @@ features:
     relations:
       requires:
         - {skill: Survival, rank: Novice}
+      grants:
+        - ability: overcoat
 
   - id: researcher-climate-control
     name: Climate Control

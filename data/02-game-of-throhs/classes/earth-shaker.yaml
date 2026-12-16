@@ -74,6 +74,7 @@ features:
     effect: Each Rank, choose Arena Trap or Lightning Rod. You gain the chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Arena Trap

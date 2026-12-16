@@ -106,6 +106,7 @@ features:
     effect: Choose Magic Guard or Magic Bounce. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Magic Guard

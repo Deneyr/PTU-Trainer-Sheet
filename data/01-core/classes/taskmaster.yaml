@@ -97,6 +97,8 @@ features:
     relations:
       requires:
         - feature: taskmaster-taskmaster
+      grants:
+        - {ability: cruelty, pokemon: true}
 
   - id: taskmaster-press-on
     name: Press On!

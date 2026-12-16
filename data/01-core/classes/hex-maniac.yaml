@@ -20,6 +20,7 @@ skills: [Occult Education]
 skillsLabel: Occult Education
 choice:
   label: Ability
+  of: ability
   options:
     - name: Cursed Body
     - name: Omen

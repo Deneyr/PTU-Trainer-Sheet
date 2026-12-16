@@ -89,6 +89,8 @@ features:
       requires:
         - feature: steelheart-steelheart
         - {skill: [Athletics, Focus], rank: Expert}
+      grants:
+        - ability: bulletproof
 
   - id: steelheart-master-of-arms
     name: Master of Arms

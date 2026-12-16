@@ -25,6 +25,8 @@ prerequisites: Acrobat
 relations:
   requires:
     - edge: acrobat
+  grants:
+    - ability: run-away
 features:
   - id: tumbler-tumbler
     name: Tumbler
@@ -70,6 +72,8 @@ features:
       requires:
         - feature: tumbler-tumbler
         - {skill: Acrobatics, rank: Expert}
+      grants:
+        - ability: dodge
 
   - id: tumbler-death-from-above
     name: Death From Above

@@ -21,6 +21,8 @@ relations:
   requires:
     - {skill: Combat, rank: Novice}
     - {skill: Perception, rank: Novice}
+  grants:
+    - ability: sniper
 features:
   - id: marksman-marksman
     name: Marksman

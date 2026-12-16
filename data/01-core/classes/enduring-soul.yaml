@@ -115,3 +115,5 @@ features:
       requires:
         - feature: enduring-soul-shrug-off
         - {skill: [Athletics, Focus], rank: Master}
+      grants:
+        - {ability: vigor, pokemon: true}

@@ -23,6 +23,8 @@ relations:
     - {edge: elemental-connection, choice: Flying}
     - {skill: Acrobatics, rank: Novice}
     - {skill: Perception, rank: Novice}
+  grants:
+    - ability: levitate
 features:
   - id: wind-runner-wind-runner
     name: Wind Runner
@@ -101,6 +103,7 @@ features:
     effect: Choose Celebrate or Gale Wings. You gain the chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Celebrate

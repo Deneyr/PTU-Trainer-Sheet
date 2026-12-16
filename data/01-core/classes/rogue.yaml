@@ -83,6 +83,7 @@ features:
     effect: You gain your choice of Ambush or Cruelty.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Ambush
         - name: Cruelty

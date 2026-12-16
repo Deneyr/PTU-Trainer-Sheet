@@ -41,6 +41,8 @@ features:
     relations:
       requires:
         - feature: prism-prism
+      grants:
+        - ability: illuminate
 
   - id: prism-sparkle
     name: Sparkle
@@ -86,6 +88,7 @@ features:
     effect: Choose Starlight or Sunglow. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Starlight

@@ -65,6 +65,7 @@ features:
       Veil, you may consider sand a “solid surface” for the purposes of Stone Stance.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Sturdy

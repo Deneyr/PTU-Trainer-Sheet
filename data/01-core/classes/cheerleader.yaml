@@ -68,6 +68,8 @@ features:
     relations:
       requires:
         - feature: cheerleader-cheerleader
+      grants:
+        - {ability: friend-guard, pokemon: true}
 
   - id: cheerleader-moment-of-action
     name: Moment of Action

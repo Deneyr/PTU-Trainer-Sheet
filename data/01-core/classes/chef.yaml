@@ -74,6 +74,8 @@ features:
     relations:
       requires:
         - feature: chef-chef
+      grants:
+        - {ability: gluttony, pokemon: true}
 
   - id: accentuated-taste-chef
     name: Accentuated Taste

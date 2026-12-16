@@ -99,6 +99,8 @@ features:
       requires:
         - feature: profile-archive-chronicler
         - {skill: Perception, rank: Expert}
+      grants:
+        - {ability: mold-breaker, pokemon: true, temporary: true}
 
   - id: observation-party-chronicler
     name: Observation Party
@@ -113,6 +115,9 @@ features:
       requires:
         - feature: travel-archive-chronicler
         - {skill: Perception, rank: Adept}
+      grants:
+        - {ability: keen-eye, pokemon: true, temporary: true}
+        - {ability: perception, pokemon: true, temporary: true}
 
   - id: cinematic-analysis-chronicler
     name: Cinematic Analysis
@@ -166,6 +171,7 @@ grantedFeatures:
       Perception Checks to notice the environment.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Keen Eye
         - name: Perception

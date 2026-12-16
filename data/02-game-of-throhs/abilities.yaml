@@ -1,0 +1,10 @@
+# Game of Throhs: Abilities
+
+- id: phase-shift
+  name: Phase Shift
+  activation: At-Will – Shift Action
+  effect: >-
+    The user changes its Ghost-Typing to Dark-Type or vice versa.
+
+    Has the Phasing Capability while Ghost-Type, and Mindlock while Dark-Type.
+  sourcePage: "35"

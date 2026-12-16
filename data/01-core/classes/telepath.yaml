@@ -60,6 +60,7 @@ features:
     effect: Choose Gentle Vibe or Telepathy. You gain the chosen Ability.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Gentle Vibe
         - name: Telepathy

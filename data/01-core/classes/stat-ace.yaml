@@ -213,3 +213,14 @@ features:
       requires:
         - {classFeatures: stat-ace, count: 4}
         - {skill: [Command, Focus], rank: Expert}
+      grants:
+        - {ability: sheer-force, choice: Attack, pokemon: true, temporary: true}
+        - {ability: defiant, choice: Attack, pokemon: true, temporary: true}
+        - {ability: filter, choice: Defense, pokemon: true, temporary: true}
+        - {ability: battle-armor, choice: Defense, pokemon: true, temporary: true}
+        - {ability: tinted-lens, choice: Special Attack, pokemon: true, temporary: true}
+        - {ability: competitive, choice: Special Attack, pokemon: true, temporary: true}
+        - {ability: multiscale, choice: Special Defense, pokemon: true, temporary: true}
+        - {ability: tolerance, choice: Special Defense, pokemon: true, temporary: true}
+        - {ability: speed-boost, choice: Speed, pokemon: true, temporary: true}
+        - {ability: vanguard, choice: Speed, pokemon: true, temporary: true}

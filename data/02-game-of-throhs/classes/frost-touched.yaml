@@ -56,6 +56,7 @@ features:
     effect: Choose Ice Shield or Winter's Kiss. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Ice Shield
@@ -93,6 +94,8 @@ features:
     relations:
       requires:
         - {skill: [Athletics, Survival], rank: Master}
+      grants:
+        - ability: frostbite
 
   - id: frost-touched-winter-s-herald
     name: Winter’s Herald

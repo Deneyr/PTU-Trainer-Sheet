@@ -44,6 +44,8 @@ features:
     relations:
       requires:
         - feature: herald-of-pride-herald-of-pride
+      grants:
+        - ability: regal-challenge
 
   - id: herald-of-pride-channel-the-dragon-s-spirit
     name: Channel the Dragon’s Spirit

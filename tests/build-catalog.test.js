@@ -142,3 +142,13 @@ test('a free text choice has no options', t => {
   assert.match(errorAfter(t, edges, text => text.replace('{label: Weapon Type, text: true}', '{label: Weapon Type, text: true, options: [{name: A}, {name: B}]}')), message);
   assert.match(errorAfter(t, edges, text => text.replace('{label: Weapon Type, text: true}', '{label: Weapon Type, text: false}')), message);
 });
+
+test('links to Abilities are checked', t => {
+  const tumbler = '01-core/classes/tumbler.yaml', hunter = '01-core/classes/hunter.yaml', abilities = '01-core/abilities.yaml';
+  assert.match(errorAfter(t, tumbler, text => text.replace('ability: run-away', 'ability: run-awy')), /unknown ability "run-awy"/);
+  assert.match(errorAfter(t, tumbler, text => text.replace('ability: run-away', '{ability: run-away, choice: Fire}')), /unknown choice "Fire"/);
+  assert.match(errorAfter(t, tumbler, text => text.replace('ability: run-away', '{ability: run-away, temporary: yes please}')), /invalid grant of "run-away"/);
+  assert.match(errorAfter(t, hunter, text => text.replace('- name: Pack Hunt', '- name: Pack Hunting')), /unknown ability "Pack Hunting"/);
+  assert.match(errorAfter(t, abilities, text => text.replace('keywords: [Defensive]', 'keywords: [Defence]')), /unknown keyword "Defence"/);
+  assert.match(errorAfter(t, abilities, text => text.replace(/\n {2}connection: .*/, '')), /the keyword Connection goes with/);
+});

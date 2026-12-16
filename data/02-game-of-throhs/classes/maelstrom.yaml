@@ -88,6 +88,7 @@ features:
     effect: Choose Wash Away or Storm Drain. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       plural: Abilities
       options:
         - name: Wash Away
@@ -113,3 +114,6 @@ features:
       requires:
         - feature: maelstrom-water-s-shroud
         - {skill: [Athletics, Acrobatics], rank: Master}
+      grants:
+        - {ability: wash-away, temporary: true}
+        - {ability: storm-drain, temporary: true}

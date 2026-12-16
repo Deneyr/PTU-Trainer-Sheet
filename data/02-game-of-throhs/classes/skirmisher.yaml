@@ -16,6 +16,7 @@ skills: [Acrobatics, Combat]
 skillsLabel: Acrobatics, Combat
 choice:
   label: Ability
+  of: ability
   options:
     - name: Flutter
     - name: Vanguard

@@ -92,6 +92,7 @@ features:
     effect: Choose Blessed Touch or Healer. You gain the Chosen Ability.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Blessed Touch
         - name: Healer

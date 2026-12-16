@@ -36,6 +36,7 @@ classDirectoryPages: "71"
 classFeaturePage: "161"
 choice:
   label: Ability
+  of: ability
   options:
     - {name: Guts, tags: [+HP]}
     - {name: Inner Focus, tags: [+Speed]}

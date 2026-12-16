@@ -85,6 +85,9 @@ features:
     relations:
       requires:
         - feature: duelist-duelist
+      grants:
+        - {ability: exploit, pokemon: true}
+        - {ability: tolerance, pokemon: true}
 
   - id: duelist-directed-focus
     name: Directed Focus

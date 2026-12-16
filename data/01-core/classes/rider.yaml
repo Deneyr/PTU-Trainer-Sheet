@@ -52,6 +52,8 @@ features:
     relations:
       requires:
         - feature: rider-rider
+      grants:
+        - {ability: run-up, pokemon: true}
 
   - id: rider-lean-in
     name: Lean In

@@ -25,6 +25,8 @@ relations:
   requires:
     - edge: mystic-senses
     - {skill: Perception, rank: Novice}
+  grants:
+    - ability: pickup
 features:
   - id: oracle-oracle
     name: Oracle
@@ -145,6 +147,8 @@ features:
       requires:
         - {classFeatures: oracle, count: 3}
         - {skill: Perception, rank: Expert}
+      grants:
+        - ability: instinct
 
   - id: oracle-prescience
     name: Prescience

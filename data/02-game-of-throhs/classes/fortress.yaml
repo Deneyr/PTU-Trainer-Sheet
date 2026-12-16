@@ -42,6 +42,7 @@ features:
     effect: Choose Analytic or Battle Armor. You gain the chosen ability.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Analytic
         - name: Battle Armor
@@ -118,3 +119,5 @@ features:
       requires:
         - feature: fortress-slow-or-steady
         - {skill: [Combat, Focus], rank: Expert}
+      grants:
+        - ability: discipline

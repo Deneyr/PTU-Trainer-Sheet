@@ -18,6 +18,8 @@ trunk.yaml                  Official rules versions, oldest first
   edges.yaml
   general-features.yaml
   granted-features.yaml     Features only gained through another Feature, such as Orders (optional)
+  abilities.yaml            (optional)
+  ability-keywords.yaml     Keywords of the Abilities, with their rules (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
 ```
@@ -40,10 +42,12 @@ trunk.yaml                  Official rules versions, oldest first
   A Ranked Feature asks for `count` options again at each Rank. Add `rank: 3` to an option that is only open from that Rank: `{name: Hex, rank: 3}`.
   Add `classChoice: Wood Oath` to an option that also needs that choice of the Class.
   A choice is free text, `{label: Weapon Type, text: true}`, when the catalogue can't list what it names yet. Edges can have a choice too.
+  Add `of: ability` when the options are Abilities: each name must then be one of `abilities.yaml`. An option that gives an Ability under another name has `ability: Unnerve`.
 - **`repeatable: true`** marks an Edge or Feature that the book lets a Trainer take any number of times. A `Ranked X` tag or `maxTimes` covers a limited number.
 - **`linkedType`** (Class) is the Type a Type-Linked Class is linked to (GoT p. 47), or `chosen` when it is the one chosen with the Class, as for Type Ace.
 - **Names of Moves and Abilities** in `choice` and `moveList` follow their own entry in the Core book, even where a Feature spells them differently (Faint Attack). The `effect` keeps the printed text.
 - **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
+- **An Ability** has the `keywords` printed in its effect, such as `Defensive`. `connection` is the Move of the keyword Connection. `evasionBonus` adds to the Evasion of a Trainer who has it. Ids are only unique among Abilities, so a link always says `ability:`.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
@@ -62,6 +66,7 @@ The `relations` block holds an element's links to other elements. The build publ
 - `requires` is a list of conditions that must all be met.
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
 - `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`. Add `ifQualified: true` when the element is only gained once its own prerequisites are met.
+  `ability: id` gives an Ability. Add `choice: Fire` when it depends on the Class `choice`, `pokemon: true` when a Pokémon gains it instead of the Trainer, and `temporary: true` when it is only for a time. Abilities offered as the options of a `choice` aren't repeated here.
 
 ```yaml
 relations:

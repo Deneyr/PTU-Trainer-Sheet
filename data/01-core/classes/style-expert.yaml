@@ -100,6 +100,17 @@ features:
     relations:
       requires:
         - {classFeatures: style-expert, count: 4}
+      grants:
+        - {ability: gentle-vibe, choice: Beauty, pokemon: true, temporary: true}
+        - {ability: serene-grace, choice: Beauty, pokemon: true, temporary: true}
+        - {ability: defiant, choice: Cool, pokemon: true, temporary: true}
+        - {ability: sniper, choice: Cool, pokemon: true, temporary: true}
+        - {ability: cute-charm, choice: Cute, pokemon: true, temporary: true}
+        - {ability: cute-tears, choice: Cute, pokemon: true, temporary: true}
+        - {ability: analytic, choice: Smart, pokemon: true, temporary: true}
+        - {ability: anticipation, choice: Smart, pokemon: true, temporary: true}
+        - {ability: sturdy, choice: Tough, pokemon: true, temporary: true}
+        - {ability: intimidate, choice: Tough, pokemon: true, temporary: true}
 
   - id: style-expert-beautiful-ballet
     name: Beautiful Ballet

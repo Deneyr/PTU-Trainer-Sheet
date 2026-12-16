@@ -71,6 +71,7 @@ features:
     effect: Choose Interference or Levitate. You gain the chosen Ability.
     choice:
       label: Ability
+      of: ability
       options:
         - name: Interference
         - name: Levitate

@@ -35,6 +35,15 @@
     return granted;
   }
 
+  /* Abilities linked to an element: [{id, name, option, choice, pokemon, temporary, chosen}]. choice: its options, or those
+   * of its Class for a Class Feature. own: options chosen for it; ofClass: options chosen with its Class. An Ability is
+   * `chosen` when nothing is left to choose for it. */
+  function abilityLinks(choice,grants=[],own=[],ofClass=[]){
+    const options=(choice?.options||[]).map(option=>({name:choice.of==='ability'?option.name:option.ability,option,chosen:own.includes(option.name)}));
+    const given=grants.filter(grant=>grant.ability).map(({ability,...link})=>({id:ability,...link,chosen:!link.choice||ofClass.includes(link.choice)}));
+    return [...options.filter(link=>link.name),...given];
+  }
+
   const pickType=pick=>pick.edges?'edges':'features';
   // Skill conditions naming one of the given Skills, reduced to those Skills.
   function skillConditions(condition,skills){
@@ -63,5 +72,5 @@
   }
   const isPick=(entry,featureId,pickId)=>entry?.grantedBy===featureId&&entry.pick===pickId;
 
-  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,pickType,followsSpecialization,pickOptions,pickAllowance,isPick});
+  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,abilityLinks,pickType,followsSpecialization,pickOptions,pickAllowance,isPick});
 })(typeof window!=='undefined'?window:globalThis);

@@ -106,6 +106,8 @@ features:
       requires:
         - feature: ninja-ninja
         - {skill: Stealth, rank: Expert}
+      grants:
+        - ability: infiltrator
 
   - id: ninja-kinjutsu
     name: Kinjutsu

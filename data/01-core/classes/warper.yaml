@@ -32,6 +32,8 @@ relations:
   requires:
     - {edge: elemental-connection, choice: Psychic}
     - {skill: Guile, rank: Novice}
+  grants:
+    - ability: probability-control
 features:
   - id: warper-warper
     name: Warper
