@@ -24,6 +24,7 @@ trunk.yaml                  Official rules versions, oldest first
   moves/<other>.yaml        Other Moves, such as the weapon ones. Each one gives its `type`
   move-keywords.yaml        Keywords of the Moves, with their rules (optional)
   items/<section>.yaml      One section of the book with its shared rules, and its items (optional)
+  poke-edges.yaml           Poké Edges, with the rules they share and their categories (optional)
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
@@ -58,7 +59,9 @@ trunk.yaml                  Official rules versions, oldest first
   `variants` lists its kinds, such as `[Red, Orange]` or `{name: Old Rod, cost: 1000}`, or is `Type`, `Stat`, `Contest Stat` or `Species`. `aliases` are other printed names.
   `note: treat` shows a footnote written once in the `notes` of the section. `also` holds what another section prints about the same item.
   A weapon has a `weaponType` and its `weaponMoves` by Combat Rank; `arcane: true` marks an Arcane Weapon.
-   `equipped` holds what the sheet applies while a Trainer wears the item: `evasionBonus`, `damageReduction`, `capabilityBonuses`, `skillBonus: {skills, bonus, maxTotal}`, `statBonus` (the Stat is the variant), `unique` (only one item with this name applies) and `byVariant: {name: effects}`. Only put permanent effects there: one that depends on the situation stays in the text. A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
+  `equipped` holds what the sheet applies while a Trainer wears the item: `evasionBonus`, `damageReduction`, `capabilityBonuses`, `skillBonus: {skills, bonus, maxTotal}`, `statBonus` (the Stat is the variant), `unique` (only one item with this name applies) and `byVariant: {name: effects}`. Only put permanent effects there: one that depends on the situation stays in the text.
+  A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
+- **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
@@ -78,6 +81,7 @@ The `relations` block holds an element's links to other elements. The build publ
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
 - `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`. Add `ifQualified: true` when the element is only gained once its own prerequisites are met.
   `ability: id` gives an Ability and `move: id` a Move. Add `choice: Fire` when it depends on the Class `choice`, `rank: 2` when it needs that Rank of the Feature, `pokemon: true` when a Pokémon gains it instead of the Trainer, and `temporary: true` when it is only for a time. What the options of a `choice` already offer isn't repeated here.
+  `pokeEdge: id` gives a Poké Edge to a Pokémon. Without `ifQualified: true`, its prerequisites are ignored.
 - `crafts` lists the items the element lets its owner make: `item: id`, with the crafting `cost`. Add `rank: 2` for a Rank of the Feature, `choice: Charm` for a Class option, or `skill: Intuition` and `skillRank: Adept` for a Skill Rank.
 
 ```yaml
@@ -105,6 +109,7 @@ relations:
 | `specialization: Bug` | Specialization of the `[Branch]` Class the element belongs to |
 | `specializationSkill: Adept` | One of the `skills` of that specialization at this Rank |
 | `matchingSpecialization: style-expert` | Owns that `[Branch]` Class with the option whose `matches` is this specialization |
+| `pokemonLevel: 20`, `pokeEdge: id`, `capability: [Firestarter, Zapper]` (one of them), `trainerCapability: Aura Pulse`, `abilityKeyword: Connection`, `investedStat: Attack` with `min: 5` | Only for Poké Edges: they are about the Pokémon, or its Trainer. Always left to manual review for now |
 | `any: [...]`, `all: [...]` | Groups conditions |
 | `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
 

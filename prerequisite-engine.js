@@ -109,8 +109,16 @@
       return pass(known)?met():pass(possible)||open.filter(move=>!move.type).length>=count?review(label(best)):unmet(label(best));
     },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
+    // Conditions on a Pokémon, for its Poké Edges (Core pp. 204–205). The sheet doesn't track Pokémon yet.
+    pokemonLevel:({pokemonLevel})=>review(`Pokémon Level ${pokemonLevel}`),
+    pokeEdge:({pokeEdge})=>review(`Poké Edge ${pokeEdge}`),
+    capability:({capability})=>review(`${[].concat(capability).join(', ').replace(/, ([^,]+)$/,' or $1')} Capability`),
+    trainerCapability:({trainerCapability})=>review(`a Trainer with the ${trainerCapability} Capability`),
+    abilityKeyword:({abilityKeyword})=>review(`an Ability with the Keyword ${abilityKeyword}`),
+    investedStat:({investedStat,min})=>review(`${min} Level-Up Stat Points in ${investedStat}`),
     manual:({manual})=>review(manual)
   };
+  const POKEMON_KINDS=['pokemonLevel','pokeEdge','capability','trainerCapability','abilityKeyword','investedStat'];
   const kindOf=condition=>Object.keys(KINDS).find(kind=>condition?.[kind]!==undefined);
 
   function evaluate(condition,context){
@@ -134,5 +142,5 @@
     return [];
   }
 
-  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,kinds:Object.freeze(Object.keys(KINDS)),RANKS:Object.freeze(RANKS)});
+  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,kinds:Object.freeze(Object.keys(KINDS)),pokemonKinds:Object.freeze(POKEMON_KINDS),RANKS:Object.freeze(RANKS)});
 })(typeof window!=='undefined'?window:globalThis);

@@ -750,9 +750,9 @@ function renderEntries(type){
 function renderProgressionCounts(){const p=progressionSlots();const edgeLabel=$('edgeSlotCount');const featureLabel=$('featureSlotCount');if(edgeLabel)edgeLabel.textContent=`${p.edges} AVAILABLE`;if(featureLabel)featureLabel.textContent=`${p.features} + ${p.trainingFeatures} TRAINING`; }
 function refreshPrerequisiteViews(){['classes','edges','features'].forEach(renderEntries);renderProgressionCounts();renderProfile();renderSkills();renderStats();renderDerived();renderTrainerMoves();}
 function listFeature(id){return id?catalogFor('features').find(x=>x.id===id)||catalogFor('grantedFeatures').find(x=>x.id===id):undefined}
-// Abilities and Moves are linked by id, or by name in a choice.
-function listElement(kind,{id,name}){return catalogFor({ability:'abilities',move:'moves',item:'items'}[kind]).find(element=>id?element.id===id:sameName(element.name,name));}
-// Abilities or Moves of an element with what is chosen for it on the sheet. A Class Feature has the options of its Class.
+// Abilities, Moves, items and Poké Edges are linked by id, or by name in a choice.
+function listElement(kind,{id,name}){return catalogFor({ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges'}[kind]).find(element=>id?element.id===id:sameName(element.name,name));}
+// Abilities, Moves or Poké Edges of an element with what is chosen for it on the sheet. A Class Feature has the options of its Class.
 function elementsOf(kind,item){
  const cls=catalogFor('classes').find(candidate=>candidate.id===item.classId),isRoot=cls&&classRootFeature(cls)?.id===item.id,chosen=(owner,entries)=>entries.flatMap(entry=>classChoiceOptions(owner,entry)).map(option=>option.name);
  const ofClass=cls?chosen(cls,state.classes.filter(entry=>classOf(entry)?.id===cls.id)):[],entries=state.features.filter(entry=>featureOf(entry)?.id===item.id),own=isRoot?ofClass:item.choice?chosen(item,entries):[];
@@ -845,14 +845,21 @@ function craftListMarkup(item){
  const crafts=window.PTU_CATALOG.relations?.crafts?.[item.id]||[];if(!crafts.length)return '';
  return `<h4>Items</h4>${crafts.map(({item:id,cost,rank,choice,skill,skillRank})=>{const made=listElement('item',{id}),detail=[rank&&`Rank ${rank}`,choice,skill&&`${skillRank} ${skill}`,cost&&`made for ${window.PTUItemEngine.costText({cost})}`].filter(Boolean).join(' · ');return `<details class="rules-entry"><summary>${esc(made.name)}${detail?` <small>${esc(detail)}</small>`:''}</summary>${itemRulesMarkup(made,null,true)}</details>`;}).join('')}`;
 }
-// Abilities or Moves an element gives or lets choose. Those tied to another choice of the Class are left out once it is made.
+// Rules of a Poké Edge. They all share the rules printed before their list (Core p. 204).
+function pokeEdgeRulesMarkup(edge){
+ const points=`${edge.tutorPoints} Tutor Point${edge.tutorPoints>1?'s':''}${edge.tags?' each Rank':''}`,shared=window.PTU_CATALOG.pokeEdgeRules;
+ return `<dl>${rulesLine('TAGS',edge.tags?.map(tag=>`[${tag}]`).join(' '))}${rulesLine('PREREQUISITES',edge.prerequisites)}${rulesLine('COST',points)}${rulesLine('EFFECT',edge.effect)}${rulesLine('NOTE',edge.note)}${rulesLine('SOURCE NOTE',edge.dataNote)}${rulesLine('ALL POKÉ EDGES',shared.effect)}</dl>${sourceLine(edge)}`;
+}
+// What each kind of linked element is called, and how its rules and its line are written.
+const ELEMENT_KINDS={ability:{title:'Abilities',rules:abilityRulesMarkup},move:{title:'Moves',rules:moveRulesMarkup,line:moveLine},pokeEdge:{title:'Poké Edges',rules:pokeEdgeRulesMarkup}};
+// Abilities, Moves or Poké Edges an element gives or lets choose. Those tied to another choice of the Class are left out once it is made.
 function elementListMarkup(kind,item){
  const all=elementsOf(kind,item).filter(link=>link.element),tied=all.some(link=>link.choice&&link.chosen),shown=all.filter(link=>!tied||!link.choice||link.chosen);
  if(!shown.length)return '';
  const chosen=all.filter(link=>link.option&&link.chosen).map(link=>link.option.name),cls=catalogFor('classes').find(candidate=>candidate.id===item.classId),ofClass=state.classes.filter(entry=>cls&&classOf(entry)?.id===cls.id).flatMap(entry=>classChoiceOptions(cls,entry)).map(option=>option.name);
- const detail=({option,choice,rank,pokemon,temporary,element})=>[option?.ability&&option.name,(option?.rank||rank)&&`Rank ${option?.rank||rank}`,option?.classChoice,...(option?.tags||[]).map(tag=>`[${tag}]`),choice,pokemon&&'for a Pokémon',temporary&&'temporary',kind==='move'&&moveLine(element)].filter(Boolean).join(' · ');
+ const {title,rules,line}=ELEMENT_KINDS[kind],detail=({option,choice,rank,pokemon,temporary,ifQualified,element})=>[option?.ability&&option.name,(option?.rank||rank)&&`Rank ${option?.rank||rank}`,option?.classChoice,...(option?.tags||[]).map(tag=>`[${tag}]`),choice,pokemon&&'for a Pokémon',temporary&&'temporary',ifQualified&&'if qualified',line?.(element)].filter(Boolean).join(' · ');
  const status=({option})=>chosen.includes(option?.name)?'is-chosen':option?.classChoice&&ofClass.length&&!ofClass.includes(option.classChoice)?'is-unavailable':'';
- return `<h4>${kind==='move'?'Moves':'Abilities'}</h4>${shown.map(link=>`<details class="rules-entry" ${shown.length<3?'open':''}><summary class="${status(link)}">${esc(link.element.name)}${detail(link)?` <small>${esc(detail(link))}</small>`:''}</summary>${kind==='move'?moveRulesMarkup(link.element):abilityRulesMarkup(link.element)}</details>`).join('')}`;
+ return `<h4>${title}</h4>${shown.map(link=>`<details class="rules-entry" ${shown.length<3?'open':''}><summary class="${status(link)}">${esc(link.element.name)}${detail(link)?` <small>${esc(detail(link))}</small>`:''}</summary>${rules(link.element)}</details>`).join('')}`;
 }
 function rulesButton(item){return `<button type="button" class="feature-rules-button" data-feature-rules="${esc(item.id)}" aria-label="Read the rules of ${esc(item.name)}">FULL RULES</button>`;}
 // Full rules of a Feature, with its Move list and the Features it gives.
@@ -867,7 +874,7 @@ function featureRulesMarkup(item,nested=false){
  const nameOf=condition=>condition.is||listFeature(condition.feature)?.name||catalogFor('edges').find(edge=>edge.id===condition.edge)?.name||'';
  const picked=(item.picks||[]).map(pick=>({pick,options:pickOptions(pick)})),tables=picked.filter(({pick})=>pick.features?.some(option=>option.requires)).map(({pick,options})=>`<h4>${esc(pick.label)}s</h4><ul class="feature-rules-list">${options.map(({id,requires=[]})=>`<li>${esc(listFeature(id).name)} <small>${esc([listFeature(id).className,requires.map(nameOf).join(', ')].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`).join('');
  const grants=[...(window.PTU_CATALOG.relations.grants?.[item.id]||[]).flatMap(grant=>grant.byChoice?(chosen.length?chosen.map(choice=>grant.byChoice[choice]):Object.values(grant.byChoice)):[grant.feature]),...picked.flatMap(({options})=>options.map(option=>option.id)).filter(id=>catalogFor('grantedFeatures').some(feature=>feature.id===id&&feature.classId===item.classId))].map(listFeature).filter(Boolean);
- return `<section class="feature-rules ${nested?'is-nested':''}"><h3>${esc(item.name)}</h3>${item.tags?.length?`<p class="feature-rules-tags">${item.tags.map(tag=>`[${esc(tag)}]`).join(' ')}</p>`:''}<dl>${line('PREREQUISITES',item.prerequisites)}${line('FREQUENCY',item.activation)}${line('COST',item.cost)}${line('INGREDIENTS',item.ingredients)}${line('CONDITION',item.condition)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line(item.effect?'EFFECT':'SUMMARY',rulesText(item))}${line('SPECIAL',item.specialRules)}${line('NOTE',item.note)}${line('SOURCE NOTE',item.dataNote)}</dl>${options}${elementListMarkup('ability',item)}${elementListMarkup('move',item)}${craftListMarkup(item)}${tables}${details}${sourceLine(item)}${nested?'':grants.map(feature=>featureRulesMarkup(feature,true)).join('')}</section>`;
+ return `<section class="feature-rules ${nested?'is-nested':''}"><h3>${esc(item.name)}</h3>${item.tags?.length?`<p class="feature-rules-tags">${item.tags.map(tag=>`[${esc(tag)}]`).join(' ')}</p>`:''}<dl>${line('PREREQUISITES',item.prerequisites)}${line('FREQUENCY',item.activation)}${line('COST',item.cost)}${line('INGREDIENTS',item.ingredients)}${line('CONDITION',item.condition)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line(item.effect?'EFFECT':'SUMMARY',rulesText(item))}${line('SPECIAL',item.specialRules)}${line('NOTE',item.note)}${line('SOURCE NOTE',item.dataNote)}</dl>${options}${elementListMarkup('ability',item)}${elementListMarkup('move',item)}${elementListMarkup('pokeEdge',item)}${craftListMarkup(item)}${tables}${details}${sourceLine(item)}${nested?'':grants.map(feature=>featureRulesMarkup(feature,true)).join('')}</section>`;
 }
 function openRules(markup){$('featureRulesContent').innerHTML=markup;$('featureRulesDialog').showModal();$('featureRulesDialog').scrollTop=0;}
 function openFeatureRules(id){const item=listFeature(id)||catalogFor('edges').find(edge=>edge.id===id);if(item)openRules(featureRulesMarkup(item));}

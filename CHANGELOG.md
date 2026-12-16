@@ -1,3 +1,7 @@
+## v0.4.152
+- Added the 20 Poké Edges (Core pp. 204–205), with their cost, limits and prerequisites. Game of Throhs has none.
+- The rules of Empowered Development (Core p. 89) and Pusher (Core p. 147) include the full text of the Poké Edges they give.
+
 ## v0.4.151
 - A gear card can be linked to an item of the books. While equipped, it applies the permanent effects of that item: Evasion of Shields, Damage Reduction of armor, Speed and Skill bonuses of clothes and shoes up to their maximum, Evasion of a Stat Booster, and the +5 of a Focus or Rainbow Gem, one at a time (Core pp. 293–297).
 - Cards of your own design work as before. The link is optional, and the name, description and Stat increases stay yours.

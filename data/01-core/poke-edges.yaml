@@ -1,0 +1,300 @@
+effect: >-
+  While many Features allow Tutor Points to be spent to improve your Pokémon, that does not mean Tutor Points need to sit
+  idly if you don’t have access to those Features. After an hour of training, Pokémon may spend Tutor Points to gain any of
+  the Poké Edges listed below, provided they meet all prerequisites. If a Pokémon ever loses prerequisites for a Poké Edge
+  they have, it is removed and the Tutor Points refunded.
+sourcePage: "204"
+categories:
+  - name: Stat and Skill
+    effect: >-
+      Pokémon do not need to be limited by their natural inclinations. Trainers can use these Poké Edges to allow their
+      Pokémon to excel in unexpected ways.
+  - name: Ability and Move
+    effect: >-
+      While all Pokémon can make use of their Abilities and Moves, skilled Trainers can teach their Pokémon to learn more of
+      those techniques or refine them.
+  - name: Capability
+    effect: >-
+      Many Pokémon have Special Capabilities that represent innate talents made possible by their unique biology or elemental
+      powers. While every Pokémon can use their family line’s Capabilities, Trainers can guide their Pokémon to further hone
+      their skills in these talents.
+
+pokeEdges:
+  - id: skill-improvement
+    name: Skill Improvement
+    category: Stat and Skill
+    tutorPoints: 1
+    effect: >-
+      Rank up one Skill that is currently at or below its default level for the species. This Edge may be taken multiple times,
+      each time selecting a different Skill.
+    note: If Evolution or another permanent effect would cause the Skill Rank to go beyond 6, this Poké Edge is refunded.
+    repeatable: true
+    sourcePage: "204"
+    prerequisites: None
+
+  - id: attack-conflict
+    name: Attack Conflict
+    category: Stat and Skill
+    tutorPoints: 1
+    effect: >-
+      Select Attack or Special Attack. From now on, that Stat does not need to remain higher than Stats it surpasses in Base
+      Relations, and similarly all other Stats surpassed by it do not need to remain lower.
+    sourcePage: "204"
+    prerequisites: None
+
+  - id: mixed-sweeper
+    name: Mixed Sweeper
+    category: Stat and Skill
+    tags: [Ranked 3]
+    tutorPoints: 1
+    effect: >-
+      Each Rank, the user gains 3 Stat Points to distribute freely between HP, Defense, Special Defense, or Speed. These bonus
+      points are treated as if they were “Level Up” points, and do not alter Base Stats.
+    note: >-
+      The Stat points gained at Level 1 count as “Level Up” points for the purposes of meeting prerequisites, to be clear.
+    sourcePage: "204"
+    prerequisites: >-
+      Rank 1: Level 10, Invested at least 5 Level-Up Stat Points into both Attack and Special Attack; Rank 2: Level 20,
+      Invested at least 10 Level-Up Stat Points into both Attack and Special Attack; Rank 3: Level 40, Invested at least 15
+      Level-Up Stat Points into both Attack and Special Attack
+    relations:
+      requiresByRank:
+        1:
+          - pokemonLevel: 10
+          - {investedStat: Attack, min: 5}
+          - {investedStat: Special Attack, min: 5}
+        2:
+          - pokemonLevel: 20
+          - {investedStat: Attack, min: 10}
+          - {investedStat: Special Attack, min: 10}
+        3:
+          - pokemonLevel: 40
+          - {investedStat: Attack, min: 15}
+          - {investedStat: Special Attack, min: 15}
+
+  - id: underdogs-strength
+    name: Underdog’s Strength
+    category: Stat and Skill
+    tutorPoints: 1
+    effect: The user has each of their Base Stats increased by +1. The user may no longer undergo Evolution.
+    sourcePage: "204"
+    prerequisites: Level 15, User is an Underdog Pokémon
+    relations:
+      requires:
+        - pokemonLevel: 15
+        - capability: Underdog
+
+  - id: realized-potential
+    name: Realized Potential
+    category: Stat and Skill
+    tutorPoints: 2
+    effect: >-
+      Subtract the user’s Species Base Stat Total from 45. The user gains Bonus Stat Points equal to the remainder. These Stat
+      Points must follow Base Stat Relations as normal. If the user evolves to a species with a Base Stat Total 45 or higher,
+      Realized Potential is removed and the Tutor Points refunded.
+    note: >-
+      This is going off of the SPECIES Base Stats. Don’t add in Stats from Vitamins, Features, Natures, or anything else.
+      Okay? Okay.
+    sourcePage: "204"
+    prerequisites: Level 30, User is an Underdog Pokémon
+    relations:
+      requires:
+        - pokemonLevel: 30
+        - capability: Underdog
+
+  - id: ability-mastery
+    name: Ability Mastery
+    category: Ability and Move
+    tutorPoints: 3
+    effect: The Pokémon gains an additional Ability, picked from any Ability it could naturally qualify for.
+    sourcePage: "204"
+    prerequisites: Level 60
+    relations:
+      requires:
+        - pokemonLevel: 60
+
+  - id: advanced-connection
+    name: Advanced Connection
+    category: Ability and Move
+    tutorPoints: 1
+    effect: >-
+      Choose an Ability with the Connection Keyword that the target has; the Connected Move no longer takes up a Move Slot for
+      the user.
+    sourcePage: "204"
+    prerequisites: An Ability with the Connection Keyword
+    relations:
+      requires:
+        - abilityKeyword: Connection
+
+  - id: accuracy-training
+    name: Accuracy Training
+    category: Ability and Move
+    tutorPoints: 1
+    effect: >-
+      Pick a Move with an AC of 3 or higher; the AC of the target Move is permanently lowered by 1. This Poké Edge may be taken
+      up to three times, each time selecting a different Move.
+    maxTimes: 3
+    sourcePage: "205"
+    prerequisites: Level 20
+    relations:
+      requires:
+        - pokemonLevel: 20
+
+  - id: underdogs-lessons
+    name: Underdog’s Lessons
+    category: Ability and Move
+    tutorPoints: 1
+    effect: >-
+      Choose a Level-Up Move from one of the user’s Final Evolutions that it can learn at or below its current Level. The user
+      learns that Move as if it were a Level-Up Move and can now learn Moves from TMs, HMs, and Tutoring from the lists of that
+      Final Evolution. Underdog’s Lessons may be taken up to three times but must use the same Final Evolution each time in the
+      case of Pokémon with multiple Final Evolutions.
+    maxTimes: 3
+    sourcePage: "205"
+    prerequisites: Underdog’s Strength
+    relations:
+      requires:
+        - pokeEdge: underdogs-strength
+
+  - id: capability-training
+    name: Capability Training
+    category: Capability
+    tutorPoints: 1
+    effect: >-
+      Increase Power or a Jump Capability by 1. Capability Training may be taken multiple times, each time increasing a
+      different Capability.
+    repeatable: true
+    sourcePage: "205"
+    prerequisites: Level 20
+    relations:
+      requires:
+        - pokemonLevel: 20
+
+  - id: advanced-mobility
+    name: Advanced Mobility
+    category: Capability
+    tutorPoints: 1
+    effect: >-
+      Increase one Movement Capability by 2. This Edge may be taken multiple times, but may not be applied more than once to
+      the same Movement Capability.
+    repeatable: true
+    sourcePage: "205"
+    prerequisites: Level 20
+    relations:
+      requires:
+        - pokemonLevel: 20
+
+  - id: basic-ranged-attacks
+    name: Basic Ranged Attacks
+    category: Capability
+    tutorPoints: 1
+    effect: >-
+      Choose one of the Capabilities listed in the prerequisites for this Poké Edge. Struggle Attacks modified by that
+      Capability may now be made at a range of up to 6 meters. This Poké Edge may be taken multiple times, selecting a
+      different Capability each time.
+    repeatable: true
+    sourcePage: "205"
+    prerequisites: Level 20, one of Firestarter, Fountain, Freezer, Guster, Materializer, or Zapper
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: [Firestarter, Fountain, Freezer, Guster, Materializer, Zapper]
+
+  - id: aura-pulse-poke-edge
+    name: Aura Pulse
+    category: Capability
+    tutorPoints: 2
+    effect: The Pokémon gains the Aura Pulse Capability.
+    dataNote: The book prints “Aura Reading”. The Capability is called Aura Reader (Core p. 303).
+    sourcePage: "205"
+    prerequisites: Level 30, Aura Reading, owned by a Trainer with Aura Pulse
+    relations:
+      requires:
+        - pokemonLevel: 30
+        - capability: Aura Reader
+        - trainerCapability: Aura Pulse
+
+  - id: enticing-bait
+    name: Enticing Bait
+    category: Capability
+    tutorPoints: 1
+    effect: >-
+      When activating the Alluring Capability, the user adds the higher of its Athletics or Focus Ranks to its d20 roll.
+    sourcePage: "205"
+    prerequisites: Level 20, Alluring Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Alluring
+
+  - id: extended-invisibility
+    name: Extended Invisibility
+    category: Capability
+    tutorPoints: 1
+    effect: The user may remain Invisible for up to 8 minutes.
+    sourcePage: "205"
+    prerequisites: Level 20, Invisibility Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Invisibility
+
+  - id: far-reading
+    name: Far Reading
+    category: Capability
+    tutorPoints: 1
+    effect: The user treats their Focus Rank as 2 higher for the purposes of determining the range of Telepath.
+    sourcePage: "205"
+    prerequisites: Level 20, Telepath Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Telepath
+
+  - id: precise-threadings
+    name: Precise Threadings
+    category: Capability
+    tutorPoints: 1
+    effect: The user may use their Threaded Capability at a range of 6 meters and with an AC of 3 rather than 6.
+    sourcePage: "205"
+    prerequisites: Level 20, Threaded Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Threaded
+
+  - id: seismometer
+    name: Seismometer
+    category: Capability
+    tutorPoints: 1
+    effect: The user’s Tremorsense range is increased by a number of meters equal to their Perception Rank.
+    sourcePage: "205"
+    prerequisites: Level 20, Tremorsense Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Tremorsense
+
+  - id: tk-mastery
+    name: TK Mastery
+    category: Capability
+    tutorPoints: 1
+    effect: The user treats their Focus Rank as 2 higher for the purposes of the Telekinetic Capability.
+    sourcePage: "205"
+    prerequisites: Level 20, Telekinetic Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Telekinetic
+
+  - id: trail-sniffer
+    name: Trail Sniffer
+    category: Capability
+    tutorPoints: 1
+    effect: The user gets a bonus to all Perception Rolls to use the Tracker Capability equal to their Focus Rank.
+    sourcePage: "205"
+    prerequisites: Level 20, Tracker Capability
+    relations:
+      requires:
+        - pokemonLevel: 20
+        - capability: Tracker

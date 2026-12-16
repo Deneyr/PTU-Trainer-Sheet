@@ -157,6 +157,10 @@ grantedFeatures:
       requires:
         - feature: mentor-mentor
         - {chosenOption: mentor, is: Charm}
+      grants:
+        - pokeEdge: skill-improvement
+        - pokeEdge: advanced-mobility
+        - pokeEdge: capability-training
 
   - id: corrective-learning-mentor
     name: Corrective Learning

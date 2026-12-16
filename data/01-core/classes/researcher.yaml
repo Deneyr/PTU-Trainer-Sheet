@@ -667,6 +667,16 @@ features:
     relations:
       requires:
         - {skill: Pokémon Education, rank: Novice}
+      grants:
+        - {pokeEdge: basic-ranged-attacks, ifQualified: true}
+        - {pokeEdge: aura-pulse-poke-edge, ifQualified: true}
+        - {pokeEdge: enticing-bait, ifQualified: true}
+        - {pokeEdge: extended-invisibility, ifQualified: true}
+        - {pokeEdge: far-reading, ifQualified: true}
+        - {pokeEdge: precise-threadings, ifQualified: true}
+        - {pokeEdge: seismometer, ifQualified: true}
+        - {pokeEdge: tk-mastery, ifQualified: true}
+        - {pokeEdge: trail-sniffer, ifQualified: true}
 
   - id: researcher-this-one-s-special-i-know-it
     name: This One’s Special, I Know It

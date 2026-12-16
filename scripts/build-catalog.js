@@ -13,7 +13,7 @@ require('../prerequisite-engine.js');
 require('../capability-engine.js');
 
 const root = path.resolve(__dirname, '..');
-const { kinds: CONDITION_KINDS, RANKS } = globalThis.PTUPrerequisiteEngine;
+const { kinds: CONDITION_KINDS, pokemonKinds: POKEMON_KINDS, RANKS } = globalThis.PTUPrerequisiteEngine;
 const { CAPABILITIES } = globalThis.PTUCapabilityEngine;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -56,6 +56,11 @@ const FIELDS = {
     keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', note: 'string',
     contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
   },
+  pokeEdgeFile: { effect: 'string!', sourcePage: 'string!', categories: 'array!', pokeEdges: 'array!' },
+  pokeEdge: {
+    id: 'string!', name: 'string!', category: 'string!', tags: 'array', tutorPoints: 'number!', effect: 'string!', note: 'string', repeatable: 'boolean', maxTimes: 'number',
+    dataNote: 'string', sourcePage: 'string!', prerequisites: 'string!', relations: 'object'
+  },
   keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
@@ -73,6 +78,7 @@ const TYPES = [
   'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice',
   'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'
 ];
+const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
 const FREQUENCY = /^(?:At-Will|EOT|Static|See Text|(?:Scene|Daily)(?: x\d)?)$/;
 const DAMAGE_CLASSES = ['Physical', 'Special', 'Status', 'Static'];
 const CONTEST_TYPES = ['Beauty', 'Cool', 'Cute', 'Smart', 'Tough'];
@@ -87,7 +93,7 @@ const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Dail
 // Extra fields of each condition kind. `!` marks a required field.
 const CONDITION_FIELDS = {
   feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
-  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
+  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
 };
 
 const typeOf = value => Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
@@ -144,7 +150,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], itemSections = [], items = [], damageChart = {};
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, damageChart = {};
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -186,6 +192,12 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
         items.push({ file, record: { ...record, section: section.id, category: record.category || section.category, ...(record.note && { note: notes[record.note] }), source } });
       }
     }
+    const pokeEdgeFile = `${dir}/poke-edges.yaml`, pokeEdgeData = fs.existsSync(path.join(dataDir, pokeEdgeFile)) ? read(pokeEdgeFile) : null;
+    if (pokeEdgeData && checkRecord('pokeEdgeFile', pokeEdgeData, pokeEdgeFile)) {
+      const { pokeEdges: own, ...rules } = pokeEdgeData;
+      Object.assign(pokeEdgeRules, rules);
+      for (const record of own) if (checkRecord('pokeEdge', record, pokeEdgeFile)) pokeEdges.push({ file: pokeEdgeFile, record: { ...record, source } });
+    }
     if (fs.existsSync(path.join(dataDir, dir, 'damage-chart.yaml'))) Object.assign(damageChart, read(`${dir}/damage-chart.yaml`));
     const classDir = path.join(dataDir, dir, 'classes'), listed = pack.classes || [];
     for (const name of fs.existsSync(classDir) ? fs.readdirSync(classDir) : []) {
@@ -219,8 +231,8 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   for (const { record } of features) if (record.classId) classFeatureTrees[record.classId].push(record.id);
 
   // Links are only checked once every pack is loaded, so they may cross files.
-  const everything = [...classes, ...edges, ...features, ...grantedFeatures];
-  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, itemSections, items, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, itemSections, items]]]) {
+  const everything = [...classes, ...edges, ...features, ...grantedFeatures, ...pokeEdges];
+  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, itemSections, items, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, itemSections, items, pokeEdges]]]) {
     for (const list of lists) {
       const seen = new Map();
       for (const { record, file } of list) {
@@ -240,6 +252,10 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     specializationSkill: oneOf(RANKS, 'rank'), matchingSpecialization: linkTo(classIds, 'class'), typeLinkedClass: linkTo(edgeIds, 'edge'),
     knownMoves: value => Number.isInteger(value) && value > 0 ? null : 'knownMoves must be a whole number',
     level: value => Number.isInteger(value) ? null : 'level must be a whole number',
+    pokemonLevel: value => Number.isInteger(value) ? null : 'pokemonLevel must be a whole number',
+    pokeEdge: linkTo(ids(pokeEdges), 'Poké Edge'), investedStat: oneOf(STATS, 'Stat'), abilityKeyword: linkTo(new Set(abilityKeywords.map(({ record }) => record.name)), 'keyword'),
+    capability: value => [].concat(value).every(name => typeof name === 'string') ? null : 'capability must be a name or a list of names',
+    trainerCapability: value => typeof value === 'string' ? null : 'trainerCapability must be a name',
     manual: value => typeof value === 'string' ? null : 'manual must be text'
   };
   function checkCondition(condition, where) {
@@ -272,6 +288,11 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   }
 
   const moveNames = new Set(moves.map(({ record }) => record.name));
+  for (const { record, file } of pokeEdges) {
+    const where = `${file} › ${record.id}`, { category, tutorPoints, maxTimes = 1 } = record;
+    if (!pokeEdgeRules.categories.some(({ name }) => name === category)) report(where, `unknown category "${category}"`);
+    if (![tutorPoints, maxTimes].every(value => Number.isInteger(value) && value > 0)) report(where, 'invalid "tutorPoints" or "maxTimes"');
+  }
   checkAbilities();
   checkMoves();
   checkItems();
@@ -338,7 +359,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   // A grant is {feature: id}, with `ifQualified: true` when its prerequisites must be met, or {byChoice: {option: id}}
   // when it depends on the choice made with the Class. {ability: id} and {move: id} give an Ability or a Move to the
   // Trainer: `choice` names the Class option it needs, `rank` the Rank of the Feature, `pokemon: true` gives it to a Pokémon
-  // instead, and `temporary: true` only for a time.
+  // instead, and `temporary: true` only for a time. {pokeEdge: id} gives a Poké Edge to a Pokémon.
   const grantedIds = ids(grantedFeatures), choices = new Map(classes.map(({ record }) => [record.id, (record.choice?.options || []).map(option => option.name)]));
   const grantable = linkTo(new Set([...featureIds, ...grantedIds]), 'feature');
   const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
@@ -361,6 +382,11 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   function checkGrants(list, where, options, ranks) {
     if (!Array.isArray(list) || !list.length) { report(where, 'grants must be a non-empty list'); return; }
     for (const grant of list) {
+      if (grant?.pokeEdge !== undefined) {
+        const { pokeEdge, ifQualified, ...unknown } = grant, problem = VALUES.pokeEdge(pokeEdge);
+        if (problem || Object.keys(unknown).length || ![undefined, true].includes(ifQualified)) report(where, problem || `invalid grant of "${pokeEdge}"`);
+        continue;
+      }
       const element = ['ability', 'move'].find(kind => grant?.[kind] !== undefined);
       if (element) { checkElementGrant(element, grant, where, options, ranks); continue; }
       const { ifQualified, ...link } = grant || {}, [kind, ...extra] = Object.keys(link);
@@ -452,6 +478,8 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     if (stats && (!Number.isInteger(stats.amount) || !Array.isArray(stats.options) || stats.options.some(stat => !TAG.test(`+${stat}`)))) report(where, 'invalid milestoneStats');
   }
 
+  // The conditions of a Poké Edge are about a Pokémon, and the others about the Trainer.
+  const pokeEdgeIds = ids(pokeEdges), kindsIn = value => value && typeof value === 'object' ? [...(Array.isArray(value) ? [] : CONDITION_KINDS.filter(kind => value[kind] !== undefined)), ...Object.values(value).flatMap(kindsIn)] : [];
   // Objects and relations are edited together but published apart.
   const relations = { requires: {}, requiresByRank: {}, grants: {}, crafts: {} };
   for (const { record, file } of everything) {
@@ -462,6 +490,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     if (expected !== structured && !(expected && grantedIds.has(record.id))) report(where, expected ? 'prerequisites text has no matching relations' : 'relations need a prerequisites text');
     if (own.requires && own.requiresByRank) report(where, 'use either requires or requiresByRank');
     const ownRanks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), ownOptions = choices.get(record.classId || record.id) || [];
+    for (const kind of kindsIn([own.requires, own.requiresByRank])) if (!['all', 'any', 'manual'].includes(kind) && POKEMON_KINDS.includes(kind) !== pokeEdgeIds.has(record.id)) report(where, `a "${kind}" condition can't be used here`);
     for (const [name, value] of Object.entries(own)) {
       if (!relations[name]) { report(where, `unknown relation "${name}"`); continue; }
       if (name === 'requires') checkConditions(value, where);
@@ -481,7 +510,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   return {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), itemSections: records(itemSections), items: records(items), damageChart, relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, damageChart, relations, classFeatureTrees
   };
 }
 
@@ -512,7 +541,7 @@ function main() {
       throw new Error(`${file} is out of date. Run "npm run build:data".`);
     }
   }
-  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves, ${catalog.items.length} items.`);
+  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves, ${catalog.items.length} items, ${catalog.pokeEdges.length} Poké Edges.`);
 }
 
 if (require.main === module) {

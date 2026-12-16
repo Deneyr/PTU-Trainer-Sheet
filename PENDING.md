@@ -34,7 +34,9 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Training Experience** (Core pp. 53–54): Train the Reserves doubles the number of Pokémon, Trainer of Champions gives +5. Beast Master uses Intimidate and Groomer an Education Skill for the bonus Experience.
 - **Grace** (Core p. 53): 2 more Poffins for each Pokémon.
 - **Enduring Soul** (Core p. 99): HP added on level up ignores Base Relations, and other Stats need no correction.
-- **Pokémon changed by a Feature**: Dietician, up to 7 Vitamins (Core p. 131); Versatile Wardrobe, two extra Held Item slots (Core p. 137); Fossil Restoration, 2 fewer Tutor Points (Core p. 146); Pusher, free Poké Edges, and Re-Balancing, Base Stats (Core p. 147).
+- **Pokémon changed by a Feature**: Dietician, up to 7 Vitamins (Core p. 131); Versatile Wardrobe, two extra Held Item slots (Core p. 137); Fossil Restoration, 2 fewer Tutor Points (Core p. 146); Re-Balancing, Base Stats (Core p. 147).
+
+- **Poké Edges** (Core pp. 204–205): they are in the catalogue, and only shown in the rules of the Features that give them. Record those of each Pokémon with their Tutor Points and choices (a different Skill, Move or Capability each time, the same Final Evolution for Underdog’s Lessons). Evaluate their prerequisites: their condition kinds always answer “unknown” for now. Remove and refund one whose prerequisites are lost. Pusher gives nine of them for free (Core p. 147), and Empowered Development three for 1 Tutor Point, once per Pokémon, without prerequisites (Core p. 89).
 
 ## Equipped gear: what remains
 
