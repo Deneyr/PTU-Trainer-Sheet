@@ -4,6 +4,12 @@ id: druid
 name: Druid
 group: Game of Throhs
 tags: [Class, Special]
+roles: [Trainer Combat]
+introduction: >-
+  Druids are trainers in-tune with that which grows in the earth. Some may herald themselves as protectors of nature, others
+  as mere observers. Yet others still might only be interested in the power that the untamed wilderness can offer them. But
+  all have the same in common - they are one with the forest, and will use the myriad abilities of nature to turn their
+  enemies into mulch. If you anger one, you’d best make like a tree… and leave.
 skills: [General Education, Survival]
 skillsLabel: General Education, Survival
 featureTreeStatus: transcribed
@@ -14,6 +20,7 @@ choice:
     - {name: Flower Oath, ability: Aroma Veil, tags: [+Special Attack]}
     - {name: Fungal Oath, ability: Effect Spore, tags: [+Special Defense]}
     - {name: Wood Oath, ability: Life Force, tags: [+Attack]}
+linkedType: Grass
 prerequisites: Elemental Connection (Grass), Novice Survival, Novice General Education
 relations:
   requires:
@@ -25,16 +32,18 @@ features:
     name: Druid
     tags: [Class, Special]
     activation: Static
-    summary: "Choose an oath: Flower (gain Aroma Veil and +Special Attack), Fungal (gain Effect Spore and +Special
-      Defense), or Wood (gain Life Force and +Attack). Whenever you gain a Druid Feature, you also gain its
-      Stat Tags."
+    effect: >-
+      Your powers begin to take after either Flowers, Fungi, or Trees. Depending on your oath, you gain an Ability and Stat
+      Tags. Whenever you gain a Druid Feature, you gain the same Stat Tags.
     sourcePage: "79"
 
   - id: druid-green-path
     name: Green Path
     tags: []
     activation: Static
-    summary: Gain Naturewalk (Grassland) and Naturewalk (Forest), and become immune to Moves with the Powder keyword.
+    effect: >-
+      You gain the Naturewalk (Grassland) and Naturewalk (Forest) capabilities, and you are immune to Moves with the Powder
+      keyword.
     sourcePage: "79"
     prerequisites: Druid
     relations:
@@ -45,10 +54,13 @@ features:
     name: Druid's Call
     tags: []
     activation: Scene x2 – Standard Action
-    summary: Grow six small saplings, flowery bushes or mushroom patches (depending on your oath) within 6 meters.
-      Each occupies 1 square; they last until encounter end, act as rough terrain and block line of sight for
-      those without Naturewalk (Forest). Moves learned through Nature’s Embrace may originate from these
-      plants. Requires soil, including soil hidden by only a few inches of paving or similar surface.
+    effect: >-
+      6 small saplings, flowery bushes, or mushroom patches (depending on your oath) suddenly grow within 6 meters of you,
+      occupying 1 square each. This vegetation lasts until the end of the encounter, and acts as rough terrain that blocks
+      line of sight for Pokémon and Trainers without the Naturewalk (Forest) Capability. Whenever you use a Move learned
+      through Nature's Embrace, you may have it originate from these Plants as if they were the user. This Feature must be
+      used on soil, or terrain under which soil is hidden by only a few inches (such as most sidewalks, parking lots, gravel
+      or woodchip lots, etc.)
     sourcePage: "79"
     prerequisites: Green Path
     relations:
@@ -59,11 +71,13 @@ features:
     name: Overgrowth
     tags: []
     activation: 2 AP – Swift Action
-    trigger: You hit with a Druid Move.
-    summary: "One target of the triggering Druid Move is afflicted with Overgrowth: it becomes one step less
-      Resistant to Grass-Type attacks (maximum neutral), cannot recover HP or gain Temporary HP, and you gain
-      those amounts instead. Removed when the target Takes a Breather or is hit by a damaging Fire-, Ice-,
-      Poison-, Flying- or Bug-Type attack. Once per target per Scene."
+    trigger: You hit with a Druid Move
+    effect: >-
+      One target of the triggering Move is afflicted with Overgrowth. As long as the target is afflicted, they are one step
+      less Resistant to Grass-Type attacks, to a maximum of neutral damage, and they cannot recover Hit Points or gain
+      Temporary Hit Points. Whenever they would do so, you gain those Hit Points or Temporary Hit Points instead. Overgrowth
+      is removed when the target Takes a Breather or is hit by a damaging Fire, Ice, Poison, Flying, or Bug-Type attack.
+      Overgrowth may only affect a target once per Scene.
     sourcePage: "79"
     prerequisites: Nature’s Embrace Rank 3
     relations:
@@ -74,15 +88,33 @@ features:
     name: Nature’s Embrace
     tags: [Ranked 3]
     activation: Static
-    summary: "Ranked 3. Learn two Moves from the list at the Rank gained or lower. Rank 1: Cotton Spore (no
-      prerequisite), Ingrain (Wood Oath), Mega Drain (none), Razor Leaf (none), Stun Spore (Fungal Oath),
-      Sweet Scent (Flower Oath). Rank 2: Aromatherapy (Flower Oath), Energy Ball (none), Giga Drain (Fungal
-      Oath), Magical Leaf (none), Seed Bomb (none), Spiky Shield (Wood Oath). Rank 3: Leech Seed (none), Petal
-      Blizzard (Wood Oath), Petal Dance (Flower Oath), Power Whip (none), Solar Beam (none), Spore (Fungal
-      Oath)."
+    effect: You learn 2 Moves chosen from the list below, marked with the Rank of this Feature you are gaining or lower.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Cotton Spore
+        - {name: Ingrain, classChoice: Wood Oath}
+        - name: Mega Drain
+        - name: Razor Leaf
+        - {name: Stun Spore, classChoice: Fungal Oath}
+        - {name: Sweet Scent, classChoice: Flower Oath}
+        - {name: Aromatherapy, rank: 2, classChoice: Flower Oath}
+        - {name: Energy Ball, rank: 2}
+        - {name: Giga Drain, rank: 2, classChoice: Fungal Oath}
+        - {name: Magical Leaf, rank: 2}
+        - {name: Seed Bomb, rank: 2}
+        - {name: Spiky Shield, rank: 2, classChoice: Wood Oath}
+        - {name: Leech Seed, rank: 3}
+        - {name: Petal Blizzard, rank: 3, classChoice: Wood Oath}
+        - {name: Petal Dance, rank: 3, classChoice: Flower Oath}
+        - {name: Power Whip, rank: 3}
+        - {name: Solar Beam, rank: 3}
+        - {name: Spore, rank: 3, classChoice: Fungal Oath}
     sourcePage: "79"
-    prerequisites: "Rank 1: Druid; Rank 2: Adept Survival or General Education; Rank 3: Expert Survival or General
-      Education"
+    dataNote: The Move list of the book calls the Wood Oath “Tree Oath” (GoT p. 79).
+    prerequisites: >-
+      Rank 1: Druid; Rank 2: Adept Survival or General Education; Rank 3: Expert Survival or General Education
     relations:
       requiresByRank:
         1:

@@ -201,3 +201,7 @@ test('the other [Branch] Classes deduce their specializations from their Feature
   sheet.setClassChoice(statAce, 'choice', 'Speed');
   assert.equal(sheet.state.features[3].specialization, 'Speed');
 });
+
+test('the penalty of Disruption Order is defined (erratum to Core p. 120)', () => {
+  assert.match(catalog.features.find(item => item.id === 'type-ace-disruption-order').effect, /-X to Accuracy Rolls, where X is your Type-Linked Skill Rank/);
+});

@@ -4,10 +4,25 @@ id: earth-shaker
 name: Earth Shaker
 group: Game of Throhs
 tags: [Class, +Defense]
+roles: [Trainer Combat]
+introduction: >-
+  The earth is the very foundation that the world’s life lives on. Little by little, it moves, unceasingly changing itself
+  bit by bit. Continents drift. Volcanoes rise. The earth quakes, shakes and cracks open. Those with the steady, unyielding
+  nature of the land are Earth Shakers. As unflinching as the ground itself, these souls control the very substance on which
+  they - and their enemies - stand. Whether the earth parts, the sand streams, or balance is lost, these patient trainers
+  will overcome any odds to ensure they and their allies are the only ones left standing on solid ground.
 skills: [Focus, Intuition]
 skillsLabel: Focus, Intuition
+choice:
+  label: Move
+  count: 2
+  options:
+    - name: Bulldoze
+    - name: Mud Shot
+    - name: Sand Attack
 featureTreeStatus: transcribed
 classFeaturePage: "81"
+linkedType: Ground
 prerequisites: Elemental Connection (Ground), Novice Intuition, Novice Focus
 relations:
   requires:
@@ -19,14 +34,14 @@ features:
     name: Earth Shaker
     tags: [Class, +Defense]
     activation: Static
-    summary: Choose two of Bulldoze, Mud Shot, or Sand-Attack. You learn the chosen Moves.
+    effect: Pick two of Bulldoze, Mud Shot, or Sand-Attack. You learn the chosen Moves.
     sourcePage: "81"
 
   - id: earth-shaker-earthen-bond
     name: Earthen Bond
     tags: [+Defense]
     activation: Static
-    summary: You gain Tremorsense and Naturewalk (Cave, Mountain, and Desert).
+    effect: You gain the Tremorsense Capability, and you gain Naturewalk for Cave, Mountain and Desert.
     sourcePage: "81"
     prerequisites: Earth Shaker
     relations:
@@ -37,7 +52,14 @@ features:
     name: Ground Out
     tags: [+Defense]
     activation: Static
-    summary: Choose two of Drill Run, Magnitude, or Mud Bomb. You learn the chosen Moves.
+    effect: Pick two of Drill Run, Magnitude, or Mud Bomb. You learn the chosen Moves.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Drill Run
+        - name: Magnitude
+        - name: Mud Bomb
     sourcePage: "81"
     prerequisites: Earth Shaker, Expert Focus or Intuition
     relations:
@@ -47,9 +69,15 @@ features:
 
   - id: earth-shaker-earth-mother-s-blessing
     name: Earth Mother’s Blessing
-    tags: [+Defense, Ranked 2]
+    tags: [Ranked 2, +Defense]
     activation: Static
-    summary: Each Rank, choose Arena Trap or Lightning Rod. You gain the chosen Ability. Rank 2 requires Ground Out.
+    effect: Each Rank, choose Arena Trap or Lightning Rod. You gain the chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Arena Trap
+        - name: Lightning Rod
     sourcePage: "81"
     prerequisites: "Rank 1: Adept Focus or Intuition; Rank 2: Ground Out, Master Focus or Intuition"
     relations:
@@ -64,7 +92,14 @@ features:
     name: Tectonic Shift
     tags: [+Defense]
     activation: Static
-    summary: Choose two of Earthquake, Earth Power, or Sand Tomb. You learn the chosen Moves.
+    effect: Pick two of Earthquake, Earth Power, or Sand Tomb. You learn the chosen Moves.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Earthquake
+        - name: Earth Power
+        - name: Sand Tomb
     sourcePage: "81"
     prerequisites: Ground Out, Master Focus or Intuition
     relations:
@@ -76,8 +111,10 @@ features:
     name: Earthshifter
     tags: [+Defense]
     activation: 2 AP – Swift Action
-    summary: "Trigger: You hit with a damaging Ground-Type Move. Initiate a Trip Maneuver against one target of
-      the Move; it automatically hits, and you may use Focus or Intuition for the opposed check."
+    trigger: You hit with a damaging Ground Type Move
+    effect: >-
+      You initiate a Trip Maneuver against 1 target of the Move. The Maneuver automatically hits, and you may use your Focus
+      or Intuition for the opposed check.
     sourcePage: "81"
     prerequisites: Ground Out
     relations:

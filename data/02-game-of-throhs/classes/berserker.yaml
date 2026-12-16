@@ -4,6 +4,20 @@ id: berserker
 name: Berserker
 group: Game of Throhs
 tags: [Class, +HP, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  Stories of Berserkers have been passed down through the ages telling of savage warriors who channel their anger into a
+  trance-like frenzy. In reality, the way of the Berserker is more controlled than barbaric; they are warriors who have
+  learned to not only fight through injuries that would hinder most, but also harness that pain as a weapon against their
+  enemies. While many of these warriors are capable of entering the frenzied battle trance, doing so is something they often
+  strive to avoid. After all, an angry, injured Ursaring might not be able to tell friend from foe in a heated battle, and
+  neither can they.
+
+  Berserker takes some of the ideas from Taskmaster and Enduring Soul and applys them to a Trainer. They are tough to put
+  down, and get stronger the more they get injured. This class pairs well with classes that like to get in the thick of
+  things, like Fortress, Roughneck and Martial Artist. It can also work well with more mobile classes like Skirmisher or
+  Ninja by giving them something to fall back on when their mobility is taken away from them, or they jump into more trouble
+  than they were asking for.
 skills: [Combat, Intimidate]
 skillsLabel: Combat, Intimidate
 featureTreeStatus: transcribed
@@ -16,18 +30,24 @@ relations:
 features:
   - id: berserker-berserker
     name: Berserker
-    tags: [Class, Weapon, +HP]
+    tags: [Class, +HP, Weapon]
     activation: Static
-    summary: You learn the Moves Rage and Flail. You may use these Moves as Weapon Attacks while wielding Melee
-      Weapons.
+    effect: You learn the Moves Rage and Flail. You may use these moves as a Weapon Attack when wielding Melee Weapons.
+    moveList: {1: [Rage, Flail]}
     sourcePage: "49"
 
   - id: berserker-power-of-rage
     name: Power of Rage
     tags: [+HP]
     activation: Static
-    summary: Choose Enduring Rage or White Flame. You gain the chosen Ability.
+    effect: Choose Enduring Rage, or White Flame. You gain the chosen Ability.
+    choice:
+      label: Ability
+      options:
+        - name: Enduring Rage
+        - name: White Flame
     sourcePage: "49"
+    dataNote: The book prints “Moves:” before this effect (GoT p. 49).
     prerequisites: Berserker
     relations:
       requires:
@@ -37,9 +57,10 @@ features:
     name: Lessons In Rage & Pain
     tags: [+HP]
     activation: Static
-    summary: While you have at least 1 Injury, add your Intimidate Rank plus your number of Injuries to Damage
-      Rolls with Rage, Flail, Fury Swipes, Thrash and Weapon Attacks. You do not lose HP from being Heavily
-      Injured, and Injuries beyond the fifth do not reduce your Maximum Hit Points.
+    effect: >-
+      While you have at least 1 Injury, add +X to your Damage Rolls with Rage, Flail, Fury Swipes, Thrash, and Weapon
+      Attacks. X is equal to your Intimidate Rank plus the number of Injuries you have. You do not lose Hit Points from
+      being Heavily Injured, and Injuries beyond the 5th do not lower your Maximum Hit Points.
     sourcePage: "49"
     prerequisites: Berserker, Adept Intimidate
     relations:
@@ -51,9 +72,11 @@ features:
     name: Frenzy
     tags: [+HP]
     activation: Scene x2 – Free Action
-    summary: "Condition: You must be Enraged. You may immediately take your turn with Priority; if you do, you are
-      cured of Slowed and Stuck for this turn and gain +2 Critical Hit Range, Movement Speed, and Acrobatics,
-      Athletics, Combat and Intimidate Checks."
+    condition: You must be Enraged to use this Feature
+    effect: >-
+      You may immediately take your turn with Priority. If you do, you are instantly cured of Slowed and Stuck, and for the
+      rest of this turn gain a +2 Bonus to Critical Hit Range, +2 Bonus to Movement Speed, and +2 Bonus to Acrobatics,
+      Athletics, Combat, and Intimidate Checks.
     sourcePage: "49"
     prerequisites: Berserker, Adept Combat
     relations:
@@ -65,11 +88,12 @@ features:
     name: Fight On and On
     tags: [+HP]
     activation: Daily – Free Action
-    summary: "Trigger: Your Hit Points are lowered to or below 0 while Enraged. You do not Faint until reaching
-      -50% of your Max Hit Points. If you have 5 or more Injuries, this Feature may be used regardless of
-      Frequency."
+    trigger: Your Hit Points are lowered to or below 0 while Enraged.
+    effect: >-
+      You are not Fainted; you instead Faint upon reaching -50% of your Max Hit Points. If you have 5 or more injuries, you
+      may use this Feature regardless of Frequency.
     sourcePage: "49"
-    prerequisites: Lessons In Rage & Pain, Adept Combat
+    prerequisites: Lessons in Rage and Pain, Adept Combat
     relations:
       requires:
         - feature: berserker-lessons-in-rage-pain
@@ -77,9 +101,11 @@ features:
 
   - id: berserker-crash-and-smash
     name: Crash and Smash
-    tags: [Weapon, +HP]
+    tags: [+HP, Weapon]
     activation: Static
-    summary: You learn Double Edge and Thrash. You may use these Moves as Weapon Attacks when wielding Melee Weapons.
+    effect: >-
+      You learn the Moves Double Edge and Thrash. You may use these moves as a Weapon Attack when wielding Melee Weapons.
+    moveList: {1: [Double-Edge, Thrash]}
     sourcePage: "49"
     prerequisites: Frenzy, Expert Combat
     relations:
@@ -91,9 +117,11 @@ features:
     name: Push it to the Limit
     tags: [+HP]
     activation: At-Will – Free Action
-    summary: "Trigger: You hit with a Berserker Move or Weapon Attack. Before resolving the attack, gain one
-      Injury and a Tick of Temporary Hit Points; you may also cure a Persistent Status Affliction. The
-      triggering attack doubles the damage bonus from Lessons In Rage & Pain."
+    trigger: You hit with a Berserker Move or Weapon Attack
+    effect: >-
+      Immediately gain one Injury before resolving the triggering attack. You gain a Tick of Temporary Hit Points and may
+      cure yourself of a Persistent Status Affliction. The triggering attack doubles your damage bonus from Lessons in Rage
+      and Pain.
     sourcePage: "49"
     prerequisites: Lessons in Rage and Pain, Expert Intimidate
     relations:

@@ -4,10 +4,19 @@ id: shade-caller
 name: Shade Caller
 group: Game of Throhs
 tags: [Class, +Attack or Special Attack]
+roles: [Trainer Combat, Travel and Investigation]
+introduction: >-
+  Mankind has long been afraid of the dark. Without the light, once familiar spaces can become difficult to navigate.
+  Creatures of the night emerge from their dens and begin to go on the prowl for their next meal. And those poor souls who
+  get caught in the wrong place, at the wrong time, become swallowed by it, never to be seen again. The Shade Caller is not
+  one such soul. These trainers embrace the Dark, and revel in it. The lightless areas of the gloom are their playground, a
+  medium they move through more easily than fish through water. Their attacks may come from anywhere, and strike with
+  unnatural precision. They are the night. They are Shade Callers.
 skills: [Guile, Stealth]
 skillsLabel: Guile, Stealth
 featureTreeStatus: transcribed
 classFeaturePage: "65"
+linkedType: Dark
 prerequisites: Elemental Connection (Dark), Novice Guile, Novice Stealth
 relations:
   requires:
@@ -19,14 +28,15 @@ features:
     name: Shade Caller
     tags: [Class, +Attack or Special Attack]
     activation: Static
-    summary: You learn the Moves Faint Attack and Snarl.
+    effect: You learn the Moves Faint Attack and Snarl.
+    moveList: {1: [Feint Attack, Snarl]}
     sourcePage: "65"
 
   - id: shade-caller-twisted-soul
     name: Twisted Soul
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: You gain the Twisted Power Ability.
+    effect: You gain the Twisted Power Ability.
     sourcePage: "65"
     prerequisites: Shade Caller
     relations:
@@ -37,10 +47,11 @@ features:
     name: Living Shadow
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: "Your Shadow can attack others: your Dark-Type Moves may originate from any Square adjacent to you.
-      In complete darkness, they may originate from any completely dark square within X meters, where X is the
-      higher of your Guile or Stealth Rank. Attacks originating from Living Shadow do not trigger effects that
-      rely on being hit with a melee attack."
+    effect: >-
+      Your own Shadow can attack others; you may have your Dark Type Moves originate from any Square adjacent to you. If you
+      are fighting among complete darkness, you may have your Dark Type Moves originate from any square within X meters that
+      is completely dark, where X is the higher of your Guile or Stealth Rank. Attacks originating from Living Shadow do not
+      trigger effects that rely on being hit with a melee attack.
     sourcePage: "65"
     prerequisites: Shade Caller
     relations:
@@ -51,7 +62,8 @@ features:
     name: Sharpen Shadows
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: You learn Dark Pulse and Night Slash.
+    effect: You learn Dark Pulse and Night Slash
+    moveList: {1: [Dark Pulse, Night Slash]}
     sourcePage: "65"
     prerequisites: Shade Caller, Expert Guile or Stealth
     relations:
@@ -63,7 +75,8 @@ features:
     name: Heart of Darkness
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: You learn Night Daze and Punishment.
+    effect: You learn Night Daze and Punishment
+    moveList: {1: [Night Daze, Punishment]}
     sourcePage: "65"
     prerequisites: Sharpen Shadows, Master Guile or Stealth
     relations:
@@ -75,9 +88,11 @@ features:
     name: World of Darkness
     tags: [+Attack or Special Attack]
     activation: 2 AP – Standard Action
-    summary: Create a zone of Shifting Darkness in a Burst 2 around you until the end of the encounter. Targets
-      without Darkvision attacking from or into the Shifting Darkness take -3 to Accuracy. You may count
-      Shifting Darkness as complete darkness for Living Shadow. As a Static effect, you also gain Darkvision.
+    effect: >-
+      You create a zone of Shifting Darkness in a Burst 2 around you, which persists until the end of the encounter. All
+      targets without Darkvision attacking from or into the Shifting Darkness receive a -3 penalty to Accuracy. You may
+      count Shifting Darkness as complete darkness for the purposes of activating your Living Shadow. As a Static effect,
+      you also gain the Darkvision Capability.
     sourcePage: "65"
     prerequisites: Shade Caller, Adept Guile or Stealth
     relations:
@@ -89,7 +104,13 @@ features:
     name: Dark Soul
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: Choose Shadow Tag or Super Luck. You gain the chosen Ability.
+    effect: Choose Shadow Tag or Super Luck. You gain the chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Shadow Tag
+        - name: Super Luck
     sourcePage: "65"
     prerequisites: Shade Caller, Master Guile or Stealth
     relations:

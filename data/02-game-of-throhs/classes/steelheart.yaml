@@ -4,10 +4,20 @@ id: steelheart
 name: Steelheart
 group: Game of Throhs
 tags: [Class, +Defense, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  What was once a curiosity buried in the ground was tempered by mankind into the foundation of society. Weapons and armor
+  to defend themselves, beams to support their houses, circuitry housed within complex devices… Metal has come a long way
+  since man first discovered it and learned how to alloy it to match or exceed the iron hides of Aggron. The strength of
+  Steel is unyielding to man or mon, and those gifted few who know this better than anyone are the Steelhearts. Possessing
+  immense durability, these men and women are living siege engines, taking any blow and offering an unrelenting assault in
+  turn. They do not yield, they do not break. They are the bone of their swords, the heart of their armor. They know that
+  the hardest metal known to man is no Dragonforce, but the spirit of Steel within themselves and their unlimited blades.
 skills: [Athletics, Focus]
 skillsLabel: Athletics, Focus
 featureTreeStatus: transcribed
 classFeaturePage: "91"
+linkedType: Steel
 prerequisites: Elemental Connection (Steel), Novice Athletics, Novice Focus
 relations:
   requires:
@@ -17,20 +27,22 @@ relations:
 features:
   - id: steelheart-steelheart
     name: Steelheart
-    tags: [Class, Weapon, +Defense]
+    tags: [Class, +Defense, Weapon]
     activation: Static
-    summary: When wielding metal Melee Weapons, you may use Athletics or Focus instead of Combat to determine your
-      Struggle Attack Damage Base, qualify for a Weapon’s Moves, and resist Disarm Checks. When your Weapon
-      Attack hits a foe who hit you with a Melee attack earlier in the same round, that foe loses a Tick of
-      Hit Points.
+    effect: >-
+      When wielding metal Melee Weapons, you may use Athletics or Focus instead of Combat to determine the Damage Base of
+      your Struggle Attacks, to qualify for a Weapon’s Moves, and to resist Disarm Checks. Whenever your Weapon Attacks hit
+      a foe who has previously hit you with a Melee attack in the same round, the foe loses a Tick of Hit Points.
     sourcePage: "91"
 
   - id: steelheart-champion-of-steel
     name: Champion of Steel
-    tags: [Weapon, +Defense]
+    tags: [+Defense, Weapon]
     activation: 1 AP – Free Action
-    summary: "Trigger: You make a Weapon Attack. The attack or Move increases your Defense by 1 Combat Stage on
-      16+, and you may have it deal Steel-Type Damage."
+    trigger: You make a Weapon Attack.
+    effect: >-
+      The attack or Move increases your Defense by 1 Combat Stage on 16+ and you may have it deal Steel-Type Damage if you
+      wish.
     sourcePage: "91"
     prerequisites: Steelheart
     relations:
@@ -39,10 +51,12 @@ features:
 
   - id: steelheart-steel-wind
     name: Steel Wind
-    tags: [Weapon, +Defense]
+    tags: [+Defense, Weapon]
     activation: Static
-    summary: You learn Bullet Punch and Metal Claw. You may use these Moves as Weapon Attacks when wielding Melee
+    effect: >-
+      You learn the Moves Bullet Punch and Metal Claw. You may use these Moves as Weapon Attacks when wielding Melee
       Weapons.
+    moveList: {1: [Bullet Punch, Metal Claw]}
     sourcePage: "91"
     prerequisites: Steelheart
     relations:
@@ -53,9 +67,10 @@ features:
     name: Reactive Armour
     tags: [+Defense]
     activation: Scene x2 – Free Action
-    summary: "Trigger: You gain an Injury or take a Critical Hit while wearing metallic Armor. All foes within
-      Burst 1 lose HP equal to double your Athletics or Focus Rank, and you gain Damage Reduction equal to
-      double that Rank for one full round."
+    trigger: You gain an Injury or take a Critical Hit while wearing metallic Armor
+    effect: >-
+      All foes within a Burst 1 lose Hit Points equal to double your Athletics or Focus Rank, and you gain Damage Reduction
+      equal to double your Athletics or Focus Rank for one full round.
     sourcePage: "91"
     prerequisites: Steelheart, Adept Athletics or Focus
     relations:
@@ -67,7 +82,7 @@ features:
     name: Impenetrable
     tags: [+Defense]
     activation: Static
-    summary: You gain the Bulletproof Ability.
+    effect: You gain the Bulletproof Ability.
     sourcePage: "91"
     prerequisites: Steelheart, Expert Athletics or Focus
     relations:
@@ -77,25 +92,54 @@ features:
 
   - id: steelheart-master-of-arms
     name: Master of Arms
-    tags: [Weapon, +Defense]
+    tags: [+Defense, Weapon]
     activation: Static
-    summary: You learn the Call to Arms and Unlimited Steel Works Talents.
+    effect: You learn the Call to Arms and Unlimited Steel Works Talents.
     sourcePage: "91"
     prerequisites: Steelheart, Expert Athletics or Focus
     relations:
       requires:
         - feature: steelheart-steelheart
         - {skill: [Athletics, Focus], rank: Expert}
+      grants:
+        - feature: call-to-arms-steelheart
+        - feature: unlimited-steel-works-steelheart
 
   - id: steelheart-man-of-steel
     name: Man of Steel
-    tags: [Weapon, +Defense]
+    tags: [+Defense, Weapon]
     activation: Static
-    summary: You learn Meteor Mash and King’s Shield. You may use these Moves as Weapon Attacks when wielding
-      Melee Weapons.
+    effect: >-
+      You learn the Moves Meteor Mash and King’s Shield. You may use these Moves as Weapon Attacks when wielding Melee
+      Weapons.
+    moveList: {1: [Meteor Mash, King’s Shield]}
     sourcePage: "91"
     prerequisites: Steelheart, Master Athletics or Focus
     relations:
       requires:
         - feature: steelheart-steelheart
         - {skill: [Athletics, Focus], rank: Master}
+
+grantedFeatures:
+  - id: call-to-arms-steelheart
+    name: Call to Arms
+    tags: []
+    activation: At-Will – Extended Action
+    target: A Metal Weapon
+    effect: >-
+      You create a Steelheart Bond with the target Weapon. You may only have one Steelheart Bond at a time; if you create a
+      new Bond, all old Bonds are lost. As a Shift Action, you may beckon your Steelheart Bonded Weapon to your hands if it
+      is within 10 meters. If it is being held by someone else who does not want to let go of the weapon, make an Athletics
+      or Focus vs Athletics Opposed Check. If you win, they their lose grip on your Weapon and it flies to your hand as
+      normal.
+    sourcePage: "91"
+
+  - id: unlimited-steel-works-steelheart
+    name: Unlimited Steel Works
+    tags: []
+    activation: At-Will – Extended Action
+    target: Your Steelheart Bond Weapon
+    effect: >-
+      You may replace the Move(s) granted by the target Weapon with any other standard Weapon Moves, within Limitations.
+      Weapons may still only grant one Adept and one Master Move at a maximum.
+    sourcePage: "91"

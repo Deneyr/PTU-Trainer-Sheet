@@ -4,10 +4,19 @@ id: glamour-weaver
 name: Glamour Weaver
 group: Game of Throhs
 tags: [Class, +Special Attack]
+roles: [Trainer Combat]
+introduction: >-
+  Fairies are one of the most mysterious groups among Pokémon. Shimmering, dancing lights leading to dancing Pokémon within
+  circles of stones or mushrooms… Who are these creatures? Why do they frolic so cutely? Why can these creatures of fable
+  withstand the might of Dragons? Few know the secrets to these questions, and fewer still are those who know the origins of
+  the fey-aligned ‘magical girls’ that emulate the illusionary powers of these mysterious beings. These so called Glamour
+  Weavers bend the line between fact and fiction, taking on a fey aspect in their Enchanting Transformations… Are their
+  hearts pure, or do their glamours mask their true selves as well? Only the Glamour Weavers can answer that question...
 skills: [Charm, Occult Education]
 skillsLabel: Charm, Occult Education
 featureTreeStatus: transcribed
 classFeaturePage: "71"
+linkedType: Fairy
 prerequisites: Elemental Connection (Fairy), Novice Charm, Novice Occult Education
 relations:
   requires:
@@ -19,7 +28,8 @@ features:
     name: Glamour Weaver
     tags: [Class, +Special Attack]
     activation: Static
-    summary: You learn the Moves Sweet Kiss and Disarming Voice.
+    effect: You learn the Moves Sweet Kiss and Disarming Voice.
+    moveList: {1: [Sweet Kiss, Disarming Voice]}
     sourcePage: "71"
 
   - id: glamour-weaver-fey-law
@@ -27,10 +37,11 @@ features:
     tags: [+Special Attack]
     activation: 1 AP – Swift Action
     trigger: You hit a foe with a damaging Fairy attack
-    summary: "Trigger: You hit a foe with a damaging Fairy attack. Choose Status-Class, Combat Maneuver, attacks
-      with an unmodified Damage Base 10 or higher, or an Elemental Type. The foe is Bound and takes a penalty
-      to all rolls to use attacks with that trait equal to half your Charm or Occult Education Rank until the
-      end of the Scene. You may Unbind them as a Free Action; a target cannot have multiple Bound instances."
+    effect: >-
+      Choose one of the following: Status-Class, Combat Maneuver, attacks with an unmodified Damage Base 10 or higher, or an
+      Elemental Type. The triggering foe is Bound; they suffer a -X penalty to all rolls made to use attacks with the chosen
+      trait. X is equal to half your Charm or Occult Education Rank. The Bound condition lasts until the end of a Scene. You
+      may unbind someone as a Free Action at any time. A target may not have multiple instances of Bound applied at once.
     sourcePage: "71"
     prerequisites: Glamour Weaver
     relations:
@@ -41,11 +52,21 @@ features:
     name: Enchanting Transformation
     tags: [+Special Attack]
     activation: Bind 2 AP – Shift Action
-    summary: "While Bound, you gain +5 Damage Resistance against Dragon-, Fighting-, Dark- and Bug-Typed attacks,
-      and your Glamour Weaver Moves gain additional effects: Sweet Kiss ignores Speed Evasion; Disarming Voice
-      may be Line 4 or Cone 2; Dazzling Gleam lowers Accuracy by 1 on even-numbered rolls; Draining Kiss
-      grants an additional Tick of HP; Moonblast makes missed targets lose a Tick of HP; Aromatic Mist grants
-      affected allies +2 to their next Save Check."
+    effect: >-
+      You perform a magical transformation on yourself. While this Feature is Bound, you gain +5 Damage Resistance against
+      Dragon, Fighting, Dark, and Bug-Typed attacks and your Glamour Weaver Moves have the additional effects below.
+
+      » Sweet Kiss: Sweet Kiss ignores Speed Evasion.
+
+      » Disarming Voice: You may also choose to use Disarming Voice as a Line 4 or Cone 2.
+
+      » Dazzling Gleam: On Even-Numbered rolls, targets hit by Dazzling Gleam have their Accuracy Lowered by 1.
+
+      » Draining Kiss: You gain an additional Tick of Hit Points when gaining Hit Points from Draining Kiss.
+
+      » Moonblast: Whenever Moonblast misses a target, they lose a Tick of Hit Points.
+
+      » Aromatic Mist: All allies affected by Aromatic Mist gain a +2 bonus to their next Save Check.
     sourcePage: "71"
     prerequisites: Glamour Weaver
     relations:
@@ -56,7 +77,8 @@ features:
     name: Passionato Harmony
     tags: [+Special Attack]
     activation: Static
-    summary: You learn Dazzling Gleam and Draining Kiss.
+    effect: You learn the Moves Dazzling Gleam and Draining Kiss.
+    moveList: {1: [Dazzling Gleam, Draining Kiss]}
     sourcePage: "71"
     prerequisites: Glamour Weaver, Expert Charm or Occult Education
     relations:
@@ -68,7 +90,8 @@ features:
     name: Lucky Clover Grand Finale
     tags: [+Special Attack]
     activation: Static
-    summary: You learn Moonblast and Aromatic Mist.
+    effect: You learn the Moves Moonblast and Aromatic Mist.
+    moveList: {1: [Moonblast, Aromatic Mist]}
     sourcePage: "71"
     prerequisites: Passionato Harmony, Master Charm or Occult Education
     relations:
@@ -80,7 +103,13 @@ features:
     name: Glamour Mastery
     tags: [+Special Attack]
     activation: Static
-    summary: Choose Magic Guard or Magic Bounce. You gain the chosen Ability.
+    effect: Choose Magic Guard or Magic Bounce. You gain the Chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Magic Guard
+        - name: Magic Bounce
     sourcePage: "71"
     prerequisites: 4 Glamour Weaver Features
     relations:
@@ -91,10 +120,12 @@ features:
     name: Magical Burst
     tags: [+Special Attack]
     activation: Scene – Standard Action
-    summary: "Condition: Enchanting Transformation must be Bound. Use a Glamour Weaver Move as Burst 3, Friendly,
-      Exhaust, Smite. Allies in the area gain a Tick of Temporary Hit Points or cure one Volatile Affliction.
-      Enchanting Transformation immediately becomes Unbound, and its Bind AP is spent rather than becoming
-      available again."
+    condition: You must have Enchanting Transformation Bound to use Magical Burst
+    effect: >-
+      Use a Glamour Weaver Move as if it had the range Burst 3, Friendly, Exhaust, Smite. All allies within the
+      area-of-effect gain a Tick of Temporary Hit Points or cure themselves of one Volatile Affliction. Enchanting
+      Transformation immediately becomes Unbound, and the AP used to bind it becomes spent instead of becoming available
+      again.
     sourcePage: "71"
     prerequisites: Enchanting Transformation, Passionato Harmony
     relations:

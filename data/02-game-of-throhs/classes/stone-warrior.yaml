@@ -4,10 +4,20 @@ id: stone-warrior
 name: Stone Warrior
 group: Game of Throhs
 tags: [Class, +Defense]
+roles: [Trainer Combat]
+introduction: >-
+  While the supernatural effects of an Elemental Connection aren’t always obvious, those with a Rock Connection show it in a
+  way that’s pretty gneiss; their skin gets thicker, bones more durable, and overall exhibit more physical endurance than
+  whats considered normal. They also exhibit some limited ability to materialize earthen matter and weaponize it, much like
+  a Rock Type Pokémon . These individuals are known as Stone Warriors, and are often guided since an early age to put their
+  natural skills to use. These earthen guardians make excellent bodyguards, and many corporate fat cats, politicians and
+  celebrities seek them out for employment. Because of this, some might think that these guys are all bark and no bite, but
+  you can’t take the ability to materialize rocks for granite.
 skills: [Combat, Survival]
 skillsLabel: Combat, Survival
 featureTreeStatus: transcribed
 classFeaturePage: "89"
+linkedType: Rock
 prerequisites: Elemental Connection (Rock), Novice Combat, Novice Survival
 relations:
   requires:
@@ -19,19 +29,27 @@ features:
     name: Stone Warrior
     tags: [Class, +Defense]
     activation: Static
-    summary: You learn the Moves Rock Tomb and Wide Guard.
+    effect: You learn the Moves Rock Tomb and Wide Guard.
+    moveList: {1: [Rock Tomb, Wide Guard]}
     sourcePage: "89"
 
   - id: stone-warrior-stone-stance
     name: Stone Stance
     tags: [+Defense]
     activation: Bind 2 AP – Standard Action
-    summary: "While this Feature remains bound, choose one stance. You may switch the active stance as a Standard
-      Action without rebinding AP. Stances do not apply unless standing on a solid surface (not deep mud or
-      snow), and do not apply while swimming or flying. Falling Boulder: +5 to all Damage Rolls, but lose 5 HP
-      from Recoil whenever you hit with an attack. Moon Mountain: -5 Initiative, gain 5 Damage Reduction, and
-      immunity to Push or Pull effects. Roiling Earth: after a successful Intercept, you may make a Struggle
-      Attack against a foe within range."
+    effect: >-
+      You adopt one of the stances below, gaining the effects of the stance while this Feature remains bound. You may switch
+      your active Stance as a Standard Action without rebinding your AP. The benefits from this Feature do not apply if you
+      are not standing on a solid surface, such as deep mud or snow, or if you are outright swimming or even flying.
+
+      • Falling Boulder Stance: You gain a +5 bonus to all Damage Rolls, but lose 5 HP from Recoil whenever you hit with an
+      attack.
+
+      • Moon Mountain Stance: Your initiative is lowered by -5, but you gain 5 Damage Reduction and are immune to Push or
+      Pull effects.
+
+      • Roiling Earth Stance: After a successful Intercept action, you may make a Struggle Attack against a foe within
+      range.
     sourcePage: "89"
     prerequisites: Stone Warrior
     relations:
@@ -40,10 +58,19 @@ features:
 
   - id: stone-warrior-rock-power
     name: Rock Power
-    tags: [+Defense, Ranked 2]
+    tags: [Ranked 2, +Defense]
     activation: Static
-    summary: Each Rank, choose Sturdy, Rock Head, Run Up, or Sand Veil. You gain the chosen Ability. If you choose
-      Sand Veil, sand counts as a solid surface for Stone Stance.
+    effect: >-
+      Each Rank, choose one of Sturdy, Rock Head, Run Up, or Sand Veil. You gain the chosen Ability. If you choose Sand
+      Veil, you may consider sand a “solid surface” for the purposes of Stone Stance.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Sturdy
+        - name: Rock Head
+        - name: Run Up
+        - name: Sand Veil
     sourcePage: "89"
     prerequisites: "Rank 1: Adept Combat or Survival; Rank 2: Expert Combat or Survival"
     relations:
@@ -57,7 +84,8 @@ features:
     name: Shards of Stone
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Rock Slide and Stealth Rock.
+    effect: You learn the Moves Rock Slide and Stealth Rock
+    moveList: {1: [Rock Slide, Stealth Rock]}
     sourcePage: "89"
     prerequisites: Expert Combat or Survival
     relations:
@@ -68,7 +96,8 @@ features:
     name: Stone Cold Finish
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Stone Edge and Head Smash.
+    effect: You learn the Moves Stone Edge and Head Smash.
+    moveList: {1: [Stone Edge, Head Smash]}
     sourcePage: "89"
     prerequisites: Shards of Stone, Master Combat or Survival
     relations:
@@ -80,7 +109,7 @@ features:
     name: Stone Stance Mastery
     tags: [+Defense]
     activation: Static
-    summary: Whenever you bind Stone Stance, you may choose two stances and apply both effects.
+    effect: Whenever you bind Stone Stance, you may choose two Stances and apply the effects of both.
     sourcePage: "89"
     prerequisites: Stone Stance, Master Combat or Survival
     relations:

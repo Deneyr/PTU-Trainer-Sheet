@@ -4,10 +4,19 @@ id: apparition
 name: Apparition
 group: Game of Throhs
 tags: [Class, +Attack, Weapon]
+roles: [Trainer Combat, Travel and Investigation]
+introduction: >-
+  Spooky, scary skeletons don’t send shivers down their spines - the Apparitions are trainers with an intense connection to
+  the spiritual Ghost type and an inclination to a knife in the dark. As ephemeral as the mischievous souls that still walk
+  the realm, these gifted tow the line between this world and the next. These haunting Elementalists are known to be able to
+  take on ghastly forms, free of the restrictions of their flesh, attack with ghostly remnants of themselves, and partially
+  pass through even the thickest armor with their attacks. Beware the Apparition, or you may just feel their hand on your
+  shoulder… or their blade between your ribs.
 skills: [Intimidate, Occult Education]
 skillsLabel: Intimidate, Occult Education
 featureTreeStatus: transcribed
 classFeaturePage: "77"
+linkedType: Ghost
 prerequisites: Elemental Connection (Ghost), Novice Intimidate, Novice Occult Education
 relations:
   requires:
@@ -17,19 +26,22 @@ relations:
 features:
   - id: apparition-apparition
     name: Apparition
-    tags: [Class, Weapon, +Attack]
+    tags: [Class, +Attack, Weapon]
     activation: Static
-    summary: When wielding Melee Weapons, use Occult Education or Intimidate instead of Combat to determine
-      Struggle Attack Damage Base, resist Disarm Maneuvers and qualify for a Weapon’s Moves. Your Weapon
-      Attacks always have Reach, and foes cannot activate Reaction effects that specify being hit by a Melee
-      Attack.
+    effect: >-
+      When wielding Melee Weapons, you may use Occult Education or Intimidate instead of Combat to determine the Damage Base
+      of your Struggle Attacks, to resist Disarm Maneuvers, and to qualify for a Weapon’s Moves. Your Weapon Attacks always
+      treat you as having the Reach Capability, and foes may not activate Reaction effects against them that specify being
+      hit by a Melee Attack.
     sourcePage: "77"
 
   - id: apparition-shadow-arms
     name: Shadow Arms
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Static
-    summary: Learn Shadow Punch and Shadow Sneak. You may use them as Weapon Attacks when wielding Melee Weapons.
+    effect: >-
+      You learn the Moves Shadow Punch and Shadow Sneak. You may use these as Weapon Attacks when wielding Melee Weapons.
+    moveList: {1: [Shadow Punch, Shadow Sneak]}
     sourcePage: "77"
     prerequisites: Apparition
     relations:
@@ -40,7 +52,13 @@ features:
     name: Too Spooky
     tags: [+Attack]
     activation: Static
-    summary: Choose Pressure or Frighten. You gain the chosen Ability.
+    effect: Choose Pressure or Frighten. You gain the chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Pressure
+        - name: Frighten
     sourcePage: "77"
     prerequisites: Apparition
     relations:
@@ -49,9 +67,10 @@ features:
 
   - id: apparition-silent-assassin
     name: Silent Assassin
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Bind 2 AP – Standard Action
-    summary: While Bound, your Struggle Attacks and Weapon Attacks deal Ghost-Type Damage, and you gain the Dead
+    effect: >-
+      While this Feature is Bound, your Struggle Attacks and Weapon Attacks deal Ghost-Type Damage, and you gain the Dead
       Silent Capability.
     sourcePage: "77"
     prerequisites: Apparition, Adept Intimidate or Occult Education
@@ -62,9 +81,12 @@ features:
 
   - id: apparition-phantom-menace
     name: Phantom Menace
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Static
-    summary: Learn Shadow Claw and Phantom Force. You may use them as Weapon Attacks when wielding Melee Weapons.
+    effect: >-
+      You gain the Moves Shadow Claw and Phantom Force. You may use these Moves as Weapon Attacks when wielding Melee
+      Weapons.
+    moveList: {1: [Shadow Claw, Phantom Force]}
     sourcePage: "77"
     prerequisites: Shadow Arms, Expert Intimidate or Occult Education
     relations:
@@ -74,11 +96,13 @@ features:
 
   - id: apparition-haunted-wounds
     name: Haunted Wounds
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Scene x2 – Free Action
-    trigger: You hit with an Apparition Move or Ghost-Type Weapon Attack.
-    summary: Repeat the triggering attack against one target after one full round, regardless of range. If it
-      hits, it deals damage as if resisted one step further. A target can be affected only once per Scene.
+    trigger: You hit with an Apparition Move or Ghost-Typed Weapon Attack
+    effect: >-
+      After one full round, repeat the triggering attack against one target as a Free Action, regardless of range. If this
+      attack hits, it deals damage as if it were resisted one step further. Haunted Wounds may only affect a target once per
+      Scene.
     sourcePage: "77"
     prerequisites: Shadow Arms, Master Intimidate or Occult Education
     relations:
@@ -90,9 +114,11 @@ features:
     name: Shadow Form
     tags: [+Attack]
     activation: Bind 2 AP – Swift Action
-    summary: While Bound, your Weaknesses, Resistances and Immunities become those of the Ghost Type; you are
-      immune to Cursed and gain Phasing. If already Cursed, you are cured. Unbind as a Swift Action to return
-      to normal appearance.
+    effect: >-
+      While this Feature is Bound, your appearance becomes wan and obviously otherworldly. Your natural Weaknesses,
+      Resistances, and Immunities change to match that of the Ghost Type. Additionally, while in Shadow Form, you are immune
+      to the Cursed Status (if you were previously Cursed, you are instantly cured upon going into Shadow Form) and gain the
+      Phasing Capability. You may unbind this Feature as a Swift Action, returning to your normal appearance.
     sourcePage: "77"
     prerequisites: Silent Assassin, Expert Intimidate or Occult Education
     relations:

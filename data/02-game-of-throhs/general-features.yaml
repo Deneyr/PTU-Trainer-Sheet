@@ -3,11 +3,13 @@
 - id: arcane-training
   name: Arcane Training
   category: Other
-  tags: [Weapon, +Special Attack]
+  tags: [+Special Attack, Weapon]
   activation: Static
-  summary: Allows the use of Arcane Weapons. Their attacks use the Type of your Elemental Connection, or deal
-    Normal Type Damage if you qualify through Mystic Senses. The Feature also grants the listed damage and
-    Effect Range bonuses in qualifying cases, and lets you resist Disarm Maneuvers with Occult Education.
+  effect: >-
+    You may use Arcane Weapons. Attacks made with your Arcane Weapons share the Type of your Elemental Connection. If you
+    have Mystic Senses, these Attacks deal Normal Type Damage. Arcane Weapon users that qualified through Mystic Senses or
+    Elemental Connection (Normal) gain a +5 Bonus to Damage Rolls and a +2 Bonus to Effect Range when using Arcane Weapon
+    Attacks. When wielding an Arcane Weapon, you may resist Disarm Maneuvers with your Occult Education.
   sourcePage: "47"
   sourceSection: General Trainer Features
   prerequisites: Novice Occult Education, Elemental Connection or Mystic Senses
@@ -17,3 +19,49 @@
       - any:
           - edge: elemental-connection
           - edge: mystic-senses
+
+- id: smith
+  name: Smith
+  category: Other
+  tags: [Ranked 2, +Attack]
+  effect: >-
+    Rank 1 Effect: You may create Simple Weapons for $1000, Light Shields for $1,500, and Light Armor for $4,000.
+
+    Rank 2 Effect: You may create Fine Weapons for $2,000, Helmets for $1,125, Heavy Shields for $2,250 and Heavy Armor for
+    $5,000.
+  note: Work with your Game Master to determine what Moves are on the Simple and Fine Weapons you create.
+  sourcePage: "47"
+  sourceSection: General Trainer Features
+  prerequisites: "Rank 1: Novice Focus, Novice Athletics; Rank 2: Adept Focus, Adept Athletics"
+  relations:
+    requiresByRank:
+      1:
+        - {skill: Focus, rank: Novice}
+        - {skill: Athletics, rank: Novice}
+      2:
+        - {skill: Focus, rank: Adept}
+        - {skill: Athletics, rank: Adept}
+
+- id: type-sync
+  name: Type Sync
+  category: Other
+  tags: []
+  activation: Special – Extended Action
+  target: Your Pokémon
+  effect: >-
+    The Target gains the Type of your Elemental Connection as an additional Type, or has one of their Types replaced by that
+    Type. See the Type Changes section (page 436) for more information and suggestions. A Pokémon may be targeted by Type
+    Sync only once. This Feature may be performed One Time for each Rank above Untrained you have of your highest of
+    Medicine, Occult, or Tech Education, up to a maximum of 4 times at Master Rank.
+  note: >-
+    Type-Linked Classes include Type Ace and all Elementalist Classes, all of which are linked to their respective Types.
+    Additionally, Aura Guardian is linked to Fighting; and Telekinetic, Telepath, and Warper are linked to Psychic.
+    Obviously, your Type Linked Class must match your Elemental Connection to apply for Type Sync!
+  sourcePage: "47"
+  sourceSection: General Trainer Features
+  prerequisites: Elemental Connection; a Type-Linked Class; Adept Medicine, Occult, or Tech Education
+  relations:
+    requires:
+      - edge: elemental-connection
+      - typeLinkedClass: elemental-connection
+      - {skill: [Medicine Education, Occult Education, Technology Education], rank: Adept}

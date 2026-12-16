@@ -26,6 +26,7 @@ skillsLabel: Focus, Guile
 featureTreeStatus: transcribed
 classDirectoryPages: "175"
 classFeaturePage: "195"
+linkedType: Psychic
 prerequisites: Elemental Connection (Psychic), Novice Guile
 relations:
   requires:

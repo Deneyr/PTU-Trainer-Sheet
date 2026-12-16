@@ -4,6 +4,16 @@ id: fortress
 name: Fortress
 group: Game of Throhs
 tags: [Class, +Defense, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  Knights, Myrmidons, Landsknechts, Braves, Samurai, Warriors. They’ve been known by many names throughout the centuries and
+  various cultures of the world, so we’ve given them a singular one. Fortresses are heavily armored weapon specialists who
+  focus on front line combat and protecting their allies from harm. Some favor the classic sword and shield, others a
+  massive two handed weapon, but their goal is the same: to hold the line and to defeat their foes.
+
+  The Fortress is in both name and function a tank. They excel at drawing fire to themselves and mitigating the damage they
+  do take. This class pairs well with almost any Fighting Class, and can also make a great pickup for a Trainer who is
+  Pokémon Support focused and wants to take on a proactive, defensive role in combat.
 skills: [Combat, Focus]
 skillsLabel: Combat, Focus
 featureTreeStatus: transcribed
@@ -16,19 +26,25 @@ relations:
 features:
   - id: fortress-fortress
     name: Fortress
-    tags: [Class, Weapon, +Defense]
+    tags: [Class, +Defense, Weapon]
     activation: At-Will – Free Action
     trigger: You target an enemy with a Struggle attack or Weapon Attack and end your turn adjacent to the target.
-    summary: Mark all targets of the triggering attack until the end of your next turn. Marked foes take a penalty
-      to Attack Rolls against targets other than you equal to your Focus Rank. A Mark from another source
-      overwrites yours.
+    effect: >-
+      You Mark all targets of the attack until the end of your next turn. Marked foes take a penalty to Attack Rolls against
+      any targets besides you equal to your Focus Rank. A Mark from a different source (such as a second Fortress or a
+      Fighting Type Ace’s Pokémon) will overwrite your Mark.
     sourcePage: "57"
 
   - id: fortress-slow-or-steady
     name: Slow or Steady
     tags: [+Defense]
     activation: Static
-    summary: Choose Analytic or Battle Armor. You gain the chosen Ability.
+    effect: Choose Analytic or Battle Armor. You gain the chosen ability.
+    choice:
+      label: Ability
+      options:
+        - name: Analytic
+        - name: Battle Armor
     sourcePage: "57"
     prerequisites: Fortress
     relations:
@@ -39,8 +55,9 @@ features:
     name: Stalwart Bastion
     tags: [+Defense]
     activation: Bind 2 AP – Standard Action
-    summary: While this Feature is Bound, you and all cardinally adjacent allies gain Damage Reduction equal to
-      your Combat or Focus Rank.
+    effect: >-
+      While this Feature is Bound, you and all cardinally adjacent allies gain Damage Reduction equal to your Combat or
+      Focus Rank.
     sourcePage: "57"
     prerequisites: Fortress
     relations:
@@ -51,10 +68,11 @@ features:
     name: Shield Bearer
     tags: [+Defense]
     activation: 1 AP – Swift Action
-    summary: Immediately ready a Shield without becoming Slowed. You may grant an adjacent ally your shield’s
-      Evasion and Damage Reduction bonuses instead; they apply only while the ally remains adjacent. If that
-      ally Shifts, you may Shift alongside them as a Shift Action Interrupt. This cannot exceed your normal
-      Movement.
+    effect: >-
+      You may immediately ready a Shield, and do not become Slowed as a result. You may choose to grant an adjacent Ally the
+      Evasion and Damage Reduction bonuses from your shield instead of gaining them yourself, but these bonuses only apply
+      as long as the ally remains adjacent to you. If you do and the ally Shifts, you may Shift alongside your ally as a
+      Shift Action Interrupt. This cannot cause you to shift more than your normal Movement.
     sourcePage: "57"
     prerequisites: Stalwart Bastion
     relations:
@@ -65,7 +83,8 @@ features:
     name: Wall of Iron
     tags: [+Defense]
     activation: Static
-    summary: You learn the moves Iron Defense and Protect.
+    effect: You learn the moves Iron Defense and Protect.
+    moveList: {1: [Iron Defense, Protect]}
     sourcePage: "57"
     prerequisites: Fortress, Adept Combat or Focus
     relations:
@@ -74,12 +93,13 @@ features:
         - {skill: [Combat, Focus], rank: Adept}
 
   - id: fortress-guardians-punishment
-    name: Guardian's Punishment
+    name: Guardian’s Punishment
     tags: [+Defense]
     activation: Scene x2 – Swift Action
     trigger: You hit a Marked Foe with a Damaging Weapon attack
-    summary: Add your Defense Stat to the Damage Roll. The Marked Foe takes a penalty to Damage Rolls equal to
-      your Combat or Focus Rank for 1 full round.
+    effect: >-
+      Add your Defense Stat to the Damage Roll. The Marked Foe takes a penalty to Damage Rolls equal to your Combat or Focus
+      Rank for 1 full round.
     sourcePage: "57"
     prerequisites: Fortress, Expert Combat or Focus
     relations:
@@ -91,7 +111,7 @@ features:
     name: Unstoppable Will
     tags: [+Defense]
     activation: Static
-    summary: You gain the Discipline Ability.
+    effect: You gain the Discipline Ability.
     sourcePage: "57"
     prerequisites: Slow or Steady, Expert Combat or Focus
     relations:

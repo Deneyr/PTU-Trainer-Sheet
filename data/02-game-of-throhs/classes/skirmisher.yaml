@@ -4,8 +4,21 @@ id: skirmisher
 name: Skirmisher
 group: Game of Throhs
 tags: [Class, +Speed, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  Some weapon specialists are more quick than they are mighty, favoring to outmaneuver their opponent and strike where they
+  are weakest. Utilizing smaller, more nimble weapons, they dance around the battlefield and their enemies alike. These
+  scrappy fighters are known as Skirmishers, and where they lack brawn, they make up for in alacrity and precision.
+
+  Skirmisher covers a variety of combat styles, including swashbuckling pirates, fencing duelists, and nimble assassins and
+  ninjas. They make great use of movement and pair well with classes that give Trainers mobility bonuses.
 skills: [Acrobatics, Combat]
 skillsLabel: Acrobatics, Combat
+choice:
+  label: Ability
+  options:
+    - name: Flutter
+    - name: Vanguard
 featureTreeStatus: transcribed
 classFeaturePage: "61"
 prerequisites: Novice Combat, Novice Acrobatics
@@ -16,16 +29,16 @@ relations:
 features:
   - id: skirmisher-skirmisher
     name: Skirmisher
-    tags: [Class, Weapon, +Speed]
+    tags: [Class, +Speed, Weapon]
     activation: Static
-    summary: Choose Flutter or Vanguard. You gain the chosen Ability.
+    effect: Choose Flutter or Vanguard. You gain the Chosen Ability.
     sourcePage: "61"
 
   - id: skirmisher-nimble-steps
     name: Nimble Steps
     tags: [+Speed]
     activation: Static
-    summary: You may perform the Disengage Maneuver as a Swift Action.
+    effect: You may perform the Disengage Maneuver as a Swift Action.
     sourcePage: "61"
     prerequisites: Skirmisher
     relations:
@@ -37,7 +50,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Free Action, Interrupt
     trigger: An adjacent foe misses you with an attack
-    summary: You perform an Attack of Opportunity against the foe.
+    effect: You perform an Attack of Opportunity against them.
     sourcePage: "61"
     prerequisites: Skirmisher
     relations:
@@ -49,7 +62,8 @@ features:
     tags: [+Speed]
     activation: At-Will – Free Action
     trigger: You hit a foe with a damaging Attack
-    summary: Until the end of your next turn, the foe is Flanked, Slowed, and cannot take actions as Priority or
+    effect: >-
+      Until the end of your next turn, that foe is considered Flanked, is Slowed, and cannot take actions as Priority or
       Interrupt. Harrier may only be used on a foe once per Scene.
     sourcePage: "61"
     prerequisites: Skirmisher
@@ -59,11 +73,12 @@ features:
 
   - id: skirmisher-weapon-finesse
     name: Weapon Finesse
-    tags: [Weapon, +Speed]
+    tags: [+Speed, Weapon]
     activation: 2 AP – Swift Action
-    trigger: You hit a foe with a Weapon Attack
-    summary: After the attack resolves, you may immediately use a Disarm, Trip, or Push Maneuver against that foe
-      as a Free Action. The Maneuver automatically hits, but you must still make an Opposed Roll.
+    trigger: You hit a foe with a Weapon Attack.
+    effect: >-
+      After the attack is resolved, you may immediately use a Disarm, Trip, or Push Maneuver against that foe as a Free
+      Action. The Maneuver automatically hits, but you must still make an Opposed Roll.
     sourcePage: "61"
     prerequisites: Counter Stance, Adept Combat or Acrobatics
     relations:
@@ -76,8 +91,9 @@ features:
     tags: [+Speed]
     activation: Scene x3 – Free Action
     trigger: You use a damaging Attack
-    summary: Add half your Evasion to your Accuracy Roll for the attack. All foes hit by the attack have their
-      Initiative reduced by your full Evasion value.
+    effect: >-
+      Add half your Evasion to your Accuracy Roll for the attack, and all foes hit by the attack have their Initiative
+      reduced by your full Evasion value.
     sourcePage: "61"
     prerequisites: Harrier, Adept Combat or Acrobatics
     relations:
@@ -87,10 +103,11 @@ features:
 
   - id: skirmisher-swift-strikes
     name: Swift Strikes
-    tags: [Weapon, +Speed]
+    tags: [+Speed, Weapon]
     activation: 1 AP – Standard Action, Special
-    summary: Use a Weapon Attack as if it had the Priority Keyword. If the Move already had Priority, use it as if
-      it had Priority (Advanced) instead.
+    effect: >-
+      Use a Weapon Attack as if it had the Priority Keyword. If the Move already had the Priority Keyword, use it as if it
+      had the Priority (Advanced) Keyword instead.
     sourcePage: "61"
     prerequisites: 4 Skirmisher Features, Master Combat or Acrobatics
     relations:

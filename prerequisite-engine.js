@@ -72,6 +72,12 @@
       const label=`${name} (${all.filter(option=>wanted.some(own=>own.name===option.matches)).map(option=>option.name).join(' or ')||'matching choice'})`;
       return !wanted.length||options.length<taken?review(label):unmet(label);
     },
+    // A Class linked to the Type chosen with an Edge (GoT p. 47).
+    typeLinkedClass:({typeLinkedClass:edge},context)=>{
+      const {types,open}=context.linkedTypes(),wanted=context.edgeChoice(edge),label=`Class linked to ${wanted||`the Type of ${context.edgeName(edge)}`}`;
+      if(wanted&&types.includes(wanted))return met();
+      return open||(types.length&&!wanted&&context.hasEdge(edge))?review(label):unmet(label);
+    },
     level:({level},context)=>context.trainerLevel>=level?met():unmet(`Trainer Level ${level}`),
     classFeatures:({classFeatures,count},context)=>{
       const owned=context.classFeatureCount(classFeatures);

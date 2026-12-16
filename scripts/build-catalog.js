@@ -41,7 +41,7 @@ const FIELDS = {
     id: 'string!', name: 'string!', group: 'string!', tags: 'array!', roles: 'array', description: 'string', introduction: 'string', skills: 'array!',
     skillsLabel: 'string!', prerequisites: 'string!', prerequisiteNotes: 'string', relations: 'object',
     featureTreeStatus: 'string!', classDirectoryPages: 'string', classFeaturePage: 'string!',
-    classFeaturePages: 'string', featureTreePages: 'string', choice: 'object', features: 'array!', grantedFeatures: 'array'
+    classFeaturePages: 'string', featureTreePages: 'string', linkedType: 'string', choice: 'object', features: 'array!', grantedFeatures: 'array'
   },
   classFeature: {
     ...omit(RULE_FIELDS, 'category'), tags: 'array!', prerequisites: 'string',
@@ -52,6 +52,10 @@ const FIELDS = {
 const SKILLS = [
   'Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education',
   'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'
+];
+const TYPES = [
+  'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice',
+  'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'
 ];
 const STAT = '(?:HP|Attack|Defense|Special Attack|Special Defense|Speed)';
 const TAG = new RegExp(`^(?:Class|Branch|Orders|Stratagem|Training|Weapon|Special|Ranked [2-9]|\\+(?:Any Stat|${STAT}(?: or ${STAT})?))$`);
@@ -172,7 +176,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   const VALUES = {
     feature: linkTo(new Set([...featureIds, ...ids(grantedFeatures)]), 'feature'), edge: linkTo(edgeIds, 'edge'), classFeatures: linkTo(classIds, 'class'), chosenOption: linkTo(classIds, 'class'),
     skill: value => value === 'any' ? null : [].concat(value).map(oneOf(SKILLS, 'Skill')).find(Boolean) || null,
-    specializationSkill: oneOf(RANKS, 'rank'), matchingSpecialization: linkTo(classIds, 'class'),
+    specializationSkill: oneOf(RANKS, 'rank'), matchingSpecialization: linkTo(classIds, 'class'), typeLinkedClass: linkTo(edgeIds, 'edge'),
     level: value => Number.isInteger(value) ? null : 'level must be a whole number',
     manual: value => typeof value === 'string' ? null : 'manual must be text'
   };
@@ -224,18 +228,28 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     if (typeof label !== 'string' || typeof plural !== 'string' || !Array.isArray(options) || options.length < 2 || Object.keys(unknown).length) report(where, 'needs a "label" and at least two "options"');
     if (!Number.isInteger(count) || count < 1 || (skillRank && !RANKS.includes(skillRank))) report(where, 'has an invalid "count" or "skillRank"');
     if (Object.entries(countByFeatures).some(([needed, total], index, list) => !(Number(needed) > 0) || !Number.isInteger(total) || total <= (index ? list[index - 1][1] : count) || total > options?.length)) report(where, '"countByFeatures" must give more options each time');
-    for (const { name, ability, matches, rank, skills = [], tags = [], ...other } of Array.isArray(options) ? options : []) {
+    for (const { name, ability, matches, rank, classChoice, skills = [], tags = [], ...other } of Array.isArray(options) ? options : []) {
       if (typeof name !== 'string' || [ability, matches].some(value => value !== undefined && typeof value !== 'string') || VALUES.skill(skills) || Object.keys(other).length) report(where, `invalid option ${JSON.stringify(name)}`);
       if (rank !== undefined && !(Number.isInteger(rank) && rank >= 1 && rank <= ranks && ranks > 1)) report(where, `"${name}" has no Rank ${rank}`);
       for (const tag of tags) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
     }
-    // Each Rank must find enough options that it may choose and that are still free.
-    for (let at = 1; at <= ranks; at++) if (options?.filter(option => (option.rank || 1) <= at).length < count * at) report(where, `has too few options for Rank ${at}`);
+    // Each Rank must find enough options that it may choose and that are still free, whatever was chosen with the Class.
+    const classOptions = classIds.has(record.id) ? [] : choices.get(record.classId) || [];
+    for (const { name, classChoice } of options || []) if (classChoice !== undefined && !classOptions.includes(classChoice)) report(where, `"${name}" needs an unknown Class choice "${classChoice}"`);
+    for (const own of classOptions.length ? classOptions : [undefined]) {
+      for (let at = 1; at <= ranks; at++) if (options?.filter(option => (option.rank || 1) <= at && (!option.classChoice || option.classChoice === own)).length < count * at) report(where, `has too few options for Rank ${at}${own ? ` with ${own}` : ''}`);
+    }
   }
   // The choice of a Feature is stored on its entry: a Feature that is only derived can't have one, and that of a Class Feature goes on its Class.
   const derived = new Set(everything.flatMap(({ record }) => record.relations?.grants || []).flatMap(grant => grant.byChoice ? Object.values(grant.byChoice) : [grant.feature]));
   for (const { record, file } of [...features, ...grantedFeatures]) {
     if (record.choice && (record.tags.includes('Class') || derived.has(record.id) || record.choice.countByFeatures)) report(`${file} › ${record.id}`, 'only an acquired Feature can have a choice, without "countByFeatures": the choice of a Class Feature belongs to its Class');
+  }
+  // The Type a Class is linked to, or the one chosen with it.
+  for (const { record, file } of classes) {
+    const { linkedType, choice, relations = {} } = record, connection = (relations.requires || []).find(condition => condition?.edge === 'elemental-connection' && condition.choice);
+    if (linkedType === 'chosen' ? !choice?.options?.length || choice.options.some(option => !TYPES.includes(option.name)) : linkedType !== undefined && !TYPES.includes(linkedType)) report(file, `unknown linkedType "${linkedType}"`);
+    if (connection && linkedType !== connection.choice) report(file, `linkedType must be "${connection.choice}", its Elemental Connection`);
   }
   checkSpecializations();
   const categories = { edges: new Set(edges.map(({ record }) => record.category)), features: new Set(features.map(({ record }) => record.category)) };

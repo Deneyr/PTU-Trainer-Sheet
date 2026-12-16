@@ -4,10 +4,20 @@ id: maelstrom
 name: Maelstrom
 group: Game of Throhs
 tags: [Class, +Speed]
+roles: [Trainer Combat, Travel and Investigation]
+introduction: >-
+  The ocean is the vast body of water that covers seventy percent of the Earth’s surface area. Being over twice as vast as
+  the land we live on, it positively teems with life-forms majestic and mysterious. But the sea isn’t only a place of beauty
+  and life - it can also become a raging whirl of clawing waves and greedy currents, waiting to drag the next fool who
+  underestimates the dangers that lay beneath their boat. The ones who can brave the Maelstroms fearlessly have taken on the
+  name of the same, among them skilled Water type Elementalists who can breathe the water like air and glide through the
+  currents as birds on the breeze. They too have the sea’s deadly might, and assault their enemies with the force of a great
+  typhoon.
 skills: [Acrobatics, Athletics]
 skillsLabel: Acrobatics, Athletics
 featureTreeStatus: transcribed
 classFeaturePage: "93"
+linkedType: Water
 prerequisites: Elemental Connection (Water), Novice Athletics, Novice Acrobatics
 relations:
   requires:
@@ -19,16 +29,29 @@ features:
     name: Maelstrom
     tags: [Class, +Speed]
     activation: Static
-    summary: You gain the Gilled Capability and a +2 bonus to Swim Speed. Whenever your Water-Type Moves miss all
-      targets, you gain a Tick of Temporary Hit Points.
+    effect: >-
+      You gain the Gilled Capability, and a +2 bonus to your Swim speed. Whenever your Water-Type Moves miss all targets,
+      you gain a Tick of Temporary Hit Points.
+    capabilityBonuses: {swim: 2}
     sourcePage: "93"
 
   - id: maelstrom-call-the-current
     name: Call The Current
-    tags: [+Speed, Ranked 3]
-    summary: "You learn 2 Moves chosen from the list below, from the rank you gain or any lower rank. Rank 1: Aqua
-      Jet, Aqua Ring, Water Pulse. Rank 2: Bubblebeam, Waterfall, Whirlpool. Rank 3: Aqua Tail, Rain Dance,
-      Surf."
+    tags: [Ranked 3, +Speed]
+    effect: You learn 2 Moves chosen from the list below, marked with the Rank of this Feature you are gaining or lower.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Aqua Jet
+        - name: Aqua Ring
+        - name: Water Pulse
+        - {name: Bubble Beam, rank: 2}
+        - {name: Waterfall, rank: 2}
+        - {name: Whirlpool, rank: 2}
+        - {name: Aqua Tail, rank: 3}
+        - {name: Rain Dance, rank: 3}
+        - {name: Surf, rank: 3}
     sourcePage: "93"
     prerequisites: "Rank 1: Maelstrom; Rank 2: Adept Athletics or Acrobatics; Rank 3: Expert Athletics or Acrobatics"
     relations:
@@ -44,9 +67,14 @@ features:
     name: Hydro Jet
     tags: [+Speed]
     activation: 1 AP – Free Action
-    summary: "Trigger: You use a damaging single-target Water-Type Move. If the triggering Move is Melee, it gains
-      Pass and you may change direction during its 4 meters of Pass (but may still target each Pokémon or
-      Trainer only once). If Ranged, it becomes Line 4 instead of its usual range."
+    trigger: You use a damaging single target Water-Type Move
+    effect: >-
+      Hydro Jet’s effect depends on if the triggering Move was Melee or Ranged.
+
+      • If Melee, the Move gains the Pass keyword and you may change direction during the four meters of Pass (but may still
+      only target any given Pokémon or Trainer once).
+
+      • If Ranged, the Move becomes a Line 4 instead of its usual range.
     sourcePage: "93"
     prerequisites: Call The Current Rank 1
     relations:
@@ -57,7 +85,13 @@ features:
     name: Water’s Shroud
     tags: [+Speed]
     activation: Static
-    summary: Choose Wash Away or Storm Drain. You gain the chosen Ability.
+    effect: Choose Wash Away or Storm Drain. You gain the Chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Wash Away
+        - name: Storm Drain
     sourcePage: "93"
     prerequisites: Call The Current Rank 2
     relations:
@@ -68,9 +102,11 @@ features:
     name: Oceanic Feeling
     tags: [+Speed]
     activation: Scene x2 – Free Action
-    summary: "Trigger: Wash Away or Storm Drain would be triggered. You may gain that Ability for 1 full round if
-      you do not already have it, and immediately trigger it. This activation ignores the Ability’s usual
-      Frequency. Each Ability can be used this way once per Scene."
+    trigger: See Text
+    effect: >-
+      You may activate Oceanic Feeling when either Wash Away or Storm Drain would be triggered to gain that Ability for 1
+      full round, if you do not already have it, and immediately Trigger it. Activating an Ability this way ignores its
+      usual Frequency. You may use each Ability once per Scene this way.
     sourcePage: "93"
     prerequisites: Water’s Shroud, Master Athletics or Acrobatics
     relations:

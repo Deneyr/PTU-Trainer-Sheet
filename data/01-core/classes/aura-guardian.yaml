@@ -32,6 +32,7 @@ choice:
 featureTreeStatus: transcribed
 classDirectoryPages: "174"
 classFeaturePage: "177"
+linkedType: Fighting
 prerequisites: Elemental Connection (Fighting)
 relations:
   requires:

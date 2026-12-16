@@ -127,3 +127,12 @@ test('the options of a Ranked Feature must be enough at each Rank', t => {
   assert.match(errorAfter(t, hex, text => text.replace('{name: Spite, rank: 1}', '{name: Spite, rank: 3}').replace('{name: Curse, rank: 1}', '{name: Curse, rank: 3}')), /has too few options for Rank 2/);
   assert.match(errorAfter(t, hex, text => text.replace('{name: Hex, rank: 3}', '{name: Hex, rank: 4}')), /"Hex" has no Rank 4/);
 });
+
+test('linked Types and options reserved to a Class choice are checked', t => {
+  const druid = '02-game-of-throhs/classes/druid.yaml';
+  assert.match(errorAfter(t, druid, text => text.replace('rank: 3, classChoice: Wood Oath', 'rank: 3, classChoice: Tree Oath')), /"Petal Blizzard" needs an unknown Class choice "Tree Oath"/);
+  assert.match(errorAfter(t, druid, text => text.replace('- name: Cotton Spore', '- {name: Cotton Spore, classChoice: Flower Oath}').replace('- name: Mega Drain', '- {name: Mega Drain, classChoice: Flower Oath}').replace('- name: Razor Leaf', '- {name: Razor Leaf, classChoice: Flower Oath}')), /too few options for Rank 1 with Fungal Oath/);
+  assert.match(errorAfter(t, druid, text => text.replace('linkedType: Grass', 'linkedType: Bug')), /linkedType must be "Grass"/);
+  assert.match(errorAfter(t, '01-core/classes/warper.yaml', text => text.replace('linkedType: Psychic', 'linkedType: Mind')), /unknown linkedType "Mind"/);
+  assert.match(errorAfter(t, '01-core/classes/warper.yaml', text => text.replace('linkedType: Psychic', 'linkedType: chosen')), /unknown linkedType "chosen"/);
+});

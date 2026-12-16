@@ -4,10 +4,19 @@ id: herald-of-pride
 name: Herald of Pride
 group: Game of Throhs
 tags: [Class, +Attack, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  Pride. A defining trait of the dragons, and for good reason - their strength is unparalleled, their heritage ancient, and
+  their weaknesses few. Why shouldn’t they be proud? Dragons are the mightiest creatures on Earth, and they know it.
+  Similarly, humans who have inherited the will of the dragon might themselves be Heralds of Pride. With unrelenting force
+  they strike, and with a regal demeanor they walk. They know their attitude is not simple arrogance, for they have the
+  strength and the will to back it up. They will earn the respect they deserve, or through the fire and the flames their
+  foes will carry on.
 skills: [Command, Intimidate]
 skillsLabel: Command, Intimidate
 featureTreeStatus: transcribed
 classFeaturePage: "67"
+linkedType: Dragon
 prerequisites: Elemental Connection (Dragon), Novice Command, Novice Intimidate
 relations:
   requires:
@@ -17,18 +26,19 @@ relations:
 features:
   - id: herald-of-pride-herald-of-pride
     name: Herald of Pride
-    tags: [Class, Weapon, +Attack]
+    tags: [Class, +Attack, Weapon]
     activation: Static
-    summary: When wielding Melee Weapons, you may use Command or Intimidate instead of Combat to determine your
-      Struggle Attack Damage Base, resist Disarm Maneuvers, and qualify for Weapon Moves. Your Weapon Attacks
-      ignore Damage Reduction up to your Command or Intimidate Rank.
+    effect: >-
+      When wielding Melee Weapons, you may use Command or Intimidate instead of Combat to determine the Damage Base of your
+      Struggle Attacks, to resist Disarm Maneuvers, and to qualify for a Weapon’s Moves. Your Weapon Attacks ignore Damage
+      Reduction up to your Command or Intimidate Rank.
     sourcePage: "67"
 
   - id: herald-of-pride-noblesse-oblige
     name: Noblesse Oblige
     tags: [+Attack]
     activation: Static
-    summary: You gain the Regal Challenge Ability.
+    effect: You gain the Regal Challenge Ability.
     sourcePage: "67"
     prerequisites: Herald of Pride
     relations:
@@ -40,8 +50,9 @@ features:
     tags: [+Attack]
     activation: 1 AP – Free Action
     trigger: You use a Weapon Attack
-    summary: The triggering Weapon Attack may deal Dragon-Type Damage. On 18+, all targets can only use At-Will
-      Frequency Moves for one full round.
+    effect: >-
+      You may have the triggering attack deal Dragon-Type Damage if you wish. On 18+, all targets can only use At-Will
+      Frequency Moves for one full round
     sourcePage: "67"
     prerequisites: Herald of Pride
     relations:
@@ -50,10 +61,12 @@ features:
 
   - id: herald-of-pride-bare-the-dragon-s-claws
     name: Bare the Dragon’s Claws
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Static
-    summary: You learn Dragon Claw and Dragon Tail. You may use these Moves as Weapon Attacks when wielding Melee
+    effect: >-
+      Your learn the Moves Dragon Claw and Dragon Tail. You may use these Moves as Weapon Attacks when wielding Melee
       Weapons.
+    moveList: {1: [Dragon Claw, Dragon Tail]}
     sourcePage: "67"
     prerequisites: Herald of Pride, Adept Command or Intimidate
     relations:
@@ -63,9 +76,11 @@ features:
 
   - id: herald-of-pride-call-the-dragon-s-rage
     name: Call the Dragon’s Rage
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Static
-    summary: You learn Dragon Rush and Outrage.
+    effect: >-
+      You learn the Moves Dragon Rush and Outrage. You may use these Moves as Weapon Attacks when wielding Melee Weapons.
+    moveList: {1: [Dragon Rush, Outrage]}
     sourcePage: "67"
     prerequisites: Bare the Dragon’s Claws, Master Command or Intimidate
     relations:
@@ -78,8 +93,9 @@ features:
     tags: [+Attack]
     activation: Scene x2 – Free Action
     trigger: You suffer a Critical Hit or gain an Injury from a foe’s attack
-    summary: For 1 full round, the next Herald of Pride Move you use against the triggering foe cannot miss,
-      cannot be Intercepted, and effects that would cause it to miss cannot be activated against it.
+    effect: >-
+      For 1 full round, the next Herald of Pride Move you use against the triggering foe cannot miss, cannot be Intercepted,
+      and effects that would cause it to miss cannot be activated against it.
     sourcePage: "67"
     prerequisites: Herald of Pride, Expert Command or Intimidate
     relations:
@@ -91,8 +107,9 @@ features:
     name: Sovereignty
     tags: [+Attack]
     activation: Bind 2 AP – Standard Action
-    summary: While this Feature is Bound, you gain +2 to Save Checks against Volatile Status Afflictions, and +2
-      to Opposed Checks when defending against being Disarmed, Grappled, Pushed or Tripped.
+    effect: >-
+      While this Feature is bound, you gain a +2 Bonus to Save Checks against Volatile Status Afflictions, and a +2 Bonus to
+      Opposed Checks when defending against being Disarmed, Grappled, Pushed, or Tripped.
     sourcePage: "67"
     prerequisites: Herald of Pride, Expert Command or Intimidate
     relations:

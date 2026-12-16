@@ -4,10 +4,19 @@ id: wind-runner
 name: Wind Runner
 group: Game of Throhs
 tags: [Class, +Speed]
+roles: [Trainer Combat, Travel and Investigation]
+introduction: >-
+  Of all the limits the world places on its denizens, gravity is the force that struggles to keep a three dimensional world
+  flatly in the second. Breaking free of these chains and soaring high above the world - that is what Wind Runners yearn to
+  do. While they can’t outright fly for very long, these masters of the wind can hover, as well as temporarily break their
+  shackles, joining their Flying-type brethren in the air, or challenging them there. So keen is their connection with the
+  sky, that the very breeze is said to be as the tips of their fingers, letting little lay out of their grasp. Those lucky
+  trainers whose hearts have learned to fly free - they are the Wind Runners.
 skills: [Acrobatics, Perception]
 skillsLabel: Acrobatics, Perception
 featureTreeStatus: transcribed
 classFeaturePage: "75"
+linkedType: Flying
 prerequisites: Elemental Connection (Flying), Novice Acrobatics, Novice Perception
 relations:
   requires:
@@ -19,16 +28,19 @@ features:
     name: Wind Runner
     tags: [Class, +Speed]
     activation: Static
-    summary: You gain the Levitate Ability. Your total Levitate Speed equals 4 plus half the higher of your
-      Acrobatics or Perception Rank.
+    effect: >-
+      You gain the Levitate Ability. You have a total Levitate Speed equal to 4 plus half of the higher of your Acrobatics
+      or Perception Rank.
     sourcePage: "75"
 
   - id: wind-runner-one-with-the-winds
     name: One With the Winds
     tags: [+Speed]
     activation: Bind 2 AP – Standard Action
-    summary: "Summon a breeze that follows you; perceive the shape and texture of objects through it, even through
-      small cracks and holes. Range: Acrobatics Rank + Perception Rank meters."
+    effect: >-
+      You summon a windy breeze that follows you around. Your sense of touch is extended through this wind, and you can
+      guide it by thought, using it to perceive the shape and texture of objects as long as the wind can reach, even through
+      very small cracks and holes. The range of this effect is equal to your Acrobatics Rank plus Perception Rank in meters.
     sourcePage: "75"
     prerequisites: Adept Perception
     relations:
@@ -39,8 +51,9 @@ features:
     name: Flight
     tags: [+Speed]
     activation: 1 AP – Swift Action
-    summary: Gain Sky Speed equal to your Levitate Speed plus your Acrobatics or Perception Rank for the remainder
-      of the round.
+    effect: >-
+      You gain a Sky Speed equal to your Levitate Speed plus your Acrobatics or Perception Rank for the remainder of the
+      round.
     sourcePage: "75"
     prerequisites: One With the Winds, Adept Acrobatics
     relations:
@@ -50,13 +63,28 @@ features:
 
   - id: wind-runner-raging-winds
     name: Raging Winds
-    tags: [+Speed, Ranked 3]
+    tags: [Ranked 3, +Speed]
     activation: Static
-    summary: "Ranked 3. Learn two Moves from the Raging Winds list, each at the Rank gained or lower. Rank 1:
-      Aerial Ace, Air Cutter, Gust, Tailwind. Rank 2: Air Slash, Bounce, Defog, Feather Dance. Rank 3: Brave
-      Bird, Hurricane, Mirror Move, Sky Attack."
+    effect: You may learn two Moves from the list below, marked with the Raging Winds Rank you are gaining or lower.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Aerial Ace
+        - name: Air Cutter
+        - name: Gust
+        - name: Tailwind
+        - {name: Air Slash, rank: 2}
+        - {name: Bounce, rank: 2}
+        - {name: Defog, rank: 2}
+        - {name: Feather Dance, rank: 2}
+        - {name: Brave Bird, rank: 3}
+        - {name: Hurricane, rank: 3}
+        - {name: Mirror Move, rank: 3}
+        - {name: Sky Attack, rank: 3}
     sourcePage: "75"
-    prerequisites: "Rank 1: Wind Runner; Rank 2: Expert Acrobatics or Perception; Rank 3: Master Acrobatics or Perception"
+    prerequisites: >-
+      Rank 1: Wind Runner; Rank 2: Expert Acrobatics or Perception; Rank 3: Master Acrobatics or Perception
     relations:
       requiresByRank:
         1:
@@ -70,7 +98,13 @@ features:
     name: Gale Speed
     tags: [+Speed]
     activation: Static
-    summary: Choose Celebrate or Gale Wings. You gain the chosen Ability.
+    effect: Choose Celebrate or Gale Wings. You gain the chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Celebrate
+        - name: Gale Wings
     sourcePage: "75"
     prerequisites: Raging Winds Rank 1, Master Acrobatics or Perception
     relations:

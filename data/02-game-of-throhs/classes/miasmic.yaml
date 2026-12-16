@@ -4,10 +4,19 @@ id: miasmic
 name: Miasmic
 group: Game of Throhs
 tags: [Class, +Defense]
+roles: [Trainer Combat]
+introduction: >-
+  Illness. Disease. Death. Decay. Where Grass represents flourishing life, and Ghosts display life after death, Poison is
+  that in-between. A slow, steady decline towards the end. Even in its most nonlethal doses, poison causes living creatures
+  to ‘malfunction’, debilitating in some way. Many substances are toxic to a degree, and Miasmics know that rarely is
+  anything truly pure. These trainers take on the vile aspects of decay, becoming less susceptible to the same themselves
+  and becoming less bound to the shape their living shell was born with. These individuals may be shaped by their powers,
+  becoming abrasive to those who don’t understand. But Miasmics know, everything has its end...
 skills: [Guile, Stealth]
 skillsLabel: Guile, Stealth
 featureTreeStatus: transcribed
 classFeaturePage: "87"
+linkedType: Poison
 prerequisites: Elemental Connection (Poison), Novice Stealth, Novice Guile
 relations:
   requires:
@@ -19,15 +28,15 @@ features:
     name: Miasmic
     tags: [Class, +Defense]
     activation: Static
-    summary: You learn the Moves Acid and Clear Smog.
+    effect: You learn the Moves Acid and Clear Smog.
+    moveList: {1: [Acid, Clear Smog]}
     sourcePage: "87"
 
   - id: miasmic-corrupt-blood
     name: Corrupt Blood
     tags: [+Defense]
     activation: Static
-    summary: You are immune to the Poisoned and Badly Poisoned statuses, and resist Poison-type attacks one step
-      further.
+    effect: You are immune to the Poisoned and Badly Poisoned statuses and resist Poison-type attacks one step further.
     sourcePage: "87"
     prerequisites: Miasmic
     relations:
@@ -38,8 +47,10 @@ features:
     name: Flexible Form
     tags: [+Defense]
     activation: Static
-    summary: You do not gain Injuries from Massive damage. You gain a +2 bonus to Acrobatics or Athletics Checks
-      to bend, squeeze, contort your body, or avoid Trip or Grapple maneuvers.
+    effect: >-
+      Your body becomes more malleable, and even your bones are able to flex when required. You do not gain Injuries from
+      taking Massive damage, and you gain a +2 Bonus to any Acrobatics or Athletics Check made to bend, squeeze, or
+      otherwise contort your body -including those to avoid Trip or Grapple maneuvers.
     sourcePage: "87"
     prerequisites: Miasmic
     relations:
@@ -50,7 +61,14 @@ features:
     name: Vile Body
     tags: [+Defense]
     activation: Static
-    summary: Choose Absorb Force, Poison Point, or Poison Touch. You gain the chosen Ability.
+    effect: Choose Absorb Force, Poison Point, or Poison Touch. You gain the chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Absorb Force
+        - name: Poison Point
+        - name: Poison Touch
     sourcePage: "87"
     prerequisites: Adept Guile or Stealth
     relations:
@@ -61,7 +79,8 @@ features:
     name: Miasma’s Call
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Acid Armor and Sludge Bomb.
+    effect: You learn the moves Acid Armor and Sludge Bomb.
+    moveList: {1: [Acid Armor, Sludge Bomb]}
     sourcePage: "87"
     prerequisites: Vile Body, Expert Stealth or Guile
     relations:
@@ -73,7 +92,8 @@ features:
     name: Miasma Unleashed
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Sludge Wave and Toxic.
+    effect: You learn the moves Sludge Wave and Toxic.
+    moveList: {1: [Sludge Wave, Toxic]}
     sourcePage: "87"
     prerequisites: Miasma’s Call, Master Stealth or Guile
     relations:
@@ -85,12 +105,21 @@ features:
     name: Miasmic Spray
     tags: [+Defense]
     activation: 2 AP – Swift Action
-    summary: "Trigger: You hit with Acid, Clear Smog, Sludge Bomb, Sludge Wave, or Toxic; or use Acid Armor. Acid:
-      instead lowers all targets hit’s Special Defense by 2 Combat Stages. Clear Smog: its target loses 5 HP
-      for each Combat Stage lost. Sludge Bomb: target takes -3 to Accuracy Rolls until end of your next turn.
-      Sludge Wave: all targets in its Burst are Slowed until end of their next turn. Toxic: target’s Badly
-      Poison HP loss starts at 10 instead of 5. Acid Armor: you are not Slowed while liquefied and resist all
-      Special damage one step."
+    trigger: You hit with Acid, Clear Smog, Sludge Bomb, Sludge Wave, or Toxic; or use Acid Armor.
+    effect: >-
+      The Effect of this feature depends on the triggering move.
+
+      • Acid: Instead of its usual effect, Acid lowers the Special Defense of all targets hit by -2 Combat Stages.
+
+      • Clear Smog: Clear Smog’s target loses 5 HP for each combat stage lost.
+
+      • Sludge Bomb: The Target receives a -3 penalty to Accuracy Rolls until the end of your next turn.
+
+      • Sludge Wave: All targets in Sludge Wave’s Burst are Slowed until the end of their next turn.
+
+      • Toxic: The target’s Badly Poison Hit Point Loss begins at 10 instead of 5.
+
+      • Acid Armor: You are not slowed while liquefied and resist all special damage one step.
     sourcePage: "87"
     prerequisites: Miasma’s Call, Master Stealth or Guile
     relations:

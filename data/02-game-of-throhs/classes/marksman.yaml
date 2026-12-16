@@ -4,6 +4,14 @@ id: marksman
 name: Marksman
 group: Game of Throhs
 tags: [Class, +Attack, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  Since ancient times, men has hunted and protected itself with projectiles. From throwing weapons, to bow and arrow, to
+  crossbow and firearm, the art of combat has always respected the ability to down a foe from a safe distance. Marksmen are
+  practitioners of this tradition, taking aim of their targets and waiting for the precise moment to strike.
+
+  The Marksman is the class of choice for a Trainer looking to be an archer or musketeer. It offers a number of ways to make
+  your Ranged Weapon attacks get more bang for their buck.
 skills: [Combat, Perception]
 skillsLabel: Combat, Perception
 featureTreeStatus: transcribed
@@ -16,17 +24,18 @@ relations:
 features:
   - id: marksman-marksman
     name: Marksman
-    tags: [Class, Weapon, +Attack]
+    tags: [Class, +Attack, Weapon]
     activation: Static
-    summary: You gain the Sniper Ability.
+    effect: You gain the Sniper Ability.
     sourcePage: "59"
 
   - id: marksman-aiming-down-the-sights
     name: Aiming Down The Sights
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: At-Will – Shift Action
-    summary: Your next Weapon Attack with a long-range Weapon gains +2 to its Accuracy Roll and Critical Hit
-      Range. This lasts until used or until the start of your next turn.
+    effect: >-
+      Your next Weapon Attack with a long-range Weapon gains +2 to its Accuracy Roll and Critical Hit Range. This effect
+      lasts until used or until the start of your next turn.
     sourcePage: "59"
     prerequisites: Marksman
     relations:
@@ -35,10 +44,11 @@ features:
 
   - id: marksman-double-shot
     name: Double Shot
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: 1 AP – Standard Action
-    summary: Make two Struggle Attacks against the same foe, each with a -2 Accuracy penalty. If the first attack
-      benefits from Aiming Down the Sights or Clear Shot, the second gains the same benefit for free.
+    effect: >-
+      You may make two Struggle Attacks with a -2 penalty to Accuracy, each targeting the same foe. If the first attack
+      gains the benefit of Aiming Down the Sights or Clear Shot, the second attack also gains the same benefits for free.
     sourcePage: "59"
     prerequisites: Marksman, Adept Combat
     relations:
@@ -48,12 +58,13 @@ features:
 
   - id: marksman-overwatch
     name: Overwatch
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: At-Will – Standard Action
-    summary: Create a Line X and place a Blast 3 overlapping the Line’s area by at least three meters; X equals
-      your Weapon’s Range. For one full round, when a foe moves into or out of that area, you may make a
-      Ranged Weapon attack against it as a Free Action, subject to Frequency. You cannot attack the same foe
-      more than once per round this way. Moving from your current location ends the effect.
+    effect: >-
+      Create a Line X, and place a Blast 3 with at least three meters overlapping the Line’s area. X is equal to your
+      Weapon’s Range. For one full round, if a foe moves in or out of that area, you may make a Ranged Weapon attack,
+      Frequency allowing, against that foe as a Free Action. You may not attack a specific foe more than once per round this
+      way. While this is in effect, if you Move from your current location, Overwatch’s effect is lost.
     sourcePage: "59"
     prerequisites: Marksman, Adept Perception or Combat
     relations:
@@ -63,11 +74,12 @@ features:
 
   - id: marksman-clear-shot
     name: Clear Shot
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Scene x2 – Swift Action
-    trigger: You make a ranged Weapon Attack against a target with no other combatants or Rough or Blocking
-      Terrain within 2 meters
-    summary: The target is Vulnerable against this attack, and your Critical Hit range increases by +4 for this
+    trigger: >-
+      You make a ranged Weapon Attack against a target with no other combatants or Rough or Blocking Terrain within 2 meters
+    effect: >-
+      The target is considered Vulnerable against this attack, and you increase your Critical Hit range by +4 for this
       attack.
     sourcePage: "59"
     prerequisites: Marksman, Expert Perception or Combat
@@ -78,11 +90,12 @@ features:
 
   - id: marksman-crippling-shot
     name: Crippling Shot
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: 2 AP – Full Action
-    summary: Make a Ranged Struggle Attack with a -2 Accuracy penalty. On a hit, the attack deals damage as if
-      resisted one step; the target becomes Slowed, loses 1 Speed Combat Stage, and you initiate a Trip
-      Maneuver against it. You may use Perception to resolve the Opposed Check.
+    effect: >-
+      Make a Ranged Struggle Attack attack with a -2 penalty to Accuracy. If you hit, the attack deals Damage as if it was
+      resisted one step, but the target becomes Slowed, loses 1 Speed Combat Stage, and you initiate a Trip Maneuver against
+      the target. You may use your Perception Skill to resolve the Opposed Check if you wish.
     sourcePage: "59"
     prerequisites: Marksman, Expert Perception or Combat
     relations:
@@ -92,11 +105,13 @@ features:
 
   - id: marksman-dead-eye-shot
     name: Dead-Eye Shot
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Scene x2 – Standard Action, Priority
-    summary: Declare this at the start of the round; nothing happens immediately. At the end of the round, you may
-      use your Shift Action, then make a Ranged Weapon Attack and roll twice for Accuracy. Choose either
-      result. If you choose the lower result and hit, the attack is automatically a Critical Hit.
+    effect: >-
+      Use of Dead-Eye Shot must be declared at the start of the round. Nothings happens at this time. At the end of the
+      round, the user may use their Shift Action, and then make a Ranged Weapon Attack and roll twice for Accuracy. You may
+      resolve the attack using either result, but if you choose to use the lower result and the attack hits, it is
+      automatically a Critical Hit.
     sourcePage: "59"
     prerequisites: Marksman, Master Combat or Perception
     relations:

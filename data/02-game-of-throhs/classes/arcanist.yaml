@@ -4,10 +4,23 @@ id: arcanist
 name: Arcanist
 group: Game of Throhs
 tags: [Class, +Special Attack, Weapon]
+roles: [Trainer Combat]
+introduction: >-
+  When it comes to supernatural combat, some are simply dabblers. They might have been born with a knack for telekinesis,
+  Aura manipulation or an elemental connection, but whatever talent they have with it was simply what they were born with.
+  Others, like Rune Masters or Hex Maniacs, put the effort to learn and hone their skills like any other profession.
+  Arcanists are those who have taken these talents to the next level, and learned how to weaponize them. Using arcane foci,
+  such as staves, wands, and in some cases musical instruments, they both amplify their attacks and channel new ones through
+  their foci.
+
+  While Arcanist can stand on its own feet mechanically as a weapon specialist class, it shines as a support pick up for a
+  Trainer who has invested in another Special Attack class. Anything from Aura Guardian to Windrunner, and even Musician,
+  can make great use of what Arcanist has to offer.
 skills: [Occult Education]
 skillsLabel: Occult Education
 featureTreeStatus: transcribed
 classFeaturePage: "54"
+classFeaturePages: 54-55
 prerequisites: Arcane Training
 relations:
   requires:
@@ -15,21 +28,51 @@ relations:
 features:
   - id: arcanist-arcanist
     name: Arcanist
-    tags: [Class, Weapon, +Special Attack]
+    tags: [Class, +Special Attack, Weapon]
     activation: At-Will – Extended Action
     target: An Arcane Weapon
-    summary: As an Extended Action, create a Soul Bond with an Arcane Weapon. You can have only one Soul Bond at a
-      time; creating another ends the previous bond. A Soul Bonded Weapon improves the Damage Base and Effect
-      Range of your Struggle Attacks and Arcane Weapon Moves according to your Occult Education Rank, and can
-      be beckoned to your hand from up to 10 meters away.
+    effect: >-
+      You create a Soul Bond with the target Weapon. You may make a Soul Bond with only one weapon at a time. If you create
+      a new Soul Bond, previously Soul Bound weapons lose the Bond. Soul Bound Weapons gain the following benefits:
+
+      • Increase the Damage Base and Effect Range of Struggle Attacks and Arcane Weapon Moves made with your Soul Bonded
+      Weapon by +1 for each Occult Education Rank you have above Novice, up to a maximum of +3 at Master Rank.
+
+      • As a Shift Action, you may beckon your Soul Bonded Weapon to your hands if it is within 10 meters. If it is being
+      held by someone else who does not want to let go of the weapon, make an Occult vs Athletics Opposed Check. If you win,
+      they their lose grip on your Weapon and it flies to your hand as normal.
     sourcePage: "54"
 
   - id: arcanist-metamagic
     name: Metamagic
     tags: [+Special Attack]
     activation: 1 AP – Swift Action
-    summary: "Trigger: You use a Special Move. You may apply a Rank 1 Power Manipulation to the attack."
-    sourcePage: "54"
+    trigger: You use a Special Move
+    effect: You may apply a Rank 1 Power Manipulation to your attack.
+    details:
+      - title: Rank 1 Power Manipulations
+        items:
+          - name: Energy Finesse
+            text: >-
+              Condition: The triggering Move is an Arcane Weapon Move and has an Effect Range
+
+              Effect: In addition to its existing Effect Range, the Effect triggers on all natural Even-Numbered Rolls.
+          - name: Warp Energy
+            text: >-
+              Condition: The triggering Move is a Cone, Line, Burst, or Blast
+
+              Effect: Instead of its usual range, you may use the Move as if it had a range of Burst 1, Cone 2, Close Blast
+              2, Line 4, or 2-Target with a range of 4.
+          - name: Directed Barrier
+            text: >-
+              Effect: You gain Damage Reduction equal to your Tick Value against the targets of the triggering Move for one
+              full round.
+          - name: Power Overdrive
+            text: >-
+              Effect: If the triggering attack hits, you lose a Tick of Hit Points, and the triggering attack deals bonus
+              damage equal to your Tick Value plus your Occult Education Rank. This loss of Hit Points cannot be prevented
+              in any way.
+    sourcePage: "54–55"
     prerequisites: Arcanist, Adept Occult Education
     relations:
       requires:
@@ -40,8 +83,10 @@ features:
     name: Recoup Energy
     tags: [+Special Attack]
     activation: Scene x2 – Free Action
-    summary: "Trigger: Your Special Move misses all targets. You do not expend the triggering Move’s Frequency. If
-      you applied a Power Manipulation, its AP is refunded or its Frequency is not expended."
+    trigger: Your Special Move misses all targets
+    effect: >-
+      You do not expend the Frequency of the triggering Move. If you applied a Power Manipulation to the triggering Move,
+      you are refunded the AP for the Manipulation or do not expend the Frequency for it.
     sourcePage: "54"
     prerequisites: Arcanist, Expert Occult Education
     relations:
@@ -53,8 +98,31 @@ features:
     name: Authentic Thaumaturgy
     tags: [+Special Attack]
     activation: Scene x2 – Swift Action
-    summary: "Trigger: You use a Special Move. You may apply a Rank 2 Power Manipulation to the attack."
-    sourcePage: "54"
+    trigger: You use a Special Move
+    effect: You may apply a Rank 2 Power Manipulation to your attack
+    details:
+      - title: Rank 2 Power Manipulations
+        items:
+          - name: Berserk Blow
+            text: >-
+              Condition: The Triggering Move is 1-Target
+
+              Effect: The Move causes the target to become Vulnerable for 1 full round, and the Move’s Critical Hit Range is
+              increased by +3.
+          - name: Energy Link
+            text: >-
+              Effect: For one full round, the next Normal-Type attack to hit the target instead deals Damage of the same
+              Type as this Attack. If the Attack Energy Link was applied to was already Normal-Typed, for one full round,
+              the next Normal-Type attack to hit the target instead deals damage as if it was one step more Super-Effective.
+          - name: Enlarged Power
+            text: >-
+              Effect: The Move gains the keyword Burst 1 if Melee 1-Target, or Blast 2 if ranged 1-Target. If the Move is
+              already a Burst, Blast, Cone, or Line, increase the size of the Move’s Range by 1.
+          - name: Lock of Fate
+            text: >-
+              Effect: The Move cannot be Intercepted, and targets may not avoid the attack in any way if hits (such as via
+              Dodge, Parry, Shield Moves, etc). Evasion still applies, and the Move can still Miss.
+    sourcePage: "54–55"
     prerequisites: Arcanist, Expert Occult Education
     relations:
       requires:
@@ -63,11 +131,26 @@ features:
 
   - id: arcanist-signature-manipulations
     name: Signature Manipulations
-    tags: [+Special Attack, Ranked 2]
+    tags: [Ranked 2, +Special Attack]
     activation: Static
-    summary: Each Rank, select a Power Manipulation of the same Signature Manipulation Rank or lower. Rank 1
-      Manipulations may be used twice per Scene without spending AP; Rank 2 Manipulations may be used once per
-      Scene without activating Authentic Thaumaturgy’s Frequency.
+    effect: >-
+      Each Rank, select a Power Manipulation of the same Signature Manipulation Rank you are taking or lower.
+
+      • For Rank 1 Manipulations, this Manipulation may be used twice per Scene without spending AP to activate.
+
+      • For Rank 2 Manipulations, this Manipulation may be used once per Scene without activating Authentic Thaumaturgy’s
+      Frequency.
+    choice:
+      label: Power Manipulation
+      options:
+        - {name: Energy Finesse, rank: 1}
+        - {name: Warp Energy, rank: 1}
+        - {name: Directed Barrier, rank: 1}
+        - {name: Power Overdrive, rank: 1}
+        - {name: Berserk Blow, rank: 2}
+        - {name: Energy Link, rank: 2}
+        - {name: Enlarged Power, rank: 2}
+        - {name: Lock of Fate, rank: 2}
     sourcePage: "54"
     prerequisites: "Rank 1: Metamagic; Rank 2: Authentic Thaumaturgy"
     relations:
@@ -79,11 +162,13 @@ features:
 
   - id: arcanist-soul-investment
     name: Soul Investment
-    tags: [Weapon, +Special Attack]
+    tags: [+Special Attack, Weapon]
     activation: Bind 2 AP – Extended Action
-    summary: "Target: Your Soul Bonded Weapon. Choose one Novice and one Expert Arcane Weapon Move; the weapon
-      adds them to its Move List while this Feature is Bound. Only one instance may be Bound at a time, and
-      duplicate Moves are not allowed."
+    target: Your Soul Bonded Weapon
+    effect: >-
+      Choose one Novice and one Expert Arcane Weapon Move. Your Soul Bonded Weapon adds those Moves to your Move List as
+      long as this Feature is Bound. You may only Bind one instance of this Feature at a time, and you may not have multiple
+      instances of the same Move in your Move List.
     sourcePage: "54"
     prerequisites: Arcanist, Master Occult Education
     relations:

@@ -45,6 +45,7 @@ featureTreeStatus: transcribed
 classDirectoryPages: "69"
 classFeaturePage: "119"
 classFeaturePages: 119-128
+linkedType: chosen
 prerequisites: 2 different Pokémon of the chosen Type, Type-Linked Skill* at Novice; OR Elemental Connection
   (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice
 relations:
@@ -186,10 +187,10 @@ features:
     activation: Daily x3 – Free Action
     trigger: Your Pokémon hits with a Bug-Type Move
     effect: >-
-      Until the end of user’s next turn, all targets hit by the Move are Slowed, suffer a -X to Accuracy Rolls, and are
-      Flinched by Damaging Attacks on 16+.
+      Until the end of user’s next turn, all targets hit by the Move are Slowed, suffer a -X to Accuracy Rolls, where X is
+      your Type-Linked Skill Rank, and are Flinched by Damaging Attacks on 16+.
     sourcePage: "120"
-    dataNote: The book does not define X (Core p. 120).
+    dataNote: "Erratum: Core p. 120 prints -X without defining it."
     specialization: Bug
     prerequisites: Insectoid Utility, Type-Linked Skill at Master
     relations:

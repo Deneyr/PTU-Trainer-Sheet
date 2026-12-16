@@ -4,10 +4,25 @@ id: spark-master
 name: Spark Master
 group: Game of Throhs
 tags: [Class, +Speed]
+roles: [Trainer Combat, Travel and Investigation]
+introduction: >-
+  Bzzzap! Electricity is the element of motion. Leap here, crackle there, sizzle and spark… and when the time is right -
+  leap out and strike in a flash! The so-called Spark Masters take this to heart themselves, overcharging the electricity in
+  their bodies to unprecedented levels. These guys are quick and don’t let much slow them down - whether the obstacle to
+  overcome is merely distance or even gravity itself, with their electromagnetic prowess. Don’t call them attention-deficit
+  though, it takes a lot of focus to safely channel several thousand volts of electricity. Underestimate the fast and
+  formidable Spark Masters, and you might just find lightning will strike you twice… or three or four times!
 skills: [Acrobatics, Focus]
 skillsLabel: Acrobatics, Focus
+choice:
+  label: Ability
+  plural: Abilities
+  options:
+    - name: Static
+    - name: Electrodash
 featureTreeStatus: transcribed
 classFeaturePage: "69"
+linkedType: Electric
 prerequisites: Elemental Connection (Electric), Novice Focus, Novice Acrobatics
 relations:
   requires:
@@ -19,16 +34,18 @@ features:
     name: Spark Master
     tags: [Class, +Speed]
     activation: Static
-    summary: Choose Static or Electrodash. You gain the chosen Ability.
+    effect: Choose Static or Electrodash. You gain the Chosen Ability.
     sourcePage: "69"
 
   - id: spark-master-magnetize
     name: Magnetize
     tags: [+Speed]
     activation: Static
-    summary: You gain the Magnetic Capability. You may use magnetism to stick to surfaces with significant metal
-      content and traverse them with Overland, including vertically or upside down. You may choose not to be
-      Pushed while on such a surface.
+    effect: >-
+      You gain the Magnetic Capability and may use this magnetism to stick to surfaces with significant metal content (ex:
+      metal walls obviously, concrete with metal I-beams inside, etc). You may use your Overland to traverse any such
+      surfaces, even if that means walking vertically up a wall or upside down on a ceiling. You may choose not to be Pushed
+      when on such a surface.
     sourcePage: "69"
     prerequisites: Storm Wizard Rank 1, Adept Acrobatics
     relations:
@@ -40,7 +57,13 @@ features:
     name: Body of Lightning
     tags: [+Speed]
     activation: Static
-    summary: Choose Volt Absorb or Motor Drive. You gain the chosen Ability.
+    effect: Choose Volt Absorb or Motor Drive. You gain the Chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Volt Absorb
+        - name: Motor Drive
     sourcePage: "69"
     prerequisites: Master Acrobatics or Focus
     relations:
@@ -51,11 +74,13 @@ features:
     name: Bottled Lightning
     tags: [+Speed]
     activation: 2 AP – Standard Action
-    summary: "Target: An item made of conductive material. Choose one of your Electric-Type Moves with a target
-      and Charge the item with it. This counts as using the Move for frequency. As a Swift Action, expend the
-      Charge to use that Move originating from the item. If a Trainer or Pokémon touches the charged item, you
-      may activate this Swift Action as if it had Priority. Charges end at the end of a Scene; you may have up
-      to half your Focus Rank items Charged at once."
+    target: An item made of conductive material
+    effect: >-
+      Choose one of your Electric Type Moves with a target. You Charge the target item with this Move. Bottled Lightning
+      counts as using the Move for frequency purposes. You may expend this Charge as a Swift Action on your turn to use the
+      Move the item was charged with, originating from the item. If a Pokémon or Trainer touches a Charged item, you may
+      instead activate this Swift Action as if it had the Priority keyword. At the end of a Scene, all items lose their
+      Charge, and you may only have X items Charged at a time where X is half your Focus Rank.
     sourcePage: "69"
     prerequisites: Storm Wizard Rank 1, Adept Focus
     relations:
@@ -65,11 +90,24 @@ features:
 
   - id: spark-master-storm-wizard
     name: Storm Wizard
-    tags: [+Speed, Ranked 3]
+    tags: [Ranked 3, +Speed]
     activation: Static
-    summary: "Ranked 3. Learn two Moves from the Storm Wizard list at the Rank gained or lower. Rank 1: Charge
-      Beam, Eerie Impulse, Shock Wave, Spark. Rank 2: Charge, Thunder Punch, Thunderbolt. Rank 3: Discharge,
-      Thunder, Thunder Wave, Volt Tackle."
+    effect: You may learn two Moves from the list below, marked with the Storm Wizard Rank you are gaining or lower.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Charge Beam
+        - name: Eerie Impulse
+        - name: Shock Wave
+        - name: Spark
+        - {name: Charge, rank: 2}
+        - {name: Thunder Punch, rank: 2}
+        - {name: Thunderbolt, rank: 2}
+        - {name: Discharge, rank: 3}
+        - {name: Thunder, rank: 3}
+        - {name: Thunder Wave, rank: 3}
+        - {name: Volt Tackle, rank: 3}
     sourcePage: "69"
     prerequisites: "Rank 1: Spark Master; Rank 2: Expert Acrobatics or Focus; Rank 3: Master Acrobatics or Focus"
     relations:

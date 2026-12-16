@@ -38,6 +38,9 @@ trunk.yaml                  Official rules versions, oldest first
   An option can also list `skills` (the Type-Linked Skills), or `matches`: what it corresponds to in another Class, such as Attack for Cool.
   A Feature that asks for options, such as the Ability of Underhanded Tactics, has the same `choice`. The option of a Class Feature goes on its Class.
   A Ranked Feature asks for `count` options again at each Rank. Add `rank: 3` to an option that is only open from that Rank: `{name: Hex, rank: 3}`.
+  Add `classChoice: Wood Oath` to an option that also needs that choice of the Class.
+- **`linkedType`** (Class) is the Type a Type-Linked Class is linked to (GoT p. 47), or `chosen` when it is the one chosen with the Class, as for Type Ace.
+- **Names of Moves and Abilities** in `choice` and `moveList` follow their own entry in the Core book, even where a Feature spells them differently (Faint Attack). The `effect` keeps the printed text.
 - **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
@@ -73,6 +76,7 @@ relations:
 | `feature: id` | Owns the Feature. Add `rank: 2` for a minimum Rank. For a Class, use its Class Feature |
 | `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: specialization` for the one chosen with the Class |
 | `skill: Focus`, `rank: Expert` | Has the Skill at that Rank. Use a list for alternatives, `any` for every Skill, and `count: 2` to need several |
+| `typeLinkedClass: elemental-connection` | Owns a Class whose `linkedType` is the Type chosen with that Edge |
 | `level: 20` | Trainer Level |
 | `classFeatures: class-id`, `count: 4` | Owns that many Features of the Class |
 | `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant |

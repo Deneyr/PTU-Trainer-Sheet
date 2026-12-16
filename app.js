@@ -94,6 +94,8 @@ function statTagBonuses(tags,choice){const result=Object.fromEntries(STAT_NAMES.
 function classChoiceOptions(cls,entry){return window.PTUSpecializationEngine.chosenOptions(cls,entry);}
 function classChoiceAllowed(cls,option){const needed=cls.choice.skillRank;return !needed||rank(option.name)>window.PTUPrerequisiteEngine.RANKS.indexOf(needed);}
 function choiceCount(item,entry){return window.PTUSpecializationEngine.choiceCount(item,item.choice.countByFeatures?classFeatureCount(item.id,entry):0)*window.PTUFeatureEngine.rankOf(item,entry);}
+// Whether an option needs another choice of the Class, such as a Move reserved to an Embrace or Oath.
+function choiceClosed(item,option,entry){if(!option.classChoice)return false;const classEntry=classEntryOf(item,entry);return !classChoiceOptions(classOf(classEntry),classEntry).some(({name})=>name===option.classChoice);}
 function otherEntriesOf(cls,entry){return state.classes.filter(other=>other!==entry&&classOf(other)?.id===cls.id);}
 // Options reserved to a higher Rank of the Feature than the one they are chosen at.
 function choicesAboveRank(item,entry){
@@ -106,7 +108,7 @@ function choiceIssue(item,entry){
  const {label,plural=`${label}s`,skillRank}=item.choice,count=choiceCount(item,entry),chosen=classChoiceOptions(item,entry);
  if(chosen.length>count)return `Keep only ${count} ${count>1?plural:label}`;
  if(chosen.length<count||chosen.some(option=>!classChoiceAllowed(item,option))||choicesAboveRank(item,entry).length)return `Choose ${count>1?`${count} different ${plural}`:`one ${label}`}${skillRank?` at ${skillRank} Rank or higher`:''}`;
- return '';
+ return chosen.filter(option=>choiceClosed(item,option,entry)).map(option=>`${option.name} requires ${option.classChoice}`).join('; ');
 }
 function classChoiceIssue(cls,entry){
  if(!cls)return '';
@@ -159,8 +161,8 @@ function choiceControl(item,entry,type,index){
  const {label,options}=item.choice,{isBranch,choiceKeys,choiceRank}=window.PTUSpecializationEngine,allKeys=choiceKeys(item,window.PTUFeatureEngine.maxRank(item)),branch=type==='classes'&&isBranch(item);
  const keys=allKeys.slice(0,Math.max(choiceCount(item,entry),...allKeys.map((key,offset)=>entry?.[key]?offset+1:0))),count=keys.length;
  const elsewhere=new Set(branch?otherEntriesOf(item,entry).flatMap(other=>classChoiceOptions(item,other)).map(option=>option.name):[]);
- const detail=option=>[option.rank&&`Rank ${option.rank}`,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
- return keys.map((key,offset)=>`<label class="stat-feature-choice class-choice"><span>${esc(label.toUpperCase())}${count>1?` ${offset+1}`:''}</span><select data-entry="${type}" data-index="${index}" data-key="${key}" aria-label="Choose the ${esc(item.name)} ${esc(label)}${count>1?` ${offset+1}`:''}"><option value="" ${branch&&entry?.[key]?'disabled':''}>CHOOSE…</option>${options.map(option=>{const selected=entry?.[key]===option.name,blocked=elsewhere.has(option.name)||!classChoiceAllowed(item,option)||option.rank>choiceRank(item,offset)||keys.some(other=>other!==key&&entry?.[other]===option.name);return `<option value="${esc(option.name)}" ${selected?'selected':blocked?'disabled':''}>${esc([option.name,detail(option)].filter(Boolean).join(' · '))}</option>`;}).join('')}</select>${branch&&offset===count-1?`<small>[Branch] · Add ${esc(item.name)} again to take another specialization. Each one uses a Class slot.</small>`:''}${options.some(option=>option.tags)?`<small>Its Stat tags apply to every ${esc(item.name)} Feature, and again for each Rank.</small>`:''}</label>`).join('');
+ const detail=option=>[option.rank&&`Rank ${option.rank}`,option.classChoice,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
+ return keys.map((key,offset)=>`<label class="stat-feature-choice class-choice"><span>${esc(label.toUpperCase())}${count>1?` ${offset+1}`:''}</span><select data-entry="${type}" data-index="${index}" data-key="${key}" aria-label="Choose the ${esc(item.name)} ${esc(label)}${count>1?` ${offset+1}`:''}"><option value="" ${branch&&entry?.[key]?'disabled':''}>CHOOSE…</option>${options.map(option=>{const selected=entry?.[key]===option.name,blocked=elsewhere.has(option.name)||!classChoiceAllowed(item,option)||option.rank>choiceRank(item,offset)||choiceClosed(item,option,entry)||keys.some(other=>other!==key&&entry?.[other]===option.name);return `<option value="${esc(option.name)}" ${selected?'selected':blocked?'disabled':''}>${esc([option.name,detail(option)].filter(Boolean).join(' · '))}</option>`;}).join('')}</select>${branch&&offset===count-1?`<small>[Branch] · Add ${esc(item.name)} again to take another specialization. Each one uses a Class slot.</small>`:''}${options.some(option=>option.tags)?`<small>Its Stat tags apply to every ${esc(item.name)} Feature, and again for each Rank.</small>`:''}</label>`).join('');
 }
 function milestoneStatControl(item,entry,index){
  return milestoneStatLevels(item).map(level=>{const key=`milestoneStat${level}`,{amount,options}=item.milestoneStats;return `<label class="stat-feature-choice"><span>LEVEL ${level}</span><select data-entry="features" data-index="${index}" data-key="${key}" aria-label="Choose the Stat increased by ${esc(item.name)} for the Level ${level} milestone"><option value="">CHOOSE STAT…</option>${options.map(stat=>`<option value="${esc(stat)}" ${entry[key]===stat?'selected':''}>+${amount} ${esc(stat)}</option>`).join('')}</select></label>`;}).join('');
@@ -415,6 +417,8 @@ function prerequisiteContext(cls,scope,knownIds){
   },
   statValue:name=>allocatedStatValue(name)+statFeatureBonuses()[name],
   chosenOptions:id=>{const cls=item('classes',id),entry=state.classes.find(x=>sameName(x.name,cls.name)),{label,plural=`${label}s`}=cls.choice;return {names:classChoiceOptions(cls,entry).map(option=>option.name),label,plural,allowed:choiceCount(cls,entry)};},
+  // Types of the Trainer's Type-Linked Classes. open: one of them has no Type yet.
+  linkedTypes:()=>{const lists=state.classes.map(entry=>({entry,linked:classOf(entry)?.linkedType})).filter(({linked})=>linked).map(({entry,linked})=>linked==='chosen'?classChoiceOptions(classOf(entry),entry).map(option=>option.name):[linked]);return {types:lists.flat(),open:lists.some(list=>!list.length)};},
   classChoices:id=>{const other=item('classes',id),entries=state.classes.filter(entry=>classOf(entry)?.id===id);return {taken:entries.length,options:entries.flatMap(entry=>classChoiceOptions(other,entry)),all:other.choice?.options||[]};},
   specialization:window.PTUSpecializationEngine.isBranch(cls)?{label:cls.choice.label,count:cls.choice.count||1,options:classChoiceOptions(cls,scope)}:null
  };
@@ -766,7 +770,7 @@ function featureRulesMarkup(item,nested=false){
  const line=(label,text)=>text?`<div class="feature-rules-line"><dt>${label}</dt><dd>${esc(text)}</dd></div>`:'';
  const isRoot=cls&&sameName(cls.name,item.name);
  const asking=isRoot?cls:item,current=isRoot?chosen:chosenIn(item,state.features.filter(entry=>featureOf(entry)?.id===item.id));
- const options=asking.choice?`<h4>${esc(asking.choice.label)}</h4><ul class="feature-rules-list">${asking.choice.options.map(option=>`<li class="${current.includes(option.name)?'is-chosen':''}">${esc([option.name,option.rank&&`Rank ${option.rank}`,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'';
+ const options=asking.choice?`<h4>${esc(asking.choice.label)}</h4><ul class="feature-rules-list">${asking.choice.options.map(option=>`<li class="${current.includes(option.name)?'is-chosen':option.classChoice&&chosen.length&&!chosen.includes(option.classChoice)?'is-unavailable':''}">${esc([option.name,option.rank&&`Rank ${option.rank}`,option.classChoice,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'';
  const moves=Object.entries(item.moveList||{}).map(([rank,list])=>`<h4>${window.PTUFeatureEngine.maxRank(item)>1?`Rank ${rank} Moves`:'Moves'}</h4><ul class="feature-rules-list">${list.map(move=>typeof move==='string'?{move}:move).map(({move,choice})=>`<li class="${choice&&chosen.length&&!chosen.includes(choice)?'is-unavailable':''}">${esc(move)}${choice?` <small>${esc(choice)}</small>`:''}</li>`).join('')}</ul>`).join('');
  const details=(item.details||[]).map(({title,text='',items=[]})=>`<h4>${esc(title)}</h4>${text?`<p class="feature-rules-text">${esc(text)}</p>`:''}${items.length?`<dl>${items.map(entry=>`<div class="feature-rules-line"><dt>${esc(entry.name)}</dt><dd>${esc(entry.text)}</dd></div>`).join('')}</dl>`:''}`).join('');
  // Picks with their own prerequisites are a printed table; the others are already listed in the effect.

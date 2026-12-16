@@ -4,10 +4,18 @@ id: prism
 name: Prism
 group: Game of Throhs
 tags: [Class, +Special Attack]
+roles: [Trainer Combat, Travel and Investigation]
+introduction: >-
+  In a realm of eighteen different flavors of ice cream, the Normal type is certainly vanilla. But whoever said that vanilla
+  had to be plain? Though lacking in the raw, elemental aspects of the other types, Normal nevertheless tends to focus a
+  variety of powers, like a prism straining different colors of light. The trainers who embrace their inner versatility may
+  learn themselves how to focus it, like a Prism. Wielders of light, these Elementalists make use of flashy, powerful
+  techniques with a rainbow spectrum of effects, proving that Normal definitely doesn’t mean dull.
 skills: [Charm, General Education]
 skillsLabel: Charm, General Education
 featureTreeStatus: transcribed
 classFeaturePage: "85"
+linkedType: Normal
 prerequisites: Elemental Connection (Normal), Novice General Education, Novice Charm
 relations:
   requires:
@@ -19,14 +27,15 @@ features:
     name: Prism
     tags: [Class, +Special Attack]
     activation: Static
-    summary: You learn the Moves Flash and Swift.
+    effect: You learn the Moves Flash and Swift.
+    moveList: {1: [Flash, Swift]}
     sourcePage: "85"
 
   - id: prism-blinding-brightness
     name: Blinding Brightness
     tags: [+Special Attack]
     activation: Static
-    summary: You gain the Illuminate Ability.
+    effect: You gain the Illuminate Ability.
     sourcePage: "85"
     prerequisites: Prism
     relations:
@@ -37,7 +46,8 @@ features:
     name: Sparkle
     tags: [+Special Attack]
     activation: Static
-    summary: You learn Tri-Attack and Weather Ball.
+    effect: You learn the Moves Tri-Attack and Weather Ball.
+    moveList: {1: [Tri Attack, Weather Ball]}
     sourcePage: "85"
     prerequisites: Prism, Expert Charm or General Education
     relations:
@@ -49,7 +59,8 @@ features:
     name: Rainbow Surge
     tags: [+Special Attack]
     activation: Static
-    summary: You learn Hyper Beam and Morning Sun.
+    effect: You learn the Moves Hyper Beam and Morning Sun.
+    moveList: {1: [Hyper Beam, Morning Sun]}
     sourcePage: "85"
     prerequisites: Sparkle, Master Charm or General Education
     relations:
@@ -61,7 +72,7 @@ features:
     name: Lucent Mirage
     tags: [+Special Attack]
     activation: Static
-    summary: You gain the Illusionist Capability.
+    effect: You gain the Illusionist Capability.
     sourcePage: "85"
     prerequisites: Prism
     relations:
@@ -72,7 +83,13 @@ features:
     name: Luminous Aura
     tags: [+Special Attack]
     activation: Static
-    summary: Choose Starlight or Sunglow. You gain the chosen Ability.
+    effect: Choose Starlight or Sunglow. You gain the Chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Starlight
+        - name: Sunglow
     sourcePage: "85"
     prerequisites: Blinding Brightness, Adept Charm or General Education
     relations:
@@ -84,11 +101,24 @@ features:
     name: Prismatic Alignment
     tags: [+Special Attack]
     activation: 2 AP – Swift Action
-    summary: "Trigger: You use a Prism Move. Once per Scene per triggering Move, modify it: Flash also Blinds
-      targets until end of their next turn; Swift becomes Range 8, 3 Targets; Tri-Attack rolls Accuracy twice
-      and takes the better result, and you choose its Effect Range result; Weather Ball uses weather of your
-      choice; Hyper Beam becomes Burst 2, Smite or Range 10, Ranged Blast 3, Smite; Morning Sun acts as in
-      Sunny weather and may cure one Status Affliction."
+    trigger: You use a Prism Move
+    effect: >-
+      The effect of this Feature depends on the Triggering Move. You may only use Prismatic Alignment with each Move once
+      per Scene.
+
+      • Flash: Flash also Blinds all targets it hits until the end of their next turn.
+
+      • Swift: Swift instead has a range of 8, 3 Targets.
+
+      • Tri Attack: Roll twice for Tri Attack’s Accuracy Roll and take the better result. If you trigger its Effect Range,
+      you may choose the effect instead of rolling for it.
+
+      • Weather Ball: You use Weather Ball as if you were in the Weather of your choice.
+
+      • Hyper Beam: Hyper Beam instead has a Range of Burst 2, Smite or 10, Ranged Blast 3, Smite.
+
+      • Morning Sun: You use Morning Sun as if you were in Sunny Weather, and you may cure yourself of one Status
+      Affliction.
     sourcePage: "85"
     prerequisites: 4 Prism Features, Master Charm or General Education
     relations:

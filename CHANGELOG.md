@@ -1,3 +1,18 @@
+## v0.4.146
+- The 16 Elementalist Classes now have the full text of the book (GoT pp. 62–93). Every Class of both books is now complete.
+- The Moves and Abilities they let the Trainer choose are recorded on the sheet. Saved Trainers are asked to choose theirs.
+- Moves reserved to an Embrace (Swarmlord) or an Oath (Druid) are only open with that choice, and are reported if it changes.
+- Added Type Sync (GoT p. 47). It needs a Class linked to the Type of the Trainer's Elemental Connection.
+- Maelstrom gives +2 Swim (GoT p. 93), and Master of Arms gives Call to Arms and Unlimited Steel Works (GoT p. 91).
+
+## v0.4.145
+- Berserker, Rune Master, Arcanist, Fortress, Marksman and Skirmisher now have the full text of the book (GoT pp. 48–61), with the eight Power Manipulations.
+- Signature Manipulations, chosen at each Rank, and the Abilities given by Power of Rage, Slow or Steady and Skirmisher are recorded on the sheet.
+- Added Smith, and the full text of Arcane Training (GoT p. 47).
+
+## v0.4.144
+- Erratum: the Accuracy penalty of Disruption Order is the Trainer's Type-Linked Skill Rank, which the book leaves undefined (Core p. 120).
+
 ## v0.4.143
 - Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath and Warper now have the full text of the book (Core pp. 174–195). Every Class of the Core book is now complete.
 - The Moves given by Aura Guardian, Aura Mastery and Hex Maniac Studies, and the Abilities given by Hex Maniac, The Power of Aura, Lay on Hands, Power of the Mind and Telepathic Awareness, are chosen on the sheet. Saved Trainers are asked to choose theirs.

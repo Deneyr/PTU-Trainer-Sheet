@@ -4,10 +4,25 @@ id: rune-master
 name: Rune Master
 group: Game of Throhs
 tags: [Class, +Attack or Special Attack]
+roles: [Travel and Investigation, Passive Pokémon Support, Trainer Combat]
+introduction: >-
+  Rune Masters study the mysterious Unown and have gleaned an insight into their powers. They have an affinity for the odd
+  creatures, able to call them forth from thin air. Whether they are summoning them from some far off location or alternate
+  dimension, or whether they have somehow learned to create Unown by their own powers is unknown.
+
+  While Rune Masters have the ability to augment Unown as Pokémon, combining them to allow them to battle to greater effect,
+  they also learn a number of ways to use Unown more as occult tools. They can create spy glyphs, set off Hidden Power
+  explosions at a distance, and even create remotely activated sentries.
+
+  Despite the universal focus on Unown, whether or not a Rune Master heavily draws upon use of these Pokémon in battle is up
+  to individual preference. Some may be more comfortable battling alongside their large swarms of Unown, linked together
+  with their occult expertise. Others choose to treat them as a reservoir of glyphs, preferring to do battle with their
+  other Pokémon instead.
 skills: [Occult Education]
 skillsLabel: Occult Education
 featureTreeStatus: transcribed
 classFeaturePage: "51"
+classFeaturePages: 51-52
 prerequisites: Own 2 Unown, Novice Occult Education
 relations:
   requires:
@@ -18,16 +33,25 @@ features:
     name: Rune Master
     tags: [Class, +Attack or Special Attack]
     activation: Static
-    summary: You gain the Gather Unown Capability, and your Unown gain the Letter Press Capability. When you use
-      Gather Unown, you are treated as a Level 20 Pokémon.
-    sourcePage: "51"
+    effect: >-
+      You gain the Gather Unown capability, and your Unown gain the Letter Press Capability. When using Gather Unown, you
+      are treated as a level 20 Pokémon.
+    details:
+      - title: What’s a Prime Unown Look like?
+        text: >-
+          This is a pretty common question, so we’ve included an art piece that’s pretty close to what we imagine. It’s five
+          seperate unowns that have been bound into one entity through a supernatural means! Whether they are actually
+          touching or just bound by magic is likely up to the traditions of the rune master.
+    sourcePage: "51–52"
 
   - id: rune-master-hidden-power
     name: Hidden Power
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: You learn Hidden Power. When you use Hidden Power, it may be Physical or Special, adding the
+    effect: >-
+      You learn the Move Hidden Power. Whenever you use Hidden Power, it may be either Physical or Special, adding the
       appropriate Attack Stat.
+    moveList: {1: [Hidden Power]}
     sourcePage: "51"
     prerequisites: Rune Master
     relations:
@@ -38,9 +62,10 @@ features:
     name: Words of Power
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: "Trigger: You or your Pokémon use Hidden Power. Instead of a Burst, you may choose 1-Target Melee,
-      1-Target 6m, or Cone 2. You and your Prime Unown always have STAB on Hidden Power as if you or they were
-      of the same Type."
+    trigger: You or your Pokémon use Hidden Power
+    effect: >-
+      Instead of a Burst, you may choose to have Hidden Power be a 1 Target Melee, 1 Target 6m, or Cone 2. Additionally, you
+      and your Prime Unown always have STAB on Hidden Power as if you or they were of the same Type.
     sourcePage: "51"
     prerequisites: Adept Occult Education, Hidden Power
     relations:
@@ -52,8 +77,10 @@ features:
     name: Rewrite
     tags: [+Attack or Special Attack]
     activation: Daily
-    summary: "Target: Self or a willing Pokémon with Hidden Power. Reroll the Type for one instance of Hidden
-      Power the target knows. If the target is an Unown, you may transform it into a different letter."
+    target: Self or a willing Pokémon with Hidden Power.
+    effect: >-
+      Reroll the Type for an instance of Hidden Power the target knows If you target an Unown, you may transform the target
+      into a different letter.
     sourcePage: "51"
     prerequisites: Hidden Power
     relations:
@@ -64,10 +91,15 @@ features:
     name: Glyph
     tags: [+Attack or Special Attack]
     activation: At-Will – Extended Action
-    summary: "Target: Your Unown that is not part of a Prime Unown. Set it against a flat surface and turn it into
-      a Glyph. Glyphs have HP equal to your Level and no other stats; you may have active Glyphs up to your
-      Occult Education Rank. They persist until destroyed or deactivated. As a Standard Action, you may
-      channel a Glyph to see, listen and project your voice through it."
+    target: Your Unown that is not part of a Prime Unown
+    effect: >-
+      You may set the target Unown against any flat surface, and turn the Unown into a glyph. Glyphs have HP equal to your
+      Level, and no other stats. Glyphs last until they are destroyed or intentionally de-activated, at which time the Unown
+      returns to Unown Space, disappearing forever. You may have a number of active Glyphs equal to your Occult Education
+      Rank. When setting a Glyph, you may have the Glyphs be either visible or invisible, as you prefer. At any time, as a
+      Standard Action, you may Channel any Glyph youhave set down. This causes the Glyph’s eye to open and become visible if
+      it was not. While you are channeling a Glyph, you are able to see through the Glyph, listen through it, and project
+      your voice through it.
     sourcePage: "51"
     prerequisites: Rune Master
     relations:
@@ -78,11 +110,16 @@ features:
     name: Alarm Runes
     tags: [+Attack or Special Attack]
     activation: Bind 1 AP – Standard Action
-    summary: "Target: A Glyph you have placed, regardless of distance. Give it a trigger. If the trigger is met
-      within 30 meters, the Glyph becomes visible and screeches loudly; you hear the screech mentally
-      regardless of distance. While this AP is Bound, the Glyph remembers its trigger. If you have Explosive
-      Runes or Sentry Runes, you may instruct it to activate the chosen Feature as a Free Action when
-      triggered, subject to AP and once-per-round limits."
+    target: A Glyph you have put down, regardless of distance
+    effect: >-
+      You give the Glyph a Trigger, which may be as vague or as precise as you like (i.e.: “If anyone enters the room”, “if
+      James peeks in my diary”, “If a Torkoal uses Surf while I scream the word ‘Gelato’”). If the trigger is met within the
+      Rune’s 30 meters, the Rune will become visible, and will begin screeching loudly, alerting anyone nearby. You are
+      capable of hearing this screeching noise in your head, regardless of your current distance. Glyphs will remember their
+      Triggers as long as the AP spent on the Feature is Bound. If you have the Explosive Runes or Sentry Runes Features,
+      you may instruct this Glyph to automatically use the chosen Feature as a Free Action when it is triggered if you have
+      the AP to spend. You may have only one Glyph use Explosive Runes per round, even if multiple Runes are triggered at
+      the same time.
     sourcePage: "51"
     prerequisites: Glyph
     relations:
@@ -93,10 +130,12 @@ features:
     name: Explosive Runes
     tags: [+Attack or Special Attack]
     activation: 1 AP – Standard Action
-    summary: "Target: A Glyph you have placed, regardless of distance. Use Hidden Power, originating the attack
-      from that Glyph, using your own Stats and Hidden Power values. The Glyph becomes visible and glows for
-      one minute afterward."
-    sourcePage: "51"
+    target: A Glyph you have put down, regardless of distance
+    effect: >-
+      You may use Hidden Power, originating the attack from the location of the targeted Glyph. Use your own Stats and
+      Hidden Power values to calculate damage. Using this Feature causes the Glyph to become visible and glow for a minute
+      afterwards.
+    sourcePage: "52"
     prerequisites: Adept Occult Education, Glyph, Hidden Power
     relations:
       requires:
@@ -108,11 +147,15 @@ features:
     name: Sentry Runes
     tags: [+Attack or Special Attack]
     activation: 1 AP – Standard Action
-    summary: "Target: A Glyph you have placed, regardless of distance. The Glyph becomes an Unown of your Trainer
-      Level, with Stats allocated as you wish and one instance of Hidden Power identical to yours. It fights
-      independently. After the encounter or 5 minutes, it returns to Unown Space and destroys the Glyph. Only
-      one Glyph may be active this way at a time."
-    sourcePage: "51"
+    target: A Glyph you have put down, regardless of distance
+    effect: >-
+      The target Glyph becomes an Unown of your Trainer Level, its Stats allocated as you wish. This Unown knows a single
+      instance of Hidden Power, identical to your own. The Glyph can fight on its own without needing you to command it. At
+      the end of the encounter, or after 5 minutes, the Unown returns to Unown Space forever, destroying the Glyph. You may
+      only have one Glyph active in this way at a time; if various Alarm Glyphs are triggered to become Sentries at the same
+      time, only one does so; the others will do so once the previous one has been destroyed if the Trigger condition is
+      still being met.
+    sourcePage: "52"
     prerequisites: Expert Occult Education, Explosive Runes, Hidden Power
     relations:
       requires:

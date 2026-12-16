@@ -59,7 +59,9 @@ test('a Feature lists the Moves it teaches', () => {
   const taught = classId => plain(catalog.features.filter(entry => entry.classId === classId && entry.moveList).flatMap(entry => entry.moveList[1]));
   assert.deepEqual(taught('tumbler').sort(), ['Acrobatics', 'Aerial Ace', 'Bounce', 'Splash']);
   assert.deepEqual(taught('rogue').length, 6);
+  // The effect keeps the printed spelling, the list uses the name of the Move itself.
+  const printed = { 'Double Edge': 'Double-Edge', 'Faint Attack': 'Feint Attack', 'Tri-Attack': 'Tri Attack' }, spelled = text => Object.entries(printed).reduce((result, [from, to]) => result.replace(from, to), text);
   for (const entry of catalog.features.filter(feature => /^You learn the Moves /.test(feature.effect))) {
-    assert.equal(entry.effect.replace(/\.$/, ''), `You learn the Moves ${entry.moveList[1].join(' and ')}`);
+    assert.equal(spelled(entry.effect.split('.')[0]), `You learn the Moves ${entry.moveList[1].join(' and ')}`.split('.')[0]);
   }
 });
