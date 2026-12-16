@@ -4,13 +4,38 @@ id: survivalist
 name: Survivalist
 group: Professional
 tags: [Class, +HP]
-description: Wilderness expertise, terrain adaptation and field utility.
+roles: [Travel and Investigation, Active Pokémon Support, Trainer Combat]
+description: >-
+  A wilderness-oriented Class that can specialize in a variety of terrains, gaining the ability to create impromptu traps,
+  fight using the environment, and help their allies cope with their surroundings.
+introduction: >-
+  Pokémon Trainers often have to travel across the land, searching far and wide to capture new Pokémon or find Gyms to
+  challenge. Their journeys bring them through all sorts of exotic environments, from frozen tundras to steamy rainforests.
+  Not everyone is cut out for such a harsh journey, but the Survivalist is most at home trailblazing through the wilderness.
+
+  However, even the most seasoned traveler can’t master all the different terrains and environments of the world. It takes a
+  concerted effort for a Survivalist to truly understand a type of geography and how best to navigate through it, so each
+  Survivalist will pick up the skills that are most appropriate to their favored terrains. Their expertise lets them create
+  improvised traps, fight with the environment, and help their allies acclimate to their surroundings in battle.
 skills: [Survival]
 skillsLabel: Survival
+choice:
+  label: Mastered Terrain
+  countByFeatures: {2: 2, 4: 3, 6: 4}
+  options:
+    - name: Grassland
+    - name: Forest
+    - name: Wetlands
+    - name: Ocean
+    - name: Tundra
+    - name: Mountain
+    - name: Cave
+    - name: Urban
+    - name: Desert
 featureTreeStatus: transcribed
-classDirectoryPages: 69–70
+classDirectoryPages: "129"
 classFeaturePage: "149"
-featureTreePages: 149–151
+classFeaturePages: 149-151
 prerequisites: Novice Survival
 relations:
   requires:
@@ -20,19 +45,32 @@ features:
     name: Survivalist
     tags: [Class, +HP]
     activation: One-Time Use – Extended Action
-    summary: Choose a terrain where you have spent at least three nights; gain Naturewalk for that terrain and +2
-      to Athletics, Acrobatics, Stealth, Perception, and Survival Checks there. At 2, 4, and 6 Survivalist
-      Features, choose an additional terrain.
+    effect: >-
+      Choose a Terrain in which you have spent at least three nights. You gain Naturewalk for that terrain and a +2 bonus to
+      Athletics, Acrobatics, Stealth, Perception, and Survival Checks in that terrain. When you have 2 Survivalist Features,
+      you may choose a second Terrain. When you have 4 Survivalist Features, you may choose a third terrain. When you have 6
+      Survivalist Features, you may choose a fourth terrain.
+
+      The terrains are: Grassland, Forest, Wetlands, Ocean, Tundra, Mountain, Cave, Urban, Desert
     sourcePage: "149"
 
   - id: survivalist-natural-fighter
     name: Natural Fighter
     tags: [+HP]
     activation: 1 AP – Special
-    summary: "You or your Pokémon may activate this Feature as a Standard Action to use the Move for the current
-      terrain: Grassland—Cotton Spore; Forest—Grass Whistle; Wetlands—Mud Slap; Ocean—Aqua Ring; Tundra—Haze;
-      Mountain—Smack Down; Cave—Astonish; Urban—Fling; Desert—Sand Attack. Normal Move Frequency limits still
-      apply."
+    effect: >-
+      You and your Pokémon become adept at using the environment to your advantage in battle. You or your Pokémon may
+      activate Natural Fighter as a Standard Action to use the Move below corresponding to the current terrain. You and your
+      Pokémon must still follow all Frequency limitations for the Move.
+
+      Grassland: Cotton Spore; Forest: Grass Whistle; Wetlands: Mud Slap; Ocean: Aqua Ring; Tundra: Haze; Mountain: Smack
+      Down; Cave: Astonish; Urban: Fling; Desert: Sand Attack
+    note: >-
+      GMs! Don’t be super duper strict about the terrains here. Obviously a beach is analogous enough to a desert to use
+      Sand Attack, and a lake can count as ocean terrain. In urban terrain, there’ll probably at least be trash around to
+      Fling with the standard 6 DB option. On the other hand, most standard arenas for League matches won’t qualify for any
+      of the terrains. However, some arenas may be specifically designed to emulate a terrain type, such as a rocky stadium
+      or a set of floating platforms in a pool.
     sourcePage: "149"
     prerequisites: Survivalist
     relations:
@@ -43,13 +81,23 @@ features:
     name: Trapper
     tags: [+HP]
     activation: Daily x2 – Extended Action
-    summary: "Create a consumable item that lays 8 meters of Hazard within 6 meters; all 8 meters must be adjacent
-      to at least one other Hazard space. A foe entering it is Slowed until the end of its next turn, then the
-      Hazard is destroyed after resolving its terrain effect: Dust Trap (Grassland/Desert)—Blinded; Tangle
-      Trap (Forest/Wetlands)—must stop Shifting and is Stuck instead of Slowed; Slick Trap
-      (Ocean/Tundra)—Vulnerable; Abrasion Trap (Mountain/Cave/Urban)—Defense and Special Defense each decrease
-      by 1 Combat Stage. Affected foes receive the condition until the end of their next turn. Naturewalk for
-      the associated terrain grants immunity. Use the item on the day it is created."
+    effect: >-
+      You create a consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at
+      least one other space of the Hazard. These Hazards cause foes that run into them to become Slowed until the end of
+      their next turn and have an additional effect based on the terrain in which the item was made. When foes run into
+      these Hazards, they are destroyed after their effects resolve. Pokémon and Trainers with Naturewalk for the terrains
+      associated with a Hazard are immune to its effects. These items must be used the same day they are created or they
+      lose all effect.
+
+      » Dust Trap – Grassland or Desert: A foe that runs into this Hazard is Blinded until the end of their next turn.
+
+      » Tangle Trap – Forest or Wetlands: A foe that runs into this Hazard is must immediately stop Shifting, and they are
+      Stuck instead of Slowed until the end of their next turn.
+
+      » Slick Trap – Ocean or Tundra: A foe that runs into this Hazard becomes Vulnerable until the end of their next Turn.
+
+      » Abrasion Trap – Mountain, Cave, or Urban: A foe that runs into this Hazard lowers their Defense and Special Defense
+      by 1 Combat Stage.
     sourcePage: "149"
     prerequisites: Survivalist, Adept Survival
     relations:
@@ -59,13 +107,23 @@ features:
 
   - id: survivalist-wilderness-guide
     name: Wilderness Guide
-    tags: [Orders, +HP]
+    tags: [+HP, Orders]
     activation: Scene x3 – Standard Action
-    summary: "For one full round, all allies gain a benefit based on your terrain: Grassland/Forest—Stealth
-      Capability and +2 Overland Speed; Ocean/Wetlands—5 Damage Reduction and +2 Swim Speed; Desert/Tundra—do
-      not lose HP from Weather and ignore foes’ Sand Veil and Snow Cloak; Mountain/Cave—do not trigger Hazards
-      and are not Blinded in Low-Light; Urban—+1 Evasion and +2 to Accuracy Rolls and Skill Checks for Dirty
-      Trick and Manipulate Combat Maneuvers."
+    effect: >-
+      Wilderness Guide’s effect depends on your current terrain.
+
+      » Grassland or Forest: All allies gain the Stealth Capability and a +2 bonus to their Overland Speed for one full
+      round.
+
+      » Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.
+
+      » Desert or Tundra: All allies do not lose Hit Points from Weather and ignore the effects of foes’ Sand Veil and Snow
+      Cloak Abilities for one full round.
+
+      » Mountain or Cave: All allies do not trigger Hazards and are not Blinded in Low-Light conditions for one full round.
+
+      » Urban: All allies gain +1 Evasion and a +2 bonus on Accuracy Rolls and Skill Checks to perform the Dirty Trick and
+      Manipulate Combat Maneuvers for one full round.
     sourcePage: "150"
     prerequisites: Survivalist, Expert Survival
     relations:
@@ -78,9 +136,13 @@ features:
     tags: [+HP]
     activation: Scene x2 – Free Action
     trigger: You or your Pokémon gain Initiative
-    summary: When you or your Pokémon gain Initiative, the triggering target takes its turn as if in a terrain
-      adjacent to its current terrain. This affects Survivalist Features, Naturewalk, and Moves with the
-      Environ Keyword.
+    effect: >-
+      The triggering target takes their turn as if they were in a terrain adjacent to the terrain they are in on the
+      following graphic. For example, if you are standing in Wetlands terrain, you may act as if you are standing in Forest
+      or Ocean Terrain. This affects Survivalist Features, Naturewalk Capabilities, Moves with the Environ Keyword, etc.
+    details:
+      - title: Terrains, in a circle
+        text: Grassland, Forest, Wetlands, Ocean, Tundra, Mountain, Cave, Urban, Desert. Desert is adjacent to Grassland.
     sourcePage: "150"
     prerequisites: 4 Survivalist Features, Master Survival
     relations:
@@ -90,35 +152,154 @@ features:
 
   - id: survivalist-terrain-talent
     name: Terrain Talent
-    tags: [+HP, Ranked 2]
+    tags: [Ranked 2, +HP]
     activation: Static
-    summary: Each Rank grants two Terrain Talents chosen from terrains for which you gained Naturewalk from
-      Survivalist. Terrain Talents work everywhere; you do not need to be in the corresponding terrain.
+    effect: >-
+      Each Rank, you gain two Terrain Talents, chosen from the Terrains for which you gained Naturewalk from Survivalist.
+    note: You do not have to be in the corresponding terrain to take advantage of Terrain Talents! They work everywhere.
+    picks:
+      - id: talent
+        label: Terrain Talent
+        count: 2
+        features:
+          - plains-runner-survivalist
+          - forest-ranger-survivalist
+          - marsh-stomper-survivalist
+          - deep-diver-survivalist
+          - arctic-pilgrim-survivalist
+          - surefooted-survivalist
+          - cave-dweller-survivalist
+          - traceur-survivalist
+          - dune-walker-survivalist
     sourcePage: "150"
-    choiceOptions:
-      - {name: Plains Runner, terrain: Grassland, sourcePage: "151"}
-
-      - {name: Forest Ranger, terrain: Forest, sourcePage: "151"}
-
-      - {name: Marsh Stomper, terrain: Wetlands, sourcePage: "151"}
-
-      - {name: Deep Diver, terrain: Ocean, sourcePage: "151"}
-
-      - {name: Arctic Pilgrim, terrain: Tundra, sourcePage: "151"}
-
-      - {name: Surefooted, terrain: Mountain, sourcePage: "151"}
-
-      - {name: Cave Dweller, terrain: Cave, sourcePage: "151"}
-
-      - {name: Traceur, terrain: Urban, sourcePage: "151"}
-
-      - {name: Dune Walker, terrain: Desert, sourcePage: "151"}
     prerequisites: "Rank 1: Survivalist, 2 Mastered Terrains; Rank 2: Survivalist, 4 Mastered Terrains"
     relations:
       requiresByRank:
         1:
           - feature: survivalist-survivalist
-          - manual: 2 Mastered Terrains
+          - {chosenOption: survivalist, count: 2}
         2:
           - feature: survivalist-survivalist
-          - manual: 4 Mastered Terrains
+          - {chosenOption: survivalist, count: 4}
+
+grantedFeatures:
+  - id: plains-runner-survivalist
+    name: Plains Runner
+    tags: []
+    activation: Static
+    effect: >-
+      Your Overland Speed is increased by +2. You gain a +2 bonus to Perception Checks to spot or identify objects in the
+      far distance.
+    capabilityBonuses: {overland: 2}
+    sourcePage: "151"
+    prerequisites: Grassland Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Grassland}
+
+  - id: forest-ranger-survivalist
+    name: Forest Ranger
+    tags: []
+    activation: Static
+    effect: You’re used to navigating the dense plant life of large forests. You gain the Stealth Capability.
+    sourcePage: "151"
+    prerequisites: Forest Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Forest}
+
+  - id: marsh-stomper-survivalist
+    name: Marsh Stomper
+    tags: []
+    activation: Static
+    effect: >-
+      You can handle the toxic fauna and flora of the marshes. You do not lose Hit Points from Poison and lose only 1
+      instead of 2 Combat Stages from Poison. You still count as Poisoned for the purpose of Moves and effects.
+    sourcePage: "151"
+    prerequisites: Wetland Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Wetlands}
+
+  - id: deep-diver-survivalist
+    name: Deep Diver
+    tags: []
+    activation: Static
+    effect: >-
+      You love nothing better than the smell of the sea. Your Swimming Capability is equal to your Overland Capability
+      instead of half. Additionally, you may hold your breath underwater for a number of minutes equal to your Survival Rank
+      before you start suffocating.
+    swimAtOverland: true
+    sourcePage: "151"
+    prerequisites: Ocean Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Ocean}
+
+  - id: arctic-pilgrim-survivalist
+    name: Arctic Pilgrim
+    tags: []
+    activation: Static
+    effect: >-
+      Neither deep slow nor slippery ice can deter you. You are immune to the effects of Hail and to the Frozen condition,
+      and gain 5 Damage Reduction against Ice-Type attacks.
+    sourcePage: "151"
+    prerequisites: Tundra Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Tundra}
+
+  - id: surefooted-survivalist
+    name: Surefooted
+    tags: []
+    activation: Static
+    effect: >-
+      You’re not afraid of precarious ledges and steep hills. You gain a +2 Bonus to Skill Checks made to climb, balance, or
+      maintain footing – including resisting Push and Trip maneuvers. Whenever you take falling damage, ignore one meter and
+      receive one less Injury when determining damage.
+    sourcePage: "151"
+    prerequisites: Mountain Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Mountain}
+
+  - id: cave-dweller-survivalist
+    name: Cave Dweller
+    tags: []
+    activation: Static
+    effect: >-
+      Your eyes are used to very low levels of light. You do not suffer Blindness for being in Low-Light conditions. If you
+      would be Totally Blinded by complete darkness, you instead suffer the penalties of Blindness, and may make Survival
+      Checks instead of Acrobatics to avoid becoming Tripped. You are immune to Stealth Rock Hazards.
+    sourcePage: "151"
+    prerequisites: Cave Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Cave}
+
+  - id: traceur-survivalist
+    name: Traceur
+    tags: []
+    activation: Static
+    effect: >-
+      The city is your jungle. You gain a +1 Bonus to your Jump Capabilities. Add half your Survival Rank to your Evasion
+      against Push, Trip, and Attack of Opportunity Maneuvers.
+    capabilityBonuses: {highJump: 1, longJump: 1}
+    sourcePage: "151"
+    prerequisites: Urban Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Urban}
+
+  - id: dune-walker-survivalist
+    name: Dune Walker
+    tags: []
+    activation: Static
+    effect: >-
+      Your long hours in the unforgiving desert have made you inured to sand and heat. You’re immune to the effects of
+      Sandstorm, Sand-Attack, and Sand Tomb, and you gain 5 Damage Reduction against Fire-Type attacks.
+    sourcePage: "151"
+    prerequisites: Desert Terrain
+    relations:
+      requires:
+        - {chosenOption: survivalist, is: Desert}

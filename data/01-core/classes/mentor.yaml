@@ -101,7 +101,7 @@ features:
     relations:
       requires:
         - feature: mentor-mentor
-        - {chosenSkill: mentor, rank: Expert}
+        - {chosenOption: mentor, rank: Expert}
 
   - id: egg-tutor-mentor
     name: Egg Tutor
@@ -126,7 +126,7 @@ features:
     relations:
       requires:
         - feature: move-tutor-mentor
-        - {chosenSkill: mentor, rank: Master}
+        - {chosenOption: mentor, rank: Master}
 
 # Mentor Lessons
 grantedFeatures:
@@ -141,7 +141,7 @@ grantedFeatures:
     relations:
       requires:
         - feature: mentor-mentor
-        - {chosenSkill: mentor, is: Intuition}
+        - {chosenOption: mentor, is: Intuition}
 
   - id: empowered-development-mentor
     name: Empowered Development
@@ -156,7 +156,7 @@ grantedFeatures:
     relations:
       requires:
         - feature: mentor-mentor
-        - {chosenSkill: mentor, is: Charm}
+        - {chosenOption: mentor, is: Charm}
 
   - id: corrective-learning-mentor
     name: Corrective Learning
@@ -168,7 +168,7 @@ grantedFeatures:
     relations:
       requires:
         - feature: mentor-mentor
-        - {chosenSkill: mentor, is: Intimidate}
+        - {chosenOption: mentor, is: Intimidate}
 
   - id: versatile-teachings-mentor
     name: Versatile Teachings
@@ -183,4 +183,4 @@ grantedFeatures:
     relations:
       requires:
         - feature: mentor-mentor
-        - {chosenSkill: mentor, is: Pokémon Education}
+        - {chosenOption: mentor, is: Pokémon Education}

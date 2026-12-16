@@ -19,7 +19,7 @@ function sheet({ stored = null, full = false } = {}) {
     state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
     DEFAULT_STATE: { avatarData: '', classes: [], skills: {} },
     $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
-    normalizeTypeAceInstances() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0,
+    normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0,
     localStorage: {
       getItem: () => storage.value,
       setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }

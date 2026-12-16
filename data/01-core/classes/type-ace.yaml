@@ -4,51 +4,47 @@ id: type-ace
 name: Type Ace
 group: Specialist Team
 tags: [Class, Branch]
-description: Specializes in Pokémon of a chosen elemental Type.
+roles: [Passive Pokémon Support, Active Pokémon Support]
+description: A battler that primarily uses Pokémon of a certain elemental Type.
+introduction: >-
+  In a world where most Gyms are based on a particular Type of Pokémon, Type Aces are by far the most common of these
+  specialists. The Type Ace feels a deep bond to a particular Type of Pokémon, and excels on raising them. This tie is so
+  deep that they can with time change the very type of their Pokémon’s Moves, or teach a Pokémon to use a Move in a way they
+  normally wouldn’t be able to. While their weaknesses are more pronounced than those of Stat Aces and Style Experts, their
+  strengths are as well.
+
+  Type Ace is one of the most popular Classes for its thematic importance to the world of Pokémon. The ability to change the
+  Type of a Move is also highly valuable to someone who wishes to specialize in a rare Type while retaining some versatility
+  on their teams; they can train their off-Type Pokémon to take advantage of their specialty Type. Furthermore, Type Aces
+  learn a variety of techniques to better wield their Type in battle and often more than make up for any inherent weaknesses
+  of their chosen Type.
 skills: []
 skillsLabel: Varies by Type
-typeLinkedSkills:
-  Bug: [Command, Survival]
-  Dark: [Guile, Stealth]
-  Dragon: [Command, Intimidate]
-  Electric: [Focus, Technology Education]
-  Fairy: [Charm, Guile]
-  Fighting: [Combat, Intuition]
-  Fire: [Focus, Intimidate]
-  Flying: [Acrobatics, Perception]
-  Ghost: [Intimidate, Occult Education]
-  Grass: [Survival, General Education]
-  Ground: [Perception, Intuition]
-  Ice: [Athletics, Survival]
-  Normal: [Charm, Intuition]
-  Poison: [Intimidate, Stealth]
-  Psychic: [Focus, Occult Education]
-  Rock: [Combat, Survival]
-  Steel: [Athletics, Intimidate]
-  Water: [Athletics, Intuition]
-prerequisiteNotes: The Type-Linked Skill depends on the chosen Type; see the Type-Linked Skills table on Core p. 119.
+choice:
+  label: Type
+  options:
+    - {name: Bug, skills: [Command, Survival]}
+    - {name: Dark, skills: [Guile, Stealth]}
+    - {name: Dragon, skills: [Command, Intimidate]}
+    - {name: Electric, skills: [Focus, Technology Education]}
+    - {name: Fairy, skills: [Charm, Guile]}
+    - {name: Fighting, skills: [Combat, Intuition]}
+    - {name: Fire, skills: [Focus, Intimidate]}
+    - {name: Flying, skills: [Acrobatics, Perception]}
+    - {name: Ghost, skills: [Intimidate, Occult Education]}
+    - {name: Grass, skills: [Survival, General Education]}
+    - {name: Ground, skills: [Perception, Intuition]}
+    - {name: Ice, skills: [Athletics, Survival]}
+    - {name: Normal, skills: [Charm, Intuition]}
+    - {name: Poison, skills: [Intimidate, Stealth]}
+    - {name: Psychic, skills: [Focus, Occult Education]}
+    - {name: Rock, skills: [Combat, Survival]}
+    - {name: Steel, skills: [Athletics, Intimidate]}
+    - {name: Water, skills: [Athletics, Intuition]}
 featureTreeStatus: transcribed
 classDirectoryPages: "69"
-classFeaturePage: 119–128
-typeAceBranches:
-  - Bug
-  - Dark
-  - Dragon
-  - Electric
-  - Fairy
-  - Fighting
-  - Fire
-  - Flying
-  - Ghost
-  - Grass
-  - Ground
-  - Ice
-  - Normal
-  - Poison
-  - Psychic
-  - Rock
-  - Steel
-  - Water
+classFeaturePage: "119"
+classFeaturePages: 119-128
 prerequisites: 2 different Pokémon of the chosen Type, Type-Linked Skill* at Novice; OR Elemental Connection
   (of the chosen Type), 1 Pokémon of the chosen Type, Type-Linked Skill* at Novice
 relations:
@@ -56,62 +52,55 @@ relations:
     - any:
         - all:
             - manual: 2 different Pokémon of the chosen Type
-            - typeLinkedSkill: Novice
+            - specializationSkill: Novice
         - all:
-            - {edge: elemental-connection, choice: chosenType}
+            - {edge: elemental-connection, choice: specialization}
             - manual: 1 Pokémon of the chosen Type
-            - typeLinkedSkill: Novice
+            - specializationSkill: Novice
 features:
   - id: type-ace-type-ace
     name: Type Ace
     tags: [Class, Branch]
-    typeLinkedSkills:
-      Bug: [Command, Survival]
-      Dark: [Guile, Stealth]
-      Dragon: [Command, Intimidate]
-      Electric: [Focus, Technology Education]
-      Fairy: [Charm, Guile]
-      Fighting: [Combat, Intuition]
-      Fire: [Focus, Intimidate]
-      Flying: [Acrobatics, Perception]
-      Ghost: [Intimidate, Occult Education]
-      Grass: [Survival, General Education]
-      Ground: [Perception, Intuition]
-      Ice: [Athletics, Survival]
-      Normal: [Charm, Intuition]
-      Poison: [Intimidate, Stealth]
-      Psychic: [Focus, Occult Education]
-      Rock: [Combat, Survival]
-      Steel: [Athletics, Intimidate]
-      Water: [Athletics, Intuition]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining.
-    summary: "Choose a Type. The target Pokémon spends 2 Tutor Points (and must have at least 2 remaining) to
-      learn the Type Strategist or Last Chance Ability associated with your Chosen Type. A Pokémon may be
-      targeted only once with Type Ace. You may take Type Ace multiple times, choosing a different Type each
-      time; specify the Type for each instance. Type Ace has two alternative prerequisite paths: (1) 2
-      different Pokémon of the Chosen Type and the Type-Linked Skill at Novice; OR (2) Elemental Connection of
-      the Chosen Type, 1 Pokémon of the Chosen Type, and the Type-Linked Skill at Novice. Type Strategist:
-      when its user uses a Move of the associated Type, it gains +5 Damage Reduction for one full round, or
-      +10 while below one-third of its Maximum Hit Points. Last Chance (Type): its user gains +5 to Damage
-      Rolls with attacks of that Type, increased to +10 while below one-third of its Maximum Hit Points."
+    effect: >-
+      The target loses 2 Tutor Points and learns the Last Chance or Type Strategist Ability for your Chosen Type. You may
+      target a Pokémon only once with Type Ace.
+    note: >-
+      You can find the Type Strategist Ability and the various Last Chance Abilities in the Indices and Reference chapter,
+      but because they’re mostly unique to Type Ace, you can see what they do here for convenience.
+
+      You may take Type Ace multiple times. Each time, you must choose a different Type and must specify for which Type you
+      take a Feature. Skill prerequisites for Type Ace always match the Type-Linked Skills for that Type.
+    details:
+      - title: Type-Linked Skills
+        text: >-
+          Depending on your Chosen Type for Type Ace, your prerequisites for the Class and its Features will change, each
+          Type requiring one of two Type-Linked Skills.
+      - title: "Ability: Type Strategist"
+        text: >-
+          Static
+
+          Effect: Whenever the user uses a Move of the Type associated with Type Strategist, they gain +5 Damage Reduction
+          for one full round. If they are under 1/3rd of their Maximum Hit Points, they instead gain +10 Damage Reduction.
+      - title: "Ability: Last Chance (Type)"
+        text: >-
+          Static
+
+          Effect: Last Chance Abilities are always associated with an Elemental Type. The user gains a +5 bonus to Damage
+          Rolls when using attacks of that Type. This bonus increases to +10 when the user is under 1/3rd of their Maximum
+          Hit Points.
     sourcePage: "119"
-    sourceSection: Type Ace — class and type-linked skill table
-    specialRules: Type-Linked Skill requirements vary by Chosen Type; see typeLinkedSkills. The Type Strategist
-      Ability grants +5 Damage Reduction for one full round when using a Move of its associated Type, or +10
-      Damage Reduction while below one-third Maximum Hit Points. Last Chance (Type) grants +5 Damage to
-      attacks of its Type, increased to +10 while below one-third Maximum Hit Points.
 
   - id: type-ace-type-refresh
     name: Type Refresh
     tags: [Branch, Orders]
     activation: 2 AP – Standard Action
     target: Your Pokémon
-    summary: The target regains one use of a Scene-Frequency Move of your Chosen Type and refreshes the Frequency
-      of all EOT-Frequency Moves of that Type. A target can be affected only once per Scene.
+    effect: >-
+      The target regains one use of a Scene-Frequency Move of your Chosen Type, and refreshes the Frequency of all
+      EOT-Frequency Moves of your chosen Type. A Target can be affected by Type Refresh only once per Scene.
     sourcePage: "119"
-    sourceSection: Type Ace
-    sharedAcrossSpecializations: true
     prerequisites: Type Ace
     relations:
       requires:
@@ -121,13 +110,13 @@ features:
     name: Move Sync
     tags: [Branch]
     activation: At-Will – Extended Action
-    target: Your Pokémon with at least 1 Tutor Point
-    summary: The target loses 1 Tutor Point. Choose a Move in its Move List; that Move permanently becomes your
-      Chosen Type and may have different effects. A Pokémon can have only one Move-Sync’d Move at a time; to
-      Sync another, the previous one must be forgotten.
+    target: Your Pokémon with at least 1 Tutor Point.
+    effect: >-
+      The target loses 1 Tutor Point. Pick a Move in the target’s Move List. The picked move is now permanently of your
+      Chosen Type, and may have different effects. See the Types Changes section (page 468) for more information and
+      suggestions. A Pokémon may have only one Move-Sync’d Move in their Move List at a time; to Sync a new Move, the old
+      Move must be forgotten.
     sourcePage: "119"
-    sourceSection: Type Ace
-    sharedAcrossSpecializations: true
     prerequisites: 3 Type Ace Features
     relations:
       requires:
@@ -137,1212 +126,1203 @@ features:
     name: Insectoid Utility
     tags: []
     activation: Static
-    summary: "Your Pokémon gain the listed Capability upgrades: Threaded may perform Trip, Grapple, Push and
-      Disarm Combat Maneuvers without Weight or Size restrictions; Wallclimber is immune to Push and Trip;
-      Naturewalk is immune to Slowed or Stuck in its appropriate Terrains; Sky grants +1 Speed Evasion."
+    effect: >-
+      Your Pokémon with the following Capabilities have the upgrades below applied to them.
+
+      » Threaded: Your Pokémon may use its Threaded attack to perform the Trip, Grapple, Push and Disarm Combat Maneuvers
+      and ignores Weight and Size restrictions when doing so.
+
+      » Wallclimber: Immunity to Push and Trip effects.
+
+      » Naturewalk: Immunity to Slowed or Stuck in its appropriate Terrains.
+
+      » Sky: Your Pokémon has a +1 bonus to its Speed Evasion.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Bug
-    typeAceType: Bug
+    specialization: Bug
     prerequisites: Type Ace, Bug as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Bug
+        - specialization: Bug
 
   - id: type-ace-iterative-evolution
     name: Iterative Evolution
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
-    summary: While bound, when a Bug-Type attack would deal Super-Effective Damage, it gains +2 Accuracy. If it
-      would deal Neutral Damage, add your Type-Linked Skill Rank to its Damage Roll. If resisted, it is
-      resisted one step less. Apply this after other effectiveness modifiers and before the Accuracy Roll.
+    target: Your Pokémon
+    effect: >-
+      While this Feature is bound, if your Pokémon’s Bug-Type attack would deal Super-Effective Damage, it gains a +2 Bonus
+      to Accuracy Check. If it would deal Neutral Damage, it gains a Bonus to its Damage Roll equal to your Type-Linked
+      Skill Rank. If it would be resisted, it is resisted one step less. This is calculated after applying any other effects
+      that would modify effectiveness before the Accuracy Roll is made, such as the Tinted Lens Ability.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Bug
-    typeAceType: Bug
+    dataNote: The book prints “Trigger” instead of “Target” (Core p. 120).
+    specialization: Bug
     prerequisites: Insectoid Utility, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-insectoid-utility
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-chitin-shield
     name: Chitin Shield
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Bug-Type Pokémon is hit by a Status-Class Move
-    summary: When your Bug-Type Pokémon is hit by a Status-Class Move, that Move’s effect misses and your Pokémon
-      becomes immune to that Move for the rest of the Scene. Once per Scene per Pokémon.
+    effect: >-
+      The effect misses, and your Pokemon becomes immune to that Move for the rest of the Scene. Chitin Shield may be
+      triggered once per Scene per Pokemon.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Bug
-    typeAceType: Bug
+    specialization: Bug
     prerequisites: Insectoid Utility, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-insectoid-utility
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-disruption-order
     name: Disruption Order
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Pokémon hits with a Bug-Type Move
-    summary: When your Pokémon hits with a Bug-Type Move, all targets hit are Slowed until the end of your
-      Pokémon’s next turn, take a penalty to Accuracy Rolls equal to X, and are Flinched by damaging attacks
-      on 16+.
+    effect: >-
+      Until the end of user’s next turn, all targets hit by the Move are Slowed, suffer a -X to Accuracy Rolls, and are
+      Flinched by Damaging Attacks on 16+.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Bug
-    typeAceType: Bug
+    dataNote: The book does not define X (Core p. 120).
+    specialization: Bug
     prerequisites: Insectoid Utility, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-insectoid-utility
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-clever-ruse
     name: Clever Ruse
     tags: []
     activation: At-Will – Free Action
     trigger: Your Pokémon misses all targets with a Dark-Type attack on their turn
-    summary: "When your Pokémon misses all targets with a Dark-Type attack on its turn, choose two effects after
-      the attack resolves: gain +4 Evasion for one full round; attacks ignore Evasion from Stats until the end
-      of its next turn; or immediately Disengage as a Free Action. You may also trigger this as a Standard
-      Action. Once per round."
+    effect: >-
+      Your Pokémon may apply two of the effects below after the triggering attack is resolved. Your Pokémon may also take a
+      Standard Action to trigger this Feature. This Feature may be triggered only once per round.
+
+      » They gain +4 Evasion for one full round.
+
+      » Their attacks ignore Evasion from Stats until the end of their next turn.
+
+      » They may immediately Disengage as a Free Action.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Dark
-    typeAceType: Dark
+    specialization: Dark
     prerequisites: Type Ace, Dark as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Dark
+        - specialization: Dark
 
   - id: type-ace-sneak-attack
     name: Sneak Attack
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Dark-Type Pokémon
     target: Your Dark-Type Pokémon
-    summary: While bound, when attacking foes that are Fainted, Flanked, Flinched, Sleeping, Stuck, Tripped,
-      unaware of your Pokémon’s presence, or otherwise do not expect an attack, the target gains +2 to
-      Accuracy Rolls and a bonus to Damage Rolls equal to your Type-Linked Skill Rank.
+    effect: >-
+      While this Feature is bound, when attacking foes that are Fainted, Flanked, Flinched, Sleeping, Stuck, Tripped,
+      unaware of your Pokémon’s presence, or otherwise do not expect an attack, the target gains a +2 bonus to Accuracy
+      Rolls and a bonus to Damage Rolls equal to your Type-Linked Skill Rank.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Dark
-    typeAceType: Dark
+    specialization: Dark
     prerequisites: Clever Ruse, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-clever-ruse
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-devious
     name: Devious
     tags: []
     activation: Scene x2 – Free Action
-    trigger: Your Dark-Type Pokémon uses a Move with the Social keyword
-    summary: When your Dark-Type Pokémon uses a Move with the Social keyword, it may immediately use a naturally
-      Dark-Typed Status-Class Move or a Move with the Social keyword as a Free Action. It must be a different
-      Move and obey Frequency limits. Once per Scene per Pokémon.
+    trigger: Your Dark-Type Pokémon uses a Move with the Social keyword.
+    effect: >-
+      Your Pokémon may immediately use a naturally Dark-Typed Status-Class Move or a Move with the Social keyword as a Free
+      Action. This must be a different Move than the triggering Move, and must follow all Frequency limitations. Devious may
+      be used only once per Scene per Pokémon.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Dark
-    typeAceType: Dark
+    specialization: Dark
     prerequisites: Clever Ruse, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-clever-ruse
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-black-out-strike
     name: Black-Out Strike
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Pokémon hits with a damaging Dark-Type Move
-    summary: After your Pokémon hits with a damaging Dark-Type Move, the target gains an Injury and falls Asleep.
-      If this would give it 3 or more Injuries or reduce it to 25% or less of maximum Hit Points, it Faints
-      instead. Once per Scene.
+    effect: >-
+      After the triggering attack is resolved, the target of the attack gains an Injury and falls asleep. If this attack
+      would put them are 3 or more injuries or at or under 25% of their maximum Hit Points, the target instead becomes
+      Fainted. Black-Out Strike may be used only once per Scene.
     sourcePage: "120"
-    sourceSection: Type Ace Features — Dark
-    typeAceType: Dark
+    specialization: Dark
     prerequisites: Clever Ruse, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-clever-ruse
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-tyrant-s-roar
     name: Tyrant’s Roar
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon hits with a Dragon-Type Move
-    summary: When your Pokémon hits with a Dragon-Type Move, create a Burst 2 that Slows all foes in the area and
-      causes those foes to lose 1 Combat Stage in each Stat in which they have positive Combat Stages.
+    effect: >-
+      Your Pokémon creates a Burst 2, Slowing all Foes in the area and causing those foes to lose 1 Combat Stage in any Stat
+      in which they have positive Combat Stages.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Dragon
-    typeAceType: Dragon
+    specialization: Dragon
     prerequisites: Type Ace, Dragon as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Dragon
+        - specialization: Dragon
 
   - id: type-ace-highlander
     name: Highlander
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Dragon-Type Pokémon
     target: Your Dragon-Type Pokémon
-    summary: While bound, the target gains X Damage Reduction against Dragon-Type attacks and a +X bonus to Damage
-      Rolls with Dragon-Type attacks against Dragon-Type targets. X equals your Type-Linked Skill Rank.
+    effect: >-
+      While this Feature is Bound, the target gains X Damage Reduction against Dragon-Type attacks, and gain a +X Bonus to
+      Damage Rolls with Dragon-Typed attacks against other Dragon-Typed targets. X is equal to your Type-Linked Skill Rank.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Dragon
-    typeAceType: Dragon
+    specialization: Dragon
     prerequisites: Tyrant’s Roar, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-tyrant-s-roar
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-unconquerable
     name: Unconquerable
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Pokémon uses a Dragon-Type Move while they have 3 or more Status Afflictions
-    summary: When your Pokémon uses a Dragon-Type Move while it has 3 or more Status Afflictions, it is cured of
-      up to three Status Afflictions.
+    effect: Your Pokémon is cured of up to three Status Afflictions.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Dragon
-    typeAceType: Dragon
+    specialization: Dragon
     prerequisites: Tyrant’s Roar, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-tyrant-s-roar
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-this-will-not-stand
     name: This Will Not Stand
     tags: []
     activation: At-Will – Free Action
     trigger: Your Dragon-Type Pokémon takes a Critical Hit or Massive Damage
-    summary: When your Dragon-Type Pokémon takes a Critical Hit or Massive Damage, it gains +1 Combat Stage in
-      Attack, Special Attack, and Speed. Once per Scene per Pokémon.
+    effect: >-
+      Your Pokémon gains +1 Combat Stage in each of Attack, Special Attack, and Speed. This Will Not Stand may trigger only
+      once per Scene per Pokémon.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Dragon
-    typeAceType: Dragon
+    specialization: Dragon
     prerequisites: Tyrant’s Roar, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-tyrant-s-roar
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-lockdown
     name: Lockdown
     tags: []
     activation: At-Will – Free Action
-    trigger: Your Pokémon’s damaging Electric Attack would inflict Paralysis on an already Paralyzed foe
-    summary: When your Pokémon’s damaging Electric attack would inflict Paralysis on a foe already Paralyzed, that
-      foe is Stuck for 1 full round and may only use At-Will Frequency Moves.
+    trigger: Your Pokémon’s Damaging Electric Attack would inflict Paralysis on an already Paralyzed foe
+    effect: For 1 full round, that foe is instead Stuck and may only use At-Will Frequency Moves.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Electric
-    typeAceType: Electric
+    specialization: Electric
     prerequisites: Type Ace, Electric as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Electric
+        - specialization: Electric
 
   - id: type-ace-overload
     name: Overload
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
-    summary: While bound, whenever the target hits a foe with an Electric Attack, it may have that foe lose Hit
-      Points equal to the target’s Tick Value plus your Type-Linked Skill Rank. If it does, the target loses a
-      Tick of Hit Points after the attack resolves.
+    target: Your Pokémon
+    effect: >-
+      While this Feature is Bound, whenever the target hits a foe with an Electric Attack, they may choose to have the foe
+      lose Hit Points equal to the target’s Tick value plus your Type-Linked Skill Rank. If they do, the target loses a Tick
+      of Hit Points after the attack is resolved.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Electric
-    typeAceType: Electric
+    specialization: Electric
     prerequisites: Lockdown, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-lockdown
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-shocking-speed
     name: Shocking Speed
     tags: []
     activation: Scene x2 – Free Action
-    summary: Your Electric-Type Pokémon may use an At-Will Frequency Electric-Type Move as if it had Priority
-      (Advanced).
+    effect: >-
+      You may activate this Feature to have your Electric-Type Pokémon may use an Electric-Type Move with a Frequency of
+      At-Will as if it had Priority (Advanced).
     sourcePage: "121"
-    sourceSection: Type Ace Features — Electric
-    typeAceType: Electric
+    specialization: Electric
     prerequisites: Lockdown, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-lockdown
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-chain-lightning
     name: Chain Lightning
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Pokémon hits with a damaging 1-target Electric Attack
-    summary: When your Pokémon hits with a damaging 1-target Electric Attack, choose another Pokémon or Trainer
-      within 3 meters of the target and repeat the attack against it with -5 Damage. If it hits, repeat a
-      third time against a foe within 3 meters of the second target with -10 Damage; the third target cannot
-      be the original target.
+    effect: >-
+      Pick another Pokémon or Trainer within 3 meters of the target of the attack. You may repeat the triggering attack
+      against the target, with a -5 Damage penalty. If you hit, you may repeat the attack a third time against a foe within
+      3 meters of the second target, this time with a -10 Damage penalty. The third target cannot be the same as the
+      original target.
     sourcePage: "121"
-    sourceSection: Type Ace Features — Electric
-    typeAceType: Electric
+    specialization: Electric
     prerequisites: Lockdown, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-lockdown
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-fairy-lights
     name: Fairy Lights
     tags: []
     activation: At-Will – Special
-    summary: Your Fairy-Type Pokémon may use a Standard Action to create 3 Fairy Lights hovering around itself.
-      When attacked by a foe within 6 meters, it may expend a light to gain a Tick of Temporary Hit Points or
-      use Fairy Wind as a Free Action. The lights provide mild candle-like lighting; as an Extended Action
-      they may be controlled individually but must remain within 6 meters of their creator.
+    effect: >-
+      Your Fairy-Type Pokemon may activate Fairy Lights as a Standard Action to create 3 Fairy Lights that hover around
+      themselves. Whenever the target is attacked by a foe within 6 meters, they may expend a Fairy Light to either
+      immediately gain a Tick of Temporary Hit Points, or to use the Move Fairy Wind as a Free Action.
+    specialRules: >-
+      Fairy Lights also provide mild lighting, comparable to a candle. As an extended action your Pokemon can control the
+      lights individually, but they must stay within 6 meters of the Pokemon that created them.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fairy
-    typeAceType: Fairy
+    specialization: Fairy
     prerequisites: Type Ace, Fairy as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Fairy
+        - specialization: Fairy
 
   - id: type-ace-arcane-favor
     name: Arcane Favor
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon uses a Fairy-Type Move
-    summary: When your Pokémon uses a Fairy-Type Move, your Pokémon and all allies on the Field gain +1 to all
-      rolls for one full round.
+    effect: Your Pokémon and all allies on the Field gain a +1 Bonus to all rolls for one full round.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fairy
-    typeAceType: Fairy
+    specialization: Fairy
     prerequisites: Fairy Lights, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-fairy-lights
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-fey-trance
     name: Fey Trance
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Free Action
-    trigger: Your Pokémon
-    target: Your Pokémon
-    summary: While bound, whenever the target uses a 1-Target Move with the Social keyword or a Fairy-Type Status
-      Move, the foe hit becomes Infatuated with your Pokémon and immediately Shifts toward it, forfeiting its
-      next Shift Action. A specific foe can be affected only once per Scene.
+    target: Your Pokemon
+    effect: >-
+      While this Feature is bound, whenever the target uses a 1-Target Move with the Social Keyword or a Fairy-Type Status
+      Move, the foe hit by the triggering Move becomes Infatuated with your Pokemon, and immediately Shifts towards your
+      Pokemon, forfeiting their next Shift Action. This may affect a specific foe only once per Scene.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fairy
-    typeAceType: Fairy
+    specialization: Fairy
     prerequisites: Fairy Lights, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-fairy-lights
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-fairy-rite
     name: Fairy Rite
     tags: []
     activation: Daily x3 – Special
     trigger: Your Pokémon creates Fairy Lights as a Standard Action
-    summary: After your Pokémon creates Fairy Lights as a Standard Action, your Fairy-Type Pokémon may activate
-      Fairy Rite as a Standard Action to lose any number of Hit Points up to its Level and heal an adjacent
-      Ally by that amount. Then, if it has any Fairy Lights, it may immediately expend any number of them to
-      gain a Tick of Hit Points or cause an ally within 6 meters to gain a Tick of Hit Points.
+    effect: >-
+      Your Fairy-Type Pokémon may activate Fairy Rite as a Standard Action to lose any number of Hit Points, up to a maximum
+      equal to your Pokémon’s Level, and heal an adjacent Ally by that many Hit Points. Then, if your Fairy-Type Pokémon has
+      any Fairy Lights, they may immediately expend any Fairy Lights to gain a Tick of Hit Points, or cause an ally within 6
+      meters to gain a Tick of Hit Points.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fairy
-    typeAceType: Fairy
+    specialization: Fairy
     prerequisites: Fairy Lights, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-fairy-lights
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-close-quarters-mastery
     name: Close Quarters Mastery
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: While bound, the target’s Fighting-Type Moves Mark foes for 1 full round. If the target is a
-      Fighting-Type Pokémon, it may also Mark a foe for 1 full round when hitting with a Grapple, Trip, or
-      Push Maneuver. A Marked foe provokes an Attack of Opportunity from the marking Pokémon if it Shifts from
-      an adjacent square to a non-adjacent square, even when Disengaging. A target cannot be Marked by more
-      than one Pokémon at a time.
+    effect: >-
+      While this Feature is Bound, the target’s Fighting-Type Moves cause foes to become Marked by the target for 1 full
+      round. If the target is a Fighting-Type Pokémon, they may also Mark the Foe for one full round when hitting with a
+      Grapple, Trip, or Push Maneuver.
+
+      Marked Foes provoke an attack of Opportunity from the Pokémon that marked them if they Shift out of an adjacent square
+      into a square that is not adjacent, even if they use a Disengage Maneuver. Targets cannot be Marked by more than one
+      Pokémon at a time.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fighting
-    typeAceType: Fighting
+    specialization: Fighting
     prerequisites: Type Ace, Fighting as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Fighting
+        - specialization: Fighting
 
   - id: type-ace-brawler
     name: Brawler
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon makes a Struggle Attack
-    summary: When your Pokémon makes a Struggle Attack, it has range Burst 1, Friendly instead of its usual range,
-      and deals Fighting-Type Damage.
+    effect: >-
+      This Struggle Attack has a range of Burst 1, Friendly instead of the usual range, and deals Fighting-Type Damage.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fighting
-    typeAceType: Fighting
+    specialization: Fighting
     prerequisites: Close Quarters Mastery, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-close-quarters-mastery
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-face-me-whelp
     name: Face Me Whelp
     tags: []
     activation: Static
-    summary: While your Pokémon is adjacent to a foe it Marked, that foe takes a -X penalty to Accuracy Rolls and
-      a -10 penalty to Damage Rolls on attacks that do not target the Pokémon that Marked it. X equals half
-      your Type-Linked Skill Rank.
+    effect: >-
+      While your Pokémon is adjacent to a foe they Marked, that foe gains a -X penalty to Accuracy Rolls and a -10 penalty
+      to Damage Rolls on attacks that do not target the Pokémon that Marked them. X is equal to half your Type-Linked Skill
+      Rank.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fighting
-    typeAceType: Fighting
-    dataNote: The printed prerequisite spells the parent Feature “Close Quaters Mastery”; retained verbatim from
-      Core p. 122. The intended parent is the adjacent Close Quarters Mastery Feature.
-    prerequisites: Close Quaters Mastery, Type-Linked Skill at Expert
+    specialization: Fighting
+    prerequisites: Close Quarters Mastery, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-close-quarters-mastery
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-smashing-punishment
     name: Smashing Punishment
     tags: []
     activation: Daily x3 – Free Action
     trigger: A Marked Foe provokes an Attack of Opportunity from your Fighting-Type Pokémon
-    summary: When a Marked foe provokes an Attack of Opportunity from your Fighting-Type Pokémon, the Attack of
-      Opportunity automatically hits, deals Fighting-Type Damage, and is a Critical Hit.
+    effect: The Attack of Opportunity automatically hits, deals Fighting-Type Damage, and is a Critical Hit.
     sourcePage: "122"
-    sourceSection: Type Ace Features — Fighting
-    typeAceType: Fighting
+    specialization: Fighting
     prerequisites: Close Quarters Mastery, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-close-quarters-mastery
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-brightest-flame
     name: Brightest Flame
     tags: []
     activation: Static
-    summary: Your Pokémon’s damaging Fire-Type Moves Burn their target on a roll of 18+. If a Move already has a
-      chance to Burn, increase its Effect Range by +3. Additionally, your Pokémon’s damaging Fire-Type Moves
-      deal additional damage equal to your Type-Linked Skill Rank against Burned targets.
+    effect: >-
+      Your Pokémon’s damaging Fire-Type Moves Burn their target on a roll of 18+. If a Move already has a chance to Burn a
+      target, this Effect Range is instead increased by +3. Additionally, your Pokémon’s damaging Fire-Type Moves deal
+      additional damage equal to your Type-Linked Skill Rank against Burned targets.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Fire
-    typeAceType: Fire
+    specialization: Fire
     prerequisites: Type Ace, Fire as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Fire
+        - specialization: Fire
 
   - id: type-ace-trail-blazer
     name: Trail Blazer
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Fire-Type Pokémon Shifts
-    summary: When your Fire-Type Pokémon Shifts, it leaves a Fire Hazard in each square it shifts through this
-      round, up to 8 squares. Anyone who begins or ends their turn on a Fire Hazard is Burned; anyone passing
-      through loses a Tick of Hit Points. Ground, Rock, or Water-Type Moves targeting a square with a Fire
-      Hazard destroy it; other Hazard-destroying effects extinguish it. The Feature may be used only once per
-      Scene.
+    effect: >-
+      Your Pokémon sets the ground aflame and leaves a Fire Hazard in each square it shifts through this round, up to a
+      maximum of 8 squares. Anyone who begins or ends their turn on a Fire Hazard are Burned. Anyone that passes through a
+      Fire Hazard loses a Tick of Hit Points. If a Ground, Rock, or Water-Type Move targets a square (or a target in a
+      square) with Fire Hazard in them, the Fire Hazards are destroyed. All effects that destroy Hazards extinguish Fire
+      Hazards. Trail Blazer may only be used once per Scene.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Fire
-    typeAceType: Fire
+    specialization: Fire
     prerequisites: Brightest Flame, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-brightest-flame
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-incandescence
     name: Incandescence
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Fire-Type Pokémon
     target: Your Fire-Type Pokémon
-    summary: While bound, the target adds both its Attack and Special Attack Stats to all damaging Fire-Type
-      Attacks instead of one or the other. This does not stack with Twisted Power.
+    effect: >-
+      While this Feature is Bound, the target adds both their Attack and Special Attack Stat to all damaging Fire-Type
+      Attacks, instead of one or the other. This does not stack with Twisted Power.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Fire
-    typeAceType: Fire
+    dataNote: The book prints “Trigger” instead of “Target” (Core p. 123).
+    specialization: Fire
     prerequisites: Brightest Flame, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-brightest-flame
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-fan-the-flames
     name: Fan The Flames
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon uses a 1-Target Fire-Type Move
-    summary: When your Pokémon uses a 1-Target Fire-Type Move, it may instead be performed as Burst 1 if Melee or
-      Cone 2 if Ranged.
+    effect: >-
+      Instead of its usual range, the attack may be performed as if it had a range of Burst 1 if melee, or Cone 2 if ranged.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Fire
-    typeAceType: Fire
+    specialization: Fire
     prerequisites: Brightest Flame, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-brightest-flame
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-celerity
     name: Celerity
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: A Flying-Type Pokémon, or a Pokémon with Sky or Levitate Speed
-    target: A Flying-Type Pokémon, or a Pokémon with Sky or Levitate Speed
-    summary: While bound, add your Type-Linked Skill to the target’s Initiative. If the target uses a Disengage
-      Maneuver, it may Shift as if Slowed instead of shifting only 1 meter.
+    target: A Flying-Type Pokémon, or a Pokémon with a Sky or Levitate Speed
+    effect: >-
+      While this Feature is Bound, add your Type-Linked Skill to the target’s Initiative. Additionally, if the Target uses a
+      Disengage Maneuver, they may Shift as if Slowed instead of shifting only 1 Meter.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Flying
-    typeAceType: Flying
+    specialization: Flying
     prerequisites: Type Ace, Flying as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Flying
+        - specialization: Flying
 
   - id: type-ace-gale-strike
     name: Gale Strike
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon uses a Flying-Type Move with an Accuracy Check
-    summary: When your Pokémon uses a Flying-Type Move with an Accuracy Check, roll the Accuracy Check twice and
-      resolve using either result. If both results would hit and you resolve using the lower result, Gale
-      Strike’s Frequency is not expended.
+    effect: >-
+      You may roll the Accuracy Check twice, and resolve using either result. If both results would hit and you resolve the
+      attack using the lower result, Gale Strike’s Frequency is not expended.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Flying
-    typeAceType: Flying
+    specialization: Flying
     prerequisites: Celerity, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-celerity
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-zephyr-shield
     name: Zephyr Shield
     tags: []
     activation: At-Will – Special
-    summary: Your Flying-Type Pokémon may activate this as a Standard Action Interrupt or as a Shift Action during
-      its turn. Until the end of its next turn, ranged attacks targeting it take -1 Accuracy and -10 Damage;
-      it is immune to Powder Moves and does not lose Hit Points from Weather. If used as a Standard Action, on
-      its next turn it may use the Resolution Effect of a Flying-Type Set-Up Move, skipping the Set-Up phase.
+    effect: >-
+      Your Flying-Type Pokémon may activate Zephyr Shield as a Standard Action Interrupt, or as a Shift Action during their
+      turn. If they do, until the end of the user’s next turn, all ranged attacks targetting them take a -1 penalty to
+      Accuracy and -10 penalty to damage, they become immune to the effects of Moves with the Powder keyword, and they do
+      not lose Hit Points from Weather effects. Additionally, if Zephyr Shield is used as a Standard Action, that Pokémon
+      may use the Resolution Effect of a Flying-Type Move with the Set-Up keyword on their next turn, skipping the Set-Up
+      phase.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Flying
-    typeAceType: Flying
+    specialization: Flying
     prerequisites: Celerity, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-celerity
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-tornado-charge
     name: Tornado Charge
     tags: []
     activation: Daily x3 – Special
     trigger: Your Pokémon gains Initiative
-    summary: When your Pokémon gains Initiative, it gains 2 additional Standard Actions this turn and may Shift
-      between them without exceeding its Movement Capabilities. All three Standard Actions must be used for
-      Zephyr Shield or At-Will/EOT Flying-Type Moves. Once per day per Pokémon.
+    effect: >-
+      Your Pokémon gains 2 additional Standard Actions this turn. Your Pokémon may also Shift between taking each action, so
+      long as their total Movement does not exceed their Movement Capabilities. All three of your Pokémon’s Standard Actions
+      this turn must be used to perform Zephyr Shield, or Flying-Type Moves with a Frequency of At-Will or EOT. Tornado
+      Charge may be used only once per day per Pokémon.
     sourcePage: "123"
-    sourceSection: Type Ace Features — Flying
-    typeAceType: Flying
+    specialization: Flying
     prerequisites: Celerity, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-celerity
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-ghost-step
     name: Ghost Step
     tags: []
     activation: At-Will – Free Action
-    summary: Your Ghost-Type Pokémon may spend a Shift Action to remove itself from the field. It cannot be
-      targeted while absent. At the beginning of its next turn, it reappears in any square it could have
-      Shifted to from its previous location. Once per Scene per Pokémon.
+    effect: >-
+      Your Ghost-Type Pokémon may activate this Feature by spending a Shift Action to remove themselves from the field. They
+      may not be targeted in any way during this time. At the beginning of their next turn, they reappear in any square of
+      their choice that they could have Shifted to from their previous location. Each Pokémon may activate Ghost Step only
+      once per Scene.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Ghost
-    typeAceType: Ghost
+    specialization: Ghost
     prerequisites: Type Ace, Ghost as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Ghost
+        - specialization: Ghost
 
   - id: type-ace-haunting-curse
     name: Haunting Curse
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: "While bound, the target gains a Curse Token each time it uses a Ghost-Type Move or Ghost Step;
-      Ghost-Type Moves with Set-Up and Resolution Phases grant a token for each Phase. As a Standard Action
-      during its turn, or a Free Action upon Fainting, it may spend tokens against a foe within 6 meters: 1
-      token lowers a chosen Combat Stage; 2 Curses; 3 Suppression; 4 Sleep and Bad Sleep."
+    effect: >-
+      While this Feature is bound, the target gains a Curse Token each time they use a Ghost-Type Move or Ghost Step.
+      Ghost-Type Moves with a Set-Up and Resolution Phase give a Curse Token for each Phase. As a Standard Action during
+      their turn, or as Free Action upon Fainting, the target may spend their Curse Tokens to apply conditions to a foe
+      within 6 meters.
+
+      » 1 Curse Token: The target loses a Combat Stage of your choice.
+
+      » 2 Curse Tokens: The target becomes Cursed.
+
+      » 3 Curse Tokens: The target becomes Suppressed.
+
+      » 4 Curse Tokens: The target falls Asleep and gains Bad Sleep.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Ghost
-    typeAceType: Ghost
+    specialization: Ghost
     prerequisites: Ghost Step, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-ghost-step
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-vampirism
     name: Vampirism
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon hits an adjacent foe with a Ghost-Type Move
-    summary: When your Pokémon hits an adjacent foe with a Ghost-Type Move, choose a Stat. The foe loses a Tick of
-      Hit Points and a Combat Stage in that Stat; your Pokémon gains 1 Combat Stage in that Stat and a Tick of
-      Temporary Hit Points.
+    effect: >-
+      Choose a Stat. The triggering foe loses a Tick of Hit Points and a Combat Stage in that Stat. Your Pokémon gains 1
+      Combat Stage in the chosen Stat, and a Tick of Temporary Hit Points.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Ghost
-    typeAceType: Ghost
+    specialization: Ghost
     prerequisites: Ghost Step, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-ghost-step
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-boo
     name: Boo!
     tags: []
     activation: Daily x3 – Free Action
-    trigger: Your Pokémon reappears after using Ghost Step, or the Set-Up Phase of Phantom Force or Shadow Force
-    summary: When your Pokémon reappears after Ghost Step, or during the Set-Up Phase of Phantom Force or Shadow
-      Force, the next Ghost-Type attack the target makes that turn gains Smite and cannot be Intercepted or
-      avoided (including Dodge, Parry, and Shield Moves).
+    trigger: Your Pokémon reappears after using Ghost Step, or the set-up phase of Phantom Force or Shadow Force
+    effect: >-
+      The next Ghost-Type attack the target makes that turn gains the Smite keyword and can’t be Intercepted or avoided in
+      any way (Dodge, Parry, Shield Moves, etc).
     sourcePage: "124"
-    sourceSection: Type Ace Features — Ghost
-    typeAceType: Ghost
+    specialization: Ghost
     prerequisites: Ghost Step, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-ghost-step
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-foiling-foliage
     name: Foiling Foliage
     tags: []
     activation: At-Will – Extended Action
-    trigger: Your Pokémon with a Grass-Type Status Move
     target: Your Pokémon with a Grass-Type Status Move
-    summary: Choose a Grass-Type Status-Class Move known by the target. It no longer takes up a Move Slot. A
-      Pokémon may have only one Move bypassing the Move Limit at a time; choosing another removes this effect
-      from the previous Move.
+    effect: >-
+      Pick a Grass-Type Status-Class Move known by the target. The chosen Move no longer takes up a Move Slot. A Pokémon may
+      have only one Move bypass the Move Limit at a time; if a new Move is chosen for a Pokémon, the previous Move loses
+      this effect.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Grass
-    typeAceType: Grass
+    specialization: Grass
     prerequisites: Type Ace, Grass as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Grass
+        - specialization: Grass
 
   - id: type-ace-sunlight-within
     name: Sunlight Within
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: While bound, your Pokémon may activate Moves and Abilities as if they were in Sunny Weather.
+    effect: While this Stratagem is bound, your Pokémon may activate Moves and Abilities as if they were in Sunny Weather.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Grass
-    typeAceType: Grass
+    specialization: Grass
     prerequisites: Foiling Foliage, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-foiling-foliage
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-enduring-bloom
     name: Enduring Bloom
     tags: []
     activation: Scene x2 – Free Action
-    trigger: Your Grass-Type Pokémon is hit by a damaging Bug, Fire, Flying, Ice, or Poison attack that deals
-      Super-Effective Damage
-    summary: When your Grass-Type Pokémon is hit by a damaging Bug, Fire, Flying, Ice, or Poison attack dealing
-      Super-Effective Damage, it gains Temporary Hit Points equal to twice your Type-Linked Skill Rank and +1
-      Combat Stage in a Stat of your choice. If it is Sunny, it may gain +1 Combat Stage in a second different
-      Stat. Once per Scene per Pokémon.
+    trigger: >-
+      Your Grass-Type Pokémon is hit by a damaging Bug, Fire, Flying, Ice, or Poison attack that deals Super-Effective
+      Damage
+    effect: >-
+      Your Pokémon gains Temporary Hit Points equal to twice your Type-Linked Skill Rank, and gains +1 Combat Stage in the
+      Stat of your choice. If it is Sunny, they may gain +1 Combat Stage in a second, different Stat. You may activate
+      Enduring Bloom only once per Scene per Pokémon.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Grass
-    typeAceType: Grass
+    specialization: Grass
     prerequisites: Foiling Foliage, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-foiling-foliage
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-cross-pollinate
     name: Cross-Pollinate
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Grass-Type Pokémon uses a damaging Grass-Type Move
-    summary: When your Grass-Type Pokémon uses a damaging Grass-Type Move, it may immediately use a Grass-Type
-      Status-Class Move as a Free Action.
+    effect: Your Pokémon may immediately use a Grass-Type Status-Class move as a Free Action.
     sourcePage: "124"
-    sourceSection: Type Ace Features — Grass
-    typeAceType: Grass
+    specialization: Grass
     prerequisites: Foiling Foliage, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-foiling-foliage
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-mold-the-earth
     name: Mold the Earth
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon with the Groundshaper Capability uses a Ground-Type Move
-    summary: When your Pokémon with Groundshaper uses a Ground-Type Move, it may use Groundshaper as a Free
-      Action. Used this way, Groundshaper creates Spike Hazards in each square changed to Rough or Slow
-      Terrain. Alternatively, affect the targeted square and cardinally adjacent squares instead of its normal
-      range; for Burst, Blast, Line, or Cone Moves, you may affect the entire targeted area.
+    effect: >-
+      Your Pokémon may use the Groundshaper Capability as a Free Action. When used this way, Groundshaper creates Spike
+      Hazards in each square turned into Rough or Slow Terrain. If you wish, instead of Groundshaper’s normal range, you may
+      choose to affect the square targeted by the attack and all cardinally adjacent squares. If the triggering Move is a
+      Burst, Blast, Line, or Cone, you may choose to affect all squares in the targeted area instead.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ground
-    typeAceType: Ground
+    specialization: Ground
     prerequisites: Type Ace, Ground as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Ground
+        - specialization: Ground
 
   - id: type-ace-desert-heart
     name: Desert Heart
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Free Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: While bound, your Pokémon may activate Moves and Abilities as if they were in a Sandstorm.
+    effect: While this Stratagem is bound, your Pokémon may activate Moves and Abilities as if they were in a Sandstorm.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ground
-    typeAceType: Ground
+    specialization: Ground
     prerequisites: Mold the Earth, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-mold-the-earth
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-earthroil
     name: Earthroil
     tags: []
     activation: At-Will – Free Action
-    summary: Your Ground-Type Pokémon may use a Shift Action to use a damaging Ground-Type Move as Line 4 or Burst
-      1 instead of its usual range and as if it had Groundsource. 1-Target Moves used this way take -5 to
-      Damage Rolls.
+    effect: >-
+      Your Ground-Type Pokémon may activate Earthroil as a Shift Action to use a damaging Ground-Type Move as it had a range
+      of Line 4 or Burst 1 instead of its usual range, and as if it had the Groundsource keyword. 1-Target Moves performed
+      this way take a -5 penalty to their Damage Rolls.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ground
-    typeAceType: Ground
+    specialization: Ground
     prerequisites: Mold the Earth, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-mold-the-earth
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-upheaval
     name: Upheaval
     tags: []
     activation: Daily x3 – Free Action
-    trigger: Your Pokémon uses Groundshaper, or a Move with Groundsource
-    summary: When your Pokémon uses Groundshaper or a Move with Groundsource, it may make a Trip Attempt as a Free
-      Action against any Pokémon targeted by the Move or standing on a square changed by Groundshaper. It
-      gains a bonus to the Combat Roll equal to half your Type-Linked Skill Rank.
+    trigger: Your Pokémon uses the Groundshaper Capability, or a Move with the Groundsource keyword
+    effect: >-
+      Your Pokémon may make a Trip Attempt as a Free Action against any Pokémon targeted by the Move, or standing on a
+      square changed by the Groundshaper capability. Your Pokémon gains a bonus to their Combat Roll equal to half of your
+      Type-Linked Skill Rank.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ground
-    typeAceType: Ground
+    specialization: Ground
     prerequisites: Mold the Earth, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-mold-the-earth
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-glacial-ice
     name: Glacial Ice
     tags: []
     activation: Static
-    summary: Your Ice-Type Pokémon gain Damage Reduction equal to your Type-Linked Skill Rank against Fighting,
-      Fire, Rock, and Steel-Type attacks from which they would take Super-Effective Damage.
+    effect: >-
+      Your Ice-Type Pokémon gain Damage Reduction equal to your Type-Linked Skill Rank against Fighting, Fire, Rock, and
+      Steel-Typed Attacks from which they would take Super-Effective Damage.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ice
-    typeAceType: Ice
+    specialization: Ice
     prerequisites: Type Ace, Ice as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Ice
+        - specialization: Ice
 
   - id: type-ace-polar-vortex
     name: Polar Vortex
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: While bound, your Pokémon may activate Moves and Abilities as if they were in Hail.
+    effect: While this Stratagem is bound, your Pokémon may activate Moves and Abilities as if they were in Hail.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ice
-    typeAceType: Ice
+    specialization: Ice
     prerequisites: Glacial Ice, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-glacial-ice
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-arctic-zeal
     name: Arctic Zeal
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Ice-Type Pokémon uses an Ice-Type Move
-    summary: "When your Ice-Type Pokémon uses an Ice-Type Move, it uses Mist as if on its Move List. In addition
-      to Mist’s normal effects, it may expend Mist Blessings: as a Swift Action, impose -5 to Damage Rolls and
-      Slowed on a foe within 5 meters for one round; as a Free Action when hit by a super-effective Fighting,
-      Fire, Rock, or Steel attack, add its Tick Value to Glacial Ice Damage Reduction; or as a Swift Action
-      gain +1 Defense or Special Defense Combat Stage."
+    effect: >-
+      Your Pokémon uses the Move Mist as if it were on their Move List. When used this way, in addition to its normal
+      effects, your Ice-Type Pokémon may expend uses of the Mist Blessing to do the following:
+
+      » As a Swift Action on their turn to cause a foe within 5 meters to take a -5 penalty to Damage Rolls and become
+      Slowed for one full round.
+
+      » As a Free Action when being hit by a Fighting, Fire, Rock, or Steel-Typed attack dealing Super-Effective Damage to
+      add their Tick Value to their Damage Reduction gained from Glacial Ice.
+
+      » As a Swift Action on their turn to increase their Defense or Special Defense by 1 Combat Stage.
+    note: >-
+      Hey other players! Be nice and ask the Ice Ace for permission before using up all their Blessings from this Feature
+      for yourself. They kinda need ‘em.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ice
-    typeAceType: Ice
+    specialization: Ice
     prerequisites: Glacial Ice, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-glacial-ice
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-deep-cold
     name: Deep Cold
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Pokémon hits with a damaging Ice-Type Move
-    summary: When your Pokémon hits with a damaging Ice-Type Move, the target is Frozen and loses 1 Combat Stage
-      each in Attack, Special Attack, and Speed. The target is automatically cured of Frozen after 1 full
-      round. A foe can be affected only once per Scene.
+    effect: >-
+      The target is Frozen, and has their Attack, Special Attack, and Speed Combat Stages lowered by 1 each. The target is
+      automatically cured of the Frozen Condition after 1 full round. A foe may be affected by Deep Cold only once per
+      Scene.
     sourcePage: "125"
-    sourceSection: Type Ace Features — Ice
-    typeAceType: Ice
+    specialization: Ice
     prerequisites: Glacial Ice, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-glacial-ice
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-extra-ordinary
     name: Extra Ordinary
     tags: []
     activation: At-Will – Extended Action
-    trigger: Your Normal-Type Pokémon with Last Chance or Normal Strategist
     target: Your Normal-Type Pokémon with Last Chance or Normal Strategist
-    summary: Your Normal-Type Pokémon with Last Chance or Normal Strategist gains whichever of those Abilities it
-      does not already have. A Pokémon can be targeted only once.
+    effect: >-
+      Your Pokémon gains the Last Chance or Normal Strategist Ability, whichever one they do not already have. Extra
+      Ordinary can target a Pokémon only once.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Normal
-    typeAceType: Normal
+    specialization: Normal
     prerequisites: Type Ace, Normal as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Normal
+        - specialization: Normal
 
   - id: type-ace-plainly-perfect
     name: Plainly Perfect
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: While bound, instead of rolling Damage Dice for Normal-Type Moves, the target acts as if it rolled
-      the maximum value. On Critical Hits, this applies only to the first instance of the Damage Dice Roll.
+    effect: >-
+      While this Feature is bound, instead of rolling for damage with Normal-Type Moves, your Pokémon acts as if they rolled
+      the maximum value on their Damage Dice Roll. Plainly Perfect only works for the first instance of the Damage Dice Roll
+      on Critical Hits.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Normal
-    typeAceType: Normal
+    specialization: Normal
     prerequisites: Extra Ordinary, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-extra-ordinary
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-new-normal
     name: New Normal
     tags: []
     activation: Scene x2 – Free Action
-    trigger: Your Pokémon hits with a Normal-Type Move with conditional modifiers which increase or decrease its
-      damage
-    summary: When your Pokémon hits with a Normal-Type Move with conditional modifiers that increase or decrease
-      damage, use the highest damage value for that Move. It cannot raise a Move’s Damage Base above 14. Once
-      per Scene per Pokémon.
+    trigger: Your Pokémon hits with a Normal-Type Move with conditional modifiers which increase or decrease its damage
+    effect: >-
+      You use the highest damage value for the triggering Move. (Examples: Return is DB 9, Wring Out never has its damage
+      decreased due to the target’s Hit Points, Retaliate is DB 14) New Normal may only be used once per Scene per Pokémon.
+      New Normal may not raise a Move’s Damage Base above 14; if a Move would have its Damage Base raised above that value,
+      it is instead raised to 14.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Normal
-    typeAceType: Normal
+    specialization: Normal
     prerequisites: Extra Ordinary, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-extra-ordinary
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-simple-improvements
     name: Simple Improvements
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Normal-Type Pokémon gains Initiative
-    summary: When your Normal-Type Pokémon gains Initiative, add your Type-Linked Skill Rank to all its rolls this
-      turn and give it Temporary Hit Points equal to twice your Type-Linked Skill Rank. Once per Scene per
-      Pokémon.
+    effect: >-
+      Add your Type-Linked Skill Rank to all of your Pokémon’s rolls this turn. Your Pokémon gains Temporary Hit Points
+      equal to twice your Type-Linked Skill Rank. Simple Improvements may only be used once per Scene per Pokémon.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Normal
-    typeAceType: Normal
+    specialization: Normal
     prerequisites: Extra Ordinary, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-extra-ordinary
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-potent-venom
     name: Potent Venom
     tags: []
     activation: At-Will – Free Action
     trigger: Your Poison-Type Pokémon inflicts Poison on a foe
-    summary: When your Poison-Type Pokémon inflicts Poison on a foe, Poison may reduce a Combat Stat of your
-      choice instead of necessarily reducing Special Defense. Whenever the target loses Hit Points from
-      Poison, it loses additional Hit Points equal to your Type-Linked Skill Rank.
+    effect: >-
+      The foe does not necessarily lose Special Defense Combat Stages from Poison; instead, they lose Combat Stages in the
+      Combat Stat of your choice. Whenever the target loses Hit Points from Poison, they lose additional Hit Points equal to
+      your Type-Linked Skill Rank.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Poison
-    typeAceType: Poison
+    specialization: Poison
     prerequisites: Type Ace, Poison as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Poison
+        - specialization: Poison
 
   - id: type-ace-debilitate
     name: Debilitate
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Poison-Type Pokémon
     target: Your Poison-Type Pokémon
-    summary: While bound, when the target successfully hits a Poisoned or Blighted foe with a Poison-Type Move,
-      that foe takes -2 to Accuracy Rolls and Evasion for one full round.
+    effect: >-
+      While this Feature is Bound, when the target sucessfully hits a Poisoned or Blighted foe with a Poison-Type Move, the
+      foe gains a -2 penalty to Accuracy Rolls and Evasion for one full round.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Poison
-    typeAceType: Poison
+    specialization: Poison
     prerequisites: Potent Venom, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-potent-venom
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-miasma
     name: Miasma
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon misses with a Poison-Type Move
-    summary: When your Pokémon misses with a Poison-Type Move, it may use Smokescreen or Poison Gas as if on its
-      Move List. These Moves ignore Frequency limits and are used as Ranged Blast 3 centered on the square
-      targeted by the triggering attack. Poison-Type Pokémon are not negatively affected by Smoke Screens
-      created this way. You may also trigger Miasma deliberately as a Standard Action.
+    effect: >-
+      Your Pokémon may use either Smokescreen or Poison Gas as if they were on their Move List. When used this way, these
+      Moves ignore Frequency Limitations, and are used as a Ranged Blast 3, with the blast centered on the square targeted
+      by the triggering attack. Poison-Type Pokémon are not negatively affected by Smoke Screens created this way. Your
+      Pokémon may also trigger Miasma deliberately as a Standard Action.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Poison
-    typeAceType: Poison
+    specialization: Poison
     prerequisites: Potent Venom, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-potent-venom
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-corrosive-blight
     name: Corrosive Blight
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Pokémon hits a foe with a Poison-Type Attack
-    summary: When your Pokémon hits a foe with a Poison-Type Attack, the target gains Blight for one full round.
-      Blighted targets lose a Tick of Hit Points when hit by any attack. If the attack is Poison-Type, refresh
-      Blight’s duration.
+    effect: >-
+      The target gains the Blight Condition for one full round. Blighted targets lose a Tick of Hit Points upon being hit by
+      any attack. If the attack is Poison-Typed, the Blight effect’s duration is refreshed.
     sourcePage: "126"
-    sourceSection: Type Ace Features — Poison
-    typeAceType: Poison
+    specialization: Poison
     prerequisites: Potent Venom, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-potent-venom
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-psionic-sponge
     name: Psionic Sponge
     tags: []
     activation: At-Will – Special
-    summary: Your Psychic-Type Pokémon may use a Shift Action to add a Psychic-Type Move known by an ally within X
-      meters to its Move List until the end of its turn. It cannot gain a duplicate Move. Once per Scene per
-      Pokémon; X equals your Type-Linked Skill Rank.
+    effect: >-
+      Your Psychic-Type Pokémon may activate Psychic Sponge as a Shift Action to add a Psychic Type Move known by an ally
+      within X meters to their Move List until the end of their turn. This does not allow them to have duplicate Moves in
+      their Move List. This Feature may only be used once per Pokémon per Scene, and X is equal to your Type-Linked Skill
+      Rank.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Psychic
-    typeAceType: Psychic
+    specialization: Psychic
     prerequisites: Type Ace, Psychic as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Psychic
+        - specialization: Psychic
 
   - id: type-ace-mindbreak
     name: Mindbreak
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Psychic-Type Pokémon
     target: Your Psychic-Type Pokémon
-    summary: "While bound, the target’s damaging Psychic-Type Moves gain +1 Effect Range and +3 Damage Rolls for
-      each of these conditions the target suffers: Bad Sleep, Confusion, Curse, Disabled, Flinch, Infatuation,
-      Rage, or Suppression."
+    effect: >-
+      While this Feature is Bound, the target’s damaging Psychic-Type Moves gain a +1 Bonus to Effect Range and a +3 Bonus
+      to Damage Rolls for each of the following conditions that the target is suffering: Bad Sleep, Confusion, Curse,
+      Disabled, Flinch, Infatuation, Rage, or Suppression.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Psychic
-    typeAceType: Psychic
+    specialization: Psychic
     prerequisites: Psionic Sponge, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-psionic-sponge
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-psychic-resonance
     name: Psychic Resonance
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon hits a foe with a Psychic-Type Status Move
-    summary: When your Pokémon hits a foe with a Psychic-Type Status Move, it may use Encore against that foe as
-      if Encore were on its Move List.
+    effect: Your Pokémon may use the Move Encore against the triggering foe, as if it was on their Move List.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Psychic
-    typeAceType: Psychic
+    specialization: Psychic
     prerequisites: Psionic Sponge, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-psionic-sponge
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-force-of-will
     name: Force of Will
     tags: []
     activation: Daily x3 – Free Action
-    trigger: Your Pokémon uses a Psychic-Type Status Move with a range of Blessing, Field, Hazard, or Self
-    summary: When your Pokémon uses a Psychic-Type Status Move with range Blessing, Field, Hazard, or Self, it may
-      immediately use another Psychic-Type Status Move from its Move List with one of those ranges.
+    trigger: Your Pokémon uses a Psychic-Type Status Move with a range of Blessing, Field, Hazard, or Self.
+    effect: >-
+      Your Pokémon may immediately use another Psychic-Type Status Move from its Move List with a range of Blessing, Field,
+      Hazard, or Self.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Psychic
-    typeAceType: Psychic
+    specialization: Psychic
     prerequisites: Psionic Sponge, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-psionic-sponge
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-gravel-before-me
     name: Gravel Before Me
     tags: []
     activation: At-Will – Free Action
-    trigger: Your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a
-      Critical Hit, or Faints
-    summary: When your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a
-      Critical Hit, or Faints, create a Stealth Rock Hazard adjacent to it.
+    trigger: >-
+      Your Rock-Type Pokémon misses all targets with a Rock-Type attack, receives an Injury, suffers a Critical Hit, or
+      Faints.
+    effect: Create a Stealth Rock Hazard adjacent to your Pokémon.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Rock
-    typeAceType: Rock
+    specialization: Rock
     prerequisites: Type Ace, Rock as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Rock
+        - specialization: Rock
 
   - id: type-ace-bigger-and-boulder
     name: Bigger and Boulder
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon hits with a damaging Rock-Type Move
-    summary: When your Pokémon hits with a damaging Rock-Type Move, all targets hit are pushed a number of meters
-      equal to half your Type-Linked Skill Rank or less, and become Vulnerable for one full round. Create a
-      Stealth Rock Hazard adjacent to each foe hit.
+    effect: >-
+      All targets hit by the triggering Move are pushed a number of meters equal to half your Type-Linked Skill Rank or
+      less, and they become Vulnerable for one full round. Create a Stealth Rock Hazard adjacent to each foe hit this way.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Rock
-    typeAceType: Rock
+    specialization: Rock
     prerequisites: Gravel Before Me, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-gravel-before-me
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-tough-as-schist
     name: Tough as Schist
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Rock-Type Pokémon
     target: Your Rock-Type Pokémon
-    summary: While bound, allied Stealth Rock Hazards within 4 meters of your Pokémon are not used when triggered
-      unless you choose. Whenever the target takes Super-Effective Damage from a Water, Grass, Ground,
-      Fighting, or Steel-Type attack, it may consume an allied Stealth Rock Hazard within 4 meters to gain
-      temporary armor granting Damage Reduction equal to your Type-Linked Skill Rank for one full round.
+    effect: >-
+      While this Feature is Bound, allied Stealth Rock Hazards within 4 meters of your Pokémon are not used when a foe
+      triggers them unless you want them to be. Whenever the target takes Super-Effective Damage from a Water, Grass,
+      Ground, Fighting, or Steel Type Attack, they may consume an allied Stealth Rock Hazard within 4 meters to create
+      temporary armor that grants them Damage Reduction equal to your Type-Linked Skill Rank for one full round.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Rock
-    typeAceType: Rock
+    specialization: Rock
     prerequisites: Gravel Before Me, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-gravel-before-me
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-gneiss-aim
     name: Gneiss Aim
     tags: []
     activation: Daily x3 – Free Action
-    trigger: Your Pokémon misses with a damaging Rock-Type Move
-    summary: When your Pokémon misses with a damaging Rock-Type Move, that Move gains Smite for that use.
+    trigger: Your Pokémon misses with a Damaging Rock-Type Move
+    effect: The Move gains the Smite keyword for that use.
     sourcePage: "127"
-    sourceSection: Type Ace Features — Rock
-    typeAceType: Rock
+    specialization: Rock
     prerequisites: Gravel Before Me, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-gravel-before-me
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-polished-shine
     name: Polished Shine
     tags: []
     activation: Static
-    summary: Increase the Effect Range of your Pokémon’s Steel-Type Moves by +2.
+    effect: The Effect Range of your Pokémon’s Steel-Type Moves is increased by +2.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Steel
-    typeAceType: Steel
+    specialization: Steel
     prerequisites: Type Ace, Steel as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Steel
+        - specialization: Steel
 
   - id: type-ace-iron-grit
     name: Iron Grit
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: The target
-    summary: When this Feature becomes Bound, the target gains +1 Defense Combat Stage. While bound, its Defense
-      Stat and Defense Combat Stages cannot be lowered.
+    effect: >-
+      When this Feature becomes Bound, the target gains +1 Defense Combat Stage. While the Feature remains bound, the
+      target’s Defense Stat cannot be lowered, and its Defense Combat Stages cannot be lowered.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Steel
-    typeAceType: Steel
+    dataNote: The book prints no Target (Core p. 128).
+    specialization: Steel
     prerequisites: Polished Shine, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-polished-shine
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-assault-armor
     name: Assault Armor
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon hits with a Steel-Type attack
-    summary: When your Pokémon hits with a Steel-Type attack, it may add its Defense Stat to its Damage Roll in
-      place of the attack’s normal offensive Stat.
+    effect: Your Pokémon may add its Defense Stat to their Damage Roll in place of the attack’s normal offensive stat.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Steel
-    typeAceType: Steel
+    specialization: Steel
     prerequisites: Polished Shine, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-polished-shine
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-true-steel
     name: True Steel
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Steel-Type Pokémon is hit by a damaging attack
-    summary: When your Steel-Type Pokémon is hit by a damaging attack, it gains Damage Reduction against that
-      attack equal to your Type-Linked Skill Rank. Additionally, calculate Type Effectiveness against this
-      attack as if your Pokémon had no Typings besides Steel.
+    effect: >-
+      Your Pokémon gains Damage Reduction against the attack equal to your Type-Linked Skill Rank. Additionally, calculate
+      Type Effectiveness with this attack as if your Pokémon has no Typings besides Steel.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Steel
-    typeAceType: Steel
+    specialization: Steel
     prerequisites: Polished Shine, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-polished-shine
-        - typeLinkedSkill: Master
+        - specializationSkill: Master
 
   - id: type-ace-flood
     name: Flood!
     tags: []
     activation: At-Will – Free Action
-    summary: Your Water-Type Pokémon may use a Shift Action to use a damaging Water-Type Move as Line 4 or Close
-      Blast 2 instead of its usual range.
+    effect: >-
+      Your Water-Type Pokemon may activate Flood! as a Shift Action to use a damaging Water-Type Move as if had a range of
+      Line 4 or Close Blast 2 instead of its usual range.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Water
-    typeAceType: Water
+    specialization: Water
     prerequisites: Type Ace, Water as Chosen Type
     relations:
       requires:
         - feature: type-ace-type-ace
-        - chosenType: Water
+        - specialization: Water
 
   - id: type-ace-fishbowl-technique
     name: Fishbowl Technique
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
-    trigger: Your Pokémon
     target: Your Pokémon
-    summary: While bound, your Pokémon may activate Moves and Abilities as if they were in Rainy Weather.
+    effect: While this Stratagem is bound, your Pokémon may activate Moves and Abilities as if they were in Rainy Weather.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Water
-    typeAceType: Water
+    specialization: Water
     prerequisites: Flood!, Type-Linked Skill at Adept
     relations:
       requires:
         - feature: type-ace-flood
-        - typeLinkedSkill: Adept
+        - specializationSkill: Adept
 
   - id: type-ace-fountain-of-life
     name: Fountain of Life
     tags: []
     activation: Daily x3 – Free Action
     trigger: Your Water-Type Pokémon hits with a damaging Water-Type attack
-    summary: When your Water-Type Pokémon hits with a damaging Water-Type attack, you may penalize its Damage Roll
-      by up to three times your Type-Linked Skill Rank or up to half the rolled damage, whichever is lower.
-      Your Pokémon gains twice that value in Temporary Hit Points and may cure one Status Affliction. Once per
-      Scene per Pokémon.
+    effect: >-
+      You may choose to take a penalty to the Damage Roll for the attack up to triple your Type-Linked Skill Rank or up to
+      half the rolled damage for the triggering attack, whichever is lower. Your Pokémon gains twice that value in Temporary
+      Hit Points and may cure themselves of one Status Affliction. Fountain of Life may only be used once per Scene per
+      Pokémon.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Water
-    typeAceType: Water
+    specialization: Water
     prerequisites: Flood!, Type-Linked Skill at Expert
     relations:
       requires:
         - feature: type-ace-flood
-        - typeLinkedSkill: Expert
+        - specializationSkill: Expert
 
   - id: type-ace-aqua-vortex
     name: Aqua Vortex
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon hits with a damaging Water-Type attack
-    summary: When your Pokémon hits with a damaging Water-Type attack, all targets are put in a Vortex and take a
-      penalty to all Damage Rolls equal to your Type-Linked Skill Rank while in the Vortex.
+    effect: >-
+      All targets of the attack are put in a Vortex, and take a penalty to all Damage Rolls equal to your Type-Linked Skill
+      Rank while in the Vortex.
     sourcePage: "128"
-    sourceSection: Type Ace Features — Water
-    typeAceType: Water
+    specialization: Water
     prerequisites: Flood!, Type-Linked Skill at Master
     relations:
       requires:
         - feature: type-ace-flood
-        - typeLinkedSkill: Master
+        - specializationSkill: Master

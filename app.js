@@ -15,7 +15,7 @@ const EQUIPMENT_SILHOUETTES=[
 ];
 const EQUIPMENT_CARD_ACCENTS=['#f2c98e','#e5b678','#d9a66f','#efc88e','#d8ae79','#e9bd7d'];
 const INVENTORY_CATEGORIES=[{id:'pokeballs',label:'Poké Balls',icon:'◉'},{id:'medicine',label:'Medicine',icon:'✚'},{id:'resources',label:'Resources',icon:'◆'},{id:'keyItems',label:'Key Items',icon:'◈'}];
-const state={level:1,injuries:0,ap:5,hp:42,classes:[],classSpecializations:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
+const state={level:1,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
 let activeInventoryCategory=INVENTORY_CATEGORIES[0].id;
 let equipmentLayoutEditing=false;
 let selectedEquipmentSlotId=null;
@@ -78,36 +78,10 @@ const TRAINER_TEXT_FIELDS=['name','background','inventory','movesAbilities','tra
 const RANK_SKILL_EDGES=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
 const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fitHpInput(){const input=$('hpValue');if(!input)return;const digits=Math.max(1,String(input.value||'0').length);input.style.setProperty('--hp-input-width',`calc(${digits}ch + 10px)`);}
-function typeAceSpecializationId(type){return `type-ace:${String(type||'').toLowerCase()}`;}
-function isTypeAceClass(entry){return String(entry?.name||'').toLowerCase()==='type ace';}
-function typeAceSpecializations(){return Array.isArray(state.classSpecializations)?state.classSpecializations:[];}
-function typeAceSpecializationFor(classIndex){const entry=state.classes[Number(classIndex)];if(!isTypeAceClass(entry))return null;const id=entry.selectedSpecializationId||state.selectedTypeAceSpecializationId;return typeAceSpecializations().find(x=>x.id===id)||typeAceSpecializations().find(x=>x.classIndex===Number(classIndex))||typeAceSpecializations()[0]||null;}
-function normalizeTypeAceInstances(){
- state.classSpecializations=Array.isArray(state.classSpecializations)?state.classSpecializations:[];
- const oldEntries=state.classes.map((entry,index)=>({entry,index})).filter(x=>isTypeAceClass(x.entry));
- if(oldEntries.length&&(state.classSpecializations.length===0||oldEntries.some(({entry})=>entry.chosenType||entry.classInstanceId||entry.typeAceRootStateVersion!==undefined))){
-  const canonical=oldEntries[0].entry;canonical.name='Type Ace';canonical.level=canonical.level||state.level;
-  const byLegacyId=new Map(),byType=new Map();
-  oldEntries.forEach(({entry,index})=>{const type=TYPE_ACE_TYPES.includes(entry.chosenType)?entry.chosenType:TYPE_ACE_TYPES[0];let spec=state.classSpecializations.find(x=>x.type===type);if(!spec){spec={id:typeAceSpecializationId(type),classId:'type-ace',type,createdFromLegacy:true};state.classSpecializations.push(spec);}if(entry.classInstanceId)byLegacyId.set(entry.classInstanceId,spec.id);byType.set(String(type).toLowerCase(),spec.id);if(entry===canonical)canonical.selectedSpecializationId=spec.id;});
-  state.classes=state.classes.filter((entry,index)=>!isTypeAceClass(entry)||index===oldEntries[0].index);
-  state.classes.forEach((entry,index)=>{if(isTypeAceClass(entry))entry.selectedSpecializationId=canonical.selectedSpecializationId;});
-  state.features.forEach(feature=>{if(feature.classId!=='type-ace'&&String(feature.className||'').toLowerCase()!=='type ace')return;let specId=feature.specializationId||byLegacyId.get(feature.classInstanceId)||byType.get(String(feature.classInstanceType||feature.chosenType||'').toLowerCase());if(!specId){const meta=feature.featureId?window.PTU_CATALOG?.features?.find(x=>x.id===feature.featureId):null;if(meta?.typeAceType)specId=byType.get(String(meta.typeAceType).toLowerCase());}if(!specId&&state.classSpecializations.length===1)specId=state.classSpecializations[0].id;if(specId){feature.specializationId=specId;const spec=state.classSpecializations.find(x=>x.id===specId);if(spec){feature.specializationType=spec.type;feature.classInstanceId=specId;feature.classInstanceType=spec.type;}}});
-  oldEntries.forEach(({entry})=>{if(entry.typeAceRootStateVersion===undefined){const type=TYPE_ACE_TYPES.includes(entry.chosenType)?entry.chosenType:TYPE_ACE_TYPES[0];const spec=state.classSpecializations.find(x=>x.type===type);const root=listFeature('type-ace-type-ace');if(root&&spec&&!state.features.some(f=>f.featureId===root.id&&f.specializationId===spec.id))state.features.push({name:root.name,featureId:root.id,classId:'type-ace',className:'Type Ace',specializationId:spec.id,specializationType:type,classInstanceId:spec.id,classInstanceType:type,level:state.level,legacyMigration:true});}});
-  delete canonical.chosenType;delete canonical.classInstanceId;delete canonical.typeAceRootStateVersion;
- }
- // Shared Type Ace Features are one acquisition across every Type tree. Collapse legacy per-specialization copies safely.
- const sharedSeen=new Set();
- state.features=state.features.filter(feature=>{
-  const meta=feature.featureId?window.PTU_CATALOG?.features?.find(item=>item.id===feature.featureId):null;
-  if(meta?.classId!=='type-ace'||!meta.sharedAcrossSpecializations)return true;
-  if(sharedSeen.has(meta.id))return false;
-  sharedSeen.add(meta.id);delete feature.specializationId;delete feature.specializationType;delete feature.classInstanceId;delete feature.classInstanceType;return true;
- });
- // New saves may contain a Type Ace Class with no specialization yet: initialize its first tab without acquiring its root Feature.
- const typeAce=state.classes.find(isTypeAceClass);
- if(typeAce&&!state.classSpecializations.length){const spec={id:typeAceSpecializationId(TYPE_ACE_TYPES[0]),classId:'type-ace',type:TYPE_ACE_TYPES[0]};state.classSpecializations.push(spec);typeAce.selectedSpecializationId=spec.id;}
- if(typeAce&&!typeAce.selectedSpecializationId)typeAce.selectedSpecializationId=state.classSpecializations[0]?.id||null;
- state.classSpecializations=state.classSpecializations.filter((spec,index,all)=>TYPE_ACE_TYPES.includes(spec.type)&&all.findIndex(x=>x.type===spec.type)===index);
+// Older saves kept one Class entry for every specialization of a [Branch] Class.
+function normalizeSpecializations(){
+ const {classSpecializations:legacySpecializations}=state;delete state.classSpecializations;delete state.selectedTypeAceSpecializationId;
+ Object.assign(state,window.PTUSpecializationEngine.migrate({classes:state.classes||[],features:state.features||[],legacySpecializations},{classOf,featureOf}));
 }
 // Druid Oaths were saved apart before every Class choice shared the same field.
 function normalizeClassChoices(){state.classes.forEach(entry=>{if(entry.statOath&&!entry.choice)entry.choice=entry.statOath;delete entry.statOath;});}
@@ -115,34 +89,39 @@ function normalizeTrainerProgression(){state.level=Math.max(1,Math.min(50,Math.f
 function baseSkillIndex(n){return Math.max(0,RANKS.indexOf(state.skills[n]||'Untrained'))}function skillEdgeEffects(){const requiredLevels=Object.fromEntries(catalogFor('edges').map(item=>[item.name,requiredLevel(item)]));return window.PTUSkillEdgeEngine.calculate(state.skills,state.edges,state.level,requiredLevels)}function skillCheckBonuses(){const result=window.PTUSkillEdgeEngine.calculateBonuses(state.edges,state.level,SKILLS,catalogFor('edges'));return result}function effectiveSkillIndex(n){const effects=skillEdgeEffects();return Math.min(5,RANKS.indexOf(effects.effectiveRanks[n]||state.skills[n]||'Untrained'))}function rank(n){return effectiveSkillIndex(n)+1}function effectRanks(){return skillEdgeEffects().effectRanks}function requiredLevel(item){return window.PTUPrerequisiteEngine.requiredLevel({all:prerequisiteConditions(item)})}function levelAvailable(item){return requiredLevel(item)<=state.level}function milestoneChoices(){const defs=[{level:5,choices:['stats','feature']},{level:10,choices:['stats','edges']},{level:20,choices:['stats','edges']},{level:30,choices:['stats','edges','feature']},{level:40,choices:['stats','edges','feature']}];return defs.filter(x=>state.level>=x.level)}
 function statTagOptions(tags){const choices=[];for(const raw of tags||[]){const tag=String(raw).replace(/[\[\]]/g,'').trim();if(/^\+Any Stat$/i.test(tag))choices.push([...STAT_NAMES]);else{const match=tag.match(/^\+(.+?)\s+or\s+(.+)$/i);if(match){const pair=[match[1].trim(),match[2].trim()];if(pair.every(x=>STAT_NAMES.some(n=>n.toLowerCase()===x.toLowerCase())))choices.push(pair.map(x=>STAT_NAMES.find(n=>n.toLowerCase()===x.toLowerCase())));}}}return choices.flat().filter((x,i,a)=>a.indexOf(x)===i);}
 function statTagBonuses(tags,choice){const result=Object.fromEntries(STAT_NAMES.map(n=>[n,0]));for(const raw of tags||[]){const tag=String(raw).replace(/[\[\]]/g,'').trim();const fixed=tag.match(/^\+(.+)$/);if(!fixed)continue;const value=fixed[1].trim();if(STAT_NAMES.some(n=>n.toLowerCase()===value.toLowerCase())){const stat=STAT_NAMES.find(n=>n.toLowerCase()===value.toLowerCase());result[stat]++;continue;}const options=/^Any Stat$/i.test(value)?STAT_NAMES:(value.match(/^(.+?)\s+or\s+(.+)$/i)||[]).slice(1).map(x=>STAT_NAMES.find(n=>n.toLowerCase()===String(x).trim().toLowerCase())).filter(Boolean);if(options.length&&options.includes(choice))result[choice]++;}return result;}
-// Options chosen with a Class, such as a Martial Artist Ability or the two Mentor Skills.
-function classChoiceOptions(cls,entry){
- const keys=Array.from({length:cls?.choice?.count||1},(_,index)=>window.PTUFeatureEngine.classChoiceKey(index+1));
- return (cls?.choice?.options||[]).filter(option=>keys.some(key=>entry?.[key]===option.name));
-}
+// Options chosen with a Class: a Martial Artist Ability, two Mentor Skills, the specialization of a [Branch] Class…
+function classChoiceOptions(cls,entry){return window.PTUSpecializationEngine.chosenOptions(cls,entry);}
 function classChoiceAllowed(cls,option){const needed=cls.choice.skillRank;return !needed||rank(option.name)>window.PTUPrerequisiteEngine.RANKS.indexOf(needed);}
-function classChoiceMissing(cls,entry){
- if(!cls?.choice)return false;
- const chosen=classChoiceOptions(cls,entry);
- return chosen.length<(cls.choice.count||1)||chosen.some(option=>!classChoiceAllowed(cls,option));
+function classChoiceCount(cls,entry){return window.PTUSpecializationEngine.choiceCount(cls,cls.choice.countByFeatures?classFeatureCount(cls.id,entry):0);}
+function otherEntriesOf(cls,entry){return state.classes.filter(other=>other!==entry&&classOf(other)?.id===cls.id);}
+// Why the options of a Class entry are not valid, or ''.
+function classChoiceIssue(cls,entry){
+ if(!cls)return '';
+ const others=otherEntriesOf(cls,entry);
+ if(others.length&&!window.PTUSpecializationEngine.isBranch(cls))return `${cls.name} can only be taken once`;
+ if(!cls.choice)return '';
+ const {label,plural=`${label}s`,skillRank}=cls.choice,count=classChoiceCount(cls,entry),chosen=classChoiceOptions(cls,entry);
+ if(chosen.length>count)return `Keep only ${count} ${count>1?plural:label}`;
+ if(chosen.length<count||chosen.some(option=>!classChoiceAllowed(cls,option)))return `Choose ${count>1?`${count} different ${plural}`:`one ${label}`}${skillRank?` at ${skillRank} Rank or higher`:''}`;
+ const repeated=chosen.map(option=>option.name).filter(name=>others.some(other=>classChoiceOptions(cls,other).some(option=>option.name===name)));
+ return repeated.length?`${repeated.join(', ')} is already chosen for another ${cls.name}`:'';
 }
-function classChoiceMessage(cls){const {count=1,label,skillRank}=cls.choice;return `Choose ${count>1?`${count} different ${label}s`:`one ${label}`}${skillRank?` at ${skillRank} Rank or higher`:''}`;}
 // Milestones where the Trainer took something else than Stat points, for Features that then give a Stat bonus.
 function milestoneStatLevels(item){return item?.milestoneStats?milestoneChoices().filter(m=>['edges','feature'].includes(state.statMilestones?.[m.level])).map(m=>m.level):[];}
 function statFeatureBonuses(){
  const {rankOf,statChoiceKey}=window.PTUFeatureEngine,total=Object.fromEntries(STAT_NAMES.map(n=>[n,0]));
  const add=(tags,choice)=>{const values=statTagBonuses(tags,choice);STAT_NAMES.forEach(n=>total[n]+=values[n]);};
  // The tags of a Class choice apply to every Feature of that Class, and each Rank applies all tags again.
- const rootIds=new Set(),choiceTags={};
+ const rootIds=new Set(),choiceTags=new Map();
  state.classes.forEach(entry=>{
   const cls=classOf(entry);if(!cls)return;
   const root=classRootFeature(cls);if(root)rootIds.add(root.id);
-  choiceTags[cls.id]=classChoiceOptions(cls,entry).flatMap(option=>option.tags||[]);
-  add([...cls.tags,...choiceTags[cls.id]],entry.statChoice||'');
+  choiceTags.set(entry,classChoiceOptions(cls,entry).flatMap(option=>option.tags||[]));
+  add([...cls.tags,...choiceTags.get(entry)],entry.statChoice||'');
  });
  state.features.forEach(entry=>{
   const item=featureOf(entry);if(!item||rootIds.has(item.id))return;
-  for(let rank=1;rank<=rankOf(item,entry);rank++)add([...(item.tags||[]),...(choiceTags[item.classId]||[])],entry[statChoiceKey(rank)]||'');
+  for(let rank=1;rank<=rankOf(item,entry);rank++)add([...(item.tags||[]),...(choiceTags.get(classEntryOf(item,entry))||[])],entry[statChoiceKey(rank)]||'');
   milestoneStatLevels(item).map(level=>entry[`milestoneStat${level}`]).filter(stat=>item.milestoneStats.options.includes(stat)).forEach(stat=>total[stat]+=item.milestoneStats.amount);
  });
  return total;
@@ -166,9 +145,11 @@ function statChoiceControl(item,entry,type,index){
 }
 function classChoiceControl(item,entry,index){
  if(!item?.choice)return '';
- const {label,options,count=1}=item.choice,{classChoiceKey}=window.PTUFeatureEngine,keys=Array.from({length:count},(_,offset)=>classChoiceKey(offset+1));
- const detail=option=>[option.ability,...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
- return keys.map((key,offset)=>`<label class="stat-feature-choice class-choice"><span>${esc(label.toUpperCase())}${count>1?` ${offset+1}`:''}</span><select data-entry="classes" data-index="${index}" data-key="${key}" aria-label="Choose the ${esc(item.name)} ${esc(label)}${count>1?` ${offset+1}`:''}"><option value="">CHOOSE…</option>${options.map(option=>{const selected=entry?.[key]===option.name,blocked=!classChoiceAllowed(item,option)||keys.some(other=>other!==key&&entry?.[other]===option.name);return `<option value="${esc(option.name)}" ${selected?'selected':blocked?'disabled':''}>${esc([option.name,detail(option)].filter(Boolean).join(' · '))}</option>`;}).join('')}</select>${options.some(option=>option.tags)?`<small>Its Stat tags apply to every ${esc(item.name)} Feature, and again for each Rank.</small>`:''}</label>`).join('');
+ const {label,options}=item.choice,{isBranch,choiceKeys}=window.PTUSpecializationEngine,allKeys=choiceKeys(item),branch=isBranch(item);
+ const keys=allKeys.slice(0,Math.max(classChoiceCount(item,entry),...allKeys.map((key,offset)=>entry?.[key]?offset+1:0))),count=keys.length;
+ const elsewhere=new Set(branch?otherEntriesOf(item,entry).flatMap(other=>classChoiceOptions(item,other)).map(option=>option.name):[]);
+ const detail=option=>[option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
+ return keys.map((key,offset)=>`<label class="stat-feature-choice class-choice"><span>${esc(label.toUpperCase())}${count>1?` ${offset+1}`:''}</span><select data-entry="classes" data-index="${index}" data-key="${key}" aria-label="Choose the ${esc(item.name)} ${esc(label)}${count>1?` ${offset+1}`:''}"><option value="" ${branch&&entry?.[key]?'disabled':''}>CHOOSE…</option>${options.map(option=>{const selected=entry?.[key]===option.name,blocked=elsewhere.has(option.name)||!classChoiceAllowed(item,option)||keys.some(other=>other!==key&&entry?.[other]===option.name);return `<option value="${esc(option.name)}" ${selected?'selected':blocked?'disabled':''}>${esc([option.name,detail(option)].filter(Boolean).join(' · '))}</option>`;}).join('')}</select>${branch&&offset===count-1?`<small>[Branch] · Add ${esc(item.name)} again to take another specialization. Each one uses a Class slot.</small>`:''}${options.some(option=>option.tags)?`<small>Its Stat tags apply to every ${esc(item.name)} Feature, and again for each Rank.</small>`:''}</label>`).join('');
 }
 function milestoneStatControl(item,entry,index){
  return milestoneStatLevels(item).map(level=>{const key=`milestoneStat${level}`,{amount,options}=item.milestoneStats;return `<label class="stat-feature-choice"><span>LEVEL ${level}</span><select data-entry="features" data-index="${index}" data-key="${key}" aria-label="Choose the Stat increased by ${esc(item.name)} for the Level ${level} milestone"><option value="">CHOOSE STAT…</option>${options.map(stat=>`<option value="${esc(stat)}" ${entry[key]===stat?'selected':''}>+${amount} ${esc(stat)}</option>`).join('')}</select></label>`;}).join('');
@@ -228,7 +209,7 @@ function renderRadar(){
 }
 function trainerCapabilities(){
  const owned=new Set(state.edges.map(entry=>String(entry?.name||'').toLowerCase()));
- return window.PTUCapabilityEngine.calculate(effectRanks(),catalogFor('edges').filter(item=>owned.has(item.name.toLowerCase())));
+ return window.PTUCapabilityEngine.calculate(effectRanks(),[...catalogFor('edges').filter(item=>owned.has(item.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature)]);
 }
 function renderDerived(){
  const s=effectiveStats(),{power,highJump,longJump,overland,swim,throwing}=trainerCapabilities();
@@ -248,22 +229,44 @@ function renderDerived(){
 function catalogFor(type){return (window.PTU_CATALOG?.[type]||[])}
 function sameName(a,b){return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();}
 function classOf(entry){return catalogFor('classes').find(cls=>sameName(cls.name,entry?.name));}
-// The Class Feature carrying the name of its Class. Taking the Class gives it, except for Type Ace.
+// The Class Feature carrying the name of its Class. Taking the Class gives it.
 function classRootFeature(cls){return (window.PTU_CATALOG.classFeatureTrees?.[cls?.id]||[]).map(listFeature).find(feature=>sameName(feature?.name,cls.name));}
 // Catalogue Feature of an acquisition; saves made before ids are matched by name.
 function featureOf(entry){return listFeature(entry?.featureId)||[...catalogFor('features'),...catalogFor('grantedFeatures')].find(feature=>sameName(feature.name,entry?.name)&&(!entry.classId||entry.classId===feature.classId)&&(!entry.className||entry.className===feature.className));}
-function acquiredFeatureIds(){
- const roots=state.classes.map(classOf).filter(cls=>cls&&cls.id!=='type-ace').map(classRootFeature);
- return new Set([...state.features.map(featureOf),...roots].filter(Boolean).map(feature=>feature.id));
+// The Class entry an acquired Feature belongs to: in a [Branch] Class, the one with its specialization.
+function classEntryOf(item,entry){
+ const cls=catalogFor('classes').find(candidate=>candidate.id===item?.classId);if(!cls)return undefined;
+ const {specializationOf,holds}=window.PTUSpecializationEngine,specialization=specializationOf(cls,item,entry);
+ return state.classes.find(candidate=>classOf(candidate)?.id===cls.id&&holds(cls,candidate,specialization));
 }
+/* Each specialization of a [Branch] Class is judged apart (agreed with the user). `scope` is the Class entry in
+ * question: Features of its other specializations are left out, and every other Feature counts. */
+function inScope(item,entry,scope){
+ const cls=scope&&classOf(scope);
+ return !window.PTUSpecializationEngine.isBranch(cls)||item?.classId!==cls.id||classEntryOf(item,entry)===scope;
+}
+function acquiredFeatureIds(scope){
+ const roots=state.classes.map(classOf).filter(Boolean).map(classRootFeature),taken=state.features.map(entry=>({entry,item:featureOf(entry)})).filter(({entry,item})=>inScope(item,entry,scope)).map(({item})=>item);
+ return new Set([...taken,...roots].filter(Boolean).map(feature=>feature.id));
+}
+// Features bought or picked in a Class entry, without the Class Feature itself.
+function featuresOfClass(classEntry){
+ const root=classRootFeature(classOf(classEntry));
+ return state.features.filter(entry=>{const item=featureOf(entry);return item?.classId&&item.id!==root?.id&&classEntryOf(item,entry)===classEntry;});
+}
+function specializationNames(classEntry){const cls=classOf(classEntry);return window.PTUSpecializationEngine.isBranch(cls)?classChoiceOptions(cls,classEntry).map(option=>option.name):[];}
+function classLabel(classEntry){return [classOf(classEntry)?.name||String(classEntry?.name||'').trim(),specializationNames(classEntry).join(', ')].filter(Boolean).join(' · ');}
+// "Mark each Feature down by the specialization it’s currently applying to" (Core p. 58).
+function featureLabel(item,entry){return [item?.name||String(entry?.name||'').trim(),entry?.specialization].filter(Boolean).join(' · ');}
 // Features given by acquired ones, without using a Feature slot: Map of granted id → source id.
 function grantedFeatureIds(acquired=acquiredFeatureIds()){
- const choicesFor=id=>{const entry=state.classes.find(item=>sameName(item.name,listFeature(id)?.className));return classChoiceOptions(classOf(entry),entry).map(option=>option.name);};
+ const choicesFor=id=>state.classes.filter(entry=>sameName(entry.name,listFeature(id)?.className)).flatMap(entry=>classChoiceOptions(classOf(entry),entry)).map(option=>option.name);
  return window.PTUFeatureEngine.grantedFeatures(acquired,window.PTU_CATALOG.relations?.grants,choicesFor,id=>prereqStatus(listFeature(id),{ownedIds:acquired}).ok);
 }
-function ownedFeatureIds(){const acquired=acquiredFeatureIds();return new Set([...acquired,...grantedFeatureIds(acquired).keys()]);}
+function ownedFeatureIds(scope){const acquired=acquiredFeatureIds(scope);return new Set([...acquired,...grantedFeatureIds(acquired).keys()]);}
 function pickById(featureId,pickId){return listFeature(featureId)?.picks?.find(pick=>pick.id===pickId);}
-function pickOptions(pick){return window.PTUFeatureEngine.pickOptions(pick,catalogFor(window.PTUFeatureEngine.pickType(pick)));}
+// scope: Class entry the pick is made in, for those that follow a specialization.
+function pickOptions(pick,scope){return window.PTUFeatureEngine.pickOptions(pick,catalogFor(window.PTUFeatureEngine.pickType(pick)),{conditionsOf:prerequisiteConditions,chosen:scope&&{classId:classOf(scope).id,names:specializationNames(scope)}});}
 function pickedItem(type,entry){return type==='edges'?catalogFor('edges').find(edge=>sameName(edge.name,entry?.name)):featureOf(entry);}
 // How the prerequisites of an acquisition are judged: a pick may waive or replace them.
 function acquisitionContext(entry){
@@ -271,33 +274,41 @@ function acquisitionContext(entry){
  const id=pickedItem(window.PTUFeatureEngine.pickType(pick),entry)?.id,option=pickOptions(pick).find(item=>item.id===id);
  return option?{waive:pick.waive,requires:option.requires}:{};
 }
-// Every pick open to the Trainer: [{feature, pick, allowed, entries: [{entry, index}]}].
+// Every pick open to the Trainer: [{feature, pick, allowed, entries: [{entry, index}], scope}].
+// scope: the Class entry, for a pick made in each specialization of a [Branch] Class.
 function pickSources(){
- const {rankOf,pickType,pickAllowance,isPick}=window.PTUFeatureEngine,times=new Map();
+ const {rankOf,pickType,pickAllowance,isPick,followsSpecialization}=window.PTUFeatureEngine,times=new Map();
  const milestones=milestoneChoices().filter(m=>state.statMilestones?.[m.level]==='stats').length;
  state.features.forEach(entry=>{const item=featureOf(entry);if(item)times.set(item.id,(times.get(item.id)||0)+rankOf(item,entry));});
+ // A [Branch] Class gives its Class Feature once per specialization.
+ state.classes.map(classOf).filter(window.PTUSpecializationEngine.isBranch).map(classRootFeature).filter(Boolean).forEach(root=>times.set(root.id,(times.get(root.id)||0)+1));
  ownedFeatureIds().forEach(id=>{if(!times.has(id))times.set(id,1);});
  return [...times].flatMap(([id,count])=>{
   const feature=listFeature(id);
-  return (feature.picks||[]).map(pick=>({feature,pick,allowed:pickAllowance(pick,count,milestones),entries:state[pickType(pick)].map((entry,index)=>({entry,index})).filter(({entry})=>isPick(entry,id,pick.id))}));
+  return (feature.picks||[]).flatMap(pick=>{
+   const entries=state[pickType(pick)].map((entry,index)=>({entry,index})).filter(({entry})=>isPick(entry,id,pick.id));
+   if(!followsSpecialization(pick))return [{feature,pick,allowed:pickAllowance(pick,count,milestones),entries}];
+   return state.classes.filter(scope=>classOf(scope)?.id===feature.classId).map(scope=>({feature,pick,scope,allowed:pickAllowance(pick,1,milestones),entries:entries.filter(({entry})=>classEntryOf(featureOf(entry),entry)===scope)}));
+  });
  });
 }
-function setPick(featureId,pickId,slot,itemId){
- const source=pickSources().find(({feature,pick})=>feature.id===featureId&&pick.id===pickId);if(!source)return;
- const type=window.PTUFeatureEngine.pickType(source.pick),item=type==='edges'?catalogFor('edges').find(edge=>edge.id===itemId):listFeature(itemId),current=source.entries[slot];
+// value: id of the picked element, with "::specialization" for a [Branch] Feature. scope: as in pickSources.
+function setPick(featureId,pickId,slot,value,scope){
+ const source=pickSources().find(source=>source.feature.id===featureId&&source.pick.id===pickId&&source.scope===scope);if(!source)return;
+ const [itemId,specialization]=value.split('::'),type=window.PTUFeatureEngine.pickType(source.pick),item=type==='edges'?catalogFor('edges').find(edge=>edge.id===itemId):listFeature(itemId),current=source.entries[slot];
  if(item){
-  const link={grantedBy:featureId,pick:pickId},entry=type==='edges'?{name:item.name,...link}:{name:item.name,featureId:item.id,...(item.classId?{classId:item.classId,className:item.className}:{}),level:state.level,...link};
+  const link={grantedBy:featureId,pick:pickId},entry=type==='edges'?{name:item.name,...link}:{name:item.name,featureId:item.id,...(item.classId?{classId:item.classId,className:item.className}:{}),...(specialization?{specialization}:{}),level:state.level,...link};
   if(current)state[type][current.index]=entry;else state[type].push(entry);
  }else if(current)state[type].splice(current.index,1);
  prunePicks();
 }
 // Drops the picks whose source is gone or gives fewer of them. A dropped Feature may itself have picks.
 function prunePicks(){
- const size=()=>state.features.length+state.edges.length,key=(feature,pick)=>`${feature}:${pick}`;
+ const size=()=>state.features.length+state.edges.length;
  for(let before=-1;before!==size();){
   before=size();
-  const allowed=new Map(pickSources().map(source=>[key(source.feature.id,source.pick.id),source.allowed])),used={};
-  for(const type of ['features','edges'])state[type]=state[type].filter(entry=>{if(!entry.grantedBy)return true;const id=key(entry.grantedBy,entry.pick);used[id]=(used[id]||0)+1;return used[id]<=(allowed.get(id)||0);});
+  const kept=new Set(pickSources().flatMap(({entries,allowed})=>entries.slice(0,allowed).map(({entry})=>entry)));
+  for(const type of ['features','edges'])state[type]=state[type].filter(entry=>!entry.grantedBy||kept.has(entry));
  }
 }
 // Saves made before picks existed bought granted-only Features like any other: give them their source.
@@ -311,30 +322,37 @@ function normalizeGrantedPicks(){
  const automatic=new Set([...acquiredFeatureIds()].flatMap(id=>window.PTU_CATALOG.relations?.grants?.[id]||[]).map(grant=>grant.feature));
  state.features=state.features.filter(entry=>!(isPlain(entry)&&automatic.has(featureOf(entry).id)));
 }
+// Ways to take a Feature: none without its Class, one per specialization when it is tagged [Branch].
+function openAcquisitions(item){
+ const {id,classId,specialization}=item,cls=catalogFor('classes').find(candidate=>candidate.id===classId);
+ if(!cls)return [{id}];
+ if(!window.PTUSpecializationEngine.isRepeatable(cls,item))return classEntryOf(item,{specialization})?[{id}]:[];
+ return state.classes.filter(entry=>classOf(entry)?.id===classId).flatMap(specializationNames).map(name=>({id,specialization:name}));
+}
 // Options of one pick for the slot of an entry, with what prevents each one.
-function pickChoices({pick,entries},current){
+function pickChoices({pick,entries,scope},current){
  const {pickType,isPick}=window.PTUFeatureEngine,type=pickType(pick),others=state[type].filter(entry=>entry!==current?.entry);
- const times=id=>others.filter(entry=>pickedItem(type,entry)?.id===id).length;
- let options=pickOptions(pick),waive=pick.waive;
+ const times=(id,specialization='')=>others.filter(entry=>pickedItem(type,entry)?.id===id&&(entry.specialization||'')===specialization).length;
+ let options=pickOptions(pick,scope),waive=pick.waive;
  if(pick.fallback){
   const elsewhere=new Set(state[type].filter(entry=>!entries.some(used=>used.entry===entry)).map(entry=>pickedItem(type,entry)?.id));
   if(options.every(option=>elsewhere.has(option.id))){
    waive=undefined;
-   options=catalogFor('features').filter(item=>item.classId!=='type-ace'&&!state.classes.some(entry=>classOf(entry)&&classRootFeature(classOf(entry))?.id===item.id)&&(!item.tags.includes('Class'))&&(!item.classId||state.classes.some(entry=>sameName(entry.name,item.className)))).map(item=>({id:item.id}));
+   options=catalogFor('features').filter(item=>!item.tags.includes('Class')).flatMap(openAcquisitions);
   }
  }
- return options.map(({id,requires})=>{
+ return options.map(({id,requires,specialization})=>{
   const item=type==='edges'?catalogFor('edges').find(edge=>edge.id===id):listFeature(id);
-  const limit=RANK_SKILL_EDGES.includes(item.name)?Infinity:item.maxTimes||1,check=prereqStatus(item,{waive,requires});
-  return {item,blocked:times(id)>=limit?'already acquired':check.ok||check.unknown?'':check.missing.join(', ')};
+  const limit=RANK_SKILL_EDGES.includes(item.name)?Infinity:item.maxTimes||1,check=prereqStatus(item,{waive,requires,scope:specialization&&classEntryOf(item,{specialization})});
+  return {item,specialization,value:specialization?`${id}::${specialization}`:id,blocked:times(id,specialization)>=limit?'already acquired':check.ok||check.unknown?'':check.missing.join(', ')};
  });
 }
 function pickControl(source){
- const {feature,pick,allowed,entries}=source,{pickType}=window.PTUFeatureEngine,type=pickType(pick);
+ const {feature,pick,allowed,entries,scope}=source,{pickType}=window.PTUFeatureEngine,type=pickType(pick);
  return Array.from({length:Math.max(allowed,entries.length)},(_,slot)=>{
-  const current=entries[slot],picked=current?pickedItem(type,current.entry):null,choices=pickChoices(source,current),problem=slot>=allowed?'no longer available':picked?choices.find(choice=>choice.item.id===picked.id)?.blocked:'';
+  const current=entries[slot],picked=current?pickedItem(type,current.entry):null,isCurrent=({item,specialization=''})=>item.id===picked?.id&&specialization===(current.entry.specialization||''),choices=pickChoices(source,current),problem=slot>=allowed?'no longer available':picked?choices.find(choice=>isCurrent(choice))?.blocked:'';
   const label=`${pick.label}${allowed>1?` ${slot+1}`:''}`;
-  return `<div class="feature-pick ${problem?'is-invalid':''}"><label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span><select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${choices.map(({item,blocked})=>`<option value="${esc(item.id)}" ${item.id===picked?.id?'selected':blocked?'disabled':''}>${esc(item.name)}${blocked?` · ${esc(blocked)}`:''}</option>`).join('')}</select></label>${picked&&type==='features'?rulesButton(picked):''}${problem?`<small>${esc(problem)}</small>`:''}</div>`;
+  return `<div class="feature-pick ${problem?'is-invalid':''}"><label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span><select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" ${scope?`data-pick-class="${state.classes.indexOf(scope)}"`:''} aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${choices.map(choice=>{const {item,specialization,value,blocked}=choice;return `<option value="${esc(value)}" ${isCurrent(choice)?'selected':blocked?'disabled':''}>${esc(featureLabel(item,{specialization}))}${blocked?` · ${esc(blocked)}`:''}</option>`;}).join('')}</select></label>${picked&&type==='features'?rulesButton(picked):''}${problem?`<small>${esc(problem)}</small>`:''}</div>`;
  }).join('');
 }
 function pickIssues(){
@@ -343,29 +361,33 @@ function pickIssues(){
  const lost=[...state.features,...state.edges].filter(entry=>entry.grantedBy&&!known.has(entry)).map(entry=>`${entry.name} came from ${listFeature(entry.grantedBy)?.name||'a Feature'}, which is no longer acquired.`);
  return [...lost,...sources.flatMap(({feature,pick,allowed,entries})=>{
   const left=allowed-entries.length,issues=left?[`${feature.name}: ${left>0?`choose ${left} more`:`remove ${-left}`} (${pick.label}).`]:[];
-  entries.forEach(({entry})=>{const item=pickedItem(pickType(pick),entry),check=item?prereqStatus(item,acquisitionContext(entry)):null;if(check?.invalid)issues.push(`${item.name} (${feature.name}): ${check.reason}`);});
+  entries.forEach(({entry})=>{const item=pickedItem(pickType(pick),entry),check=item?prereqStatus(item,{...acquisitionContext(entry),scope:classEntryOf(item,entry)}):null;if(check?.invalid)issues.push(`${featureLabel(item,entry)} (${feature.name}): ${check.reason}`);});
   return issues;
  })];
 }
 // Each Rank counts as a Feature (Core p. 58). What another Feature gives doesn't count.
-function classFeatureCount(classId){
- const counted=new Map();
+// scope: counts a single specialization of a [Branch] Class.
+function classFeatureCount(classId,scope){
+ const counted=new Map(),{isBranch}=window.PTUSpecializationEngine;
  state.features.forEach(entry=>{
-  const feature=featureOf(entry);if(feature?.category!=='Class Feature'||(classId&&feature.classId!==classId))return;
-  const key=feature.classId==='type-ace'&&feature.tags?.includes('Branch')?`${feature.id}:${entry.specializationId||entry.classInstanceId||entry.specializationType||entry.classInstanceType||'legacy'}`:feature.id;
-  counted.set(key,window.PTUFeatureEngine.rankOf(feature,entry)-(entry.grantedBy?1:0));
+  const feature=featureOf(entry);if(feature?.category!=='Class Feature'||(classId&&feature.classId!==classId)||!inScope(feature,entry,scope))return;
+  counted.set(`${feature.id}:${entry.specialization||''}`,window.PTUFeatureEngine.rankOf(feature,entry)-(entry.grantedBy?1:0));
  });
- state.classes.forEach(entry=>{const cls=classOf(entry),root=classRootFeature(cls);if(root&&cls.id!=='type-ace'&&(!classId||cls.id===classId)&&!counted.has(root.id))counted.set(root.id,1);});
+ state.classes.forEach((entry,index)=>{
+  const cls=classOf(entry),root=classRootFeature(cls);if(!root||(classId&&cls.id!==classId)||(classOf(scope)?.id===cls.id&&isBranch(cls)&&entry!==scope))return;
+  const key=`${root.id}:${isBranch(cls)?index:''}`;if(!counted.has(key))counted.set(key,1);
+ });
  return [...counted.values()].reduce((sum,ranks)=>sum+ranks,0);
 }
-function prerequisiteContext(specialization,knownIds){
+// scope: Class entry the judged element belongs to, if any. knownIds: owned Features, when already computed.
+function prerequisiteContext(cls,scope,knownIds){
  const item=(type,id)=>catalogFor(type).find(x=>x.id===id);
  const acquired=(list,id,type)=>list.find(x=>x.featureId===id||(!x.featureId&&String(x.name||'').toLowerCase()===String(item(type,id)?.name||'').toLowerCase()));
- let ownedIds=knownIds;const owned=()=>ownedIds??=ownedFeatureIds();
+ let ownedIds=knownIds;const owned=()=>ownedIds??=ownedFeatureIds(scope);
  return {
   hasFeature:id=>owned().has(id),
-  featureName:id=>item('features',id)?.name||id,
-  featureRank:id=>window.PTUFeatureEngine.rankOf(listFeature(id),acquired(state.features,id,'features')),
+  featureName:id=>listFeature(id)?.name||id,
+  featureRank:id=>window.PTUFeatureEngine.rankOf(listFeature(id),acquired(state.features.filter(entry=>inScope(featureOf(entry),entry,scope)),id,'features')),
   hasEdge:id=>Boolean(acquired(state.edges,id,'edges')),
   edgeName:id=>item('edges',id)?.name||id,
   edgeChoice:id=>{const edge=acquired(state.edges,id,'edges');return edge?.type||edge?.choice||edge?.selectedType||null;},
@@ -373,12 +395,16 @@ function prerequisiteContext(specialization,knownIds){
   skillRank:rank,
   trainerLevel:state.level,
   className:id=>item('classes',id)?.name||id,
-  classFeatureCount,
-  taggedFeatureCount:tag=>[...owned()].filter(id=>listFeature(id)?.tags?.includes(tag)).length,
+  classFeatureCount:id=>classFeatureCount(id,scope),
+  // A Feature taken in two specializations is two Features.
+  taggedFeatureCount:tag=>{
+   const repeated=state.features.filter(entry=>entry.specialization&&featureOf(entry)?.tags?.includes(tag)),ids=knownIds||ownedFeatureIds();
+   return [...ids].filter(id=>listFeature(id)?.tags?.includes(tag)).length+repeated.length-new Set(repeated.map(entry=>featureOf(entry).id)).size;
+  },
   statValue:name=>allocatedStatValue(name)+statFeatureBonuses()[name],
-  chosenSkills:id=>{const cls=item('classes',id),entry=state.classes.find(x=>sameName(x.name,cls.name));return {names:classChoiceOptions(cls,entry).map(option=>option.name),label:cls.choice.label,count:cls.choice.count||1};},
-  chosenType:specialization?.type||null,
-  typeLinkedSkills:item('classes','type-ace')?.typeLinkedSkills?.[specialization?.type]||[]
+  chosenOptions:id=>{const cls=item('classes',id),entry=state.classes.find(x=>sameName(x.name,cls.name)),{label,plural=`${label}s`}=cls.choice;return {names:classChoiceOptions(cls,entry).map(option=>option.name),label,plural,allowed:classChoiceCount(cls,entry)};},
+  classChoices:id=>{const other=item('classes',id),entries=state.classes.filter(entry=>classOf(entry)?.id===id);return {taken:entries.length,options:entries.flatMap(entry=>classChoiceOptions(other,entry)),all:other.choice?.options||[]};},
+  specialization:window.PTUSpecializationEngine.isBranch(cls)?{label:cls.choice.label,count:cls.choice.count||1,options:classChoiceOptions(cls,scope)}:null
  };
 }
 // Conditions of a catalogue item up to the given Rank; each Rank also requires the previous ones.
@@ -386,13 +412,19 @@ function prerequisiteConditions(item,targetRank=1){
  const {requires,requiresByRank}=window.PTU_CATALOG?.relations||{};
  return requires?.[item?.id]||Object.entries(requiresByRank?.[item?.id]||{}).filter(([number])=>Number(number)<=targetRank).flatMap(([,conditions])=>conditions);
 }
+// context.scope: Class entry the item is judged in; needed for what a [Branch] Class repeats.
 function prereqStatus(item,context={}){
- const {evaluate,RANKS:ranks}=window.PTUPrerequisiteEngine,entry=state.features.find(x=>x.featureId&&x.featureId===item?.id);
+ const {evaluate,RANKS:ranks}=window.PTUPrerequisiteEngine,entry=state.features.find(x=>x.featureId&&x.featureId===item?.id&&inScope(item,x,context.scope));
+ const cls=catalogFor('classes').find(x=>x.id===(item?.classId||item?.id)),scope=context.scope||(item?.classId?classEntryOf(item,entry):undefined);
  const {waive,requires}='waive' in context?context:acquisitionContext(entry);
  const conditions=waive==='all'?[]:requires||prerequisiteConditions(item,Math.max(1,Number(context.rank||entry?.rank)||1));
- const evaluation=prerequisiteContext(context.specialization,context.ownedIds);
+ const evaluation=prerequisiteContext(cls,scope,context.ownedIds);
  if(waive==='skills')evaluation.skillRank=()=>ranks.length;
  return evaluate({all:conditions},evaluation);
+}
+// Whether a Feature gives another one, directly or as an option.
+function givesFeature(source,id){
+ return (window.PTU_CATALOG.relations?.grants?.[source.id]||[]).some(grant=>grant.feature===id)||(source.picks||[]).some(pick=>pick.features?.some(option=>option===id||option.feature===id));
 }
 // Features this item depends on. Links needed only from Rank 2 upwards are marked RANK.
 function prerequisiteLinks(item){
@@ -409,7 +441,8 @@ function classFeatureGraph(classItem){
  const links=[];
  for(const feature of all){
   if(feature.id===root.id)continue;
-  const refs=prerequisiteLinks(feature).filter((ref,index,list)=>ref.id!==feature.id&&all.some(candidate=>candidate.id===ref.id)&&list.findIndex(other=>other.id===ref.id)===index);
+  // What another Feature of the Class gives, such as an Archive, is linked to the first one giving it.
+  const refs=prerequisiteLinks(feature).map(ref=>all.some(candidate=>candidate.id===ref.id)?ref:{...ref,id:all.find(candidate=>givesFeature(candidate,ref.id))?.id}).filter((ref,index,list)=>ref.id!==feature.id&&all.some(candidate=>candidate.id===ref.id)&&list.findIndex(other=>other.id===ref.id)===index);
   // The Class root is implied by any more specific dependency.
   const specific=refs.filter(ref=>ref.id!==root.id);
   (specific.length?specific:refs).forEach(ref=>links.push({from:ref.id,to:feature.id,rank:ref.rank,operator:ref.operator}));
@@ -453,44 +486,28 @@ function classFeatureGraph(classItem){
  return {nodes:all.map(f=>({...f,...positions.get(f.id),depth:depthMap.get(f.id),unmapped:f.id!==root.id&&!(parentMap.get(f.id)||[]).length})),links,rootId:root.id,width,height,error:null};
 }
 let selectedClassIndex=0;
-const TYPE_ACE_TYPES=['Bug','Dark','Dragon','Electric','Fairy','Fighting','Fire','Flying','Ghost','Grass','Ground','Ice','Normal','Poison','Psychic','Rock','Steel','Water'];
-function typeAceEntryFor(classIndex){const entry=state.classes[Number(classIndex)];return isTypeAceClass(entry)?entry:null;}
-function typeAceCurrentSpecialization(classIndex){return typeAceSpecializationFor(classIndex);}
-function typeAceRootOwned(spec){return Boolean(spec?.id&&state.features.some(f=>f.featureId==='type-ace-type-ace'&&(f.specializationId===spec.id||f.classInstanceId===spec.id)));}
-function typeAceAcquiredSpecializations(){return typeAceSpecializations().filter(typeAceRootOwned);}
-function typeAceFeatureIsShared(feature){const meta=feature?.sharedAcrossSpecializations?feature:(feature?.featureId?listFeature(feature.featureId):catalogFor('features').find(x=>x.name.toLowerCase()===String(feature?.name||'').toLowerCase()));return Boolean(meta?.classId==='type-ace'&&meta.sharedAcrossSpecializations===true);}
-function typeAceFeatureIsDuplicate(feature,specializationId){const shared=typeAceFeatureIsShared(feature),repeatAcrossInstances=(feature?.tags||[]).includes('Branch');return state.features.some(x=>(x.featureId===feature?.id||String(x.name||'').toLowerCase()===String(feature?.name||'').toLowerCase())&&(shared||!repeatAcrossInstances||x.specializationId===specializationId||x.classInstanceId===specializationId));}
-function typeAceFeatureCount(excludeFeatureId=null){const branches=new Set(state.features.filter(x=>{if(excludeFeatureId&&(x.featureId===excludeFeatureId||String(x.name||'').toLowerCase()==='move sync'))return false;const f=listFeature(x.featureId)||catalogFor('features').find(y=>y.name.toLowerCase()===String(x.name||'').toLowerCase());return f?.classId==='type-ace';}).map(x=>{const f=listFeature(x.featureId)||catalogFor('features').find(y=>y.name.toLowerCase()===String(x.name||'').toLowerCase());return f?.sharedAcrossSpecializations?String(x.featureId||x.name):`${x.featureId||x.name}:${x.specializationId||x.classInstanceId||'legacy'}`;}));return branches.size;}
-function typeAceSkillRank(type,required='Novice'){
- const pair=catalogFor('classes').find(x=>x.id==='type-ace')?.typeLinkedSkills?.[type];if(!Array.isArray(pair)||!pair.length)return {ok:false,unknown:true,review:[`Type-Linked Skills for ${type} are not mapped`]};const needed=RANKS.indexOf(required)+1;const met=pair.some(name=>rank(name)>=needed);return met?{ok:true,unknown:false,missing:[],review:[]}:{ok:false,unknown:false,missing:[`${required} in one of ${pair.join(' / ')}`],review:[]};
+const ELEMENTAL_TYPES=['Bug','Dark','Dragon','Electric','Fairy','Fighting','Fire','Flying','Ghost','Grass','Ground','Ice','Normal','Poison','Psychic','Rock','Steel','Water'];
+// Takes a Class away with its Features, after confirmation. False when the user declines.
+function removeClass(index){
+ const entry=state.classes[index],lost=featuresOfClass(entry),bought=lost.filter(item=>!item.grantedBy);
+ if(bought.length&&!confirm(`Remove ${classLabel(entry)} and its ${bought.length} Feature${bought.length>1?'s':''}?`))return false;
+ const root=classRootFeature(classOf(entry));
+ state.features=state.features.filter(item=>!bought.includes(item)&&(!root||featureOf(item)?.id!==root.id));
+ state.classes.splice(index,1);
+ if(selectedClassIndex>=index)selectedClassIndex=Math.max(0,selectedClassIndex===index?Math.min(index,state.classes.length-1):selectedClassIndex-1);
+ return true;
 }
-function typeAceEntryStatus(entry,spec){
- const type=spec?.type;if(!TYPE_ACE_TYPES.includes(type))return {ok:false,unknown:true,missing:[],review:['Choose a Chosen Type for this Type Ace specialization']};
- const skill=typeAceSkillRank(type,'Novice');const connection=state.edges.find(x=>String(x.name||'').toLowerCase()==='elemental connection');const selected=connection?.type||connection?.choice||connection?.selectedType;const matchingConnection=!!selected&&String(selected).toLowerCase()===type.toLowerCase();const wrongConnection=!!selected&&!matchingConnection;const review=[matchingConnection?`Elemental Connection matches ${type}; the required one-Pokémon count/type still needs manual review`:`Pokémon count/type for ${type} cannot yet be verified from the current Party roster`];if(skill.unknown)return {ok:false,unknown:true,missing:[],review:[...review,...skill.review]};if(!skill.ok)return {ok:false,unknown:false,missing:skill.missing||[],review};if(wrongConnection)return {ok:false,unknown:true,missing:[],review:[...review,`Elemental Connection is ${selected}, not ${type}; the two-Pokémon entry path still needs manual review`]};return {ok:false,unknown:true,missing:[],review};
-}
-function typeAceAggregateStatus(){
- // A tab is only a navigation choice. A specialization participates in the
- // Class validation once its own Type Ace Class Feature root is acquired.
- const specs=typeAceAcquiredSpecializations();
- if(!specs.length)return {ok:false,unknown:false,invalid:true,missing:['Acquire the Type Ace Class Feature for at least one specialization'],review:[],reason:'Type Ace requires at least one acquired specialization'};
- const results=specs.map(spec=>({type:spec.type,status:typeAceEntryStatus(null,spec)}));
- const missing=results.flatMap(({type,status})=>(status.missing||[]).map(item=>`${type}: ${item}`));
- const review=results.flatMap(({type,status})=>(status.review||[]).map(item=>`${type}: ${item}`));
- const invalid=results.some(({status})=>!status.ok&&!status.unknown);
- const unknown=results.some(({status})=>!status.ok&&status.unknown);
- return {ok:results.every(({status})=>status.ok),unknown:!invalid&&unknown,invalid,missing:[...new Set(missing)],review:[...new Set(review)],reason:invalid?'One or more Type Ace specializations have unmet requirements':unknown?'One or more Type Ace specializations require manual review':''};
-}
-function typeAceNodeStatus(node,spec){
- if(node?.sharedAcrossSpecializations){
-  if(node.id==='type-ace-move-sync'){
-   const count=typeAceFeatureCount(node.id);
-   if(count<3)return {ok:false,unknown:false,missing:[`3 Type Ace Features (${count}/3)`],review:[]};
-   return {ok:true,unknown:false,missing:[],review:[]};
-  }
-  return prereqStatus(node);
+// Changes an option chosen with a Class. In a [Branch] Class, [Branch] Features follow the new specialization and
+// those of the former one are lost, after confirmation. False when the user declines.
+function setClassChoice(entry,key,value){
+ const cls=classOf(entry),{isBranch,isRepeatable}=window.PTUSpecializationEngine,former=entry[key]||'';
+ if(isBranch(cls)){
+  const own=featuresOfClass(entry),root=classRootFeature(cls),lost=own.filter(item=>former&&featureOf(item).specialization===former&&(!item.grantedBy||item.grantedBy===root?.id));
+  if(lost.length&&!confirm(`Changing ${former} to ${value} removes: ${lost.map(item=>item.name).join(', ')}. Continue?`))return false;
+  own.filter(item=>isRepeatable(cls,featureOf(item))&&(item.specialization||'')===former).forEach(item=>{item.specialization=value;});
+  state.features=state.features.filter(item=>!lost.includes(item));
  }
-
- const type=spec?.type;if(node.id==='type-ace-type-ace')return typeAceEntryStatus(null,spec);if(!typeAceRootOwned(spec))return {ok:false,unknown:false,missing:['Type Ace Class Feature must be acquired first'],review:[]};if(node.typeAceType&&node.typeAceType!==type)return {ok:false,unknown:false,missing:[`${node.typeAceType} Chosen Type (this specialization is ${type||'not selected'})`],review:[]};if(!type)return {ok:false,unknown:true,missing:[],review:['Choose a Chosen Type for this Type Ace specialization']};const entryStatus=typeAceEntryStatus(null,spec);if(!entryStatus.ok&&!entryStatus.unknown)return entryStatus;return prereqStatus(node,{specialization:spec});
+ entry[key]=value;return true;
 }
 function compactClassTreeGraph(graph){
  const nodes=graph.nodes, nodeIds=new Set(nodes.map(n=>n.id));
@@ -523,53 +540,58 @@ function compactClassTreeGraph(graph){
  }
  return {...graph,nodes:nodes.map(node=>({...node,...positions.get(node.id),depth:depthMap.get(node.id),unmapped:node.id!==graph.rootId&&!(parentMap.get(node.id)||[]).length})),width,height};
 }
+// Index of a Feature acquired in a Class entry, or -1.
+function acquiredIndex(feature,classEntry){return state.features.findIndex(entry=>featureOf(entry)?.id===feature.id&&classEntryOf(feature,entry)===classEntry);}
 function renderClassTree(classItem,classIndex){
  let graph=classFeatureGraph(classItem);
- const isTypeAce=classItem.id==='type-ace';
- const typeAceEntry=typeAceEntryFor(classIndex);
- const typeAceSpec=isTypeAce?typeAceCurrentSpecialization(classIndex):null;
- const selected=typeAceSpec?.type||TYPE_ACE_TYPES[0];
- let typeTabs='';
- if(isTypeAce){
-  const keep=new Set(graph.nodes.filter(n=>!n.typeAceType||n.typeAceType===selected).map(n=>n.id));
-  graph={...graph,nodes:graph.nodes.filter(n=>keep.has(n.id)),links:graph.links.filter(l=>keep.has(l.from)&&keep.has(l.to))};
-  graph=compactClassTreeGraph(graph);
-  typeTabs=`<div class="type-ace-tabs" role="group" aria-label="Choose Chosen Type for this Type Ace acquisition">${TYPE_ACE_TYPES.map(t=>`<button type="button" aria-pressed="${t===selected}" class="type-ace-tab ${t===selected?'is-active':''} ${typeAceRootOwned(typeAceSpecializations().find(spec=>spec.type===t))?'is-acquired':''}" data-type-ace-type="${t}" data-type-ace-class="${classIndex}" data-type-ace-specialization="${typeAceSpecializations().find(x=>x.type===t)?.id||''}"><span class="type-ace-tab-symbol">${({Bug:'✿',Dark:'☾',Dragon:'♜',Electric:'ϟ',Fairy:'✧',Fighting:'拳',Fire:'♨',Flying:'➶',Ghost:'◉',Grass:'❧',Ground:'⌁',Ice:'❄',Normal:'◇',Poison:'☠',Psychic:'◈',Rock:'◆',Steel:'⚙',Water:'≈'})[t]}</span>${t}</button>`).join('')}</div>`;
+ const classEntry=state.classes[classIndex],{isBranch,isRepeatable}=window.PTUSpecializationEngine,branch=isBranch(classItem),names=specializationNames(classEntry);
+ if(branch){
+  const keep=new Set(graph.nodes.filter(node=>!node.specialization||names.includes(node.specialization)).map(node=>node.id));
+  graph=compactClassTreeGraph({...graph,nodes:graph.nodes.filter(node=>keep.has(node.id)),links:graph.links.filter(link=>keep.has(link.from)&&keep.has(link.to))});
  }
+ const ownedIndexOf=node=>acquiredIndex(node,classEntry);
  if(!graph.nodes.length)return '<div class="tree-empty">No Class Feature tree is available in the catalogue.</div>';
  if(graph.error)return `<div class="tree-error">Class Feature dependency graph could not be rendered: ${esc(graph.error)}</div>`;
- const owned=state.features.filter(f=>{const meta=listFeature(f.featureId)||catalogFor('features').find(x=>x.name.toLowerCase()===String(f.name||'').toLowerCase());const belongs=f.classId===classItem.id||f.className===classItem.name||meta?.className===classItem.name;if(!belongs)return false;if(isTypeAce){if(meta?.sharedAcrossSpecializations)return true;if(f.specializationId&&typeAceSpec?.id)return f.specializationId===typeAceSpec.id; if(f.classInstanceId&&typeAceSpec?.id)return f.classInstanceId===typeAceSpec.id; if(meta?.typeAceType)return meta.typeAceType===selected;}return true;});
- const activeIds=new Set(owned.map(f=>f.featureId).filter(Boolean));
- owned.forEach(f=>{const match=graph.nodes.find(n=>n.name.toLowerCase()===String(f.name||'').toLowerCase());if(match)activeIds.add(match.id)});
- const root=graph.nodes.find(n=>n.id===graph.rootId);if(root&&(!isTypeAce||typeAceRootOwned(typeAceSpec)))activeIds.add(root.id);
  const statuses=new Map(),nodeChecks=new Map();
- graph.nodes.forEach(node=>{const active=activeIds.has(node.id)||(isTypeAce&&node.sharedAcrossSpecializations&&state.features.some(f=>f.featureId===node.id));const levelLocked=requiredLevel(node)>state.level;const check=isTypeAce?typeAceNodeStatus(node,typeAceSpec):prereqStatus(node);if(node.fieldStudy)check.review=[...new Set([...(check.review||[]),`Field of Study: ${node.fieldStudy} must be one of the selected Researcher fields`])];nodeChecks.set(node.id,check);const invalid=levelLocked||(!check.ok&&!check.unknown);statuses.set(node.id,active?(invalid?'active-invalid':(check.unknown||node.fieldStudy)?'active-review':'active'):invalid?'locked':(check.unknown||node.fieldStudy)?'review':'available');});
+ graph.nodes.forEach(node=>{
+  const isRoot=node.id===graph.rootId,active=isRoot||ownedIndexOf(node)>=0,levelLocked=requiredLevel(node)>state.level;
+  const check=branch&&!isRoot&&!names.length?{ok:false,unknown:false,missing:[`Choose the ${classItem.choice.label} of this Class first`],review:[]}:prereqStatus(node,{scope:classEntry});
+  nodeChecks.set(node.id,check);
+  const invalid=levelLocked||(!check.ok&&!check.unknown);
+  statuses.set(node.id,active?(invalid?'active-invalid':check.unknown?'active-review':'active'):invalid?'locked':check.unknown?'review':'available');
+ });
  const lines=graph.links.map(link=>{const a=graph.nodes.find(n=>n.id===link.from),b=graph.nodes.find(n=>n.id===link.to);if(!a||!b)return '';const x1=a.x+a.width,y1=a.y+a.height/2,x2=b.x,y2=b.y+b.height/2,m=(x1+x2)/2;const active=statuses.get(a.id)==='active'&&statuses.get(b.id)==='active';return `<path class="tree-link ${active?'is-active':''} ${link.operator==='OR'?'is-or':''} ${link.operator==='RANK'?'is-rank':''}" d="M ${x1} ${y1} C ${m} ${y1}, ${m} ${y2}, ${x2} ${y2}"><title>${esc(link.operator==='OR'?'Alternative prerequisite (OR)':link.operator==='RANK'?`Rank ${link.rank} prerequisite`:'Class tree connection')}</title></path>`;}).join('');
- const featureOptions=[],sources=pickSources().filter(source=>source.feature.classId===classItem.id),featureOption=(feature,controls)=>`<div class="feature-option"><strong>${esc(feature.name)}</strong>${controls}</div>`;
+ const featureOptions=[],sources=pickSources().filter(source=>source.feature.classId===classItem.id&&(!source.scope||source.scope===classEntry)&&(!source.feature.specialization||names.includes(source.feature.specialization))),featureOption=(feature,controls)=>`<div class="feature-option"><strong>${esc(feature.name)}</strong>${controls}</div>`;
  const nodes=graph.nodes.map(node=>{
   const status=statuses.get(node.id),isRoot=node.id===graph.rootId,check=nodeChecks.get(node.id)||{ok:true,unknown:false,missing:[]};
   const reason=node.unmapped?'Dependency not explicitly mapped in catalogue':node.prerequisites||'No additional prerequisite';
   const tagText=(node.tags||[]).map(t=>'['+String(t).replace(/[\[\]]/g,'')+']').join(' ');
   const activationBase=String(node.activation||'').replace(/\s+/g,' ').trim();
   const activation=tagText&&!(tagText.split(' ').every(t=>activationBase.includes(t)))?[activationBase,tagText].filter(Boolean).join(' · '):activationBase;
-  const hoverDetails=[`PREREQUISITES: ${reason}`,...(check.missing||[]).map(x=>`MISSING: ${x}`),...(check.review||[]).map(x=>`REVIEW: ${x}`),node.typeAceType?`TYPE BRANCH: ${node.typeAceType}`:'',node.dataNote?`SOURCE NOTE: ${node.dataNote}`:'',node.specialRules?`ADDITIONAL RULES: ${node.specialRules}`:'',node.fieldStudy?`FIELD OF STUDY: ${node.fieldStudy} (must be one of the two fields chosen with Researcher)`:'' ,node.trigger?`TRIGGER: ${node.trigger}`:'',node.target?`TARGET: ${node.target}`:''].filter(Boolean).join(' | ');
-  const ownedIndex=state.features.findIndex(f=>{const meta=listFeature(f.featureId)||catalogFor('features').find(x=>x.name.toLowerCase()===String(f.name||'').toLowerCase());const belongs=f.classId===classItem.id||f.className===classItem.name||meta?.className===classItem.name;return (f.featureId===node.id||String(f.name||'').toLowerCase()===node.name.toLowerCase())&&belongs&&(!isTypeAce||node.sharedAcrossSpecializations||(f.specializationId?f.specializationId===typeAceSpec?.id:f.classInstanceId?f.classInstanceId===typeAceSpec?.id:f.classInstanceType===selected));});
+  const hoverDetails=[`PREREQUISITES: ${reason}`,...(check.missing||[]).map(x=>`MISSING: ${x}`),...(check.review||[]).map(x=>`REVIEW: ${x}`),node.specialization?`SPECIALIZATION: ${node.specialization}`:'',node.dataNote?`SOURCE NOTE: ${node.dataNote}`:'',node.specialRules?`ADDITIONAL RULES: ${node.specialRules}`:'',node.trigger?`TRIGGER: ${node.trigger}`:'',node.target?`TARGET: ${node.target}`:''].filter(Boolean).join(' | ');
+  const ownedIndex=ownedIndexOf(node);
   const action=isRoot?'':(status==='active'||status==='active-invalid'||status==='active-review')&&ownedIndex>=0?`<button type="button" class="tree-node-action remove" data-remove-feature="${ownedIndex}" title="Remove ${esc(node.name)}">×</button>`:(status==='available'||status==='review')?`<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" title="${status==='review'?'Add with prerequisites requiring manual review':'Add '+esc(node.name)}">＋</button>`:'';
   const entry=state.features[ownedIndex],{maxRank,rankOf}=window.PTUFeatureEngine;
-  const controls=entry&&!isRoot?rankControl(node,entry,ownedIndex,{specialization:typeAceSpec})+statChoiceControl(node,entry,'features',ownedIndex)+milestoneStatControl(node,entry,ownedIndex):'';
+  const controls=entry&&!isRoot?rankControl(node,entry,ownedIndex,{scope:classEntry})+statChoiceControl(node,entry,'features',ownedIndex)+milestoneStatControl(node,entry,ownedIndex):'';
   const picks=sources.filter(source=>source.feature.id===node.id).map(pickControl).join('');
   if(controls||picks)featureOptions.push(featureOption(node,controls+picks));
   const rankedActivation=entry&&maxRank(node)>1?activation.replace(/\[Ranked (\d+)\]/,`[Rank ${rankOf(node,entry)} / $1]`):activation;
   const summary=rulesText(node).replace(/\s+/g,' ');
   const shortSummary=summary.length>116?summary.slice(0,113).trimEnd()+'…':summary;
-  return `<div class="tree-node ${status} ${isRoot?'is-root':''} ${node.unmapped?'is-unmapped':''}" style="left:${node.x}px;top:${node.y}px;width:${node.width}px;height:${node.height}px" title="${esc(hoverDetails)}"><div class="tree-node-top"><span class="tree-node-emblem">${isRoot?'✦':'✧'}</span><strong><button type="button" class="feature-rules-link" data-feature-rules="${esc(node.id)}" aria-label="Read the rules of ${esc(node.name)}">${esc(node.name)}</button></strong><span class="tree-node-state">${status==='active-invalid'?'INVALID':status==='active-review'?'CHECK':status==='review'?'CHECK':isRoot?'CLASS':status==='active'?'ACTIVE':status==='available'?'READY':'LOCKED'}</span></div>${activation?`<span class="tree-node-activation">${esc(rankedActivation)}</span>`:''}${status==='active-invalid'?missingPrerequisiteMarkup({...check,missing:[...(check.missing||[]),...(requiredLevel(node)>state.level?[`Trainer Level ${requiredLevel(node)}`]:[])]})+prerequisiteReviewMarkup(check):status==='active-review'?prerequisiteReviewMarkup(check):''}<span class="tree-node-summary">${esc(shortSummary)}</span>${node.typeAceType?`<span class="tree-node-note">TYPE · ${esc(node.typeAceType.toUpperCase())}</span>`:node.fieldStudy?`<span class="tree-node-note">FIELD · ${esc(node.fieldStudy.toUpperCase())}</span>`:node.unmapped?'<span class="tree-node-note">PREREQUISITES NOT MAPPED</span>':''}${action}</div>`;
+  return `<div class="tree-node ${status} ${isRoot?'is-root':''} ${node.unmapped?'is-unmapped':''}" style="left:${node.x}px;top:${node.y}px;width:${node.width}px;height:${node.height}px" title="${esc(hoverDetails)}"><div class="tree-node-top"><span class="tree-node-emblem">${isRoot?'✦':'✧'}</span><strong><button type="button" class="feature-rules-link" data-feature-rules="${esc(node.id)}" aria-label="Read the rules of ${esc(node.name)}">${esc(node.name)}</button></strong><span class="tree-node-state">${status==='active-invalid'?'INVALID':status==='active-review'?'CHECK':status==='review'?'CHECK':isRoot?'CLASS':status==='active'?'ACTIVE':status==='available'?'READY':'LOCKED'}</span></div>${activation?`<span class="tree-node-activation">${esc(rankedActivation)}</span>`:''}${status==='active-invalid'?missingPrerequisiteMarkup({...check,missing:[...(check.missing||[]),...(requiredLevel(node)>state.level?[`Trainer Level ${requiredLevel(node)}`]:[])]})+prerequisiteReviewMarkup(check):status==='active-review'?prerequisiteReviewMarkup(check):''}<span class="tree-node-summary">${esc(shortSummary)}</span>${names.length&&(node.specialization||isRepeatable(classItem,node))?`<span class="tree-node-note">${esc((node.specialization||names.join(', ')).toUpperCase())}</span>`:node.unmapped?'<span class="tree-node-note">PREREQUISITES NOT MAPPED</span>':''}${action}</div>`;
  }).join('');
  const legend='<div class="tree-legend"><span class="active-key">ACTIVE</span><span class="available-key">AVAILABLE</span><span class="locked-key">LOCKED</span><span class="review-key">CHECK</span><span class="invalid-key">INVALID</span><span class="logic-key">DASHED LINK · OR ALTERNATIVE</span></div>'; 
- const rootAcquired=isTypeAce&&typeAceRootOwned(typeAceSpec);const rootControl=isTypeAce?`<div class="type-ace-root-control"><div><strong>CLASS FEATURE · ${rootAcquired?'ACQUIRED':'NOT ACQUIRED'}</strong><small>${rootAcquired?'This specialization has acquired its Type Ace Class Feature.':'Acquire the root Feature separately from the Class. Prerequisites are displayed on the root node.'}</small></div><button type="button" class="type-ace-root-button ${rootAcquired?'is-acquired':''}" data-type-ace-root="${classIndex}" data-specialization-id="${esc(typeAceSpec?.id||'')}">${rootAcquired?'REMOVE CLASS FEATURE':'＋ ACQUIRE CLASS FEATURE'}</button></div>`:'';
  // Choices of acquired Features stay out of the fixed-size tree nodes.
  sources.filter(source=>!graph.nodes.some(node=>node.id===source.feature.id)).forEach(source=>featureOptions.push(featureOption(source.feature,pickControl(source))));
  const options=featureOptions.length?`<section class="feature-options" aria-label="Feature options"><h4>FEATURE OPTIONS</h4>${featureOptions.join('')}</section>`:'';
- return `<div class="class-tree-block">${typeTabs}<div class="class-tree-head"><span>${isTypeAce?`TYPE ACE · ${selected?selected.toUpperCase():'CHOOSE A TYPE'}`:'CLASS SPECIALIZATION'}</span><small>${graph.nodes.length} FEATURES</small></div>${rootControl}<div class="class-tree-viewport" data-tree-class-id="${esc(classItem.id)}"><div class="class-tree-canvas" style="width:${graph.width}px;height:${graph.height}px"><svg class="class-tree-links" width="${graph.width}" height="${graph.height}" viewBox="0 0 ${graph.width} ${graph.height}" aria-hidden="true">${lines}</svg>${nodes}</div></div>${legend}${options}</div>`;
+ const recipes=recipeList(graph.nodes);
+ return `<div class="class-tree-block"><div class="class-tree-head"><span>${branch?esc(names.length?classLabel(classEntry).toUpperCase():`CHOOSE A ${classItem.choice.label.toUpperCase()}`):'CLASS SPECIALIZATION'}</span><small>${graph.nodes.length} FEATURES</small></div><div class="class-tree-viewport" data-tree-class-id="${esc(classItem.id)}"><div class="class-tree-canvas" style="width:${graph.width}px;height:${graph.height}px"><svg class="class-tree-links" width="${graph.width}" height="${graph.height}" viewBox="0 0 ${graph.width} ${graph.height}" aria-hidden="true">${lines}</svg>${nodes}</div></div>${legend}${options}${recipes}</div>`;
+}
+// Recipes of the acquired Features of a Class ("any Recipe for which you qualify"), with what the others still need.
+function recipeList(nodes){
+ const owned=acquiredFeatureIds(),open=ownedFeatureIds(),ids=nodes.filter(node=>owned.has(node.id)).flatMap(node=>window.PTU_CATALOG.relations?.grants?.[node.id]||[]).map(grant=>grant.feature).filter(id=>listFeature(id)?.category==='Recipe');
+ if(!ids.length)return '';
+ return `<section class="feature-options" aria-label="Recipes"><h4>RECIPES</h4><div class="recipe-list">${ids.map(listFeature).map(item=>{const check=open.has(item.id)?null:prereqStatus(item);return `<button type="button" class="recipe ${check?'is-locked':''}" data-feature-rules="${esc(item.id)}" aria-label="Read the rules of ${esc(item.name)}"><strong>${esc(item.name)}</strong><small>${check?`NEEDS ${esc([...check.missing,...check.review].join(', '))}`:'AVAILABLE'}</small></button>`;}).join('')}</div></section>`;
 }
 const CLASS_ICON_MAP={
  'ace trainer':'🎖','capture specialist':'🎯','commander':'⚔','coordinator':'🎭','hobbyist':'🧩','mentor':'🧭','cheerleader':'📣','duelist':'⚔️','enduring soul':'🛡','juggler':'🤹','rider':'🏇','taskmaster':'📋','trickster':'🃏','stat ace':'📈','style expert':'💠','type ace':'🔷',
@@ -589,17 +611,19 @@ function restoreRenderScroll(snapshot){
  snapshot.treeScroll.forEach(saved=>{const el=[...document.querySelectorAll('.class-tree-viewport[data-tree-class-id]')].find(node=>node.dataset.treeClassId===saved.id);if(el){el.scrollLeft=saved.left;el.scrollTop=saved.top;}});
  window.scrollTo(snapshot.windowX,snapshot.windowY);
 }
+// A Class Feature bought in a Class the Trainer no longer has.
+function isOrphan(entry){const item=featureOf(entry);return Boolean(item?.classId&&!entry.grantedBy&&!classEntryOf(item,entry));}
 function renderEntries(type){
  const scrollSnapshot=captureRenderScroll();
  const labels={classes:['Class','Level'],edges:['Edge'],features:['General Feature','Level']};
  const fullList=catalogFor(type), list=type==='features'?fullList.filter(x=>(x.category||'').toLowerCase()!=='class feature'):fullList;
  const dl=type+'Catalog';if(!$(dl)){const node=document.createElement('datalist');node.id=dl;document.body.appendChild(node)}
  $(dl).innerHTML=list.filter(x=>type==='features'||levelAvailable(x)).map(x=>`<option value="${esc(x.name)}"></option>`).join('');
- const entries=type==='features'?state.features.map((e,i)=>({e,i})).filter(({e})=>{const item=fullList.find(x=>x.name.toLowerCase()===String(e.name||'').toLowerCase());return (!item&&!e.grantedBy)||item&&((item.category||'').toLowerCase()!=='class feature'&&!e.classId);}):state[type].map((e,i)=>({e,i})).filter(({e})=>type!=='edges'||String(e.name||'').trim());
+ const entries=type==='features'?state.features.map((e,i)=>({e,i})).filter(({e})=>{const item=fullList.find(x=>x.name.toLowerCase()===String(e.name||'').toLowerCase());return (!item&&!e.grantedBy)||item&&((item.category||'').toLowerCase()!=='class feature'&&!e.classId)||isOrphan(e);}):state[type].map((e,i)=>({e,i})).filter(({e})=>type!=='edges'||String(e.name||'').trim());
  const edgeEffects=type==='edges'?skillEdgeEffects():{issues:{}};const edgeBonusEffects=type==='edges'?skillCheckBonuses():{issues:{}};
  const renderedCards=entries.map(({e,i})=>{
   const item=fullList.find(x=>x.name.toLowerCase()===String(e.name||'').toLowerCase());
-  const check=item?.id==='type-ace'?typeAceAggregateStatus():item?prereqStatus(item,e.grantedBy?acquisitionContext(e):{}):{ok:true,unknown:false};
+  const orphan=type==='features'&&isOrphan(e),check=orphan?{ok:false,unknown:false,reason:`It belongs to ${item.className}, which this Trainer doesn't have`}:item?prereqStatus(item,type==='classes'?{scope:e}:e.grantedBy?acquisitionContext(e):{}):{ok:true,unknown:false};
   const skillEdgeIssue=type==='edges'?(edgeEffects.issues[i]||edgeBonusEffects.issues[i]||''):'';
   const skillEdgeLevelIssue=type==='edges'&&item?.category==='Skill'&&/\bTrainer Level\b/i.test(skillEdgeIssue);
   const levelWarning=item&&requiredLevel(item)>state.level&&!skillEdgeLevelIssue?`<div class="validation-item">Requires Trainer Level ${requiredLevel(item)}; current level is ${state.level}.</div>`:'';
@@ -611,17 +635,17 @@ function renderEntries(type){
   if(type==='classes'&&item){
    const graph=classFeatureGraph(item);
    const tree=renderClassTree(item,i);
-   const classLevelInvalid=requiredLevel(item)>state.level;const choiceMissing=classChoiceMissing(item,e);const classStatChoiceMissing=statChoiceMissing(item,e);const classInvalid=classLevelInvalid||choiceMissing||classStatChoiceMissing||(!check.ok&&!check.unknown);const unmet=classInvalid?'<span class="class-requirement-status unmet">REQUIREMENTS NOT MET</span>':!check.ok?'<span class="class-requirement-status review">MANUAL REVIEW REQUIRED</span>':'<span class="class-requirement-status met">REQUIREMENTS MET</span>';const classMissing=missingPrerequisiteMarkup({...check,missing:[...(check.missing||[]),...(classLevelInvalid?[`Trainer Level ${requiredLevel(item)}`]:[]),...(choiceMissing?[classChoiceMessage(item)]:[]),...(classStatChoiceMissing?['Choose the Stat increased by this Class Feature']:[])]})+prerequisiteReviewMarkup(check); 
+   const classLevelInvalid=requiredLevel(item)>state.level;const choiceIssue=classChoiceIssue(item,e);const classStatChoiceMissing=statChoiceMissing(item,e);const classInvalid=classLevelInvalid||Boolean(choiceIssue)||classStatChoiceMissing||(!check.ok&&!check.unknown);const unmet=classInvalid?'<span class="class-requirement-status unmet">REQUIREMENTS NOT MET</span>':!check.ok?'<span class="class-requirement-status review">MANUAL REVIEW REQUIRED</span>':'<span class="class-requirement-status met">REQUIREMENTS MET</span>';const classMissing=missingPrerequisiteMarkup({...check,missing:[...(check.missing||[]),...(classLevelInvalid?[`Trainer Level ${requiredLevel(item)}`]:[]),...(choiceIssue?[choiceIssue]:[]),...(classStatChoiceMissing?['Choose the Stat increased by this Class Feature']:[])]})+prerequisiteReviewMarkup(check); 
    const description=item.description?`<p class="class-card-description">${esc(item.description)}</p>`:'';const introduction=item.introduction?`<details class="class-introduction"><summary>ABOUT THIS CLASS</summary><p>${esc(item.introduction)}</p></details>`:'';const roles=item.roles?.length?`<div class="class-card-skills"><span>ROLES</span><strong>${esc(item.roles.join(', '))}</strong></div>`:'';
-   const skills=item.skillsLabel||((item.skills||[]).length?item.skills.join(', '):'');
+   const linkedSkills=classChoiceOptions(item,e).flatMap(option=>option.skills||[]),skills=linkedSkills.join(', ')||item.skillsLabel||(item.skills||[]).join(', ');
    const rootMeta=(window.PTU_CATALOG.classFeatureTrees?.[item.id]||[]).map(listFeature).find(f=>f?.name?.toLowerCase()===item.name.toLowerCase());
    const sourceNotes=[item.prerequisiteNotes,rootMeta?.dataNote].filter(Boolean);
    const prereqNote=sourceNotes.length?`<div class="class-source-note"><strong>SOURCE NOTE</strong><span>${sourceNotes.map(esc).join(' ')}</span></div>`:'';
    const skillsLine=skills?`<div class="class-card-skills"><span>ASSOCIATED SKILLS</span><strong>${esc(skills)}</strong></div>`:'';
-   const typeSkillMap=item.typeLinkedSkills?`<details class="class-type-skill-map"><summary>TYPE-LINKED SKILLS · ${Object.keys(item.typeLinkedSkills).length} TYPES</summary><div class="class-type-skill-grid">${Object.entries(item.typeLinkedSkills).map(([type,names])=>`<div><strong>${esc(type)}</strong><span>${esc(Array.isArray(names)?names.join(' / '):String(names))}</span></div>`).join('')}</div></details>`:'';
+   const linked=(item.choice?.options||[]).filter(option=>option.skills),typeSkillMap=linked.length?`<details class="class-type-skill-map"><summary>SKILLS LINKED TO EACH ${esc(item.choice.label.toUpperCase())} · ${linked.length}</summary><div class="class-type-skill-grid">${linked.map(option=>`<div><strong>${esc(option.name)}</strong><span>${esc(option.skills.join(' / '))}</span></div>`).join('')}</div></details>`:'';
    const coverage=item.featureTreeStatus==='transcribed'?'':`<div class="catalog-coverage-note"><strong>CLASS FEATURE TREE NOT YET TRANSCRIBED</strong><span>Only the base Class Feature is indexed for this Class. Branch Features and their dependencies are not included yet.</span></div>`;
-   const acquiredTypes=typeAceAcquiredSpecializations().map(x=>x.type);const chosenTypeControl=item.id==='type-ace'?`<div class="class-card-prereq type-ace-chosen-type"><span>CHOSEN TYPE · SPECIALIZATION${acquiredTypes.length===1?'':'S'}</span><strong>${esc(acquiredTypes.join(' · ')||'NONE ACQUIRED')}</strong><small>Only Types whose Type Ace Class Feature has been acquired are listed here.</small></div>`:'';const classStatChoice=statChoiceControl(item,e,'classes',i);
-   content=`<div class="class-card-meta"><span>${esc(item.group||item.category||'SPECIALIZATION')}</span><span>${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')} · P. ${esc(item.classFeaturePage||'—')}</span></div>${description}${introduction}${roles}${skillsLine}${typeSkillMap}${chosenTypeControl}${classStatChoice}${classChoiceControl(item,e,i)}<div class="class-card-prereq"><span>ENTRY REQUIREMENTS</span><strong>${esc(item.id==='type-ace'?'Type-specific entry paths are evaluated below.':(item.prerequisites||'None'))}</strong>${unmet}${classMissing}</div>${prereqNote}${levelWarning}${coverage}<div class="class-tree-shell">${tree}</div>`;
+   const classStatChoice=statChoiceControl(item,e,'classes',i);
+   content=`<div class="class-card-meta"><span>${esc(item.group||item.category||'SPECIALIZATION')}</span><span>${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')} · P. ${esc(item.classFeaturePage||'—')}</span></div>${description}${introduction}${roles}${skillsLine}${typeSkillMap}${classStatChoice}${classChoiceControl(item,e,i)}<div class="class-card-prereq"><span>ENTRY REQUIREMENTS</span><strong>${esc(item.prerequisites||'None')}</strong>${unmet}${classMissing}</div>${prereqNote}${levelWarning}${coverage}<div class="class-tree-shell">${tree}</div>`;
   }else if(item){
    const category=String(item.category||item.group||type).toUpperCase();
    const summary=rulesText(item);
@@ -631,13 +655,13 @@ function renderEntries(type){
     const rankEdge=RANK_SKILL_EDGES.includes(item.name);const skillTarget=rankEdge?{label:'SKILL',hint:'Skill increased by this Edge'}:item.name==='Virtuoso'?{label:'MASTER SKILL · RANK 8',hint:'Master Skill treated as Rank 8'}:null;const skillNames=pickById(e.grantedBy,e.pick)?.skills||SKILLS.map(([name])=>name);const skillOptions=skillNames.map(name=>`<option value="${esc(name)}" ${e.skillName===name?'selected':''}>${esc(name)}</option>`).join('');
     const categoryOptions=['Body','Mind','Spirit'].map(v=>`<option value="${v}" ${e.skillCategory===v?'selected':''}>${v}</option>`).join('');const bonusSelectors=item.name==='Categoric Inclination'?`<label class="skill-edge-target"><span>SKILL CATEGORY</span><select aria-label="Category receiving the +1 Skill Check bonus" data-entry="edges" data-index="${i}" data-key="skillCategory"><option value="">Choose category…</option>${categoryOptions}</select></label>`:item.name==='Skill Enhancement'?`<div class="skill-edge-target skill-edge-double-target"><label><span>FIRST SKILL · +2</span><select aria-label="First Skill receiving +2" data-entry="edges" data-index="${i}" data-key="skillNameA"><option value="">Choose Skill…</option>${skillNames.map(name=>`<option value="${esc(name)}" ${e.skillNameA===name?'selected':''}>${esc(name)}</option>`).join('')}</select></label><label><span>SECOND SKILL · +2</span><select aria-label="Second Skill receiving +2" data-entry="edges" data-index="${i}" data-key="skillNameB"><option value="">Choose Skill…</option>${skillNames.map(name=>`<option value="${esc(name)}" ${e.skillNameB===name?'selected':''}>${esc(name)}</option>`).join('')}</select></label></div>`:'';content=`<div class="skill-edge-card-top"><span class="skill-edge-icon" aria-hidden="true">${edgeIcons[item.name]||'✦'}</span><div class="skill-edge-title"><span class="skill-edge-kicker">SKILL EDGE · ${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')}</span><small>${esc(item.activation||'STATIC')} · ${esc(item.prerequisites||'NO PREREQUISITE')}</small></div><span class="skill-edge-check" aria-label="Acquired">✓</span></div><p class="skill-edge-summary">${esc(summary)}</p>${skillTarget?`<label class="skill-edge-target"><span>${skillTarget.label}</span><select aria-label="${skillTarget.hint}" title="Choose the ${skillTarget.hint}" data-entry="edges" data-index="${i}" data-key="skillName"><option value="">Choose a Skill…</option>${skillOptions}</select></label>`:''}${bonusSelectors}<div class="skill-edge-footer"><span>REFERENCE · P. ${esc(item.sourcePage||'—')}</span><span>ACQUIRED</span></div>${warning}${levelWarning}${skillEdgeIssue?`<div class="skill-edge-invalid">${esc(skillEdgeIssue)}</div>`:''}`;
    }else{
-    const elementalTypeControl=type==='edges'&&item.name==='Elemental Connection'?`<label class="skill-edge-target"><span>CONNECTED TYPE</span><select data-entry="edges" data-index="${i}" data-key="type" aria-label="Elemental Connection Type"><option value="">Choose a Type…</option>${TYPE_ACE_TYPES.map(t=>`<option value="${t}" ${e.type===t?'selected':''}>${t}</option>`).join('')}</select></label>`:'';
-    content=`<div class="entry-detail"><span>${esc(category)} · ${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')} · P. ${esc(item.sourcePage||'—')}</span><p>${esc(summary)}</p>${elementalTypeControl}${item.activation?`<small>ACTIVATION · ${esc(item.activation)}</small>`:''}${item.trigger?`<small>TRIGGER · ${esc(item.trigger)}</small>`:''}${item.target?`<small>TARGET · ${esc(item.target)}</small>`:''}${item.fieldStudy?`<small>FIELD OF STUDY · ${esc(item.fieldStudy)}</small>`:''}${item.choiceOptions?`<small>OPTIONS · ${esc(item.choiceOptions.map(x=>x.name+' ('+x.terrain+')').join(', '))}</small>`:''}${tags}${type==='features'?rankControl(item,e,i)+statChoiceControl(item,e,'features',i)+rulesButton(item):''}<small>PREREQUISITES · ${esc(item.prerequisites||'See source entry')}</small></div>${warning}${levelWarning}`;
+    const elementalTypeControl=type==='edges'&&item.name==='Elemental Connection'?`<label class="skill-edge-target"><span>CONNECTED TYPE</span><select data-entry="edges" data-index="${i}" data-key="type" aria-label="Elemental Connection Type"><option value="">Choose a Type…</option>${ELEMENTAL_TYPES.map(t=>`<option value="${t}" ${e.type===t?'selected':''}>${t}</option>`).join('')}</select></label>`:'';
+    content=`<div class="entry-detail"><span>${esc(category)} · ${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')} · P. ${esc(item.sourcePage||'—')}</span><p>${esc(summary)}</p>${elementalTypeControl}${item.activation?`<small>ACTIVATION · ${esc(item.activation)}</small>`:''}${item.trigger?`<small>TRIGGER · ${esc(item.trigger)}</small>`:''}${item.target?`<small>TARGET · ${esc(item.target)}</small>`:''}${tags}${type==='features'?rankControl(item,e,i)+statChoiceControl(item,e,'features',i)+rulesButton(item):''}<small>PREREQUISITES · ${esc(item.prerequisites||'See source entry')}</small></div>${warning}${levelWarning}`;
    }
   }
-  const header=type==='classes'?`<div class="class-entry-header"><span class="class-header-emblem" aria-hidden="true">${classIcon(item)}</span><div class="class-header-copy"><span class="class-header-index">${String(i+1).padStart(2,'0')}</span><small>ACTIVE CLASS ${String(i+1).padStart(2,'0')} · ${esc(item?.group||item?.category||'SPECIALIZATION')}</small>${item?`<strong class="entry-name">${esc(item.name)}${item.id==='type-ace'&&typeAceAcquiredSpecializations().length?` · ${esc(typeAceAcquiredSpecializations().map(x=>x.type).join(', '))}`:''}</strong>`:`<input list="${dl}" autocomplete="off" data-entry="classes" data-index="${i}" data-key="name" placeholder="Choose a Class…" value="${esc(e.name)}">`}</div><button class="entry-remove" data-remove="classes" data-index="${i}" aria-label="Remove Class">×</button></div>`:type==='edges'?`<div class="entry-row edge-entry-row">${item?`<strong class="entry-name">${esc(item.name)}</strong>`:`<input list="${dl}" autocomplete="off" data-entry="${type}" data-index="${i}" data-key="name" placeholder="Add ${labels[type][0]}…" value="${esc(e.name)}">`}<button class="entry-remove" data-remove="${type}" data-index="${i}" aria-label="Remove Edge">×</button></div>`:`<div class="entry-row">${item?`<strong class="entry-name">${esc(item.name)}</strong>`:`<input list="${dl}" autocomplete="off" data-entry="${type}" data-index="${i}" data-key="name" placeholder="Add ${labels[type][0]}…" value="${esc(e.name)}">`}${type==='features'?'':`<label class="entry-level"><span>LVL</span><input data-entry="${type}" data-index="${i}" data-key="level" type="number" min="1" title="Level acquired" value="${e.level||1}"></label>`}<button class="entry-remove" data-remove="${type}" data-index="${i}" aria-label="Remove ${labels[type][0]}">×</button></div>`;
+  const header=type==='classes'?`<div class="class-entry-header"><span class="class-header-emblem" aria-hidden="true">${classIcon(item)}</span><div class="class-header-copy"><span class="class-header-index">${String(i+1).padStart(2,'0')}</span><small>ACTIVE CLASS ${String(i+1).padStart(2,'0')} · ${esc(item?.group||item?.category||'SPECIALIZATION')}</small>${item?`<strong class="entry-name">${esc(classLabel(e))}</strong>`:`<input list="${dl}" autocomplete="off" data-entry="classes" data-index="${i}" data-key="name" placeholder="Choose a Class…" value="${esc(e.name)}">`}</div><button class="entry-remove" data-remove="classes" data-index="${i}" aria-label="Remove Class">×</button></div>`:type==='edges'?`<div class="entry-row edge-entry-row">${item?`<strong class="entry-name">${esc(item.name)}</strong>`:`<input list="${dl}" autocomplete="off" data-entry="${type}" data-index="${i}" data-key="name" placeholder="Add ${labels[type][0]}…" value="${esc(e.name)}">`}<button class="entry-remove" data-remove="${type}" data-index="${i}" aria-label="Remove Edge">×</button></div>`:`<div class="entry-row">${item?`<strong class="entry-name">${esc(item.name)}</strong>`:`<input list="${dl}" autocomplete="off" data-entry="${type}" data-index="${i}" data-key="name" placeholder="Add ${labels[type][0]}…" value="${esc(e.name)}">`}${type==='features'?'':`<label class="entry-level"><span>LVL</span><input data-entry="${type}" data-index="${i}" data-key="level" type="number" min="1" title="Level acquired" value="${e.level||1}"></label>`}<button class="entry-remove" data-remove="${type}" data-index="${i}" aria-label="Remove ${labels[type][0]}">×</button></div>`;
   const classEntryInvalid=type==='classes'&&item&&(requiredLevel(item)>state.level||(!check.ok&&!check.unknown));const classEntryReview=type==='classes'&&item&&!check.ok&&check.unknown;
-  return {category:(type==='edges'||type==='features')?(item?.category||(type==='features'?'Other':'')):'',edgeName:item?.name||'',skillName:e.skillName||'',rankTier:type==='edges'?RANK_SKILL_EDGES.indexOf(item?.name):-1,html:`<article class="entry-card ${type}-entry-card ${type==='classes'?'class-entry-card':''} ${type==='edges'&&item?.category==='Skill'?'skill-edge-entry':''} ${skillEdgeIssue?'is-invalid':''} ${warning&&!check.unknown?'has-warning':''} ${classEntryInvalid||featureEntryInvalid||edgeEntryInvalid?'is-invalid':''} ${classEntryReview||featureEntryReview?'needs-review':''}">${header}${e.grantedBy?`<p class="entry-source">GIVEN BY ${esc((listFeature(e.grantedBy)?.name||'').toUpperCase())} · NO SLOT USED</p>`:''}${content}</article>`};
+  return {category:(type==='edges'||type==='features')?(orphan?'Other':item?.category||(type==='features'?'Other':'')):'',edgeName:item?.name||'',skillName:e.skillName||'',rankTier:type==='edges'?RANK_SKILL_EDGES.indexOf(item?.name):-1,html:`<article class="entry-card ${type}-entry-card ${type==='classes'?'class-entry-card':''} ${type==='edges'&&item?.category==='Skill'?'skill-edge-entry':''} ${skillEdgeIssue?'is-invalid':''} ${warning&&!check.unknown?'has-warning':''} ${classEntryInvalid||featureEntryInvalid||edgeEntryInvalid?'is-invalid':''} ${classEntryReview||featureEntryReview?'needs-review':''}">${header}${e.grantedBy?`<p class="entry-source">GIVEN BY ${esc((listFeature(e.grantedBy)?.name||'').toUpperCase())} · NO SLOT USED</p>`:''}${content}</article>`};
  });
  if(type==='edges'){
   const categoryMeta={Skill:{icon:'✦',subtitle:'TRAINER SKILLS & PROFICIENCY',tone:'skill'},Crafting:{icon:'⚒',subtitle:'CRAFTING & FIELD EXPERTISE',tone:'craft'},'Pokémon Training':{icon:'◈',subtitle:'POKÉMON CARE & DEVELOPMENT',tone:'pokemon'},Combat:{icon:'⚔',subtitle:'BATTLE & TACTICAL SPECIALIZATION',tone:'combat'},Other:{icon:'◇',subtitle:'GENERAL TRAINER OPTIONS',tone:'other'}};
@@ -657,10 +681,10 @@ function renderEntries(type){
   else if(!validEntries.some(({i})=>i===selectedClassIndex))selectedClassIndex=validEntries[0].i;
   const tabs=validEntries.map(({e,i})=>{
    const item=fullList.find(x=>x.name.toLowerCase()===String(e.name||'').toLowerCase());
-   const check=item?.id==='type-ace'?typeAceAggregateStatus():item?prereqStatus(item):{ok:true,unknown:false};
-   const invalid=item&&(requiredLevel(item)>state.level||classChoiceMissing(item,e)||statChoiceMissing(item,e)||(!check.ok&&!check.unknown));
+   const check=item?prereqStatus(item,{scope:e}):{ok:true,unknown:false};
+   const invalid=item&&(requiredLevel(item)>state.level||classChoiceIssue(item,e)||statChoiceMissing(item,e)||(!check.ok&&!check.unknown));
    const review=item&&!check.ok&&check.unknown;
-   return `<div class="class-tab-item"><button type="button" role="tab" id="class-tab-${i}" aria-controls="classesList" aria-selected="${i===selectedClassIndex}" class="class-select-tab ${i===selectedClassIndex?'is-active':''} ${invalid?'is-invalid':''} ${review?'needs-review':''}" data-class-tab="${i}"><span class="class-tab-emblem">${classIcon(item)}</span><span class="class-tab-copy"><strong>${esc(item?.name||'NEW CLASS')}${item?.id==='type-ace'&&typeAceAcquiredSpecializations().length?` · ${esc(typeAceAcquiredSpecializations().map(x=>x.type).join(' / '))}`:''}</strong><small>${item?.id==='type-ace'?`CLASS ${String(i+1).padStart(2,'0')} · ${typeAceAcquiredSpecializations().length} SPECIALIZATION${typeAceAcquiredSpecializations().length===1?'':'S'} ACQUIRED`:item?`CLASS ${String(i+1).padStart(2,'0')}`:'SELECT SPECIALIZATION'}</small></span><span class="class-tab-status" aria-hidden="true">${invalid?'!':review?'?':item?'●':'＋'}</span></button><button type="button" class="class-tab-remove" data-remove="classes" data-index="${i}" aria-label="Remove ${esc(item?.name||'Class slot')}" title="Remove Class">×</button></div>`;
+   return `<div class="class-tab-item"><button type="button" role="tab" id="class-tab-${i}" aria-controls="classesList" aria-selected="${i===selectedClassIndex}" class="class-select-tab ${i===selectedClassIndex?'is-active':''} ${invalid?'is-invalid':''} ${review?'needs-review':''}" data-class-tab="${i}"><span class="class-tab-emblem">${classIcon(item)}</span><span class="class-tab-copy"><strong>${esc(item?.name||'NEW CLASS')}</strong><small>${item?esc(specializationNames(e).join(', ').toUpperCase()||`CLASS ${String(i+1).padStart(2,'0')}`):'SELECT A CLASS'}</small></span><span class="class-tab-status" aria-hidden="true">${invalid?'!':review?'?':item?'●':'＋'}</span></button><button type="button" class="class-tab-remove" data-remove="classes" data-index="${i}" aria-label="Remove ${esc(item?.name||'Class slot')}" title="Remove Class">×</button></div>`;
   }).join('');
   const tabsHost=$('classTabs');if(tabsHost)tabsHost.innerHTML=`<div class="class-tabs-track" role="tablist" aria-label="Selected Classes">${tabs}<button type="button" class="class-add-tab" data-add="classes"><span>＋</span><strong>ADD CLASS</strong></button></div>`;
   const activeCard=renderedCards.find((card,index)=>entries[index]?.i===selectedClassIndex);
@@ -689,7 +713,7 @@ function rulesText(item){return String(item?.effect||item?.summary||item?.descri
 function renderValidation(type){
  let box=$(type+'List'),issues=[];
  if(type==='edges'){const count=state.edges.filter(e=>String(e.name||'').trim()&&!e.grantedBy).length;const allowed=progressionSlots().edges;if(count!==allowed)issues.push(`Trainer Level ${state.level} grants ${allowed} Edge slots; ${count} currently entered (${count<allowed?`${allowed-count} missing`:`${count-allowed} over the limit`}).`)}
- if(type==='classes'){state.classes.forEach(e=>{const cls=catalogFor('classes').find(x=>x.name.toLowerCase()===String(e.name||'').toLowerCase());if(classChoiceMissing(cls,e))issues.push(`${cls.name}: ${classChoiceMessage(cls)}.`);if(cls&&statChoiceMissing(cls,e))issues.push(`${cls.name}: choose the Stat granted by its Class Feature.`);});const duplicates=typeAceSpecializations().map(x=>x.type).filter((t,i,a)=>a.indexOf(t)!==i);if(duplicates.length)issues.push(`Only one Type Ace specialization per Chosen Type is allowed: ${[...new Set(duplicates)].join(', ')}.`);if(state.classes.filter(e=>String(e.name||'').trim()).length>4)issues.push('A Trainer may have no more than four Class acquisitions.');issues.push(...pickIssues()); }
+ if(type==='classes'){state.classes.forEach(e=>{const cls=catalogFor('classes').find(x=>x.name.toLowerCase()===String(e.name||'').toLowerCase());const problem=classChoiceIssue(cls,e);if(problem)issues.push(`${classLabel(e)}: ${problem}.`);if(cls&&statChoiceMissing(cls,e))issues.push(`${cls.name}: choose the Stat granted by its Class Feature.`);});if(state.classes.filter(e=>String(e.name||'').trim()).length>4)issues.push('A Trainer may have no more than four Class acquisitions.');issues.push(...pickIssues()); }
  if(type==='edges'){const elemental=state.edges.find(e=>String(e.name||'').toLowerCase()==='elemental connection');const mystic=state.edges.some(e=>String(e.name||'').toLowerCase()==='mystic senses');if(elemental&&!elemental.type)issues.push('Elemental Connection requires a selected Type.');if(elemental&&mystic)issues.push('Elemental Connection and Mystic Senses are mutually exclusive.')}
  if(type==='features'){
   const selected=state.features.filter(e=>String(e.name||'').trim());
@@ -701,12 +725,12 @@ function renderValidation(type){
    if(meta&&statChoiceMissing(meta,e))issues.push(`${meta.name}: choose the Stat granted by this Feature.`);
    if(meta)milestoneStatLevels(meta).filter(level=>!meta.milestoneStats.options.includes(e[`milestoneStat${level}`])).forEach(level=>issues.push(`${meta.name}: choose the Stat increased for the Level ${level} milestone.`));
    if(!e.grantedBy&&catalogFor('grantedFeatures').some(item=>item.id===featureOf(e)?.id))issues.push(`${e.name} is only given by other Features. Remove it, then choose it in the options of its Class.`);
-   const key=meta?.classId==='type-ace'&&(meta.tags||[]).includes('Branch')?`${meta.id}:${e.specializationId||e.classInstanceId||e.specializationType||e.classInstanceType||'legacy'}`:String(e.featureId||meta?.id||`${String(e.name).trim().toLowerCase()}|${e.classId||e.className||''}`);
+   const key=meta&&e.specialization?`${meta.id}:${e.specialization}`:String(e.featureId||meta?.id||`${String(e.name).trim().toLowerCase()}|${e.classId||e.className||''}`);
    if(!unique.has(key))unique.set(key,{entry:e,meta});
    else if(Boolean(unique.get(key).entry.grantedBy)!==Boolean(e.grantedBy)){issues.push(`${e.name} is both given by a Feature and taken with a slot.`);if(!e.grantedBy)unique.set(key,{entry:e,meta});}
   });
-  // Selecting a Class automatically grants its eponymous Class Feature, except Type Ace: its root is acquired explicitly per specialization.
-  state.classes.filter(e=>String(e.name||'').trim()).forEach(e=>{const cls=catalogFor('classes').find(c=>c.name.toLowerCase()===String(e.name).toLowerCase());if(cls?.id==='type-ace')return;const tree=window.PTU_CATALOG.classFeatureTrees?.[cls.id]||[];const signature=tree.map(id=>listFeature(id)).find(f=>f?.name?.toLowerCase()===cls.name.toLowerCase());if(signature&&!unique.has(signature.id))unique.set(signature.id,{entry:{name:signature.name,featureId:signature.id,classId:cls.id,className:cls.name},meta:signature});});
+  // Selecting a Class automatically grants its eponymous Class Feature, once per specialization of a [Branch] Class.
+  state.classes.forEach((e,index)=>{const cls=classOf(e),signature=classRootFeature(cls);if(!signature)return;const key=window.PTUSpecializationEngine.isBranch(cls)?`${signature.id}:${index}`:signature.id;if(!unique.has(key))unique.set(key,{entry:{name:signature.name,featureId:signature.id,classId:cls.id,className:cls.name},meta:signature});});
   const all=[...unique.values()];
   const training=all.filter(({entry,meta})=>!entry.grantedBy&&String(meta?.category||'').toLowerCase()==='training').length;
   // Each Rank uses a Feature slot (Core p. 58), except the one given by another Feature.
@@ -725,17 +749,17 @@ function renderValidation(type){
 function rulesButton(item){return `<button type="button" class="feature-rules-button" data-feature-rules="${esc(item.id)}" aria-label="Read the rules of ${esc(item.name)}">FULL RULES</button>`;}
 // Full rules of a Feature, with its Move list and the Features it gives.
 function featureRulesMarkup(item,nested=false){
- const cls=catalogFor('classes').find(x=>x.id===item.classId),chosen=classChoiceOptions(cls,state.classes.find(entry=>sameName(entry.name,cls?.name))).map(option=>option.name);
+ const cls=catalogFor('classes').find(x=>x.id===item.classId),chosen=state.classes.filter(entry=>cls&&classOf(entry)?.id===cls.id).flatMap(entry=>classChoiceOptions(cls,entry)).map(option=>option.name);
  const line=(label,text)=>text?`<div class="feature-rules-line"><dt>${label}</dt><dd>${esc(text)}</dd></div>`:'';
  const isRoot=cls&&sameName(cls.name,item.name);
- const options=isRoot&&cls.choice?`<h4>${esc(cls.choice.label)}</h4><ul class="feature-rules-list">${cls.choice.options.map(option=>`<li class="${chosen.includes(option.name)?'is-chosen':''}">${esc([option.name,option.ability,...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'';
+ const options=isRoot&&cls.choice?`<h4>${esc(cls.choice.label)}</h4><ul class="feature-rules-list">${cls.choice.options.map(option=>`<li class="${chosen.includes(option.name)?'is-chosen':''}">${esc([option.name,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'';
  const moves=Object.entries(item.moveList||{}).map(([rank,list])=>`<h4>Rank ${rank} Moves</h4><ul class="feature-rules-list">${list.map(move=>typeof move==='string'?{move}:move).map(({move,choice})=>`<li class="${choice&&chosen.length&&!chosen.includes(choice)?'is-unavailable':''}">${esc(move)}${choice?` <small>${esc(choice)}</small>`:''}</li>`).join('')}</ul>`).join('');
  const details=(item.details||[]).map(({title,text='',items=[]})=>`<h4>${esc(title)}</h4>${text?`<p class="feature-rules-text">${esc(text)}</p>`:''}${items.length?`<dl>${items.map(entry=>`<div class="feature-rules-line"><dt>${esc(entry.name)}</dt><dd>${esc(entry.text)}</dd></div>`).join('')}</dl>`:''}`).join('');
  // Picks with their own prerequisites are a printed table; the others are already listed in the effect.
- const nameOf=condition=>listFeature(condition.feature)?.name||catalogFor('edges').find(edge=>edge.id===condition.edge)?.name||'';
- const picked=(item.picks||[]).map(pick=>({pick,options:pickOptions(pick)})),tables=picked.filter(({options})=>options.some(option=>option.requires)).map(({pick,options})=>`<h4>${esc(pick.label)}s</h4><ul class="feature-rules-list">${options.map(({id,requires=[]})=>`<li>${esc(listFeature(id).name)} <small>${esc([listFeature(id).className,requires.map(nameOf).join(', ')].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`).join('');
+ const nameOf=condition=>condition.is||listFeature(condition.feature)?.name||catalogFor('edges').find(edge=>edge.id===condition.edge)?.name||'';
+ const picked=(item.picks||[]).map(pick=>({pick,options:pickOptions(pick)})),tables=picked.filter(({pick})=>pick.features?.some(option=>option.requires)).map(({pick,options})=>`<h4>${esc(pick.label)}s</h4><ul class="feature-rules-list">${options.map(({id,requires=[]})=>`<li>${esc(listFeature(id).name)} <small>${esc([listFeature(id).className,requires.map(nameOf).join(', ')].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`).join('');
  const grants=[...(window.PTU_CATALOG.relations.grants?.[item.id]||[]).flatMap(grant=>grant.byChoice?(chosen.length?chosen.map(choice=>grant.byChoice[choice]):Object.values(grant.byChoice)):[grant.feature]),...picked.flatMap(({options})=>options.map(option=>option.id)).filter(id=>catalogFor('grantedFeatures').some(feature=>feature.id===id&&feature.classId===item.classId))].map(listFeature).filter(Boolean);
- return `<section class="feature-rules ${nested?'is-nested':''}"><h3>${esc(item.name)}</h3>${item.tags?.length?`<p class="feature-rules-tags">${item.tags.map(tag=>`[${esc(tag)}]`).join(' ')}</p>`:''}<dl>${line('PREREQUISITES',item.prerequisites)}${line('FREQUENCY',item.activation)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line(item.effect?'EFFECT':'SUMMARY',rulesText(item))}${line('SPECIAL',item.specialRules)}${line('NOTE',item.note)}${line('SOURCE NOTE',item.dataNote)}</dl>${options}${moves}${tables}${details}<p class="feature-rules-source">${esc(item.source==='game-of-throhs'?'Game of Throhs':'Core 1.05')} · p. ${esc(item.sourcePage)}</p>${nested?'':grants.map(feature=>featureRulesMarkup(feature,true)).join('')}</section>`;
+ return `<section class="feature-rules ${nested?'is-nested':''}"><h3>${esc(item.name)}</h3>${item.tags?.length?`<p class="feature-rules-tags">${item.tags.map(tag=>`[${esc(tag)}]`).join(' ')}</p>`:''}<dl>${line('PREREQUISITES',item.prerequisites)}${line('FREQUENCY',item.activation)}${line('COST',item.cost)}${line('INGREDIENTS',item.ingredients)}${line('CONDITION',item.condition)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line(item.effect?'EFFECT':'SUMMARY',rulesText(item))}${line('SPECIAL',item.specialRules)}${line('NOTE',item.note)}${line('SOURCE NOTE',item.dataNote)}</dl>${options}${moves}${tables}${details}<p class="feature-rules-source">${esc(item.source==='game-of-throhs'?'Game of Throhs':'Core 1.05')} · p. ${esc(item.sourcePage)}</p>${nested?'':grants.map(feature=>featureRulesMarkup(feature,true)).join('')}</section>`;
 }
 function openFeatureRules(id){
  const item=listFeature(id);if(!item)return;
@@ -744,24 +768,20 @@ function openFeatureRules(id){
 
 function renderProfile(){
  $('name').value=state.name||'';
- const classNames=state.classes.map(x=>{const name=String(x.name||'').trim();return isTypeAceClass(x)&&typeAceAcquiredSpecializations().length?`${name} · ${typeAceAcquiredSpecializations().map(spec=>spec.type).join(', ')}`:name;}).filter(Boolean);
+ const classNames=state.classes.map(classLabel).filter(Boolean);
  $('classSubtitle').textContent=classNames.length?classNames.join(' / ').toUpperCase():'UNASSIGNED TRAINER';
 
  if(state.avatarData){$('avatarPreview').innerHTML=`<img src="${esc(state.avatarData)}" alt="Trainer portrait">`}else{$('avatarPreview').innerHTML='<div class="avatar-symbol">＋</div><span>SET TRAINER PORTRAIT</span>'}
  $('profileMoney').textContent='$'+Number(state.money??5000).toLocaleString('en-US');
- const summary=(items,empty)=>items.length?items.map(x=>{const meta=listFeature(x.featureId)||catalogFor('features').find(f=>f.name.toLowerCase()===String(x.name||'').toLowerCase());const specializationId=x.specializationId||x.classInstanceId;const specializationType=meta?.classId==='type-ace'&&!meta.sharedAcrossSpecializations?(x.specializationType||x.classInstanceType||state.classSpecializations.find(spec=>spec.id===specializationId)?.type):null;const ranks=window.PTUFeatureEngine.maxRank(meta)>1?` ${window.PTUFeatureEngine.rankOf(meta,x)}`:'';const label=`${String(x.name||'').trim()}${ranks}${specializationType?` · ${specializationType}`:''}`;return `<span class="summary-tag">${esc(label)}</span>`;}).join(''):`<span class="summary-empty">${empty}</span>`;
- // Ordinary Class roots are granted automatically when a Class is selected. They are
- // intentionally not duplicated in state.features, so synthesize their HUD tags here.
- // Type Ace is excluded: its root Feature is a separate, explicit acquisition per Type.
+ const summary=(items,empty)=>items.length?items.map(x=>{const meta=listFeature(x.featureId)||catalogFor('features').find(f=>f.name.toLowerCase()===String(x.name||'').toLowerCase());const ranks=window.PTUFeatureEngine.maxRank(meta)>1?` ${window.PTUFeatureEngine.rankOf(meta,x)}`:'';const label=`${String(x.name||'').trim()}${ranks}${x.specialization?` · ${x.specialization}`:''}`;return `<span class="summary-tag">${esc(label)}</span>`;}).join(''):`<span class="summary-empty">${empty}</span>`;
+ // Class Features come with their Class and are not duplicated in state.features: add their tags here.
  const hudFeatures=state.features.filter(x=>String(x.name||'').trim()).slice();
  state.classes.forEach(entry=>{
-  const cls=catalogFor('classes').find(item=>item.name.toLowerCase()===String(entry.name||'').trim().toLowerCase());
-  if(!cls||cls.id==='type-ace')return;
-  const root=(window.PTU_CATALOG.classFeatureTrees?.[cls.id]||[]).map(listFeature).find(feature=>feature?.name?.toLowerCase()===cls.name.toLowerCase());
-  if(!root)return;
-  if(!hudFeatures.some(feature=>feature.featureId===root.id||String(feature.name||'').toLowerCase()===root.name.toLowerCase()))hudFeatures.push({name:root.name,featureId:root.id});
+  const root=classRootFeature(classOf(entry));
+  if(root&&!state.features.some(feature=>featureOf(feature)?.id===root.id))hudFeatures.push({name:root.name,featureId:root.id,specialization:specializationNames(entry).join(', ')});
  });
- grantedFeatureIds().forEach((source,id)=>{if(!hudFeatures.some(feature=>feature.featureId===id))hudFeatures.push({name:listFeature(id).name,featureId:id});});
+ // A Recipe isn't a Feature: it is listed with its Class.
+ grantedFeatureIds().forEach((source,id)=>{if(listFeature(id).category!=='Recipe'&&!hudFeatures.some(feature=>feature.featureId===id))hudFeatures.push({name:listFeature(id).name,featureId:id});});
  $('hudFeatures').innerHTML=summary(hudFeatures,'NO FEATURES SELECTED');
  $('hudEdges').innerHTML=summary(state.edges.filter(x=>String(x.name||'').trim()),'NO EDGES SELECTED');
 }
@@ -1281,7 +1301,7 @@ function applyTrainerData(data){
  Object.assign(state,structuredClone(DEFAULT_STATE),data);
  state.statMilestones=state.statMilestones||{};
  normalizeClassChoices();
- normalizeTypeAceInstances();
+ normalizeSpecializations();
  normalizeTrainerProgression();
  normalizeGrantedPicks();
  const pendingEquipmentMigrations=normalizeEquipmentState();
@@ -1294,9 +1314,8 @@ function load(){
  try{saved=JSON.parse(localStorage.getItem(TRAINER_KEY));}catch{}
  applyTrainerData(saved||{});
 }
-document.addEventListener('change',e=>{let t=e.target;if(t.dataset.pickFeature){setPick(t.dataset.pickFeature,t.dataset.pickId,Number(t.dataset.pickSlot),t.value);refreshPrerequisiteViews();save();return;}if(t.id==='hpValue'){renderDerived();save()}if(t.dataset.statMilestone){state.statMilestones=state.statMilestones||{};state.statMilestones[t.dataset.statMilestone]=t.value;renderStats();renderProgressionCounts();['classes','edges','features'].forEach(renderEntries);save()}if(t.dataset.skill){state.skills[t.dataset.skill]=t.value;renderSkills();renderDerived();refreshPrerequisiteViews();save()}if(t.dataset.stat){let n=t.dataset.stat,base=n==='HP'?10:5,extra=+t.value;state.stats[n]=base+extra;renderStats();renderDerived()}if(t.dataset.entry){const collection=state[t.dataset.entry],entry=collection[+t.dataset.index];if(t.dataset.key==='name'&&String(entry?.name||'').trim())return;entry[t.dataset.key]=t.dataset.key==='level'?Math.max(1,+t.value):t.value;if(t.dataset.entry==='classes'&&String(entry.name||'').toLowerCase()==='type ace'){const spec={id:typeAceSpecializationId(TYPE_ACE_TYPES[0]),classId:'type-ace',type:TYPE_ACE_TYPES[0]};if(!state.classSpecializations.some(x=>x.type===spec.type))state.classSpecializations.push(spec);entry.selectedSpecializationId=spec.id;}if(/^(choice|statChoice|milestoneStat)/.test(t.dataset.key)){renderStats();renderDerived();refreshPrerequisiteViews()}else if(t.dataset.key==='name'&&t.dataset.entry==='features')refreshPrerequisiteViews();else if(t.dataset.key==='name'&&(t.dataset.entry==='classes'||t.dataset.entry==='edges')){refreshPrerequisiteViews();if(t.dataset.entry==='edges'){renderSkills();renderDerived()}}else if(t.dataset.entry==='edges'&&['skillName','skillCategory','skillNameA','skillNameB','type'].includes(t.dataset.key)){refreshPrerequisiteViews();renderSkills();renderDerived()}else if(t.dataset.key==='name')renderEntries(t.dataset.entry)}save()});
+document.addEventListener('change',e=>{let t=e.target;if(t.dataset.pickFeature){setPick(t.dataset.pickFeature,t.dataset.pickId,Number(t.dataset.pickSlot),t.value,state.classes[t.dataset.pickClass]);refreshPrerequisiteViews();save();return;}if(t.id==='hpValue'){renderDerived();save()}if(t.dataset.statMilestone){state.statMilestones=state.statMilestones||{};state.statMilestones[t.dataset.statMilestone]=t.value;renderStats();renderProgressionCounts();['classes','edges','features'].forEach(renderEntries);save()}if(t.dataset.skill){state.skills[t.dataset.skill]=t.value;renderSkills();renderDerived();refreshPrerequisiteViews();save()}if(t.dataset.stat){let n=t.dataset.stat,base=n==='HP'?10:5,extra=+t.value;state.stats[n]=base+extra;renderStats();renderDerived()}if(t.dataset.entry){const collection=state[t.dataset.entry],entry=collection[+t.dataset.index];if(t.dataset.key==='name'&&String(entry?.name||'').trim())return;if(t.dataset.entry==='classes'&&/^choice/.test(t.dataset.key)){if(setClassChoice(entry,t.dataset.key,t.value))prunePicks();}else entry[t.dataset.key]=t.dataset.key==='level'?Math.max(1,+t.value):t.value;if(/^(choice|statChoice|milestoneStat)/.test(t.dataset.key)){renderStats();renderDerived();refreshPrerequisiteViews()}else if(t.dataset.key==='name'&&t.dataset.entry==='features')refreshPrerequisiteViews();else if(t.dataset.key==='name'&&(t.dataset.entry==='classes'||t.dataset.entry==='edges')){refreshPrerequisiteViews();if(t.dataset.entry==='edges'){renderSkills();renderDerived()}}else if(t.dataset.entry==='edges'&&['skillName','skillCategory','skillNameA','skillNameB','type'].includes(t.dataset.key)){refreshPrerequisiteViews();renderSkills();renderDerived()}else if(t.dataset.key==='name')renderEntries(t.dataset.entry)}save()});
 document.addEventListener('input',e=>{if(e.target.id==='hpValue'){fitHpInput();const n=Number(e.target.value);if(Number.isFinite(n)){state.hp=Math.max(0,Math.min(effectiveMaxHP(),Math.floor(n)));const base=maxHP(),limit=effectiveMaxHP();$('hpCurrentSegment').style.width=`${base?state.hp/base*100:0}%`;$('hpRecoverableSegment').style.width=`${base?(limit-state.hp)/base*100:0}%`;save();}}if(e.target.id==='money'||TRAINER_TEXT_FIELDS.includes(e.target.id)){save()}});
-document.addEventListener('change',e=>{let t=e.target;if(t.dataset.treeClass!==undefined&&t.value){let classEntry=state.classes[+t.dataset.treeClass],classItem=catalogFor('classes').find(x=>x.name.toLowerCase()===String(classEntry?.name||'').toLowerCase()),feature=listFeature(t.value);if(feature&&!state.features.some(x=>String(x.name||'').toLowerCase()===feature.name.toLowerCase())){const check=prereqStatus(feature);if(requiredLevel(feature)>state.level||!check.ok){alert(check.unknown?'Prerequisite requires manual review; this Feature cannot be added until its requirements are structured.':(check.reason||'Prerequisites are not met.'));t.value='';return;}state.features.push({name:feature.name,featureId:feature.id,classId:classItem?.id||'',className:classItem?.name||'',level:state.level});refreshPrerequisiteViews();save()}t.value='';}});
 const equipmentWorkspace=$('dashboard');
 const equipmentBoard=document.querySelector('.equipment-board');
 let equipmentLayoutMobile=window.matchMedia('(max-width:620px)').matches;
@@ -1617,7 +1636,7 @@ document.addEventListener('click',event=>{
  if(slotId){setSelectedEquipmentSlot(slotId);return;}
  if(selectedEquipmentSlotId!==null)setSelectedEquipmentSlot(null);
 });
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.skillRank){const skill=b.dataset.skillRank,index=Number(b.dataset.rankIndex);if(!SKILLS.some(([name])=>name===skill)||!Number.isInteger(index)||index<0||index>=RANKS.length)return;state.skills[skill]=RANKS[index];renderSkills();renderDerived();refreshPrerequisiteViews();save();return;}if(b.dataset.classTab!==undefined){selectedClassIndex=Number(b.dataset.classTab);renderEntries('classes');return;}if(b.dataset.typeAceRoot!==undefined){const classIndex=Number(b.dataset.typeAceRoot),entry=typeAceEntryFor(classIndex),spec=typeAceCurrentSpecialization(classIndex),root=listFeature('type-ace-type-ace');if(entry&&spec&&root){const ownedIndex=state.features.findIndex(f=>f.featureId===root.id&&(f.specializationId===spec.id||f.classInstanceId===spec.id));if(ownedIndex>=0)state.features.splice(ownedIndex,1);else state.features.push({name:root.name,featureId:root.id,classId:'type-ace',className:'Type Ace',specializationId:spec.id,specializationType:spec.type,classInstanceId:spec.id,classInstanceType:spec.type,level:state.level});refreshPrerequisiteViews();save();}return;}if(b.dataset.typeAceType){const classIndex=Number(b.dataset.typeAceClass),entry=typeAceEntryFor(classIndex),targetType=b.dataset.typeAceType;if(entry&&TYPE_ACE_TYPES.includes(targetType)){let spec=typeAceSpecializations().find(x=>x.type===targetType);if(!spec){spec={id:typeAceSpecializationId(targetType),classId:'type-ace',type:targetType};state.classSpecializations.push(spec);}entry.selectedSpecializationId=spec.id;state.selectedTypeAceSpecializationId=spec.id;selectedClassIndex=classIndex;refreshPrerequisiteViews();save();}return;}if(b.dataset.featureRules){openFeatureRules(b.dataset.featureRules);return;}if(b.dataset.rankStep){stepFeatureRank(Number(b.dataset.index),Number(b.dataset.rankStep));refreshPrerequisiteViews();save();return;}if(b.dataset.treeAdd){const classIndex=Number(b.dataset.treeClass),classEntry=state.classes[classIndex],classItem=catalogFor('classes').find(x=>x.name.toLowerCase()===String(classEntry?.name||'').toLowerCase()),feature=listFeature(b.dataset.treeAdd);if(classItem&&feature){const typeAceEntry=classItem.id==='type-ace'?typeAceEntryFor(classIndex):null;const spec=typeAceEntry?typeAceCurrentSpecialization(classIndex):null;const specializationId=spec?.id||null;const specializationType=spec?.type||null;const duplicate=classItem.id==='type-ace'?typeAceFeatureIsDuplicate(feature,specializationId):state.features.some(x=>x.featureId===feature.id||String(x.name||'').toLowerCase()===feature.name.toLowerCase());const status=classItem.id==='type-ace'?typeAceNodeStatus(feature,spec):prereqStatus(feature);if(!duplicate&&requiredLevel(feature)<=state.level&&(status.ok||status.unknown)){state.features.push({name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(spec&&!typeAceFeatureIsShared(feature)?{specializationId,specializationType,classInstanceId:specializationId,classInstanceType:specializationType}:{}),level:state.level});refreshPrerequisiteViews();save();}}return;}if(b.dataset.statStep){const n=b.dataset.statStep,base=n==='HP'?10:5,delta=Number(b.dataset.delta)||0,used=allocatedStatPoints(),extra=allocatedStatExtra(n),budget=statBudget(),maxPerStat=5+budget-10;if(delta>0&& (extra>=maxPerStat||used>=budget))return;if(delta<0&&extra<=0)return;state.stats[n]=base+extra+delta;renderStats();renderDerived();save()}if(b.dataset.xpStep){const delta=Number(b.dataset.xpStep);let xp=Math.max(0,Math.min(9,Number(state.experience)||0));if(delta>0){if(xp===9){if(state.level<50){state.level++;xp=0}else xp=9}else xp++}else{if(xp===0){if(state.level>1){state.level--;xp=9}else xp=0}else xp--}state.experience=xp;render();renderDerived();refreshPrerequisiteViews();save()}if(b.dataset.featureAdd!==undefined){const field=$('featureToAdd'),value=String(field?.value||'').trim();const item=catalogFor('features').find(x=>(x.category||'').toLowerCase()!=='class feature'&&x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(state.features.some(entry=>String(entry.featureId||'').toLowerCase()===item.id.toLowerCase()||String(entry.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.features.push({name:item.name,featureId:item.id,level:state.level});refreshPrerequisiteViews();save();return;}if(b.dataset.edgeAdd!==undefined){const field=$('edgeToAdd'),value=String(field?.value||'').trim();const item=catalogFor('edges').find(x=>x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(item.name==='Elemental Connection'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='mystic senses')){alert('Elemental Connection is mutually exclusive with Mystic Senses.');field?.focus();return;}if(item.name==='Mystic Senses'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='elemental connection')){alert('Mystic Senses is mutually exclusive with Elemental Connection.');field?.focus();return;}const rankSkillEdge=RANK_SKILL_EDGES.includes(item.name);if(!rankSkillEdge&&state.edges.some(edge=>String(edge.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.edges.push({name:item.name});refreshPrerequisiteViews();save();return;}if(b.dataset.add){if(b.dataset.add==='classes'&&state.classes.length>=4){alert('A Trainer has four Class slots. Remove a Class acquisition before adding another.');return;}state[b.dataset.add].push(b.dataset.add==='edges'?{name:''}:{name:'',level:state.level});if(b.dataset.add==='classes')selectedClassIndex=state.classes.length-1;renderEntries(b.dataset.add);save()}if(b.dataset.remove){const removedType=b.dataset.remove,removedIndex=Number(b.dataset.index);const removedEntry=state[removedType][removedIndex];state[removedType].splice(removedIndex,1);if(removedType==='classes'){if(isTypeAceClass(removedEntry)){const ids=new Set(typeAceSpecializations().map(x=>x.id));state.features=state.features.filter(f=>!(f.classId==='type-ace'||String(f.className||'').toLowerCase()==='type ace'||ids.has(f.specializationId)));state.classSpecializations=[];state.selectedTypeAceSpecializationId=null;}if(selectedClassIndex===removedIndex)selectedClassIndex=Math.min(removedIndex,state.classes.length-1);else if(selectedClassIndex>removedIndex)selectedClassIndex--;selectedClassIndex=Math.max(0,selectedClassIndex);}if(removedType==='classes'||removedType==='features'||removedType==='edges'){prunePicks();refreshPrerequisiteViews();}else renderEntries(removedType);if(removedType==='edges'){renderSkills();renderDerived()}save()}if(b.dataset.removeFeature!==undefined){state.features.splice(+b.dataset.removeFeature,1);prunePicks();refreshPrerequisiteViews();save()}if(b.dataset.resource){let k=b.dataset.resource;state[k]=Math.max(0,Math.min(apMax(),state[k]+(+b.dataset.delta)));renderDerived();save()}if(b.id==='injuryPlus'||b.id==='injuryMinus'){state.injuries=Math.max(0,Math.min(9,state.injuries+(b.id==='injuryPlus'?1:-1)));renderDerived();save()}if(b.id==='resetBtn'&&confirm('Reset this Trainer profile?')){localStorage.removeItem(TRAINER_KEY);location.reload()}if(b.id==='exportBtn'){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ptu-trainer.json';a.click();URL.revokeObjectURL(a.href)}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.skillRank){const skill=b.dataset.skillRank,index=Number(b.dataset.rankIndex);if(!SKILLS.some(([name])=>name===skill)||!Number.isInteger(index)||index<0||index>=RANKS.length)return;state.skills[skill]=RANKS[index];renderSkills();renderDerived();refreshPrerequisiteViews();save();return;}if(b.dataset.classTab!==undefined){selectedClassIndex=Number(b.dataset.classTab);renderEntries('classes');return;}if(b.dataset.featureRules){openFeatureRules(b.dataset.featureRules);return;}if(b.dataset.rankStep){stepFeatureRank(Number(b.dataset.index),Number(b.dataset.rankStep));refreshPrerequisiteViews();save();return;}if(b.dataset.treeAdd){const classEntry=state.classes[Number(b.dataset.treeClass)],classItem=classOf(classEntry),feature=listFeature(b.dataset.treeAdd);if(classItem&&feature){const status=prereqStatus(feature,{scope:classEntry});if(acquiredIndex(feature,classEntry)<0&&requiredLevel(feature)<=state.level&&(status.ok||status.unknown)){const specialization=window.PTUSpecializationEngine.isRepeatable(classItem,feature)?specializationNames(classEntry)[0]:'';state.features.push({name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(specialization?{specialization}:{}),level:state.level});refreshPrerequisiteViews();save();}}return;}if(b.dataset.statStep){const n=b.dataset.statStep,base=n==='HP'?10:5,delta=Number(b.dataset.delta)||0,used=allocatedStatPoints(),extra=allocatedStatExtra(n),budget=statBudget(),maxPerStat=5+budget-10;if(delta>0&& (extra>=maxPerStat||used>=budget))return;if(delta<0&&extra<=0)return;state.stats[n]=base+extra+delta;renderStats();renderDerived();save()}if(b.dataset.xpStep){const delta=Number(b.dataset.xpStep);let xp=Math.max(0,Math.min(9,Number(state.experience)||0));if(delta>0){if(xp===9){if(state.level<50){state.level++;xp=0}else xp=9}else xp++}else{if(xp===0){if(state.level>1){state.level--;xp=9}else xp=0}else xp--}state.experience=xp;render();renderDerived();refreshPrerequisiteViews();save()}if(b.dataset.featureAdd!==undefined){const field=$('featureToAdd'),value=String(field?.value||'').trim();const item=catalogFor('features').find(x=>(x.category||'').toLowerCase()!=='class feature'&&x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(state.features.some(entry=>String(entry.featureId||'').toLowerCase()===item.id.toLowerCase()||String(entry.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.features.push({name:item.name,featureId:item.id,level:state.level});refreshPrerequisiteViews();save();return;}if(b.dataset.edgeAdd!==undefined){const field=$('edgeToAdd'),value=String(field?.value||'').trim();const item=catalogFor('edges').find(x=>x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(item.name==='Elemental Connection'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='mystic senses')){alert('Elemental Connection is mutually exclusive with Mystic Senses.');field?.focus();return;}if(item.name==='Mystic Senses'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='elemental connection')){alert('Mystic Senses is mutually exclusive with Elemental Connection.');field?.focus();return;}const rankSkillEdge=RANK_SKILL_EDGES.includes(item.name);if(!rankSkillEdge&&state.edges.some(edge=>String(edge.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.edges.push({name:item.name});refreshPrerequisiteViews();save();return;}if(b.dataset.add){if(b.dataset.add==='classes'&&state.classes.length>=4){alert('A Trainer has four Class slots. Remove a Class acquisition before adding another.');return;}state[b.dataset.add].push(b.dataset.add==='edges'?{name:''}:{name:'',level:state.level});if(b.dataset.add==='classes')selectedClassIndex=state.classes.length-1;renderEntries(b.dataset.add);save()}if(b.dataset.remove){const removedType=b.dataset.remove,removedIndex=Number(b.dataset.index);if(removedType==='classes'){if(!removeClass(removedIndex))return;}else state[removedType].splice(removedIndex,1);if(removedType==='classes'||removedType==='features'||removedType==='edges'){prunePicks();refreshPrerequisiteViews();}else renderEntries(removedType);if(removedType==='edges'){renderSkills();renderDerived()}save()}if(b.dataset.removeFeature!==undefined){state.features.splice(+b.dataset.removeFeature,1);prunePicks();refreshPrerequisiteViews();save()}if(b.dataset.resource){let k=b.dataset.resource;state[k]=Math.max(0,Math.min(apMax(),state[k]+(+b.dataset.delta)));renderDerived();save()}if(b.id==='injuryPlus'||b.id==='injuryMinus'){state.injuries=Math.max(0,Math.min(9,state.injuries+(b.id==='injuryPlus'?1:-1)));renderDerived();save()}if(b.id==='resetBtn'&&confirm('Reset this Trainer profile?')){localStorage.removeItem(TRAINER_KEY);location.reload()}if(b.id==='exportBtn'){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ptu-trainer.json';a.click();URL.revokeObjectURL(a.href)}});
 $('importInput').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file)return;
  const previous=structuredClone(state);

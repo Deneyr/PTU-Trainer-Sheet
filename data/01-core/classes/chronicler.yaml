@@ -4,12 +4,30 @@ id: chronicler
 name: Chronicler
 group: Professional
 tags: [Class]
-description: Records Pokémon, Moves and places for later analysis.
+roles: [Passive Pokémon Support, Travel and Investigation, Active Pokémon Support]
+description: >-
+  A perceptive type of Trainer who records everything they run across for posterity. Analyzing their records not only gives
+  them insight into people and places, but also an edge in battle and the ability to Tutor Moves to their Pokémon.
+introduction: >-
+  Past experience and examples are both great tools for learning. Even in the realm of Pokémon combat this is true; having
+  witnessed a Move and being able to study its dynamics is an extremely useful thing. And what better way to do this than to
+  have it recorded?
+
+  Chroniclers capitalize on this concept, getting close to the fray and capturing the finest details on how a Move is
+  executed, whether through photography, artistic appreciation that later becomes a painting or other work of art, or
+  analysis that goes into a journal. From this they can learn how to best avoid it in the future, and potentially even teach
+  their Pokémon to use it.
+
+  The Chronicler Class introduces bonuses for keeping Records of Moves and Environments, but its main draw is an alternative
+  tutoring method using these Records. These Features allow you to take the Moves you commonly see and turn them against
+  your foes. Additionally, its low entry requirements and reliance on universally useful Skill make it a nice class for
+  Trainers who don’t specialize in Trainer Combat.
 skills: [Perception]
 skillsLabel: Perception
 featureTreeStatus: transcribed
-classDirectoryPages: 69–70
+classDirectoryPages: "129"
 classFeaturePage: "134"
+classFeaturePages: 134-135
 prerequisites: Novice Perception
 relations:
   requires:
@@ -20,14 +38,30 @@ features:
     tags: [Class]
     activation: 1 AP – Swift Action, Interrupt
     target: A Pokémon, Trainer, Move, or Location.
-    summary: Make Records of Pokémon, Trainers, Moves, and Locations; gain one Archive.
+    effect: >-
+      You make Record of the target. Records can be placed in an Archive as an Extended Action. When you take Chronicler,
+      you gain one Archive.
+    picks:
+      - id: archive
+        label: Archive
+        features:
+          - profile-archive-chronicler
+          - technique-archive-chronicler
+          - travel-archive-chronicler
     sourcePage: "134"
 
   - id: archival-training-chronicler
     name: Archival Training
     tags: [Ranked 2]
     activation: Static
-    summary: Gain one additional Archive per Rank (Ranked 2).
+    effect: Each Rank, you gain an Archive.
+    picks:
+      - id: archive
+        label: Archive
+        features:
+          - profile-archive-chronicler
+          - technique-archive-chronicler
+          - travel-archive-chronicler
     sourcePage: "134"
     prerequisites: Chronicler
     relations:
@@ -38,47 +72,96 @@ features:
     name: Archive Tutor
     tags: []
     activation: Daily – Extended Action
-    summary: Teach a Pokémon a recorded Move it can learn, spending 2 Tutor Points.
+    target: A Pokémon with 2 Tutor Points.
+    effect: >-
+      Select a Record in your Technique Archive that is of a Move that the target can learn by Level Up, TM or by Move
+      Tutor. The target learns the Move and loses 2 Tutor Points. You can target someone else’s Pokémon only once with
+      Archive Tutor; you may target your own Pokémon any number of times with Archive Tutor, but they must still abide by
+      any Move Pool Limitations (ie: no more than 3 of the user’s Move Pool can come from TMs or Tutor Moves).
     sourcePage: "134"
     prerequisites: Technique Archive, Expert Perception
     relations:
       requires:
-        - manual: Technique Archive
+        - feature: technique-archive-chronicler
         - {skill: Perception, rank: Expert}
 
   - id: targeted-profiling-chronicler
     name: Targeted Profiling
     tags: [Orders]
     activation: 2 AP – Standard Action
-    summary: Give your Pokémon Mold Breaker-like benefits and an Accuracy bonus against recorded targets.
+    target: Your Pokémon
+    effect: >-
+      On the target’s next turn, they act as if they had the Mold Breaker Ability against all Pokémon and Trainers in your
+      Profile Archive and gains a +2 bonus to Accuracy Rolls against these targets.
     sourcePage: "134"
     prerequisites: Profile Archive, Expert Perception
     relations:
       requires:
-        - manual: Profile Archive
+        - feature: profile-archive-chronicler
         - {skill: Perception, rank: Expert}
 
   - id: observation-party-chronicler
     name: Observation Party
     tags: []
     activation: Static
-    summary: Your Pokémon gain the chosen Archive Ability and a bonus to environmental Perception Checks in
-      recorded locations.
+    effect: >-
+      While they are in a Location in your Travel Archive, your Pokémon have the Ability you chose when gaining Travel
+      Archive and gain a +2 bonus to Perception Checks to notice the environment.
     sourcePage: "134"
     prerequisites: Travel Archive, Adept Perception
     relations:
       requires:
-        - manual: Travel Archive
+        - feature: travel-archive-chronicler
         - {skill: Perception, rank: Adept}
 
   - id: cinematic-analysis-chronicler
     name: Cinematic Analysis
     tags: []
     activation: Daily x3 – Free Action
-    summary: Analyze a Record for an archive-specific tactical or investigative effect.
-    sourcePage: "134"
+    effect: >-
+      You analyze a Record in one of your Archives. Cinematic Analysis’s effect depends on the Archive the Record is in.
+      Each of these effects may only be used once per Scene.
+
+      Character Study – Profile Archive: You may trigger Character Study when you or an ally makes a Charm, Command, Guile,
+      Intimidate, or Intuition Check targeting the subject of your Record. Make a Perception Check and substitute the
+      triggering Skill Check with the result.
+
+      Recreation – Technique Archive: Recreation may be triggered as your Pokémon gains Initiative. Select a Record of a
+      Move in your Technique Archive that your Pokémon can learn by Level Up, TM, or Move Tutor. Your Pokémon may perform
+      that Move as if it was on its Move List. You may select a specific Move only once per day.
+
+      Situational Awareness – Travel Archive: You may only use Situational Awareness if you analyze a Record of your current
+      Location. When used this way, you may activate it as an Interrupt. Choose an ally; that ally may take their next
+      action as Priority (Advanced).
+    sourcePage: "135"
     prerequisites: 4 Chronicler Features, Master Perception
     relations:
       requires:
         - {classFeatures: chronicler, count: 4}
         - {skill: Perception, rank: Master}
+
+grantedFeatures:
+  - id: profile-archive-chronicler
+    name: Profile Archive
+    tags: []
+    effect: >-
+      You may place Records of Pokémon and Trainers in your Profile Archive. You gain a +2 bonus to Charm, Guile, Command,
+      Intimidate, and Intuition Checks targeting Pokémon and Trainers in your Profile Archive.
+    sourcePage: "134"
+
+  - id: technique-archive-chronicler
+    name: Technique Archive
+    tags: []
+    effect: >-
+      You may place Records of Moves in your Technique Archive. You and your Pokémon gain +2 Evasion against Moves in your
+      Technique Archives.
+    sourcePage: "134"
+
+  - id: travel-archive-chronicler
+    name: Travel Archive
+    tags: []
+    effect: >-
+      You may place Records of Locations in your Travel Archive. When you gain Travel Archive, choose Keen Eye or
+      Perception. While you are in a Location in your Travel Archive, you have the Chosen Ability and gain a +2 bonus to
+      Perception Checks to notice the environment.
+    sourcePage: "134"

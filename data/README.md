@@ -33,8 +33,14 @@ trunk.yaml                  Official rules versions, oldest first
 - **`moveList`** gives the Moves a Feature teaches, by Rank. Write `{move: Counter, choice: Limber}` for a Move that needs a given Class choice.
 - **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page.
 - **`choice`** (Class) is the option picked with the Class, such as a Martial Artist Ability. The `tags` of the option apply to every Feature of the Class.
-  Add `count` when the book asks for several, and `skillRank` when the options are Skills that need a minimum Rank.
+  Add `count` when the book asks for several, and `skillRank` when the options are Skills that need a minimum Rank. `plural` is only needed when the label doesn't just take an s.
+  Add `countByFeatures: {2: 2, 4: 3}` when more options open with the Features of the Class: two from 2 Features, three from 4.
+  An option can also list `skills` (the Type-Linked Skills), or `matches`: what it corresponds to in another Class, such as Attack for Cool.
+- **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
+  A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
+- **`cost`, `ingredients`, `condition`** are the printed lines of those names.
+- **`capabilityBonuses`** (`{overland: 2}`), **`swimAtOverland`** and **`capabilitySkillSubstitute`** change the Trainer's Capabilities, on any Edge or Feature.
 - **`picks`** lists what a Feature lets the player choose: see below.
 - **`details`** holds long rules printed apart from the effect, as a list of `title`, `text` and `items`. `specialRules` is the text printed after “Special:”.
 - **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.
@@ -63,14 +69,16 @@ relations:
 | Condition | Meaning |
 |---|---|
 | `feature: id` | Owns the Feature. Add `rank: 2` for a minimum Rank. For a Class, use its Class Feature |
-| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: chosenType` for Type Ace |
+| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: specialization` for the one chosen with the Class |
 | `skill: Focus`, `rank: Expert` | Has the Skill at that Rank. Use a list for alternatives, `any` for every Skill, and `count: 2` to need several |
 | `level: 20` | Trainer Level |
 | `classFeatures: class-id`, `count: 4` | Owns that many Features of the Class |
 | `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant |
-| `chosenSkill: mentor` | One of the Skills chosen with the Class. Add `is: Charm` for a given Skill, or `rank: Expert` for a minimum Rank |
+| `chosenOption: mentor` | One of the options chosen with the Class. Add `is: Charm` for a given one, `count: 2` for several, or `rank: Expert` for a minimum Rank when they are Skills |
 | `stat: Speed`, `min: 20` | Has the Stat total |
-| `chosenType: Bug`, `typeLinkedSkill: Adept` | Type Ace specialization |
+| `specialization: Bug` | Specialization of the `[Branch]` Class the element belongs to |
+| `specializationSkill: Adept` | One of the `skills` of that specialization at this Rank |
+| `matchingSpecialization: style-expert` | Owns that `[Branch]` Class with the option whose `matches` is this specialization |
 | `any: [...]`, `all: [...]` | Groups conditions |
 | `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
 
@@ -87,12 +95,14 @@ picks:
     edges:                    # or features:
       - acrobat
       - {category: Skill}     # every Edge of a category, or "any"
+      - prerequisiteSkill: [General Education]   # every Edge with a prerequisite in one of these Skills, which must be met
 ```
 
 - An option can replace the normal prerequisites: `{feature: coaching-athlete, requires: [{edge: swimmer}]}`.
 - `skills` limits the Skills a picked Skill Edge can apply to.
 - `per: statMilestone` counts the Level milestones spent on Stat points (Dabbler).
 - `fallback: true` opens every Feature the Trainer qualifies for, once all the options are owned (Elite Trainer).
+- `{specialization: chosen}`, on the Class Feature of a `[Branch]` Class, opens the Features of the chosen specialization. The pick is made once per Class entry (Researcher).
 
 The accepted fields are listed in `FIELDS` in [`scripts/build-catalog.js`](../scripts/build-catalog.js).
 

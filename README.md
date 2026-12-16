@@ -8,7 +8,7 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 
 - Trainer identity, level and progression, combat Stats, Hit Points, derived values and skill ranks.
 - Class and Class Feature trees, General Features, Edges, prerequisites and validation.
-- Type Ace specializations with separate acquisition state.
+- [Branch] Classes (Stat Ace, Style Expert, Type Ace, Researcher) taken once per specialization, each with its own Features.
 - Feature-granted Stat bonuses and saved choices where applicable.
 - Create and edit equipment in a separate editor, with a description, socket category and selectable Combat Stat increases.
 - Browse equipment cards grouped by the currently visible sockets, then drag a card onto its matching socket. Empty sockets show a drop hint; equipped cards can be removed with the red × button. Assigned bonuses apply to the Trainer's Stats.
@@ -119,7 +119,8 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── skill-creation-engine.js     # Level 1 Background Skills
 ├── equipment-engine.js          # Custom equipment normalization and Stat bonuses
 ├── capability-engine.js         # Trainer Capabilities from Skill Ranks and Edges
-├── feature-engine.js            # Feature Ranks and granted Features
+├── specialization-engine.js     # Class choices and [Branch] Classes
+├── feature-engine.js            # Feature Ranks, granted Features and picks
 ├── index.html
 └── styles.css
 ```

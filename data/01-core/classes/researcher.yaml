@@ -4,7 +4,30 @@ id: researcher
 name: Researcher
 group: Professional
 tags: [Class, Branch]
-description: Specialized study through selectable Fields of Study.
+roles: [Crafting, Passive Pokémon Support, Travel and Investigation, Trainer Combat]
+description: >-
+  Researchers study various academic fields and apply them to Pokémon: General Knowledge, Apothecary, Botany, Chemistry,
+  Climatology, Crystal Artifice, Occultism, Paleontology, and Pokémon Caretaking.
+introduction: >-
+  The world is a vast place with many complex subjects. It’s simply not possible for someone to know everything about
+  everything, but delving deep into a handful of topics can reap many benefits. While most trainers aim to be the best,
+  Researchers aim to know the most. Researchers become experts on the subjects that interest them. They learn how to apply
+  this information to conflicts off and on the battlefield alike.
+
+  The Researcher Class is perhaps one of the most difficult and subtle classes to play, but extremely versatile in its
+  scope; knowledge is power, after all. Researchers all must choose carefully how to proceed with their Features, as their
+  choice of specialization will make a large impact on how they are able to apply their skills.
+
+  Researcher is all about having the knowledge to make the most of any situation or challenge.
+
+  When you choose to take the Researcher Class, you will advance in Fields of Study that represent more narrow topics of
+  research. Two characters with the Researcher Class can play very differently as a result!
+
+  Cast’s Note: Making a character heavy in Technology Education but don’t want to focus on Chemistry as a Field of Study?
+  The Do Porygon Dream of Mareep? supplement book has three extra Fields of Study based on Technology Education, focusing on
+  Poké Ball modification and customization, robotics, and cybernetics. Obviously, not all of these will be appropriate for
+  every campaign, which is why they’re in a supplement book, but most modern settings can handle a bit of advanced Poké Ball
+  tech and use that Field of Study.
 skills:
   - General Education
   - Medicine Education
@@ -13,10 +36,24 @@ skills:
   - Technology Education
   - Survival
 skillsLabel: Education Skills, Survival
+choice:
+  label: Field of Study
+  plural: Fields of Study
+  count: 2
+  options:
+    - name: General Research Field
+    - name: Apothecary Research Field
+    - name: Artificer Research Field
+    - name: Botany Research Field
+    - name: Chemistry Research Field
+    - name: Climatology Research Field
+    - name: Occultism Research Field
+    - name: Paleontology Research Field
+    - name: Pokémon Caretaking Research Field
 featureTreeStatus: transcribed
-classDirectoryPages: 69–70
+classDirectoryPages: "129"
 classFeaturePage: "140"
-featureTreePages: 140–147
+classFeaturePages: 140-147
 prerequisites: An Education Skill at Novice Rank
 relations:
   requires:
@@ -29,20 +66,43 @@ features:
     name: Researcher
     tags: [Class, Branch]
     activation: Static
-    summary: Choose two different Researcher Fields of Study. You may take Features from those fields and gain one
-      Feature from a chosen field for which you qualify. Researcher may be taken multiple times, choosing two
-      different fields each time.
+    effect: >-
+      Choose two Researcher Fields of Study. You may take Features from those Fields with this instance of Researcher. Gain
+      one Feature from a chosen Researcher Field for which you qualify.
+    note: >-
+      Researcher is broken up into multiple Fields of Study. You may not take Features from a Field of Study you haven’t
+      chosen with the base Researcher Feature. You may take Researcher any number of times, each time choosing two different
+      Fields of Study.
+    picks:
+      - id: field-feature
+        label: Field Feature
+        features:
+          - specialization: chosen   # any Feature of the two Fields of this Class entry
     sourcePage: "140"
 
   - id: researcher-breadth-of-knowledge
     name: Breadth of Knowledge
     tags: []
     activation: Static
-    summary: Gain three qualifying Skill Edges; they must be Education Skill Edges or Edges with an Education
-      Skill prerequisite you meet.
+    effect: >-
+      You gain three Skill Edges for which you qualify. These Edges must be used to gain a Skill Edge with an Education
+      Skill, or to gain an Edge that has an Education Skill as a Prerequisite that you meet.
+    picks:
+      - id: education
+        label: Education Edge
+        count: 3
+        skills: [General Education, Medicine Education, Occult Education, Pokémon Education, Technology Education]
+        edges:
+          - basic-skills
+          - adept-skills
+          - expert-skills
+          - master-skills
+          - skill-stunt
+          - skill-enhancement
+          - virtuoso
+          - prerequisiteSkill: [General Education, Medicine Education, Occult Education, Pokémon Education, Technology Education]
     sourcePage: "140"
-    fieldStudy: General Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: General Research Field
     prerequisites: Novice General Education
     relations:
       requires:
@@ -53,10 +113,9 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
-    summary: A Pokémon with at least 2 Tutor Points remaining loses 2 Tutor Points and gains Forewarn.
+    effect: Your Pokémon loses 2 Tutor Points and gains the Forewarn Ability.
     sourcePage: "140"
-    fieldStudy: General Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: General Research Field
     prerequisites: Expert General Education
     relations:
       requires:
@@ -67,11 +126,9 @@ features:
     tags: []
     activation: Daily x3 – Free Action
     trigger: You or your Pokémon miss with an attack, fail a Skill Check, or fail a Save Check
-    summary: After you or your Pokémon fail an attack, Skill Check, or Save Check, add half your General Education
-      Rank to the next roll of the same type made by the triggering user.
+    effect: Add half of your General Education Rank to the next roll of the same type that the triggering user makes.
     sourcePage: "140"
-    fieldStudy: General Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: General Research Field
     prerequisites: Adept General Education
     relations:
       requires:
@@ -82,10 +139,9 @@ features:
     tags: []
     activation: Daily x2 – Free Action
     trigger: You or your Pokémon make a roll
-    summary: When you or your Pokémon make a roll, roll twice and keep the best result.
+    effect: You may roll twice and keep the best result.
     sourcePage: "140"
-    fieldStudy: General Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: General Research Field
     prerequisites: Master General Education
     relations:
       requires:
@@ -95,25 +151,29 @@ features:
     name: Apothecary
     tags: []
     activation: At-Will – Extended Action
-    summary: You may use any Apothecary Recipe for which you qualify.
+    effect: You gain use any Apothecary Recipe for which you qualify.
     sourcePage: "141"
-    fieldStudy: Apothecary Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Apothecary Research Field
     prerequisites: Novice Medicine Education
     relations:
       requires:
         - {skill: Medicine Education, rank: Novice}
+      grants:
+        - {feature: restorative-science-researcher, ifQualified: true}
+        - {feature: super-cures-researcher, ifQualified: true}
+        - {feature: hyper-cures-researcher, ifQualified: true}
+        - {feature: performance-enhancers-researcher, ifQualified: true}
 
   - id: researcher-patch-cure
     name: Patch Cure
     tags: []
     activation: At-Will – Extended Action
     target: A Restorative Item
-    summary: Distill a Restorative Item into 3 Restorative Patches. Each patch has the source item’s effect and
-      can only be applied as an Extended Action.
+    effect: >-
+      You distill the target, gaining 3 Restorative Patches. Restorative Patches have the same effect as the items from
+      which they were created, but can only be applied as an Extended Action.
     sourcePage: "141"
-    fieldStudy: Apothecary Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Apothecary Research Field
     prerequisites: Apothecary, Adept Medicine Education
     relations:
       requires:
@@ -125,11 +185,10 @@ features:
     tags: []
     activation: 1 AP – Swift Action
     trigger: You apply a Restorative Item
-    summary: When you apply a Restorative Item, the target gains a Tick of Hit Points plus additional Hit Points
-      equal to your Medicine Education Rank.
+    effect: >-
+      The target gains a Tick of Hit Points, plus an additional amount of Hit Points equal to your Medicine Education Rank.
     sourcePage: "141"
-    fieldStudy: Apothecary Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Apothecary Research Field
     prerequisites: Patch Cure, Expert Medicine Education
     relations:
       requires:
@@ -140,12 +199,13 @@ features:
     name: Medicinal Blend
     tags: []
     activation: At-Will – Extended Action
-    target: Two Restoratives, or a Restorative and an X-Item
-    summary: Fuse two different Restoratives, or a Restorative and an X-Item, into one item with both properties.
-      A resulting item made using a Restorative Patch can only be used as an Extended Action.
+    ingredients: Two Restoratives, or a Restorative and an X-Item
+    effect: >-
+      You fuse the two Ingredients, creating an Item that has the properties of both. If you choose two Restoratives, they
+      cannot be Restoratives with the same effect (you could not for example, mix a Potion and a Super Potion). If a
+      Restorative Patch is used as an Ingredient, the resulting item can only be used as an Extended Action.
     sourcePage: "141"
-    fieldStudy: Apothecary Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Apothecary Research Field
     prerequisites: Apothecary, Master Medicine Education
     relations:
       requires:
@@ -156,23 +216,28 @@ features:
     name: Crystal Artificer
     tags: []
     activation: At-Will – Extended Action
-    summary: You may use any Crystal Artificer Recipe for which you qualify.
+    effect: You may use any Crystal Artificer Recipe for which you qualify.
     sourcePage: "142"
-    fieldStudy: Artificer Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Artificer Research Field
     prerequisites: Gem Lore
     relations:
       requires:
         - edge: gem-lore
+      grants:
+        - {feature: type-booster-researcher, ifQualified: true}
+        - {feature: type-brace-researcher, ifQualified: true}
+        - {feature: focus-gem-researcher, ifQualified: true}
+        - {feature: chakra-crystal-researcher, ifQualified: true}
+        - {feature: rainbow-gem-researcher, ifQualified: true}
+        - {feature: plate-crafter-researcher, ifQualified: true}
 
   - id: researcher-crystal-resonance
     name: Crystal Resonance
     tags: []
     activation: Static
-    summary: Roll an additional 3d6 when determining how many Shards you find when Dowsing.
+    effect: You roll an additional 3d6 when determining how many Shards you find when Dowsing.
     sourcePage: "142"
-    fieldStudy: Artificer Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Artificer Research Field
     prerequisites: Crystal Artificer, Skill Stunt (Dowsing)
     relations:
       requires:
@@ -183,11 +248,12 @@ features:
     name: Rainbow Light
     tags: []
     activation: 2 AP – Standard Action
-    summary: While you are wearing a Rainbow Gem, create a Rainbow lasting one full round; while it persists, all
-      Allies’ Effect Range is increased by 3.
+    condition: You are wearing a Rainbow Gem
+    effect: >-
+      You create a Rainbow lasting one full round. While this Rainbow persists, the Effect Range of all Allies is increased
+      by +3.
     sourcePage: "142"
-    fieldStudy: Artificer Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Artificer Research Field
     prerequisites: Crystal Artificer, Expert Occult Education
     relations:
       requires:
@@ -198,11 +264,13 @@ features:
     name: Fistful of Force
     tags: []
     activation: Scene – Standard Action
-    summary: With a Shard in your Main Hand or Off-Hand, destroy it to use Judgment. Its Type must be associated
-      with that Shard. You may add triple your Occult Education Rank instead of Special Attack.
+    condition: You must have a Shard in your Main Hand or Off-Hand to use Fistful of Force.
+    effect: >-
+      You may destroy the Shard to use the Move Judgment. Judgment’s Type must be one of the Types associated with the used
+      Shard. Instead of adding your Special Attack when using this attack, you may choose to add your Occult Education Rank
+      tripled.
     sourcePage: "142"
-    fieldStudy: Artificer Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Artificer Research Field
     prerequisites: Crystal Artificer, Master Occult Education
     relations:
       requires:
@@ -213,35 +281,42 @@ features:
     name: Seed Bag
     tags: [Ranked 2]
     activation: X Daily – Extended Action
-    target: A willing Pokémon
-    summary: "Rank 1: target a willing Grass-Type Pokémon knowing Sleep Powder, Stun Spore, or Poison Powder; add
-      that Move to your Move List for the rest of the day. You cannot have multiple instances of the same Move
-      this way. Usable twice per day per Rank. Rank 2 also allows Cotton Spore, Leech Seed, Spore, or Worry
-      Seed."
+    target: A Willing Pokémon
+    effect: >-
+      Rank 1 Effect: You become adept at harvesting Seeds and Spores from Pokémon. You may target a willing Grass-Type
+      Pokémon that knows Sleep Powder, Stun Spore, or Poison Powder. Add this move to your Move list for the remainder of
+      the day. You may not use Seed Bag to have multiple instances of the same move in your Move list. Seed Bag may be used
+      twice per day per Rank.
+
+      Rank 2 Effect: You may also harvest Cotton Spore, Leech Seed, Spore, or Worry Seed.
     sourcePage: "143"
-    fieldStudy: Botany Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
-    prerequisites: "Rank 1: Green Thumb, Adept General Education or Adept Survival; Rank 2: Master General
-      Education or Master Survival"
+    specialization: Botany Research Field
+    prerequisites: >-
+      Rank 1: Green Thumb, Adept General Education or Adept Survival; Rank 2: Master General Education or Master Survival
     relations:
       requiresByRank:
         1:
           - edge: green-thumb
-          - {skill: [General Education, Survival], rank: Adept}
+          - {skill: [ General Education, Survival ], rank: Adept}
         2:
-          - {skill: [General Education, Survival], rank: Master}
+          - {skill: [ General Education, Survival ], rank: Master}
 
   - id: researcher-top-tier-berries
     name: Top Tier Berries
     tags: []
     activation: Static
-    summary: "You may grow additional Berries and Herbs based on the higher of General Education or Survival:
-      Novice—Tier 2 Berries; Adept—Mental Herbs, Power Herbs, White Herbs, and Tiny Mushrooms; Expert—Revival
-      Herbs, Energy Roots, Big Mushrooms, and Tier 3 Berries; Master—increase the Soil Quality of all your
-      plants by 1."
+    effect: >-
+      You may grow additional Berries and Herbs, depending on the higher of your General Education or Survival Rank.
+
+      » Novice: You may grow Tier 2 Berries
+
+      » Adept: You may grow Mental Herbs, Power Herbs, White Herbs, and Tiny Mushrooms.
+
+      » Expert: You may grow Revival Herbs, Energy Roots, Big Mushrooms, and Tier 3 Berries
+
+      » Master: Increase the Soil Quality of all your plants by +1.
     sourcePage: "143"
-    fieldStudy: Botany Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Botany Research Field
     prerequisites: Green Thumb
     relations:
       requires:
@@ -251,12 +326,16 @@ features:
     name: Herb Lore
     tags: []
     activation: Static
-    summary: "You may create Energy Powder, Heal Powder, and Poultices: Sitrus Berry or Tiny Mushroom creates 2
-      Energy Powders; Energy Root creates 3. Lum Berry or Big Mushroom creates 2 Heal Powders; Revival Herb
-      creates 3. One Energy Powder plus one Heal Powder creates 3 Poultices."
+    effect: >-
+      You may create Energy Powder, Heal Powder, or Poultices from ingredients, as listed below.
+
+      Energy Powder: A Sitrus Berry or Tiny Mushroom creates x2 Energy Powders. An Energy Root creates x3 Energy Powders.
+
+      Heal Powder: A Lum Berry or Big Mushroom creates x2 Heal Powders. A Revival Herb creates x3 Heal Powders
+
+      Poultice: x1 Energy Powder and x1 Heal Powder create x3 Poultices.
     sourcePage: "143"
-    fieldStudy: Botany Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Botany Research Field
     prerequisites: Seed Bag Rank 1
     relations:
       requires:
@@ -266,24 +345,27 @@ features:
     name: Chemist
     tags: []
     activation: At-Will – Extended Action
-    summary: Using your Chemistry Set, craft any Chemistry Recipe for which you qualify.
+    effect: You may craft any Chemistry Recipe for which you qualify using your Chemistry Set.
     sourcePage: "144"
-    fieldStudy: Chemistry Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Chemistry Research Field
     prerequisites: Repel Crafter
     relations:
       requires:
         - edge: repel-crafter
+      grants:
+        - {feature: enhancers-researcher, ifQualified: true}
+        - {feature: pester-balls-disorient-researcher, ifQualified: true}
+        - {feature: pester-balls-pain-researcher, ifQualified: true}
+        - {feature: pester-balls-shut-down-researcher, ifQualified: true}
 
   - id: researcher-chemical-warfare
     name: Chemical Warfare
     tags: []
     activation: Scene x2 – Free Action
     trigger: You throw a Pester Ball
-    summary: When you throw a Pester Ball, it creates a Blast 2 affecting all targets in the area.
+    effect: The Pester Ball creates a Blast 2, affecting all targets in the area.
     sourcePage: "144"
-    fieldStudy: Chemistry Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Chemistry Research Field
     prerequisites: Chemist, Adept Technology Education
     relations:
       requires:
@@ -295,11 +377,11 @@ features:
     tags: []
     activation: 1 AP – Swift Action
     trigger: You hit with a Pester Ball or apply a Repel to a Pokémon
-    summary: When you hit with a Pester Ball or apply a Repel to a Pokémon, make a Technology Education Roll; each
-      affected target loses Hit Points equal to the roll. A target can be affected only once per Scene.
+    effect: >-
+      Make a Technology Education Roll. All targets affected by this Feature’s trigger lose Hit Points equal to your roll.
+      This may only affect a target once per Scene.
     sourcePage: "144"
-    fieldStudy: Chemistry Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Chemistry Research Field
     prerequisites: Chemist, Expert Technology Education
     relations:
       requires:
@@ -310,14 +392,23 @@ features:
     name: Playing God
     tags: []
     activation: At-Will – Extended Action
-    summary: "For $3500, create an artificial Egg of Castform, Grimer, Koffing, Magnemite, Porygon, Solosis,
-      Trubbish, or Voltorb; it hatches within a day at Level 5 with your chosen Nature and a chosen Basic
-      Ability. Choose upgrades equal to your Technology Education Rank: unusual coloration (+2d6 to one
-      Contest Stat’s Introduction Stage); add an Egg Move or Move Tutor Move to its Inheritance List (up to 3
-      times); or +1 to one Base Stat (counts as a Vitamin; up to 5 times)."
+    cost: "$3500"
+    effect: >-
+      Choose Castform, Grimer, Koffing, Magnemite, Porygon, Solosis, Trubbish, or Voltorb. Using your chemistry set, you
+      create an artificial Egg of the Chosen Pokémon, that hatches within a day. The resulting Pokemon is born at level 5,
+      with the Nature and Ability of your choice (Abilities chosen from its species’ Basic Abilities). Additionally, you may
+      enhance the Pokemon in several ways. Choose a number of upgrades below equal to your Technology Education Rank.
+
+      » The Pokémon is of an unusual coloration, gaining a +2d6 Bonus to the Introduction Stage of a Contest toward a single
+      Contest Stat.
+
+      » The Pokémon adds a Move from its Egg Move or Move Tutor List to its Inheritance List. This may be performed up to 3
+      times.
+
+      » Increase one of the Pokémon’s Base Stats by +1. This counts as use of a Vitamin. This may be performed up to 5
+      times.
     sourcePage: "144"
-    fieldStudy: Chemistry Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Chemistry Research Field
     prerequisites: Chemist, Expert Technology Education
     relations:
       requires:
@@ -328,10 +419,9 @@ features:
     name: Climatology
     tags: []
     activation: Static
-    summary: You gain the Overcoat Ability.
+    effect: You gain the Overcoat Ability.
     sourcePage: "145"
-    fieldStudy: Climatology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Climatology Research Field
     prerequisites: Novice Survival
     relations:
       requires:
@@ -342,12 +432,12 @@ features:
     tags: []
     activation: 1 AP – Free Action
     trigger: A Move or Ability creates a Weather Effect while non-standard Weather is already in effect
-    summary: When a Move or Ability creates a Weather Effect while non-standard Weather is already in effect, both
-      Weather Effects coexist; a later Weather Effect replaces both unless this Feature is activated again to
-      replace only one.
+    effect: >-
+      The triggering Weather Effect does not replace the already extant Weather in effect; both exist simultaneously on the
+      field. If a new Weather effect is placed on the field after the two that are out, both are replaced by the third,
+      unless you activate this Feature again to replace only one.
     sourcePage: "145"
-    fieldStudy: Climatology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Climatology Research Field
     prerequisites: Climatology
     relations:
       requires:
@@ -358,13 +448,18 @@ features:
     tags: []
     activation: Daily x3 – Free Action
     trigger: You or your Pokémon create a Weather Condition
-    summary: "When you or your Pokémon create a Weather Condition, it gains an additional effect: Hail—those
-      taking Hail Damage take -5 to Damage Rolls; Rain—non-Water and non-Grass targets are Slowed;
-      Sandstorm—those taking Sandstorm damage take -2 to Accuracy Rolls; Sun—non-Fire and non-Grass targets
-      are Suppressed."
+    effect: >-
+      The Weather is particularly intense and has additional effects.
+
+      » Hail: All Trainers and Pokémon that take Hail Damage take a -5 Penalty to all Damage Rolls.
+
+      » Rain: All Trainers and Pokémon that are not Water or Grass typed are Slowed.
+
+      » Sandstorm: All Trainers and Pokémon that take Sandstorm damage take a -2 Penalty to Accuracy Rolls.
+
+      » Sun: Trainers and Pokémon that are not Fire or Grass Typed are Suppressed.
     sourcePage: "145"
-    fieldStudy: Climatology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Climatology Research Field
     prerequisites: Climate Control, Master Survival
     relations:
       requires:
@@ -375,13 +470,13 @@ features:
     name: Weather Systems
     tags: []
     activation: At-Will – Extended Action
-    target: Your Pokémon with at least 2 Tutor Points remaining
-    summary: A Pokémon with at least 2 Tutor Points loses 2 Tutor Points and learns Hail, Rain Dance, Sandstorm,
-      or Sunny Day if it can learn the Move through Level-Up, TM, or Tutor. If the Move is in its Level-Up
-      List, no Tutor Points are spent.
+    target: Your Pokemon with at least 2 Tutor Point
+    effect: >-
+      Your Pokemon loses 2 Tutor Points, and learns your choice of Hail, Rain Dance, Sandstorm, or Sunny Day. The target
+      must be able to learn the chosen Move through Level-Up, TM, or Tutor Moves. If the target has the chosen Move in their
+      Level-Up List, Weather Systems costs no Tutor Points.
     sourcePage: "145"
-    fieldStudy: Climatology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Climatology Research Field
     prerequisites: Climatology, Expert Survival
     relations:
       requires:
@@ -392,11 +487,18 @@ features:
     name: Witch Hunter
     tags: []
     activation: Static
-    summary: You gain Psionic Sight even if you do not meet its prerequisites; if you already have it, gain
-      another Feature for which you qualify.
+    effect: >-
+      You gain the “Psionic Sight” Feature, even if you do not meet the prerequisites. If you already had the Psionic Sight
+      Feature, you instead gain another Feature for which you qualify.
+    picks:
+      - id: psionic-sight
+        label: Feature
+        waive: all
+        fallback: true
+        features:
+          - psionic-sight
     sourcePage: "145"
-    fieldStudy: Occultism Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Occultism Research Field
     prerequisites: Novice Occult Education
     relations:
       requires:
@@ -406,11 +508,17 @@ features:
     name: Psionic Analysis
     tags: []
     activation: Scene – Extended Action
-    summary: Analyze Psychic Residue to determine whether its source was Human or Pokémon, which Psychic-Type
-      Moves it knows, and—if Human—whether it has the Telepath, Telekinetic, or Warper Class Feature.
+    effect: >-
+      You are able to analyze Psychic Residue and can determine the following information about the Trainer or Pokémon that
+      left the residue:
+
+      » Whether they are a Human or a Pokémon
+
+      » Which Psychic-Type Moves they know
+
+      » If they’re Human, which of the following Class Features they have: Telepath, Telekinetic, Warper
     sourcePage: "145"
-    fieldStudy: Occultism Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Occultism Research Field
     prerequisites: Witch Hunter, Master Occult Education
     relations:
       requires:
@@ -421,11 +529,9 @@ features:
     name: Mental Resistance
     tags: []
     activation: Static
-    summary: You gain the Mindlock Capability and 10 Damage Reduction against Special Psychic-, Ghost-, and
-      Dark-Type damage.
+    effect: You gain the Mindlock Capability and 10 Damage Reduction against Special Psychic, Ghost, and Dark-Type damage.
     sourcePage: "145"
-    fieldStudy: Occultism Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Occultism Research Field
     prerequisites: Witch Hunter
     relations:
       requires:
@@ -435,12 +541,12 @@ features:
     name: Immutable Mind
     tags: []
     activation: Scene – Free Action
-    trigger: You are hit by a Psychic-, Ghost-, or Dark-Type Move
-    summary: When hit by a Psychic-, Ghost-, or Dark-Type Move, the Move fails if it is Status-Class; against a
-      Damaging Move with a roll-triggered Secondary Effect, you are immune to that Secondary Effect.
+    trigger: You’re hit by a Psychic, Ghost, or Dark-Type Move
+    effect: >-
+      If the triggering Move was a Status-Class Move, the Move fails. If the Triggering Move was a Damaging Move with a
+      Secondary Effect that triggers on a certain roll, you are immune to the secondary effect.
     sourcePage: "145"
-    fieldStudy: Occultism Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Occultism Research Field
     prerequisites: Mental Resistance, Expert Occult Education
     relations:
       requires:
@@ -452,11 +558,12 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: A Fossil you are reviving
-    summary: A Fossil you revive produces a Pokémon with 2 fewer Tutor Points and its second Basic Ability; if it
-      has only one Basic Ability, it gains one Advanced Ability chosen by the GM.
+    effect: >-
+      The resulting Pokémon is born with 2 fewer Tutor Points, and gains its second Basic Ability. If it has only has one
+      Basic Ability, it gains one of its Advanced Abilities, chosen by the GM. This Feature does not affect how the Pokémon
+      continues to gain Abilities.
     sourcePage: "146"
-    fieldStudy: Paleontology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Paleontology Research Field
     prerequisites: Paleontologist, Novice Pokémon Education
     relations:
       requires:
@@ -468,16 +575,26 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: The remains of a Fossil you revived
-    summary: "Produce a Held Item from the remains of a Fossil you revived. Its effect is based on the revived
-      Pokémon’s highest Base Stat, counting Nature but no other Base Stat modifiers; the GM decides ties. Only
-      Pokémon revived from Fossils may use it. HP—Relic Crown: +2 to Save Checks; Attack—Primal Frame: +1
-      Critical Hit Range on damaging attacks; Defense—Prehistoric Razors: a foe hitting the holder with a
-      damaging Melee Attack may lose a Tick of Hit Points as a Reaction; Special Attack—Primal Cloak: +1
-      Effect Range on damaging attacks; Special Defense—Prehistoric Aegis: 5 Damage Reduction against Ranged
-      Attacks; Speed—Relic Sash: +2 Evasion against Status Moves."
+    effect: >-
+      You also produce a Held Item from the remnants of the Fossil. The effect of this Held Item is based on the highest
+      Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base
+      Stats. If there is a tie, the GM decides which Base Stat is used. This Held Item may only be used by Pokémon revived
+      from Fossils.
+
+      HP – Relic Crown: The holder gains a +2 Bonus to all Save Checks.
+
+      Attack – Primal Frame: The holder’s damaging attacks have their Critical Hit Range extended by +1.
+
+      Defense – Prehistoric Razors: When a foe hits the holder with a damaging Melee Attack, the holder may cause them to
+      lose a Tick of Hit Points as a Reaction.
+
+      Special Attack – Primal Cloak: The holder’s damaging attacks have their Effect Range extended by +1.
+
+      Special Defense – Prehistoric Aegis: The holder gains 5 Damage Reduction against Ranged Attacks.
+
+      Speed – Relic Sash: The holder gains +2 Evasion against Status Moves.
     sourcePage: "146"
-    fieldStudy: Paleontology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Paleontology Research Field
     prerequisites: Fossil Restoration, Expert Pokémon Education
     relations:
       requires:
@@ -489,12 +606,13 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Fossil Pokémon with at least 2 Tutor Points remaining
-    summary: A Fossil Pokémon with at least 2 Tutor Points loses 2 Tutor Points and learns Ancient Power; no Tutor
-      Points are spent if Ancient Power is in its Level-Up List. As a static effect, Ancient Power’s activated
-      effect occurs on 18+, and you may choose Physical or Special Damage using the appropriate Attack Stat.
+    effect: >-
+      The target loses 2 Tutor Points and learns Ancient Power. If the target has Ancient Power in its Level-Up List,
+      Ancient Heritage costs no Tutor Points. As a static effect, whenever your Pokémon use Ancient Power, its activated
+      effect occurs on 18+ and you may always choose whether it deals Physical or Special Damage, using the appropriate
+      attack Stat.
     sourcePage: "146"
-    fieldStudy: Paleontology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Paleontology Research Field
     prerequisites: Fossil Restoration
     relations:
       requires:
@@ -505,12 +623,12 @@ features:
     tags: []
     activation: Daily x2 – Extended Action
     target: Your Fossil Pokémon with at least 2 Tutor Points remaining
-    summary: "A Fossil Pokémon with at least 2 Tutor Points loses 2 Tutor Points and learns a Move from its Egg
-      Move or Tutor Move List. It can be targeted twice: once for a Tutor Move and once for an Egg Move. Egg
-      Moves taught this way do not count against the limit of 3 TM and Tutor Moves."
+    effect: >-
+      The target loses 2 Tutor Points and learns any Move from its Egg Move or Tutor Move List. Genetic Memory may target a
+      Pokémon only twice: once with a Tutor Move and once with an Egg Move. Egg Moves tutored this way do not count against
+      the limit of 3 for TM and Tutor Moves.
     sourcePage: "146"
-    fieldStudy: Paleontology Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Paleontology Research Field
     prerequisites: Ancient Heritage, Expert Pokémon Education
     relations:
       requires:
@@ -521,12 +639,12 @@ features:
     name: Pusher
     tags: []
     activation: Static
-    summary: "Your Pokémon automatically gain these qualifying Poké Edges without spending Tutor Points: Basic
-      Ranged Attacks, Aura Pulse, Enticing Bait, Extended Invisibility, Far Reading, Precise Threadings,
-      Seismometer, TK Mastery, and Trail Sniffer."
+    effect: >-
+      Your Pokémon gain the Basic Ranged Attacks, Aura Pulse, Enticing Bait, Extended Invisibility, Far Reading, Precise
+      Threadings, Seismometer, TK Mastery, and Trail Sniffer Poke Edges automatically if they qualify for them, without
+      having to invest any Tutor Points.
     sourcePage: "147"
-    fieldStudy: Pokémon Caretaking Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Pokémon Caretaking Research Field
     prerequisites: Novice Pokémon Education
     relations:
       requires:
@@ -536,12 +654,12 @@ features:
     name: This One’s Special, I Know It
     tags: []
     activation: Special – Free Action
-    target: A hatching egg
-    summary: A hatching egg produces a Pokémon with special qualities determined by the GM. Usable once per
-      Pokémon Education Rank above Untrained.
+    target: A hatching egg.
+    effect: >-
+      The Pokémon is born with special qualities, determined by the GM. This Feature may be activated one time per Pokémon
+      Education Rank above Untrained.
     sourcePage: "147"
-    fieldStudy: Pokémon Caretaking Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Pokémon Caretaking Research Field
     prerequisites: Pusher
     relations:
       requires:
@@ -552,12 +670,12 @@ features:
     tags: []
     activation: At-Will – Free Action
     trigger: You Train your Pokémon
-    summary: When you Train your Pokémon, choose one Skill for each Pokémon trained; that Skill is Pushed until an
-      Extended Rest. A Pokémon rolls +1d6 with a Pushed Skill, unless that would exceed 6d6; if so, it instead
-      gains a +3 Bonus. A Pokémon may have only one Pushed Skill at a time.
+    effect: >-
+      For each of your Pokémon that has been Trained during this time, choose a Skill; that Skill becomes Pushed until an
+      Extended Rest is taken. Pokémon rolls +1d6 with Pushed Skills, unless that would cause you to roll more than 6d6; if
+      so, that Pokémon rolls with a +3 Bonus instead. A Pokémon may have only one Pushed Skill at a time.
     sourcePage: "147"
-    fieldStudy: Pokémon Caretaking Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Pokémon Caretaking Research Field
     prerequisites: Pusher
     relations:
       requires:
@@ -568,14 +686,192 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: A Pokémon with 2 Tutor Points
-    summary: "A Pokémon with 2 Tutor Points loses 2 Tutor Points and gains one of: +1 to all Base Stats, +2 to two
-      different Base Stats, or +3 to one Base Stat. It then redistributes its Stat Points. A Pokémon may be
-      targeted only once."
+    effect: >-
+      The target loses 2 Tutor Points, and gains one of the following: +1 to all Base Stats, +2 to two different Base Stats,
+      or +3 to a single Base Stat. The target then redistributes their Stat Points. A Pokémon may be targeted by
+      Re-Balancing only once.
     sourcePage: "147"
-    fieldStudy: Pokémon Caretaking Research Field
-    fieldSelectionRule: Choose this Researcher Field of Study with the base Researcher Feature (Core p. 140).
+    specialization: Pokémon Caretaking Research Field
     prerequisites: Pusher, Master Pokémon Education
     relations:
       requires:
         - feature: researcher-pusher
         - {skill: Pokémon Education, rank: Master}
+
+grantedFeatures:
+  - id: restorative-science-researcher
+    name: Restorative Science
+    category: Recipe
+    tags: []
+    cost: "$100"
+    effect: You create an Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, or Potion.
+    sourcePage: "141"
+    prerequisites: Apothecary
+    relations:
+      requires:
+        - feature: researcher-apothecary
+
+  - id: super-cures-researcher
+    name: Super Cures
+    category: Recipe
+    tags: []
+    cost: "$200"
+    effect: You can create Revives and Super Potions.
+    sourcePage: "141"
+    prerequisites: Patch Cure
+    relations:
+      requires:
+        - feature: researcher-patch-cure
+
+  - id: hyper-cures-researcher
+    name: Hyper Cures
+    category: Recipe
+    tags: []
+    effect: You can create Full Heals for $300, Hyper Potions for $400, and Full Restores for $700.
+    sourcePage: "141"
+    prerequisites: Medical Techniques
+    relations:
+      requires:
+        - feature: researcher-medical-techniques
+
+  - id: performance-enhancers-researcher
+    name: Performance Enhancers
+    category: Recipe
+    tags: []
+    cost: "$4900"
+    effect: >-
+      You create a PP Up or Heart Booster. If you have a Heart Scale, you may destroy the Heart Scale to create a Heart
+      Booster without paying the monetary cost.
+    sourcePage: "141"
+    prerequisites: Medicinal Blend
+    relations:
+      requires:
+        - feature: researcher-medicinal-blend
+
+  - id: type-booster-researcher
+    name: Type Booster
+    category: Recipe
+    tags: []
+    ingredients: x4 Shards of the same Color
+    effect: >-
+      You create a Type Booster. The Type chosen must be one of the Types associated with the color of the shards used.
+    sourcePage: "142"
+    prerequisites: Crystal Artificer
+    relations:
+      requires:
+        - feature: researcher-crystal-artificer
+
+  - id: type-brace-researcher
+    name: Type Brace
+    category: Recipe
+    tags: []
+    ingredients: x4 Shards of the same Color
+    effect: You create a Type Brace. The Type chosen must be one of the Types associated with the color of the shards used.
+    sourcePage: "142"
+    prerequisites: Crystal Artificer
+    relations:
+      requires:
+        - feature: researcher-crystal-artificer
+
+  - id: focus-gem-researcher
+    name: Focus Gem
+    category: Recipe
+    tags: []
+    ingredients: Any Six Shards.
+    effect: >-
+      You create a Focus that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or
+      Off-Hand Item.
+    sourcePage: "142"
+    prerequisites: Crystal Resonance
+    relations:
+      requires:
+        - feature: researcher-crystal-resonance
+
+  - id: chakra-crystal-researcher
+    name: Chakra Crystal
+    category: Recipe
+    tags: []
+    ingredients: Any Six Shards
+    effect: You create a Stat Booster.
+    sourcePage: "142"
+    prerequisites: Crystal Resonance
+    relations:
+      requires:
+        - feature: researcher-crystal-resonance
+
+  - id: rainbow-gem-researcher
+    name: Rainbow Gem
+    category: Recipe
+    tags: []
+    ingredients: Two Shards of each Color.
+    effect: >-
+      You create a Rainbow Gem that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or
+      Off-Hand Item. This item has the same effect as a Focus, except that as an Extended Action, any Trainer with Expert
+      Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to.
+    sourcePage: "142"
+    prerequisites: Rainbow Light, Expert Occult Education
+    relations:
+      requires:
+        - feature: researcher-rainbow-light
+        - {skill: Occult Education, rank: Expert}
+
+  - id: plate-crafter-researcher
+    name: Plate Crafter
+    category: Recipe
+    tags: []
+    ingredients: A Type Booster and a Type Brace of the same Type.
+    effect: You create a Type Plate matching the Type Booster and Brace used.
+    sourcePage: "142"
+    prerequisites: Rainbow Light, Expert Occult Education
+    relations:
+      requires:
+        - feature: researcher-rainbow-light
+        - {skill: Occult Education, rank: Expert}
+
+  - id: enhancers-researcher
+    name: Enhancers
+    category: Recipe
+    tags: []
+    cost: "$100"
+    effect: You can create any X-Item, Dire Hit, or Guard Spec.
+    sourcePage: "144"
+    prerequisites: Chemist
+    relations:
+      requires:
+        - feature: researcher-chemist
+
+  - id: pester-balls-disorient-researcher
+    name: "Pester Balls: Disorient"
+    category: Recipe
+    tags: []
+    cost: "$50"
+    effect: You create Pester Balls that can inflict Rage or Confusion.
+    sourcePage: "144"
+    prerequisites: Chemist
+    relations:
+      requires:
+        - feature: researcher-chemist
+
+  - id: pester-balls-pain-researcher
+    name: "Pester Balls: Pain"
+    category: Recipe
+    tags: []
+    cost: "$50"
+    effect: You create Pester Balls that can inflict Burn or Poison.
+    sourcePage: "144"
+    prerequisites: Chemical Warfare
+    relations:
+      requires:
+        - feature: researcher-chemical-warfare
+
+  - id: pester-balls-shut-down-researcher
+    name: "Pester Balls: Shut Down"
+    category: Recipe
+    tags: []
+    cost: "$50"
+    effect: You create Pester Balls that can inflict Paralysis or Sleep.
+    sourcePage: "144"
+    prerequisites: Caustic Chemistry
+    relations:
+      requires:
+        - feature: researcher-caustic-chemistry

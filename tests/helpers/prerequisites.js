@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..', '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = read('app.js');
 const window = {};
-for (const file of ['catalog.js', 'prerequisite-engine.js', 'feature-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 function slice(from, to) {
@@ -18,20 +18,25 @@ function slice(from, to) {
   assert.ok(start >= 0 && end > start, `app.js functions ${from} to ${to} are present`);
   return app.slice(start, end);
 }
-const source = `${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'typeAceEntryFor').replace(/let selectedClassIndex[\s\S]*$/, '')}
-({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount, pickSources, pickChoices, pickIssues, setPick, prunePicks, normalizeGrantedPicks, acquisitionContext })`;
+const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
+const source = `${line('acquiredIndex')}\n${line('isOrphan')}\n${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'compactClassTreeGraph')}
+${slice('normalizeSpecializations', 'normalizeClassChoices')}
+({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount, pickSources, pickChoices, pickIssues, setPick, prunePicks, normalizeGrantedPicks, acquisitionContext,
+   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, featuresOfClass })`;
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 
 // Ranks and names are the ones shown in the app; features are catalogue ids.
-function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {} } = {}) {
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy } = {}) {
   const state = {
     level, statMilestones: milestones, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
     features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
     edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
   };
+  if (legacy) state.classSpecializations = legacy;
   const api = vm.runInNewContext(source, {
+    confirm,
     window, state, SKILLS: SKILLS.map(name => [name]),
     rank: name => RANKS.indexOf(skills[name] || 'Untrained') + 1,
     RANK_SKILL_EDGES: ['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'],
@@ -50,7 +55,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     ...api, state,
     check: (id, context) => api.prereqStatus(item(id), context),
     owns: id => api.ownedFeatureIds().has(id),
-    classFeatureCount: id => api.classFeatureCount(id),
+    classFeatureCount: (id, scope) => api.classFeatureCount(id, scope),
     tree: id => api.classFeatureGraph(item(id))
   };
 }

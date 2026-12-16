@@ -4,22 +4,45 @@ id: stat-ace
 name: Stat Ace
 group: Specialist Team
 tags: [Class, Branch]
-description: Specializes in Pokémon with a chosen Combat Stat.
+roles: [Passive Pokémon Support, Active Pokémon Support]
+description: "A specialist in one of the five Combat Stats: Attack, Defense, Special Attack, Special Defense, and Speed."
+introduction: >-
+  Stat Aces hold loyalties only to ability. They find Pokémon who are the fastest, or the strongest, or the smartest and
+  then, the Stat Ace further improves those abilities. No other Trainer can make a Slowbro act with the Speed of a Ninjask.
+  This focus makes them extremely effective in their element, but might also come with the risk of opening themselves up to
+  weaknesses a more well rounded trainer wouldn’t have as much issue with. However, it doesn’t take many blows from an
+  Attack or Special Attack Ace to knock out a foe, not many can wear down a Defense or Special Defense Ace, and it’s hard to
+  get a leg up on a Speed Ace.
+
+  Stat Ace, as a Class, allows you to customize Pokémon in ways you typically wouldn’t be able to. By allowing you to bypass
+  Base Stat Relations for a stat, you can raise Pokémon in rather interesting ways, such as having a Gengar focused on
+  physical attacks and taking advantage of its awesome physical movepool. It also allows you to further improve Pokémon who
+  are already specialized in a given stat with innate Combat Stage bonuses, extra Abilities and bonus stats.
 skills: [Command, Focus]
 skillsLabel: Command, Focus
+choice:
+  label: Stat
+  options:
+    - name: Attack
+    - name: Defense
+    - name: Special Attack
+    - name: Special Defense
+    - name: Speed
 featureTreeStatus: transcribed
 classDirectoryPages: "69"
 classFeaturePage: "112"
 classFeaturePages: 112-113
-prerequisites: Ace Trainer or Style Expert, 1 Pokémon with the chosen stat of 15 or more, Novice Command or
-  Focus; OR 3 Pokémon with the chosen stat at 20 or higher, Novice Command or Focus
+prerequisites: Ace Trainer or Style Expert, 1 Pokémon with the chosen stat of 15 or more, Novice Command or Focus; OR 3
+  Pokémon with the chosen stat at 20 or higher, Novice Command or Focus
 relations:
   requires:
     - any:
         - all:
             - any:
                 - feature: ace-trainer-ace-trainer
-                - feature: style-expert-style-expert
+                # "If using Style Expert to qualify for Stat Ace, your Chosen Stat must be the Stat that correlates to your
+                # Chosen Contest Stat" (p. 112).
+                - matchingSpecialization: style-expert
             - manual: 1 Pokémon with the chosen stat of 15 or more
             - {skill: [Command, Focus], rank: Novice}
         - all:
@@ -30,19 +53,27 @@ features:
     name: Stat Ace
     tags: [Class, Branch]
     activation: Static
-    summary: Choose Attack, Defense, Special Attack, Special Defense, or Speed. Your Pokémon gain +1 to the chosen
-      Base Stat, plus +1 for every 10 Pokémon Levels. They may ignore Base Stat Relations when adding to that
-      chosen Stat. If qualifying through Style Expert, the chosen Stat must correspond to the chosen Contest
-      Stat. This Class Feature may be taken multiple times, choosing a different Stat each time.
+    effect: >-
+      Your Pokémon have their Chosen Base Stat increased by +1, and by +1 more for every 10 Levels they have (for example, a
+      Level 20 Pokémon would have your Chosen Stat’s base value increased by +3). Additionally, your Pokémon may ignore Base
+      Relations, as long as they are adding to the Stat chosen for Stat Ace, and you do not need to “correct” Stats due to
+      this inflated Stat Value.
+    note: >-
+      When you take Stat Ace, choose Attack, Defense, Special Attack, Special Defense, or Speed. This becomes your Pokémon’s
+      Chosen Stat. You may take Stat Ace multiple times, choosing different Stats each time. If using Style Expert to
+      qualify for Stat Ace, your Chosen Stat must be the Stat that correlates to your Chosen Contest Stat. Beauty is Special
+      Attack, Cool is Attack, Cute is Speed, Smart is Special Defense, and Tough is Defense.
     sourcePage: "112"
 
   - id: stat-ace-stat-link
     name: Stat Link
     tags: [Branch]
     activation: 1 AP – Free Action
-    trigger: At the end of your Pokémon’s turn, their Chosen Stat is at its default number of Combat Stages or less.
-    summary: At the end of the Pokémon’s turn, if its Chosen Stat is at or below its default Combat Stage, it
-      gains +1 Combat Stage in that Stat.
+    trigger: >-
+      At the end of your Pokémon’s turn, their Chosen Stat is at its default number of Combat Stages or less.
+    effect: >-
+      The triggering Pokémon has gains +1 Combat Stage in your Chosen Stat. (Note: The “Default” number of Combat Stages is
+      usually 0)
     sourcePage: "112"
     prerequisites: Stat Ace
     relations:
@@ -54,9 +85,19 @@ features:
     tags: [Branch]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 1 Tutor Point
-    summary: "Your Pokémon with at least 1 Tutor Point loses 1 Tutor Point and learns one of two Moves associated
-      with your Chosen Stat: Attack—Swords Dance or Rage; Defense—Iron Defense or Reflect; Special
-      Attack—Nasty Plot or Hidden Power; Special Defense—Amnesia or Light Screen; Speed—Agility or After You."
+    effect: >-
+      Your Pokémon loses 1 Tutor Point, and learns a Move based on your Chosen Stat, even if your Pokémon cannot normally
+      learn this Move:
+
+      » Attack: Swords Dance or Rage
+
+      » Defense: Iron Defense or Reflect
+
+      » Special Attack: Nasty Plot or Hidden Power
+
+      » Special Defense: Amnesia or Light Screen
+
+      » Speed: Agility or After You
     sourcePage: "112"
     prerequisites: Stat Ace
     relations:
@@ -67,11 +108,23 @@ features:
     name: Stat Maneuver
     tags: [Branch]
     activation: Scene – Free Action
-    summary: "Its effect depends on your Chosen Stat: Attack lets a Physical Melee 1-Target Move use Melee, Pass
-      or Melee, 3-Targets range; Defense treats an incoming Physical Attack as if Defense Combat Stages were
-      +6; Special Attack changes a Special area Move’s range to Burst 1, Cone 2, Close Blast 2, or Line 4;
-      Special Defense treats an incoming Special Attack as if Special Defense Combat Stages were +6; Speed
-      lets a Move be used as Priority or a Priority Move as Priority (Advanced)."
+    effect: >-
+      Stat Maneuver’s Effect depends on your Chosen Stat:
+
+      Attack Effect: You may activate this Feature to cause one of your Pokémon to use a Physical “Melee, 1-Target” Move as
+      if its range was “Melee, Pass” or “Melee, 3-Targets” instead.
+
+      Defense Effect: You may activate this feature whenever your Pokémon is hit by a Physical Attack to receive the blow as
+      if your Pokémon’s Defense Combat Stages were at +6 instead of their current value.
+
+      Special Attack Effect: You may activate this Feature to allow your Pokémon to use a Special Burst, Cone, Close Blast,
+      Ranged Blast, or Line of any size as a Burst 1, Cone 2, Close Blast 2, or Line 4 instead.
+
+      Special Defense Effect: You may activate this feature whenever your Pokémon is hit by a Special Attack to receive the
+      blow as if your Pokémon’s Special Defense Combat Stages were at +6 instead of their current value.
+
+      Speed Effect: You may activate this Feature at any time to cause your Pokémon to use a Move as Priority or a Priority
+      Move as Priority (Advanced).
     sourcePage: "112"
     prerequisites: Stat Ace, Adept Command or Focus
     relations:
@@ -83,12 +136,22 @@ features:
     name: Stat Mastery
     tags: [Branch]
     activation: Static
-    summary: "Its effect depends on your Chosen Stat: Attack—successful Push, Disarm, or Dirty Trick Maneuvers
-      make the target lose a Tick of Hit Points; Defense—if your Pokémon does not Shift during its turn, it
-      gains +5 Damage Reduction for one full round; Special Attack—increases the range of Special non-Melee
-      Moves by 2, without increasing area size; Special Defense—reduces Hit Point loss from Status
-      Afflictions, Weather, or other effects by 5, to a minimum of 1; Speed—Disengage Maneuvers become Swift
-      Actions."
+    effect: >-
+      Stat Mastery’s Effect depends on your Chosen Stat:
+
+      Attack Effect: When your Pokémon successfully uses a Push, Disarm, or Dirty Trick Combat Maneuver, the target of the
+      Maneuver loses a Tick of Hit Points.
+
+      Defense Effect: Whenever your Pokémon do not spend their Shift Action to Shift during a turn, they gain +5 Damage
+      Reduction for one full round.
+
+      Special Attack Effect: The Range of your Pokémon’s Special Non-Melee Moves is increased by +2. This does not affect
+      the size of Area-Of-Effect moves (But does affect the range at which you can place Ranged Blasts).
+
+      Special Defense Effect: Whenever your Pokémon would lose a Tick of Hit Points from Status Afflictions, Weather, or
+      other effects, they lose 5 fewer Hit Points, to a minimum of 1.
+
+      Speed Effect: Your Pokémon may take Disengage Maneuvers as Swift Actions.
     sourcePage: "113"
     prerequisites: Stat Maneuver
     relations:
@@ -100,11 +163,23 @@ features:
     tags: [Branch, Orders, Stratagem]
     activation: 2 AP – Standard Action
     target: Your Pokémon
-    summary: "While Bound to your Pokémon, grants a bonus based on the Chosen Stat and its positive Combat Stages:
-      Attack increases Critical Hit Range of damaging Melee Attacks (maximum +3); Defense improves Save Checks
-      against Paralysis, Sleep, and Freeze (maximum +6); Special Attack increases Effect Range of damaging
-      Ranged Attacks (maximum +3); Special Defense improves Save Checks against Confusion, Rage, and
-      Infatuation (maximum +6); Speed increases Movement Capabilities (maximum +3)."
+    effect: >-
+      While this Feature is Bound, the target has the following bonuses based on your Chosen Stat:
+
+      Attack Effect: The target’s damaging Melee Attacks have their Critical Hit Range increased by 1 for each positive
+      Combat Stage they have in Attack, up to a maximum of +3.
+
+      Defense Effect: The target gains a +2 bonus to Save Checks against Paralysis, Sleep, and Freeze for each positive
+      Combat Stage they have in Defense, up to a maximum of +6.
+
+      Special Attack Effect: The target’s damaging Ranged Attacks have their Effect Range increased by 1 for each positive
+      Combat Stage they have in Special Attack, up to a maximum of +3.
+
+      Special Defense Effect: The target gains a +2 bonus to Save Checks against Confusion, Rage, and Infatuation for each
+      positive Combat Stage they have in Special Defense, up to a maximum of +6.
+
+      Speed Effect: The target’s Movement Capabilities are increased by 1 for each positive Combat Stage they have in Speed,
+      up to a maximum of +3.
     sourcePage: "113"
     prerequisites: Stat Link, Stat Training, Master Focus or Command
     relations:
@@ -118,11 +193,20 @@ features:
     tags: [Branch]
     activation: 1 AP – Swift Action, Priority (Limited)
     target: Your Pokémon
-    summary: "Your Pokémon gains an Ability associated with the Chosen Stat for the remainder of the Scene, even
-      if switched out. Only one Ability from this Feature may affect a Pokémon at a time; using it again
-      replaces the previous one. Attack: Sheer Force or Defiant; Defense: Filter or Battle Armor; Special
-      Attack: Tinted Lens or Competitive; Special Defense: Multiscale or Tolerance; Speed: Speed Boost or
-      Vanguard."
+    effect: >-
+      Your Pokémon gains an Ability, based on your Chosen Stat, for the remainder of the Scene. Switching does not end this
+      effect. Stat Embodiment may only grant one Ability to a Pokémon at a time. If it is used a second time on the same
+      target, it replaces the first granted Ability.
+
+      » Attack Aces give Sheer Force or Defiant
+
+      » Defense Aces give Filter or Battle Armor
+
+      » Special Attack Aces give Tinted Lens or Competitive
+
+      » Special Defense Aces give Multiscale or Tolerance
+
+      » Speed Aces give Speed Boost or Vanguard
     sourcePage: "113"
     prerequisites: 4 Stat Ace Features, Expert Command or Focus
     relations:

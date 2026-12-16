@@ -77,7 +77,7 @@ test('Scholar grants +1 to the Core p. 56 Skills', () => {
 });
 
 test('declared Capability data uses known keys', () => {
-  for (const item of [...catalog.edges, ...catalog.features]) {
+  for (const item of [...catalog.edges, ...catalog.features, ...catalog.grantedFeatures]) {
     for (const key of Object.keys(item.capabilityBonuses || {})) assert.ok(engine.CAPABILITIES.includes(key), `${item.name}: ${key}`);
   }
 });
@@ -90,9 +90,12 @@ test('the sheet passes effective ranks and acquired Edges, and refreshes the Ski
     window,
     state: { edges: [{ name: 'power boost' }, { name: 'Power Boost' }, { name: 'Custom Edge' }] },
     effectRanks: () => lisa,
-    catalogFor: type => catalog[type]
+    catalogFor: type => catalog[type],
+    ownedFeatureIds: () => new Set(['plains-runner-survivalist']),
+    listFeature: id => catalog.grantedFeatures.find(item => item.id === id)
   };
   vm.runInNewContext(`${source};result=trainerCapabilities();`, context);
   assert.equal(context.result.power, 7, 'a duplicated Edge applies once');
+  assert.equal(context.result.overland, window.PTUCapabilityEngine.calculate(lisa).overland + 2, 'owned Features count too');
   assert.match(app, /function refreshPrerequisiteViews\(\)\{[^}]*renderSkills\(\)/);
 });

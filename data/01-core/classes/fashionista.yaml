@@ -4,29 +4,71 @@ id: fashionista
 name: Fashionista
 group: Professional
 tags: [Class]
-description: Creates and optimizes equipment and Held Items.
+roles: [Crafting, Passive Pokémon Support, Active Pokémon Support]
+description: >-
+  A crafting Class that makes Held Items for all sorts of different occasions and can teach their Pokémon to make better use
+  of Held Items.
+introduction: >-
+  Clothes don’t make the man, but they can make the man look great. They’re also unexpectedly influential when it comes to
+  raising and battling Pokémon. Held Items can easily turn the tide of battle, and a Fashionista is an expert at not only
+  crafting Held Items and outfitting their Pokémon with just the right items for the job but giving them and their allies
+  makeovers to fill in where fashion items are lacking.
+
+  A Fashionista’s Pokémon shows off stylish Held Items with pizzazz and panache that average Pokémon only wish they had.
+  They’ll quickly rotate through a wardrobe of accessories suitable for any situation, waft helpful fragrances across the
+  battlefield with their incense, and more.
+
+  Aside from the Incense Items they create and their weather safeguards, a Fashionista is able to fluff their Held Items in
+  pretty versatile ways. You could be a hat maker, someone who specializes in scarves and shawls, or you could stick to
+  creating little suits and jackets for your Pokémon. Like Chef, Fashionista is a good Class to allow a player’s creativity
+  and description shine.
 skills: [Charm, Command, Guile, Intimidate, Intuition]
 skillsLabel: Charm, Command, Guile, Intimidate, Intuition
+choice:
+  label: Fashionista Skill
+  count: 2
+  skillRank: Novice
+  options:
+    - name: Charm
+    - name: Command
+    - name: Guile
+    - name: Intimidate
+    - name: Intuition
 featureTreeStatus: transcribed
-classDirectoryPages: 69–70
+classDirectoryPages: "129"
 classFeaturePage: "137"
+classFeaturePages: 137-138
 prerequisites: Two of Charm, Command, Guile, Intimidate, or Intuition at Novice
 relations:
   requires:
     - {skill: [Charm, Command, Guile, Intimidate, Intuition], count: 2, rank: Novice}
+  grants:
+    - {feature: contest-trends-fashionista, ifQualified: true}
+    - {feature: basic-fashion-fashionista, ifQualified: true}
+    - {feature: practical-fashion-fashionista, ifQualified: true}
+    - {feature: focused-fashion-fashionista, ifQualified: true}
+    - {feature: incense-maker-fashionista, ifQualified: true}
 features:
   - id: fashionista-fashionista
     name: Fashionista
     tags: [Class]
     activation: At-Will – Extended Action
-    summary: Choose two Fashionista Skills and craft eligible Fashionista Recipes.
+    effect: You may craft any Fashionista Recipe for which you qualify.
+    specialRules: >-
+      When you take Fashionista, choose two of Charm, Command, Guile, Intimidate, or Intuition to become your Fashionista
+      Skills. The Skills you choose must be at Novice Rank or higher.
     sourcePage: "137"
 
   - id: dashing-makeover-fashionista
     name: Dashing Makeover
     tags: []
     activation: Bind 2 AP – Extended Action
-    summary: Bind the effects of an Equipment or Held Item you can create to a Trainer or Pokémon.
+    target: A Trainer or Pokémon
+    effect: >-
+      When you activate Dashing Makeover, choose one Equipment or Held Item you can create. While this Feature is Bound, the
+      target gains the effects of the chosen item, as long as they would normally be able to equip it (ex: Trainers cannot
+      equip Incense Items).They do not need to take up an Equipment or Held Item slot to gain this benefit. A target may
+      only be affected by one instance of Dashing Makeover at a time.
     sourcePage: "137"
     prerequisites: Fashionista
     relations:
@@ -37,7 +79,8 @@ features:
     name: Style is Eternal
     tags: []
     activation: 1 AP – Free Action
-    summary: Prevent your Pokémon from losing its Held Item; once per Scene per Pokémon.
+    trigger: Your Pokémon is Disarmed or would have their Held Item removed by another effect such as Thief or Covet
+    effect: Your Pokémon instead retains their Held Item. Style is Eternal may only be used once per Scene per Pokémon.
     sourcePage: "137"
     prerequisites: Fashionista
     relations:
@@ -48,50 +91,154 @@ features:
     name: Accessorize
     tags: []
     activation: Static
-    summary: You may benefit from two different Accessory Slot Items at once.
+    effect: >-
+      You may wear and benefit from two Accessory Slot Items at once. The two items must be of different types and must not
+      share an effect. For example, a Fire Brace cannot be paired with another Fire Brace or a Fire Plate, but it could be
+      paired with an Ice Brace, a Fire Booster, or a Stat Booster.
     sourcePage: "137"
     prerequisites: Dashing Makeover, one Fashionista Skill at Adept
     relations:
       requires:
         - feature: dashing-makeover-fashionista
-        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Adept}
-        - manual: It must be one of your chosen Fashionista Skills
+        - {chosenOption: fashionista, rank: Adept}
 
   - id: versatile-wardrobe-fashionista
     name: Versatile Wardrobe
     tags: []
     activation: At-Will – Extended Action
-    summary: Spend 2 Tutor Points to make a Pokémon Chic, granting two inactive Held Item slots for quick swapping.
+    target: Your Pokémon with at least 2 Tutor Points remaining
+    effect: >-
+      The target loses 2 Tutor Points and then becomes chic. Chic Pokémon gain two extra Held Item slots with which they can
+      carry Held Items. However, the items in these slots have no effect and are not treated as equipped. As a Swift Action
+      on their turn, Chic Pokémon may swap a currently active Held Item with an item stored in these slots. Chic Pokémon may
+      not carry multiple items of the same type or with repeated effects.
+    note: >-
+      A Chic Pokémon does not become Suppressed until they switch a Choice Item into their active Held Item slot, but even
+      if they then switch the Choice Item out, they remain Suppressed for the remainder of combat. A Mega-Evolved Chic
+      Pokémon remains Mega-Evolved even if they switch their active Held Item.
     sourcePage: "137"
     prerequisites: Fashionista, two Fashionista Skills at Adept
     relations:
       requires:
         - feature: fashionista-fashionista
-        - {skill: [Charm, Command, Guile, Intimidate, Intuition], count: 2, rank: Adept}
-        - manual: They must be two of your chosen Fashionista Skills
+        - {chosenOption: fashionista, count: 2, rank: Adept}
 
   - id: parfumier-fashionista
     name: Parfumier
     tags: []
     activation: Static
-    summary: When creating Incense, choose Sweet Scent or Aromatic Mist; the holder adds that Move to its Move List.
+    effect: >-
+      Whenever you create an Incense Held Item, choose Sweet Scent or Aromatic Mist. While your Pokémon is holding that
+      Incense Item in an active Held Item slot, they add the chosen Move to their Move List.
     sourcePage: "137"
     prerequisites: Fashionista, one Fashionista Skill at Expert
     relations:
       requires:
         - feature: fashionista-fashionista
-        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Expert}
-        - manual: It must be one of your chosen Fashionista Skills
+        - {chosenOption: fashionista, rank: Expert}
 
   - id: dress-to-impress-fashionista
     name: Dress to Impress
     tags: [Orders]
     activation: Scene x2 – Standard Action
-    summary: Your Chic Pokémon temporarily gains the effects of all items in its extra slots.
+    target: Your Chic Pokémon
+    effect: >-
+      Your Pokémon gains the effect of all items in extra slots granted by Versatile Wardrobe for one full round. Dress to
+      Impress may only target a Pokémon once per Scene.
     sourcePage: "137"
     prerequisites: Versatile Wardrobe, two Fashionista Skills at Expert
     relations:
       requires:
         - feature: versatile-wardrobe-fashionista
-        - {skill: [Charm, Command, Guile, Intimidate, Intuition], count: 2, rank: Expert}
-        - manual: They must be two of your chosen Fashionista Skills
+        - {chosenOption: fashionista, count: 2, rank: Expert}
+
+grantedFeatures:
+  - id: contest-trends-fashionista
+    name: Contest Trends
+    category: Recipe
+    tags: []
+    effect: You can create Contest Accessories for $750, Contest Fashion Items for $500, and Fancy Clothes for $2500.
+    sourcePage: "138"
+    prerequisites: Fashionista
+    relations:
+      requires:
+        - feature: fashionista-fashionista
+
+  - id: basic-fashion-fashionista
+    name: Basic Fashion
+    category: Recipe
+    tags: []
+    cost: "$500"
+    effect: >-
+      You create one of the Basic Fashion Items below for which you have the chosen Fashionista Skill. These are Accessory
+      Slot Items and may be used as Held Items by Pokémon.
+    details:
+      - title: Basic Fashion Items
+        items:
+          - name: Adorable Fashion
+            text: >-
+              Fashionista Skill: Charm
+
+              Effect: The holder may activate this item once a Scene as a Free Action to gain +2 Evasion for one full round.
+          - name: Elegant Fashion
+            text: >-
+              Fashionista Skill: Intuition
+
+              Effect: The holder may activate this item once a Scene as a Free Action when losing Combat Stages from a foe’s
+              effect to instead not lose those Combat Stages.
+          - name: Rad Fashion
+            text: >-
+              Fashionista Skill: Command
+
+              Effect: The holder may activate this item once a Scene as a Free Action to gain a +4 bonus to a single Save
+              Check.
+          - name: Rough Fashion
+            text: >-
+              Fashionista Skill: Intimidate
+
+              Effect: The holder may activate this item once a Scene as a Free Action to cause a foe within 5 meters to take
+              a -2 penalty to all rolls for one full round.
+          - name: Slick Fashion
+            text: >-
+              Fashionista Skill: Guile
+
+              Effect: The holder may activate this item once a Scene as a Free Action when provoking an Attack of
+              Opportunity to instead not provoke one.
+    sourcePage: "138"
+    prerequisites: Fashionista
+    relations:
+      requires:
+        - feature: fashionista-fashionista
+
+  - id: practical-fashion-fashionista
+    name: Practical Fashion
+    category: Recipe
+    tags: []
+    effect: You can create Go-Goggles, Safety Goggles, or Winter Cloaks for $750.
+    sourcePage: "138"
+    prerequisites: Dashing Makeover
+    relations:
+      requires:
+        - feature: dashing-makeover-fashionista
+
+  - id: focused-fashion-fashionista
+    name: Focused Fashion
+    category: Recipe
+    tags: []
+    effect: You can create Focus Bands and Focus Sashes for $2000.
+    sourcePage: "138"
+    prerequisites: Style is Eternal
+    relations:
+      requires:
+        - feature: style-is-eternal-fashionista
+
+  - id: incense-maker-fashionista
+    name: Incense Maker
+    category: Recipe
+    tags: []
+    effect: You can create Lax Incense for $1000, Luck Incense for $900, and Full Incense for $450.
+    sourcePage: "138"
+    prerequisites: Parfumier
+    relations:
+      requires:
+        - feature: parfumier-fashionista

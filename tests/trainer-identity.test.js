@@ -11,5 +11,4 @@ if (!/<select id="sex">/.test(html)) throw new Error('Sex must be a combo box.')
 if (!/<textarea id="background"[^>]*rows="3"/.test(html)) throw new Error('Background must be a multiline textarea.');
 if (!css.includes('.identity-fields-grid .background-field{grid-column:1/-1}')) throw new Error('Background must span the identity form width.');
 if (!css.includes('textarea{min-height:68px;resize:vertical')) throw new Error('Background textarea must be vertically resizable.');
-if (!js.includes("typeAceAcquiredSpecializations().map(spec=>spec.type).join(', ')")) throw new Error('Type Ace specializations in Trainer Identity must use commas, not the class separator slash.');
 console.log(`Trainer Identity: ${fields.length} fields, combo box, multiline resizable Background and persistence wiring verified.`);

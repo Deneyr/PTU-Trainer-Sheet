@@ -10,7 +10,7 @@ assert.ok(start >= 0 && end > start, 'Feature ownership implementation is presen
 
 const catalogContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf8'), catalogContext);
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'feature-engine.js'), 'utf8'), catalogContext);
+for (const file of ['specialization-engine.js', 'feature-engine.js']) vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), catalogContext);
 const catalog = catalogContext.window.PTU_CATALOG;
 const featuresById = new Map(catalog.features.map(feature => [feature.id, feature]));
 const state = { features: [], classes: [{ name: 'Juggler' }] };
@@ -60,7 +60,6 @@ for (const cls of catalog.classes) {
   for (const field of ['tags', 'skills']) {
     if (cls[field] !== undefined) assert.ok(Array.isArray(cls[field]), `${cls.id}.${field} is an array when present`);
   }
-  if (cls.typeLinkedSkills !== undefined) assert.ok(cls.typeLinkedSkills && typeof cls.typeLinkedSkills === 'object' && !Array.isArray(cls.typeLinkedSkills), `${cls.id}.typeLinkedSkills is an object when present`);
 }
 
 console.log('Runtime safety audit: Quick Switch regression, Juggler root ownership, and catalogue schema checks passed.');

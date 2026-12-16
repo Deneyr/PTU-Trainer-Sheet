@@ -7,7 +7,7 @@ const end=app.indexOf('\nfunction progressionSlots',start);
 assert(start>=0&&end>start,'Stat bonus model helpers are present');
 const lookup=app.slice(app.indexOf('function sameName('),app.indexOf('function acquiredFeatureIds('));
 const source=`${app.slice(start,end)}\n${lookup}`;
-const engine={window:{}};vm.runInNewContext(fs.readFileSync('feature-engine.js','utf8'),engine);
+const engine={window:{}};for(const file of ['specialization-engine.js','feature-engine.js'])vm.runInNewContext(fs.readFileSync(file,'utf8'),engine);
 const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
 const classes=[
  {id:'capture-specialist',name:'Capture Specialist',tags:['Class','+Speed']},
@@ -47,7 +47,7 @@ const state={level:3,stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special
 ]};
 const equipmentBonuses=Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]));
 const ctx={prunePicks(){},rank:()=>6,STAT_NAMES,EQUIPMENT_SLOTS:[{id:'head'}],state,catalogFor:kind=>kind==='classes'?classes:features,listFeature:id=>features.find(x=>x.id===id),window:{...engine.window,PTU_CATALOG:{classFeatureTrees:{'capture-specialist':['capture-specialist-root'],'aura-guardian':['aura-guardian-root'],'type-ace':['type-ace-root'],'druid':['druid-root']}},PTUEquipmentEngine:{calculateBonuses:()=>equipmentBonuses}},esc:String,prereqStatus:(item,{rank})=>({ok:rank<3,missing:[],reason:'Rank '+rank+' refused'}),milestoneChoices:()=>[]};
-const helpers=vm.runInNewContext(`${source}\n({statTagOptions,statTagBonuses,statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,allocatedStatPoints,statBudget,statChoiceMissing,statChoiceControl,classChoiceMissing,rankControl,stepFeatureRank})`,ctx);
+const helpers=vm.runInNewContext(`${source}\n({statTagOptions,statTagBonuses,statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,allocatedStatPoints,statBudget,statChoiceMissing,statChoiceControl,classChoiceIssue,rankControl,stepFeatureRank})`,ctx);
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Any Stat'])),STAT_NAMES,'+Any Stat exposes all six Trainer Combat Stats');
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Attack or Special Attack'])),['Attack','Special Attack'],'alternative Stat tags expose only the two allowed Stats');
 const bonuses=helpers.statFeatureBonuses();
@@ -94,5 +94,7 @@ assert.strictEqual(helpers.rankControl({id:'y',tags:[]},{},0,{}),'','Unranked Fe
 state.features.push({featureId:'druid-green-path',rank:3});features.find(x=>x.id==='druid-green-path').tags=['Ranked 3'];
 state.features=state.features.filter((x,i,all)=>all.findIndex(y=>y.featureId===x.featureId)===i);state.features.find(x=>x.featureId==='druid-green-path').rank=3;
 assert.strictEqual(helpers.statFeatureBonuses()['Special Attack'],6,'The tags of a Class choice apply again for each Rank');
-assert.strictEqual(helpers.classChoiceMissing(classes.find(x=>x.id==='druid'),{name:'Druid'}),true,'Druid needs an Oath');
+assert.strictEqual(helpers.classChoiceIssue(classes.find(x=>x.id==='druid'),state.classes.find(x=>x.name==='Druid')),'','A chosen Oath is valid');
+delete state.classes.find(x=>x.name==='Druid').choice;
+assert.strictEqual(helpers.classChoiceIssue(classes.find(x=>x.id==='druid'),state.classes.find(x=>x.name==='Druid')),'Choose one Oath','Druid needs an Oath');
 console.log('Stat Feature Bonus tests passed');

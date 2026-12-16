@@ -2,6 +2,7 @@
  * Catalogue entries passed as sources can declare:
  *   capabilityBonuses: {power, highJump, longJump, overland, swim, throwing}
  *   capabilitySkillSubstitute: Skill usable in place of Athletics/Acrobatics
+ *   swimAtOverland: Swim equals Overland instead of half
  */
 (function(root){
   'use strict';
@@ -33,7 +34,7 @@
       highJump:(jumpRank>=ADEPT?1:0)+(jumpRank>=MASTER?1:0)+bonus('highJump'),
       longJump:Math.floor(jumpRank/2)+bonus('longJump'),
       overland,
-      swim:Math.floor(overland/2)+bonus('swim'),
+      swim:(entries.some(item=>item.swimAtOverland)?overland:Math.floor(overland/2))+bonus('swim'),
       throwing:4+athletics+bonus('throwing')
     };
   }

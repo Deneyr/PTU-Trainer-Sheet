@@ -1,3 +1,23 @@
+## v0.4.141
+- Chef, Chronicler, Fashionista, Researcher and Survivalist now have the full text of the book (Core pp. 129–151), with their 26 Recipes, three Archives and nine Terrain Talents.
+- Recipes are listed under the Class tree. Those the Trainer qualifies for are open, and the others show what they need.
+- Archives, Fashionista Skills, Mastered Terrains and Terrain Talents are chosen on the sheet, and the prerequisites that depend on them are now checked.
+- Each Researcher gives one Feature of its Fields of Study without using a slot (Core p. 140). Breadth of Knowledge gives three Education Edges, and Witch Hunter gives Psionic Sight.
+- Plains Runner, Deep Diver and Traceur change the Trainer's Capabilities (Core p. 151).
+
+## v0.4.140
+- Type Ace now has the full text of the book (Core pp. 69, 118–128): its 75 Features for the 18 Types, with the Last Chance and Type Strategist Abilities.
+- Corrected Triggers and Targets that the book does not print, and the spelling of a Close Quarters Mastery prerequisite.
+
+## v0.4.139
+- [Branch] Classes (Stat Ace, Style Expert, Type Ace and Researcher) are now taken once per specialization, each using a Class slot (Core p. 58). Every specialization has its own tree, Features, Feature count and prerequisites.
+- Saved Type Aces become one Class per acquired Type. Types only selected, without any Feature, are dropped. A Trainer with more than four Classes is now reported. Features that were shared between Types go to the first one.
+- [Branch] Features such as Type Refresh or Stat Link can be taken again for another specialization, and show which one they belong to.
+- Stat Ace and Style Expert now have the full text of the book (Core pp. 112–117), including the Moves of each Contest Stat. Stat Ace accepts the Style Expert whose Contest Stat corresponds.
+- Chosen Types, Contest Stats and Researcher Fields of Study are now checked instead of needing a manual review.
+- Removing a Class also removes its Features, after a confirmation. Class Features left without their Class by older versions are shown again, in General Features.
+- A Class other than a [Branch] one can no longer be counted twice without a warning (Core p. 65).
+
 ## v0.4.138
 - Cheerleader, Duelist, Enduring Soul, Juggler, Rider, Taskmaster and Trickster now have the full text of the book (Core pp. 68–69, 92–109), including the Cheerleader conditions, Momentum, Hardened and the Stacked Deck table.
 - Added the four Trickster Techniques. Each Rank of Bag of Tricks gives two of them, chosen in the options of the Class, without using a slot (Core pp. 108–109).

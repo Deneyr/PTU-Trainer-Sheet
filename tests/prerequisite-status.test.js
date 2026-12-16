@@ -115,13 +115,6 @@ test('Trainer Level and Stat totals are compared', () => {
   assert.equal(trainer({ skills: { Acrobatics: 'Master' }, speed: 20 }).check('multi-tasking').ok, true);
 });
 
-test('Type Ace conditions use the selected specialization', () => {
-  const ace = trainer({ features: ['type-ace-type-ace', 'type-ace-insectoid-utility'], skills: { Survival: 'Adept' } });
-  assert.equal(ace.check('type-ace-iterative-evolution', { specialization: { type: 'Bug' } }).ok, true);
-  assert.equal(state(ace.check('type-ace-chitin-shield', { specialization: { type: 'Bug' } })), 'invalid');
-  assert.equal(state(ace.check('type-ace-clever-ruse', { specialization: { type: 'Bug' } })), 'invalid');
-});
-
 test('no prerequisite means available', () => {
   assert.equal(trainer().check('let-me-help-you-with-that').ok, true);
 });

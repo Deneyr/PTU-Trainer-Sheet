@@ -16,10 +16,6 @@
   function statChoiceKey(rank){
     return rank>1?`statChoice${rank}`:'statChoice';
   }
-  // A Class may ask for several options, such as the two Mentor Skills.
-  function classChoiceKey(number){
-    return number>1?`choice${number}`:'choice';
-  }
 
   // Features given by the owned ones, directly or not: Map of granted id → id of the Feature giving it.
   // grants: catalogue relations.grants; choicesFor(id): options chosen for the Class of that Feature;
@@ -40,9 +36,22 @@
   }
 
   const pickType=pick=>pick.edges?'edges':'features';
+  // Skill conditions naming one of the given Skills, reduced to those Skills.
+  function skillConditions(condition,skills){
+    if(condition.skill){const own=[].concat(condition.skill).filter(name=>skills.includes(name));return own.length?[{skill:own,rank:condition.rank}]:[];}
+    return (condition.all||condition.any||[]).flatMap(child=>skillConditions(child,skills));
+  }
+  // Whether a pick of a [Branch] Class is made in each of its specializations.
+  const followsSpecialization=pick=>pick[pickType(pick)].some(option=>option.specialization==='chosen');
   // Options of a pick, in printed order: [{id, requires}]. items: catalogue Edges or Features.
-  function pickOptions(pick,items){
+  // conditionsOf(item): its prerequisites. chosen: {classId, names} of the specialization it is made in.
+  function pickOptions(pick,items,{conditionsOf=()=>[],chosen}={}){
     return pick[pickType(pick)].flatMap(option=>{
+      if(option.specialization)return items.filter(item=>chosen&&item.classId===chosen.classId&&chosen.names.includes(item.specialization)).map(item=>({id:item.id}));
+      if(option.prerequisiteSkill)return items.flatMap(item=>{
+        const conditions=conditionsOf(item),met=skillConditions({all:conditions},option.prerequisiteSkill);
+        return met.length?[{id:item.id,requires:[...conditions,{any:met}]}]:[];
+      });
       if(typeof option==='string')return [{id:option}];
       if(option.category)return items.filter(item=>option.category==='any'||item.category===option.category).map(item=>({id:item.id}));
       return [{id:option.feature,requires:option.requires}];
@@ -54,5 +63,5 @@
   }
   const isPick=(entry,featureId,pickId)=>entry?.grantedBy===featureId&&entry.pick===pickId;
 
-  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,classChoiceKey,grantedFeatures,pickType,pickOptions,pickAllowance,isPick});
+  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,pickType,followsSpecialization,pickOptions,pickAllowance,isPick});
 })(typeof window!=='undefined'?window:globalThis);

@@ -9,8 +9,7 @@ assert(profileStart >= 0 && profileEnd > profileStart, 'renderProfile is availab
 const profile = app.slice(profileStart, profileEnd);
 assert(/const hudFeatures=state\.features\.filter\([\s\S]*?\.slice\(\)/.test(profile), 'HUD tags start with explicitly acquired Features');
 assert(/state\.classes\.forEach\(entry=>/.test(profile), 'HUD tags also inspect acquired Classes');
-assert(/window\.PTU_CATALOG\.classFeatureTrees\?\.\[cls\.id\]/.test(profile), 'HUD resolves each Class root from the canonical Class Feature tree');
-assert(/cls\.id==='type-ace'/.test(profile), 'Type Ace is excluded from automatic root tags because its root is acquired explicitly');
-assert(/hudFeatures\.push\(\{name:root\.name,featureId:root\.id\}\)/.test(profile), 'An automatically granted Class root creates a visible Feature tag');
-assert(/hudFeatures\.some\(feature=>feature\.featureId===root\.id/.test(profile), 'An already listed Class root is not duplicated');
-console.log('HUD Class Feature tags: 6 regression assertions passed.');
+assert(/classRootFeature\(classOf\(entry\)\)/.test(profile), 'HUD resolves each Class root from the canonical Class Feature tree');
+assert(/hudFeatures\.push\(\{name:root\.name,featureId:root\.id,specialization:specializationNames\(entry\)/.test(profile), 'An automatically granted Class root creates a visible Feature tag, once per specialization');
+assert(/!state\.features\.some\(feature=>featureOf\(feature\)\?\.id===root\.id/.test(profile), 'An already listed Class root is not duplicated');
+console.log('HUD Class Feature tags: 5 regression assertions passed.');

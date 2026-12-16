@@ -41,7 +41,7 @@
       return owned==null?review(label):owned>=rank?met():unmet(label);
     },
     edge:({edge,choice},context)=>{
-      const wanted=choice==='chosenType'?context.chosenType:choice,label=context.edgeName(edge)+(choice?` (${wanted||'Chosen Type'})`:'');
+      const own=choice==='specialization',wanted=own?context.specialization?.options[0]?.name:choice,label=context.edgeName(edge)+(choice?` (${wanted||`Chosen ${context.specialization?.label}`})`:'');
       if(!context.hasEdge(edge))return unmet(label);
       if(!choice)return met();
       const selected=context.edgeChoice(edge);
@@ -53,10 +53,25 @@
       const qualified=names.filter(name=>context.skillRank(name)>=RANKS.indexOf(condition.rank)+1).length;
       return qualified>=(condition.count||1)?met():unmet(skillLabel(condition));
     },
-    typeLinkedSkill:({typeLinkedSkill:rank},context)=>context.typeLinkedSkills?.length
-      ?evaluate({skill:context.typeLinkedSkills,rank},context):review(`${rank} in a Type-Linked Skill`),
-    chosenType:({chosenType},context)=>!context.chosenType?review(`${chosenType} as Chosen Type`)
-      :context.chosenType===chosenType?met():unmet(`${chosenType} as Chosen Type`),
+    // The next three read the options chosen for the Class being judged: see specialization-engine.js.
+    specialization:({specialization:wanted},{specialization:chosen})=>{
+      const label=`${wanted} as Chosen ${chosen?.label||'specialization'}`;
+      if(chosen?.options.some(option=>option.name===wanted))return met();
+      return !chosen||chosen.options.length<chosen.count?review(label):unmet(label);
+    },
+    // One of the Skills linked to the chosen option, such as the Type-Linked Skills (Core p. 119).
+    specializationSkill:({specializationSkill:rank},context)=>{
+      const skills=unique((context.specialization?.options||[]).flatMap(option=>option.skills||[]));
+      return skills.length?evaluate({skill:skills,rank},context):review(`${rank} in a Skill linked to the Chosen ${context.specialization?.label||'specialization'}`);
+    },
+    // Another Class whose chosen option corresponds to this one, such as Style Expert for Stat Ace (Core p. 112).
+    matchingSpecialization:({matchingSpecialization:classId},context)=>{
+      const {taken,options,all}=context.classChoices(classId),name=context.className(classId),wanted=context.specialization?.options||[];
+      if(!taken)return unmet(name);
+      if(options.some(option=>wanted.some(own=>own.name===option.matches)))return met();
+      const label=`${name} (${all.filter(option=>wanted.some(own=>own.name===option.matches)).map(option=>option.name).join(' or ')||'matching choice'})`;
+      return !wanted.length||options.length<taken?review(label):unmet(label);
+    },
     level:({level},context)=>context.trainerLevel>=level?met():unmet(`Trainer Level ${level}`),
     classFeatures:({classFeatures,count},context)=>{
       const owned=context.classFeatureCount(classFeatures);
@@ -66,11 +81,13 @@
       const owned=context.taggedFeatureCount(taggedFeatures);
       return owned>=count?met():unmet(`${count} [${taggedFeatures}] ${count>1?'Features':'Feature'} (${owned}/${count})`);
     },
-    // A Skill chosen with a Class, such as a Mentor Skill. Until every choice is made, nothing is confirmed.
-    chosenSkill:({chosenSkill:classId,is,rank},context)=>{
-      const {names,label,count}=context.chosenSkills(classId),text=is?`${is} as a ${label}`:`${rank} in a ${label}`;
-      if(names.some(name=>(!is||name===is)&&(!rank||context.skillRank(name)>=RANKS.indexOf(rank)+1)))return met();
-      return names.length<count?review(text):unmet(text);
+    // Options chosen with a Class: Mentor Skills, Mastered Terrains… With a rank, the options are Skills.
+    // Until every choice is made, nothing is confirmed.
+    chosenOption:({chosenOption:classId,is,rank,count=1},context)=>{
+      const {names,label,plural,allowed}=context.chosenOptions(classId);
+      const wanted=count>1?`${count} ${plural}`:`a ${label}`,text=is?`${is} as ${wanted}`:rank?`${rank} in ${wanted}`:wanted;
+      if(names.filter(name=>(!is||name===is)&&(!rank||context.skillRank(name)>=RANKS.indexOf(rank)+1)).length>=count)return met();
+      return names.length<allowed?review(text):unmet(text);
     },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
     manual:({manual})=>review(manual)
