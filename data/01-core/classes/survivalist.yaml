@@ -76,6 +76,16 @@ features:
     relations:
       requires:
         - feature: survivalist-survivalist
+      grants:
+        - {move: cotton-spore, temporary: true}
+        - {move: grass-whistle, temporary: true}
+        - {move: mud-slap, temporary: true}
+        - {move: aqua-ring, temporary: true}
+        - {move: haze, temporary: true}
+        - {move: smack-down, temporary: true}
+        - {move: astonish, temporary: true}
+        - {move: fling, temporary: true}
+        - {move: sand-attack, temporary: true}
 
   - id: survivalist-trapper
     name: Trapper

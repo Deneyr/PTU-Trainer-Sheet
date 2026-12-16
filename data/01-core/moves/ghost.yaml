@@ -1,0 +1,229 @@
+# Pokémon Tabletop United 1.05 Core: Ghost Moves
+
+- id: astonish
+  name: Astonish
+  frequency: At-Will
+  ac: 2
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Astonish Flinches the target on 15+. Once per scene, if the target is unaware of the user’s presence, Astonish
+    automatically Flinches the target.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "377"
+
+- id: confuse-ray
+  name: Confuse Ray
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The target is Confused.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "377"
+
+- id: curse
+  name: Curse
+  frequency: See Text
+  damageClass: Status
+  range: Self
+  effect: >-
+    If the user is not a Ghost Type, Curse has a Frequency of EOT, and when used the user lowers its Speed by -1 Combat
+    Stage, but raises Attack and Defense by +1 Combat Stage each. If the user is a Ghost Type, Curse has a Frequency of
+    Scene, and when used the user loses 1/3rd of their Max Hit Points and a target Pokémon or Trainer within 8 meters of the
+    user becomes Cursed. This Hit Point loss cannot be prevented in any way.
+  contestType: Tough
+  contestEffect: Safe Option
+  sourcePage: "377"
+
+- id: destiny-bond
+  name: Destiny Bond
+  frequency: EOT
+  damageClass: Status
+  range: Burst 10, Friendly
+  effect: >-
+    All enemy targets in the burst become Bound to the user until the end of the user’s next turn. If a Bound target causes
+    the user to Faint through a Damaging Attack, the Bound target immediately faints after their attack is resolved.
+  contestType: Smart
+  contestEffect: Big Show
+  sourcePage: "377"
+
+- id: grudge
+  name: Grudge
+  frequency: Daily
+  damageClass: Status
+  range: 6, 1 Target, Interrupt
+  effect: >-
+    You may use Grudge as an Interrupt when a Damaging Attack causes the user to faint. Grudge is activated as a Free Action
+    (does not take up a Command). The attack is resolved as usual, and the user Faints. The attacker that caused the user to
+    Faint becomes Suppressed for the remainder of the encounter; switching and Taking a Breather does not end Suppression
+    when used this way.
+  contestType: Tough
+  contestEffect: Unsettling
+  sourcePage: "377"
+
+- id: hex
+  name: Hex
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    Once a Scene, if Hex’s target has a Status Affliction, you may have Hex’s Damage Base be 13 instead (4d10+10 / 35).
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "377"
+
+- id: lick
+  name: Lick
+  frequency: At-Will
+  ac: 2
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Lick Paralyzes the target on 15+ during Accuracy Check.
+  contestType: Tough
+  contestEffect: Inversed Appeal
+  sourcePage: "378"
+
+- id: night-shade
+  name: Night Shade
+  frequency: Scene x2
+  ac: 2
+  damageClass: Special
+  range: 8, 1 Target
+  effect: >-
+    The target loses Hit Points equal to the level of Night Shade’s user. Do not apply weakness or resistance. Do not apply
+    stats.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "378"
+
+- id: nightmare
+  name: Nightmare
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: Nightmare can only hit Legal Targets that are Asleep. The target gains Bad Sleep.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "378"
+
+- id: ominous-wind
+  name: Ominous Wind
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 6, 1 Target, Spirit Surge
+  effect: On 19+, the user has each of its stats raised by +1 Combat Stage.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "378"
+
+- id: phantom-force
+  name: Phantom Force
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Set-Up
+  setUpEffect: The user is removed from the field, and their turn ends.
+  resolutionEffect: >-
+    Phantom Force’s user appears adjacent to any legal target on the field, ignoring Movement Capabilities, and then uses
+    Phantom Force’s attack. Phantom Force cannot be avoided by Moves with the Shield Keyword, the Dodge Ability, or similar
+    effects, and Intercepts may not be attempted in response.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "378"
+
+- id: shadow-ball
+  name: Shadow Ball
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 8, 1 Target
+  effect: Shadow Ball lowers the foe’s Special Defense 1 Combat Stage on 17+.
+  contestType: Smart
+  contestEffect: Exhausting Act
+  sourcePage: "378"
+
+- id: shadow-claw
+  name: Shadow Claw
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Shadow Claw is a Critical Hit on 18+.
+  contestType: Cute
+  contestEffect: Exhausting Act
+  sourcePage: "378"
+
+- id: shadow-force
+  name: Shadow Force
+  frequency: Daily x3
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Set-Up
+  setUpEffect: The user is removed from the field, and their turn ends.
+  resolutionEffect: >-
+    Shadow Force’s user appears adjacent to any legal Target, ignoring Movement Capabilities, and then uses Shadow Force’s
+    attack. Shadow Force cannot be avoided by Moves with the Shield Keyword, the Dodge Ability, or similar effects, and
+    Intercepts may not be attempted in response.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "379"
+
+- id: shadow-punch
+  name: Shadow Punch
+  frequency: EOT
+  damageBase: 6
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: Shadow Punch cannot miss.
+  contestType: Smart
+  contestEffect: Exhausting Act
+  sourcePage: "379"
+
+- id: shadow-sneak
+  name: Shadow Sneak
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None.
+  contestType: Smart
+  contestEffect: Saving Grace
+  sourcePage: "379"
+
+- id: spite
+  name: Spite
+  frequency: Scene
+  damageClass: Status
+  range: 1 Target, Trigger
+  effect: >-
+    Spite may be used as a Free Action that does not take up a Command whenever the user is hit by a Move. That Move becomes
+    Disabled for the attacker.
+  contestType: Tough
+  contestEffect: Excitement
+  sourcePage: "379"
+
+- id: trick-or-treat
+  name: Trick-or-Treat
+  frequency: Daily
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The target gains the Ghost Type in addition to its other Types for 5 turns.
+  contestType: Cute
+  contestEffect: Good Show!
+  sourcePage: "379"

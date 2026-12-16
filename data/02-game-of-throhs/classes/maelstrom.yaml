@@ -41,6 +41,7 @@ features:
     effect: You learn 2 Moves chosen from the list below, marked with the Rank of this Feature you are gaining or lower.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - name: Aqua Jet

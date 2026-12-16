@@ -96,6 +96,18 @@
       if(names.filter(name=>(!is||name===is)&&(!rank||context.skillRank(name)>=RANKS.indexOf(rank)+1)).length>=count)return met();
       return names.length<allowed?review(text):unmet(text);
     },
+    // Moves learned by the Trainer. The ones written by hand may be known through temporary means (Core p. 63): they only leave
+    // room for review. type 'chosen': a Type chosen with the element, or any Type until then.
+    knownMoves:({knownMoves:count,frequency,type},context)=>{
+      const {learned,written}=context.knownMoves(),chosen=context.ownChoices||[],wanted=frequency?.join(' or ');
+      const fits=move=>!frequency||frequency.some(name=>move.frequency.startsWith(name)),own=learned.filter(fits),open=written.filter(move=>!move.frequency||fits(move));
+      const label=owned=>`${count} known ${wanted?`${wanted} `:''}Moves${type?` of ${chosen.length?'each chosen':'one'} Type`:''} (${owned}/${count})`;
+      if(!type)return own.length>=count?met():own.length+open.length>=count?review(label(own.length)):unmet(label(own.length));
+      const types=chosen.length?chosen:unique([...own,...open].map(move=>move.type).filter(Boolean)),tally=(list,name)=>list.filter(move=>move.type===name).length;
+      const known=types.map(name=>tally(own,name)),possible=types.map(name=>tally(own,name)+open.filter(move=>!move.type||move.type===name).length);
+      const pass=list=>chosen.length?list.every(value=>value>=count):list.some(value=>value>=count),best=chosen.length?Math.min(...known):Math.max(0,...known);
+      return pass(known)?met():pass(possible)||open.filter(move=>!move.type).length>=count?review(label(best)):unmet(label(best));
+    },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
     manual:({manual})=>review(manual)
   };

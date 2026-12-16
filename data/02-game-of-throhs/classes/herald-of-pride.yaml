@@ -68,13 +68,15 @@ features:
     effect: >-
       Your learn the Moves Dragon Claw and Dragon Tail. You may use these Moves as Weapon Attacks when wielding Melee
       Weapons.
-    moveList: {1: [Dragon Claw, Dragon Tail]}
     sourcePage: "67"
     prerequisites: Herald of Pride, Adept Command or Intimidate
     relations:
       requires:
         - feature: herald-of-pride-herald-of-pride
         - {skill: [Command, Intimidate], rank: Adept}
+      grants:
+        - move: dragon-claw
+        - move: dragon-tail
 
   - id: herald-of-pride-call-the-dragon-s-rage
     name: Call the Dragon’s Rage
@@ -82,13 +84,15 @@ features:
     activation: Static
     effect: >-
       You learn the Moves Dragon Rush and Outrage. You may use these Moves as Weapon Attacks when wielding Melee Weapons.
-    moveList: {1: [Dragon Rush, Outrage]}
     sourcePage: "67"
     prerequisites: Bare the Dragon’s Claws, Master Command or Intimidate
     relations:
       requires:
         - feature: herald-of-pride-bare-the-dragon-s-claws
         - {skill: [Command, Intimidate], rank: Master}
+      grants:
+        - move: dragon-rush
+        - move: outrage
 
   - id: herald-of-pride-rouse-the-dragon-s-blood
     name: Rouse the Dragon’s Blood

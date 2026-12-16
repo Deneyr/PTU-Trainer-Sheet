@@ -327,7 +327,7 @@
   prerequisites: Learned two Scene or Daily Moves
   relations:
     requires:
-      - manual: Learned two Scene or Daily Moves
+      - {knownMoves: 2, frequency: [Scene, Daily]}
 
 - id: multi-tasking
   name: Multi-Tasking
@@ -352,13 +352,13 @@
     Choose a Move you know. Increase the Move’s Frequency one step, as if you had used a PP Up. This choice cannot be
     changed once made. This Feature may not select Moves known through temporary means, nor can these Moves be used to
     qualify for this Feature.
-  choice: {label: Move, text: true}
+  choice: {label: Move, of: move, text: true}
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Learned four Moves
   relations:
     requires:
-      - manual: Learned four Moves
+      - knownMoves: 4
 
 - id: type-expertise
   name: Type Expertise
@@ -395,7 +395,7 @@
   relations:
     requires:
       - level: 9
-      - manual: 3 Moves of the Chosen Type in your Move List
+      - {knownMoves: 3, type: chosen}
 
 - id: walk-it-off
   name: Walk It Off

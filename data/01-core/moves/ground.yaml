@@ -1,0 +1,249 @@
+# Pokémon Tabletop United 1.05 Core: Ground Moves
+
+- id: bone-club
+  name: Bone Club
+  frequency: At-Will
+  ac: 5
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Bone Club Flinches the target on 18+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "385"
+
+- id: bone-rush
+  name: Bone Rush
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "385"
+
+- id: bonemerang
+  name: Bonemerang
+  frequency: EOT
+  ac: 3
+  damageBase: 5
+  damageClass: Physical
+  range: 6, Double Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "385"
+
+- id: bulldoze
+  name: Bulldoze
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Burst 1
+  effect: All Legal Targets are lowered 1 Speed Combat Stage.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "385"
+
+- id: dig
+  name: Dig
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Burst 1, Set-Up, Full Action, Groundsource
+  setUpEffect: The user shifts 25 meters underground and their turn ends.
+  resolutionEffect: >-
+    The user may shift horizontally using their burrow or overland speed, and then shifts 25 meters straight up. Upon
+    reaching the surface, the user attacks with Dig, creating a Burst 1.
+  special: Grants Burrow +3
+  contestType: Smart
+  contestEffect: Special Attention
+  sourcePage: "385"
+
+- id: drill-run
+  name: Drill Run
+  frequency: At-Will
+  ac: 3
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Drill Run is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "385"
+
+- id: earth-power
+  name: Earth Power
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 6, 1 Target, Groundsource
+  effect: Earth Power lowers the Special Defense of all Legal Targets 1 Combat Stage on 16+.
+  contestType: Smart
+  contestEffect: Desperation
+  sourcePage: "385"
+
+- id: earthquake
+  name: Earthquake
+  frequency: Scene
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Burst 3, Groundsource
+  effect: Earthquake can hit targets that are underground, including those using the Move Dig.
+  special: Grants Groundshaper
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "386"
+
+- id: fissure
+  name: Fissure
+  frequency: Daily
+  damageClass: Status
+  range: 5, 1 Target, Execute, Groundsource
+  effect: >-
+    Roll 1d100. This roll may not be modified in any way. If you roll X or lower, the target Faints. X is equal to 30 + The
+    User’s Level - The Target’s Level.
+  special: Grants Groundshaper
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "386"
+
+- id: lands-wrath
+  name: Land’s Wrath
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Burst 5, Friendly, Groundsource
+  effect: None.
+  special: Grants Groundshaper
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "386"
+
+- id: magnitude
+  name: Magnitude
+  frequency: EOT
+  damageBase: See Effect
+  damageClass: Physical
+  range: Burst 2, Groundsource
+  effect: >-
+    When you use Magnitude, roll 1d6. Magnitude’s Damage Base is equal to 5+X, where X is the value of the d6. Magnitude can
+    hit targets that are underground, including those using the Move Dig.
+  special: Grants Groundshaper
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "386"
+
+- id: mud-bomb
+  name: Mud Bomb
+  frequency: At-Will
+  ac: 4
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: The target’s Accuracy is lowered by -1 on 16+.
+  contestType: Smart
+  contestEffect: Desperation
+  sourcePage: "386"
+
+- id: mud-shot
+  name: Mud Shot
+  frequency: At-Will
+  ac: 3
+  damageBase: 6
+  damageClass: Special
+  range: 3, 1 Target
+  effect: The target’s Speed is lowed by -1 Combat Stage.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "386"
+
+- id: mud-sport
+  name: Mud Sport
+  frequency: EOT
+  damageClass: Status
+  range: Burst 2
+  effect: >-
+    All targets in the burst, including the user, gain a Coat which grants them 1 Step of Resistance to Electric Type Moves.
+    After a target has been hit by a damaging Electric Type Move, the coat is removed.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "386"
+
+- id: mud-slap
+  name: Mud-Slap
+  frequency: At-Will
+  ac: 2
+  damageBase: 2
+  damageClass: Special
+  range: 3, 1 Target
+  effect: The target’s Accuracy is lowered by -1.
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "386"
+
+- id: precipice-blades
+  name: Precipice Blades
+  frequency: Scene x2
+  ac: 5
+  damageBase: 12
+  damageClass: Physical
+  range: Burst 1, Smite
+  effect: None.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "387"
+
+- id: rototiller
+  name: Rototiller
+  frequency: Scene
+  damageClass: Status
+  range: Burst 2
+  effect: All Grass-type Pokémon in the area raise their Attack and Special Attack 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Special Attention
+  sourcePage: "387"
+
+- id: sand-tomb
+  name: Sand Tomb
+  frequency: Scene x2
+  ac: 4
+  damageBase: 4
+  damageClass: Physical
+  range: 5, 1 Target
+  keywords: [Vortex]
+  effect: The target is put in a Vortex.
+  contestType: Smart
+  contestEffect: Safe Option
+  sourcePage: "387"
+
+- id: sand-attack
+  name: Sand Attack
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: 2, 1 Target
+  effect: The target is Blinded until the end of their next turn.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "387"
+
+- id: spikes
+  name: Spikes
+  frequency: At-Will
+  damageClass: Status
+  range: 6, Hazard
+  effect: >-
+    Set 8 square meters of Spikes within your range, all 8 meters must be adjacent with at least one other space of Spikes.
+    Spikes cause terrain to count as Slow Terrain, and a grounded foe that runs into the hazards will lose a Tick of Hit
+    Points and become Slowed until the end of their next turn.
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "387"

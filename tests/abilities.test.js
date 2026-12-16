@@ -29,7 +29,7 @@ test('the keywords of an Ability are the ones printed in its text (Core p. 310)'
 
 test('a Feature that gives an Ability is linked to it', () => {
   for (const item of everything.filter(entry => entry.effect)) {
-    const linked = plain(trainer().abilitiesOf(item).map(link => link.ability?.name));
+    const linked = plain(trainer().elementsOf('ability', item).map(link => link.element?.name));
     assert.ok(!linked.includes(undefined), item.id);
     for (const [, name] of texts(item).matchAll(/(?:gains?|learns?) the ((?:[A-Z][\w’]+ ?)+?) Ability/g)) {
       if (!['Chosen'].includes(name)) assert.ok(linked.includes(name), `${item.id}: ${name}`);
@@ -58,8 +58,8 @@ test('an Ability given twice is listed once, with both sources', () => {
 test('Abilities for a Pokémon or for a time are not the Trainer’s', () => {
   const sheet = trainer({ classes: [{ name: 'Type Ace', choice: 'Fire' }, 'Maelstrom', 'Hunter'], features: ['maelstrom-oceanic-feeling', 'hunter-pack-tactics'] });
   assert.deepEqual(given(sheet), {});
-  const links = sheet.abilitiesOf(catalog.features.find(item => item.id === 'type-ace-type-ace'));
-  assert.deepEqual(plain(links.filter(link => link.chosen).map(link => [link.ability.name, link.choice ?? null])), [['Type Strategist', null], ['Blaze', 'Fire']]);
+  const links = sheet.elementsOf('ability', catalog.features.find(item => item.id === 'type-ace-type-ace'));
+  assert.deepEqual(plain(links.filter(link => link.chosen).map(link => [link.element.name, link.choice ?? null])), [['Type Strategist', null], ['Blaze', 'Fire']]);
 });
 
 test('each Last Chance Ability is tied to its own Type', () => {

@@ -302,6 +302,14 @@ features:
           - {skill: [ General Education, Survival ], rank: Adept}
         2:
           - {skill: [ General Education, Survival ], rank: Master}
+      grants:
+        - {move: sleep-powder, rank: 1, temporary: true}
+        - {move: stun-spore, rank: 1, temporary: true}
+        - {move: poison-powder, rank: 1, temporary: true}
+        - {move: cotton-spore, rank: 2, temporary: true}
+        - {move: leech-seed, rank: 2, temporary: true}
+        - {move: spore, rank: 2, temporary: true}
+        - {move: worry-seed, rank: 2, temporary: true}
 
   - id: researcher-top-tier-berries
     name: Top Tier Berries

@@ -1,0 +1,285 @@
+# Pokémon Tabletop United 1.05 Core: Weapon Moves
+
+- id: backswing
+  name: Backswing
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 2 Targets
+  effect: None
+  weaponRank: Adept
+  limitation: Large Melee Weapons Only
+  weaponSuggestions: All Two-Handed Weapons
+  sourcePage: "288"
+
+- id: bash
+  name: Bash!
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: Bash! lowers the target’s Initiative to 0 for 1 full round on 15+.
+  weaponRank: Adept
+  limitation: None
+  weaponSuggestions: Axes, Blunt Weapons, Throwing Hammers
+  sourcePage: "288"
+
+- id: bullseye
+  name: Bullseye
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: Bullseye is a Critical Hit on 16+.
+  weaponRank: Adept
+  limitation: Ranged Weapons Only
+  weaponSuggestions: All Ranged
+  sourcePage: "288"
+
+- id: cheap-shot
+  name: Cheap Shot
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: Cheap Shot cannot miss.
+  weaponRank: Adept
+  limitation: Small Melee and Short Ranged Weapons Only
+  weaponSuggestions: Daggers, Short Swords, Hatchets, Throwing Weapons
+  sourcePage: "288"
+
+- id: double-swipe
+  name: Double Swipe
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: WR, 2 Targets; or WR, 1 Target, Double Strike
+  effect: None
+  weaponRank: Adept
+  limitation: None
+  weaponSuggestions: Swords, Dual-Wielded Weapons, Throwing Knives
+  sourcePage: "288"
+
+- id: pierce
+  name: Pierce!
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: Pierce deals an additional +10 damage against targets with Damage Reduction.
+  weaponRank: Adept
+  limitation: None
+  weaponSuggestions: Daggers, Swords, Bows, Spears
+  sourcePage: "289"
+
+- id: salvo
+  name: Salvo
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: WR, Blast 2
+  effect: None
+  weaponRank: Adept
+  limitation: Ranged Weapons Only
+  weaponSuggestions: All Ranged
+  sourcePage: "289"
+
+- id: take-aim
+  name: Take Aim
+  type: Normal
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: >-
+    Raise the user’s Accuracy by +1. If the user performs an Weapon Move on their next turn that deals damage, add its
+    Damage Dice Roll an extra time to the damage.
+  weaponRank: Adept
+  limitation: None
+  weaponSuggestions: Daggers, Bows, Firearms
+  sourcePage: "289"
+
+- id: wear-down
+  name: Wear Down
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: Wear Down lowers the target’s Defense by 1 Combat Stage on Even-Numbered Rolls.
+  weaponRank: Adept
+  limitation: None
+  weaponSuggestions: Blunt Weapons
+  sourcePage: "289"
+
+- id: wounding-strike
+  name: Wounding Strike
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: The target loses a Tick of Hit Points.
+  weaponRank: Adept
+  limitation: None
+  weaponSuggestions: Axes, Swords, Bows, Spears
+  sourcePage: "289"
+
+- id: bleed
+  name: Bleed!
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: The target loses a Tick of Hit Points at the start of their next three turns.
+  weaponRank: Master
+  limitation: None
+  weaponSuggestions: Axes, Swords, Bows, Spears
+  sourcePage: "290"
+
+- id: deadly-strike
+  name: Deadly Strike
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: If Deadly Strike Hits, it is a Critical Hit.
+  weaponRank: Master
+  limitation: Not usable by Large Melee Weapons.
+  weaponSuggestions: Daggers, Bows, Short Spears
+  sourcePage: "290"
+
+- id: furious-strikes
+  name: Furious Strikes
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 3
+  damageClass: Physical
+  range: WR, 1 Target, Five Strike
+  effect: >-
+    For each hit rolled on your Five Strike roll, the target of the attack has their Evasion reduced by 1 for one full
+    round.
+  weaponRank: Master
+  limitation: Melee or Short Ranged Weapons Only
+  weaponSuggestions: Claws, Nun-Chucks, Staves, Dual-Wielded weapons
+  sourcePage: "290"
+
+- id: gouge
+  name: Gouge
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: WR, 1 Target, Double Strike
+  effect: If both hits of Gouge successfully hit the target, the target gains an Injury.
+  weaponRank: Master
+  limitation: Small Melee and Short Ranged Weapons Only
+  weaponSuggestions: Claws, Daggers, Throwing Knives
+  sourcePage: "290"
+
+- id: maul
+  name: Maul
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: 1 Target, Melee
+  effect: The target is Flinched.
+  weaponRank: Master
+  limitation: Melee Weapons Only
+  weaponSuggestions: Blunt Weapons, Axes
+  sourcePage: "290"
+
+- id: riposte
+  name: Riposte
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: WR, 1 Target, Reaction, Trigger
+  trigger: Your Target misses you with a melee Attack.
+  effect: None
+  weaponRank: Master
+  limitation: Melee or Short-Ranged Weapons Only
+  weaponSuggestions: Rapiers, Swords, Daggers
+  sourcePage: "290"
+
+- id: slice
+  name: Slice
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Pass
+  effect: None.
+  weaponRank: Master
+  limitation: Melee Weapons Only
+  weaponSuggestions: Axes, Swords
+  sourcePage: "290"
+
+- id: sweeping-strike
+  name: Sweeping Strike
+  type: Normal
+  frequency: Scene x2
+  ac: 3
+  damageBase: 9
+  damageClass: Physical
+  range: WR, 1 Target
+  effect: You may attempt a Trip Maneuver against the target as a free action.
+  weaponRank: Master
+  limitation: Short-Range Weapons or Weapons with the Reach Quality Only
+  weaponSuggestions: Whips, Chains, Staves
+  sourcePage: "291"
+
+- id: titanic-slam
+  name: Titanic Slam
+  type: Normal
+  frequency: Scene x2
+  ac: 3
+  damageBase: 11
+  damageClass: Physical
+  range: 1 Target, Melee
+  effect: On Even-Numbered Rolls, the target is Slowed for one full round.
+  weaponRank: Master
+  limitation: Melee Weapons Only
+  weaponSuggestions: Blunt Weapons
+  sourcePage: "291"
+
+- id: triple-threat
+  name: Triple Threat
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: WR, 3 Targets
+  effect: None
+  weaponRank: Master
+  limitation: Large Melee Weapons and Long-Range Weapons Only
+  weaponSuggestions: Two-Handed Swords, Two-Handed Axes, Bows
+  dataNote: The book prints “3d8+10 / 17” for this Damage Base, but its chart gives 2d6+10 / 17 (Core p. 237).
+  sourcePage: "291"

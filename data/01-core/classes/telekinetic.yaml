@@ -44,25 +44,29 @@ features:
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Kinesis and Barrier.
-    moveList: {1: [Kinesis, Barrier]}
     sourcePage: "191"
     prerequisites: Telekinetic
     relations:
       requires:
         - feature: telekinetic-telekinetic
+      grants:
+        - move: kinesis
+        - move: barrier
 
   - id: telekinetic-pk-omega
     name: PK Omega
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Telekinesis and Psychic.
-    moveList: {1: [Telekinesis, Psychic]}
     sourcePage: "191"
     prerequisites: PK Alpha, Expert Focus
     relations:
       requires:
         - feature: telekinetic-pk-alpha
         - {skill: Focus, rank: Expert}
+      grants:
+        - move: telekinesis
+        - move: psychic
 
   - id: telekinetic-power-of-the-mind
     name: Power of the Mind

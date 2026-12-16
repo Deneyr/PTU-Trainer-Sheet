@@ -85,13 +85,15 @@ features:
     tags: [+Defense]
     activation: Static
     effect: You learn the moves Iron Defense and Protect.
-    moveList: {1: [Iron Defense, Protect]}
     sourcePage: "57"
     prerequisites: Fortress, Adept Combat or Focus
     relations:
       requires:
         - feature: fortress-fortress
         - {skill: [Combat, Focus], rank: Adept}
+      grants:
+        - move: iron-defense
+        - move: protect
 
   - id: fortress-guardians-punishment
     name: Guardian’s Punishment

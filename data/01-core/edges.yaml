@@ -280,12 +280,13 @@
   name: Athletic Initiative
   category: Combat
   effect: You learn the Move Agility.
-  moveList: {1: [Agility]}
   sourcePage: "54"
   prerequisites: Adept Athletics
   relations:
     requires:
       - {skill: Athletics, rank: Adept}
+    grants:
+      - move: agility
 
 - id: bad-mood
   name: Bad Mood
@@ -304,12 +305,13 @@
   name: Confidence Artist
   category: Combat
   effect: You learn the Move Confide.
-  moveList: {1: [Confide]}
   sourcePage: "54"
   prerequisites: Novice Guile
   relations:
     requires:
       - {skill: Guile, rank: Novice}
+    grants:
+      - move: confide
 
 - id: demoralize
   name: Demoralize
@@ -328,34 +330,37 @@
   name: Basic Martial Arts
   category: Combat
   effect: You learn the Move Rock Smash.
-  moveList: {1: [Rock Smash]}
   sourcePage: "54"
   prerequisites: Novice Combat
   relations:
     requires:
       - {skill: Combat, rank: Novice}
+    grants:
+      - move: rock-smash
 
 - id: basic-psionics
   name: Basic Psionics
   category: Combat
   effect: You learn the Move Confusion.
-  moveList: {1: [Confusion]}
   sourcePage: "54"
   prerequisites: Elemental Connection (Psychic)
   relations:
     requires:
       - {edge: elemental-connection, choice: Psychic}
+    grants:
+      - move: confusion
 
 - id: charmer
   name: Charmer
   category: Combat
   effect: You learn the Move Baby-Doll Eyes.
-  moveList: {1: [Baby-Doll Eyes]}
   sourcePage: "54"
   prerequisites: Novice Charm
   relations:
     requires:
       - {skill: Charm, rank: Novice}
+    grants:
+      - move: baby-doll-eyes
 
 - id: dynamism
   name: Dynamism
@@ -407,12 +412,13 @@
   name: Intimidating Presence
   category: Combat
   effect: You learn the Move Leer.
-  moveList: {1: [Leer]}
   sourcePage: "55"
   prerequisites: Novice Intimidate
   relations:
     requires:
       - {skill: Intimidate, rank: Novice}
+    grants:
+      - move: leer
 
 - id: kip-up
   name: Kip Up
@@ -428,12 +434,13 @@
   name: Leader
   category: Combat
   effect: You learn the Move After You.
-  moveList: {1: [After You]}
   sourcePage: "55"
   prerequisites: Adept Command
   relations:
     requires:
       - {skill: Command, rank: Adept}
+    grants:
+      - move: after-you
 
 - id: nimble-movement
   name: Nimble Movement
@@ -473,12 +480,13 @@
   name: Sneak’s Tricks
   category: Combat
   effect: You learn the Move Astonish.
-  moveList: {1: [Astonish]}
   sourcePage: "55"
   prerequisites: Adept Stealth
   relations:
     requires:
       - {skill: Stealth, rank: Adept}
+    grants:
+      - move: astonish
 
 - id: stamina
   name: Stamina
@@ -496,12 +504,13 @@
   name: Survival Drive
   category: Combat
   effect: You learn the Move Bulk Up.
-  moveList: {1: [Bulk Up]}
   sourcePage: "55"
   prerequisites: Adept Survival
   relations:
     requires:
       - {skill: Survival, rank: Adept}
+    grants:
+      - move: bulk-up
 
 - id: throwing-masteries
   name: Throwing Masteries
@@ -531,12 +540,13 @@
   name: Work Up
   category: Combat
   effect: You learn the Move Work Up.
-  moveList: {1: [Work Up]}
   sourcePage: "55"
   prerequisites: Adept Focus
   relations:
     requires:
       - {skill: Focus, rank: Adept}
+    grants:
+      - move: work-up
 
 - id: acrobat
   name: Acrobat

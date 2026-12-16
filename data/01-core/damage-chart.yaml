@@ -1,0 +1,31 @@
+# Pokémon Tabletop United 1.05 Core: Damage Charts (p. 237)
+# Damage Base: dice, and set damage as [minimum, average, maximum].
+
+1: {dice: 1d6+1, set: [2, 5, 7]}
+2: {dice: 1d6+3, set: [4, 7, 9]}
+3: {dice: 1d6+5, set: [6, 9, 11]}
+4: {dice: 1d8+6, set: [7, 11, 14]}
+5: {dice: 1d8+8, set: [9, 13, 16]}
+6: {dice: 2d6+8, set: [10, 15, 20]}
+7: {dice: 2d6+10, set: [12, 17, 22]}
+8: {dice: 2d8+10, set: [12, 19, 26]}
+9: {dice: 2d10+10, set: [12, 21, 30]}
+10: {dice: 3d8+10, set: [13, 24, 34]}
+11: {dice: 3d10+10, set: [13, 27, 40]}
+12: {dice: 3d12+10, set: [13, 30, 46]}
+13: {dice: 4d10+10, set: [14, 35, 50]}
+14: {dice: 4d10+15, set: [19, 40, 55]}
+15: {dice: 4d10+20, set: [24, 45, 60]}
+16: {dice: 5d10+20, set: [25, 50, 70]}
+17: {dice: 5d12+25, set: [30, 60, 85]}
+18: {dice: 6d12+25, set: [31, 65, 97]}
+19: {dice: 6d12+30, set: [36, 70, 102]}
+20: {dice: 6d12+35, set: [41, 75, 107]}
+21: {dice: 6d12+40, set: [46, 80, 112]}
+22: {dice: 6d12+45, set: [51, 85, 117]}
+23: {dice: 6d12+50, set: [56, 90, 122]}
+24: {dice: 6d12+55, set: [61, 95, 127]}
+25: {dice: 6d12+60, set: [66, 100, 132]}
+26: {dice: 7d12+65, set: [72, 110, 149]}
+27: {dice: 8d12+70, set: [78, 120, 166]}
+28: {dice: 8d12+80, set: [88, 130, 176]}

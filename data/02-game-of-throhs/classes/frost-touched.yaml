@@ -15,6 +15,7 @@ skills: [Athletics, Survival]
 skillsLabel: Athletics, Survival
 choice:
   label: Move
+  of: move
   count: 2
   options:
     - name: Haze
@@ -104,6 +105,7 @@ features:
     effect: You may learn two Moves from the list below, marked with the Rank of Winter’s Herald you are gaining or lower.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - name: Freeze-Dry

@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.148</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.149</span>
     </div>
   </header>
   <main class="shell">
@@ -145,7 +145,7 @@
       <div class="equipment-side-stack" data-tab-panel="equipmentMoves">
         <section class="panel trainer-moves-panel" aria-labelledby="trainerMovesTitle">
           <div class="equipment-panel-head"><div><span class="eyebrow">TRAINER CAPABILITIES</span><h2 id="trainerMovesTitle">Trainer Moves & Techniques</h2></div><button class="equipment-add-button" type="button" data-add-trainer-move>＋ ADD</button></div>
-          <div class="trainer-move-list" id="trainerMoveList"></div>
+          <div class="trainer-move-list" id="trainerMoveList"></div><datalist id="moveNames"></datalist><datalist id="knownMoveNames"></datalist>
         </section>
         <section class="panel inventory-bag-panel" aria-labelledby="inventoryBagTitle">
           <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><div class="inventory-header-actions"><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button><button class="equipment-add-button inventory-create-gear" type="button" data-add-custom-equipment>＋ ADD EQUIPMENT</button></div></div>
@@ -196,7 +196,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.148</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.149</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">

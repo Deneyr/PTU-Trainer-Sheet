@@ -1,0 +1,528 @@
+# Pokémon Tabletop United 1.05 Core: Fighting Moves
+
+- id: arm-thrust
+  name: Arm Thrust
+  frequency: EOT
+  ac: 4
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "363"
+
+- id: aura-sphere
+  name: Aura Sphere
+  frequency: EOT
+  damageBase: 8
+  damageClass: Special
+  range: 8, 1 Target, Aura
+  effect: Aura Sphere cannot miss.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "363"
+
+- id: brick-break
+  name: Brick Break
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Light Screen and Reflect may not be activated in response to Brick Break.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "363"
+
+- id: bulk-up
+  name: Bulk Up
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage and raise the user’s Defense 1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "363"
+
+- id: circle-throw
+  name: Circle Throw
+  frequency: At-Will
+  ac: 4
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Push
+  effect: The target is Pushed 6 meters minus their Weight Class. On 15+, the target is also Tripped.
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "363"
+
+- id: close-combat
+  name: Close Combat
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: The user’s Defense and Special Defense are each lowered by -1 Combat Stage.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "363"
+
+- id: counter
+  name: Counter
+  frequency: Scene x2
+  damageClass: Physical
+  range: Melee, 1 Target, Reaction, Trigger
+  effect: >-
+    Counter may be used as a Reaction when the user is hit by a damaging Physical Attack. Resolve the Triggering Attack,
+    with Counter’s user resisting the attack one step further. After the attack is resolved, if Counter’s user was not
+    Fainted, the triggering foe then loses Hit Points equal to twice the amount of Hit Points lost by the user from the
+    triggering attack. Note that Counter is Physical, and while it cannot miss, it cannot hit targets immune to
+    Fighting-Type Moves.
+  contestType: Tough
+  contestEffect: Double Time
+  sourcePage: "363"
+
+- id: cross-chop
+  name: Cross Chop
+  frequency: Scene x2
+  ac: 4
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Cross Chop is a Critical Hit on 16+.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "364"
+
+- id: detect
+  name: Detect
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user is hit by a Move, the user may use Detect. The user is instead not hit by the Move. You do not take any
+    damage nor are you affected by any of the Move’s effects.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "364"
+
+- id: double-kick
+  name: Double Kick
+  frequency: At-Will
+  ac: 3
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "364"
+
+- id: drain-punch
+  name: Drain Punch
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Aura
+  effect: After the target takes damage, the user gains HP equal to half of the damage they dealt to the target.
+  contestType: Beauty
+  contestEffect: Good Show!
+  sourcePage: "364"
+
+- id: dynamic-punch
+  name: Dynamic Punch
+  frequency: At-Will
+  ac: 9
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Dynamic Punch Confuses the target. Dynamic Punch ignores the target’s Evasion if they are Flanked.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "364"
+
+- id: final-gambit
+  name: Final Gambit
+  frequency: Scene
+  ac: 2
+  damageClass: Special
+  range: Melee, 1 Target
+  effect: >-
+    Final Gambit lowers the user to 0 Hit Points and causes them to Faint. Final Gambit then deals 1 point of damage to the
+    target for every Hit Point lost by the user. Final Gambit does not cause items to activate.
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "364"
+
+- id: flying-press
+  name: Flying Press
+  frequency: EOT
+  ac: 3
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, Dash, 1 Target
+  effect: Flying Press may deal Flying Type damage if the user wishes.
+  note: >-
+    If Flying Press is Move Sync’d, it only changes the Fighting Type portion of the Move. You can still only choose between
+    that Type and Flying Type; you cannot shift Flying Press to change the Flying part to another Type.
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "364"
+
+- id: focus-blast
+  name: Focus Blast
+  frequency: Scene x2
+  ac: 7
+  damageBase: 12
+  damageClass: Special
+  range: 6, 1 Target, Smite, Aura
+  effect: Focus Blast lowers the target’s Special Defense 1 Combat Stage on 18+.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "365"
+
+- id: focus-punch
+  name: Focus Punch
+  frequency: Scene x2
+  ac: 2
+  damageBase: 15
+  damageClass: Physical
+  range: Melee, 1 Target, Priority (Limited), Aura
+  effect: >-
+    Use of Focus Punch must be declared as a Priority (Limited) action at the beginning of the round. Nothing happens at
+    this time. At the end of the round, if the target hasn’t been hit by an attack dealing damage equal to at least 25% of
+    the user’s Maximum Hit Points, the user may Shift and use Focus Punch. Focus Punch’s Frequency is not expended if it is
+    negated by an attack.
+  contestType: Tough
+  contestEffect: Special Attention
+  sourcePage: "365"
+
+- id: force-palm
+  name: Force Palm
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Aura
+  effect: Force Palm Paralyzes the target on 18+.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "365"
+
+- id: hammer-arm
+  name: Hammer Arm
+  frequency: EOT
+  ac: 3
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The user lowers their Speed 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "365"
+
+- id: high-jump-kick
+  name: High Jump Kick
+  frequency: EOT
+  ac: 3
+  damageBase: 13
+  damageClass: Physical
+  range: Melee, Dash, 1 Target
+  effect: >-
+    If High Jump Kick misses, the user loses Hit Points equal to 1/4th of their Max Hit Points. A failure to hit due to a
+    Move with the Shield keyword does not count as a miss. This Move cannot be used if Gravity is in effect.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "365"
+
+- id: jump-kick
+  name: Jump Kick
+  frequency: At-Will
+  ac: 3
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Dash, 1 Target
+  effect: >-
+    If Jump Kick misses, the user loses Hit Points equal to 1/4th of their Max Hit Points. A failure to hit due to a Move
+    with the Shield keyword does not count as a miss. This Move cannot be used if Gravity is in effect.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "365"
+
+- id: karate-chop
+  name: Karate Chop
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Karate Chop is a Critical Hit on 17+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "365"
+
+- id: low-kick
+  name: Low Kick
+  frequency: EOT
+  ac: 2
+  damageBase: See Effect
+  damageClass: Physical
+  range: Melee, 1 Target, Weight Class
+  effect: Low Kick’s Damage Base is equal to twice the target’s Weight Class.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "366"
+
+- id: low-sweep
+  name: Low Sweep
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Lowers the target’s Speed 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "366"
+
+- id: mach-punch
+  name: Mach Punch
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None
+  contestType: Cool
+  contestEffect: Saving Grace
+  sourcePage: "366"
+
+- id: mat-block
+  name: Mat Block
+  frequency: Scene
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user or an adjacent ally is hit by a damaging attack, the user may use Mat Block. The attack instead does not hit
+    any targets, and it deals no damage and no has effects. You may only use Mat Block during the first round of an
+    encounter.
+  contestType: Tough
+  contestEffect: Reflective Appeal
+  dataNote: The book doesn’t print a Class.
+  sourcePage: "366"
+
+- id: power-up-punch
+  name: Power-Up Punch
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If Power-Up Punch successfully hits a target, the user’s Attack is raised by +1 Combat Stage
+  contestType: Tough
+  contestEffect: Catching Up
+  sourcePage: "366"
+
+- id: quick-guard
+  name: Quick Guard
+  frequency: Scene
+  damageClass: Status
+  range: Melee, Interrupt, Shield, Trigger
+  effect: >-
+    If the user or an adjacent ally is targeted by a Priority or Interrupt Attack, Quick Guard may be declared as an
+    Interrupt, causing the triggering attack to have no effect.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "366"
+
+- id: revenge
+  name: Revenge
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Priority (Limited)
+  effect: >-
+    When declaring Revenge, the user does nothing and may not Shift. At the end of the round, the user may shift and use
+    Revenge. If the target has damaged the user this round, Revenge has a Damage Base of 12 (3d12+10 / 30).
+  contestType: Tough
+  contestEffect: Double Time
+  sourcePage: "366"
+
+- id: reversal
+  name: Reversal
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: For each Injury the user has, Reversal’s Damage Base is increased by +1.
+  contestType: Cool
+  contestEffect: Double Time
+  sourcePage: "366"
+
+- id: rock-smash
+  name: Rock Smash
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Rock Smash lowers the target’s Defense 1 Combat Stage on 17+.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "367"
+
+- id: rolling-kick
+  name: Rolling Kick
+  frequency: At-Will
+  ac: 4
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Rolling Kick Flinches the target on 15+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "367"
+
+- id: sacred-sword
+  name: Sacred Sword
+  frequency: EOT
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Sacred Sword cannot miss.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "367"
+
+- id: secret-sword
+  name: Secret Sword
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Melee, 1 Target
+  effect: >-
+    When calculating damage, the target subtracts their Defense from Secret Sword’s damage instead of their Special Defense.
+    Secret Sword is still otherwise Special ( Special Evasion is used to avoid it, Mirror Coat can reflect it, etc. ).
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "367"
+
+- id: seismic-toss
+  name: Seismic Toss
+  frequency: Scene x2
+  ac: 2
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target loses Hit Points equal to the level of Seismic Toss’ user.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "367"
+
+- id: sky-uppercut
+  name: Sky Uppercut
+  frequency: At-Will
+  ac: 4
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Sky Uppercut may be used as an Interrupt when against a target initiating Bounce, Fly, or Sky Drop to allow the user to
+    Shift and use Sky Uppercut. If Sky Uppercut successfully hits its target, the triggering Move fails (though the target
+    may take their next turn normally).
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "367"
+
+- id: storm-throw
+  name: Storm Throw
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If Storm Throw hits, it is a Critical Hit.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "367"
+
+- id: submission
+  name: Submission
+  frequency: At-Will
+  ac: 6
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Recoil 1/3
+  effect: On an accuracy roll of 15+, the target is Tripped.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "367"
+
+- id: superpower
+  name: Superpower
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Superpower lowers the user’s Attack and Defense by 1 Combat Stage each.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "368"
+
+- id: triple-kick
+  name: Triple Kick
+  frequency: At-Will
+  ac: 3
+  damageBase: See Effect
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Make three attacks with Triple Kick. If you hit once, Triple Kick has a DB of 1. If you hit two times, Triple Kick has a
+    DB of 3. If you hit three times, Triple Kick has a DB of 6.
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "368"
+
+- id: vacuum-wave
+  name: Vacuum Wave
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 4, 1 Target, Priority, Aura
+  effect: None
+  contestType: Smart
+  contestEffect: Saving Grace
+  sourcePage: "368"
+
+- id: vital-throw
+  name: Vital Throw
+  frequency: EOT
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target, Push, Reaction
+  effect: >-
+    If the user is targeted by a Melee attack and has not yet taken a turn this round, the user may declare Vital Throw.
+    After the triggering attack is resolved, the user may use Vital Throw against the triggering foe as a Reaction. Vital
+    Throw cannot miss.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "368"
+
+- id: wake-up-slap
+  name: Wake-Up Slap
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If the target is Asleep, Wake-Up Slap has a Damage Base of 10 (3d8+10 / 24) instead, and cures the target of Sleep.
+  contestType: Smart
+  contestEffect: Inversed Appeal
+  sourcePage: "368"

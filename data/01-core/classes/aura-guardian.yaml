@@ -24,6 +24,7 @@ skills: [Intuition]
 skillsLabel: Intuition
 choice:
   label: Move
+  of: move
   count: 2
   options:
     - name: Detect
@@ -126,6 +127,7 @@ features:
     effect: Choose two of Aura Sphere, Focus Blast, Drain Punch, or Focus Punch. You learn the chosen Moves.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - name: Aura Sphere

@@ -1,0 +1,229 @@
+# Pokémon Tabletop United 1.05 Core: Steel Moves
+
+- id: autotomize
+  name: Autotomize
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: >-
+    For the remainder of the Encounter, the user’s Weight Class is one value lower, to a minimum of 1. If the user can, the
+    user’s Speed is raised by +2 Combat Stages.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "429"
+
+- id: bullet-punch
+  name: Bullet Punch
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None.
+  contestType: Smart
+  contestEffect: Saving Grace
+  sourcePage: "429"
+
+- id: doom-desire
+  name: Doom Desire
+  frequency: Scene x2
+  damageBase: 14
+  damageClass: Special
+  range: 10, 1 Target
+  effect: >-
+    Doom Desire does nothing on the turn it is used. At the end of the user’s next turn, Doom Desire hits, even if the user
+    is no longer on the field. Doom Desire cannot miss.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "429"
+
+- id: flash-cannon
+  name: Flash Cannon
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Flash Cannon lowers the target’s Special Defense by 1 Combat Stage on 17+.
+  contestType: Smart
+  contestEffect: Exhausting Act
+  sourcePage: "429"
+
+- id: gear-grind
+  name: Gear Grind
+  frequency: EOT
+  ac: 3
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "429"
+
+- id: gyro-ball
+  name: Gyro Ball
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: >-
+    The target reveals their Speed Stat (including Combat Stages). If it is higher than the user’s (again, including Combat
+    Stages), subtract the user’s Speed Stat from the target’s, and apply the difference as Bonus Damage.
+  contestType: Beauty
+  contestEffect: Double Time
+  sourcePage: "429"
+
+- id: heavy-slam
+  name: Heavy Slam
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: For each weight class the user is above the target, increase Heavy Slam’s damage base by +2.
+  contestType: Tough
+  contestEffect: Incentives
+  sourcePage: "429"
+
+- id: iron-defense
+  name: Iron Defense
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Defense 2 Combat Stages.
+  contestType: Tough
+  contestEffect: Sabotage
+  sourcePage: "429"
+
+- id: iron-head
+  name: Iron Head
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Iron Head Flinches the target on 15+.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "430"
+
+- id: iron-tail
+  name: Iron Tail
+  frequency: Scene x2
+  ac: 6
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target, Smite
+  effect: Iron Tail lowers the target’s Defense 1 Combat Stage on 15+.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "430"
+
+- id: kings-shield
+  name: King’s Shield
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user is hit by an attack, the user may use King’s Shield. The user is instead not hit by the Move. You do not
+    take any damage nor are you affected by any of the Move’s effects. In addition, if the triggering attack was Melee
+    ranged, the attacker’s Attack is lowered by 2 Combat Stages.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "430"
+
+- id: magnet-bomb
+  name: Magnet Bomb
+  frequency: EOT
+  damageBase: 6
+  damageClass: Physical
+  range: 8, 1 Target
+  effect: Magnet Bomb cannot miss.
+  special: Grants Magnetic
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "430"
+
+- id: metal-burst
+  name: Metal Burst
+  frequency: Scene
+  damageBase: See Effect
+  damageClass: Physical
+  range: Burst 1
+  effect: >-
+    Metal Burst causes all targets in the burst to lose Hit Points equal to the total amount of direct Damage the user has
+    taken since the beginning of this Round. Metal Burst cannot miss.
+  contestType: Beauty
+  contestEffect: Double Time
+  sourcePage: "430"
+
+- id: metal-claw
+  name: Metal Claw
+  frequency: At-Will
+  ac: 3
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Spirit Surge
+  effect: Raise the user’s Attack 1 Combat Stage on 18+.
+  contestType: Cool
+  contestEffect: Incentives
+  sourcePage: "430"
+
+- id: metal-sound
+  name: Metal Sound
+  frequency: EOT
+  ac: 4
+  damageClass: Status
+  range: Burst 2, Friendly, Sonic
+  effect: All Legal Targets have their Special Defense lowered 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "430"
+
+- id: meteor-mash
+  name: Meteor Mash
+  frequency: EOT
+  ac: 4
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Spirit Surge
+  effect: Raise the user’s Attack 1 Combat Stage on 15+.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "430"
+
+- id: mirror-shot
+  name: Mirror Shot
+  frequency: EOT
+  ac: 5
+  damageBase: 7
+  damageClass: Special
+  range: 6, Ranged Blast 2
+  effect: All Legal Targets have their Accuracy lowered by -2 on 16+.
+  contestType: Cute
+  contestEffect: Exhausting Act
+  sourcePage: "431"
+
+- id: shift-gear
+  name: Shift Gear
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage and raise the user’s Speed 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "431"
+
+- id: steel-wing
+  name: Steel Wing
+  frequency: At-Will
+  ac: 3
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target, Pass, Spirit Surge
+  effect: Raise the user’s Defense 1 Combat Stage on 15+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "431"

@@ -103,6 +103,17 @@ features:
     relations:
       requires:
         - feature: stat-ace-stat-ace
+      grants:
+        - {move: swords-dance, choice: Attack, pokemon: true}
+        - {move: rage, choice: Attack, pokemon: true}
+        - {move: iron-defense, choice: Defense, pokemon: true}
+        - {move: reflect, choice: Defense, pokemon: true}
+        - {move: nasty-plot, choice: Special Attack, pokemon: true}
+        - {move: hidden-power, choice: Special Attack, pokemon: true}
+        - {move: amnesia, choice: Special Defense, pokemon: true}
+        - {move: light-screen, choice: Special Defense, pokemon: true}
+        - {move: agility, choice: Speed, pokemon: true}
+        - {move: after-you, choice: Speed, pokemon: true}
 
   - id: stat-ace-stat-maneuver
     name: Stat Maneuver

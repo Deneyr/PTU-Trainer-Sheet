@@ -1,0 +1,507 @@
+# Pokémon Tabletop United 1.05 Core: Move Keywords (pp. 339–342)
+
+- id: aura
+  name: Aura
+  effect: Moves with this Keyword manipulate Aura and may be affected by certain Abilities or effects.
+  sourcePage: "339"
+
+- id: berry
+  name: Berry
+  effect: >-
+    Natural Gift has a different Damage Base and Elemental Type based on the Berry the user has stored a Digestion Buff
+    from. Consult the Chart below.
+  items:
+    - name: Cheri
+      text: DB 6, Fire
+    - name: Chesto
+      text: DB 6, Water
+    - name: Pecha
+      text: DB 6, Electric
+    - name: Rawst
+      text: DB 6, Grass
+    - name: Aspear
+      text: DB 6, Ice
+    - name: Leppa
+      text: DB 6, Fighting
+    - name: Oran
+      text: DB 6, Poison
+    - name: Persim
+      text: DB 6, Ground
+    - name: Lum
+      text: DB 6, Flying
+    - name: Sitrus
+      text: DB 6, Psychic
+    - name: Figy
+      text: DB 6, Bug
+    - name: Wiki
+      text: DB 6, Rock
+    - name: Mago
+      text: DB 6, Ghost
+    - name: Aguav
+      text: DB 6, Dragon
+    - name: Iapapa
+      text: DB 6, Dark
+    - name: Razz
+      text: DB 6, Steel
+    - name: Bluk
+      text: DB 7, Fire
+    - name: Nanab
+      text: DB 7, Water
+    - name: Wepear
+      text: DB 7, Electric
+    - name: Pinap
+      text: DB 7, Grass
+    - name: Pomeg
+      text: DB 7, Ice
+    - name: Kelpsy
+      text: DB 7, Fighting
+    - name: Qualot
+      text: DB 7, Poison
+    - name: Hondew
+      text: DB 7, Ground
+    - name: Grepa
+      text: DB 7, Flying
+    - name: Tamato
+      text: DB 7, Psychic
+    - name: Cornn
+      text: DB 7, Bug
+    - name: Magost
+      text: DB 7, Rock
+    - name: Rabuta
+      text: DB 7, Ghost
+    - name: Nomel
+      text: DB 7, Dragon
+    - name: Spelon
+      text: DB 7, Dark
+    - name: Pamtre
+      text: DB 7, Steel
+    - name: Roseli
+      text: DB 8, Fairy
+    - name: Kee
+      text: DB 8, Fairy
+    - name: Watmel
+      text: DB 8, Fire
+    - name: Durin
+      text: DB 8, Water
+    - name: Belue
+      text: DB 8, Electric
+    - name: Occa
+      text: DB 6, Fire
+    - name: Passho
+      text: DB 6, Water
+    - name: Wacan
+      text: DB 6, Electric
+    - name: Rindo
+      text: DB 6, Grass
+    - name: Yache
+      text: DB 6, Ice
+    - name: Chople
+      text: DB 6, Fighting
+    - name: Kebia
+      text: DB 6, Poison
+    - name: Shuca
+      text: DB 6, Ground
+    - name: Coba
+      text: DB 6, Flying
+    - name: Payapa
+      text: DB 6, Psychic
+    - name: Tanga
+      text: DB 6, Bug
+    - name: Charti
+      text: DB 6, Rock
+    - name: Kasib
+      text: DB 6, Ghost
+    - name: Haban
+      text: DB 6, Dragon
+    - name: Colbur
+      text: DB 6, Dark
+    - name: Babiri
+      text: DB 6, Steel
+    - name: Chilan
+      text: DB 6, Normal
+    - name: Liechi
+      text: DB 8, Grass
+    - name: Ganlon
+      text: DB 8, Ice
+    - name: Salac
+      text: DB 8, Fighting
+    - name: Petaya
+      text: DB 8, Poison
+    - name: Apicot
+      text: DB 8, Ground
+    - name: Lansat
+      text: DB 8, Flying
+    - name: Starf
+      text: DB 8, Psychic
+    - name: Enigma
+      text: DB 8, Bug
+    - name: Micle
+      text: DB 8, Rock
+    - name: Custap
+      text: DB 8, Ghost
+    - name: Jaboca
+      text: DB 8, Dragon
+    - name: Rowap
+      text: DB 8, Dark
+    - name: Maranga
+      text: DB 8, Dark
+  sourcePage: "339"
+
+- id: blessing
+  name: Blessing
+  effect: >-
+    Safeguard, Lucky Chant, Reflect, and Light Screen provide a Blessing shared by the entire team. All Pokémon and Trainers
+    allied to the user may benefit from the Blessing. The Blessing persists until it’s used up, even if the original user is
+    KO’d or switched out.
+  sourcePage: "339"
+
+- id: coat
+  name: Coat
+  effect: >-
+    Moves with the Coat keyword give the targets a certain effect while the Coat persists. Coats may be passed on by Baton
+    Pass.
+  sourcePage: "339"
+
+- id: dash
+  name: Dash
+  effect: A Dash Move cannot be used if the user is Stuck.
+  sourcePage: "339"
+
+- id: double-strike
+  name: Double Strike
+  effect: >-
+    Whenever a Move with Double Strike is used, make two Attack Rolls. If one Attack Roll hits, the Move does damage as
+    indicated by its Damage Base value; if both Attack Rolls hit however, the Damage Base value is doubled. Each hit may
+    Critically Hit separately; when adding damage from Critical Hit, add the Damage Base before it’s doubled. For example,
+    if one Double Kick attack is a Critical Hit, add +1d8+5 to the damage roll. If both are Critical Hits, add +2d8+10.
+  sourcePage: "339"
+
+- id: environ
+  name: Environ
+  effect: A Pokémon using a Move with the Environ keyword consults the chart below for what Move or effect to use.
+  items:
+    - name: Grassland
+      text: "Nature Power Move: Grass Knot. Secret Power Effect: Sleep"
+    - name: Forest
+      text: "Nature Power Move: Energy Ball. Secret Power Effect: Sleep"
+    - name: Wetlands
+      text: "Nature Power Move: Mud Bomb. Secret Power Effect: Lowers Speed by -1 CS."
+    - name: Ocean
+      text: "Nature Power Move: Bubble Beam. Secret Power Effect: Lowers Attack by -1 CS."
+    - name: Tundra
+      text: "Nature Power Move: Aurora Beam. Secret Power Effect: Freezing"
+    - name: Mountain
+      text: "Nature Power Move: Power Gem. Secret Power Effect: Flinch"
+    - name: Cave
+      text: "Nature Power Move: Ancient Power. Secret Power Effect: Flinch"
+    - name: Urban
+      text: "Nature Power Move: Tri-Attack. Secret Power Effect: Paralysis"
+    - name: Desert
+      text: "Nature Power Move: Earth Power. Secret Power Effect: Lowers Accuracy by -1."
+  sourcePage: "339"
+
+- id: execute
+  name: Execute
+  effect: >-
+    These Moves automatically KO the target if they hit. The 1d100 roll may not be modified in any way or re-rolled through
+    any means.
+  sourcePage: "339"
+
+- id: exhaust
+  name: Exhaust
+  effect: >-
+    If a Move has the Exhaust keyword, the user forfeits their Standard and Shift actions on their next turn, and forfeits
+    their trainer’s Command. If any of these actions has already been used up, the move Fails and does not activate.
+  sourcePage: "339"
+
+- id: friendly
+  name: Friendly
+  effect: Moves with the Friendly Keyword do not hit allies.
+  sourcePage: "340"
+
+- id: five-strike
+  name: Five Strike
+  effect: >-
+    Whenever a Move with Five Strike is used, roll 1d8. On a result of 1, the attack hits one time. On a result of 2 or 3,
+    the attack hits two times. On a result of 4, 5, or 6, the attack hits three times. On a result of 7, the attack hits
+    four times. On a roll of 8, the attack hits five times. Multiply the Move’s Damage Base by the number of times hit; that
+    becomes its new Damage Base. You may always apply Technician to Moves with Five Strike. Apply STAB and all other effects
+    that raise Damage Base only after the Move’s final Damage Base has been calculated.
+  sourcePage: "340"
+
+- id: groundsource
+  name: Groundsource
+  effect: >-
+    Moves with the Groundsource keyword do not have their Accuracy modified by targeting into Rough Terrain and ignore
+    Blocking Terrain.
+  sourcePage: "340"
+
+- id: hazard
+  name: Hazard
+  effect: >-
+    If a Move has the Hazard keyword, the effect covers a portion of the field of battle. A Hazard only affects the foes
+    under certain circumstances. You may put extra Layers of the Move with Hazard if the Move allows, but only one per usage
+    of the Move.
+  sourcePage: "340"
+
+- id: illusion
+  name: Illusion
+  effect: These Moves are Illusions, and may be ignored by Trainers with the Clairsentient Feature.
+  sourcePage: "340"
+
+- id: interrupt
+  name: Interrupt
+  effect: >-
+    Interrupt Moves may be declared in the middle of another combatant’s turn to allow the user to take an action. They work
+    similarly to Priority (Advanced, Limited) effects in that they only allow you to take the action that has Interrupt and
+    not a full turn.
+  sourcePage: "340"
+
+- id: pass
+  name: Pass
+  effect: >-
+    At any point during a Shift, the user may declare a move with the Pass keyword. Once the Move is declared, the user may
+    move forward only in a straight line, for up to 4 meters, treating foes as Regular Terrain and moving through any
+    enemies in its path. The user must end in an empty square. The Pass Move attacks all targets in each square it dashes
+    through, but each target may be hit only once. The user must end their Shift at the end of the dash. Shifting as a
+    result of the Pass keyword does not provoke Attacks of Opportunity.
+  sourcePage: "340"
+
+- id: fling
+  name: Fling
+  effect: >-
+    The Move Fling is very unique! Its effect depends on the held item of the user. If used a Trainer, they must throw an
+    item in either hand.
+  items:
+    - name: Consumables · No Damage
+      text: >-
+        The target of the attack takes no damage, and instead consumes the thrown item. This includes Basic Restoratives and
+        Herbs, but not Bandages, Refreshments, or other items that are used as an Extended Action. When used this way,
+        Restoratives don’t cause the target to forfeit a turn.
+    - name: Poison Items · DB 3
+      text: The target becomes Poisoned. This category includes Toxic Orbs, and Poison-Type Boosters, Braces, and Plates.
+    - name: Fire Items · DB 3
+      text: The target becomes Burned. This category includes Flame Orbs, and Fire-type Boosters, Braces, and Plates.
+    - name: Poké Balls · DB 3
+      text: >-
+        A Capture Attempt may be made after damage is applied, if the ball is thrown at a valid target. This category
+        includes all Poké Balls and Apricorn Balls.
+    - name: Other · DB 6
+      text: Anything not specifically falling in any other category.
+    - name: Held Items · DB 7
+      text: >-
+        This has no special effect. This category includes all Evolutionary Stones, Keepsakes, and Held Items not otherwise
+        listed here.
+    - name: Rare Item · DB 10
+      text: >-
+        This includes the Metal Powder, Rare Leek, Thick Club, and Pink Pearl Items, but only if the user is able to benefit
+        from that item.
+    - name: Lagging Item · DB 12
+      text: This includes Iron Balls, and any Lagging Item.
+    - name: Weapon · See Effect
+      text: >-
+        The user instead makes a ranged Struggle Attack using the thrown Weapon to determine damage, but using Fling’s
+        Accuracy.
+  sourcePage: "340"
+
+- id: pledge
+  name: Pledge
+  effect: >-
+    Pledge Moves can generate a number of special effects. A Rainbow lasts for 5 rounds and increases the Effect Range of
+    all allies’ attacks by +3. A Fire Hazard is a special type of Hazard. Any targets that begin or end their turn on a Fire
+    Hazard are Burned. Anyone that passes through a Fire Hazard takes damage equal to 1/8th of their Max Hit Points. If a
+    Ground, Rock, or Water-Type Move targets a square (or a target in a square) with Fire Hazard in them, the Fire Hazards
+    are destroyed. All effects that destroy Hazards extinguish Fire Hazards.
+  sourcePage: "341"
+
+- id: powder
+  name: Powder
+  effect: Moves with the Powder keyword have no effect on Grass Type Pokémon.
+  sourcePage: "341"
+
+- id: priority
+  name: Priority
+  effect: >-
+    If the user has not already acted this turn, a Move with the Priority keyword may be declared to act immediately; the
+    user takes their full turn, ignoring initiative. This counts as their turn for the round. A priority Move may not be
+    declared during someone else’s turn; it must be declared between turns. Priority also comes in Priority (Limited) and
+    Priority (Advanced) varieties. The Priority (Limited) keyword is like Priority except the user may not take their full
+    turn; they may only take the action that itself has Priority and take the rest of their turn on their own Initiative
+    Count. For example, Orders are Priority (Limited), meaning the user only uses their Standard Action and does not take a
+    full turn. Priority (Advanced) Moves don’t require that the user hasn’t acted that turn; if they have, they simply give
+    up their turn on the following round.
+  sourcePage: "341"
+
+- id: push
+  name: Push
+  effect: >-
+    The target of the attack is Pushed a specified amount of meters. Unless specified, the Push direction should be away
+    from the user.
+  sourcePage: "341"
+
+- id: reaction
+  name: Reaction
+  effect: >-
+    Reactions work exactly like Interrupts, except that they happen after the triggering condition is fully resolved,
+    instead of before. Thus, the user must survive the trigger condition to be able to perform the reaction.
+  sourcePage: "341"
+
+- id: recoil
+  name: Recoil
+  effect: >-
+    When a Move says to Recoil, total the amount of damage the target took from your attack, then multiply by the fraction
+    paired with the Keyword Recoil. The Move’s user loses Hit Points equal to that result.
+  sourcePage: "341"
+
+- id: set-up
+  name: Set-Up
+  effect: >-
+    These are two-turn Moves which require the user to prepare in some way. On the first turn, the Set-Up Effect is used;
+    then on the following turn the Resolution Effect occurs.
+  sourcePage: "341"
+
+- id: shield
+  name: Shield
+  effect: >-
+    Moves with this Keyword are Interrupts that are triggered by foes’ attacks. They usually prevent the effect of attacks
+    in some manner.
+  sourcePage: "341"
+
+- id: smite
+  name: Smite
+  effect: >-
+    When Moves with the Smite keyword Miss, instead of doing no damage, they deal damage as if the attack were resisted one
+    step further. Targets dealt damage this way do not suffer any secondary effects of the Move.
+  sourcePage: "341"
+
+- id: social
+  name: Social
+  effect: >-
+    Moves with the Social Keyword are based on social manipulation. They cannot be Intercepted and ignore the effects of
+    Substitute. Some Features and other effects also take advantage of this Keyword.
+  sourcePage: "341"
+
+- id: sonic
+  name: Sonic
+  effect: Moves with the Sonic Keyword are based on sound. They ignore the effects of Substitute.
+  sourcePage: "341"
+
+- id: spirit-surge
+  name: Spirit Surge
+  effect: >-
+    A Move with the Spirit Surge keyword will have its Effect activate even if the Move does not hit a target. If the Move
+    requires a certain Accuracy Roll, the roll must still be met.
+  sourcePage: "341"
+
+- id: trigger
+  name: Trigger
+  effect: Moves with the Trigger keyword are ONLY able to be used whenever the condition in their Effect line is met.
+  sourcePage: "341"
+
+- id: vortex
+  name: Vortex
+  effect: >-
+    While in a Vortex, the target is Slowed, Trapped, and loses a Tick of Hit Points at the beginning of each turn. At the
+    end of each turn, the user may roll 1d20 to end all of these effects; during the first turn, they must roll a 20 or
+    higher to dispel the vortex. The DC is lowered by 6 each following turn, automatically wearing off on the fifth turn
+    (20, 14, 8, 2, Dispel)
+  sourcePage: "341"
+
+- id: weather
+  name: Weather
+  effect: >-
+    Moves with the Weather keyword affects an area, changing the rules of the battle. Damage can be altered and even the
+    Effects of moves can change depending on the Weather in battle. There can only be one Weather Effect in place at a time;
+    new Weather Effects replace old Weather Effects. Weather Conditions last 5 rounds.
+
+    Note that despite their names, Weather Conditions are not usually found as natural occurrences. A bright and sunny day
+    does not count as Sunny Weather, nor does rain count as Rainy Weather. However, particularly severe examples of the
+    corresponding weather can count. For example, a tropical rainstorm could count as Rainy weather.
+  items:
+    - name: Hail
+      text: >-
+        While it is Hailing, all non-Ice Type Pokémon lose a Tick of Hit Points at the beginning of their turn.
+
+        » Blizzard cannot miss in Hail.
+
+        » Users with Ice Body recover a Tick of Hit Points at the beginning of each turn.
+
+        » Users with Snow Cloak have their Evasion increased by +2 and adjacent allies are not damaged.
+
+        » Users with Thermosensitive have Movement Capabilities reduced by half.
+    - name: Rainy
+      text: >-
+        While Rainy, Water-Type Attacks gain a +5 bonus to Damage Rolls, and Fire-Type Attacks suffer a -5 Damage penalty.
+
+        » Thunder and Hurricane cannot miss in Rain.
+
+        » Users with Hydration are cured of one Status Affliction at the end of each turn.
+
+        » Users with Rain Dish recover a Tick of Hit Points at the beginning of each turn.
+
+        » Users with Swift Swim have their Speed Combat Stages increased by +4.
+
+        » Users with Desert Weather gain 1/16th of their Max Hit Points at the end of each turn.
+
+        » Users wth Dry Skin gain a Tick of Hit Points at the end of each turn.
+    - name: Sandstorm
+      text: >-
+        While it is Sandstorming, all non-Ground, Rock, or Steel Type Pokémon lose a Tick of Hit Points at the beginning of
+        their turn.
+
+        » Users with Sand Force gain a +5 Damage Bonus to Ground, Rock, and Steel-Type Moves.
+
+        » Users with Sand Rush have their Speed Combat Stages increased by +4.
+
+        » Users with Desert Weather are immune to Sandstorm.
+    - name: Sunny
+      text: >-
+        While Sunny, Fire-Type Attacks gain a +5 bonus to Damage Rolls, and Water-Type Attacks suffer a -5 Damage penalty.
+
+        » Thunder and Hurricane are AC 11 in Sun.
+
+        » Users with Dry Skin lose a Tick of Hit Points at the end of each turn.
+
+        » Users with Thermosensitive have their Attack and Special Attack Combat Stages increased by +2.
+
+        » Users with Desert Weather resist Fire-Type Moves one step further.
+
+        » Users with Sun Blanket gain 1/16th of their Max Hit Points at the beginning of each turn.
+
+        » Users with Leaf Guard are cured of one Status Affliction at the end of each turn.
+
+        » Users with Harvest automatically retain uses of Digestion Buffs.
+
+        » Users with Chlorophyll have their Speed Combat Stages increased by +4.
+
+        » Users with Flower Gift can create a Burst 4 that increases the Stats of allies and the user by two 2 Combat
+        Stages, distributed as they wish.
+    - name: Forecast
+      text: >-
+        Users with Forecast change their Type based on the Weather. Fire-Type if Sunny, Water-Type if Rainy, Ice-Type if
+        Hailing, and Rock-Type if in a Sandstorm.
+    - name: Weather Ball
+      text: >-
+        Weather Ball changes Types in Weather. Fire-Type if Sunny, Water-Type if Rainy, Ice-Type if Hailing, and Rock-Type
+        if in a Sandstorm.
+  sourcePage: "341–342"
+
+- id: weight-class
+  name: Weight Class
+  effect: A Move with the Weight Class Keyword refers to the following.
+  items:
+    - name: Weight Class 1
+      text: 0 – 25 lbs; 0 – 11 kg
+    - name: Weight Class 2
+      text: 25 – 55 lbs; 11 – 25 kg
+    - name: Weight Class 3
+      text: 55 – 110 lbs; 25 – 50 kg
+    - name: Weight Class 4
+      text: 110 – 220 lbs; 50 – 100 kg
+    - name: Weight Class 5
+      text: 220 – 440 lbs; 100 – 200 kg
+    - name: Weight Class 6
+      text: Any Pokémon heavier than 440 lbs; 200 kg
+    - name: Weight Class 7
+      text: Any Pokémon heavier than 450 lbs with the Heavy Metal Ability.
+  sourcePage: "342"

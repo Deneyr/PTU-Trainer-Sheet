@@ -16,7 +16,8 @@ test('every Feature and Edge of both books is in full text', () => {
 test('an Edge that teaches a Move lists it (Core pp. 54–55)', () => {
   for (const item of catalog.edges) {
     const move = /^You learn the Move (.+)\.$/.exec(item.effect)?.[1];
-    assert.deepEqual(plain(item.moveList || null), move ? { 1: [move] } : null, item.id);
+    const taught = (catalog.relations.grants[item.id] || []).filter(grant => grant.move).map(grant => catalog.moves.find(entry => entry.id === grant.move).name);
+    assert.deepEqual(plain(taught), move ? [move] : [], item.id);
   }
 });
 

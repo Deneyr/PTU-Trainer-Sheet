@@ -104,10 +104,21 @@ features:
     tags: [+HP, Ranked 3]
     activation: Static
     effect: You learn two Athlete Moves marked with the Rank of this Feature you are taking or lower.
-    moveList:
-      1: [Bind, Block, Slam, Strength]
-      2: [Body Slam, Take Down, Extreme Speed]
-      3: [Mega Kick, Facade, Retaliate]
+    choice:
+      label: Move
+      of: move
+      count: 2
+      options:
+        - {name: Bind, rank: 1}
+        - {name: Block, rank: 1}
+        - {name: Slam, rank: 1}
+        - {name: Strength, rank: 1}
+        - {name: Body Slam, rank: 2}
+        - {name: Take Down, rank: 2}
+        - {name: Extreme Speed, rank: 2}
+        - {name: Mega Kick, rank: 3}
+        - {name: Façade, rank: 3}
+        - {name: Retaliate, rank: 3}
     sourcePage: "155"
     prerequisites: "Rank 1: Athlete; Rank 2: Athlete, Expert Athletics; Rank 3: Athlete, Master Athletics"
     relations:

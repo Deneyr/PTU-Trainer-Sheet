@@ -59,6 +59,7 @@ features:
       Embrace require that Embrace to be chosen.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - name: Defend Order

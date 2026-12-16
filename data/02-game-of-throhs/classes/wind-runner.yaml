@@ -70,6 +70,7 @@ features:
     effect: You may learn two Moves from the list below, marked with the Raging Winds Rank you are gaining or lower.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - name: Aerial Ace

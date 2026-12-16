@@ -1,0 +1,200 @@
+# Pokémon Tabletop United 1.05 Core: Fairy Moves
+
+- id: aromatic-mist
+  name: Aromatic Mist
+  frequency: EOT
+  damageClass: Status
+  range: Burst 1
+  effect: All allies in Aromatic Mist’s area of effect have their Special Defense raised 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "360"
+
+- id: baby-doll-eyes
+  name: Baby-Doll Eyes
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target, Priority, Social
+  effect: The target’s Attack is lowered 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "360"
+
+- id: charm
+  name: Charm
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: Charm lowers the target’s Attack 2 Combat Stages.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "360"
+
+- id: crafty-shield
+  name: Crafty Shield
+  frequency: Scene
+  damageClass: Status
+  range: Burst 2, Interrupt, Shield, Trigger
+  effect: >-
+    If the user or an Ally within 2 meters of Crafty Shield’s user is hit by a Status Move, you may use Crafty Shield as an
+    Interrupt. All targets in Crafty Shield’s area-of-effect including the user, are instead not hit by the triggering Move
+    and do not suffer any of its effects.
+  contestType: Smart
+  contestEffect: Inversed Appeal
+  sourcePage: "360"
+
+- id: dazzling-gleam
+  name: Dazzling Gleam
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Cone 2
+  effect: None
+  contestType: Cute
+  contestEffect: Exhausting Act
+  sourcePage: "360"
+
+- id: disarming-voice
+  name: Disarming Voice
+  frequency: At-Will
+  damageBase: 4
+  damageClass: Special
+  range: Burst 1
+  effect: Disarming Voice cannot miss.
+  contestType: Cute
+  contestEffect: Exhausting Act
+  sourcePage: "360"
+
+- id: draining-kiss
+  name: Draining Kiss
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: Melee, 1 Target
+  effect: After the target takes damage, the user gains Hit Points equal to half of the damage they dealt to the target.
+  contestType: Cute
+  contestEffect: Good Show!
+  sourcePage: "360"
+
+- id: fairy-lock
+  name: Fairy Lock
+  frequency: Scene
+  damageClass: Status
+  range: Burst 3, Friendly
+  effect: >-
+    All legal targets become Trapped and Slowed while the user remains in the encounter. This effect ends if the user
+    switches or is Fainted.
+  contestType: Cute
+  contestEffect: Unsettling
+  sourcePage: "360"
+
+- id: fairy-wind
+  name: Fairy Wind
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 6, 1 Target
+  effect: None
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "361"
+
+- id: flower-shield
+  name: Flower Shield
+  frequency: Scene
+  damageClass: Status
+  range: Burst 2
+  effect: All Grass Type Pokémon in Flower Shield’s area of effect have their Defense raised by +2 Combat Stages.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "361"
+
+- id: geomancy
+  name: Geomancy
+  frequency: Scene
+  damageClass: Status
+  range: Self, Set-Up
+  setUpEffect: >-
+    The user may not shift this round. The user may create as many squares of Rough Terrain as it wants within a Burst 3 as
+    plants burst through the ground, regardless of the surface material.
+  resolutionEffect: The user raises its Special Attack, Special Defense, and Speed by 2 Combat Stages each.
+  contestType: Beauty
+  contestEffect: Catching Up
+  sourcePage: "361"
+
+- id: light-of-ruin
+  name: Light of Ruin
+  frequency: Scene
+  ac: 4
+  damageBase: 14
+  damageClass: Special
+  range: 8, Ranged Blast 3, Smite, Recoil 1/2
+  effect: None
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "361"
+
+- id: misty-terrain
+  name: Misty Terrain
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    The area becomes Misty for 5 turns. While Misty, all Pokémon and Trainers standing on the ground ignore the first turn
+    of all Status Afflictions, and Dragon-type attacks targeting or originating from a grounded Pokémon or Trainer take a
+    -10 Penalty to Damage Rolls.
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "361"
+
+- id: moonblast
+  name: Moonblast
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Moonblast lowers the target’s Special Attack by 1 Combat Stage on 15+.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+  sourcePage: "361"
+
+- id: moonlight
+  name: Moonlight
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user regains Hit Points equal to half of its full Hit Point value. If it is Sunny, the user gains 2/3 of its full
+    Hit Point value. If it is Rainy, Sand Storming or Hailing the user gains 1/4 of their full Hit Point value.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+  sourcePage: "361"
+
+- id: play-rough
+  name: Play Rough
+  frequency: EOT
+  ac: 4
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Play Rough lowers the target’s Attack 1 Combat Stage on 17-20 during Accuracy Check.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "361"
+
+- id: sweet-kiss
+  name: Sweet Kiss
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: The target becomes Confused. On miss, the target suffers a -2 penalty to Accuracy Rolls for one full round.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "362"

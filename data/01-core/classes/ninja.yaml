@@ -28,13 +28,15 @@ relations:
   requires:
     - {skill: Stealth, rank: Novice}
     - {skill: Combat, rank: Novice}
+  grants:
+    - move: double-team
+    - move: poison-powder
 features:
   - id: ninja-ninja
     name: Ninja
     tags: [Class, +Speed]
     activation: Static
     effect: You learn the Moves Double Team and Poison Powder.
-    moveList: {1: [Double Team, Poison Powder]}
     sourcePage: "184"
 
   - id: ninja-ninja-s-arsenal
@@ -114,10 +116,12 @@ features:
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Substitute and Toxic.
-    moveList: {1: [Substitute, Toxic]}
     sourcePage: "184"
     prerequisites: Poison Weapons, Master Stealth
     relations:
       requires:
         - feature: ninja-poison-weapons
         - {skill: Stealth, rank: Master}
+      grants:
+        - move: substitute
+        - move: toxic

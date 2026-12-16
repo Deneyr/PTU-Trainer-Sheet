@@ -24,6 +24,9 @@ prerequisites: Two of Acrobatics, Athletics, and Stealth at Novice Rank
 relations:
   requires:
     - {skill: [Acrobatics, Athletics, Stealth], count: 2, rank: Novice}
+  grants:
+    - move: feint-attack
+    - move: thief
 features:
   - id: rogue-rogue
     name: Rogue
@@ -31,7 +34,6 @@ features:
     activation: Static
     effect: You learn the Moves Feint Attack and Thief.
     note: Acrobatics, Athletics, and Stealth are referred to as “Rogue Skills” as short-hand.
-    moveList: {1: [Feint Attack, Thief]}
     sourcePage: "169"
 
   - id: rogue-cutthroat
@@ -68,13 +70,15 @@ features:
     tags: [+Attack]
     activation: Static
     effect: You learn the Moves Pursuit and Sucker Punch.
-    moveList: {1: [Pursuit, Sucker Punch]}
     sourcePage: "169"
     prerequisites: Rogue, two Rogue Skills at Adept Rank
     relations:
       requires:
         - feature: rogue-rogue
         - {skill: [Acrobatics, Athletics, Stealth], count: 2, rank: Adept}
+      grants:
+        - move: pursuit
+        - move: sucker-punch
 
   - id: rogue-underhanded-tactics
     name: Underhanded Tactics
@@ -99,13 +103,15 @@ features:
     tags: [+Attack]
     activation: Static
     effect: You learn the Moves Assurance and Payback.
-    moveList: {1: [Assurance, Payback]}
     sourcePage: "169"
     prerequisites: Unexpected Attacks, two Rogue Skills at Expert Rank
     relations:
       requires:
         - feature: rogue-unexpected-attacks
         - {skill: [Acrobatics, Athletics, Stealth], count: 2, rank: Expert}
+      grants:
+        - move: assurance
+        - move: payback
 
   - id: rogue-scoundrels-strike
     name: Scoundrel’s Strike

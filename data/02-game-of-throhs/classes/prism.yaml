@@ -22,13 +22,15 @@ relations:
     - {edge: elemental-connection, choice: Normal}
     - {skill: General Education, rank: Novice}
     - {skill: Charm, rank: Novice}
+  grants:
+    - move: flash
+    - move: swift
 features:
   - id: prism-prism
     name: Prism
     tags: [Class, +Special Attack]
     activation: Static
     effect: You learn the Moves Flash and Swift.
-    moveList: {1: [Flash, Swift]}
     sourcePage: "85"
 
   - id: prism-blinding-brightness
@@ -49,26 +51,30 @@ features:
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Tri-Attack and Weather Ball.
-    moveList: {1: [Tri Attack, Weather Ball]}
     sourcePage: "85"
     prerequisites: Prism, Expert Charm or General Education
     relations:
       requires:
         - feature: prism-prism
         - {skill: [Charm, General Education], rank: Expert}
+      grants:
+        - move: tri-attack
+        - move: weather-ball
 
   - id: prism-rainbow-surge
     name: Rainbow Surge
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Hyper Beam and Morning Sun.
-    moveList: {1: [Hyper Beam, Morning Sun]}
     sourcePage: "85"
     prerequisites: Sparkle, Master Charm or General Education
     relations:
       requires:
         - feature: prism-sparkle
         - {skill: [Charm, General Education], rank: Master}
+      grants:
+        - move: hyper-beam
+        - move: morning-sun
 
   - id: prism-lucent-mirage
     name: Lucent Mirage

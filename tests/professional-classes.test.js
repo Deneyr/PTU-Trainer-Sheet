@@ -100,5 +100,5 @@ test('Witch Hunter gives Psionic Sight, or another Feature when it is already ow
   const options = own => open(own, source(own, 'researcher-witch-hunter'));
   assert.deepEqual(options(sheet([])), ['psionic-sight']);
   const other = options(sheet(['psionic-sight']));
-  assert.ok(other.includes('signature-move') && other.includes('researcher-mental-resistance') && !other.includes('psionic-sight'));
+  assert.ok(!other.includes('signature-move') && other.includes('researcher-mental-resistance') && !other.includes('psionic-sight'));
 });

@@ -1,3 +1,11 @@
+## v0.4.149
+- Added the 612 Moves of the Core book, by Type (Core pp. 346–435), its 20 weapon Moves (pp. 288–291), and 14 Moves of Game of Throhs (pp. 34, 44–45), with their keywords (Core pp. 339–342) and the Damage Charts (p. 237).
+- Trainer Moves lists the Moves learned from Features and Edges, with their figures. Select one to read its rules. A Move added by hand is completed when its name is known.
+- The rules of a Feature include the full text of its Moves.
+- Athletic Moves (Core p. 155) and Martial Training (p. 161) let the Trainer choose two Moves at each Rank, instead of showing the whole list. Saved Trainers are asked to choose theirs.
+- Fighter's Versatility, Signature Move and Type Expertise check the Trainer's Moves (Core p. 63). Moves added by hand are left to review, since they may be temporary.
+- Moves that grant Power, High Jump, Long Jump or Swim change the Trainer's Capabilities (Core p. 338).
+
 ## v0.4.148
 - Added the 365 Abilities of the Core book in full text (Core pp. 311–336), with their keywords (p. 310), and Phase Shift (GoT p. 35).
 - The Trainer HUD lists the Trainer's Abilities, chosen or given by Features. Select one to read its rules.

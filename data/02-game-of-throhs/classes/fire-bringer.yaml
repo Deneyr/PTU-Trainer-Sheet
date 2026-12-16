@@ -17,6 +17,7 @@ skills: [Combat, Focus]
 skillsLabel: Combat, Focus
 choice:
   label: Move
+  of: move
   count: 2
   options:
     - name: Flame Burst
@@ -92,6 +93,7 @@ features:
       taking or lower.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - name: Flamethrower

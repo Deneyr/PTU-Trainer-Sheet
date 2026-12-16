@@ -23,13 +23,15 @@ relations:
     - {edge: elemental-connection, choice: Dark}
     - {skill: Guile, rank: Novice}
     - {skill: Stealth, rank: Novice}
+  grants:
+    - move: feint-attack
+    - move: snarl
 features:
   - id: shade-caller-shade-caller
     name: Shade Caller
     tags: [Class, +Attack or Special Attack]
     activation: Static
     effect: You learn the Moves Faint Attack and Snarl.
-    moveList: {1: [Feint Attack, Snarl]}
     sourcePage: "65"
 
   - id: shade-caller-twisted-soul
@@ -65,26 +67,30 @@ features:
     tags: [+Attack or Special Attack]
     activation: Static
     effect: You learn Dark Pulse and Night Slash
-    moveList: {1: [Dark Pulse, Night Slash]}
     sourcePage: "65"
     prerequisites: Shade Caller, Expert Guile or Stealth
     relations:
       requires:
         - feature: shade-caller-shade-caller
         - {skill: [Guile, Stealth], rank: Expert}
+      grants:
+        - move: dark-pulse
+        - move: night-slash
 
   - id: shade-caller-heart-of-darkness
     name: Heart of Darkness
     tags: [+Attack or Special Attack]
     activation: Static
     effect: You learn Night Daze and Punishment
-    moveList: {1: [Night Daze, Punishment]}
     sourcePage: "65"
     prerequisites: Sharpen Shadows, Master Guile or Stealth
     relations:
       requires:
         - feature: shade-caller-sharpen-shadows
         - {skill: [Guile, Stealth], rank: Master}
+      grants:
+        - move: night-daze
+        - move: punishment
 
   - id: shade-caller-world-of-darkness
     name: World of Darkness

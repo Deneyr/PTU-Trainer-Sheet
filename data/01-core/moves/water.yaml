@@ -1,0 +1,358 @@
+# Pokémon Tabletop United 1.05 Core: Water Moves
+
+- id: aqua-jet
+  name: Aqua Jet
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None
+  contestType: Beauty
+  contestEffect: Saving Grace
+  sourcePage: "432"
+
+- id: aqua-ring
+  name: Aqua Ring
+  frequency: Scene
+  damageClass: Status
+  range: Self, Coat
+  effect: >-
+    Aqua Ring covers the user in a Coat that heals the user at the beginning of their turn. The user is healed a Tick of Hit
+    Points each turn.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "432"
+
+- id: aqua-tail
+  name: Aqua Tail
+  frequency: EOT
+  ac: 4
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, Pass
+  effect: None
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "432"
+
+- id: brine
+  name: Brine
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: If the target’s Hit Points are under 50%, Brine’s Damage Base is increased to Damage Base 13 (4d10+10 / 35).
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "432"
+
+- id: bubble
+  name: Bubble
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: Burst 1
+  effect: Bubble lowers the target’s Speed on 16+.
+  contestType: Cute
+  contestEffect: Desperation
+  sourcePage: "432"
+
+- id: bubble-beam
+  name: Bubble Beam
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Bubble Beam lowers the target’s Speed on 18+.
+  contestType: Beauty
+  contestEffect: Desperation
+  dataNote: The book prints “3d6+10 / 21” for this Damage Base, but its chart gives 2d8+10 / 19 (Core p. 237).
+  sourcePage: "432"
+
+- id: clamp
+  name: Clamp
+  frequency: Static
+  damageClass: Static
+  effect: >-
+    The user gains a +1 Bonus to Accuracy Rolls made to initiate Grapple Maneuvers, and +2 to Skill Checks made to initiate
+    Grapple Maneuvers or gain Dominance. Whenever the user gains Dominance in a Grapple, the target of the Grapple loses a
+    Tick of Hit Points.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "432"
+
+- id: crabhammer
+  name: Crabhammer
+  frequency: EOT
+  ac: 4
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Crabhammer is a Critical Hit on 18+.
+  contestType: Tough
+  contestEffect: Exhausting Act
+  sourcePage: "432"
+
+- id: dive
+  name: Dive
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Burst 1, Set-Up, Full Action
+  setUpEffect: >-
+    The user moves underwater and their turn ends. The user must be in water at least 10 meters deep to use Dive. While
+    underwater, the user may not be targeted by Moves.
+  resolutionEffect: >-
+    The user may shift horizontally using their underwater speed, and then may shift straight up until reaching a target.
+    The user then attacks with Dive, creating a Burst 1.
+  special: Swim +3
+  capabilityBonuses: {swim: 3}
+  contestType: Beauty
+  contestEffect: Special Attention
+  sourcePage: "433"
+
+- id: hydro-cannon
+  name: Hydro Cannon
+  frequency: Daily x2
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: Line 9, Smite, Exhaust
+  effect: None
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "433"
+
+- id: hydro-pump
+  name: Hydro Pump
+  frequency: Scene x2
+  ac: 4
+  damageBase: 11
+  damageClass: Special
+  range: 6, 1 Target, Push
+  effect: The target is pushed away from the user 3 meters.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "433"
+
+- id: muddy-water
+  name: Muddy Water
+  frequency: EOT
+  ac: 5
+  damageBase: 9
+  damageClass: Special
+  range: Close Blast 2
+  effect: >-
+    As a Shift Action, the user may Move to any open square in Muddy Water’s area of effect without provoking any Attacks of
+    Opportunity. On 16+, the Accuracy of all targets is lowered by 1.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "433"
+
+- id: octazooka
+  name: Octazooka
+  frequency: At-Will
+  ac: 3
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: On an Even-Numbered Roll, the target’s Accuracy is Lowered by 1.
+  contestType: Tough
+  contestEffect: Incentives
+  sourcePage: "433"
+
+- id: origin-pulse
+  name: Origin Pulse
+  frequency: Scene x2
+  ac: 5
+  damageBase: 12
+  damageClass: Special
+  range: Close Blast 3, Smite
+  effect: None
+  contestType: Beauty
+  contestEffect: Desperation
+  sourcePage: "433"
+
+- id: rain-dance
+  name: Rain Dance
+  frequency: Daily x2
+  damageClass: Status
+  range: Field, Weather
+  effect: >-
+    The weather becomes Rainy for 5 rounds. While Rainy, Water-Type Attacks gain a +5 bonus to Damage Rolls, and Fire-Type
+    Attacks suffer a -5 Damage penalty.
+  contestType: Tough
+  contestEffect: Sabotage
+  sourcePage: "433"
+
+- id: razor-shell
+  name: Razor Shell
+  frequency: EOT
+  ac: 3
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Razor Shell lowers the Target’s Defense 1 Combat Stage on an Even-Numbered Roll.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "434"
+
+- id: scald
+  name: Scald
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 5, 1 Target
+  effect: Scald Burns the target on 15+.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "434"
+
+- id: soak
+  name: Soak
+  frequency: Daily
+  ac: 2
+  damageClass: Status
+  range: 5, 1 Target
+  effect: The target gains the Water Type in addition to its other Types for 5 turns.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "434"
+
+- id: surf
+  name: Surf
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: Line 6
+  effect: >-
+    As a Shift Action, the user may Move to any open square in Surf ’s area of effect without provoking any Attacks of
+    Opportunity.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "434"
+
+- id: water-gun
+  name: Water Gun
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 4, 1 Target
+  effect: None
+  special: Grants Fountain
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "434"
+
+- id: water-pledge
+  name: Water Pledge
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target, Pledge
+  effect: >-
+    If an ally uses Fire Pledge or Grass Pledge, you may use Water Pledge as Priority (Advanced) immediately after their
+    turn to target the same foe. If used in conjunction with Fire Pledge, a Rainbow is created that lasts for 5 rounds. If
+    used in conjunction with Grass Pledge, the target and all foes adjacent to the target are slowed and have their Speed
+    reduced by 2 Combat Stages. Consult the Pledge keyword for additional details.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "434"
+
+- id: water-pulse
+  name: Water Pulse
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 8, 1 Target, Aura
+  effect: Water Pulse Confuses the target on 17+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "434"
+
+- id: water-shuriken
+  name: Water Shuriken
+  frequency: EOT
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike, Priority
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "435"
+
+- id: water-sport
+  name: Water Sport
+  frequency: EOT
+  damageClass: Status
+  range: Burst 2, Coat
+  effect: >-
+    All targets in the burst, including the user, gain a Coat which grants them 1 Step of Resistance to Fire Type Moves.
+    After a target has been hit by a damaging Fire Type Move, the coat is removed.
+  special: Grants Fountain
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "435"
+
+- id: water-spout
+  name: Water Spout
+  frequency: Daily
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: Burst 1*
+  effect: >-
+    For each 10% of HP the user is missing, Water Spout’s Damage Base is reduced by 1. Water Spout creates a 1 meter burst,
+    but also affects an area 10 meters tall straight up.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "435"
+
+- id: waterfall
+  name: Waterfall
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Waterfall Flinches the target on 17+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "435"
+
+- id: whirlpool
+  name: Whirlpool
+  frequency: Scene x2
+  ac: 4
+  damageBase: 4
+  damageClass: Special
+  range: 3, 1 Target
+  keywords: [Vortex]
+  effect: The target is put in a Vortex.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "435"
+
+- id: withdraw
+  name: Withdraw
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user becomes Withdrawn. While Withdrawn, the user becomes immune to Critical Hits and gain 15 Damage Reduction.
+    However, while Withdrawn, the user cannot Shift, and may only use self-targeting Moves. The user may stop being
+    Withdrawn as a Shift Action.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "435"

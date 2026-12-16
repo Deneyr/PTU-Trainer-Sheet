@@ -119,9 +119,6 @@ features:
     effect: >-
       Your Pokémon with at least 3d6 in their Beauty Stat from Poffins may activate Beautiful Ballet as a Standard Action to
       perform one of the following Moves. They must still follow frequency limits as usual for these Moves.
-    moveList:
-      1: [Captivate, Mist]
-      2: [Lovely Kiss, Mean Look]
     sourcePage: "115"
     specialization: Beauty
     prerequisites: "Rank 1: Style Expert, Beauty as Chosen Stat, Novice Intuition; Rank 2: Expert Intuition"
@@ -133,6 +130,11 @@ features:
           - {skill: Intuition, rank: Novice}
         2:
           - {skill: Intuition, rank: Expert}
+      grants:
+        - {move: captivate, rank: 1, pokemon: true, temporary: true}
+        - {move: mist, rank: 1, pokemon: true, temporary: true}
+        - {move: lovely-kiss, rank: 2, pokemon: true, temporary: true}
+        - {move: mean-look, rank: 2, pokemon: true, temporary: true}
 
   - id: style-expert-fabulous-max
     name: Fabulous Max
@@ -176,9 +178,6 @@ features:
     effect: >-
       Your Pokémon with at least 3d6 in their Cool Stat from Poffins may activate Cool Conduct as a Standard Action to
       perform one of the following Moves. They must still follow frequency limits as usual for these Moves.
-    moveList:
-      1: [Focus Energy, Noble Roar]
-      2: [Roar, Double Team]
     sourcePage: "116"
     specialization: Cool
     prerequisites: "Rank 1: Style Expert, Cool as Chosen Stat, Novice Command; Rank 2: Expert Command"
@@ -190,6 +189,11 @@ features:
           - {skill: Command, rank: Novice}
         2:
           - {skill: Command, rank: Expert}
+      grants:
+        - {move: focus-energy, rank: 1, pokemon: true, temporary: true}
+        - {move: noble-roar, rank: 1, pokemon: true, temporary: true}
+        - {move: roar, rank: 2, pokemon: true, temporary: true}
+        - {move: double-team, rank: 2, pokemon: true, temporary: true}
 
   - id: style-expert-rule-of-cool
     name: Rule of Cool
@@ -238,9 +242,6 @@ features:
     effect: >-
       Your Pokémon with at least 3d6 in their Cute Stat from Poffins may activate Cute Cuddle as a Standard Action to
       perform one of the following Moves. They must still follow frequency limits as usual for these Moves.
-    moveList:
-      1: [Charm, Block]
-      2: [Teeter Dance, Attract]
     sourcePage: "116"
     specialization: Cute
     prerequisites: "Rank 1: Style Expert, Cute as Chosen Stat, Novice Charm; Rank 2: Expert Charm"
@@ -252,6 +253,11 @@ features:
           - {skill: Charm, rank: Novice}
         2:
           - {skill: Charm, rank: Expert}
+      grants:
+        - {move: charm, rank: 1, pokemon: true, temporary: true}
+        - {move: block, rank: 1, pokemon: true, temporary: true}
+        - {move: teeter-dance, rank: 2, pokemon: true, temporary: true}
+        - {move: attract, rank: 2, pokemon: true, temporary: true}
 
   - id: style-expert-gleeful-steps
     name: Gleeful Steps
@@ -295,9 +301,6 @@ features:
     effect: >-
       Your Pokémon with at least 3d6 in their Smart Stat from Poffins may activate Smart Scheme as a Standard Action to
       perform one of the following Moves. They must still follow frequency limits as usual for these Moves.
-    moveList:
-      1: [Fake Tears, Calm Mind]
-      2: [Taunt, Flatter]
     sourcePage: "117"
     specialization: Smart
     prerequisites: "Rank 1: Style Expert, Smart as Chosen Stat, Novice Guile; Rank 2: Expert Guile"
@@ -309,6 +312,11 @@ features:
           - {skill: Guile, rank: Novice}
         2:
           - {skill: Guile, rank: Expert}
+      grants:
+        - {move: fake-tears, rank: 1, pokemon: true, temporary: true}
+        - {move: calm-mind, rank: 1, pokemon: true, temporary: true}
+        - {move: taunt, rank: 2, pokemon: true, temporary: true}
+        - {move: flatter, rank: 2, pokemon: true, temporary: true}
 
   - id: style-expert-calculated-assault
     name: Calculated Assault
@@ -352,9 +360,6 @@ features:
     effect: >-
       Your Pokémon with at least 3d6 in their Tough Stat from Poffins may activate Tough Tumble as a Standard Action to
       perform one of the following Moves. They must still follow frequency limits as usual for these Moves.
-    moveList:
-      1: [Scary Face, Spite]
-      2: [Glare, Bide]
     sourcePage: "117"
     specialization: Tough
     prerequisites: "Rank 1: Style Expert, Tough as Chosen Stat, Novice Intimidate; Rank 2: Expert Intimidate"
@@ -366,6 +371,11 @@ features:
           - {skill: Intimidate, rank: Novice}
         2:
           - {skill: Intimidate, rank: Expert}
+      grants:
+        - {move: scary-face, rank: 1, pokemon: true, temporary: true}
+        - {move: spite, rank: 1, pokemon: true, temporary: true}
+        - {move: glare, rank: 2, pokemon: true, temporary: true}
+        - {move: bide, rank: 2, pokemon: true, temporary: true}
 
   - id: style-expert-macho-charge
     name: Macho Charge

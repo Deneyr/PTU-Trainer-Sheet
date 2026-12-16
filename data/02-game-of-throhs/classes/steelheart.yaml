@@ -56,12 +56,14 @@ features:
     effect: >-
       You learn the Moves Bullet Punch and Metal Claw. You may use these Moves as Weapon Attacks when wielding Melee
       Weapons.
-    moveList: {1: [Bullet Punch, Metal Claw]}
     sourcePage: "91"
     prerequisites: Steelheart
     relations:
       requires:
         - feature: steelheart-steelheart
+      grants:
+        - move: bullet-punch
+        - move: metal-claw
 
   - id: steelheart-reactive-armour
     name: Reactive Armour
@@ -114,13 +116,15 @@ features:
     effect: >-
       You learn the Moves Meteor Mash and King’s Shield. You may use these Moves as Weapon Attacks when wielding Melee
       Weapons.
-    moveList: {1: [Meteor Mash, King’s Shield]}
     sourcePage: "91"
     prerequisites: Steelheart, Master Athletics or Focus
     relations:
       requires:
         - feature: steelheart-steelheart
         - {skill: [Athletics, Focus], rank: Master}
+      grants:
+        - move: meteor-mash
+        - move: kings-shield
 
 grantedFeatures:
   - id: call-to-arms-steelheart

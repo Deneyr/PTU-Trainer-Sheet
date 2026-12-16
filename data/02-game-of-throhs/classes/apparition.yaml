@@ -41,12 +41,14 @@ features:
     activation: Static
     effect: >-
       You learn the Moves Shadow Punch and Shadow Sneak. You may use these as Weapon Attacks when wielding Melee Weapons.
-    moveList: {1: [Shadow Punch, Shadow Sneak]}
     sourcePage: "77"
     prerequisites: Apparition
     relations:
       requires:
         - feature: apparition-apparition
+      grants:
+        - move: shadow-punch
+        - move: shadow-sneak
 
   - id: apparition-too-spooky
     name: Too Spooky
@@ -87,13 +89,15 @@ features:
     effect: >-
       You gain the Moves Shadow Claw and Phantom Force. You may use these Moves as Weapon Attacks when wielding Melee
       Weapons.
-    moveList: {1: [Shadow Claw, Phantom Force]}
     sourcePage: "77"
     prerequisites: Shadow Arms, Expert Intimidate or Occult Education
     relations:
       requires:
         - feature: apparition-shadow-arms
         - {skill: [Intimidate, Occult Education], rank: Expert}
+      grants:
+        - move: shadow-claw
+        - move: phantom-force
 
   - id: apparition-haunted-wounds
     name: Haunted Wounds

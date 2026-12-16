@@ -1,0 +1,270 @@
+# Pokémon Tabletop United 1.05 Core: Ice Moves
+
+- id: aurora-beam
+  name: Aurora Beam
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Aurora Beam lowers the target’s Attack 1 Combat Stage on 18+.
+  special: Grants Freezer
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "388"
+
+- id: avalanche
+  name: Avalanche
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    When declaring Avalanche, the user does nothing and may not Shift. At the end of the round, the user Shifts and uses
+    Avalanche on any legal target. If the target damaged the user this round, Avalanche has a Damage Base of 12 (4d10+15 /
+    40) instead.
+  contestType: Cool
+  contestEffect: Double Time
+  sourcePage: "388"
+
+- id: blizzard
+  name: Blizzard
+  frequency: Scene x2
+  ac: 7
+  damageBase: 11
+  damageClass: Special
+  range: 4, Ranged Blast 2, Smite
+  effect: Blizzard Freezes all legal target on 15+. If the target is in Hailing Weather, Blizzard cannot miss.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "388"
+
+- id: freeze-dry
+  name: Freeze-Dry
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    When calculating Weakness and Resistance for Freeze-Dry, Water-Typed targets calculate damage as if Water was weak to
+    Ice.
+  contestType: Tough
+  contestEffect: Saving Grace
+  sourcePage: "388"
+
+- id: freeze-shock
+  name: Freeze Shock
+  frequency: Scene
+  ac: 4
+  damageBase: 14
+  damageClass: Physical
+  range: 10, Single Target, Set-Up, Full Action
+  setUpEffect: The user may shift, then ends their turn.
+  resolutionEffect: The user uses Freeze Shock. Freeze Shock paralyzes on 15+.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "388"
+
+- id: frost-breath
+  name: Frost Breath
+  frequency: EOT
+  ac: 3
+  damageBase: 6
+  damageClass: Special
+  range: 4, 1 Target
+  effect: If Frost Breath hits, it is a Critical Hit.
+  special: Grants Freezer
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "388"
+
+- id: glaciate
+  name: Glaciate
+  frequency: EOT
+  ac: 3
+  damageBase: 7
+  damageClass: Special
+  range: Burst 2
+  effect: >-
+    All Legal Targets have their Speed lowered 1 Combat Stage. On an Even-Numbered Roll, all Legal Targets on the ground are
+    Slowed.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "389"
+
+- id: hail
+  name: Hail
+  frequency: Daily x2
+  damageClass: Status
+  range: Field, Weather
+  effect: >-
+    The weather changes to Hail for 5 rounds. While it is Hailing, all non-Ice Type Pokémon lose a Tick of Hit Points at the
+    beginning of their turn.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "389"
+
+- id: haze
+  name: Haze
+  frequency: Scene x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    The Combat Stages of the user and all Pokémon and Trainers in the encounter are set to their default state (usually 0).
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "389"
+
+- id: ice-ball
+  name: Ice Ball
+  frequency: At-Will
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    The user continues to use Ice Ball on each of its turns until they miss any target with Ice Ball, or are not able to hit
+    any target with Ice Ball during their turn. Each successive use of Ice Ball increases Ice Ball’s Damage Base by +3 to a
+    maximum of DB 15.
+  contestType: Beauty
+  contestEffect: Reliable
+  sourcePage: "389"
+
+- id: ice-beam
+  name: Ice Beam
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Ice Beam Freezes on 19+ during Accuracy Check.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "389"
+
+- id: ice-burn
+  name: Ice Burn
+  frequency: Scene
+  ac: 4
+  damageBase: 14
+  damageClass: Special
+  range: 10, Single Target, Set-Up, Full Action
+  setUpEffect: The user may shift, then ends their turn.
+  resolutionEffect: The user uses Ice Burn. Ice Burn Burns on 15+.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "389"
+
+- id: ice-fang
+  name: Ice Fang
+  frequency: At-Will
+  ac: 3
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Ice Fang Freezes or Flinches on 18+ during Accuracy Check; flip a coin to determine whether the foe gets Frozen or
+    Flinches. On 20 during Accuracy Check, the foe is Frozen and Flinches.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "389"
+
+- id: ice-punch
+  name: Ice Punch
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Ice Punch Freezes the target on 19+ during Accuracy Check.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "389"
+
+- id: ice-shard
+  name: Ice Shard
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 4, 1 Target, Priority
+  effect: None
+  contestType: Beauty
+  contestEffect: Saving Grace
+  sourcePage: "390"
+
+- id: icicle-crash
+  name: Icicle Crash
+  frequency: EOT
+  ac: 4
+  damageBase: 8
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: Icicle Crash Flinches the target on 15+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "390"
+
+- id: icicle-spear
+  name: Icicle Spear
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: None
+  contestType: Beauty
+  contestEffect: Reliable
+  sourcePage: "390"
+
+- id: icy-wind
+  name: Icy Wind
+  frequency: EOT
+  ac: 3
+  damageBase: 6
+  damageClass: Special
+  range: Cone 2
+  effect: All Legal Targets have their Speed lowered 1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Desperation
+  sourcePage: "390"
+
+- id: mist
+  name: Mist
+  frequency: Scene x2
+  damageClass: Status
+  range: Blessing
+  effect: >-
+    Blessing – Any user affected by Mist may activate it when having Combat Stages lowered by any effect; if they do, those
+    Combat Stages are instead not lowered. Mist may be activated 3 times, and then disappears.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "390"
+
+- id: powder-snow
+  name: Powder Snow
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: Line 4
+  effect: Powder Snow Freezes all Legal Targets on 19+.
+  special: Grants Freezer
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "390"
+
+- id: sheer-cold
+  name: Sheer Cold
+  frequency: Daily
+  damageClass: Status
+  range: 4, 1 Target, Execute
+  effect: >-
+    Roll 1d100. This roll may not be modified in any way. If you roll X or lower, the target Faints. X is equal to 30 + The
+    User’s Level - The Target’s Level.
+  special: Grants Freezer
+  contestType: Beauty
+  contestEffect: Big Show
+  sourcePage: "390"

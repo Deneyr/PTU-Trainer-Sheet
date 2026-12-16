@@ -435,6 +435,8 @@ features:
       requires:
         - feature: type-ace-type-ace
         - specialization: Fairy
+      grants:
+        - {move: fairy-wind, pokemon: true, temporary: true}
 
   - id: type-ace-arcane-favor
     name: Arcane Favor

@@ -35,12 +35,12 @@
     return granted;
   }
 
-  /* Abilities linked to an element: [{id, name, option, choice, pokemon, temporary, chosen}]. choice: its options, or those
-   * of its Class for a Class Feature. own: options chosen for it; ofClass: options chosen with its Class. An Ability is
-   * `chosen` when nothing is left to choose for it. */
-  function abilityLinks(choice,grants=[],own=[],ofClass=[]){
-    const options=(choice?.options||[]).map(option=>({name:choice.of==='ability'?option.name:option.ability,option,chosen:own.includes(option.name)}));
-    const given=grants.filter(grant=>grant.ability).map(({ability,...link})=>({id:ability,...link,chosen:!link.choice||ofClass.includes(link.choice)}));
+  /* Abilities or Moves linked to an element: [{id, name, option, choice, rank, pokemon, temporary, chosen}]. kind: 'ability' or
+   * 'move'. choice: its options, or those of its Class for a Class Feature. own: options chosen for it; ofClass: options chosen
+   * with its Class; rank: the Rank owned. An element is `chosen` when nothing is left to choose for it. */
+  function linkedElements(kind,{choice,grants=[],own=[],ofClass=[],rank=1}={}){
+    const options=(choice?.options||[]).map(option=>({name:choice.of===kind?option.name:option[kind],option,chosen:own.includes(option.name)&&(!option.classChoice||ofClass.includes(option.classChoice))}));
+    const given=grants.filter(grant=>grant[kind]).map(({[kind]:id,...link})=>({id,...link,chosen:(!link.choice||ofClass.includes(link.choice))&&(link.rank||1)<=rank}));
     return [...options.filter(link=>link.name),...given];
   }
 
@@ -72,5 +72,5 @@
   }
   const isPick=(entry,featureId,pickId)=>entry?.grantedBy===featureId&&entry.pick===pickId;
 
-  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,abilityLinks,pickType,followsSpecialization,pickOptions,pickAllowance,isPick});
+  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,linkedElements,pickType,followsSpecialization,pickOptions,pickAllowance,isPick});
 })(typeof window!=='undefined'?window:globalThis);

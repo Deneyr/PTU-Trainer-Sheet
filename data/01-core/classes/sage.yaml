@@ -43,24 +43,28 @@ features:
     tags: [+HP]
     activation: Static
     effect: You learn the Moves Reflect and Lucky Chant.
-    moveList: {1: [Reflect, Lucky Chant]}
     sourcePage: "189"
     prerequisites: Sage
     relations:
       requires:
         - feature: sage-sage
+      grants:
+        - move: reflect
+        - move: lucky-chant
 
   - id: sage-mystic-defense
     name: Mystic Defense
     tags: [+HP]
     activation: Static
     effect: You learn the Moves Light Screen and Safeguard.
-    moveList: {1: [Light Screen, Safeguard]}
     sourcePage: "189"
     prerequisites: Sage
     relations:
       requires:
         - feature: sage-sage
+      grants:
+        - move: light-screen
+        - move: safeguard
 
   - id: sage-sage-s-benediction
     name: Sage’s Benediction

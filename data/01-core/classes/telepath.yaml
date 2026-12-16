@@ -46,12 +46,14 @@ features:
     tags: [+Special Defense]
     activation: Static
     effect: You learn the Moves Mind Reader and Calm Mind.
-    moveList: {1: [Mind Reader, Calm Mind]}
     sourcePage: "193"
     prerequisites: Telepath
     relations:
       requires:
         - feature: telepath-telepath
+      grants:
+        - move: mind-reader
+        - move: calm-mind
 
   - id: telepath-telepathic-awareness
     name: Telepathic Awareness
@@ -105,13 +107,15 @@ features:
     tags: [+Special Defense]
     activation: Static
     effect: You learn the Moves Extrasensory and Psyshock.
-    moveList: {1: [Extrasensory, Psyshock]}
     sourcePage: "193"
     prerequisites: Telepath, Expert Focus or Intuition
     relations:
       requires:
         - feature: telepath-telepath
         - {skill: [Focus, Intuition], rank: Expert}
+      grants:
+        - move: extrasensory
+        - move: psyshock
 
   - id: telepath-suggestion
     name: Suggestion

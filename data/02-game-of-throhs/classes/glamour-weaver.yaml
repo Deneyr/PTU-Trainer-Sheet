@@ -23,13 +23,15 @@ relations:
     - {edge: elemental-connection, choice: Fairy}
     - {skill: Charm, rank: Novice}
     - {skill: Occult Education, rank: Novice}
+  grants:
+    - move: sweet-kiss
+    - move: disarming-voice
 features:
   - id: glamour-weaver-glamour-weaver
     name: Glamour Weaver
     tags: [Class, +Special Attack]
     activation: Static
     effect: You learn the Moves Sweet Kiss and Disarming Voice.
-    moveList: {1: [Sweet Kiss, Disarming Voice]}
     sourcePage: "71"
 
   - id: glamour-weaver-fey-law
@@ -78,26 +80,30 @@ features:
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Dazzling Gleam and Draining Kiss.
-    moveList: {1: [Dazzling Gleam, Draining Kiss]}
     sourcePage: "71"
     prerequisites: Glamour Weaver, Expert Charm or Occult Education
     relations:
       requires:
         - feature: glamour-weaver-glamour-weaver
         - {skill: [Charm, Occult Education], rank: Expert}
+      grants:
+        - move: dazzling-gleam
+        - move: draining-kiss
 
   - id: glamour-weaver-lucky-clover-grand-finale
     name: Lucky Clover Grand Finale
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Moonblast and Aromatic Mist.
-    moveList: {1: [Moonblast, Aromatic Mist]}
     sourcePage: "71"
     prerequisites: Passionato Harmony, Master Charm or Occult Education
     relations:
       requires:
         - feature: glamour-weaver-passionato-harmony
         - {skill: [Charm, Occult Education], rank: Master}
+      grants:
+        - move: moonblast
+        - move: aromatic-mist
 
   - id: glamour-weaver-glamour-mastery
     name: Glamour Mastery

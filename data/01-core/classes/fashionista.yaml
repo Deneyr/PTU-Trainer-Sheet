@@ -136,6 +136,9 @@ features:
       requires:
         - feature: fashionista-fashionista
         - {chosenOption: fashionista, rank: Expert}
+      grants:
+        - {move: sweet-scent, pokemon: true, temporary: true}
+        - {move: aromatic-mist, pokemon: true, temporary: true}
 
   - id: dress-to-impress-fashionista
     name: Dress to Impress

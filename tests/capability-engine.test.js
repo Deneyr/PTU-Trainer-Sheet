@@ -92,10 +92,12 @@ test('the sheet passes effective ranks and acquired Edges, and refreshes the Ski
     effectRanks: () => lisa,
     catalogFor: type => catalog[type],
     ownedFeatureIds: () => new Set(['plains-runner-survivalist']),
+    trainerMoves: () => new Map([[catalog.moves.find(move => move.id === 'splash'), ['Aerialist']]]),
     listFeature: id => catalog.grantedFeatures.find(item => item.id === id)
   };
   vm.runInNewContext(`${source};result=trainerCapabilities();`, context);
   assert.equal(context.result.power, 7, 'a duplicated Edge applies once');
   assert.equal(context.result.overland, window.PTUCapabilityEngine.calculate(lisa).overland + 2, 'owned Features count too');
+  assert.equal(context.result.longJump, window.PTUCapabilityEngine.calculate(lisa).longJump + 1, 'and so do known Moves');
   assert.match(app, /function refreshPrerequisiteViews\(\)\{[^}]*renderSkills\(\)/);
 });

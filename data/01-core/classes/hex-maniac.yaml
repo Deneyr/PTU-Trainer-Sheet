@@ -48,6 +48,7 @@ features:
     note: When using Curse, you must use Curse as if you were a Ghost-Type Pokémon.
     choice:
       label: Move
+      of: move
       count: 2
       options:
         - {name: Confuse Ray, rank: 1}

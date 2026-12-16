@@ -1,0 +1,312 @@
+# Pokémon Tabletop United 1.05 Core: Flying Moves
+
+- id: acrobatics
+  name: Acrobatics
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, Dash, 1 Target
+  effect: If the user is not holding an item, Acrobatics instead has a Damage Base of 11 (3d10+10 / 27).
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "373"
+
+- id: aerial-ace
+  name: Aerial Ace
+  frequency: EOT
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Aerial Ace cannot miss.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "373"
+
+- id: aeroblast
+  name: Aeroblast
+  frequency: Daily
+  ac: 3
+  damageBase: 10
+  damageClass: Special
+  range: Line 6
+  effect: Aeroblast is a Critical Hit on an Even-Numbered Roll.
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  sourcePage: "373"
+
+- id: air-cutter
+  name: Air Cutter
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: Cone 2
+  effect: Air Cutter is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "373"
+
+- id: air-slash
+  name: Air Slash
+  frequency: EOT
+  ac: 3
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Air Slash Flinches the target on 15+.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "373"
+
+- id: bounce
+  name: Bounce
+  frequency: Scene x2
+  ac: 4
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Full Action
+  effect: >-
+    The user first Shifts, gaining a +1 Bonus to Movement Speed and to their Jump Capabilities. After the user Shifts, they
+    may attack with Bounce. The target becomes Vulnerable, and is Paralyzed on 16+.
+  special: Grants High Jump +1
+  capabilityBonuses: {highJump: 1}
+  contestType: Cute
+  contestEffect: Special Attention
+  sourcePage: "373"
+
+- id: brave-bird
+  name: Brave Bird
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, Dash, Push, Recoil 1/3
+  effect: The target is pushed back 2 meters.
+  contestType: Cute
+  contestEffect: Desperation
+  sourcePage: "373"
+
+- id: chatter
+  name: Chatter
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 4, 1 Target, Sonic
+  effect: Chatter confuses all targets on 16+.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "373"
+
+- id: defog
+  name: Defog
+  frequency: Daily x2
+  damageClass: Status
+  range: Field, Weather
+  effect: >-
+    The Weather becomes Clear, and all Blessings, Coats, and Hazards are destroyed. Clear Weather is the default weather,
+    conferring no innate bonuses or penalties of any sort.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "374"
+
+- id: dragon-ascent
+  name: Dragon Ascent
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: The user’s Defense and Special Defense are each lowered by -1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "374"
+
+- id: drill-peck
+  name: Drill Peck
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: None
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "374"
+
+- id: feather-dance
+  name: Feather Dance
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Friendly
+  effect: All legal targets have their Attack lowered 2 Combat Stages.
+  contestType: Beauty
+  contestEffect: Excitement
+  sourcePage: "374"
+
+- id: fly
+  name: Fly
+  frequency: At-Will
+  ac: 3
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, Dash, Set-Up
+  setUpEffect: The user is moved up 25 meters into the air.
+  resolutionEffect: >-
+    The user may shift twice while in the air, using their overland or sky speed, and then comes down next to a legal
+    target, and attacks with Fly.
+  special: Grants Sky +3
+  contestType: Smart
+  contestEffect: Special Attention
+  sourcePage: "374"
+
+- id: gust
+  name: Gust
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 4, 1 Target
+  effect: >-
+    If the target is airborne as a result of Fly or Sky Drop, Gust can hit them, ignoring Range and has a Damage Base of 8
+    instead.
+  special: Grants Guster
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "374"
+
+- id: hurricane
+  name: Hurricane
+  frequency: Scene x2
+  ac: 7
+  damageBase: 11
+  damageClass: Special
+  range: Burst 1, Smite
+  effect: >-
+    Hurricane Confuses its target on 15+. If the target is in Sunny Weather, Hurricane’s Accuracy Check is 11. If the target
+    is in Rainy Weather, Hurricane cannot miss. If the target is airborne as a result of Fly or Sky Drop, Hurricane cannot
+    miss.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "374"
+
+- id: mirror-move
+  name: Mirror Move
+  frequency: Scene x2
+  damageClass: Status
+  range: 6, 1 Target, Illusion
+  effect: >-
+    Use the Move the target has used on their last turn. You may choose new targets for the Move. Mirror Move cannot miss.
+  contestType: Smart
+  contestEffect: Double Time
+  sourcePage: "375"
+
+- id: oblivion-wing
+  name: Oblivion Wing
+  frequency: Daily
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Melee, 1 Target
+  effect: The user gains Hit Points equal to Oblivion Wing’s Damage Roll.
+  contestType: Cool
+  contestEffect: Catching Up
+  sourcePage: "375"
+
+- id: peck
+  name: Peck
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: None
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "375"
+
+- id: pluck
+  name: Pluck
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Pluck takes the target’s Held Item or Accessory Slot Item and attaches it to Pluck’s user, if the user is not holding
+    anything.
+  contestType: Cute
+  contestEffect: Attention Grabber
+  sourcePage: "375"
+
+- id: roost
+  name: Roost
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user regains Hit Points equal to half of its full Hit Points. If the user is a Flying Type, it loses the Flying Type
+    until the start of their next turn.
+  contestType: Cool
+  contestEffect: Safe Option
+  sourcePage: "375"
+
+- id: sky-attack
+  name: Sky Attack
+  frequency: Scene x2
+  ac: 4
+  damageBase: 14
+  damageClass: Physical
+  range: Melee, Pass, Set-Up, Full Action
+  setUpEffect: The user is moved up 25 meters into the air.
+  resolutionEffect: >-
+    The user may shift until they are next to a legal target in the encounter. They may then shift again, and pass through
+    legal targets to attack with Sky Attack. Sky Attack Flinches a target on 17-20 during Accuracy Check.
+  contestType: Cool
+  contestEffect: Special Attention
+  sourcePage: "375"
+
+- id: sky-drop
+  name: Sky Drop
+  frequency: Scene x2
+  ac: 3
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, Target, Set-Up
+  setUpEffect: >-
+    Make Sky Drop’s Accuracy Check. If the user hits, the user and target are moved 25 meters into the air. The target
+    forfeits their next turn, and cannot Shift or take actions until Sky Drop is resolved.
+  resolutionEffect: >-
+    Shift while in the air, and lower both the user and the target heights back to the ground. Then apply Sky Drop’s damage.
+    If the target has a Sky or Levitate Speed, Sky Drop fails to deal damage. If the user is Fainted after the Set-Up but
+    before the Resolution, the target falls to the ground and takes damage as if Sky Drop had a Damage Base of 3 (1d6+5/8)
+    unless they have a Sky or Levitate Speed, in which case they take no damage.
+  contestType: Smart
+  contestEffect: Special Attention
+  sourcePage: "375"
+
+- id: tailwind
+  name: Tailwind
+  frequency: Scene
+  damageClass: Status
+  effect: >-
+    For the remainder of the encounter, all allied trainers and Pokémon gain +5 to their Initiative. Multiple instances of
+    Tailwind cannot stack.
+  special: Grants Guster
+  contestType: Smart
+  contestEffect: Saving Grace
+  sourcePage: "376"
+
+- id: wing-attack
+  name: Wing Attack
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: None.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "376"

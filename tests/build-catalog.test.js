@@ -73,7 +73,7 @@ test('grants link Features to the Features they give', t => {
   assert.deepEqual(grantedFeatures.filter(item => !granted.has(item.id)), [], 'every granted Feature is given by something');
   assert.equal(classes.find(item => item.id === 'martial-artist').choice.options.length, 6);
   assert.match(errorAfter(t, martialArtist, text => text.replace('Guts: martial-artist-wrestlemania', 'Gut: martial-artist-wrestlemania')), /byChoice must list every option/);
-  assert.match(errorAfter(t, martialArtist, text => text.replace('choice: Limber}', 'choice: Limbo}')), /invalid Move/);
+  assert.match(errorAfter(t, martialArtist, text => text.replace('classChoice: Limber}', 'classChoice: Limbo}')), /unknown Class choice "Limbo"/);
   assert.match(errorAfter(t, martialArtist, text => text.replace('    effect: Learn two', '    summary: x\n    effect: Learn two')), /either "effect"/);
   assert.match(errorAfter(t, general, text => text.replace('- feature: strike-again', '- feature: strike-twice')), /ravager-orders: unknown feature "strike-twice"/);
   assert.match(errorAfter(t, general, text => text.replace('- feature: strike-again', '- gives: strike-again')), /ravager-orders: unknown grant/);
@@ -151,4 +151,15 @@ test('links to Abilities are checked', t => {
   assert.match(errorAfter(t, hunter, text => text.replace('- name: Pack Hunt', '- name: Pack Hunting')), /unknown ability "Pack Hunting"/);
   assert.match(errorAfter(t, abilities, text => text.replace('keywords: [Defensive]', 'keywords: [Defence]')), /unknown keyword "Defence"/);
   assert.match(errorAfter(t, abilities, text => text.replace(/\n {2}connection: .*/, '')), /the keyword Connection goes with/);
+});
+
+test('Moves and links to them are checked', t => {
+  const bug = '01-core/moves/bug.yaml', weapon = '01-core/moves/weapon.yaml', rogue = '01-core/classes/rogue.yaml', abilities = '01-core/abilities.yaml';
+  assert.match(errorAfter(t, bug, text => text.replace('frequency: EOT', 'frequency: Often')), /invalid "frequency" "Often"/);
+  assert.match(errorAfter(t, bug, text => text.replace(/damageBase: \d+/, 'damageBase: 40')), /invalid "damageBase" 40/);
+  assert.match(errorAfter(t, bug, text => text.replace('  frequency:', '  type: Bug\n  frequency:')), /the Type comes from the file name/);
+  assert.match(errorAfter(t, weapon, text => text.replace('  type: Normal\n', '')), /missing field "type"/);
+  assert.match(errorAfter(t, rogue, text => text.replace('move: thief', 'move: theft')), /unknown move "theft"/);
+  assert.match(errorAfter(t, rogue, text => text.replace('move: thief', '{move: thief, rank: 2}')), /has no Rank 2/);
+  assert.match(errorAfter(t, abilities, text => text.replace('connection: Stockpile', 'connection: Stockpiles')), /unknown move "Stockpiles"/);
 });

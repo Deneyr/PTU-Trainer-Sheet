@@ -1,0 +1,312 @@
+# Pokémon Tabletop United 1.05 Core: Bug Moves
+
+- id: attack-order
+  name: Attack Order
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: Attack Order is a Critical Hit on 18+.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "346"
+
+- id: bug-bite
+  name: Bug Bite
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If the target has a stored Digestion Buff or has traded in a Digestion Buff this Scene, the user may gain the effects of
+    the Digestion Buff. This does not count towards the usual limit on the user’s Digestion Buffs.
+  contestType: Tough
+  contestEffect: Attention Grabber
+  sourcePage: "346"
+
+- id: bug-buzz
+  name: Bug Buzz
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: Cone 2 or Close Blast 2, Sonic, Smite
+  effect: Bug Buzz lowers the Special Defense of all targets on 19+.
+  contestType: Cute
+  contestEffect: Incentives
+  sourcePage: "346"
+
+- id: defend-order
+  name: Defend Order
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Defense and Special Defense 1 Combat Stage each.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "346"
+
+- id: fell-stinger
+  name: Fell Stinger
+  frequency: At-Will
+  ac: 2
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If the user successfully knocks out a target with Fell Stinger, raise their Attack by 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Desperation
+  sourcePage: "346"
+
+- id: fury-cutter
+  name: Fury Cutter
+  frequency: At-Will
+  ac: 3
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If Fury Cutter is used successfully and consecutively on the same target, the Damage Base is increased by +4 to a
+    maximum of 16. For example, the first hit would have a DB of 4; the second hit a DB of 8; the third hit a DB of 12; the
+    fourth and further hits a DB of 16. If Fury Cuter misses or fails to damage its target, its Damage Base resets.
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "346"
+
+- id: heal-order
+  name: Heal Order
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: The user regains Hit Points equal to half of its full Hit Point value.
+  contestType: Smart
+  contestEffect: Reflective Appeal
+  sourcePage: "346"
+
+- id: infestation
+  name: Infestation
+  frequency: Scene x2
+  ac: 4
+  damageBase: 4
+  damageClass: Special
+  range: 3, 1 Target
+  keywords: [Vortex]
+  effect: The target is put in a Vortex.
+  contestType: Smart
+  contestEffect: Gamble
+  sourcePage: "347"
+
+- id: leech-life
+  name: Leech Life
+  frequency: At-Will
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: After the target takes damage, the user gains Hit Points equal to half of the damage they dealt to the target.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "347"
+
+- id: megahorn
+  name: Megahorn
+  frequency: Scene x2
+  ac: 5
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Push
+  effect: The target is pushed 1 Meter.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "347"
+
+- id: pin-missile
+  name: Pin Missile
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "347"
+
+- id: powder
+  name: Powder
+  frequency: Scene x2
+  damageClass: Status
+  range: 6, 1 Target, Interrupt, Powder
+  effect: >-
+    The target is dusted with a Coat of flammable powder. If it uses a damaging Fire-Type attack, the attack is negated and
+    instad creates a Blast 3 centered on itself as the powder explodes, and the Coat is removed. All targets within the
+    Blast take damage equal to what the user of the Fire-Type attack would roll for the damage of their attack. This damage
+    is Typeless or Fire-Type, whichever would be more effective.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "347"
+
+- id: quiver-dance
+  name: Quiver Dance
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Special Attack, Special Defense, and Speed by +1 Combat Stage each.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "347"
+
+- id: rage-powder
+  name: Rage Powder
+  frequency: Scene x2
+  damageClass: Status
+  range: Burst 1 or Line 6, Powder
+  effect: >-
+    All targets hit by Rage Powder are Enraged. While enraged, they must shift to target the user when using a Move or
+    Attack if the user is within reach. If the user is Fainted or Switched out, all targets hit by Rage Powder are cured of
+    rage.
+  contestType: Smart
+  contestEffect: Tease
+  sourcePage: "347"
+
+- id: signal-beam
+  name: Signal Beam
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Signal Beam confuses the target on 19+.
+  contestType: Beauty
+  contestEffect: Incentives
+  sourcePage: "348"
+
+- id: silver-wind
+  name: Silver Wind
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 6, 1 Target, Spirit Surge
+  effect: On 19+, the user has each of its stats raised by +1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Incentives
+  sourcePage: "348"
+
+- id: spider-web
+  name: Spider Web
+  frequency: Scene x2
+  damageClass: Status
+  range: "5"
+  effect: >-
+    Spider Web cannot miss. The target is Stuck and Trapped. If the user is freed of the Stuck condition, they are freed of
+    Trapped as well.
+  special: Grants Threaded
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "348"
+
+- id: steamroller
+  name: Steamroller
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Steamroller Flinches the target on 15+. If the target is Small, Steamroller deals an additional +5 Damage.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "348"
+
+- id: sticky-web
+  name: Sticky Web
+  frequency: EOT
+  damageClass: Status
+  range: 6, Hazard
+  effect: >-
+    Set 8 square meters of Sticky Web hazards within your range, all 8 meters must be adjacent with at least one other space
+    of Sticky Web. Sticky Web causes Terrain to become Slow Terrain, and a foe that runs into the hazard has its Speed
+    lowered by one stage, and they become Slowed until the end of their next turn. Flying-type Pokémon and Pokémon and
+    Trainers with Levitate are not affected by Sticky Web. Bug-type Pokémon may move over Sticky Web harmlessly, destroying
+    the Hazards as they do so.
+  special: Grants Threaded
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "348"
+
+- id: string-shot
+  name: String Shot
+  frequency: At-Will
+  ac: 3
+  damageClass: Status
+  range: Cone 2
+  effect: >-
+    Targets have their Speed CS lowered by -1. If this lowers their Speed CS to -6, or if their Speed CS was already at -6,
+    the target is instead Stuck.
+  special: Grants Threaded
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "348"
+
+- id: struggle-bug
+  name: Struggle Bug
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: Cone 2
+  effect: On hit, lowers the target’s Special Attack by -1 CS.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "348"
+
+- id: tail-glow
+  name: Tail Glow
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Special Attack 3 Combat Stages.
+  special: Grants Glow
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "349"
+
+- id: twineedle
+  name: Twineedle
+  frequency: At-Will
+  ac: 3
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: Twineedle Poisons the target on an Accuracy Check of 18+
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "349"
+
+- id: u-turn
+  name: U-Turn
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: >-
+    If U-Turn successfully hits its target, the user deals damage and then immediately is returned to its Poké Ball in the
+    same turn. A New Pokémon may immediately be sent out. Using U-Turn lets a Trapped user be recalled.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "349"
+
+- id: x-scissor
+  name: X-Scissor
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: None
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "349"

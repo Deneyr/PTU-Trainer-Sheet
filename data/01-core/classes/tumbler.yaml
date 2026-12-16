@@ -40,12 +40,14 @@ features:
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Aerial Ace and Splash.
-    moveList: {1: [Aerial Ace, Splash]}
     sourcePage: "173"
     prerequisites: Tumbler
     relations:
       requires:
         - feature: tumbler-tumbler
+      grants:
+        - move: aerial-ace
+        - move: splash
 
   - id: tumbler-quick-gymnastics
     name: Quick Gymnastics
@@ -80,13 +82,15 @@ features:
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Acrobatics and Bounce.
-    moveList: {1: [Acrobatics, Bounce]}
     sourcePage: "173"
     prerequisites: Aerialist, Expert Acrobatics
     relations:
       requires:
         - feature: tumbler-aerialist
         - {skill: Acrobatics, rank: Expert}
+      grants:
+        - move: acrobatics
+        - move: bounce
 
   - id: tumbler-flip-out
     name: Flip Out

@@ -1,0 +1,160 @@
+# Pokémon Tabletop United 1.05 Core: Dragon Moves
+
+- id: draco-meteor
+  name: Draco Meteor
+  frequency: Scene
+  ac: 4
+  damageBase: 13
+  damageClass: Special
+  range: 8, Ranged Blast 3, Smite
+  effect: Lower the user’s Special Attack 2 Combat Stages after damage.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "354"
+
+- id: dragon-claw
+  name: Dragon Claw
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: None
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "354"
+
+- id: dragon-dance
+  name: Dragon Dance
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage and raise the user’s Speed 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "354"
+
+- id: dragon-pulse
+  name: Dragon Pulse
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 8, 1 Target, Aura
+  effect: None
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "354"
+
+- id: dragon-rage
+  name: Dragon Rage
+  frequency: At-Will
+  ac: 2
+  damageBase: Special
+  damageClass: Special
+  range: 4, 1 Target
+  effect: >-
+    If it hits, Dragon Rage causes the target to lose 15 Hit Points. Dragon Rage is Special and interacts with other moves
+    and effects as such (Special Evasion may be applied to avoid it, Mirror Coat can reflect it, etc.).
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "354"
+
+- id: dragon-rush
+  name: Dragon Rush
+  frequency: Scene x2
+  ac: 4
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Push, Smite
+  effect: The target is Pushed 3 meters. Dragon Rush Flinches the target on 17+.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "354"
+
+- id: dragon-tail
+  name: Dragon Tail
+  frequency: At-Will
+  ac: 3
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Push
+  effect: The target is Pushed 6 meters minus their Weight Class. On a roll of 15+, the target is also Tripped.
+  contestType: Smart
+  contestEffect: Big Show
+  sourcePage: "354"
+
+- id: dragon-breath
+  name: Dragon Breath
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Dragon Breath Paralyzes the Target on 15+.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "354"
+
+- id: dual-chop
+  name: Dual Chop
+  frequency: EOT
+  ac: 3
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "355"
+
+- id: outrage
+  name: Outrage
+  frequency: Scene x2
+  ac: 3
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, all adjacent foes, Smite
+  effect: After damage is dealt, the user becomes Enraged and Confused.
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "355"
+
+- id: roar-of-time
+  name: Roar of Time
+  frequency: Daily x2
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: Burst 8, Smite, Exhaust
+  effect: All legal targets are Slowed, even if the attack misses.
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  sourcePage: "355"
+
+- id: spacial-rend
+  name: Spacial Rend
+  frequency: Daily x2
+  ac: 3
+  damageBase: 10
+  damageClass: Special
+  range: 10, 1 Target
+  effect: Spacial Rend is a Critical Hit on Even-Numbered Rolls.
+  contestType: Tough
+  contestEffect: Incentives
+  sourcePage: "355"
+
+- id: twister
+  name: Twister
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 6, Ranged Blast 3
+  effect: >-
+    Small or Medium targets in the central square of the blast are not hit. Twister Flinches the target on 18-20 during
+    Accuracy Check. Any Pokémon Airborne as a result of Fly or Sky Drop above the Blast are hit, ignoring range, and Twister
+    has a Damage Base of 8 against those targets instead.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "355"

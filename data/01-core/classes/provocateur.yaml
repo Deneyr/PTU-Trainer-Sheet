@@ -28,6 +28,9 @@ relations:
         - edge: confidence-artist
         - edge: intimidating-presence
         - edge: charmer
+  grants:
+    - move: sweet-kiss
+    - move: taunt
 features:
   - id: provocateur-provocateur
     name: Provocateur
@@ -35,7 +38,6 @@ features:
     activation: Static
     effect: You learn the Moves Sweet Kiss and Taunt.
     note: The Provocateur Skills are Charm, Guile, and Intimidation.
-    moveList: {1: [Sweet Kiss, Taunt]}
     sourcePage: "166"
 
   - id: provocateur-push-buttons
@@ -77,13 +79,15 @@ features:
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Lovely Kiss and Torment.
-    moveList: {1: [Lovely Kiss, Torment]}
     sourcePage: "166"
     prerequisites: Provocateur, two Provocateur Skills at Adept Rank
     relations:
       requires:
         - feature: provocateur-provocateur
         - {skill: [Charm, Guile, Intimidate], count: 2, rank: Adept}
+      grants:
+        - move: lovely-kiss
+        - move: torment
 
   - id: provocateur-powerful-motivator
     name: Powerful Motivator

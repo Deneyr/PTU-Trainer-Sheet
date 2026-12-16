@@ -33,7 +33,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 366 `abilities`, 5 `abilityKeywords`, `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 366 `abilities`, 5 `abilityKeywords`, 646 `moves`, 33 `moveKeywords`, `damageChart`, `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
@@ -41,7 +41,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement and Throwing Range. Edges declare `capabilityBonuses` / `capabilitySkillSubstitute` in the catalogue |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
-| `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features and Abilities given by other Features, and picks |
+| `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
@@ -65,7 +65,7 @@ Values that must not be confused:
 - **Class roots:** taking a Class implicitly grants its root Feature, which is *not* stored in `state.features`. `acquiredFeatureIds`, `classFeatureCount`, `statFeatureBonuses`, `renderProfile` and `renderValidation` each account for this.
 - **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features (agreed with the user for Martial Achievements).
 - **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition. A source with a `scope` is made in one entry of a `[Branch]` Class (Researcher's Field Feature).
-- **Abilities of the Trainer** are derived by `trainerAbilities()`, never stored: the options chosen in a `choice` with `of: ability`, the `ability` of a chosen option (Embrace, Oath), and the `ability` links in `grants`. `abilitiesOf(item)` also returns the ones meant for a Pokémon (`pokemon`) or for a time (`temporary`), which only appear in the rules.
+- **Abilities and Moves of the Trainer** are derived by `trainerAbilities()` and `trainerMoves()`, never stored: the options chosen in a `choice` with `of: ability` or `of: move`, the `ability` of a chosen option (Embrace, Oath), and the `ability` and `move` links in `grants`. `state.trainerMoves` only holds what is entered by hand, such as weapon Moves. `elementsOf(kind, item)` also returns the ones meant for a Pokémon (`pokemon`) or for a time (`temporary`), which only appear in the rules.
 - **Free Training Feature:** derived by `freeTrainingEntry()`, never stored. It is the first Training Feature whose prerequisites are unmet, or else the first one.
 - **Repeatable elements** (`repeatable: true`, such as Skill Stunt or Tutoring) have one entry each time they are taken, and each uses a slot.
 - **Recipes** are granted Features of category `Recipe`, given "if qualified" by the Feature that opens them. They are listed under the Class tree, not on the profile.
@@ -74,7 +74,7 @@ Values that must not be confused:
 
 ### Prerequisites
 
-Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features and Abilities an element gives; `[Orders]` counts include them. Every `manual` condition must be quoted in `PENDING.md`. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`.
+Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features, Abilities and Moves an element gives; `[Orders]` counts include them. Every `manual` condition must be quoted in `PENDING.md`. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`.
 
 `prereqStatus(item)` evaluates them, and Class trees are drawn from the same links (`prerequisiteLinks`). Results have three states: `ok`, `invalid` (confirmed unmet) and `unknown` (needs manual review). Never turn `unknown` into pass or fail: what the sheet doesn't track (Pokémon) is `unknown`. Pass `{scope: classEntry}` when judging something inside a Class: conditions on the specialization, "X Class Features" and prerequisite Features are then read in that entry.
 
@@ -104,7 +104,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: every Class, Feature, Edge and Ability of both books is in full text (`effect`). Next, add Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: every Class, Feature, Edge, Ability and Move of both books is in full text (`effect`). Next, add items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 

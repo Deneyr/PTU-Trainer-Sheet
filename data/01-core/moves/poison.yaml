@@ -1,0 +1,279 @@
+# Pokémon Tabletop United 1.05 Core: Poison Moves
+
+- id: acid
+  name: Acid
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: Cone 2
+  effect: Acid lowers the target’s Special Defense 1 Combat Stage on 18+.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "414"
+
+- id: acid-armor
+  name: Acid Armor
+  frequency: Scene
+  damageClass: Status
+  range: Self, Set-Up
+  setUpEffect: >-
+    The user becomes Liquefied. While Liquefied, the user is Slowed and cannot take Standard Actions except to Resolve the
+    effect of Acid Armor, and the user’s Movement is never obstructed by rough or slow terrain, and they can shift even
+    through the smallest openings. Furthermore, while liquefied, the user is completely immune to all Physical damage, and
+    becomes completely invisible if fully submerged in any liquid.
+  resolutionEffect: The user gains +1 Defense Combat Stage, and then stops being liquified.
+  contestType: Tough
+  contestEffect: Get Ready!
+  sourcePage: "414"
+
+- id: acid-spray
+  name: Acid Spray
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Acid Spray lowers the target’s Special Defense 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "414"
+
+- id: belch
+  name: Belch
+  frequency: Scene x2
+  ac: 4
+  damageBase: 12
+  damageClass: Special
+  range: Cone 2
+  effect: Belch cannot be used if the user has not traded in a Digestion Buff during this Scene.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "414"
+
+- id: clear-smog
+  name: Clear Smog
+  frequency: Scene x2
+  damageBase: 5
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    The target’s Combat Stages are reset to their default, and all Coats on the target are destroyed. Clear Smog cannot
+    miss.
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "414"
+
+- id: coil
+  name: Coil
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage, raise the user’s Defense 1 Combat Stage, and the user gains +1 Accuracy.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "414"
+
+- id: cross-poison
+  name: Cross Poison
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Cross Poison is a Critical Hit on 18+, and Poisons the target on 19+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "414"
+
+- id: gastro-acid
+  name: Gastro Acid
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target
+  effect: >-
+    The target’s Ability is disabled until the end of the encounter. If the target has more than one Ability, you choose one
+    of them to disable.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "415"
+
+- id: gunk-shot
+  name: Gunk Shot
+  frequency: Daily x2
+  ac: 5
+  damageBase: 12
+  damageClass: Physical
+  range: 6, 1 Target, Smite
+  effect: Gunk Shot Poisons the Target on 15+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "415"
+
+- id: poison-fang
+  name: Poison Fang
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Poison Fang Badly Poisons the target on 17+.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "415"
+
+- id: poison-gas
+  name: Poison Gas
+  frequency: Scene
+  ac: 6
+  damageClass: Status
+  range: Burst 1 or Cone 2
+  effect: Poison Gas Poisons all Legal Targets.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "415"
+
+- id: poison-jab
+  name: Poison Jab
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Poison Jab Poisons the target on 15+.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "415"
+
+- id: poison-powder
+  name: Poison Powder
+  frequency: EOT
+  ac: 6
+  damageClass: Status
+  range: 4, 1 Target, Powder
+  effect: The target is Poisoned.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "415"
+
+- id: poison-sting
+  name: Poison Sting
+  frequency: At-Will
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: Poison Sting Poisons the target on 17+.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "415"
+
+- id: poison-tail
+  name: Poison Tail
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Poison Tail is a Critical Hit on 18+, and Poisons the target on 19+.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "415"
+
+- id: sludge
+  name: Sludge
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Sludge Poisons the target on 15+.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "416"
+
+- id: sludge-bomb
+  name: Sludge Bomb
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 8, 1 Target
+  effect: Sludge Bomb Poisons the target on 15+.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "416"
+
+- id: sludge-wave
+  name: Sludge Wave
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Burst 1 or Close Blast 2
+  effect: Sludge Wave Poisons targets on 19+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "416"
+
+- id: smog
+  name: Smog
+  frequency: At-Will
+  ac: 7
+  damageBase: 3
+  damageClass: Special
+  range: Line 2
+  effect: Smog Poisons the target on an Even-Numbered Roll.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "416"
+
+- id: toxic
+  name: Toxic
+  frequency: Scene x2
+  ac: 4
+  damageClass: Status
+  range: 4, 1 Target
+  effect: The target is Badly Poisoned. If the user is Poison Type, Toxic cannot miss.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "416"
+
+- id: toxic-spikes
+  name: Toxic Spikes
+  frequency: EOT
+  damageClass: Status
+  range: 6, Hazard
+  effect: >-
+    Set 8 square meters of Toxic Spikes, all 8 meters must be adjacent with at least one other space of Toxic Spikes next to
+    each other. Toxic Spikes cause Terrain to become Slow Terrain, and a grounded foe that runs into the hazard becomes
+    Poisoned, and Slowed until the end of their next turn. If there are 2 Layers of Toxic Spikes on the same space, it
+    Deadly Poisons the foes instead. Poison-Type Pokémon may move over Toxic Spikes harmlessly, destroying the Hazards as
+    they do so.
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "416"
+
+- id: venom-drench
+  name: Venom Drench
+  frequency: EOT
+  damageClass: Status
+  range: Cone 2
+  effect: >-
+    All Poisoned targets have their Attack, Special Attack, and Speed lowered by 1 Combat Stage. Venom Drench cannot miss.
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "416"
+
+- id: venoshock
+  name: Venoshock
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: If the target is Poisoned, Venoshock has a Damage Base of 13 (4d10+10 / 35) instead.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "417"

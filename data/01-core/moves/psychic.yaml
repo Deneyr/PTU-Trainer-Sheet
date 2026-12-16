@@ -1,0 +1,658 @@
+# Pokémon Tabletop United 1.05 Core: Psychic Moves
+
+- id: agility
+  name: Agility
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Speed 2 Combat Stages.
+  contestType: Cool
+  contestEffect: Saving Grace
+  sourcePage: "418"
+
+- id: ally-switch
+  name: Ally Switch
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target, Interrupt
+  effect: >-
+    Ally Switch may be declared during a foe’s turn as an Interrupt. The user chooses one willing ally within 6 meters; the
+    target and the user switch places. If the ally was a target of a Move, the user is now the target; If the user was a
+    target of a Move, the ally is now the target.
+  contestType: Cool
+  contestEffect: Tease
+  sourcePage: "418"
+
+- id: amnesia
+  name: Amnesia
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Special Defense 2 Combat Stages.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "418"
+
+- id: barrier
+  name: Barrier
+  frequency: Scene x2
+  damageClass: Status
+  range: Hazard
+  effect: >-
+    The user creates a Barrier of psychic energy. The user places up to 4 segments of Barrier; each segment must be
+    continuous with another segment, and at least one must be adjacent to the user. These barriers count as blocking terrain
+    and last until the end of the encounter or until they are destroyed. Each Barrier segment is 2 meters tall, 1 meter
+    wide, and 2 centimeters thick. Each segment has 20 Hit Points, 15 Damage Reduction, and takes damage as if it was
+    Psychic Typed.
+  contestType: Cool
+  contestEffect: Sabotage
+  sourcePage: "418"
+
+- id: calm-mind
+  name: Calm Mind
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Special Attack 1 Combat Stage and raise the user’s Special Defense 1 Combat Stage.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "418"
+
+- id: confusion
+  name: Confusion
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Confusion Confuses the target on 19+.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "418"
+
+- id: cosmic-power
+  name: Cosmic Power
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Defense 1 Combat Stage and raise the user’s Special Defense 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "419"
+
+- id: dream-eater
+  name: Dream Eater
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Melee, 1 Target
+  effect: >-
+    Dream Eater can only target Sleeping Pokémon or Trainers. After the target takes damage, the user gains Hit Points equal
+    to half of the damage they dealt to the target. Dream Eater does not wake up sleeping targets.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "419"
+
+- id: extrasensory
+  name: Extrasensory
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 5, 1 Target
+  effect: Extrasensory Flinches the target on 19+.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "419"
+
+- id: future-sight
+  name: Future Sight
+  frequency: Scene x2
+  damageBase: 12
+  damageClass: Special
+  range: 10, 1 Target
+  effect: >-
+    Future Sight does nothing on the turn it is used. At the end of the user’s next turn, Future Sight hits, even if the
+    user is no longer on the field. Future Sight cannot miss.
+  contestType: Smart
+  contestEffect: Exhausting Act
+  sourcePage: "419"
+
+- id: gravity
+  name: Gravity
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    For 5 rounds, the area is considered Warped. While Warped, Moves that involve the user being airborne may not be used.
+    Pokémon cannot use Sky or Levitate Capabilities to end their turn at an altitude higher than 1 meter. Flying-Types and
+    Pokémon with the Ability Levitate are no longer immune to Ground-Type Moves. All Accuracy Rolls receive a +2 Bonus.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "419"
+
+- id: guard-split
+  name: Guard Split
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The target loses 5 Defense and 5 Special Defense. If they do, the user gains 5 Damage Reduction. These effects last
+    until the end of the scene.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "419"
+
+- id: guard-swap
+  name: Guard Swap
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The user and the target trade Combat Stage values for the Defense Stat, and then for the Special Defense Stat.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "419"
+
+- id: heal-block
+  name: Heal Block
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    Until the end of the encounter, the target may not gain Hit Points or Temporary Hit Points from any source. This effect
+    ends if the target is switched out or Takes a Breather.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "420"
+
+- id: healing-wish
+  name: Healing Wish
+  frequency: Daily
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    The user immediately Faints, lowering its HP to 0. The user takes no Injuries from HP Markers when using Healing Wish.
+    The target is immediately cured of up to 3 injuries, healed to their Maximum Hit Points, and has the Frequency of all
+    Moves restored. Healing Wish may target a Pokémon in a Poké Ball. Healing Wish does not restore the Frequency of Healing
+    Wish or Lunar Dance. Injuries healed through Healing Wish count toward the total number of Injuries that can be healed
+    each day, and this healing is limited by the same.
+  contestType: Cute
+  contestEffect: Safe Option
+  sourcePage: "420"
+
+- id: heal-pulse
+  name: Heal Pulse
+  frequency: Daily x2
+  damageClass: Status
+  range: 6, 1 Target, Aura
+  effect: Restores 50% of the target’s max Hit Points. Heal Pulse’s user may not target itself with Heal Pulse.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+  sourcePage: "420"
+
+- id: heart-stamp
+  name: Heart Stamp
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Heart Stamp Flinches the target on 15+.
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "420"
+
+- id: heart-swap
+  name: Heart Swap
+  frequency: Daily
+  damageClass: Status
+  range: 10, 2 Targets
+  effect: The targets trade Combat Stage values for each Stat.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "420"
+
+- id: hypnosis
+  name: Hypnosis
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 4, 1 Target
+  effect: The target falls Asleep.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "420"
+
+- id: imprison
+  name: Imprison
+  frequency: Scene x2
+  damageClass: Status
+  range: 10, 1 Target
+  effect: >-
+    The target is Locked for the rest of the Scene. A Locked target may not use any Moves the user knows. Imprison cannot
+    miss.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "420"
+
+- id: kinesis
+  name: Kinesis
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target, Trigger, Interrupt
+  effect: >-
+    If the user or an Ally within 6 meters is about to be hit by an attack, the user may use Kinesis as an interrupt. The
+    triggering Accuracy Roll receives a -4 penalty. This may cause Moves to miss.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "421"
+
+- id: light-screen
+  name: Light Screen
+  frequency: Scene
+  damageClass: Status
+  range: Blessing
+  effect: >-
+    Blessing – Any user affected by Light Screen may activate it when receiving Special Damage to resist the Damage one
+    step. Light Screen may be activated 2 times, and then disappears.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "421"
+
+- id: lunar-dance
+  name: Lunar Dance
+  frequency: Daily
+  damageClass: Status
+  range: 8, 1 Target
+  effect: >-
+    The user immediately Faints, lowering its Hit Points to 0. The user takes no Injuries from Hit Point Markers when using
+    Lunar Dance. The target is immediately cured of up to 3 injuries, healed to their Maximum Hit Points, and has the
+    Frequency of all Moves restored. Lunar Dance may target a Pokémon in a Poké Ball. Lunar Dance does not restore the
+    Frequency of Healing Wish or Lunar Dance. Injuries healed through Lunar Dance count toward the total number of Injuries
+    that can be healed each day, and this healing is limited by the same.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "421"
+
+- id: luster-purge
+  name: Luster Purge
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 12, 1 Target
+  effect: Luster Purge lowers the target’s Special Defense by 1 Combat Stage on an Even-Numbered Roll.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "421"
+
+- id: magic-coat
+  name: Magic Coat
+  frequency: Daily
+  damageClass: Status
+  range: 4, Interrupt, Trigger
+  effect: >-
+    If the user is about to get a hit by a Move that does not have a Damage Dice Roll, they may use Magic Coat as an
+    Interrupt. The Interrupted Move’s user is treated as if they were the target of their own Move, with the user of Magic
+    Coat as the user.
+  contestType: Beauty
+  contestEffect: Double Time
+  sourcePage: "421"
+
+- id: magic-room
+  name: Magic Room
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    The area becomes Useless for 5 rounds. While Useless, Pokémon may not benefit from the effects of any Held Items, and
+    Trainers cannot benefit from any Accessory-Slot equipment. This does not affect consumable or activated items, only
+    Items with Static effects or Triggers.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "421"
+
+- id: meditate
+  name: Meditate
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "421"
+
+- id: miracle-eye
+  name: Miracle Eye
+  frequency: Scene x2
+  damageClass: Status
+  range: Self, Swift Action
+  effect: >-
+    Miracle Eye may be activated as a Swift Action on the user’s turn. For the rest of the turn, the user’s Psychic-Type
+    Moves can hit and affect Dark-Type targets, and the user can see through the Illusion Ability, Moves with the Illusion
+    keyword, and effects created by the Illusionist Capability, ignoring all effects from those.
+  contestType: Cute
+  contestEffect: Good Show!
+  sourcePage: "422"
+
+- id: mirror-coat
+  name: Mirror Coat
+  frequency: Scene x2
+  damageClass: Special
+  range: Any, 1 Target, Reaction
+  effect: >-
+    Mirror Coat may be used as a Reaction when the user is hit by a damaging Special Attack. Resolve the Triggering Attack,
+    with Mirror Coat’s user resisting the attack one step further. After the attack is resolved, if Mirror Coat’s user was
+    not Fainted, the triggering foe then loses Hit Points equal to twice the amount of Hit Points lost by the user from the
+    triggering attack. Note that Mirror Coat is Special, and while it cannot miss, it cannot hit targets immune to
+    Psychic-Type Moves.
+  contestType: Beauty
+  contestEffect: Double Time
+  sourcePage: "422"
+
+- id: mist-ball
+  name: Mist Ball
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 12, 1 Target
+  effect: Mist Ball lowers the target’s Special Attack by 1 Combat Stage on an Even-Numbered Roll.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "422"
+
+- id: power-split
+  name: Power Split
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The target has their Attack and Special Attack lowered by 5. If they do, the user gains a +5 bonus to Damage Rolls.
+    These effects last until the end of the scene.
+  contestType: Beauty
+  contestEffect: Inversed Appeal
+  sourcePage: "422"
+
+- id: power-swap
+  name: Power Swap
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The user and the target trade Combat Stage values for the Attack Stat, and then for the Special Attack Stat.
+  contestType: Beauty
+  contestEffect: Inversed Appeal
+  sourcePage: "422"
+
+- id: power-trick
+  name: Power Trick
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user’s Attack stat and Defense stat are switched for the remainder of the scene, or until the user is switched out
+    or Fainted.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "422"
+
+- id: psybeam
+  name: Psybeam
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Psybeam Confuses the target on 19+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "422"
+
+- id: psychic
+  name: Psychic
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 5, 1 Target, Push
+  effect: The target is Pushed 1 meter in any direction. Psychic lowers the target’s Special Defense 1 Combat Stage on 17+.
+  special: Grants Telekinetic
+  contestType: Smart
+  contestEffect: Exhausting Act
+  sourcePage: "423"
+
+- id: psycho-boost
+  name: Psycho Boost
+  frequency: Scene
+  ac: 4
+  damageBase: 14
+  damageClass: Special
+  range: 8, Ranged Blast 3, Smite
+  effect: Lower the user’s Special Attack 2 Combat Stages after damage is resolved.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "423"
+
+- id: psycho-cut
+  name: Psycho Cut
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: Psycho Cut is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "423"
+
+- id: psycho-shift
+  name: Psycho Shift
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The user is cured of a Status ailment and the target is given that Status ailment. Psycho Shift cannot miss. Psycho
+    Shift can only be used if the user has a Status ailment and the target does not have the status ailment that is being
+    transferred.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "423"
+
+- id: psyshock
+  name: Psyshock
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 4, 1 Target
+  effect: >-
+    When calculating damage, the target subtracts their Defense from Psyshock’s damage instead of their Special Defense.
+    Psyshock is still otherwise Special ( Special Evasion is used to avoid it, Mirror Coat can reflect it, etc. )
+  contestType: Smart
+  contestEffect: Incentives
+  dataNote: The book prints “2d8+10 / 21” for this Damage Base, but its chart gives 2d8+10 / 19 (Core p. 237).
+  sourcePage: "423"
+
+- id: psystrike
+  name: Psystrike
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 4, 1 Target
+  effect: >-
+    When calculating damage, the target subtracts their Defense from Psystrike’s damage instead of their Special Defense.
+    Psystrike is still otherwise Special (Special Evasion is used to avoid it, Mirror Coat can reflect it, etc.)
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "423"
+
+- id: psywave
+  name: Psywave
+  frequency: Scene
+  ac: 5
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    Roll 1d4; on 1 the target loses Hit Points equal to half the user’s Level; on 2 the target loses Hit Points equal to the
+    user’s Level; on 3 the target loses Hit Points equal to 1.5x the user’s level; on 4 the target loses Hit Points equal to
+    the user’s Level doubled. Do not apply weakness or resistance, and do not apply Stats. Do apply Immunity.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "423"
+
+- id: reflect
+  name: Reflect
+  frequency: Scene
+  damageClass: Status
+  range: Blessing
+  effect: >-
+    Blessing – Any user affected by Reflect may activate it when receiving Physical Damage to resist the Damage one step.
+    Reflect may be activated 2 times, and then disappears.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "424"
+
+- id: rest
+  name: Rest
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user is set to their full Hit Point value. The user is cured of any Status ailments. Then, the user falls Asleep.
+    The user cannot make Sleep Checks at the beginning of their turn. They are cured of the Sleep at the end of their turn
+    in 2 rounds.
+  contestType: Cute
+  contestEffect: Reflective Appeal
+  sourcePage: "424"
+
+- id: role-play
+  name: Role Play
+  frequency: Daily
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The user gains one of the target’s Abilities, chosen at random, for the remainder of the encounter. This effect ends if
+    the user Faints or is switched out. Role Play cannot miss.
+  contestType: Cute
+  contestEffect: Catching Up
+  sourcePage: "424"
+
+- id: skill-swap
+  name: Skill Swap
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The user loses one of their Abilities, selected by the user, and gains one the target’s Abilities, selected at random,
+    for the remainder of encounter. The target loses the copied Ability, and gains the user’s lost Ability. This effect ends
+    if either the target or the user is Switched out or Fainted, but only for that Pokémon or Trainer.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "424"
+
+- id: stored-power
+  name: Stored Power
+  frequency: EOT
+  ac: 2
+  damageBase: 2
+  damageClass: Special
+  range: 10, 1 Target
+  effect: >-
+    For every Combat Stage the user has above 0, add +2 to Stored Power’s Damage Base, up to a maximum of Damage Base 20.
+  contestType: Tough
+  contestEffect: Incentives
+  sourcePage: "424"
+
+- id: synchronoise
+  name: Synchronoise
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: Burst 3
+  effect: Synchronoise can only hit targets that share a type with Synchronoise’s user.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "424"
+
+- id: telekinesis
+  name: Telekinesis
+  frequency: Scene x2
+  damageClass: Status
+  range: 4, 1 Target
+  effect: >-
+    The target becomes Lifted. While Lifted, they gain the Levitate Ability, are Slowed, and lose all Movement Capabilities
+    except for the Levitate 4 granted by Levitate (reduced to 2 by the Slow condition). While Lifted, the user may not apply
+    any Evasion bonuses to determine whether they are hit by Moves or not. The Lifted target may use a Shift Action to roll
+    1d20; on a result of 16+, they stop being Lifted.
+  special: Grants Telekinetic
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "425"
+
+- id: teleport
+  name: Teleport
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt
+  effect: >-
+    The user Teleports up to X meters, where X is its Teleporter Capability. Teleport can be used as an Interrupt at any
+    time. Moves that targeted Teleport’s user continue through the desired target’s space if the Move allows for it as if
+    the user hadn’t been there; single target moves simply miss.
+  special: Grants Teleporter 4
+  contestType: Cool
+  contestEffect: Saving Grace
+  sourcePage: "425"
+
+- id: trick
+  name: Trick
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: 5, 2 Targets
+  effect: >-
+    Both targets must be hit for Trick to succeed. The user may target itself or willing allies with Trick; you do not need
+    to roll for Accuracy Check in these cases. Both targets lose their Held Item or Accessory Slot Item, and gain the other
+    target’s Held Item or Accessory Slot Item. If a target has no Item, it still can gain the other target’s Item.
+  contestType: Smart
+  contestEffect: Attention Grabber
+  sourcePage: "425"
+
+- id: trick-room
+  name: Trick Room
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    Starting at the beginning of the next round, for 5 rounds, the area is considered Rewinding. While Rewinding, Initiative
+    is reversed, and participants instead go from lowest Initiative to Highest.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "425"
+
+- id: wonder-room
+  name: Wonder Room
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    For 5 rounds, the area is considered Wondered. While Wondered, each individual Pokémon’s Defense and Special Defense
+    Stats are switched.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "425"
+
+- id: zen-headbutt
+  name: Zen Headbutt
+  frequency: EOT
+  ac: 4
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Zen Headbutt Flinches the target on 15+.
+  contestType: Beauty
+  contestEffect: Desperation
+  sourcePage: "425"

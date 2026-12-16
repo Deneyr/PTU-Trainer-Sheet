@@ -1,0 +1,452 @@
+# Pokémon Tabletop United 1.05 Core: Grass Moves
+
+- id: absorb
+  name: Absorb
+  frequency: At-Will
+  ac: 2
+  damageBase: 2
+  damageClass: Special
+  range: 4, 1 Target
+  effect: After the target takes damage, the user gains Hit Points equal to half of the damage they dealt to the target.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "380"
+
+- id: aromatherapy
+  name: Aromatherapy
+  frequency: Scene
+  damageClass: Status
+  range: Burst 1
+  effect: All allies in the burst are cured of one status condition of their choice.
+  contestType: Smart
+  contestEffect: Reflective Appeal
+  sourcePage: "380"
+
+- id: bullet-seed
+  name: Bullet Seed
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "380"
+
+- id: cotton-guard
+  name: Cotton Guard
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Defense 3 Combat Stages.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "380"
+
+- id: cotton-spore
+  name: Cotton Spore
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Powder
+  effect: All Legal Targets have their Speed lowered 2 Combat Stages.
+  contestType: Beauty
+  contestEffect: Saving Grace
+  sourcePage: "380"
+
+- id: energy-ball
+  name: Energy Ball
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 8, 1 Target
+  effect: Energy Ball lowers the foe’s Special Defense 1 Combat Stage on 17+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "380"
+
+- id: forests-curse
+  name: Forest’s Curse
+  frequency: Daily
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The target gains the Grass Type in addition to its other Types for 5 turns.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "380"
+
+- id: frenzy-plant
+  name: Frenzy Plant
+  frequency: Daily x2
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: 3, 5 Targets, Smite, Exhaust
+  effect: None
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  sourcePage: "380"
+
+- id: giga-drain
+  name: Giga Drain
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: After the target takes damage, the user gains Hit Points equal to half of the damage they dealt to the target.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "381"
+
+- id: grass-knot
+  name: Grass Knot
+  frequency: EOT
+  ac: 2
+  damageBase: See Effect
+  damageClass: Special
+  range: 5, 1 Target, Weight Class
+  effect: Grass Knot’s Damage Base is equal to twice the target’s Weight Class.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "381"
+
+- id: grass-pledge
+  name: Grass Pledge
+  frequency: Scene
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target, Pledge
+  effect: >-
+    If an ally uses Fire Pledge or Water Pledge, you may use Grass Pledge as Priority (Advanced) immediately after their
+    turn to target the same foe. If used in conjunction with Fire Pledge, Fire Hazards are created in a Burst 1 around the
+    target. If used in conjunction with Water Pledge, the target and all foes adjacent to the target are slowed and have
+    their Speed reduced by 2 Combat Stages. Consult the Pledge keyword for additional details.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "381"
+
+- id: grass-whistle
+  name: Grass Whistle
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 6, 1 Target, Sonic
+  effect: The target falls Asleep.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "381"
+
+- id: grassy-terrain
+  name: Grassy Terrain
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: >-
+    The area becomes Grassy for 5 rounds. While Grassy, all Pokémon and Trainers standing on the ground recover a Tick of
+    Hit Points at the start of every turn, and Grass-Type attacks performed by grounded Pokémon and Trainers gain a +10
+    bonus to Damage Rolls.
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "381"
+
+- id: horn-leech
+  name: Horn Leech
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: After the target takes damage, the user gains Hit Points equal to half of the damage they dealt to the target.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "381"
+
+- id: ingrain
+  name: Ingrain
+  frequency: Scene
+  damageClass: Status
+  range: Self, Coat
+  effect: >-
+    Ingrain applies a Coat to the user, which has the following effect; the user cannot be pushed or pulled, and cannot be
+    switched out. At the beginning of each of the user’s turn, the user gains a Tick of Hit Points.
+  contestType: Smart
+  contestEffect: Safe Option
+  sourcePage: "381"
+
+- id: leaf-blade
+  name: Leaf Blade
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Leaf Blade is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "382"
+
+- id: leaf-storm
+  name: Leaf Storm
+  frequency: Scene
+  ac: 4
+  damageBase: 13
+  damageClass: Special
+  range: 8, Ranged Blast 3, Smite
+  effect: Lower the user’s Special Attack 2 Combat Stages after damage.
+  contestType: Cute
+  contestEffect: Seen Nothing Yet
+  sourcePage: "382"
+
+- id: leaf-tornado
+  name: Leaf Tornado
+  frequency: EOT
+  ac: 4
+  damageBase: 7
+  damageClass: Special
+  range: 6, Ranged Blast 3
+  effect: >-
+    Small or Medium targets in the central square of the blast are not hit. On 15+, all legal targets have their Accuracy
+    lowered by -1.
+  contestType: Beauty
+  contestEffect: Good Show!
+  sourcePage: "382"
+
+- id: leech-seed
+  name: Leech Seed
+  frequency: Daily x2
+  ac: 4
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    At the beginning of each of the target’s turns, Leech Seed’s target loses a Tick of Hit Points. Leech Seed’s user then
+    gains Hit Points equal to the amount the target lost. Leech Seed lasts until the target faints or is returned to a Poké
+    Ball. Grass Types and targets immune to Grass Attacks are immune to Leech Seed.
+  contestType: Smart
+  contestEffect: Safe Option
+  sourcePage: "382"
+
+- id: magical-leaf
+  name: Magical Leaf
+  frequency: EOT
+  damageBase: 6
+  damageClass: Special
+  range: 8, 1 Target
+  effect: Magical Leaf cannot miss.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "382"
+
+- id: mega-drain
+  name: Mega Drain
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 6, 1 Target
+  effect: After the target takes damage, the user gains Hit Points equal to half of the damage they dealt to the target.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "382"
+
+- id: needle-arm
+  name: Needle Arm
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Needle Arm Flinches the target on 15+.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "382"
+
+- id: petal-blizzard
+  name: Petal Blizzard
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Burst 1
+  effect: None.
+  contestType: Beauty
+  contestEffect: Big Show
+  sourcePage: "382"
+
+- id: petal-dance
+  name: Petal Dance
+  frequency: Scene x2
+  ac: 3
+  damageBase: 12
+  damageClass: Special
+  range: Melee, all adjacent foes, Smite
+  effect: After damage is dealt, the user becomes Enraged and Confused.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "383"
+
+- id: power-whip
+  name: Power Whip
+  frequency: Scene x2
+  ac: 5
+  damageBase: 12
+  damageClass: Physical
+  range: 8, 1 Target, Smite
+  effect: None
+  special: Grants Threaded
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "383"
+
+- id: razor-leaf
+  name: Razor Leaf
+  frequency: At-Will
+  ac: 4
+  damageBase: 6
+  damageClass: Physical
+  range: Cone 2
+  effect: Razor Leaf is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "383"
+
+- id: seed-bomb
+  name: Seed Bomb
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: 8, 1 Target
+  effect: None
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "383"
+
+- id: seed-flare
+  name: Seed Flare
+  frequency: Scene
+  ac: 5
+  damageBase: 12
+  damageClass: Special
+  range: 6, Ranged Blast 3
+  effect: All Legal Targets have their Special Defense lowered 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  sourcePage: "383"
+
+- id: sleep-powder
+  name: Sleep Powder
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 4, 1 Target, Powder
+  effect: The target falls asleep.
+  contestType: Smart
+  contestEffect: Inversed Appeal
+  sourcePage: "383"
+
+- id: solar-beam
+  name: Solar Beam
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: Line 6, 1 Target, Set-Up
+  setUpEffect: >-
+    If the weather is not Sunny, the user’s turn ends. If the weather is Sunny, immediately proceed to the Resolution Effect
+    instead and this Move loses the Set-Up keyword.
+  resolutionEffect: >-
+    The user attacks with Solar Beam. If the weather is Rainy, Sandstorming, or Hailing, Solar Beam’s Damage Base is lowered
+    to 6 (2d6+8 / 15).
+  contestType: Cool
+  contestEffect: Special Attention
+  sourcePage: "383"
+
+- id: spiky-shield
+  name: Spiky Shield
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user is hit by an attack, the user may use Spiky Shield. The user is instead not hit by the Move. You do not take
+    any damage nor are you affected by any of the Move’s effects. In addition, if the triggering attack was Melee ranged,
+    the attacker loses a Tick of Hit Points.
+  contestType: Tough
+  contestEffect: Inversed Appeal
+  sourcePage: "384"
+
+- id: spore
+  name: Spore
+  frequency: Scene
+  damageClass: Status
+  range: 4, 1 Target, Powder
+  effect: The target falls Asleep.
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "384"
+
+- id: stun-spore
+  name: Stun Spore
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 6, 1 Target, Powder
+  effect: The target is Paralyzed.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "384"
+
+- id: synthesis
+  name: Synthesis
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user regains Hit Points equal to half of its full Hit Point value. If it is Sunny, the user gains 2/3 of its full
+    Hit Point value instead. If it is Rainy, Sand Storming or Hailing the user gains 1/4 of their full Hit Point value
+    instead.
+  contestType: Smart
+  contestEffect: Reflective Appeal
+  sourcePage: "384"
+
+- id: vine-whip
+  name: Vine Whip
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: None
+  special: Grants Threaded
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "384"
+
+- id: wood-hammer
+  name: Wood Hammer
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Recoil 1/3
+  effect: None
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "384"
+
+- id: worry-seed
+  name: Worry Seed
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: 8, 1 Target
+  effect: >-
+    You choose one of the target’s Abilities. Worry Seed changes that Ability to Insomnia for the remainder of the
+    encounter.
+  contestType: Beauty
+  contestEffect: Excitement
+  sourcePage: "384"

@@ -27,13 +27,15 @@ relations:
   requires:
     - {skill: Combat, rank: Novice}
     - {skill: Intimidate, rank: Novice}
+  grants:
+    - move: rage
+    - move: flail
 features:
   - id: berserker-berserker
     name: Berserker
     tags: [Class, +HP, Weapon]
     activation: Static
     effect: You learn the Moves Rage and Flail. You may use these moves as a Weapon Attack when wielding Melee Weapons.
-    moveList: {1: [Rage, Flail]}
     sourcePage: "49"
 
   - id: berserker-power-of-rage
@@ -106,13 +108,15 @@ features:
     activation: Static
     effect: >-
       You learn the Moves Double Edge and Thrash. You may use these moves as a Weapon Attack when wielding Melee Weapons.
-    moveList: {1: [Double-Edge, Thrash]}
     sourcePage: "49"
     prerequisites: Frenzy, Expert Combat
     relations:
       requires:
         - feature: berserker-frenzy
         - {skill: Combat, rank: Expert}
+      grants:
+        - move: double-edge
+        - move: thrash
 
   - id: berserker-push-it-to-the-limit
     name: Push it to the Limit

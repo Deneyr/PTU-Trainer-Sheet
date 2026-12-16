@@ -1,0 +1,379 @@
+# Pokémon Tabletop United 1.05 Core: Fire Moves
+
+- id: blast-burn
+  name: Blast Burn
+  frequency: Daily x2
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: Close Blast 3, Smite, Exhaust
+  effect: None
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "369"
+
+- id: blaze-kick
+  name: Blaze Kick
+  frequency: EOT
+  ac: 4
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Blaze Kick Burns the target on 19+, and is a Critical Hit on 18+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "369"
+
+- id: blue-flare
+  name: Blue Flare
+  frequency: Scene x2
+  ac: 5
+  damageBase: 13
+  damageClass: Special
+  range: 10, 1 Target, Smite
+  effect: Blue Flare Burns the target on 17+.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "369"
+
+- id: ember
+  name: Ember
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Ember Burns the target on 18+.
+  special: Grants Firestarter
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "369"
+
+- id: eruption
+  name: Eruption
+  frequency: Daily
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: Burst 1*
+  effect: >-
+    For each 10% of Hit Points the user is missing, Eruption’s Damage Base is reduced by 1. Eruption creates a 1 meter
+    burst, but also affects an area 10 meters tall straight up.
+  contestType: Beauty
+  contestEffect: Desperation
+  sourcePage: "369"
+
+- id: fiery-dance
+  name: Fiery Dance
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 4, 1 Target
+  effect: >-
+    If Fiery Dance successfully hits a foe, it raises the user’s Special Attack by 1 Combat Stage on Even-Numbered Rolls.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "369"
+
+- id: fire-blast
+  name: Fire Blast
+  frequency: Scene x2
+  ac: 4
+  damageBase: 11
+  damageClass: Special
+  range: 6, 1 Target, Smite
+  effect: Fire Blast burns the target on 19+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "369"
+
+- id: fire-fang
+  name: Fire Fang
+  frequency: At-Will
+  ac: 3
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Fire Fang Burns or Flinches on 18-19 during Accuracy Check; flip a coin to determine whether the foe gets Burned or
+    Flinches. On 20 during Accuracy Check, the foe is Burned and Flinches.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "370"
+
+- id: fire-pledge
+  name: Fire Pledge
+  frequency: Scene
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target, Pledge
+  effect: >-
+    If an ally uses Grass Pledge or Water Pledge, you may use Fire Pledge as Priority (Advanced) immediately after their
+    turn to target the same foe. If used in conjunction with Grass Pledge, Fire Hazards are created in a Burst 1 around the
+    target. If used in conjunction with Water Pledge, a Rainbow is created that lasts for 5 rounds. Consult the Pledge
+    keyword for additional details.
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "370"
+
+- id: fire-punch
+  name: Fire Punch
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Fire Punch Burns the target on 19+ during Accuracy Check.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "370"
+
+- id: fire-spin
+  name: Fire Spin
+  frequency: Scene x2
+  ac: 4
+  damageBase: 4
+  damageClass: Special
+  range: 3, 1 Target
+  keywords: [Vortex]
+  effect: The target is put in a Vortex.
+  special: Grants Firestarter
+  contestType: Beauty
+  contestEffect: Safe Option
+  sourcePage: "370"
+
+- id: flame-burst
+  name: Flame Burst
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Any Trainers or Pokémon cardinally adjacent to the target lose 5 Hit Points.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "370"
+
+- id: flame-charge
+  name: Flame Charge
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Raise the user’s Speed 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Excitement
+  sourcePage: "370"
+
+- id: flame-wheel
+  name: Flame Wheel
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Flame Wheel Burns the target on 19+.
+  contestType: Beauty
+  contestEffect: Reliable
+  sourcePage: "370"
+
+- id: flamethrower
+  name: Flamethrower
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Flamethrower Burns the target on 19+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "371"
+
+- id: flare-blitz
+  name: Flare Blitz
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Recoil 1/3
+  effect: Flare Blitz Burns the target on 19+.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "371"
+
+- id: fusion-flare
+  name: Fusion Flare
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 8, 1 Target, Smite
+  effect: >-
+    If Fusion Bolt was used this round or last round by any participant of the encounter, Fusion Flare has its Damage Base
+    increased by +3.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "371"
+
+- id: heat-crash
+  name: Heat Crash
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: For each weight class the user is above the target, increase Heat Crash’s Damage Base by +2.
+  contestType: Tough
+  contestEffect: Incentives
+  sourcePage: "371"
+
+- id: heat-wave
+  name: Heat Wave
+  frequency: Scene x2
+  ac: 4
+  damageBase: 10
+  damageClass: Special
+  range: Close Blast 3, Smite
+  effect: Heat Wave Burns all Legal Targets on 18+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "371"
+
+- id: incinerate
+  name: Incinerate
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: Line 3
+  effect: >-
+    If a target is holding a Held Item or Main or Off-Hand item, they must either drop it immediately or lose a Tick of Hit
+    Points. This may only cause a target to lose at most one Tick of Hit Points, no matter how many items they were holding.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "371"
+
+- id: inferno
+  name: Inferno
+  frequency: At-Will
+  ac: 9
+  damageBase: 10
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    Inferno Burns the target. Inferno ignores the target’s Evasion if there are no other combatants or Rough or Blocking
+    Terrain within 2 meters of the target.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "371"
+
+- id: lava-plume
+  name: Lava Plume
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Burst 1
+  effect: Lava Plume burns all targets on 16+.
+  contestType: Tough
+  contestEffect: Exhausting Act
+  sourcePage: "371"
+
+- id: magma-storm
+  name: Magma Storm
+  frequency: Scene
+  ac: 6
+  damageBase: 10
+  damageClass: Special
+  range: 6, 1 Target
+  keywords: [Vortex]
+  effect: The target is put in a Vortex; this effect occurs even if Magma Storm misses its target.
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "372"
+
+- id: mystical-fire
+  name: Mystical Fire
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Mystical Fire lowers the target’s Special Attack by 1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Special Attention
+  sourcePage: "372"
+
+- id: overheat
+  name: Overheat
+  frequency: Scene
+  ac: 4
+  damageBase: 13
+  damageClass: Special
+  range: 8, Ranged Blast 3, Smite
+  effect: Lower the user’s Special Attack 2 Combat Stages after damage.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "372"
+
+- id: sacred-fire
+  name: Sacred Fire
+  frequency: EOT
+  ac: 3
+  damageBase: 10
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: Sacred Fire Burns the target on Even-Numbered Rolls.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "372"
+
+- id: searing-shot
+  name: Searing Shot
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Burst 1
+  effect: Searing Shot Burns all targets on 15+.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "372"
+
+- id: sunny-day
+  name: Sunny Day
+  frequency: Daily x2
+  damageClass: Status
+  range: Field, Weather
+  effect: >-
+    The weather becomes Sunny for 5 rounds. While Sunny, Fire-Type Attacks gain a +5 bonus to Damage Rolls, and Water-Type
+    Attacks suffer a -5 Damage penalty.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "372"
+
+- id: v-create
+  name: V-Create
+  frequency: Daily
+  ac: 5
+  damageBase: 18
+  damageClass: Physical
+  range: Melee, 1 Target, Smite
+  effect: Lower the user’s Defense, Special Defense, and Speed by 1 CS each.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "372"
+
+- id: will-o-wisp
+  name: Will-O-Wisp
+  frequency: EOT
+  ac: 5
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The target is Burned.
+  contestType: Beauty
+  contestEffect: Exhausting Act
+  sourcePage: "372"

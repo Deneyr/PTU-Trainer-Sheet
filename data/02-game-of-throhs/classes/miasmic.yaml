@@ -23,13 +23,15 @@ relations:
     - {edge: elemental-connection, choice: Poison}
     - {skill: Stealth, rank: Novice}
     - {skill: Guile, rank: Novice}
+  grants:
+    - move: acid
+    - move: clear-smog
 features:
   - id: miasmic-miasmic
     name: Miasmic
     tags: [Class, +Defense]
     activation: Static
     effect: You learn the Moves Acid and Clear Smog.
-    moveList: {1: [Acid, Clear Smog]}
     sourcePage: "87"
 
   - id: miasmic-corrupt-blood
@@ -81,26 +83,30 @@ features:
     tags: [+Defense]
     activation: Static
     effect: You learn the moves Acid Armor and Sludge Bomb.
-    moveList: {1: [Acid Armor, Sludge Bomb]}
     sourcePage: "87"
     prerequisites: Vile Body, Expert Stealth or Guile
     relations:
       requires:
         - feature: miasmic-vile-body
         - {skill: [Stealth, Guile], rank: Expert}
+      grants:
+        - move: acid-armor
+        - move: sludge-bomb
 
   - id: miasmic-miasma-unleashed
     name: Miasma Unleashed
     tags: [+Defense]
     activation: Static
     effect: You learn the moves Sludge Wave and Toxic.
-    moveList: {1: [Sludge Wave, Toxic]}
     sourcePage: "87"
     prerequisites: Miasma’s Call, Master Stealth or Guile
     relations:
       requires:
         - feature: miasmic-miasma-s-call
         - {skill: [Stealth, Guile], rank: Master}
+      grants:
+        - move: sludge-wave
+        - move: toxic
 
   - id: miasmic-miasmic-spray
     name: Miasmic Spray

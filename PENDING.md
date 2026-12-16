@@ -6,22 +6,20 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - Each line gives the element, the page, what the sheet does meanwhile and what to do later.
 - Every `manual` prerequisite in `data/` must be quoted here word for word, in backquotes. `tests/pending.test.js` checks it, in both directions.
 
-## Once Moves are in the database
+## Once Trainers record their own Moves
 
-- **Connection** (Ability keyword, Core p. 310): `connection` is only the name of the Move. Link it. Gaining the Ability teaches the Move, which can't be forgotten.
-- **Moves added to the Trainer's or a Pokémon's Move List**: Seed Bag, for the day (Core p. 143), Parfumier, while the Incense is held (Core p. 137), Natural Fighter, by terrain (Core p. 149).
-- **Trainer Moves** must be recorded on the sheet, with those learned from Features: every Feature with a `moveList` only displays it. Aura Guardian, Aura Mastery (Core p. 177) and Hex Maniac Studies (Core p. 182) have their Moves chosen on the sheet, as names. With Hex Maniac Studies, Curse is used as by a Ghost-Type. The Elementalists choose some of theirs on the sheet too (GoT pp. 63–93). Soul Investment adds one Novice and one Expert Arcane Weapon Move while it is Bound (GoT p. 54).
-- **Moves of a Class**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87).
-- **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. Record them, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number.
-- **Fighter's Versatility** (Core p. 63): `Learned two Scene or Daily Moves`.
-- **Moves learned from Edges** (`moveList`, Core pp. 54–55): Agility, Rock Smash, Confusion, Baby-Doll Eyes, Confide, Leer, After You, Astonish, Bulk Up and Work Up.
-- **Signature Move** (Core p. 63): `Learned four Moves`. Moves known through temporary means don't count. The chosen Move is free text on the sheet: list the known ones instead. It is permanent and goes up one Frequency step.
-- **Type Expertise** (Core p. 63): `3 Moves of the Chosen Type in your Move List`. One Type for each Rank.
-- **Foiling Foliage** (Type Ace, Core p. 124): one known Grass-Type Status Move of a Pokémon takes no Move Slot. Also needs the Pokémon to be tracked.
+- **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count as Moves to review in `knownMoves`.
+- **Weapon Moves** (Core pp. 288–291, GoT pp. 44–45) are in the catalogue and entered by hand: they come from a weapon, so link them to it once items are in the database. Soul Investment adds one Novice and one Expert Arcane Weapon Move while it is Bound (GoT p. 54).
+- **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
+- **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
+- **Moves for a time**, marked `temporary` in `grants`: Seed Bag, for the day (Core p. 143), and Natural Fighter, by terrain (Core p. 149). They are only shown in the rules.
 
 ## Once Pokémon are tracked
 
+- **Connection** (Ability keyword, Core p. 310): the Ability teaches its Move, which can't be forgotten. Done for Trainers.
+- **Moves a Pokémon uses through a Feature**, marked `pokemon` in `grants`: Beautiful Ballet and the other Contest Features (Core pp. 115–117), Fairy Lights (Core p. 122), Parfumier, while the Incense is held (Core p. 137).
+- **Foiling Foliage** (Type Ace, Core p. 124): one known Grass-Type Status Move of a Pokémon takes no Move Slot.
 - **Awareness** (Enduring Soul, Core p. 99): `3 Pokémon with a Defensive Ability`. Count the Pokémon with an Ability that has the keyword Defensive.
 - **Abilities given to a Pokémon for a time**, marked `pokemon` and `temporary` in `grants`: Stat Embodiment (Core p. 113), Style Entrainment (Core p. 115), Targeted Profiling (Core p. 134). Observation Party gives the Ability chosen for Travel Archive (Core p. 134): only that one of its two links applies.
 - **Abilities with rules made for a Pokémon**: Color Theory, Fabulous Trim, Poltergeist, Serpent’s Mark and Zen Mode depend on its form or pattern (Core pp. 313–336).
@@ -51,6 +49,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 ## Once Trainer Capabilities are recorded
 
+- **Capabilities granted by Moves** (`special`, Core p. 338): only Power, High Jump, Long Jump and Swim are applied. The others, such as Sky +3 (Fly), Burrow +3 (Dig), Threaded or Teleporter 4, wait for this section.
 - **Levitate** (Ability, Core p. 322): Levitate Speed of 4, or +2 to an existing one. Wind Runner and Power of the Mind give it to the Trainer. Phase Shift gives Phasing or Mindlock (GoT p. 35).
 - **Naturewalk** for each Mastered Terrain, with +2 to five Skills there (Survivalist, Core p. 149), **Stealth** (Forest Ranger, Core p. 151; Art of Stealth, Core p. 56), **Mindlock** (Mental Resistance, Core p. 145), **Telekinetic** (Telekinetic, Core p. 191), **Gather Unown**, used as a level 20 Pokémon (Rune Master, GoT p. 51), **Threaded** and **Wallclimber** (How To Shoot Web, GoT p. 63), **Darkvision** (World of Darkness, GoT p. 65), **Magnetic** (Magnetize, GoT p. 69), **Heater** (Fiery Soul, GoT p. 73), **Tremorsense** and Naturewalk (Earthen Bond, GoT p. 81), Naturewalk (Green Path, GoT p. 79; The Cold Never Bothered Me Anyway, GoT p. 83), **Illusionist** (Lucent Mirage, GoT p. 85), **Gilled** (Maelstrom, GoT p. 93).
 - **Levitate Speed** (Wind Runner, GoT p. 75): 4 + half of the higher of Acrobatics or Perception Rank. Flight adds one of these Ranks for a Sky Speed.

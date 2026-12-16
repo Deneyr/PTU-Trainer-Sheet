@@ -64,33 +64,34 @@ features:
     activation: Static
     effect: Learn two Martial Artist Moves. You may choose any Move marked with the Martial Training Rank you are taking or
       lower. You must meet a Move’s Prerequisites to choose that Move.
-    moveList:
-      1:
-        - {move: Acupressure, choice: Limber}
-        - {move: Arm Thrust, choice: Technician}
-        - Double Kick
-        - Focus Energy
-        - {move: Karate Chop, choice: Inner Focus}
-        - Low Sweep
-        - {move: Mach Punch, choice: Iron Fist}
-        - {move: Rolling Kick, choice: Reckless}
-        - {move: Vital Throw, choice: Guts}
-      2:
-        - Brick Break
-        - {move: Circle Throw, choice: Guts}
-        - {move: Comet Punch, choice: Iron Fist}
-        - {move: Counter, choice: Limber}
-        - {move: Low Kick, choice: Inner Focus}
-        - {move: Jump Kick, choice: Reckless}
-        - {move: Power Trick, choice: Limber}
-        - {move: Quick Guard, choice: Technician}
-      3:
-        - {move: Cross Chop, choice: Inner Focus}
-        - Close Combat
-        - {move: Triple Kick, choice: Technician}
-        - {move: High Jump Kick, choice: Reckless}
-        - {move: Sky Uppercut, choice: Iron Fist}
-        - {move: Storm Throw, choice: Guts}
+    choice:
+      label: Move
+      of: move
+      count: 2
+      options:
+        - {name: Acupressure, rank: 1, classChoice: Limber}
+        - {name: Arm Thrust, rank: 1, classChoice: Technician}
+        - {name: Double Kick, rank: 1}
+        - {name: Focus Energy, rank: 1}
+        - {name: Karate Chop, rank: 1, classChoice: Inner Focus}
+        - {name: Low Sweep, rank: 1}
+        - {name: Mach Punch, rank: 1, classChoice: Iron Fist}
+        - {name: Rolling Kick, rank: 1, classChoice: Reckless}
+        - {name: Vital Throw, rank: 1, classChoice: Guts}
+        - {name: Brick Break, rank: 2}
+        - {name: Circle Throw, rank: 2, classChoice: Guts}
+        - {name: Comet Punch, rank: 2, classChoice: Iron Fist}
+        - {name: Counter, rank: 2, classChoice: Limber}
+        - {name: Low Kick, rank: 2, classChoice: Inner Focus}
+        - {name: Jump Kick, rank: 2, classChoice: Reckless}
+        - {name: Power Trick, rank: 2, classChoice: Limber}
+        - {name: Quick Guard, rank: 2, classChoice: Technician}
+        - {name: Cross Chop, rank: 3, classChoice: Inner Focus}
+        - {name: Close Combat, rank: 3}
+        - {name: Triple Kick, rank: 3, classChoice: Technician}
+        - {name: High Jump Kick, rank: 3, classChoice: Reckless}
+        - {name: Sky Uppercut, rank: 3, classChoice: Iron Fist}
+        - {name: Storm Throw, rank: 3, classChoice: Guts}
     sourcePage: "161"
     prerequisites: "Rank 1: Martial Artist; Rank 2: Martial Artist, Expert Combat; Rank 3: Martial Artist, Master Combat"
     relations:

@@ -79,38 +79,44 @@ features:
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Sing and Supersonic
-    moveList: {1: [Sing, Supersonic]}
     sourcePage: "164"
     prerequisites: Musician
     relations:
       requires:
         - feature: musician-musician
+      grants:
+        - move: sing
+        - move: supersonic
 
   - id: musician-cacophony
     name: Cacophony
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Screech and Metal Sound.
-    moveList: {1: [Screech, Metal Sound]}
     sourcePage: "164"
     prerequisites: Mt. Moon Blues, Adept Charm or Focus
     relations:
       requires:
         - feature: musician-mt-moon-blues
         - {skill: [Charm, Focus], rank: Adept}
+      grants:
+        - move: screech
+        - move: metal-sound
 
   - id: musician-noise-complaint
     name: Noise Complaint
     tags: [+Special Attack]
     activation: Static
     effect: You learn the Moves Uproar and Hyper Voice.
-    moveList: {1: [Uproar, Hyper Voice]}
     sourcePage: "164"
     prerequisites: Cacophony, Expert Charm or Focus
     relations:
       requires:
         - feature: musician-cacophony
         - {skill: [Charm, Focus], rank: Expert}
+      grants:
+        - move: uproar
+        - move: hyper-voice
 
   - id: musician-voice-lessons
     name: Voice Lessons

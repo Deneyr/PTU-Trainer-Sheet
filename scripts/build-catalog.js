@@ -20,7 +20,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', moveList: 'object', details: 'array', repeatable: 'boolean',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -51,7 +51,12 @@ const FIELDS = {
     id: 'string!', name: 'string!', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
     effect: 'string!', evasionBonus: 'number', dataNote: 'string', sourcePage: 'string!'
   },
-  abilityKeyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' }
+  move: {
+    id: 'string!', name: 'string!', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
+    keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', note: 'string',
+    contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
+  },
+  keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' }
 };
 
 const SKILLS = [
@@ -62,6 +67,9 @@ const TYPES = [
   'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice',
   'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'
 ];
+const FREQUENCY = /^(?:At-Will|EOT|Static|See Text|(?:Scene|Daily)(?: x\d)?)$/;
+const DAMAGE_CLASSES = ['Physical', 'Special', 'Status', 'Static'];
+const CONTEST_TYPES = ['Beauty', 'Cool', 'Cute', 'Smart', 'Tough'];
 const STAT = '(?:HP|Attack|Defense|Special Attack|Special Defense|Speed)';
 const TAG = new RegExp(`^(?:Class|Branch|Orders|Stratagem|Training|Weapon|Special|Ranked [2-9]|\\+(?:Any Stat|${STAT}(?: or ${STAT})?))$`);
 // "<frequency> – <action>[, modifier]", as printed in the books.
@@ -70,10 +78,21 @@ const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Dail
 // Extra fields of each condition kind. `!` marks a required field.
 const CONDITION_FIELDS = {
   feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
-  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }
+  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
 };
 
 const typeOf = value => Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
+
+// Parsing is most of the work, and the tests load nearly the same data dozens of times: each text is parsed once.
+// Callers get their own copy, because loading changes the records.
+const parsedTexts = new Map();
+function parseYaml(text) {
+  if (!parsedTexts.has(text)) {
+    const document = YAML.parseDocument(text);
+    parsedTexts.set(text, { issues: [...document.errors, ...document.warnings].map(issue => issue.message), value: document.errors.length ? null : document.toJS() });
+  }
+  return structuredClone(parsedTexts.get(text));
+}
 
 function loadCatalog(dataDir = path.join(root, 'data')) {
   const problems = [];
@@ -82,9 +101,9 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   function read(file) {
     const full = path.join(dataDir, file);
     if (!fs.existsSync(full)) { report(file, 'file is missing'); return null; }
-    const document = YAML.parseDocument(fs.readFileSync(full, 'utf8'));
-    for (const issue of [...document.errors, ...document.warnings]) report(file, issue.message);
-    return document.errors.length ? null : document.toJS();
+    const { issues, value } = parseYaml(fs.readFileSync(full, 'utf8'));
+    for (const issue of issues) report(file, issue);
+    return value;
   }
   function checkRecord(kind, record, file) {
     const where = `${file} › ${record?.id ?? '(no id)'}`;
@@ -116,7 +135,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [];
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], damageChart = {};
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -131,9 +150,20 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     for (const { record, file } of readList('generalFeature', `${dir}/general-features.yaml`)) {
       features.push({ file, record: { ...record, source } });
     }
-    for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['abilityKeyword', 'ability-keywords', abilityKeywords]]) {
+    for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['keyword', 'ability-keywords', abilityKeywords], ['keyword', 'move-keywords', moveKeywords]]) {
       for (const { record, file } of readOptional(kind, `${dir}/${name}.yaml`)) list.push({ file, record: { ...record, source } });
     }
+    // One file per Type; in another file, such as the weapon Moves, each Move gives its own.
+    const moveDir = path.join(dataDir, dir, 'moves');
+    for (const name of fs.existsSync(moveDir) ? fs.readdirSync(moveDir).sort() : []) {
+      const type = TYPES.find(value => `${value.toLowerCase()}.yaml` === name);
+      for (const { record, file } of readList('move', `${dir}/moves/${name}`)) {
+        const { id, name: title, ...rest } = record;
+        if (Boolean(type) === (record.type !== undefined)) report(`${file} › ${id}`, type ? 'the Type comes from the file name' : 'missing field "type"');
+        moves.push({ file, record: { id, name: title, ...(type && { type }), ...rest, source } });
+      }
+    }
+    if (fs.existsSync(path.join(dataDir, dir, 'damage-chart.yaml'))) Object.assign(damageChart, read(`${dir}/damage-chart.yaml`));
     const classDir = path.join(dataDir, dir, 'classes'), listed = pack.classes || [];
     for (const name of fs.existsSync(classDir) ? fs.readdirSync(classDir) : []) {
       if (!listed.includes(name.replace(/\.yaml$/, ''))) report(`${dir}/classes/${name}`, 'is not listed in pack.yaml');
@@ -167,7 +197,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   // Links are only checked once every pack is loaded, so they may cross files.
   const everything = [...classes, ...edges, ...features, ...grantedFeatures];
-  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords]]]) {
+  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords]]]) {
     for (const list of lists) {
       const seen = new Map();
       for (const { record, file } of list) {
@@ -185,6 +215,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     feature: linkTo(new Set([...featureIds, ...ids(grantedFeatures)]), 'feature'), edge: linkTo(edgeIds, 'edge'), classFeatures: linkTo(classIds, 'class'), chosenOption: linkTo(classIds, 'class'),
     skill: value => value === 'any' ? null : [].concat(value).map(oneOf(SKILLS, 'Skill')).find(Boolean) || null,
     specializationSkill: oneOf(RANKS, 'rank'), matchingSpecialization: linkTo(classIds, 'class'), typeLinkedClass: linkTo(edgeIds, 'edge'),
+    knownMoves: value => Number.isInteger(value) && value > 0 ? null : 'knownMoves must be a whole number',
     level: value => Number.isInteger(value) ? null : 'level must be a whole number',
     manual: value => typeof value === 'string' ? null : 'manual must be text'
   };
@@ -204,6 +235,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     }
     if (['skill', 'chosenOption'].includes(kind) && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
     if (kind === 'chosenOption') checkChosenOption(condition, where);
+    if (kind === 'knownMoves' && ((condition.frequency || []).some(value => !['Scene', 'Daily'].includes(value)) || ![undefined, 'chosen'].includes(condition.type))) report(where, 'invalid knownMoves');
   }
   function checkChosenOption({ chosenOption: classId, is, rank, count = 1 }, where) {
     const choice = classes.find(({ record }) => record.id === classId)?.record.choice, names = (choice?.options || []).map(option => option.name);
@@ -216,35 +248,54 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     list.forEach(condition => checkCondition(condition, where));
   }
 
+  const moveNames = new Set(moves.map(({ record }) => record.name));
   checkAbilities();
+  checkMoves();
   function checkAbilities() {
     const keywords = abilityKeywords.map(({ record }) => record.name), known = oneOf(keywords, 'keyword');
     for (const { record, file } of abilities) {
       const where = `${file} › ${record.id}`, own = record.keywords || [];
       for (const keyword of own) { const problem = known(keyword); if (problem) report(where, problem); }
       if (own.includes('Connection') !== (record.connection !== undefined)) report(where, 'the keyword Connection goes with the Move of its "connection"');
+      if (record.connection !== undefined && !moveNames.has(record.connection)) report(where, `unknown move "${record.connection}"`);
     }
-    for (const { record, file } of abilityKeywords) {
+    for (const { record, file } of [...abilityKeywords, ...moveKeywords]) {
       if ((record.items || []).some(item => typeof item?.name !== 'string' || typeof item.text !== 'string')) report(`${file} › ${record.id}`, 'invalid items');
+    }
+  }
+  function checkMoves() {
+    const names = moveKeywords.map(({ record }) => record.name), inRange = new RegExp(`(?<![\\w-])(?:${names.join('|')})(?![\\w-])`, 'g');
+    for (const { record, file } of moves) {
+      const where = `${file} › ${record.id}`, { keywords = [], damageBase, capabilityBonuses = {} } = record;
+      const checks = [[FREQUENCY.test(record.frequency), 'frequency'], [TYPES.includes(record.type), 'type'], [[undefined, ...DAMAGE_CLASSES].includes(record.damageClass), 'damageClass'],
+        [[undefined, ...CONTEST_TYPES].includes(record.contestType), 'contestType'], [typeof damageBase !== 'number' || damageChart[damageBase], 'damageBase'],
+        [Object.keys(capabilityBonuses).every(name => CAPABILITIES.includes(name)), 'capabilityBonuses'], [keywords.every(name => names.includes(name)), 'keywords'],
+        [record.effect !== undefined || (record.setUpEffect !== undefined && record.resolutionEffect !== undefined), 'effect']];
+      for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
+      // Most keywords are printed in the Range.
+      const all = [...new Set([...(names.length ? (record.range || '').match(inRange) || [] : []), ...keywords])];
+      if (all.length) record.keywords = all;
     }
   }
 
   // A grant is {feature: id}, with `ifQualified: true` when its prerequisites must be met, or {byChoice: {option: id}}
-  // when it depends on the choice made with the Class. {ability: id} gives an Ability to the Trainer: `choice` names the
-  // Class option it needs, `pokemon: true` gives it to a Pokémon instead, and `temporary: true` only for a time.
+  // when it depends on the choice made with the Class. {ability: id} and {move: id} give an Ability or a Move to the
+  // Trainer: `choice` names the Class option it needs, `rank` the Rank of the Feature, `pokemon: true` gives it to a Pokémon
+  // instead, and `temporary: true` only for a time.
   const grantedIds = ids(grantedFeatures), choices = new Map(classes.map(({ record }) => [record.id, (record.choice?.options || []).map(option => option.name)]));
   const grantable = linkTo(new Set([...featureIds, ...grantedIds]), 'feature');
   const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
-  const abilityIds = ids(abilities), abilityNames = new Set(abilities.map(({ record }) => record.name));
-  function checkAbilityGrant({ ability, choice, pokemon, temporary, ...unknown }, where, options) {
-    const problem = linkTo(abilityIds, 'ability')(ability) || (choice !== undefined && linkTo(new Set(options), 'choice')(choice));
+  const elementIds = { ability: ids(abilities), move: ids(moves) }, elementNames = { ability: new Set(abilities.map(({ record }) => record.name)), move: moveNames };
+  function checkElementGrant(kind, { [kind]: id, choice, rank = 1, pokemon, temporary, ...unknown }, where, options, ranks) {
+    const problem = linkTo(elementIds[kind], kind)(id) || (!Number.isInteger(rank) || rank < 1 || rank > ranks ? `has no Rank ${rank}` : null) || (choice !== undefined && linkTo(new Set(options), 'choice')(choice));
     if (problem) report(where, problem);
-    if (Object.keys(unknown).length || [pokemon, temporary].some(flag => ![undefined, true].includes(flag))) report(where, `invalid grant of "${ability}"`);
+    if (Object.keys(unknown).length || [pokemon, temporary].some(flag => ![undefined, true].includes(flag))) report(where, `invalid grant of "${id}"`);
   }
-  function checkGrants(list, where, options) {
+  function checkGrants(list, where, options, ranks) {
     if (!Array.isArray(list) || !list.length) { report(where, 'grants must be a non-empty list'); return; }
     for (const grant of list) {
-      if (grant?.ability !== undefined) { checkAbilityGrant(grant, where, options); continue; }
+      const element = ['ability', 'move'].find(kind => grant?.[kind] !== undefined);
+      if (element) { checkElementGrant(element, grant, where, options, ranks); continue; }
       const { ifQualified, ...link } = grant || {}, [kind, ...extra] = Object.keys(link);
       if (extra.length || ![undefined, true].includes(ifQualified) || !['feature', 'byChoice'].includes(kind)) { report(where, `unknown grant ${JSON.stringify(grant)}`); continue; }
       if (kind === 'byChoice' && !sameList(Object.keys(grant.byChoice), options)) report(where, 'byChoice must list every option of the Class choice');
@@ -256,19 +307,18 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     const where = classIds.has(record.id) ? `${file} › choice` : `${file} › ${record.id} › choice`, ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), { label, of, plural = '', options, text, count = 1, countByFeatures = {}, skillRank, ...unknown } = record.choice;
     // Until what it names is in the catalogue, a choice can be free text.
     if (text !== undefined) {
-      if (text !== true || typeof label !== 'string' || typeof plural !== 'string' || !Number.isInteger(count) || count < 1 || of || options || skillRank || Object.keys(countByFeatures).length || Object.keys(unknown).length || ranks > 1) report(where, 'a text choice only has a "label", a "plural" and a "count", and can\'t be Ranked');
+      if (text !== true || typeof label !== 'string' || typeof plural !== 'string' || !Number.isInteger(count) || count < 1 || ![undefined, 'move'].includes(of) || options || skillRank || Object.keys(countByFeatures).length || Object.keys(unknown).length || ranks > 1) report(where, 'a text choice only has a "label", a "plural" and a "count", and can\'t be Ranked');
       continue;
     }
     if (typeof label !== 'string' || typeof plural !== 'string' || !Array.isArray(options) || options.length < 2 || Object.keys(unknown).length) report(where, 'needs a "label" and at least two "options"');
-    if (![undefined, 'ability'].includes(of)) report(where, `unknown kind of option "${of}"`);
+    if (![undefined, 'ability', 'move'].includes(of)) report(where, `unknown kind of option "${of}"`);
     if (!Number.isInteger(count) || count < 1 || (skillRank && !RANKS.includes(skillRank))) report(where, 'has an invalid "count" or "skillRank"');
     if (Object.entries(countByFeatures).some(([needed, total], index, list) => !(Number(needed) > 0) || !Number.isInteger(total) || total <= (index ? list[index - 1][1] : count) || total > options?.length)) report(where, '"countByFeatures" must give more options each time');
     for (const { name, ability, matches, rank, classChoice, skills = [], tags = [], ...other } of Array.isArray(options) ? options : []) {
       if (typeof name !== 'string' || [ability, matches].some(value => value !== undefined && typeof value !== 'string') || VALUES.skill(skills) || Object.keys(other).length) report(where, `invalid option ${JSON.stringify(name)}`);
       if (rank !== undefined && !(Number.isInteger(rank) && rank >= 1 && rank <= ranks && ranks > 1)) report(where, `"${name}" has no Rank ${rank}`);
       for (const tag of tags) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
-      const given = of === 'ability' ? name : ability;
-      if (given !== undefined && !abilityNames.has(given)) report(where, `unknown ability "${given}"`);
+      for (const [kind, given] of [[of, of && name], ['ability', ability]]) if (given !== undefined && elementNames[kind] && !elementNames[kind].has(given)) report(where, `unknown ${kind} "${given}"`);
     }
     // Each Rank must find enough options that it may choose and that are still free, whatever was chosen with the Class.
     const classOptions = classIds.has(record.id) ? [] : choices.get(record.classId) || [];
@@ -336,15 +386,6 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     const stats = record.milestoneStats;
     if (stats && (!Number.isInteger(stats.amount) || !Array.isArray(stats.options) || stats.options.some(stat => !TAG.test(`+${stat}`)))) report(where, 'invalid milestoneStats');
   }
-  for (const { record, file } of everything) {
-    if (!record.moveList) continue;
-    const where = `${file} › ${record.id}`, ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1);
-    if (Object.keys(record.moveList).join() !== Array.from({ length: ranks }, (_, index) => index + 1).join()) report(where, `moveList must list ranks 1 to ${ranks}`);
-    for (const entry of Object.values(record.moveList).flat()) {
-      if (typeof entry === 'string') continue;
-      if (typeof entry?.move !== 'string' || !(choices.get(record.classId) || []).includes(entry.choice)) report(where, `invalid Move ${JSON.stringify(entry)}`);
-    }
-  }
 
   // Objects and relations are edited together but published apart.
   const relations = { requires: {}, requiresByRank: {}, grants: {} };
@@ -358,7 +399,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     for (const [name, value] of Object.entries(own)) {
       if (!relations[name]) { report(where, `unknown relation "${name}"`); continue; }
       if (name === 'requires') checkConditions(value, where);
-      else if (name === 'grants') checkGrants(value, where, choices.get(record.classId || record.id) || []);
+      else if (name === 'grants') checkGrants(value, where, choices.get(record.classId || record.id) || [], Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1));
       else {
         const ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 0), listed = Object.keys(value || {});
         if (listed.join() !== Array.from({ length: ranks }, (_, index) => index + 1).join()) report(where, `requiresByRank must list ranks 1 to ${ranks} (tag "Ranked ${ranks}")`);
@@ -373,7 +414,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   return {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), damageChart, relations, classFeatureTrees
   };
 }
 
@@ -404,7 +445,7 @@ function main() {
       throw new Error(`${file} is out of date. Run "npm run build:data".`);
     }
   }
-  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities.`);
+  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves.`);
 }
 
 if (require.main === module) {

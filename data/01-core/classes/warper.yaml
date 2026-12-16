@@ -47,37 +47,43 @@ features:
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Teleport and Ally Switch.
-    moveList: {1: [Teleport, Ally Switch]}
     sourcePage: "195"
     prerequisites: Warper
     relations:
       requires:
         - feature: warper-warper
+      grants:
+        - move: teleport
+        - move: ally-switch
 
   - id: warper-warping-ground
     name: Warping Ground
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Gravity and Trick.
-    moveList: {1: [Gravity, Trick]}
     sourcePage: "195"
     prerequisites: Warper
     relations:
       requires:
         - feature: warper-warper
+      grants:
+        - move: gravity
+        - move: trick
 
   - id: warper-strange-energy
     name: Strange Energy
     tags: [+Speed]
     activation: Static
     effect: You learn the Moves Heal Block and Magic Coat.
-    moveList: {1: [Heal Block, Magic Coat]}
     sourcePage: "195"
     prerequisites: Warping Ground, Space Distortion
     relations:
       requires:
         - feature: warper-warping-ground
         - feature: warper-space-distortion
+      grants:
+        - move: heal-block
+        - move: magic-coat
 
   - id: warper-farcast
     name: Farcast

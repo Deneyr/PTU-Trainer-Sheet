@@ -1,0 +1,23 @@
+# Game of Throhs: Steel Moves
+
+- id: blade-trap
+  name: Blade Trap
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user is hit by an attack, the user may use Blade Trap. The user is instead not hit by the Move. You do not take
+    any damage nor are you affected by any of the Move’s effects. In addition, if the triggering attack was Melee ranged,
+    the attacker becomes Vulnerable for one full round.
+  sourcePage: "34"
+
+- id: phalanx
+  name: Phalanx
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user is hit by an attack, the user may use Phalanx. The user is instead not hit by the Move. You do not take any
+    damage nor are you affected by any of the Move’s effects. In addition, if the triggering attack was Melee ranged, the
+    user may immediately perform an Attack of Opportunity against the attacker.
+  sourcePage: "34"

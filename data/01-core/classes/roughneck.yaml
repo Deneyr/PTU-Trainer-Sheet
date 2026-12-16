@@ -71,13 +71,15 @@ features:
     tags: [+Defense]
     activation: Static
     effect: You learn the Moves Mean Look and Chip Away.
-    moveList: {1: [Mean Look, Chip Away]}
     sourcePage: "171"
     prerequisites: Roughneck, Adept Intimidate
     relations:
       requires:
         - feature: roughneck-roughneck
         - {skill: Intimidate, rank: Adept}
+      grants:
+        - move: mean-look
+        - move: chip-away
 
   - id: roughneck-fearsome-display
     name: Fearsome Display
@@ -111,23 +113,27 @@ features:
     tags: [+Defense]
     activation: Static
     effect: You learn the Moves Glare and Headbutt.
-    moveList: {1: [Glare, Headbutt]}
     sourcePage: "171"
     prerequisites: Roughneck, Expert Intimidate
     relations:
       requires:
         - feature: roughneck-roughneck
         - {skill: Intimidate, rank: Expert}
+      grants:
+        - move: glare
+        - move: headbutt
 
   - id: roughneck-tough-as-nails
     name: Tough as Nails
     tags: [+Defense]
     activation: Static
     effect: You learn the Moves Endure and Slack Off.
-    moveList: {1: [Endure, Slack Off]}
     sourcePage: "171"
     prerequisites: 3 Roughneck Features, Master Intimidate
     relations:
       requires:
         - {classFeatures: roughneck, count: 3}
         - {skill: Intimidate, rank: Master}
+      grants:
+        - move: endure
+        - move: slack-off

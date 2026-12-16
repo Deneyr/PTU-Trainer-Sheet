@@ -1,0 +1,379 @@
+# Pokémon Tabletop United 1.05 Core: Dark Moves
+
+- id: assurance
+  name: Assurance
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    When you hit with Assurance, if Assurance’s target has already been damaged by a Move on the same round Assurance is
+    being used, Assurance has a Damage Base of 12 (3d12+10 / 30) instead. This effect may trigger only once per Scene per
+    Target.
+  contestType: Beauty
+  contestEffect: Double Time
+  sourcePage: "350"
+
+- id: beat-up
+  name: Beat Up
+  frequency: EOT
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    The user and up to two allies adjacent to the target may each make a Struggle Attack against the target. These Struggle
+    Attacks hit for Dark-Type Damage instead of their usual Type. Beat Up may trigger Pack Hunt only once, no matter the
+    number of attacks.
+  contestType: Smart
+  contestEffect: Reliable
+  dataNote: The book doesn’t print an AC.
+  sourcePage: "350"
+
+- id: bite
+  name: Bite
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Bite Flinches the target on 15+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "350"
+
+- id: crunch
+  name: Crunch
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Crunch lowers the target’s Defense 1 Combat Stage on 17+
+  contestType: Tough
+  contestEffect: Exhausting Act
+  sourcePage: "350"
+
+- id: dark-pulse
+  name: Dark Pulse
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 8, 1 Target, Aura
+  effect: Dark Pulse Flinches the target on 17+
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "350"
+
+- id: dark-void
+  name: Dark Void
+  frequency: EOT
+  ac: 4
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The target falls Asleep. Once per Scene, Dark Void may be used as if its range were “Burst 5, Friendly” instead.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "350"
+
+- id: embargo
+  name: Embargo
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    The target cannot use or benefit from held items for the remainder of the encounter. Embargo may only affect one target
+    at a time; if Embargo is used on a new target, the previous target is freed from the effect.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "350"
+
+- id: fake-tears
+  name: Fake Tears
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: 8, 1 Target, Social
+  effect: Lower the target’s Special Defense 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "351"
+
+- id: feint-attack
+  name: Feint Attack
+  frequency: EOT
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Feint Attack cannot miss.
+  contestType: Smart
+  contestEffect: Desperation
+  sourcePage: "351"
+
+- id: flatter
+  name: Flatter
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: The target’s Special Attack is raised by +1 Combat Stage. Flatter Confuses the target.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "351"
+
+- id: fling
+  name: Fling
+  frequency: Scene x2
+  ac: 2
+  damageBase: See Effect
+  damageClass: Physical
+  range: 6, 1 Target, Fling
+  effect: The user throws a held item, determining the effect of Fling.
+  contestType: Tough
+  contestEffect: Catching Up
+  sourcePage: "351"
+
+- id: foul-play
+  name: Foul Play
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    The target reveals its Attack stat. When calculating damage, add the target’s Attack stat instead of the user’s Attack
+    stat.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "351"
+
+- id: hone-claws
+  name: Hone Claws
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: The user’s Accuracy is raised by +1, and the user gains +1 Attack Combat Stage.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "351"
+
+- id: knock-off
+  name: Knock Off
+  frequency: Scene
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Choose one of the target’s Held Items or Accessory Slot Items. It is knocked to the ground.
+  contestType: Smart
+  contestEffect: Steady Performance
+  sourcePage: "351"
+
+- id: memento
+  name: Memento
+  frequency: Scene
+  damageClass: Status
+  range: 8, 1 Target, Trigger, Free Action
+  effect: >-
+    Memento may be used as a Free Action when the user becomes Fainted. Memento’s target has each of their stats lowered by
+    -2 CS.
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "351"
+
+- id: nasty-plot
+  name: Nasty Plot
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Special Attack 2 Combat Stages.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "352"
+
+- id: night-daze
+  name: Night Daze
+  frequency: EOT
+  ac: 3
+  damageBase: 9
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Night Daze lowers the target’s Accuracy by -1 on 13+.
+  contestType: Tough
+  contestEffect: Unsettling
+  sourcePage: "352"
+
+- id: night-slash
+  name: Night Slash
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Night Slash is a Critical Hit on 18+
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "352"
+
+- id: parting-shot
+  name: Parting Shot
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: >-
+    If Parting Shot successfully hits, the target’s Attack and Special Attack stats are lowered by one Combat Stage and the
+    user is immediately recalled in the same turn. A new Pokémon may immediately be sent out. Using Parting Shot lets a
+    Trapped user be recalled.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "352"
+
+- id: payback
+  name: Payback
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If the target hit the user with a Damaging Move on the previous turn, Payback has a Damage Base of 10 (3d8+10 / 24)
+    instead.
+  contestType: Cool
+  contestEffect: Special Attention
+  sourcePage: "352"
+
+- id: punishment
+  name: Punishment
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Punishment’s Damage Base is raised by +1 for each positive Combat Stage the target has, to a maximum of DB 12.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "352"
+
+- id: pursuit
+  name: Pursuit
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If the foe is fleeing or being switched out, Pursuit may be used as an Interrupt, targeting the triggering foe. When
+    used as an Interrupt, Pursuit grants the user a +5 bonus to all Movement Speeds, and has a Damage Base of 8 (2d8+10 /
+    19).
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "352"
+
+- id: quash
+  name: Quash
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: 10, 1 Target, Social
+  effect: Quash changes the target’s Initiative to 0 for the remainder of the round.
+  contestType: Smart
+  contestEffect: Saving Grace
+  sourcePage: "352"
+
+- id: snarl
+  name: Snarl
+  frequency: EOT
+  ac: 3
+  damageBase: 6
+  damageClass: Special
+  range: Cone 2, Sonic
+  effect: All Legal Targets have their Special Attack lowered 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "353"
+
+- id: snatch
+  name: Snatch
+  frequency: Scene x2
+  damageClass: Status
+  range: 6, 1 Target, Interrupt
+  effect: >-
+    If the target uses a Self-Targeting Move, you may use Snatch. You gain the benefits of the Self-Targeting Move instead
+    of the target.
+  contestType: Smart
+  contestEffect: Attention Grabber
+  sourcePage: "353"
+
+- id: sucker-punch
+  name: Sucker Punch
+  frequency: At-Will
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Interrupt, Trigger
+  effect: >-
+    If an adjacent foe targets the user with a Damaging Attack, Sucker Punch may be used as an Interrupt Move against the
+    triggering foe.
+  contestType: Smart
+  contestEffect: Saving Grace
+  sourcePage: "353"
+
+- id: switcheroo
+  name: Switcheroo
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The user and the target exchange Held Items or Accessory Slot Items.
+  contestType: Cool
+  contestEffect: Attention Grabber
+  sourcePage: "353"
+
+- id: taunt
+  name: Taunt
+  frequency: EOT
+  ac: 3
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: The target becomes Enraged.
+  contestType: Smart
+  contestEffect: Inversed Appeal
+  sourcePage: "353"
+
+- id: thief
+  name: Thief
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Thief takes the target’s Held Item or Accessory Slot Item and attaches it to Thief ’s user, if the user is not holding
+    anything.
+  contestType: Tough
+  contestEffect: Attention Grabber
+  sourcePage: "353"
+
+- id: topsy-turvy
+  name: Topsy-Turvy
+  frequency: EOT
+  ac: 4
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The target’s Combat Stages are inverted; +1 Stage becomes -1 Stage, -3 Stages becomes +3 Stages, etc.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "353"
+
+- id: torment
+  name: Torment
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: 10, 1 Target, Social
+  effect: The target becomes Suppressed.
+  contestType: Tough
+  contestEffect: Inversed Appeal
+  sourcePage: "353"

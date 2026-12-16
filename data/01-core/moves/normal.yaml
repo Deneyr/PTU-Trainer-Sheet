@@ -1,0 +1,2084 @@
+# Pokémon Tabletop United 1.05 Core: Normal Moves
+
+- id: acupressure
+  name: Acupressure
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target or Self
+  effect: >-
+    Roll 1d6. On a result of 1, raise the target’s Attack 2 Combat Stages. On a result of 2, raise the target’s Defense 2
+    Combat Stages. On a result of 3, raise the target’s Special Attack 2 Combat Stages. On a result of 4, raise the target’s
+    Special Defense 2 Combat Stages. On a result of 5, raise the target’s Speed 2 Combat Stages. On a result of 6, raise the
+    target’s Accuracy by +2.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "391"
+
+- id: after-you
+  name: After You
+  frequency: Scene x2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    After You is a Swift Action. The target takes their turn for the round immediately after the user finishes their turn,
+    ignoring Initiative. After You may only affect a target that has not yet acted that round and can only affect willing
+    targets.
+  contestType: Smart
+  contestEffect: Desperation
+  sourcePage: "391"
+
+- id: assist
+  name: Assist
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    Randomly select another Pokémon on the user’s roster and then randomly select a Move that Pokémon knows. Assist’s user
+    uses that Move immediately.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "391"
+
+- id: attract
+  name: Attract
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: 3, 1 Target, Social
+  effect: >-
+    Attract Infatuates the target if its gender is the opposite of the user’s. Attract fails when used by or against
+    Genderless targets.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "391"
+
+- id: barrage
+  name: Barrage
+  frequency: At-Will
+  ac: 4
+  damageBase: 2
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "391"
+
+- id: baton-pass
+  name: Baton Pass
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user is replaced with another Pokémon from their trainer’s roster. All Combat Stage, Coats, and [Stratagems] on
+    Baton Pass’ user are transferred to the replacement. Baton Pass may be used to switch even if the user is Trapped.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "391"
+
+- id: belly-drum
+  name: Belly Drum
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: The user gains +6 Attack Combat Stages, and loses Hit Points equal to ½ of their Max Hit Points.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "391"
+
+- id: bestow
+  name: Bestow
+  frequency: At-Will
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The user gives its held item to the target, unless the target is already holding an item. Using Bestow is a Swift
+    Action.
+  contestType: Cute
+  contestEffect: Attention Grabber
+  sourcePage: "392"
+
+- id: bide
+  name: Bide
+  frequency: Scene
+  damageClass: Physical
+  range: Burst 1, Friendly
+  effect: >-
+    The user may use Bide as a Reaction Move upon being Hit by a Damaging Move. During their next available turn, the user
+    may Shift and then use Bide, causing all Adjacent foes to lose X HP, where X is the amount of Damage taken since
+    declaring use of Bide (Loss of life through effects such as Poison is not ‘Damage’).
+  contestType: Tough
+  contestEffect: Double Time
+  sourcePage: "392"
+
+- id: bind
+  name: Bind
+  frequency: Static
+  damageClass: Static
+  effect: >-
+    The user gains a +1 Bonus to Accuracy Rolls made to initiate Grapple Maneuvers, and +2 to Skill Checks made to initiate
+    Grapple Maneuvers or gain Dominance. Whenever the user gains Dominance in a Grapple, the target of the Grapple loses a
+    Tick of Hit Points.
+  contestType: Tough
+  contestEffect: Safe Option
+  sourcePage: "392"
+
+- id: block
+  name: Block
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The target is Stuck and Trapped until the beginning of your next turn.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "392"
+
+- id: body-slam
+  name: Body Slam
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Body Slam Paralyzes the target on 15+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "392"
+
+- id: boomburst
+  name: Boomburst
+  frequency: Scene
+  ac: 2
+  damageBase: 14
+  damageClass: Special
+  range: Burst 1, Sonic
+  effect: None
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  sourcePage: "392"
+
+- id: camouflage
+  name: Camouflage
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user changes their Type to match the field. Forests and grassy areas change the user into Grass-Type. Watery areas
+    change the user into Water-Type. Caves and Mountains could change the user into Rock-Type or Ground-Type. An icy terrain
+    would turn the user into Ice-Type. A building may change the user into Steel-Type or Normal-Type. Weather affects what
+    Type the user becomes. Use common sense, if you are having difficult determining what type the user should become,
+    consult the GM.
+  special: Grants Blender
+  contestType: Smart
+  contestEffect: Sabotage
+  sourcePage: "392"
+
+- id: captivate
+  name: Captivate
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Cone 2, Friendly, Social
+  effect: >-
+    Captivate lowers the target’s Special Attack 2 Combat Stages. Captivate may not affect something that is the same gender
+    as the user or something that is genderless.
+  contestType: Beauty
+  contestEffect: Excitement
+  sourcePage: "393"
+
+- id: chip-away
+  name: Chip Away
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Ignore any Armor, Damage Reduction, or changes in the target’s Defense or Special Defense (such as from Combat Stages)
+    when calculating damage.
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "393"
+
+- id: comet-punch
+  name: Comet Punch
+  frequency: At-Will
+  ac: 4
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "393"
+
+- id: confide
+  name: Confide
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target, Social
+  effect: The target’s Special Attack is lowered 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "393"
+
+- id: constrict
+  name: Constrict
+  frequency: At-Will
+  ac: 2
+  damageBase: 1
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Constrict lowers the target’s Speed 1 Combat Stage. Constrict may be used as a Swift Action against targets the user is
+    Grappling, and automatically hits when performed this way.
+  contestType: Tough
+  contestEffect: Safe Option
+  dataNote: The book prints “1d6+1 / 4” for this Damage Base, but its chart gives 1d6+1 / 5 (Core p. 237).
+  sourcePage: "393"
+
+- id: conversion
+  name: Conversion
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user becomes the elemental Type of their choice as long as they have a Move that is the same elemental Type until
+    the end of the encounter. Replace all other Types.
+  contestType: Beauty
+  contestEffect: Catching Up
+  sourcePage: "393"
+
+- id: conversion2
+  name: Conversion2
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user becomes the elemental Type of their choice as long as the Type resists the elemental Type of the Move it last
+    took damage from until the end of the encounter. Replace all other Types.
+  contestType: Beauty
+  contestEffect: Catching Up
+  sourcePage: "393"
+
+- id: copycat
+  name: Copycat
+  frequency: Scene x2
+  damageClass: Status
+  range: 4, 1 Target
+  effect: Use the Move the target has used on their last turn. You may choose new targets for the Move. Copycat cannot miss.
+  contestType: Cool
+  contestEffect: Attention Grabber
+  sourcePage: "393"
+
+- id: covet
+  name: Covet
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Covet takes the target’s Held Item or Accessory Slot Item and attaches it to Covet’s user, if the user is not holding
+    anything.
+  contestType: Cute
+  contestEffect: Attention Grabber
+  sourcePage: "394"
+
+- id: crush-claw
+  name: Crush Claw
+  frequency: EOT
+  ac: 3
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Crush Claw lowers the target’s Defense 1 Combat Stage on Even-Numbered Rolls.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "394"
+
+- id: crush-grip
+  name: Crush Grip
+  frequency: Scene
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: For every 10% the target is below their full Hit Points, Crush Grip’s Damage Base is reduced by 1.
+  contestType: Tough
+  contestEffect: Double Time
+  sourcePage: "394"
+
+- id: cut
+  name: Cut
+  frequency: At-Will
+  ac: 3
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Cut ignores up to 5 Damage Reduction (Defenses are not Damage Reduction).
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "394"
+
+- id: defense-curl
+  name: Defense Curl
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user becomes Curled Up. While Curled Up, the user becomes immune to Critical Hits and gains 10 Damage Reduction.
+    However, while Curled Up, the user is Slowed and their Accuracy is lowered by -4. The user may stop being Curled Up as a
+    Swift Action. If the user has Rollout or Ice Ball in their Move List, they do not become Slowed while Curled Up.
+    Furthermore, when using the Moves Rollout or Ice Ball while Curled Up, the user gains a +10 bonus to the damage rolls of
+    those Moves and does not suffer Accuracy Penalties from being Curled Up.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "394"
+
+- id: disable
+  name: Disable
+  frequency: Scene
+  damageClass: Status
+  range: 1 Target, Trigger
+  effect: >-
+    Disable may be used as a Free Action that does not take up a Command whenever the user is hit by a Move. That Move
+    becomes Disabled for the attacker.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "394"
+
+- id: dizzy-punch
+  name: Dizzy Punch
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Dizzy Punch Confuses the target on 17+
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "394"
+
+- id: double-hit
+  name: Double Hit
+  frequency: EOT
+  ac: 3
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: None
+  contestType: Smart
+  contestEffect: Reliable
+  sourcePage: "395"
+
+- id: double-team
+  name: Double Team
+  frequency: Scene
+  damageClass: Status
+  range: Self, Illusion, Coat
+  effect: >-
+    The user gains 3 activations of Double Team. The user may either activate Double Team when being targeted by an attack
+    to increase their Evasion by +2 against that attack; or when making an attack to increase their Accuracy by +2 for that
+    attack.
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "395"
+
+- id: double-edge
+  name: Double-Edge
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Recoil 1/3
+  effect: None
+  contestType: Tough
+  contestEffect: Big Show
+  sourcePage: "395"
+
+- id: double-slap
+  name: Double Slap
+  frequency: At-Will
+  ac: 4
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "395"
+
+- id: echoed-voice
+  name: Echoed Voice
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 3, 1 Target, Sonic
+  effect: >-
+    If Echoed Voice was used by any Pokémon or Trainer in the Encounter on the previous round, increase its Damage Base by
+    +4. If Echoed Voice was used by any Pokémon or Trainers during both the previous two rounds, increase its Damage Base by
+    +8.
+  contestType: Smart
+  contestEffect: Reliable
+  sourcePage: "395"
+
+- id: egg-bomb
+  name: Egg Bomb
+  frequency: Scene x2
+  ac: 6
+  damageBase: 10
+  damageClass: Physical
+  range: 5, Blast 2
+  effect: None.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "395"
+
+- id: encore
+  name: Encore
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target, Social
+  effect: >-
+    Roll 1d6. On a result of 1 or 2, the target becomes Confused; on a result of 3 or 4 the target becomes Suppressed; on a
+    result of 5 or 6 the target becomes Enraged.
+  contestType: Cute
+  contestEffect: Good Show!
+  sourcePage: "395"
+
+- id: endeavor
+  name: Endeavor
+  frequency: Scene
+  ac: 2
+  damageBase: See Effect
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: The target loses a Tick of Hit Points for each Injury the user has.
+  contestType: Tough
+  contestEffect: Double Time
+  sourcePage: "395"
+
+- id: endure
+  name: Endure
+  frequency: Daily
+  damageClass: Status
+  range: Self, Reaction, Trigger
+  effect: >-
+    If the user is hit by a damaging Move, you may use Endure as a Free Action. If the Move would bring Endure’s user down
+    to 0 Hit Points or less, Endure’s user instead is set to 1 Hit Point.
+  contestType: Tough
+  contestEffect: Sabotage
+  sourcePage: "396"
+
+- id: entrainment
+  name: Entrainment
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target
+  effect: The target gains one of the user’s Abilities for 3 turns.
+  contestType: Cute
+  contestEffect: Catching Up
+  sourcePage: "396"
+
+- id: explosion
+  name: Explosion
+  frequency: Daily
+  ac: 2
+  damageBase: 25
+  damageClass: Physical
+  range: Burst 2
+  effect: >-
+    The user’s Hit Points are set to -50% of their full Hit Point value. This Hit Point loss cannot be prevented or reduced
+    in any way. The user’s loyalty toward its trainer may be lowered.
+  contestType: Beauty
+  contestEffect: Big Show
+  sourcePage: "396"
+
+- id: extreme-speed
+  name: Extreme Speed
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Priority
+  effect: None
+  contestType: Cool
+  contestEffect: Saving Grace
+  sourcePage: "396"
+
+- id: facade
+  name: Façade
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If the user is afflicted with a Persistent Status Affliction, Façade’s Damage Base is doubled to DB 14 (4d10+15 / 40).
+  contestType: Cute
+  contestEffect: Double Time
+  sourcePage: "396"
+
+- id: fake-out
+  name: Fake Out
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: >-
+    You may only use Fake Out with Priority upon joining an encounter; if you do, Fake Out Flinches the target. Switching
+    out resets the requirement of joining an encounter.
+  contestType: Cute
+  contestEffect: Exhausting Act
+  sourcePage: "396"
+
+- id: false-swipe
+  name: False Swipe
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, Pass
+  effect: False Swipe’s damage cannot bring a target lower than 1 Hit Point.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+  sourcePage: "396"
+
+- id: feint
+  name: Feint
+  frequency: Scene
+  damageClass: Status
+  range: Trigger
+  effect: >-
+    If a foe uses a Move with the Shield Keyword in response to one of your actions, you may activate Feint to cause the
+    triggering Move to Fail. Feint is activated as a Free Action.
+  contestType: Beauty
+  contestEffect: Inversed Appeal
+  sourcePage: "396"
+
+- id: flail
+  name: Flail
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: For each Injury the user has, Flail’s Damage Base is increased by +1.
+  contestType: Cute
+  contestEffect: Double Time
+  sourcePage: "397"
+
+- id: flash
+  name: Flash
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Cone 2
+  effect: The Accuracy of all Legal Targets is lowered by -1.
+  special: Grants Glow
+  contestType: Beauty
+  contestEffect: Unsettling
+  sourcePage: "397"
+
+- id: focus-energy
+  name: Focus Energy
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user becomes Pumped. While Pumped, the user’s Critical Range is extended by 2, or 18+ if the Critical Range is not
+    otherwise extended. Being switched will cause this effect to end.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "397"
+
+- id: follow-me
+  name: Follow Me
+  frequency: Scene
+  damageClass: Status
+  range: Burst 5, Social
+  effect: >-
+    Until the end of the user’s next turn, all Foes must target the user when using a Move that targets their opponents.
+    This effect ends if the user is Fainted or Switched out.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "397"
+
+- id: foresight
+  name: Foresight
+  frequency: Scene x2
+  damageClass: Status
+  range: Self, Swift Action
+  effect: >-
+    Foresight may be activated as a Swift Action on the user’s turn. For the rest of the turn, the user’s Normal-Type and
+    Fighting-Type Moves can hit and affect Ghost-Type targets, and the user can see through the Illusion Ability, Moves with
+    the Illusion keyword, and effects created by the Illusionist Capability, ignoring all effects from those.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "397"
+
+- id: frustration
+  name: Frustration
+  frequency: At-Will
+  ac: 2
+  damageBase: See Effect
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Frustration’s Damage Base is equal to 9 minus the user’s Loyalty Value. Using Frustration may make your Pokémon dislike
+    you.
+  contestType: Cute
+  contestEffect: Desperation
+  sourcePage: "397"
+
+- id: fury-attack
+  name: Fury Attack
+  frequency: At-Will
+  ac: 4
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "397"
+
+- id: fury-swipes
+  name: Fury Swipes
+  frequency: EOT
+  ac: 5
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "397"
+
+- id: giga-impact
+  name: Giga Impact
+  frequency: Daily x2
+  ac: 4
+  damageBase: 15
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Exhaust, Smite
+  effect: None
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+  sourcePage: "398"
+
+- id: glare
+  name: Glare
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target, Social
+  effect: Glare Paralyzes the target.
+  contestType: Tough
+  contestEffect: Excitement
+  sourcePage: "398"
+
+- id: growl
+  name: Growl
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Friendly, Sonic, Social
+  effect: Growl lowers all Legal Targets Attack 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "398"
+
+- id: growth
+  name: Growth
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: >-
+    Raise the user’s Attack 1 Combat Stage and raise the user’s Special Attack 1 Combat Stage. If it is Sunny, double the
+    amount of Combat Stages gained.
+  special: Grants Inflatable
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "398"
+
+- id: guillotine
+  name: Guillotine
+  frequency: Daily
+  damageClass: Status
+  range: Melee, 1 Target, Execute
+  effect: >-
+    Roll 1d100. This roll may not be modified in any way. If you roll X or lower, the target Faints. X is equal to 30 + The
+    User’s Level - The Target’s Level.
+  contestType: Cool
+  contestEffect: Big Show
+  sourcePage: "398"
+
+- id: harden
+  name: Harden
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Defense 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Sabotage
+  sourcePage: "398"
+
+- id: headbutt
+  name: Headbutt
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Headbutt Flinches the target on 15+.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "398"
+
+- id: head-charge
+  name: Head Charge
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Push, Recoil 1/3
+  effect: The target is Pushed back 2 meters.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "398"
+
+- id: heal-bell
+  name: Heal Bell
+  frequency: Scene
+  damageClass: Status
+  range: Burst 3, Sonic
+  effect: All targets are cured of any Persistent Status ailments.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+  sourcePage: "399"
+
+- id: helping-hand
+  name: Helping Hand
+  frequency: EOT
+  damageClass: Status
+  range: 4, 1 Target, Priority
+  effect: >-
+    Helping Hand grants the target +2 on their next Accuracy Roll this round, and +10 to the next Damage Roll this round.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "399"
+
+- id: hidden-power
+  name: Hidden Power
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: Burst 1
+  effect: >-
+    When a Pokémon first obtains the Move Hidden Power, roll 1d20. Hidden Power’s Elemental Type will be changed from Normal
+    to Bug on a result of 1; Dark on 2; Dragon on 3; Electric on 4; Fairy on 5; Fighting on 6; Fire on 7; Flying on 8; Ghost
+    on 9; Grass on 10; Ground on 11; Ice on 12; Normal on 13; Poison on 14; Psychic on 15; Rock on 16; Steel on 17; Water on
+    18; and on 19 or 20, reroll until you roll another number. This effect is permanent –if Hidden Power is forgotten and
+    relearned, the chosen Type remains the same.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "399"
+
+- id: hold-hands
+  name: Hold Hands
+  frequency: Scene x2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    Both the user and the target become Cheered. They may give up the Cheered condition when making a Save Check to roll
+    twice and take the best result.
+  dataNote: The book leaves the Contest Type and Contest Effect blank.
+  sourcePage: "399"
+
+- id: horn-attack
+  name: Horn Attack
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: None
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "399"
+
+- id: horn-drill
+  name: Horn Drill
+  frequency: Daily
+  damageClass: Status
+  range: Melee, 1 Target, Execute
+  effect: >-
+    Roll 1d100. This roll may not be modified in any way. If you roll X or lower, the target Faints. X is equal to 30 + The
+    User’s Level - The Target’s Level.
+  contestType: Cool
+  contestEffect: Big Show
+  sourcePage: "399"
+
+- id: howl
+  name: Howl
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat stage.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "399"
+
+- id: hyper-beam
+  name: Hyper Beam
+  frequency: Daily x2
+  ac: 4
+  damageBase: 15
+  damageClass: Special
+  range: 10, 1 Target, Exhaust, Smite
+  effect: None
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  sourcePage: "400"
+
+- id: hyper-fang
+  name: Hyper Fang
+  frequency: At-Will
+  ac: 4
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Hyper Fang Flinches the target on 19+
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "400"
+
+- id: hyper-voice
+  name: Hyper Voice
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: Close Blast 3, Sonic, Smite
+  effect: All Legal Targets are pushed back to the squares immediately outside the blast, away from the user.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "400"
+
+- id: judgment
+  name: Judgment
+  frequency: Daily
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: Judgment’s Type can be whatever Elemental Type the user wants it to be.
+  contestType: Smart
+  contestEffect: Tease
+  sourcePage: "400"
+
+- id: last-resort
+  name: Last Resort
+  frequency: At-Will
+  ac: 2
+  damageBase: 14
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: >-
+    Last Resort can only be used after the user has performed 5 other different Moves in its Move List during a single
+    fight, without being switched out.
+  contestType: Cute
+  contestEffect: Safe Option
+  sourcePage: "400"
+
+- id: leer
+  name: Leer
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: Cone 2, Friendly, Social
+  effect: All legal targets have their Defense lowered by 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Excitement
+  sourcePage: "400"
+
+- id: lock-on
+  name: Lock-On
+  frequency: At-Will
+  damageClass: Status
+  range: 10, 1 Target
+  effect: >-
+    The target is Locked-On. The next Move that the user uses against the Target that requires an Accuracy Check cannot
+    miss. Lock-On’s effect, on both the User and Target, is passed on by Baton Pass.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "400"
+
+- id: lovely-kiss
+  name: Lovely Kiss
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: The target falls Asleep.
+  contestType: Beauty
+  contestEffect: Excitement
+  sourcePage: "400"
+
+- id: lucky-chant
+  name: Lucky Chant
+  frequency: Scene
+  damageClass: Status
+  range: Blessing
+  effect: >-
+    Blessing – Any user affected by Lucky Chant may activate it when receiving a Critical Hit to cause the attack to instead
+    deal damage as if it was not a Critical Hit. Lucky Chant may be activated 3 times, and then disappears.
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "401"
+
+- id: me-first
+  name: Me First
+  frequency: Scene
+  damageClass: Status
+  range: Self, Trigger, Interrupt
+  effect: >-
+    If an opponent declares a Damaging Attack against the user, and Me First’s user has a higher Speed stat then the target,
+    the user may use Me First as an Interrupt. The User will then use the same Move the triggering foe was about to use on
+    that foe.
+  contestType: Cute
+  contestEffect: Saving Grace
+  sourcePage: "401"
+
+- id: mean-look
+  name: Mean Look
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: >-
+    The user casts a foul spell on the target, causing it to become Trapped and Slowed for the remainder of the encounter.
+  contestType: Beauty
+  contestEffect: Unsettling
+  sourcePage: "401"
+
+- id: mega-kick
+  name: Mega Kick
+  frequency: Scene x2
+  ac: 6
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Push, Smite
+  effect: The target is Pushed 2 meters.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "401"
+
+- id: mega-punch
+  name: Mega Punch
+  frequency: At-Will
+  ac: 4
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: None
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "401"
+
+- id: metronome
+  name: Metronome
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    Metronome randomly uses any other Move except for After You, Assist, Bestow, Copycat, Counter, Covet, Crafty Shield,
+    Destiny Bond, Detect, Endure, Feint, Focus Punch, Follow Me, Helping Hand, King’s Shield, Metronome, Me First, Mimic,
+    Mirror Coat, Mirror Move, Protect, Quash, Quick Guard, Rage Powder, Sketch, Sleep Talk, Snatch, Snore, Spiky Shield,
+    Switcheroo, Thief, Transform, Trick, and Wide Guard. The GM helps to pick the random Move.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "401"
+
+- id: milk-drink
+  name: Milk Drink
+  frequency: Daily x2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The target regains Hit Points equal to half of its full Hit Point value. The user may target themselves with Milk Drink.
+  contestType: Cute
+  contestEffect: Reflective Appeal
+  sourcePage: "401"
+
+- id: mimic
+  name: Mimic
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    Choose a Move that the target has used during the encounter. For the remainder of the encounter, that Move replaces
+    Mimic on the user’s Move List. Mimic cannot miss.
+  contestType: Cute
+  contestEffect: Attention Grabber
+  sourcePage: "402"
+
+- id: mind-reader
+  name: Mind Reader
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    The target becomes Read to the user until the end of the user’s next turn. The user may end this effect when making an
+    Attack on the user, causing that attack to automatically hit; OR when the Read target uses an Attack against the user,
+    causing that attack to automatically miss. If the user has the Telepathy Capability, the user automatically succeeds on
+    a mind-reading attempt against the target, and may listen to the target’s surface thoughts as long as they remain Read.
+    Mind Reader automatically misses against targets with the Mindlock Capability.
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "402"
+
+- id: minimize
+  name: Minimize
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: The user gains +4 Evasion, and user’s size is lowered to Small for the remainder of the encounter.
+  special: Grants Shrinkable
+  contestType: Cute
+  contestEffect: Sabotage
+  sourcePage: "402"
+
+- id: morning-sun
+  name: Morning Sun
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user regains Hit Points equal to half of its full Hit Point value. If it is Sunny, the user gains 2/3 of its full
+    Hit Point value. If it is Rainy, Sand Storming or Hailing the user gains 1/4 of their full Hit Point value.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+  sourcePage: "402"
+
+- id: natural-gift
+  name: Natural Gift
+  frequency: Scene
+  ac: 2
+  damageBase: See Effect
+  damageClass: Physical
+  range: 6, 1 Target, Berry
+  effect: >-
+    Refer to the Move Keywords Berry list. Natural Gift deals damage according to the Berry list and Natural Gift’s Type is
+    also defined there. The Berry’s Digestion Buff is nullified and is not used.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "402"
+
+- id: nature-power
+  name: Nature Power
+  frequency: EOT
+  ac: See Effect
+  damageBase: See Effect
+  damageClass: Status
+  range: See Effect
+  effect: Nature Power uses a Move defined by the Environ keyword.
+  contestType: Beauty
+  contestEffect: Tease
+  sourcePage: "402"
+
+- id: noble-roar
+  name: Noble Roar
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Sonic, Friendly, Social
+  effect: Noble Roar lowers all targets’ Attack and Special Attack by 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Excitement
+  sourcePage: "402"
+
+- id: odor-sleuth
+  name: Odor Sleuth
+  frequency: Scene x2
+  damageClass: Status
+  range: Self, Swift Action
+  effect: >-
+    Odor Sleuth may be activated as a Swift Action on the user’s turn. For the rest of the turn, the user’s Normal-Type and
+    Fighting-Type Moves can hit and affect Ghost-Type targets, and the user can see through the Illusion Ability, Moves with
+    the Illusion keyword, and effects created by the Illusionist Capability, ignoring all effects from those.
+  special: Grants Tracker
+  contestType: Smart
+  contestEffect: Good Show!
+  sourcePage: "403"
+
+- id: pain-split
+  name: Pain Split
+  frequency: Daily x2
+  damageClass: Status
+  range: 4, 1 Target
+  effect: >-
+    The user and the target both lose ½ of their current Hit Points. Add the amount of Hit Points the user and the target
+    lost together, and divide the value by 2. Both the target and the user gain Hit Points equal to this value. Do not add
+    Injuries from Pain Split from Hit Point Markers until the full effect of the Move has been resolved. Pain Split never
+    causes Massive Damage. Hit Point loss from Pain Split cannot be prevented in any way
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "403"
+
+- id: pay-day
+  name: Pay Day
+  frequency: Daily
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Cone 2
+  effect: >-
+    Pay Day scatters metal coins equal in value to 1d8 times the user’s level. If it is a trainer battle, the winner of the
+    battle gets to pick up the coins.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "403"
+
+- id: perish-song
+  name: Perish Song
+  frequency: Daily
+  damageClass: Status
+  range: Burst 15, Sonic
+  effect: >-
+    Perish Song cannot miss. All targets, including the user, receive a Perish Count of 3. At the beginning of each of the
+    target’s turns, their Perish count is lowered by 1. Once a Perish Count reaches 0, set the Pokémon’s Hit Points to 0. A
+    Perish Count disappears if a target returns to their Poké Ball, Takes a Breather, or is knocked out. Perish Song never
+    causes Massive Damage.
+  contestType: Beauty
+  contestEffect: Unsettling
+  sourcePage: "403"
+
+- id: play-nice
+  name: Play Nice
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: Play Nice lowers the target’s Attack by 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "403"
+
+- id: pound
+  name: Pound
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: None
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "403"
+
+- id: present
+  name: Present
+  frequency: EOT
+  ac: 3
+  damageBase: See Effect
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: >-
+    Roll 1d6; Present has a Damage Base equal to twice the result. On a result of 1, instead of taking damage, the target
+    gains 20 Hit Points.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "404"
+
+- id: protect
+  name: Protect
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: >-
+    If the user is hit by a Move, the user may use Protect. The user is instead not hit by the Move. You do not take any
+    damage nor are you affected by any of the Move’s effects.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "404"
+
+- id: psych-up
+  name: Psych Up
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The user’s Combat Stages are changed to match the target’s Combat Stages. Psych Up cannot miss.
+  contestType: Smart
+  contestEffect: Get Ready!
+  sourcePage: "404"
+
+- id: quick-attack
+  name: Quick Attack
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None.
+  contestType: Cool
+  contestEffect: Saving Grace
+  sourcePage: "404"
+
+- id: rage
+  name: Rage
+  frequency: At-Will
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target, Spirit Surge
+  effect: >-
+    The user becomes Enraged. Until the end of the user’s next turn, if the user is Enraged, the user gains +1 Attack Combat
+    Stage whenever they are damaged by an Damaging Move or Attack.
+  contestType: Cool
+  contestEffect: Get Ready!
+  sourcePage: "404"
+
+- id: rapid-spin
+  name: Rapid Spin
+  frequency: At-Will
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target, Spirit Surge
+  effect: >-
+    Rapid Spin destroys all Hazards within 5 meters, removes Leech Seeds, and removes the user’s Trapped or Stuck status.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "404"
+
+- id: razor-wind
+  name: Razor Wind
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 10, 3 Targets, Set-Up
+  setUpEffect: >-
+    The user may not shift this round. The user whips up a whirlwind around themselves, granting +2 Evasion until the end of
+    their next turn, and destroying any Smokescreen or Hazards on any squares they are standing on and in all squares
+    adjacent to them.
+  resolutionEffect: The user attacks with Razor Wind. Razor Wind is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Special Attention
+  sourcePage: "404"
+
+- id: recover
+  name: Recover
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: The user regains Hit Points equal to half of its full Hit Point value.
+  contestType: Smart
+  contestEffect: Reflective Appeal
+  sourcePage: "405"
+
+- id: recycle
+  name: Recycle
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: >-
+    The effect of a consumable item used earlier in the encounter is used again as if it had not been destroyed. The item is
+    still gone.
+  contestType: Smart
+  contestEffect: Attention Grabber
+  sourcePage: "405"
+
+- id: reflect-type
+  name: Reflect Type
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    Reflect Type changes one of the user’s Types into one Type of your choice that the target has for the rest of the scene.
+  contestType: Beauty
+  contestEffect: Attention Grabber
+  sourcePage: "405"
+
+- id: refresh
+  name: Refresh
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: The user is cured of all Poison, Burns, and Paralysis.
+  contestType: Cute
+  contestEffect: Reflective Appeal
+  sourcePage: "405"
+
+- id: relic-song
+  name: Relic Song
+  frequency: Scene
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Burst 3, Friendly, Sonic
+  effect: >-
+    All Legal Targets fall Asleep on 16+. As long as Meloetta knows Relic Song, it may change between Aria Form and Step
+    Form as a Swift Action when using Relic Song, or as a Standard Action otherwise. Both Aria and Step Form must be statted
+    with the same HP Stat.
+  contestType: Beauty
+  contestEffect: Excitement
+  dataNote: The book prints “3d6+10 / 21” for this Damage Base, but its chart gives 2d8+10 / 19 (Core p. 237).
+  sourcePage: "405"
+
+- id: retaliate
+  name: Retaliate
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Retaliate’s Damage Base is doubled to DB 14 (4d10+15 / 40) if an ally has been Fainted by a Damaging Move used by the
+    Target in the last 2 rounds of Combat.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "405"
+
+- id: return
+  name: Return
+  frequency: At-Will
+  ac: 2
+  damageBase: See Effect
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Return’s Damage Base is equal to 3 plus the user’s Loyalty Value.
+  contestType: Cute
+  contestEffect: Exhausting Act
+  sourcePage: "405"
+
+- id: roar
+  name: Roar
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Sonic, Social
+  effect: >-
+    When declaring Roar, the user does nothing and may not Shift. At the end of the round, the user Shifts and uses Roar.
+    Targets hit by Roar immediately Shift away from the target using their highest usable movement capability, and towards
+    their Trainer if possible. If the target is an owned Pokémon and ends this shift within 6 meters of their Poké Ball,
+    they are immediately recalled to their Poké Ball. If that Trainer sends out a replacement, they do not lose their
+    Pokémon turn.
+  contestType: Cool
+  contestEffect: Excitement
+  sourcePage: "406"
+
+- id: rock-climb
+  name: Rock Climb
+  frequency: At-Will
+  ac: 5
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: Rock Climb Confuses the target on 17+.
+  contestType: Cool
+  contestEffect: Desperation
+  sourcePage: "406"
+
+- id: round
+  name: Round
+  frequency: EOT
+  ac: 2
+  damageBase: See Effect
+  damageClass: Special
+  range: Burst 1, Sonic
+  effect: >-
+    Round’s Damage Base is equal to 6, plus +2 more for each previous use of Round by any Trainer or Pokémon this round, up
+    to a maximum of DB12.
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "406"
+
+- id: safeguard
+  name: Safeguard
+  frequency: Scene
+  damageClass: Status
+  range: Blessing
+  effect: >-
+    Blessing – Any user affected by Safeguard may activate it when receiving a Status Affliction to ignore the effects of
+    that Status Affliction on their next turn. Safeguard may be activated 3 times, and then disappears.
+  contestType: Beauty
+  contestEffect: Sabotage
+  sourcePage: "406"
+
+- id: scary-face
+  name: Scary Face
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: 4, 1 Target, Social
+  effect: The target’s Speed is lowered 2 Combat Stages.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "406"
+
+- id: scratch
+  name: Scratch
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, Pass
+  effect: None
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "406"
+
+- id: screech
+  name: Screech
+  frequency: EOT
+  ac: 4
+  damageClass: Status
+  range: Burst 2, Friendly, Sonic
+  effect: All Legal Targets have their Defense lowered 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "406"
+
+- id: secret-power
+  name: Secret Power
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 4, 1 Target, Environ
+  effect: Secret Power’s effect depends on Environ. Secret Power’s effect activates on 17+.
+  contestType: Smart
+  contestEffect: Tease
+  sourcePage: "407"
+
+- id: self-destruct
+  name: Self-Destruct
+  frequency: Daily
+  ac: 2
+  damageBase: 20
+  damageClass: Physical
+  range: Burst 3
+  effect: >-
+    The user’s Hit Points are set to -50% of their full Hit Point value. This Hit Point loss may not be prevented or reduced
+    in any way. The user’s loyalty toward its trainer may be lowered.
+  contestType: Beauty
+  contestEffect: Big Show
+  sourcePage: "407"
+
+- id: sharpen
+  name: Sharpen
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Get Ready!
+  sourcePage: "407"
+
+- id: shell-smash
+  name: Shell Smash
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: >-
+    Raise the user’s Attack 2 Combat Stages, raise the user’s Special Attack 2 Combat Stages and raise the user’s Speed 2
+    Combat Stages. Lower the user’s Defense 1 Combat Stage and lower the user’s Special Defense 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Get Ready!
+  sourcePage: "407"
+
+- id: simple-beam
+  name: Simple Beam
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: >-
+    You choose one of the target’s Abilities. Simple Beam changes that Ability to Simple for the remainder of the encounter.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "407"
+
+- id: sing
+  name: Sing
+  frequency: Scene
+  ac: 10
+  damageClass: Status
+  range: Burst 2, Friendly, Sonic
+  effect: >-
+    All legal Targets fall Asleep. On a miss, Sing instead causes targets to become Slowed and suffer a -2 penalty to their
+    Evasion until the end of the user’s next turn.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "407"
+
+- id: sketch
+  name: Sketch
+  frequency: Daily
+  damageClass: Status
+  range: 15, 1 Target
+  effect: >-
+    Sketch cannot miss. Once Sketch has been used, remove Sketch from the user’s Move list. The last Move that the target
+    used is added to the user’s Move list permanently. Sketch may not be Interrupted or Intercepted.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "407"
+
+- id: skull-bash
+  name: Skull Bash
+  frequency: Scene x2
+  ac: 2
+  damageBase: 13
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Push, Set-Up
+  setUpEffect: The use gains +1 Defense CS.
+  resolutionEffect: The user may attack with Skull Bash. The target is pushed 3 meters.
+  contestType: Tough
+  contestEffect: Special Attention
+  sourcePage: "407"
+
+- id: slack-off
+  name: Slack Off
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: The user regains Hit Points equal to half of its full Hit Points.
+  contestType: Cute
+  contestEffect: Reflective Appeal
+  sourcePage: "408"
+
+- id: slam
+  name: Slam
+  frequency: At-Will
+  ac: 6
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: >-
+    Slam may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user
+    Shifted at least 3 meters in a straight line towards the target. When used this way, Slam gains the Smite keyword.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "408"
+
+- id: slash
+  name: Slash
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, Pass
+  effect: Slash is a Critical Hit on 18+.
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "408"
+
+- id: sleep-talk
+  name: Sleep Talk
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: >-
+    Select another of the user’s Moves at random; this turn, the user may Shift and use that Move despite being Asleep.
+    Sleep Talk can be only be used by Sleeping targets.
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "408"
+
+- id: smelling-salts
+  name: Smelling Salts
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    If the target is Paralyzed, Smelling Salt’s Damage Base is doubled to 14 (4d10+15 / 40), and cures the target of
+    Paralysis.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "408"
+
+- id: smokescreen
+  name: Smokescreen
+  frequency: EOT
+  damageClass: Status
+  range: 5, Ranged Blast 3
+  effect: >-
+    Smokescreen creates a blast of Smoke that covers the target area; the Smoke persists until the end of the encounter, or
+    until Defog or Whirlwind are used. All targets attacking from or into the Smoke receive a -3 penalty to Accuracy.
+  contestType: Smart
+  contestEffect: Unsettling
+  sourcePage: "408"
+
+- id: snore
+  name: Snore
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: Burst 1, Sonic
+  effect: Snore Flinches all legal targets on 15+. Snore may only be used by Sleeping users.
+  contestType: Cute
+  contestEffect: Steady Performance
+  sourcePage: "408"
+
+- id: soft-boiled
+  name: Soft-Boiled
+  frequency: Daily x2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: >-
+    The target regains Hit Points equal to half of its full Hit Points. The user may target themselves with Soft-Boiled.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+  sourcePage: "408"
+
+- id: sonic-boom
+  name: Sonic Boom
+  frequency: EOT
+  ac: 6
+  damageBase: Special
+  damageClass: Special
+  range: 8, 1 Target
+  effect: >-
+    Sonic Boom causes the target to lose 15 Hit Points. Sonic Boom is Special and interacts with other moves and effects as
+    such ( Special Evasion may be applied to avoid it, Mirror Coat can reflect it, etc. )
+  contestType: Cool
+  contestEffect: Steady Performance
+  sourcePage: "409"
+
+- id: spike-cannon
+  name: Spike Cannon
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable
+  sourcePage: "409"
+
+- id: spit-up
+  name: Spit Up
+  frequency: Scene
+  ac: 2
+  damageBase: See Effect
+  damageClass: Special
+  range: 4, 1 Target
+  effect: >-
+    For each Stockpiled Count the user has, Spit Up’s Damage Base is increased by +8. If the user has no Stockpiled count,
+    Spit Up cannot be used.
+  contestType: Tough
+  contestEffect: Desperation
+  sourcePage: "409"
+
+- id: splash
+  name: Splash
+  frequency: At-Will
+  damageClass: Status
+  range: Self
+  effect: >-
+    Shift Action - The user may make a single Jump, adding +1 to their Long Jump and High Jump values, and gains +2 Evasion
+    until the end of their next turn.
+  special: Grants Long Jump +1
+  capabilityBonuses: {longJump: 1}
+  contestType: Cute
+  contestEffect: Inversed Appeal
+  sourcePage: "409"
+
+- id: stockpile
+  name: Stockpile
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: >-
+    The user adds 1 to their Stockpiled count to a maximum of 3. For each number a Stockpiled count is above 0, raise the
+    user’s Defense 1 Combat Stage and raise the user’s Special Defense 1 Combat Stage. If a Stockpiled count is set to 0,
+    the Combat Stages gained from the Stockpiled count are removed.
+  contestType: Tough
+  contestEffect: Get Ready!
+  sourcePage: "409"
+
+- id: stomp
+  name: Stomp
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: >-
+    Stomp Flinches the target on 15+. If the target is at least one size category smaller than the user, Stomp deals an
+    additional 10 damage.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "409"
+
+- id: strength
+  name: Strength
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Push
+  effect: >-
+    You may immediately initiate a Push Maneuver as a Free Action. The Maneuver automatically hits, but you must still make
+    the Opposed Roll.
+  special: Grants +1 Power
+  capabilityBonuses: {power: 1}
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "409"
+
+- id: substitute
+  name: Substitute
+  frequency: Scene
+  damageClass: Status
+  range: Self, Illusion, Coat
+  effect: >-
+    The user loses 1/4 of their maximum Hit Points. This Hit Point loss cannot be prevented in any way. The user creates an
+    Illusory Substitute Coat, which has Hit Points equal to 1/4th of the user’s full Hit Points +1. If the user would be hit
+    by a Move or attack, instead the Substitute gets hit. Apply weakness, resistance and stats to the Substitute. The
+    Substitute is immune to Status Afflictions and Status Moves. Moves with the Social or Sonic keywords completely ignore
+    and bypass the Substitute. Once the Substitute has been destroyed, the user may be hit as normal. Substitute cannot be
+    used if the user has less than 1/4 of their full Hit Points.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "410"
+
+- id: super-fang
+  name: Super Fang
+  frequency: Scene
+  ac: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target loses 1/2 of their current Hit Points.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "410"
+
+- id: supersonic
+  name: Supersonic
+  frequency: Scene x2
+  ac: 6
+  damageClass: Status
+  range: 4, 1 Target, Sonic
+  effect: The target becomes Confused. On miss, the target suffers a -2 penalty to Accuracy Rolls for one full round.
+  contestType: Smart
+  contestEffect: Excitement
+  sourcePage: "410"
+
+- id: swagger
+  name: Swagger
+  frequency: EOT
+  ac: 4
+  damageClass: Status
+  range: 6, 1 Target, Social
+  effect: The target’s Attack is raised 2 Combat Stages. Swagger Confuses the target.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "410"
+
+- id: swallow
+  name: Swallow
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: >-
+    If the user’s Stockpiled count is 1, they are healed 25% of their full Hit Point value; if their Stockpiled count is 2,
+    they are healed half of their full Hit Point value; if their Stockpiled count is 3, they are healed back to full Hit
+    Points. After using Swallow, the user’s Stockpiled count is set to 0. If the user has no Stockpiled count, Swallow does
+    nothing.
+  contestType: Tough
+  contestEffect: Reflective Appeal
+  sourcePage: "410"
+
+- id: sweet-scent
+  name: Sweet Scent
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Burst 2, Friendly
+  effect: Targets hit by Sweet Scent gain a -2 Penalty to Evasion. (Total Evasion may not be lowered to a negative value. )
+  special: Grants Alluring
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "410"
+
+- id: swift
+  name: Swift
+  frequency: EOT
+  damageBase: 6
+  damageClass: Special
+  range: 8, Ranged Blast 2, Friendly
+  effect: Swift cannot Miss.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "410"
+
+- id: swords-dance
+  name: Swords Dance
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: The user’s Attack is raised 2 Combat Stages.
+  contestType: Beauty
+  contestEffect: Get Ready!
+  sourcePage: "411"
+
+- id: tackle
+  name: Tackle
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Push
+  effect: The target is pushed 2 Meters.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "411"
+
+- id: tail-slap
+  name: Tail Slap
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target, Five Strike
+  effect: None
+  contestType: Cute
+  contestEffect: Reliable
+  sourcePage: "411"
+
+- id: tail-whip
+  name: Tail Whip
+  frequency: At-Will
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Friendly
+  effect: All legal targets have their Defense lowered by 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "411"
+
+- id: take-down
+  name: Take Down
+  frequency: EOT
+  ac: 5
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Recoil 1/3
+  effect: You may perform a Trip Maneuver against the target as a Free Action.
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "411"
+
+- id: techno-blast
+  name: Techno Blast
+  frequency: Scene
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: 6, Ranged Blast 2
+  effect: Techno Blast’s Type can be any Type while holding the appropriate Drive item or Plate item.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "411"
+
+- id: teeter-dance
+  name: Teeter Dance
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Burst 1
+  effect: Teeter Dance Confuses all Legal Targets.
+  contestType: Cute
+  contestEffect: Tease
+  sourcePage: "411"
+
+- id: thrash
+  name: Thrash
+  frequency: Scene x2
+  ac: 3
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, all adjacent foes, Smite
+  effect: After damage is dealt, the user becomes Enraged and Confused.
+  contestType: Tough
+  contestEffect: Reliable
+  sourcePage: "411"
+
+- id: tickle
+  name: Tickle
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: Lower the target’s Attack 1 Combat Stage and lower the target’s Defense 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "412"
+
+- id: transform
+  name: Transform
+  frequency: At-Will
+  damageClass: Status
+  range: 10, 1 Target
+  effect: >-
+    The user targets a Pokémon within 10 meters, and assumes the form of the target. It gains all of the user’s Moves, gains
+    its Abilities, copies its weight and height and Capabilities. Transform lasts until the user is switched out, KO’d or
+    until the end of the encounter. The user may choose to end the Transformation on its turn as a free action, regaining
+    its previous Move List. The user’s Stats do not change from using Transform. Transform cannot miss.
+  contestType: Smart
+  contestEffect: Catching Up
+  sourcePage: "412"
+
+- id: tri-attack
+  name: Tri Attack
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    Tri Attack gives the target a Status ailment on 17+ during Accuracy Check. If this effect is triggered, roll 1d3; on 1
+    the target is Paralyzed; on 2 the target is Burned; on 3 the target is Frozen.
+  contestType: Beauty
+  contestEffect: Steady Performance
+  sourcePage: "412"
+
+- id: trump-card
+  name: Trump Card
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 6, 1 Target
+  effect: >-
+    Whenever Trump Card is used, the user gains a Trump Count after the attack is resolved. Trump Card’s Damage Base is
+    increased by +2 for each Trump Count.
+  contestType: Cool
+  contestEffect: Exhausting Act
+  sourcePage: "412"
+
+- id: uproar
+  name: Uproar
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: Burst 1, Spirit Surge, Sonic
+  effect: All Pokémon and Trainers within 5 meters of the user are cured of sleep.
+  contestType: Cute
+  contestEffect: Unsettling
+  sourcePage: "412"
+
+- id: vice-grip
+  name: Vice Grip
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: None
+  contestType: Tough
+  contestEffect: Steady Performance
+  sourcePage: "412"
+
+- id: weather-ball
+  name: Weather Ball
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: 8, 1 Target
+  effect: >-
+    If it is Sunny, Weather Ball is Fire-Type. If it is Rainy, Weather Ball is Water-Type. If it is Hailing, Weather Ball is
+    Ice-Type. If it is Sandstorming, Weather Ball is Rock-Type. When a weather effect is on the field, Weather Ball has a
+    Damage Base of 10 (3d8+10 / 24). If there are multiple Weather Effects on the field, choose one type for Weather Ball to
+    be that corresponds with an existing Weather Effect.
+  contestType: Smart
+  contestEffect: Incentives
+  sourcePage: "413"
+
+- id: whirlwind
+  name: Whirlwind
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: Line 6
+  effect: >-
+    All targets are pushed X meters, where X is 8 minus their weight class. If the Line targets into a Smokescreen, the
+    smoke is dispersed. All hazards in the Whirlwind are destroyed.
+  contestType: Smart
+  contestEffect: Big Show
+  sourcePage: "413"
+
+- id: wish
+  name: Wish
+  frequency: Daily x2
+  damageClass: Status
+  range: 15, 1 Target
+  effect: >-
+    At the end of the user’s next turn, the target regains Hit Points equal to half of its full Hit Point value. If the user
+    targets themselves and are replaced in battle, the replacement is healed.
+  contestType: Cute
+  contestEffect: Reflective Appeal
+  sourcePage: "413"
+
+- id: work-up
+  name: Work Up
+  frequency: EOT
+  damageClass: Status
+  range: Self
+  effect: Raise the user’s Attack 1 Combat Stage and raise the user’s Special Attack 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Get Ready!
+  sourcePage: "413"
+
+- id: wrap
+  name: Wrap
+  frequency: Static
+  damageClass: Static
+  effect: >-
+    The user gains a +1 Bonus to Accuracy Rolls made to initiate Grapple Maneuvers, and +2 to Skill Checks made to initiate
+    Grapple Maneuvers or gain Dominance. Whenever the user gains Dominance in a Grapple, the target of the Grapple loses a
+    Tick of Hit Points.
+  contestType: Tough
+  contestEffect: Safe Option
+  sourcePage: "413"
+
+- id: wring-out
+  name: Wring Out
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: Melee, 1 Target
+  effect: For every 10% the target is below their full Hit Points, Wring Out’s Damage Base is reduced by 1.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+  sourcePage: "413"
+
+- id: yawn
+  name: Yawn
+  frequency: Scene x2
+  damageClass: Status
+  range: 2, 1 Target, Social
+  effect: The target falls Asleep at the end of their next turn. Yawn cannot miss.
+  contestType: Cute
+  contestEffect: Excitement
+  sourcePage: "413"

@@ -1,0 +1,164 @@
+# Game of Throhs: Arcane Weapon Moves
+
+- id: arcane-fury
+  name: Arcane Fury
+  type: Normal
+  frequency: EOT
+  ac: 3
+  damageBase: 3
+  damageClass: Special
+  range: Cone 2
+  effect: Arcane Fury’s Targets become Vulnerable on 19+.
+  weaponRank: Novice
+  limitation: None
+  sourcePage: "44"
+
+- id: energy-blast
+  name: Energy Blast
+  type: Normal
+  frequency: EOT
+  ac: 3
+  damageBase: 4
+  damageClass: Special
+  range: WR, Blast 2
+  effect: You gain +1 Special Attack on 19+.
+  weaponRank: Novice
+  limitation: None
+  sourcePage: "44"
+
+- id: energy-sphere
+  name: Energy Sphere
+  type: Normal
+  frequency: EOT
+  ac: 3
+  damageBase: 4
+  damageClass: Special
+  range: Burst 1
+  effect: You gain +1 Special Defense Combat Stage on 19+.
+  weaponRank: Novice
+  limitation: None
+  sourcePage: "44"
+
+- id: rending-spell
+  name: Rending Spell
+  type: Normal
+  frequency: EOT
+  ac: 2
+  damageBase: 3
+  damageClass: Special
+  range: WR, 1 Target
+  effect: The target loses a Tick of Hit Points on 16+.
+  weaponRank: Novice
+  limitation: None
+  sourcePage: "44"
+
+- id: resonance-beam
+  name: Resonance Beam
+  type: Normal
+  frequency: EOT
+  ac: 3
+  damageBase: 4
+  damageClass: Special
+  range: Line 4
+  effect: >-
+    All targets have their Special Defense lowered by 1 Combat Stage on 20+. This Effect Range is extended by +1 for each
+    foe targeted by this Move.
+  weaponRank: Novice
+  limitation: None
+  sourcePage: "44"
+
+- id: secret-force
+  name: Secret Force
+  type: Normal
+  frequency: EOT
+  ac: 4
+  damageBase: 4
+  damageClass: Special
+  range: Melee, 1 Target, Smite
+  effect: >-
+    When calculating damage, the target subtracts their Defense from Secret Force’s damage instead of their Special Defense.
+    Secret Force is still otherwise Special.
+  weaponRank: Novice
+  limitation: Melee Weapons Only
+  sourcePage: "45"
+
+- id: arcane-storm
+  name: Arcane Storm
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: WR, Blast 3
+  effect: All targets of Arcane Storm are Slowed and Vulnerable for 1 Full Round.
+  weaponRank: Expert
+  limitation: Ranged Weapons only
+  sourcePage: "45"
+
+- id: bane
+  name: Bane
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: WR, 1 Target
+  effect: >-
+    The target loses a Tick of Hit Points at the start of their next three turns and suffers a -2 penalty to all Save Checks
+    on those turns.
+  weaponRank: Expert
+  limitation: None
+  sourcePage: "45"
+
+- id: cone-of-force
+  name: Cone of Force
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: Cone 2, Push
+  effect: Cone of Force Pushes all targets 2 meters, and lowers their Evasion by -2 for 1 full round..
+  weaponRank: Expert
+  limitation: Melee Weapons Only
+  sourcePage: "45"
+
+- id: energy-vortex
+  name: Energy Vortex
+  type: Normal
+  frequency: Scene x2
+  ac: 4
+  damageBase: 2
+  damageClass: Special
+  range: WR, 1 Target
+  keywords: [Vortex]
+  effect: The target is put in a Vortex.
+  weaponRank: Expert
+  limitation: None
+  sourcePage: "45"
+
+- id: magic-burst
+  name: Magic Burst
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: Burst 1, Friendly
+  effect: Foes hit by Magic Burst can’t make Attacks of Opportunity for 1 full round.
+  weaponRank: Expert
+  limitation: Melee Weapons Only
+  sourcePage: "45"
+
+- id: spirit-lance
+  name: Spirit Lance
+  type: Normal
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: Line 6
+  effect: Spirit Lance deals +3 damage to all targets for each target beyond the first that it successfully hits.
+  weaponRank: Expert
+  limitation: None
+  sourcePage: "45"
