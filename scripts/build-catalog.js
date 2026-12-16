@@ -20,7 +20,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', moveList: 'object', details: 'array',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', moveList: 'object', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -31,9 +31,9 @@ const FIELDS = {
   pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string!', classes: 'array!' },
   edge: {
     ...omit(RULE_FIELDS, 'tags', 'sourceSection', 'picks', 'milestoneStats'),
-    skillCheckBonuses: 'object'
+    skillCheckBonuses: 'object', choice: 'object'
   },
-  generalFeature: { ...RULE_FIELDS, tags: 'array!' },
+  generalFeature: { ...RULE_FIELDS, tags: 'array!', choice: 'object' },
   grantedFeature: {
     ...RULE_FIELDS, category: 'string', tags: 'array!', prerequisites: 'string', dataNote: 'string', maxTimes: 'number', choice: 'object'
   },
@@ -224,7 +224,12 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   }
   for (const { record, file } of everything) {
     if (!record.choice) continue;
-    const where = classIds.has(record.id) ? `${file} › choice` : `${file} › ${record.id} › choice`, ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), { label, plural = '', options, count = 1, countByFeatures = {}, skillRank, ...unknown } = record.choice;
+    const where = classIds.has(record.id) ? `${file} › choice` : `${file} › ${record.id} › choice`, ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), { label, plural = '', options, text, count = 1, countByFeatures = {}, skillRank, ...unknown } = record.choice;
+    // Until what it names is in the catalogue, a choice can be free text.
+    if (text !== undefined) {
+      if (text !== true || typeof label !== 'string' || typeof plural !== 'string' || !Number.isInteger(count) || count < 1 || options || skillRank || Object.keys(countByFeatures).length || Object.keys(unknown).length || ranks > 1) report(where, 'a text choice only has a "label", a "plural" and a "count", and can\'t be Ranked');
+      continue;
+    }
     if (typeof label !== 'string' || typeof plural !== 'string' || !Array.isArray(options) || options.length < 2 || Object.keys(unknown).length) report(where, 'needs a "label" and at least two "options"');
     if (!Number.isInteger(count) || count < 1 || (skillRank && !RANKS.includes(skillRank))) report(where, 'has an invalid "count" or "skillRank"');
     if (Object.entries(countByFeatures).some(([needed, total], index, list) => !(Number(needed) > 0) || !Number.isInteger(total) || total <= (index ? list[index - 1][1] : count) || total > options?.length)) report(where, '"countByFeatures" must give more options each time');

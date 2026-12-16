@@ -17,14 +17,15 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 ## Once Moves are in the database
 
 - **Moves added to the Trainer's or a Pokémon's Move List**: Seed Bag, for the day (Core p. 143), Parfumier, while the Incense is held (Core p. 137), Natural Fighter, by terrain (Core p. 149).
-- **Trainer Moves** must be recorded on the sheet, with those learned from Features: every Feature with a `moveList` only displays it. Aura Guardian, Aura Mastery (Core p. 177) and Hex Maniac Studies (Core p. 182) have their Moves chosen on the sheet, as names. With Hex Maniac Studies, Curse is used as by a Ghost-Type. The Elementalists choose some of theirs on the sheet too (GoT pp. 63–93). Enhanced Embrace lists Fell Needle, which is not the name of any Move: ask the user whether it is Fell Stinger (GoT p. 63). Soul Investment adds one Novice and one Expert Arcane Weapon Move while it is Bound (GoT p. 54).
+- **Trainer Moves** must be recorded on the sheet, with those learned from Features: every Feature with a `moveList` only displays it. Aura Guardian, Aura Mastery (Core p. 177) and Hex Maniac Studies (Core p. 182) have their Moves chosen on the sheet, as names. With Hex Maniac Studies, Curse is used as by a Ghost-Type. The Elementalists choose some of theirs on the sheet too (GoT pp. 63–93). Soul Investment adds one Novice and one Expert Arcane Weapon Move while it is Bound (GoT p. 54).
 - **Moves of a Class**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87).
 - **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. Record them, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number.
 - **Fighter's Versatility** (Core p. 63): `Learned two Scene or Daily Moves`.
-- **Signature Move** (Core p. 63): `Learned four Moves`. Moves known through temporary means don't count. The chosen Move is permanent and goes up one Frequency step.
+- **Moves learned from Edges** (`moveList`, Core pp. 54–55): Agility, Rock Smash, Confusion, Baby-Doll Eyes, Confide, Leer, After You, Astonish, Bulk Up and Work Up.
+- **Signature Move** (Core p. 63): `Learned four Moves`. Moves known through temporary means don't count. The chosen Move is free text on the sheet: list the known ones instead. It is permanent and goes up one Frequency step.
 - **Type Expertise** (Core p. 63): `3 Moves of the Chosen Type in your Move List`. One Type for each Rank.
 - **Foiling Foliage** (Type Ace, Core p. 124): one known Grass-Type Status Move of a Pokémon takes no Move Slot. Also needs the Pokémon to be tracked.
-- **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked.
+- **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
 
 ## Once Pokémon are tracked
 
@@ -33,9 +34,11 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Type Ace** (Core p. 119): `1 Pokémon of the chosen Type`, `2 different Pokémon of the chosen Type`.
 - **Rune Master** (GoT p. 51): `Own 2 Unown`. It gives Letter Press to the Trainer's Unown. Rewrite changes the Type of Hidden Power, or the letter of an Unown.
 - **Type Sync** (GoT p. 47): adds the Type of Elemental Connection to a Pokémon, or replaces one of its Types. Once per Pokémon, and once for each Rank above Untrained of the highest of three Education Skills.
-- **Species Savant** (Core p. 59): `3 different individual Pokémon of the same evolutionary line`. It then gives +1 to each Base Stat of the chosen family.
+- **Species Savant** (Core p. 59): `3 different individual Pokémon of the same evolutionary line`. It then gives +1 to each Base Stat of the chosen family, which is free text on the sheet.
 - **Tutor Points spent by Features to give an Ability**: Cheer Brigade (Friend Guard, Core p. 93), Effective Methods (Exploit or Tolerance, Core p. 96), Vim and Vigor (Vigor, Core p. 99), Ramming Speed (Run Up, Core p. 103), Savage Strike (Cruelty, Core p. 105), Dance Practice (Spinning Dance or Own Tempo, Core p. 157), Pack Tactics (Pack Hunt or Teamwork, Core p. 159), Type Ace (Last Chance or Type Strategist, 2 Tutor Points, Core p. 119), Culinary Appreciation (Gluttony, Core p. 131), Instant Analysis (Forewarn, Core p. 140). Extra Ordinary gives the other one without a cost (Core p. 126). Check the cost, the limits on targeting a Pokémon again, and record the Ability.
 - **Tutor Points spent by Features to give or modify a Move**: Signature Technique (Ace Trainer, modifies a Move of the Move List; 1 Tutor Point is refunded when it is replaced or forgotten), Innovation (Core pp. 83–84), Move Tutor and Egg Tutor (Core p. 88), Stat Training (Core p. 112), Move Sync (Core p. 119). Move Sync changes the Type of one Move, only one at a time; its effects can change too (Core p. 468). Also Choreographer, as often as wanted (Core p. 157), Archive Tutor (Core p. 134), Weather Systems (Core p. 145), Ancient Heritage and Genetic Memory (Core p. 146), with their own exceptions on cost and limits.
+- **Training Experience** (Core pp. 53–54): Train the Reserves doubles the number of Pokémon, Trainer of Champions gives +5. Beast Master uses Intimidate and Groomer an Education Skill for the bonus Experience.
+- **Grace** (Core p. 53): 2 more Poffins for each Pokémon.
 - **Enduring Soul** (Core p. 99): HP added on level up ignores Base Relations, and other Stats need no correction.
 - **Pokémon changed by a Feature**: Dietician, up to 7 Vitamins (Core p. 131); Versatile Wardrobe, two extra Held Item slots (Core p. 137); Fossil Restoration, 2 fewer Tutor Points (Core p. 146); Pusher, free Poké Edges, and Re-Balancing, Base Stats (Core p. 147).
 
@@ -43,6 +46,8 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 - **Ninja's Arsenal** (Core p. 184): crafts an Antidote, Smoke Ball, Caltrops or Toxic Caltrops for $100.
 - **Recipes** (Chef, Fashionista, Apothecary, Crystal Artificer, Chemist): link each one to the items it makes, with their cost and ingredients.
+- **Crafting Edges** (Core p. 53) and **Poké Ball Crafter** (Core p. 64): the items they make, with their cost and tools.
+- **Weapon of Choice** (Core p. 55): the weapon type is free text on the sheet: list the types instead.
 - **Smith** (GoT p. 47): the weapons, shields and armor made at each Rank, with their cost.
 - **Arcane Weapons** (GoT pp. 44–45): their Struggle Attacks, Novice and Expert Moves, and Soul Bond (Arcanist, GoT p. 54).
 - **Accessorize** (Core p. 137): a second Accessory Slot Item, of another type.
@@ -50,13 +55,14 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 ## Once Trainer Capabilities are recorded
 
-- **Naturewalk** for each Mastered Terrain, with +2 to five Skills there (Survivalist, Core p. 149), **Stealth** (Forest Ranger, Core p. 151), **Mindlock** (Mental Resistance, Core p. 145), **Telekinetic** (Telekinetic, Core p. 191), **Gather Unown**, used as a level 20 Pokémon (Rune Master, GoT p. 51), **Threaded** and **Wallclimber** (How To Shoot Web, GoT p. 63), **Darkvision** (World of Darkness, GoT p. 65), **Magnetic** (Magnetize, GoT p. 69), **Heater** (Fiery Soul, GoT p. 73), **Tremorsense** and Naturewalk (Earthen Bond, GoT p. 81), Naturewalk (Green Path, GoT p. 79; The Cold Never Bothered Me Anyway, GoT p. 83), **Illusionist** (Lucent Mirage, GoT p. 85), **Gilled** (Maelstrom, GoT p. 93).
+- **Naturewalk** for each Mastered Terrain, with +2 to five Skills there (Survivalist, Core p. 149), **Stealth** (Forest Ranger, Core p. 151; Art of Stealth, Core p. 56), **Mindlock** (Mental Resistance, Core p. 145), **Telekinetic** (Telekinetic, Core p. 191), **Gather Unown**, used as a level 20 Pokémon (Rune Master, GoT p. 51), **Threaded** and **Wallclimber** (How To Shoot Web, GoT p. 63), **Darkvision** (World of Darkness, GoT p. 65), **Magnetic** (Magnetize, GoT p. 69), **Heater** (Fiery Soul, GoT p. 73), **Tremorsense** and Naturewalk (Earthen Bond, GoT p. 81), Naturewalk (Green Path, GoT p. 79; The Cold Never Bothered Me Anyway, GoT p. 83), **Illusionist** (Lucent Mirage, GoT p. 85), **Gilled** (Maelstrom, GoT p. 93).
 - **Levitate Speed** (Wind Runner, GoT p. 75): 4 + half of the higher of Acrobatics or Perception Rank. Flight adds one of these Ranks for a Sky Speed.
 - **Capabilities active for a Scene**: Aura Reader and Aura Pulse (Aura Reader, Core p. 177), Blindsense (Ambient Aura, Core p. 177), Telepathy (Telepath, Core p. 193). While a Feature is Bound: Dead Silent (Silent Assassin) and Phasing (Shadow Form, GoT p. 77). Ambient Aura, Thought Detection, Telepathic Warning and Suggestion need theirs to be active.
 
 ## Once combat is modelled
 
 - **Combat Stages**: the Athlete's Trained Stats and their default Stage (Core p. 155).
+- **Edges that change combat values** (Core pp. 54–56): Dynamism (Initiative), Bad Mood (Critical Hit Range), Smooth (Evasion and Save Checks), Stamina (Temporary Hit Points), Instinctive Aptitude (+2 for AP spent on a roll). Type Expertise gives STAB for its Types (Core p. 63).
 - **Action Points**: Bound and Drained AP, and Temporary AP such as Moment of Action (Core p. 93).
 - **Momentum** (Duelist, Core p. 96): counter from 0 to 6 for each Pokémon, reset when it faints, is recalled or combat ends.
 - **Hardened** (Taskmaster, Core p. 105): bonuses by number of Injuries. Press On! changes when the Pokémon faints and can double them.

@@ -24,6 +24,11 @@
     const names=Object.entries(entry||{}).filter(([key])=>/^choice\d*$/.test(key)).map(([,name])=>name);
     return (cls?.choice?.options||[]).filter(option=>names.includes(option.name));
   }
+  // Free text options, such as the weapon type of Weapon of Choice: the different ones already written.
+  function writtenOptions(item,entry){
+    const texts=choiceKeys(item).map(key=>String(entry?.[key]||'').trim()).filter(Boolean);
+    return texts.filter((text,index)=>texts.findIndex(other=>other.toLowerCase()===text.toLowerCase())===index);
+  }
   // A Ranked Feature asks for its options again at each Rank. Rank at which the option of that position is chosen.
   const choiceRank=(item,index)=>Math.floor(index/(item.choice.count||1))+1;
   // A Feature taken again in each specialization of its Class.
@@ -83,5 +88,5 @@
     return {classes:entries,features:owned};
   }
 
-  root.PTUSpecializationEngine=Object.freeze({isBranch,isRepeatable,choiceKeys,choiceCount,choiceRank,chosenOptions,specializationOf,holds,migrate});
+  root.PTUSpecializationEngine=Object.freeze({isBranch,isRepeatable,choiceKeys,choiceCount,choiceRank,chosenOptions,writtenOptions,specializationOf,holds,migrate});
 })(typeof window!=='undefined'?window:globalThis);

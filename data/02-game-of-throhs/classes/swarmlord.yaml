@@ -63,7 +63,7 @@ features:
       options:
         - name: Defend Order
         - name: Fury Cutter
-        - name: Fell Needle
+        - name: Fell Stinger
         - {name: Struggle Bug, classChoice: Monarch’s Embrace}
         - {name: Sticky Web, classChoice: Arachnid’s Embrace}
         - {name: Attack Order, rank: 2, classChoice: Arachnid’s Embrace}
@@ -77,8 +77,8 @@ features:
         - {name: Spider Web, rank: 3, classChoice: Arachnid’s Embrace}
     sourcePage: "63"
     dataNote: >-
-      The book gives prerequisites for three Ranks but no [Ranked 3] tag (GoT p. 63). Fell Needle is kept as printed, but no
-      Move has this name: the closest one is Fell Stinger.
+      The book gives prerequisites for three Ranks but no [Ranked 3] tag (GoT p. 63). Erratum: Fell Stinger replaces Fell
+      Needle in the Move list.
     prerequisites: "Rank 1: Swarmlord; Rank 2: Adept Command or Survival; Rank 3: Expert Command or Survival"
     relations:
       requiresByRank:

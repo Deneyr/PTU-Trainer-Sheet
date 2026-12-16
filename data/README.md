@@ -39,6 +39,8 @@ trunk.yaml                  Official rules versions, oldest first
   A Feature that asks for options, such as the Ability of Underhanded Tactics, has the same `choice`. The option of a Class Feature goes on its Class.
   A Ranked Feature asks for `count` options again at each Rank. Add `rank: 3` to an option that is only open from that Rank: `{name: Hex, rank: 3}`.
   Add `classChoice: Wood Oath` to an option that also needs that choice of the Class.
+  A choice is free text, `{label: Weapon Type, text: true}`, when the catalogue can't list what it names yet. Edges can have a choice too.
+- **`repeatable: true`** marks an Edge or Feature that the book lets a Trainer take any number of times. A `Ranked X` tag or `maxTimes` covers a limited number.
 - **`linkedType`** (Class) is the Type a Type-Linked Class is linked to (GoT p. 47), or `chosen` when it is the one chosen with the Class, as for Type Ace.
 - **Names of Moves and Abilities** in `choice` and `moveList` follow their own entry in the Core book, even where a Feature spells them differently (Faint Attack). The `effect` keeps the printed text.
 - **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
@@ -74,7 +76,7 @@ relations:
 | Condition | Meaning |
 |---|---|
 | `feature: id` | Owns the Feature. Add `rank: 2` for a minimum Rank. For a Class, use its Class Feature |
-| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: specialization` for the one chosen with the Class |
+| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: specialization` for the one chosen with the Class. An Edge whose choice is free text is left to manual review unless it matches |
 | `skill: Focus`, `rank: Expert` | Has the Skill at that Rank. Use a list for alternatives, `any` for every Skill, and `count: 2` to need several |
 | `typeLinkedClass: elemental-connection` | Owns a Class whose `linkedType` is the Type chosen with that Edge |
 | `level: 20` | Trainer Level |

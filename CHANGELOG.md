@@ -1,3 +1,10 @@
+## v0.4.147
+- The General Features and Edges of the Core book now have their full text (Core pp. 52–64). Every Class, Feature and Edge of both books is now complete.
+- Skill Stunt, Skill Enhancement, Virtuoso and Tutoring can be taken several times (Core pp. 52, 59).
+- Skill Stunt records its Skill and its use, so Crystal Resonance checks for Dowsing (Core p. 142). The Types of Type Expertise, the weapon type of Weapon of Choice, the Move of Signature Move and the family of Species Savant are recorded too.
+- The free Training Feature ignores its prerequisites, and any other Training Feature takes a regular slot (Core p. 13).
+- Erratum: Fell Stinger replaces Fell Needle among the Moves of Enhanced Embrace (GoT p. 63).
+
 ## v0.4.146
 - The 16 Elementalist Classes now have the full text of the book (GoT pp. 62–93). Every Class of both books is now complete.
 - The Moves and Abilities they let the Trainer choose are recorded on the sheet. Saved Trainers are asked to choose theirs.

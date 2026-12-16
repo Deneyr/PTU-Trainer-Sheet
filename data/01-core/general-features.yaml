@@ -6,8 +6,10 @@
   tags: []
   activation: 1 AP – Free Action
   trigger: Your Pokémon takes its turn.
-  summary: Give up a Scene or Daily Move to regain a used Scene or Daily Move; a Daily Move may restore a Scene
-    Move, but not vice versa. Once per Scene per Pokémon.
+  effect: >-
+    Your Pokémon may give up use of a Scene or Daily Move to regain use of a Scene or Daily Move which it has already used.
+    Your Pokémon may give up use of a Daily Move to regain use of a Scene Move, but not vice-versa. You may use Command
+    Versatility only once per Scene per Pokémon.
   sourcePage: "59"
   sourceSection: Pokémon Raising and Battling Features
   prerequisites: Adept Command, Guile, or Pokémon Education
@@ -21,7 +23,10 @@
   tags: []
   activation: At-Will – Standard Action
   target: Your own Pokémon.
-  summary: A forceful Order that trades HP for temporary combat-stage boosts and obedience.
+  effect: >-
+    You hit your Pokémon, and they lose 1/6th of their Max Hit Points and are cured of Sleep. Raise any two of their Stats
+    by +1 CS each, and you may add half of your Intimidate Rank to any Skill Checks made this round to make this Pokémon
+    obey orders. Using Press on a Pokémon may make them dislike you.
   sourcePage: "59"
   sourceSection: Pokémon Raising and Battling Features
   prerequisites: Adept Intimidate
@@ -34,8 +39,11 @@
   category: Pokémon Raising and Battling
   tags: []
   activation: 2 AP – Free Action
-  trigger: Your Pokémon Faints; or an opponent sends out a Pokémon.
-  summary: Enables a rapid Pokémon switch under specified triggers.
+  trigger: Your Pokémon Faints; or an opponent sends out a Pokémon
+  effect: >-
+    You may return and send out a Pokémon as a Free Action. You may perform this Feature on your turn without a Trigger.
+    Pokémon sent out by Quick Switch cannot trigger another trainer’s Quick Switch. When you swap Pokémon using Quick
+    Switch, you do not lose a Pokémon turn.
   sourcePage: "59"
   sourceSection: Pokémon Raising and Battling Features
   prerequisites: Novice Acrobatics or Novice Guile
@@ -48,7 +56,10 @@
   category: Pokémon Raising and Battling
   tags: []
   activation: Static
-  summary: Each Pokémon in one chosen evolutionary family gains +1 to each Base Stat.
+  effect: >-
+    When you take Species Savant, choose a single Evolutionary Family. Your Pokémon of your Chosen Evolutionary Family have
+    each of their Base Stats increased by +1.
+  choice: {label: Evolutionary Family, plural: Evolutionary Families, text: true}
   sourcePage: "59"
   sourceSection: Pokémon Raising and Battling Features
   prerequisites: 3 different individual Pokémon of the same evolutionary line
@@ -61,7 +72,15 @@
   category: Pokémon Raising and Battling
   tags: []
   activation: One-Time Use x3 – Extended Action
-  summary: Master a Move and teach it to eligible Pokémon by spending Tutor Points.
+  effect: >-
+    When activating this Feature, select a Move known either by yourself or by 3 Pokémon you own. This Move is Mastered. As
+    an Extended Action, you may have Pokémon spend 2 Tutor Points to learn a Move you have Mastered. Pokémon targeted this
+    way can only learn Moves that they could learn by Level Up, TM, Egg Move, or Move Tutor. You may take Tutoring multiple
+    times, each time gaining 3 uses of the Feature.
+  note: >-
+    To be clear, this Feature lets you choose a total of three different Moves you can Tutor. The use limitation isn’t on
+    how often you can Tutor them; once you have Mastered a Move, you can Tutor it At-Will.
+  repeatable: true
   sourcePage: "59"
   sourceSection: Pokémon Raising and Battling Features
   prerequisites: Novice General Education, Special (See Effect)
@@ -75,10 +94,12 @@
   category: Training
   tags: [Orders, Training]
   activation: At-Will – Special
-  summary: Training/Order that makes the target Agile.
+  effect: >-
+    The target becomes Agile until the end of the effect duration. Agile Pokémon gain a +1 bonus to Movement Capabilities
+    and +4 to Initiative.
   sourcePage: "60"
   sourceSection: Pokémon Training and Order Features
-  prerequisites: Novice Athletics; Untrained Command
+  prerequisites: Novice Athletics, Untrained Command
   relations:
     requires:
       - {skill: Athletics, rank: Novice}
@@ -89,7 +110,9 @@
   category: Training
   tags: [Orders, Training]
   activation: At-Will – Special
-  summary: Training/Order that makes the target Focused.
+  effect: >-
+    The target becomes Focused until the end of the effect duration. Focused Pokémon gain a +1 bonus to Accuracy Rolls and
+    +2 to Skill Checks.
   sourcePage: "60"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Novice Command
@@ -102,10 +125,12 @@
   category: Training
   tags: [Orders, Training]
   activation: At-Will – Special
-  summary: Training/Order that makes the target Brutal.
+  effect: >-
+    The target becomes Brutal until the end of the effect duration. Brutal Pokémon increase the Critical-Hit and Effect
+    Range of all attacks by +1.
   sourcePage: "60"
   sourceSection: Pokémon Training and Order Features
-  prerequisites: Novice Intimidate; Untrained Command
+  prerequisites: Novice Intimidate, Untrained Command
   relations:
     requires:
       - {skill: Intimidate, rank: Novice}
@@ -116,10 +141,12 @@
   category: Training
   tags: [Orders, Training]
   activation: At-Will – Special
-  summary: Training/Order that makes the target Inspired.
+  effect: >-
+    The target becomes Inspired until the end of the effect duration. Inspired Pokémon gain a +1 bonus to Evasion and +2 to
+    Save Checks.
   sourcePage: "60"
   sourceSection: Pokémon Training and Order Features
-  prerequisites: Novice Charm; Untrained Command
+  prerequisites: Novice Charm, Untrained Command
   relations:
     requires:
       - {skill: Charm, rank: Novice}
@@ -130,8 +157,11 @@
   category: Orders
   tags: []
   activation: Static
-  summary: Give two different Orders as one Standard Action, or one set of Orders as a Swift Action, subject to
-    its special restriction on Focused Command.
+  effect: >-
+    You may give two different [Orders] as a single Standard Action, or you may give one set of [Orders] as a Swift Action.
+  specialRules: >-
+    If this is used to use Focused Command and another [Order] that has targets, the second Order applies to both Pokémon
+    you are commanding that turn. Commander’s Voice doesn’t allow you to use Focused Command as a Swift Action.
   sourcePage: "60"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Two Features with the [Orders] tag
@@ -144,8 +174,11 @@
   category: Orders
   tags: [Orders]
   activation: At-Will – Standard Action + Swift Action
-  summary: A second Pokémon may take a turn; both Pokémon are restricted to At-Will actions and take -5 to
-    Damage Rolls unless AP is spent to remove either or both restrictions.
+  effect: >-
+    You may have a second Pokémon take a turn this round, but both Pokémon can only take At-Will actions that round.
+    Additionally, both Pokémon receive a -5 Penalty on all Damage Rolls. You may pay 1 AP at the beginning of the round to
+    lift the Frequency Restriction OR the Damage Penalty for the remainder of the round, or pay 2 AP to lift both.
+  note: Focused Command has no targets, which may be relevant to certain Features which refer to [Orders]
   sourcePage: "60"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Master Command, one of Focus, Guile, Intimidate, or Pokémon Education at Expert
@@ -159,7 +192,7 @@
   category: Orders
   tags: []
   activation: Static
-  summary: Unlocks Reckless Advance and Strike Again! Orders.
+  effect: You gain the Reckless Advance and Strike Again! Orders.
   sourcePage: "61"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Expert Command or Intimidate
@@ -175,7 +208,7 @@
   category: Orders
   tags: []
   activation: Static
-  summary: Unlocks Trick Shot and Long Shot Orders.
+  effect: You gain the Trick Shot and Long Shot Orders.
   sourcePage: "61"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Expert Perception or Guile
@@ -191,7 +224,7 @@
   category: Orders
   tags: []
   activation: Static
-  summary: Unlocks Capricious Whirl and Dazzling Dervish Orders.
+  effect: You gain the Capricious Whirl and Dazzling Dervish Orders.
   sourcePage: "62"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Expert Charm or Guile
@@ -207,7 +240,7 @@
   category: Orders
   tags: []
   activation: Static
-  summary: Unlocks Pinpoint Strike and Perfect Aim Orders.
+  effect: You gain the Pinpoint Strike and Perfect Aim Orders.
   sourcePage: "62"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Expert Command or Perception
@@ -223,7 +256,7 @@
   category: Orders
   tags: []
   activation: Static
-  summary: Unlocks Brace for Impact and Sentinel Stance Orders.
+  effect: You gain the Brace for Impact and Sentinel Stance Orders.
   sourcePage: "62"
   sourceSection: Pokémon Training and Order Features
   prerequisites: Expert Charm or Intimidate
@@ -239,11 +272,12 @@
   category: Combat
   tags: [+Speed]
   activation: Static
-  summary: Attacks and Moves targeting you that do not normally require an Accuracy Check now require one; only
-    half your Evasion applies.
+  effect: >-
+    Attacks and Moves targeting you that don’t require an Accuracy Check now require one, as though they had Accuracy Check
+    of 2. You may only apply half of your Evasion to these Attacks and Moves.
   sourcePage: "63"
   sourceSection: Combat Features
-  prerequisites: Expert Acrobatics; Expert Stealth
+  prerequisites: Expert Acrobatics, Expert Stealth
   relations:
     requires:
       - {skill: Acrobatics, rank: Expert}
@@ -254,7 +288,7 @@
   category: Combat
   tags: [+HP]
   activation: Static
-  summary: Your Intercept Maneuvers require only a Shift Action Interrupt.
+  effect: Using the Intercept Maneuvers requires only a Shift Action Interrupt.
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Adept Athletics
@@ -268,7 +302,10 @@
   tags: [+Speed]
   activation: Scene x2 – Shift Action, Interrupt
   trigger: You are targeted by a Ranged 1-Target Attack, or are in a Cone, Burst, Blast, or Line.
-  summary: Shift 1 meter when targeted by a Ranged 1-Target Attack or caught in an area attack; you become Tripped.
+  effect: >-
+    You may immediately Shift 1 Meter, and then become Tripped. This Feature cannot be used if you are Stuck, Grappled, or
+    otherwise impaired from Shifting. This Feature causes you to dodge Ranged attacks aimed at you, and may let you avoid
+    Cones, Bursts, Blasts, or Lines if the shift removes you from the area of effect.
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Adept Acrobatics
@@ -282,7 +319,9 @@
   tags: [+Any Stat]
   activation: Scene – Free Action
   trigger: You gain Initiative.
-  summary: Trades one qualifying Move use for another.
+  effect: >-
+    You may give up use of a Scene or Daily Move to regain use of a Scene or Daily Move which you have already used. You may
+    give up use of a Daily Move to regain use of a Scene Move, but not vice-versa.
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Learned two Scene or Daily Moves
@@ -295,7 +334,7 @@
   category: Combat
   tags: [+Speed]
   activation: Scene x2 – Swift Action
-  summary: Allows two Standard Actions with At-Will restrictions.
+  effect: You may take two Standard Actions instead of one this turn, but both actions must have an At-Will Frequency.
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: 20 Speed Stat, Master Acrobatics
@@ -309,8 +348,11 @@
   category: Combat
   tags: [+Any Stat]
   activation: Static
-  summary: Choose a Move you know and increase its Frequency one step, as if using a PP Up; the choice cannot be
-    changed.
+  effect: >-
+    Choose a Move you know. Increase the Move’s Frequency one step, as if you had used a PP Up. This choice cannot be
+    changed once made. This Feature may not select Moves known through temporary means, nor can these Moves be used to
+    qualify for this Feature.
+  choice: {label: Move, text: true}
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Learned four Moves
@@ -323,7 +365,30 @@
   category: Combat
   tags: [+Any Stat, Ranked 2]
   activation: Static
-  summary: Choose a Type each Rank; gain STAB for that Type. STAB does not apply to Struggle Attacks.
+  effect: >-
+    Each Rank, choose a Type of which you know at least 3 Moves. You gain STAB for the chosen Type. STAB is never applied to
+    Struggle Attacks.
+  choice:
+    label: Type
+    options:
+      - name: Bug
+      - name: Dark
+      - name: Dragon
+      - name: Electric
+      - name: Fairy
+      - name: Fighting
+      - name: Fire
+      - name: Flying
+      - name: Ghost
+      - name: Grass
+      - name: Ground
+      - name: Ice
+      - name: Normal
+      - name: Poison
+      - name: Psychic
+      - name: Rock
+      - name: Steel
+      - name: Water
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Level 9, 3 Moves of the Chosen Type in your Move List
@@ -337,10 +402,12 @@
   category: Combat
   tags: [+HP]
   activation: Daily – Extended Action
-  summary: Remove one Injury and regain 1/4 of your maximum Hit Points.
+  effect: >-
+    Remove one Injury from yourself and regain 1/4th of your maximum Hit Points. This Injury removal doesn’t count against
+    the natural healing limit on Injuries each day.
   sourcePage: "63"
   sourceSection: Combat Features
-  prerequisites: Adept Athletics; Novice Focus
+  prerequisites: Adept Athletics, Novice Focus
   relations:
     requires:
       - {skill: Athletics, rank: Adept}
@@ -351,11 +418,13 @@
   category: Other
   tags: []
   activation: Daily x3 – Extended Action
-  target: Pokémon or Trainers.
-  summary: The target removes one Injury, restores all Hit Points, and is cured of all Status Afflictions.
+  target: Pokemon or Trainers
+  effect: >-
+    The target may remove one Injury, has all Hit Points restored, and is cured of all Status Afflictions. You may use First
+    Aid Expertise only once per day per target. First Aid Expertise requires access to a First Aid Kit.
   sourcePage: "64"
   sourceSection: Other Features
-  prerequisites: Medic Training; Expert Medicine Education
+  prerequisites: Medic Training, Expert Medicine Education
   relations:
     requires:
       - edge: medic-training
@@ -367,7 +436,7 @@
   tags: []
   activation: Daily x3 – Full Action, Interrupt
   trigger: An allied Trainer fails a Skill Check in a Skill you have Ranked at Novice or higher.
-  summary: An allied Trainer who fails a Skill Check may reroll it with a bonus equal to your Skill Rank.
+  effect: The ally may re-roll the Skill Check with a Bonus equal to your Skill Rank.
   sourcePage: "64"
   sourceSection: Other Features
   prerequisites: None
@@ -377,7 +446,9 @@
   category: Other
   tags: []
   activation: Static
-  summary: Craft Dusk, Dive, Heal, Luxury, Net, Nest, Quick, Repeat, or Timer Balls for $700.
+  effect: >-
+    You may craft Dusk, Dive, Heal, Luxury, Net, Nest, Quick, Repeat, or Timer Balls for $700. Requires access to a Poké
+    Ball Tool Box.
   sourcePage: "64"
   sourceSection: Other Features
   prerequisites: Basic Balls, Poké Ball Repair, Expert Technology
@@ -392,8 +463,10 @@
   category: Other
   tags: []
   activation: At-Will – Standard Action
-  target: A Pokémon.
-  summary: On a successful Pokémon Education Check, determine a Pokémon’s Level, Types, Nature, and Abilities.
+  target: A Pokémon
+  effect: >-
+    Make a Pokemon Education Check with a DC of 10. If you succeed, you determine the target’s Level, Types, Nature, and
+    Abilities.
   sourcePage: "64"
   sourceSection: Other Features
   prerequisites: Adept Pokémon Education
@@ -406,7 +479,11 @@
   category: Other
   tags: [+Special Defense]
   activation: Static
-  summary: Makes Psychic Residue visible to the Trainer.
+  effect: >-
+    You are able to visibly see any Psychic Residue left on Humans or Pokémon due to the effects of Psionic abilities. Each
+    Human or Pokémon leaves distinct Psychic Residue on their targets; you are easily able to distinguish which targets have
+    been affected by the same Psionic, though to identify that Psionic you need to have a way of knowing their signature
+    (such as simply seeing them do it, and seeing the resulting signature).
   sourcePage: "64"
   sourceSection: Other Features
   prerequisites: Elemental Connection (Psychic)
@@ -419,11 +496,13 @@
   category: Other
   tags: []
   activation: Daily x3 – Free Action
-  trigger: You make a Skill Check.
-  summary: Reroll a Skill Check with +2; a specific roll can only be rerolled once.
+  trigger: You make a Skill Check
+  effect: >-
+    You may re-roll the triggering Skill Check with a +2 Bonus, taking the new result. This Feature may be used to re-roll a
+    specific roll only once.
   sourcePage: "64"
   sourceSection: Other Features
-  prerequisites: Three Skills at Adept or higher
+  prerequisites: Three Skills at Adept Rank or higher
   relations:
     requires:
       - {skill: any, count: 3, rank: Adept}

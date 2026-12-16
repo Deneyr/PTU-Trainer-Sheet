@@ -7,7 +7,7 @@
   'use strict';
   const ORDER=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
   const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
-  const VIRTUOSO='Virtuoso',VIRTUOSO_RANK=8;
+  const VIRTUOSO='Virtuoso',VIRTUOSO_RANK=8,STUNT='Skill Stunt',NOVICE=3;
   const FROM={'Basic Skills':[0,1],'Adept Skills':[2],'Expert Skills':[3],'Master Skills':[4]};
 
   function calculate(skills={},edges=[],trainerLevel=1,requiredLevels={}){
@@ -77,6 +77,16 @@
       else if(effectRanks[skill]===VIRTUOSO_RANK)issues[index]=`Virtuoso already applies to ${skill}; choose a different Skill.`;
       else if(effectiveRanks[skill]!=='Master')issues[index]=`Requires ${skill} at Master Rank.`;
       else effectRanks[skill]=VIRTUOSO_RANK;
+    });
+    // Each Skill Stunt covers another use of a Skill at Novice Rank or higher (Core p. 52).
+    const stunts=new Set();
+    (Array.isArray(edges)?edges:[]).forEach((edge,index)=>{
+      if(edge?.name!==STUNT)return;
+      const skill=String(edge.skillName||'').trim(),use=String(edge.choice||'').trim().toLowerCase(),key=`${skill}|${use}`;
+      if(!Object.prototype.hasOwnProperty.call(effectiveRanks,skill))issues[index]='Choose a Skill at Novice Rank or higher.';
+      else if(RANKS.indexOf(effectiveRanks[skill])+1<NOVICE)issues[index]=`Requires ${skill} at Novice Rank or higher.`;
+      else if(use&&stunts.has(key))issues[index]='This Skill Stunt is already taken; choose a different use.';
+      stunts.add(key);
     });
     return {boosts,issues,baseRanks,effectiveRanks,effectRanks,progression};
   }

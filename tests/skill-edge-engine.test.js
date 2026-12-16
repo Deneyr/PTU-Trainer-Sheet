@@ -66,4 +66,15 @@ const withEdge=engine.calculate({Athletics:'Untrained'},[{name:'Basic Skills',sk
 const afterRemoval=engine.calculate({Athletics:'Untrained'},[],1,levels);
 assert.equal(withEdge.effectiveRanks.Athletics,'Novice','acquired Basic Skills Edge raises the effective rank');
 assert.equal(afterRemoval.effectiveRanks.Athletics,'Untrained','removing the Skill Edge restores the base rank');
+// Each Skill Stunt covers another use of a Skill at Novice Rank or higher (Core p. 52).
+result=engine.calculate({Perception:'Novice',Athletics:'Untrained'},[
+ {name:'Skill Stunt',skillName:'Perception',choice:'Tracking'},
+ {name:'Skill Stunt',skillName:'Perception',choice:'tracking '},
+ {name:'Skill Stunt',skillName:'Perception',choice:'Keeping watch'},
+ {name:'Skill Stunt',skillName:'Athletics',choice:'Climbing'},
+ {name:'Skill Stunt',choice:'Climbing'}
+],12,levels);
+assert.deepEqual(Object.entries(result.issues),[
+ ['1','This Skill Stunt is already taken; choose a different use.'],['3','Requires Athletics at Novice Rank or higher.'],['4','Choose a Skill at Novice Rank or higher.']
+]);
 console.log('Skill Edge engine: progression and Edge-removal recalculation passed.');

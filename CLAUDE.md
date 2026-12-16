@@ -65,6 +65,8 @@ Values that must not be confused:
 - **Class roots:** taking a Class implicitly grants its root Feature, which is *not* stored in `state.features`. `acquiredFeatureIds`, `classFeatureCount`, `statFeatureBonuses`, `renderProfile` and `renderValidation` each account for this.
 - **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features (agreed with the user for Martial Achievements).
 - **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition. A source with a `scope` is made in one entry of a `[Branch]` Class (Researcher's Field Feature).
+- **Free Training Feature:** derived by `freeTrainingEntry()`, never stored. It is the first Training Feature whose prerequisites are unmet, or else the first one.
+- **Repeatable elements** (`repeatable: true`, such as Skill Stunt or Tutoring) have one entry each time they are taken, and each uses a slot.
 - **Recipes** are granted Features of category `Recipe`, given "if qualified" by the Feature that opens them. They are listed under the Class tree, not on the profile.
 - **Options that grow** (Survivalist terrains) use `countByFeatures` in the Class `choice`; `classChoiceCount()` gives the number allowed now.
 - **`[Branch]` Classes** have one `state.classes` entry per specialization, stored in `choice` (Researcher has two Fields: `choice`, `choice2`), and each uses a Class slot. A repeatable `[Branch]` Feature stores its `specialization`; a Feature tied to one option declares it in the catalogue and stores nothing. Each specialization counts its own Features and meets its own prerequisites (agreed with the user). There is no code for a given Class: a new one only needs the `Branch` tag, a `choice`, and its Features marked as in `data/README.md`.
@@ -101,7 +103,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: every Class of both books is in full text (`effect`); the Core General Features and the Edges still have a `summary`. Proofread and complete those, then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: every Class, Feature and Edge of both books is in full text (`effect`). Next, add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 
@@ -169,9 +171,7 @@ Verified against the code. None is deliberate: all are to be fixed, following th
 
 Rules that wait for an unfinished part of the sheet (Abilities, Moves, Pokémon, combat) are in `PENDING.md`, sorted by what unblocks them. Add to it whenever you transcribe a rule the sheet can't apply yet, and go through the matching section when that part is finished.
 
-- The free Training Feature is flagged when its prerequisites are unmet, and extra Training Features are reported as over the limit instead of using regular slots.
-- Skill Stunt, Skill Enhancement, Virtuoso and Tutoring are repeatable in the book but blocked after the first. The Skill Stunt chosen isn't recorded, so Crystal Resonance (Dowsing) stays in manual review.
-- Virtuoso only affects Capabilities. Features can declare `capabilityBonuses` too, but the General Features still in summary form don't yet.
+- Virtuoso only affects Capabilities.
 - Not enforced: milestone Stat points restricted to Attack / Special Attack, and the level 2 / 6 / 12 bonus Edge restrictions.
 - After level 1, the per-Stat cap (5 + points gained since) is the app's own rule, not the book's.
 - Weight Class and equipment effects other than Stat bonuses aren't modelled.

@@ -55,7 +55,7 @@ assert(!/type==='features'&&t\.dataset\.key==='name'\)\{const selected=/.test(ap
 assert(app.includes("type==='features'?'':`<label class="), 'General Feature rows no longer render an acquisition-level control');
 console.log(`UI panel structure: ${categories.length} catalog categories, 6 preserved data targets verified.`);
 
-assert(app.includes("const rankSkillEdge=RANK_SKILL_EDGES.includes(item.name)"), 'rank progression Skill Edges can be acquired more than once for different Skills');
+assert(app.includes("if(!item.repeatable&&state.edges.some("), 'rank progression Skill Edges can be acquired more than once for different Skills');
 assert(app.includes('class="entry-name">${esc(item.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
 assert(app.includes("if(t.dataset.key==='name'&&String(entry?.name||'').trim())return"), 'acquired catalogue names cannot be edited in place');
 assert(stylesHasClassFlow(), 'Class cards use a stable vertical flow so a newly added class cannot be hidden by grid sizing');

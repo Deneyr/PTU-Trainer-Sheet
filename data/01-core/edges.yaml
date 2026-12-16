@@ -3,14 +3,16 @@
 - id: basic-skills
   name: Basic Skills
   category: Skill
-  summary: Raises a Skill from Pathetic to Untrained, or Untrained to Novice.
+  effect: You Rank Up a Skill from Pathetic to Untrained, or Untrained to Novice. You may take this Edge multiple times.
+  repeatable: true
   sourcePage: "52"
   prerequisites: None
 
 - id: adept-skills
   name: Adept Skills
   category: Skill
-  summary: Raises a Skill from Novice to Adept.
+  effect: You Rank Up a Skill from Novice to Adept. You may take this Edge multiple times.
+  repeatable: true
   sourcePage: "52"
   prerequisites: Level 2
   relations:
@@ -20,7 +22,8 @@
 - id: expert-skills
   name: Expert Skills
   category: Skill
-  summary: Raises a Skill from Adept to Expert.
+  effect: You Rank Up a Skill from Adept to Expert. You may take this Edge multiple times.
+  repeatable: true
   sourcePage: "52"
   prerequisites: Level 6
   relations:
@@ -30,7 +33,8 @@
 - id: master-skills
   name: Master Skills
   category: Skill
-  summary: Raises a Skill from Expert to Master.
+  effect: You Rank Up a Skill from Expert to Master. You may take this Edge multiple times.
+  repeatable: true
   sourcePage: "52"
   prerequisites: Level 12
   relations:
@@ -40,7 +44,16 @@
 - id: skill-stunt
   name: Skill Stunt
   category: Skill
-  summary: Trades one die for a +6 bonus in a narrowly defined, GM-approved use.
+  effect: >-
+    Choose a Skill you have at Novice Rank or higher. Choose a specific use of that Skill; when rolling that skill under
+    those circumstances, you may choose to roll one less dice, and instead add +6 to the result. You may take this Edge
+    multiple times, choosing a different circumstance each time.
+  note: >-
+    Obviously, Skill Stunt is subject to GM approval, but it is a neat way to develop a character’s niche. GMs should feel
+    free to bar players from taking it for activities that are too vague, too frequent, or too easily taken advantage of
+    (eg: Perception to notice hidden objects).
+  repeatable: true
+  choice: {label: Specific Use, text: true}
   sourcePage: "52"
   prerequisites: A Skill at Novice Rank or higher
   relations:
@@ -50,21 +63,27 @@
 - id: categoric-inclination
   name: Categoric Inclination
   category: Skill
-  summary: Adds +1 to Skill Checks in one chosen category.
+  effect: Choose Body, Mind, or Spirit. You gain a +1 Bonus to all Skill Checks of that Category.
   sourcePage: "52"
   prerequisites: None
 
 - id: skill-enhancement
   name: Skill Enhancement
   category: Skill
-  summary: Adds +2 to each of two chosen Skills.
+  effect: >-
+    Choose two different Skills. You gain a +2 bonus to each of those skills. Skill Enhancement may be taken multiple times,
+    but the bonus may be applied only once to a particular skill.
+  repeatable: true
   sourcePage: "52"
   prerequisites: None
 
 - id: virtuoso
   name: Virtuoso
   category: Skill
-  summary: Treats one Master Skill as Rank 8 for qualifying effects.
+  effect: >-
+    Choose a Skill at Master Rank. Consider that Skill to be effectively “Rank 8” for any Features or effects that depend on
+    Skill Rank. Virtuoso may be taken multiple times, but you must choose a different Skill each time.
+  repeatable: true
   sourcePage: "52"
   prerequisites: A Skill at Master Rank, Level 20
   relations:
@@ -75,7 +94,9 @@
 - id: apricorn-balls
   name: Apricorn Balls
   category: Crafting
-  summary: Crafts Apricorn Poké Balls with the required tool box.
+  effect: >-
+    As an Extended Action, you may craft Apricorns into their corresponding Poké Ball. Use of this Feature requires access
+    to a Poké Ball Tool Box.
   sourcePage: "53"
   prerequisites: Novice Survival or Adept Technology Education
   relations:
@@ -87,7 +108,7 @@
 - id: basic-balls
   name: Basic Balls
   category: Crafting
-  summary: Crafts Basic and Great Balls at listed costs.
+  effect: You may craft Basic Balls for $100 and Great Balls for $175. Requires access to a Poké Ball Tool Box.
   sourcePage: "53"
   prerequisites: Novice Technology Education
   relations:
@@ -97,7 +118,9 @@
 - id: basic-cooking
   name: Basic Cooking
   category: Crafting
-  summary: Prepares basic food items.
+  effect: >-
+    You may create “Candy Bars” or “Baby Food” with cooking ingredients costing $50. You may fluff the food in any
+    reasonable manner you like.
   sourcePage: "53"
   prerequisites: Novice Intuition
   relations:
@@ -107,7 +130,11 @@
 - id: gem-lore
   name: Gem Lore
   category: Crafting
-  summary: Processes Shards into Gems and certain evolution stones.
+  effect: >-
+    As an Extended Action, you may turn a Shard into a Gem of one of its associated Types. Additionally, you can turn 4 Red
+    Shards into a Fire Stone; 4 Blue Shards into a Water Stone; 4 Yellow Shards into a Thunder Stone; 4 Orange Shards into a
+    Shiny Stone; 4 Green Shards into a Leaf Stone; or 4 Violet Shards into a Dusk Stone. You can also destroy any of these
+    six Stones to gain 4 Shards of the corresponding color.
   sourcePage: "53"
   prerequisites: Novice Occult Education
   relations:
@@ -117,7 +144,7 @@
 - id: green-thumb
   name: Green Thumb
   category: Crafting
-  summary: Grows Apricorns and Tier 1 Berries with suitable equipment.
+  effect: You know how to grow Apricorns and Tier 1 Berries using a Portable Grower or Fertilized Soil.
   sourcePage: "53"
   prerequisites: Novice General Education or Novice Survival
   relations:
@@ -127,7 +154,10 @@
 - id: pok-ball-repair
   name: Poké Ball Repair
   category: Crafting
-  summary: Attempts to repair failed Poké Balls with a Technology Check.
+  effect: >-
+    You may attempt to fix any Poké Ball that has failed to capture a Pokémon and broke. Make a Technology Check with a DC
+    of 15. If you succeed, the Poké Ball is fixed and is treated as if it had not broken. If you fail, the ball is
+    permanently broken. Requires access to a Poké Ball Tool Box.
   sourcePage: "53"
   prerequisites: Basic Balls or Apricorn Balls
   relations:
@@ -139,7 +169,7 @@
 - id: repel-crafter
   name: Repel Crafter
   category: Crafting
-  summary: Crafts Repels using a Chemistry Set.
+  effect: Create a Repel for $100 or a Super Repel for $150. Requires access to a Chemistry Set.
   sourcePage: "53"
   prerequisites: Novice Medicine or Technology Edu
   relations:
@@ -150,7 +180,7 @@
   name: Tag Scribe
   category: Crafting
   activation: Special – Extended Action
-  summary: Creates Cleanse Tags.
+  effect: You create a Cleanse Tag. This may be used a number of times each day equal to half your Occult Education Rank.
   sourcePage: "53"
   prerequisites: Novice Occult Education
   relations:
@@ -160,7 +190,9 @@
 - id: beast-master
   name: Beast Master
   category: Pokémon Training
-  summary: Uses Intimidate in place of Command for specified low-Loyalty Pokémon and training limits.
+  effect: >-
+    You may use Intimidate instead of Command to make Pokemon at 0 or 1 Loyalty obey your commands. You may also use
+    Intimidate instead of Command to determine the limits and Bonus Experience from Training.
   sourcePage: "53"
   prerequisites: Novice Intimidate
   relations:
@@ -170,7 +202,10 @@
 - id: breeder
   name: Breeder
   category: Pokémon Training
-  summary: Can facilitate compatible Pokémon breeding with a check.
+  effect: >-
+    If you are able to give two Pokémon that are compatible for breeding at least 4 hours of time alone, you may make a
+    Pokémon Education Check with a DC of 12. If you succeed, the Pokémon are guaranteed to produce an egg if you give them
+    an additional 4 hours.
   sourcePage: "53"
   prerequisites: Novice Pokémon Education
   relations:
@@ -180,7 +215,11 @@
 - id: grace
   name: Grace
   category: Pokémon Training
-  summary: Expands the benefits Pokémon can gain from Poffins.
+  effect: >-
+    Your Pokémon may consume and benefit from 2 more Poffins each. If this Pokémon is traded to a Trainer without the Grace
+    feature, these extra dice from additional Poffins are not lost, but a Trainer without Grace may not benefit from more
+    than 6 Dice gained from Poffins. You may always use any of the Skills that are prerequisites for Grace in the
+    Introduction Stage of a Contest to roll for Contest Stat Dice of any kind.
   sourcePage: "53"
   prerequisites: Novice Charm, Command, Guile, Intimidate, or Intuition
   relations:
@@ -190,7 +229,12 @@
 - id: groomer
   name: Groomer
   category: Pokémon Training
-  summary: Grooms Pokémon and can combine grooming with certain training benefits.
+  effect: >-
+    You know how to effectively groom your Pokémon with access to a Groomer’s Kit. You may groom up to 6 Pokémon in one
+    hour. Grooming Pokémon may count as an hour of Training, and you may apply Experience Training, teach Poke-Edges, and
+    apply any Features that could be applied during Training. If you apply Experience Training from Grooming, use your
+    General Education or Pokémon Education Rank to determine Bonus Experience gained during Training. A Pokémon that has
+    been Groomed also gains a +1d6 Bonus to the Introduction Roll of a Contest for the rest of the day.
   sourcePage: "54"
   prerequisites: Novice Pokémon Education
   relations:
@@ -200,7 +244,9 @@
 - id: paleontologist
   name: Paleontologist
   category: Pokémon Training
-  summary: Identifies fossils and operates reanimation equipment.
+  effect: >-
+    You can identify fossils with a DC 10 Pokémon Education or Survival Check. You know how to operate Reanimation Machines
+    and can use them to revive Fossils. See the “Pokémon Fossils” section (page 216) for more information.
   sourcePage: "54"
   prerequisites: Novice Pokémon Education or Novice Survival
   relations:
@@ -210,7 +256,10 @@
 - id: train-the-reserves
   name: Train the Reserves
   category: Pokémon Training
-  summary: Increases the number of Pokémon eligible for Experience Training.
+  effect: >-
+    You may apply Experience Training to a number of Pokemon equal to twice your Command Rank, instead of equal to your
+    Command Rank.
+  note: Beast Master or Groomer do not change the Skill that this Edge uses.
   sourcePage: "54"
   prerequisites: Novice Command
   relations:
@@ -220,7 +269,7 @@
 - id: trainer-of-champions
   name: Trainer of Champions
   category: Pokémon Training
-  summary: Adds bonus Experience when applying Experience Training.
+  effect: Whenever you apply Experience Training to a Pokemon, they gain an additional +5 Experience.
   sourcePage: "54"
   prerequisites: Expert Command
   relations:
@@ -230,7 +279,8 @@
 - id: athletic-initiative
   name: Athletic Initiative
   category: Combat
-  summary: Learns Agility.
+  effect: You learn the Move Agility.
+  moveList: {1: [Agility]}
   sourcePage: "54"
   prerequisites: Adept Athletics
   relations:
@@ -240,7 +290,10 @@
 - id: bad-mood
   name: Bad Mood
   category: Combat
-  summary: Improves Critical Hit Range while suffering Status Afflictions.
+  effect: >-
+    Your Critical Hit Range is increased by +1 if you are suffering from a Persistent Status Affliction. Your Critical Hit
+    Range is increased by +1 if you are suffering from a Volatile Status Affliction. These stack with each other, giving a
+    total of +2 to Critical Hit Range if you are suffering from both a Persistant and a Volatile Status Affliction.
   sourcePage: "54"
   prerequisites: Expert Intimidate
   relations:
@@ -250,7 +303,8 @@
 - id: confidence-artist
   name: Confidence Artist
   category: Combat
-  summary: Learns Confide.
+  effect: You learn the Move Confide.
+  moveList: {1: [Confide]}
   sourcePage: "54"
   prerequisites: Novice Guile
   relations:
@@ -260,7 +314,10 @@
 - id: demoralize
   name: Demoralize
   category: Combat
-  summary: Critical Hits can leave foes Vulnerable.
+  effect: >-
+    Whenever you land a Critical Hit on a foe, that foe becomes Vulnerable. Status-Class Moves with an Accuracy Roll can
+    “Crit” for the purposes of activating this effect on a natural roll of 19 or higher, and any effects that expand your
+    Critical-Hit Range also expand this range.
   sourcePage: "54"
   prerequisites: Adept Intimidate
   relations:
@@ -270,7 +327,8 @@
 - id: basic-martial-arts
   name: Basic Martial Arts
   category: Combat
-  summary: Learns Rock Smash.
+  effect: You learn the Move Rock Smash.
+  moveList: {1: [Rock Smash]}
   sourcePage: "54"
   prerequisites: Novice Combat
   relations:
@@ -280,7 +338,8 @@
 - id: basic-psionics
   name: Basic Psionics
   category: Combat
-  summary: Learns Confusion.
+  effect: You learn the Move Confusion.
+  moveList: {1: [Confusion]}
   sourcePage: "54"
   prerequisites: Elemental Connection (Psychic)
   relations:
@@ -290,7 +349,8 @@
 - id: charmer
   name: Charmer
   category: Combat
-  summary: Learns Baby-Doll Eyes.
+  effect: You learn the Move Baby-Doll Eyes.
+  moveList: {1: [Baby-Doll Eyes]}
   sourcePage: "54"
   prerequisites: Novice Charm
   relations:
@@ -300,7 +360,7 @@
 - id: dynamism
   name: Dynamism
   category: Combat
-  summary: Adds Guile Rank to Initiative.
+  effect: Your initiative is increased by your Guile Rank.
   sourcePage: "54"
   prerequisites: Novice Guile
   relations:
@@ -310,7 +370,9 @@
 - id: expert-manipulator
   name: Expert Manipulator
   category: Combat
-  summary: Improves Manipulate Maneuvers.
+  effect: >-
+    You gain a +2 Opposed Checks with all Manipulate Maneuvers. The “Once per Scene per Foe” Limitation of each Manipulate
+    Maneuver is expended only upon succesfully affecting a foe with that Manipulate Maneuver.
   sourcePage: "54"
   prerequisites: Adept Guile
   relations:
@@ -320,7 +382,9 @@
 - id: expert-trickster
   name: Expert Trickster
   category: Combat
-  summary: Improves Dirty Trick Maneuvers.
+  effect: >-
+    You gain a +2 Opposed Checks with all Dirty Trick Maneuvers. The “Once per Scene per Foe” Limitation of each Dirty Trick
+    Maneuver is expended only upon successfully affecting a foe with that Dirty Trick Maneuver.
   sourcePage: "55"
   prerequisites: Adept Stealth
   relations:
@@ -330,7 +394,9 @@
 - id: flustering-charisma
   name: Flustering Charisma
   category: Combat
-  summary: Weakens foes’ resistance to Volatile Status after Social Moves.
+  effect: >-
+    When you hit with a Move with the Social keyword, the target takes a -2 penalty to Save Checks against Volatile Status
+    Afflictions for 1 full round.
   sourcePage: "55"
   prerequisites: Adept Charm or Guile
   relations:
@@ -340,7 +406,8 @@
 - id: intimidating-presence
   name: Intimidating Presence
   category: Combat
-  summary: Learns Leer.
+  effect: You learn the Move Leer.
+  moveList: {1: [Leer]}
   sourcePage: "55"
   prerequisites: Novice Intimidate
   relations:
@@ -350,7 +417,7 @@
 - id: kip-up
   name: Kip Up
   category: Combat
-  summary: Can stand from Tripped as a Swift Action.
+  effect: You may stand up from being Tripped as a Swift Action
   sourcePage: "55"
   prerequisites: Expert Acrobatics
   relations:
@@ -360,7 +427,8 @@
 - id: leader
   name: Leader
   category: Combat
-  summary: Learns After You.
+  effect: You learn the Move After You.
+  moveList: {1: [After You]}
   sourcePage: "55"
   prerequisites: Adept Command
   relations:
@@ -370,7 +438,7 @@
 - id: nimble-movement
   name: Nimble Movement
   category: Combat
-  summary: Improves movement when Disengaging.
+  effect: Whenever you Disengage, you Shift 2 meters instead of 1.
   sourcePage: "55"
   prerequisites: Adept Acrobatics or Stealth
   relations:
@@ -380,7 +448,9 @@
 - id: slippery
   name: Slippery
   category: Combat
-  summary: Can use Stealth to defend against certain physical Maneuvers.
+  effect: >-
+    You may use your Stealth Skill when defending in Opposed Grapple, Push, or Trip checks. When Grappling, if you win an
+    Opposed Check when using Stealth, you must choose to end the Grapple (you cannot choose to gain Dominance).
   sourcePage: "55"
   prerequisites: Novice Stealth
   relations:
@@ -390,7 +460,9 @@
 - id: smooth
   name: Smooth
   category: Combat
-  summary: Improves defenses against Social Moves and certain conditions.
+  effect: >-
+    You gain +4 Evasion against Moves with the Social keyword, and gain a +2 Bonus on Save Checks against Rage and
+    Infatuation.
   sourcePage: "55"
   prerequisites: Expert Charm or Expert Focus
   relations:
@@ -400,7 +472,8 @@
 - id: sneak-s-tricks
   name: Sneak’s Tricks
   category: Combat
-  summary: Learns Astonish.
+  effect: You learn the Move Astonish.
+  moveList: {1: [Astonish]}
   sourcePage: "55"
   prerequisites: Adept Stealth
   relations:
@@ -410,7 +483,9 @@
 - id: stamina
   name: Stamina
   category: Combat
-  summary: Gains Temporary Hit Points after specified strenuous events.
+  effect: >-
+    Whenever you Take a Breather or take Massive Damage or a Critical Hit, you gain Temporary Hit Points equal to your
+    Athletics or Combat Rank after the triggering action has resolved.
   sourcePage: "55"
   prerequisites: Expert Athletics or Expert Combat
   relations:
@@ -420,7 +495,8 @@
 - id: survival-drive
   name: Survival Drive
   category: Combat
-  summary: Learns Bulk Up.
+  effect: You learn the Move Bulk Up.
+  moveList: {1: [Bulk Up]}
   sourcePage: "55"
   prerequisites: Adept Survival
   relations:
@@ -430,7 +506,7 @@
 - id: throwing-masteries
   name: Throwing Masteries
   category: Combat
-  summary: Increases Throwing Range.
+  effect: Increase the Throwing Range of your Poké Balls, Ranged Weapons, and other small items by +2.
   sourcePage: "55"
   capabilityBonuses: {throwing: 2}
   prerequisites: Adept Acrobatics
@@ -441,7 +517,10 @@
 - id: weapon-of-choice
   name: Weapon of Choice
   category: Combat
-  summary: Improves ability to retain a chosen weapon.
+  effect: >-
+    Choose a specific weapon type. You gain a +2 Bonus on Opposed Rolls to prevent being disarmed while wielding weapons of
+    your chosen type. If you would be disarmed anyway, you may pay 1 AP to prevent yourself from being Disarmed.
+  choice: {label: Weapon Type, text: true}
   sourcePage: "55"
   prerequisites: A Feature with the [Weapon] tag
   relations:
@@ -451,7 +530,8 @@
 - id: work-up
   name: Work Up
   category: Combat
-  summary: Learns Work Up.
+  effect: You learn the Move Work Up.
+  moveList: {1: [Work Up]}
   sourcePage: "55"
   prerequisites: Adept Focus
   relations:
@@ -461,7 +541,7 @@
 - id: acrobat
   name: Acrobat
   category: Other
-  summary: Improves Jump and Long Jump Capabilities.
+  effect: Increase your Jump and Long Jump Capabilities by +1 each.
   sourcePage: "56"
   capabilityBonuses: {highJump: 1, longJump: 1}
   prerequisites: Novice Acrobatics
@@ -472,7 +552,7 @@
 - id: art-of-stealth
   name: Art of Stealth
   category: Other
-  summary: Grants the Stealth Capability.
+  effect: You gain the Stealth Capability.
   sourcePage: "56"
   prerequisites: Expert Stealth
   relations:
@@ -482,14 +562,19 @@
 - id: elemental-connection
   name: Elemental Connection
   category: Other
-  summary: Choose a Type and gain bonuses to selected social Skill Checks targeting it.
+  effect: >-
+    Choose an Elemental Type. You gain a +2 bonus to Charm, Command, Guile, Intimidate, and Intuition Checks targeting
+    Pokémon of that Type. You may not take Elemental Connection if you have the Mystic Senses Edge, and you may not take
+    Mystic Senses if you have Elemental Connection.
   sourcePage: "56"
   prerequisites: None
 
 - id: instinctive-aptitude
   name: Instinctive Aptitude
   category: Other
-  summary: Improves the AP bonus on the Trainer’s qualifying rolls.
+  effect: >-
+    Whenever you spend AP to raise your roll on an Accuracy Roll or Skill Check, you get a +2 bonus instead of +1. This
+    cannot be used on Rolls made by your Pokémon.
   sourcePage: "56"
   prerequisites: Adept Intuition
   relations:
@@ -499,7 +584,9 @@
 - id: instruction
   name: Instruction
   category: Other
-  summary: Improves assistance with Education Skill Checks.
+  effect: >-
+    Whenever you aid an ally in an Assisted Skill Check using an Education Skill you have at Novice Rank or higher, add your
+    full Rank value as a bonus to their roll instead of half.
   sourcePage: "56"
   prerequisites: Novice General Education
   relations:
@@ -509,7 +596,7 @@
 - id: iron-mind
   name: Iron Mind
   category: Other
-  summary: Provides protection/awareness against telepathic intrusion.
+  effect: You become aware of all attempts to read your mind with Telepathy, whether the attempt is successful or not.
   sourcePage: "56"
   prerequisites: Novice Focus
   relations:
@@ -519,7 +606,7 @@
 - id: medic-training
   name: Medic Training
   category: Other
-  summary: Enables medical treatment and unlocks related options.
+  effect: When you use Restorative Items on others, they do not forfeit their next turn.
   sourcePage: "56"
   prerequisites: Novice Medicine Education
   relations:
@@ -529,7 +616,9 @@
 - id: mystic-senses
   name: Mystic Senses
   category: Other
-  summary: Uses Intuition to improve disposition of Wild Pokémon; mutually exclusive with Elemental Connection.
+  effect: >-
+    You may use Intuition instead of Charm to improve the disposition of Wild Pokémon. You may not take Mystic Senses if you
+    have the Elemental Connection Edge, and you may not take Elemental Connection if you have Mystic Senses.
   sourcePage: "56"
   prerequisites: Novice Intuition
   relations:
@@ -539,7 +628,9 @@
 - id: pok-psychologist
   name: PokéPsychologist
   category: Other
-  summary: Uses Pokémon Education for certain Pokémon interaction checks.
+  effect: >-
+    You may use your Pokémon Education Skill instead of Charm, Guile, Intimidate, or Intuition when making general Skill
+    checks to interact with Pokémon or to raise or lower disposition.
   sourcePage: "56"
   prerequisites: Novice Pokémon Education
   relations:
@@ -549,7 +640,7 @@
 - id: power-boost
   name: Power Boost
   category: Other
-  summary: Increases Power Capability.
+  effect: Increase your Power Capability by +2
   sourcePage: "56"
   capabilityBonuses: {power: 2}
   prerequisites: Expert Athletics
@@ -560,7 +651,9 @@
 - id: scholar
   name: Scholar
   category: Other
-  summary: Adds a bonus to selected Education and Survival checks.
+  effect: >-
+    You gain a +1 Bonus to Skill Checks with General Education, Medicine Education, Occult Education, Pokémon Education,
+    Technology Education, and Survival.
   sourcePage: "56"
   skillCheckBonuses:
     General Education: 1
@@ -577,7 +670,9 @@
 - id: swimmer
   name: Swimmer
   category: Other
-  summary: Improves Swim Speed and underwater endurance.
+  effect: >-
+    You gain a +2 bonus to your Swim Speed. You may spend X minutes underwater before you begin to suffocate, where X is the
+    higher of your Athletics or Survival Ranks.
   sourcePage: "56"
   capabilityBonuses: {swim: 2}
   prerequisites: Novice Athletics or Survival
@@ -588,7 +683,10 @@
 - id: traveler
   name: Traveler
   category: Other
-  summary: Uses Survival in place of selected movement-related Skills for certain capabilities.
+  effect: >-
+    You may use Survival instead of Athletics and Acrobatics to determine your Power Capability, High Jump, and Long Jump
+    values. Determine your Overland Movement by substituting your Survival Rank for the lower of your Athletics or
+    Acrobatics Rank.
   sourcePage: "56"
   capabilitySkillSubstitute: Survival
   prerequisites: Novice Survival
@@ -599,7 +697,9 @@
 - id: mounted-prowess
   name: Mounted Prowess
   category: Other
-  summary: Improves mounting and remaining mounted on a Pokémon.
+  effect: >-
+    You automatically succeed at Acrobatics and Athletics Checks made to mount a Pokémon, and you gain a +3 Bonus to all
+    Acrobatics and Athletics Checks made to remain Mounted.
   sourcePage: "56"
   prerequisites: Novice Acrobatics or Athletics
   relations:
@@ -609,7 +709,9 @@
 - id: wallrunner
   name: Wallrunner
   category: Other
-  summary: Allows running along vertical surfaces for a limited distance.
+  effect: >-
+    You may run on vertical surfaces both vertically and horizontally for up to your Acrobatics Rank in meters before
+    jumping off.
   sourcePage: "56"
   prerequisites: Expert Acrobatics
   relations:

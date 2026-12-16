@@ -44,9 +44,10 @@
       const own=choice==='specialization',wanted=own?context.specialization?.options[0]?.name:choice,label=context.edgeName(edge)+(choice?` (${wanted||`Chosen ${context.specialization?.label}`})`:'');
       if(!context.hasEdge(edge))return unmet(label);
       if(!choice)return met();
-      const selected=context.edgeChoice(edge);
-      if(!wanted||!selected)return review(label);
-      return selected.toLowerCase()===wanted.toLowerCase()?met():unmet(label);
+      // An Edge such as Skill Stunt can be owned several times. Another wording of a free text may mean the same.
+      const selected=context.edgeChoices(edge);
+      if(wanted&&selected.some(name=>name.toLowerCase()===wanted.toLowerCase()))return met();
+      return !wanted||!selected.length||context.edgeChoiceIsText(edge)?review(label):unmet(label);
     },
     skill:(condition,context)=>{
       const names=condition.skill==='any'?context.skillNames:[].concat(condition.skill);
@@ -74,7 +75,7 @@
     },
     // A Class linked to the Type chosen with an Edge (GoT p. 47).
     typeLinkedClass:({typeLinkedClass:edge},context)=>{
-      const {types,open}=context.linkedTypes(),wanted=context.edgeChoice(edge),label=`Class linked to ${wanted||`the Type of ${context.edgeName(edge)}`}`;
+      const {types,open}=context.linkedTypes(),[wanted]=context.edgeChoices(edge),label=`Class linked to ${wanted||`the Type of ${context.edgeName(edge)}`}`;
       if(wanted&&types.includes(wanted))return met();
       return open||(types.length&&!wanted&&context.hasEdge(edge))?review(label):unmet(label);
     },

@@ -136,3 +136,9 @@ test('linked Types and options reserved to a Class choice are checked', t => {
   assert.match(errorAfter(t, '01-core/classes/warper.yaml', text => text.replace('linkedType: Psychic', 'linkedType: Mind')), /unknown linkedType "Mind"/);
   assert.match(errorAfter(t, '01-core/classes/warper.yaml', text => text.replace('linkedType: Psychic', 'linkedType: chosen')), /unknown linkedType "chosen"/);
 });
+
+test('a free text choice has no options', t => {
+  const edges = '01-core/edges.yaml', message = /a text choice only has/;
+  assert.match(errorAfter(t, edges, text => text.replace('{label: Weapon Type, text: true}', '{label: Weapon Type, text: true, options: [{name: A}, {name: B}]}')), message);
+  assert.match(errorAfter(t, edges, text => text.replace('{label: Weapon Type, text: true}', '{label: Weapon Type, text: false}')), message);
+});
