@@ -4,11 +4,24 @@ id: ninja
 name: Ninja
 group: Supernatural
 tags: [Class, +Speed]
-description: Stealth, hazards, illusions and poisoned tools.
+roles: [Trainer Combat, Crafting]
+description: A stealthy fighter with many tricks up its sleeve, such as Hazards, Illusions, and Poisoned Weapons.
+introduction: >-
+  Practitioners of the ancient art of ninjutsu, Ninjas are deadly and feared warriors that excel at using eadly poisons and
+  clever subterfuge. Being a Ninja means first and foremost having a versatile set of options at hand, and thus Ninjas
+  require a broad skillset – they must not only be practiced fighters but also masters of stealth.
+
+  A skilled Ninja goes into battle with tools prepared that can be handed off to allies to produce hazards for their
+  opponents or countermeasures to the toxins they study. A Ninja’s deceptive arsenal also includes poisoned weapons and
+  illusionary clones.
+
+  As might be expected, Ninjas tend toward using Poison Type Pokémon or those of a stealthy and subtle disposition, but this
+  is not always the case. Sometimes a larger, flashy Pokémon can be the perfect distraction for a Ninja trying to sneak by
+  and deliver a decisive blow elsewhere.
 skills: [Combat, Stealth]
 skillsLabel: Combat, Stealth
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "184"
 prerequisites: Novice Stealth, Novice Combat
 relations:
@@ -20,14 +33,15 @@ features:
     name: Ninja
     tags: [Class, +Speed]
     activation: Static
-    summary: You learn the Moves Double Team and Poison Powder.
+    effect: You learn the Moves Double Team and Poison Powder.
+    moveList: {1: [Double Team, Poison Powder]}
     sourcePage: "184"
 
   - id: ninja-ninja-s-arsenal
     name: Ninja’s Arsenal
     tags: []
     activation: At-Will – Extended Action
-    summary: You may craft an Antidote, Smoke Ball, Caltrops, or Toxic Caltrops for $100.
+    effect: You may craft an Antidote, Smoke Ball, Caltrops, or Toxic Caltrops for $100.
     sourcePage: "184"
     prerequisites: Ninja
     relations:
@@ -36,10 +50,10 @@ features:
 
   - id: ninja-poison-weapons
     name: Poison Weapons
-    tags: [Weapon, +Speed]
+    tags: [+Speed, Weapon]
     activation: 1 AP – Free Action
-    summary: When you make a Weapon Attack, the attack or Move Poisons its targets on 16+; you may choose to have
-      it deal Poison-Type Damage instead.
+    trigger: You make a Weapon Attack.
+    effect: The attack or Move Poisons its targets on 16+, and you may have it deal Poison-Type Damage if you wish.
     sourcePage: "184"
     prerequisites: Ninja, Adept Stealth
     relations:
@@ -51,10 +65,13 @@ features:
     name: Genjutsu
     tags: [+Speed]
     activation: At-Will – Standard Action
-    summary: Create an illusion around yourself to conceal yourself in darkness or appear as a mundane object. It
-      can fool Aura Sight, requires complete concentration, and breaks if you take any action. A creature that
-      directly interacts with it may identify it with an Occult Education or Intuition Check (DC 10 + your
-      Stealth Rank).
+    effect: >-
+      You form an Illusion around yourself. This Illusion may be used to hide yourself in a shroud of darkness if in
+      darkness, or to make yourself look like a mundane object (such as a crate, potted plant, or similar). The Illusion can
+      even fool Aura, concealing you from Aura Sight for its duration. However, the Illusion requires complete
+      concentration, and is broken if you take any actions at all. Anyone that interacts with the Illusion directly may make
+      an Occult Education or Intuition Check with a DC equal to 10 plus your Stealth Rank; if they succeed, the Illusion is
+      broken.
     sourcePage: "184"
     prerequisites: Ninja, Adept Stealth
     relations:
@@ -66,9 +83,11 @@ features:
     name: Utility Drop
     tags: [+Speed]
     activation: At-Will – Swift Action
-    summary: When you Shift, you may use a Smoke Ball, Caltrops, or Toxic Caltrops as a Free Action, leaving one
-      square of the corresponding Smokescreen, Spikes, or Toxic Spikes on each square you leave. You may place
-      up to 8 meters in total.
+    trigger: You Shift
+    effect: >-
+      You may use a Smoke Ball, Caltrops, or Toxic Caltrops as a Free action during your Shift. Instead of the Move’s usual
+      area of effect, you leave one square of Smokescreen, Spikes, or Toxic Spikes on each square you leave as you Shift.
+      Once you place 8 meters of Smoke, Spikes, or Toxic Spikes you may not place any more.
     sourcePage: "184"
     prerequisites: Ninja’s Arsenal, Expert Stealth
     relations:
@@ -80,7 +99,7 @@ features:
     name: Weightless Step
     tags: [+Speed]
     activation: Static
-    summary: You gain the Infiltrator Ability.
+    effect: You gain the Infiltrator Ability.
     sourcePage: "184"
     prerequisites: Ninja, Expert Stealth
     relations:
@@ -92,7 +111,8 @@ features:
     name: Kinjutsu
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Substitute and Toxic.
+    effect: You learn the Moves Substitute and Toxic.
+    moveList: {1: [Substitute, Toxic]}
     sourcePage: "184"
     prerequisites: Poison Weapons, Master Stealth
     relations:

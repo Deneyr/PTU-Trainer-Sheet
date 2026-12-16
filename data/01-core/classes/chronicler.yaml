@@ -164,4 +164,9 @@ grantedFeatures:
       You may place Records of Locations in your Travel Archive. When you gain Travel Archive, choose Keen Eye or
       Perception. While you are in a Location in your Travel Archive, you have the Chosen Ability and gain a +2 bonus to
       Perception Checks to notice the environment.
+    choice:
+      label: Ability
+      options:
+        - name: Keen Eye
+        - name: Perception
     sourcePage: "134"

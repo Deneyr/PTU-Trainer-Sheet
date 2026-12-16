@@ -4,13 +4,32 @@ id: hunter
 name: Hunter
 group: Fighter
 tags: [Class, +Speed]
-description: Cooperative pursuit and attacks alongside Pokémon.
+roles: [Trainer Combat, Active Pokémon Support, Passive Pokémon Support]
+description: >-
+  A unique fighter who works best when cooperating with their Pokémon to corner foes and assault them with Attacks of
+  Opportunity.
+introduction: >-
+  The Hunter works in concert with their Pokémon to bring even the most nimble and impressive of opponents to their knees.
+  To them, their foes are like prey, and they are experts at using teamwork and pack hunting techniques to ensure that no
+  one can escape them. Hunters do not excel at directly attacking their enemies and dealing a lot of damage. Instead, much
+  like Capture Specialists, they make use of a variety of tools, such as Weighted Nets and Glue Cannons, in order to further
+  limit their enemies’ mobility.
+
+  While Hunters certainly can function very well on their own with just their Pokémon at their side, they excel in larger
+  parties too where their allies’ Pokémon can help them surround and trap their foes. Therefore, Hunters who prefer to
+  emphasize the Pokémon Support aspects of the Class would do well to pick up Classes such as Commander. Hunters who prefer
+  to mix their debilitating tactics with direct assaults might choose the Roughneck, Athlete, or Martial Artist Class.
 skills: [Stealth, Survival]
 skillsLabel: Stealth, Survival
 prerequisiteNotes: The Core manual prints “Survial”; this appears to be a typographical error for “Survival”.
   The printed wording is preserved here.
+choice:
+  label: Ability
+  options:
+    - name: Teamwork
+    - name: Pack Hunt
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "152"
 classFeaturePage: "159"
 prerequisites: Novice Survial, Novice Stealth
 relations:
@@ -22,7 +41,7 @@ features:
     name: Hunter
     tags: [Class, +Speed]
     activation: Static
-    summary: Choose Teamwork or Pack Hunt; you and your Pokémon coordinate to restrict and pursue targets.
+    effect: Choose Teamwork or Pack Hunt. You gain the Chosen Ability.
     sourcePage: "159"
 
   - id: hunter-pack-tactics
@@ -30,8 +49,9 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
-    summary: Teach one Pokémon with at least 2 Tutor Points either Pack Hunt or Teamwork, spending 2 of its Tutor
-      Points; each Pokémon can be targeted only once.
+    effect: >-
+      The target loses 2 Tutor Points, and gains the Pack Hunt or Teamwork Ability. You may target a Pokémon with Pack
+      Tactics only once.
     sourcePage: "159"
     prerequisites: Hunter
     relations:
@@ -42,8 +62,9 @@ features:
     name: Finisher
     tags: [+Speed]
     activation: Static
-    summary: You and your Pokémon gain +5 to Damage Rolls against targets that are Fainted, Flinched, Sleeping,
-      Stuck, Slowed, Trapped, or Tripped.
+    effect: >-
+      You and your Pokémon gain a +5 bonus to Damage Rolls against Fainted, Flinched, Sleeping, Stuck, Slowed, Trapped, or
+      Tripped targets.
     sourcePage: "159"
     prerequisites: Hunter, Adept Stealth, Adept Survival
     relations:
@@ -56,9 +77,14 @@ features:
     name: Surprise!
     tags: [+Speed]
     activation: X AP – Swift Action
-    summary: Against a foe that does not anticipate the attack, or is adjacent to your Pokémon with Pack Hunt or
-      Teamwork, roll twice for the triggering attack and use the better result; if both hit, the target is
-      Flinched. Once per Scene per target.
+    trigger: >-
+      You make an attack against a foe that does not anticipate an attack or is adjacent to your Pokémon with Pack Hunt or
+      Teamwork
+    effect: >-
+      Make two attack rolls for the triggering action, and use the better result to finalize the attack. If both attacks
+      would hit, the target is Flinched. Surprise! may be used only once per Scene per target. If the triggering attack was
+      a Poké Ball, Hand Net, Weighted Net, Glue Cannon, or Struggle Attack, Surprise! costs 1 AP to activate; otherwise, it
+      costs 2 AP.
     sourcePage: "159"
     prerequisites: Hunter, Adept Stealth or Survival
     relations:
@@ -70,8 +96,10 @@ features:
     name: Hunter’s Reflexes
     tags: [+Speed]
     activation: Static
-    summary: You and your Pokémon may make up to three Attacks of Opportunity each round; your attacks count as
-      adjacent and Melee for specified Pack Hunt and Teamwork interactions.
+    effect: >-
+      You and your Pokémon may make up to three Attacks of Opportunity each round, instead of only one. Additionally, your
+      attacks always consider you to be adjacent to your target for the purposes of benefiting from your Pokémon’s Teamwork
+      Ability, and count as Melee attacks for the purposes of triggering their Pack Hunt Ability.
     sourcePage: "159"
     prerequisites: Hunter, Adept Stealth or Survival
     relations:
@@ -83,8 +111,9 @@ features:
     name: Don’t Look Away
     tags: [+Speed]
     activation: 1 AP – Free Action
-    summary: When you or a Pokémon with Pack Hunt or Teamwork hits with an Attack of Opportunity, the target loses
-      a Tick of Hit Points and is Slowed for 1 round; once per round.
+    trigger: You or your Pokémon with Pack Hunt or Teamwork hits with an Attack of Opportunity
+    effect: >-
+      The hit foe loses a Tick of Hit Points, and is Slowed for 1 round. Don’t Look Away may be triggered once per round.
     sourcePage: "159"
     prerequisites: Pack Tactics, Adept Stealth, Adept Survival
     relations:
@@ -97,8 +126,11 @@ features:
     name: Pack Master
     tags: [+Speed]
     activation: Static
-    summary: Improves Teamwork; successful Pack Hunt hits grant you and your Pokémon +2 Accuracy and +5 Damage
-      against that foe until the end of the next turn.
+    effect: >-
+      For you and your Pokémon with Teamwork, Teamwork’s effect now reads “While you are adjacent to an opponent, allies
+      targeting that opponent receive a +2 bonus to Accuracy Checks”. Whenever you or your Pokémon successfully hit a foe
+      with Pack Hunt, they gain a +2 Bonus to Accuracy Rolls and a +5 Bonus to Damage Rolls against that foe until the end
+      of their next turn.
     sourcePage: "159"
     prerequisites: Pack Tactics, Expert Stealth, Expert Survival
     relations:

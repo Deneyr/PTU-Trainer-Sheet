@@ -4,11 +4,27 @@ id: hex-maniac
 name: Hex Maniac
 group: Supernatural
 tags: [Class, +HP]
-description: Curses and debilitating supernatural effects.
+roles: [Trainer Combat]
+description: Hex Maniacs fight their foes using curses and hexes that debilitate and disable them.
+introduction: >-
+  Hex Maniacs are masters of occult practices associated with Ghost-Type Pokémon, and they are capable of replicating many
+  of the debilitating Moves that those Pokémon use to cripple their foes. While many people would assume that those learning
+  these dark arts are in it for power or petty vengeance, that doesn’t have to be the case. The caretakers of Pokémon tombs
+  often turn their expertise in the occult into the Hex Maniac’s combat techniques as a matter of practicality. Malicious
+  Ghost-Type Pokémon, grave robbers, and those seeking to pilfer powerful artifacts from the sacred sites that are often
+  found near where Ghost-Types gather are all good reasons to learn hexes and curses for self-defense.
+
+  Most other Trainer Combat Classes can make good use of a Hex Maniac’s arsenal, even if they aren’t invested enough in
+  Special Attack to make Hex effective.
 skills: [Occult Education]
 skillsLabel: Occult Education
+choice:
+  label: Ability
+  options:
+    - name: Cursed Body
+    - name: Omen
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "182"
 prerequisites: Novice Occult Education
 relations:
@@ -19,15 +35,26 @@ features:
     name: Hex Maniac
     tags: [Class, +HP]
     activation: Static
-    summary: Choose Cursed Body or Omen. You gain the chosen Ability.
+    effect: Choose Cursed Body or Omen. You gain the Chosen Ability.
     sourcePage: "182"
 
   - id: hex-maniac-hex-maniac-studies
     name: Hex Maniac Studies
     tags: [+HP, Ranked 3]
     activation: Static
-    summary: At each Rank, learn two Hex Maniac Moves of that Rank or lower. Ranks 1 and 2 require Hex Maniac;
-      Rank 3 also requires Expert Occult Education. The available Move list is rank-gated in the source.
+    effect: >-
+      Learn two Hex Maniac Moves. You may choose any Move marked with the Hex Maniac Studies Rank you are taking or lower.
+    note: When using Curse, you must use Curse as if you were a Ghost-Type Pokémon.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - {name: Confuse Ray, rank: 1}
+        - {name: Curse, rank: 1}
+        - {name: Hypnosis, rank: 1}
+        - {name: Spite, rank: 1}
+        - {name: Will-O-Wisp, rank: 1}
+        - {name: Hex, rank: 3}
     sourcePage: "182"
     prerequisites: "Rank 1: Hex Maniac; Rank 2: Hex Maniac; Rank 3: Hex Maniac, Expert Occult Education"
     relations:
@@ -45,8 +72,9 @@ features:
     tags: [+HP]
     activation: Scene x2 – Free Action
     trigger: A foe within 5 meters misses all targets with an attack
-    summary: When a foe within 5 meters misses all targets with an attack, use a Status-Class Move gained from Hex
-      Maniac Studies against that foe as a Free Action, Frequency permitting.
+    effect: >-
+      Use a Status-Class Move gained from Hex Maniac Studies targeting the triggering foe as a Free Action,
+      Frequency-permitting.
     sourcePage: "182"
     prerequisites: Hex Maniac Studies Rank 1, Expert Occult Education
     relations:
@@ -59,8 +87,7 @@ features:
     tags: [+HP]
     activation: 2 AP – Swift Action
     trigger: You use a Status-Class Move gained from Hex Maniac Studies
-    summary: When you use a Status-Class Move gained from Hex Maniac Studies, choose an additional target for that
-      Move.
+    effect: Choose an additional target for the Move.
     sourcePage: "182"
     prerequisites: Hex Maniac Studies Rank 1
     relations:
@@ -72,9 +99,10 @@ features:
     tags: [+HP]
     activation: 1 AP – Swift Action
     trigger: You hit a foe with Hex
-    summary: When you hit a foe with Hex, regain one use of a Hex Maniac Studies Move that can inflict a Status
-      Affliction the target has. If Hex activated its conditional damage boost, its Frequency is not expended.
-      Once per target per Scene.
+    effect: >-
+      Regain one use of a Move gained from Hex Maniac Studies that can inflict a Status Affliction that the triggering
+      target has. If you activated the conditional damage boost for Hex, its Frequency is not expended. You may only
+      activate Grand Hex once per target per Scene.
     sourcePage: "182"
     prerequisites: Hex Maniac Studies Rank 3, Master Occult Education
     relations:

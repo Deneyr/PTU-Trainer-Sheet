@@ -4,32 +4,69 @@ id: musician
 name: Musician
 group: Fighter
 tags: [Class, +Special Attack]
-description: Sound-based attacks and flexible support.
+roles: [Trainer Combat, Active Pokémon Support]
+description: >-
+  A versatile supporter and Special Attacker that can swap between debuffing foes, buffing allies, and attacking with
+  sound-based Moves on a whim.
+introduction: >-
+  Music and art are simply a part of life. It’s something Pokémon and humans alike find joy in, and many have devoted their
+  lives and talents to it. As such the gift of music is found almost everywhere in the world – in busy city streets, in a
+  packed arena, at a campfire in the wilderness. Even in places no humans dwell, Pokémon themselves may sing.
+
+  With time and practice, many have found ways to use their art to help their allies and cripple their foes. Sounds can be
+  distracting or painful, or can help lift one’s spirits and get the blood flowing. As such it’s not uncommon to see
+  practiced singers and instrumentalists in both the arenas and the wilds.
+
+  The Musician class has an array of sound-based Moves at its disposal, making it quite flexible. It can weaken foes,
+  empower allies, and has a few powerful damaging attacks in its arsenal as well. Its relatively low entry requirements make
+  it easily accessible to most character concepts, allowing you to really make it what you want. A guitar wielding rocker, a
+  pop starlet, or the world’s most awesome sax player? Whatever way you take it, your adventuring companions will appreciate
+  what you bring to the table.
 skills: [Charm, Focus]
 skillsLabel: Charm, Focus
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "152"
 classFeaturePage: "164"
 prerequisites: Novice Charm, Novice Focus
 relations:
   requires:
     - {skill: Charm, rank: Novice}
     - {skill: Focus, rank: Novice}
+  grants:
+    - feature: song-of-courage-musician
+    - feature: song-of-might-musician
+    - feature: song-of-life-musician
 features:
   - id: musician-musician
     name: Musician
     tags: [Class, +Special Attack]
     activation: Static
-    summary: You may use Musician Songs. Songs always affect their user and can be triggered alongside a Sonic
-      Move, alongside a Dance Move, as a Standard Action for one Song, or as a Full Action for two Songs; the
-      triggering method determines the action cost and area of effect.
+    effect: You may use Musician Songs.
+    details:
+      - title: Songs
+        text: >-
+          Musician Songs can be triggered one of four ways. Regardless of the Area of Effect, Songs always affect the user.
+
+          » When using a Move with the Sonic keyword, Songs may be triggered as a Swift Action, and the Song’s Area of
+          Effect is the same as the triggering Move’s.
+
+          » When using a Dance Move, Songs may be triggered as a Shift Action with an Area of Effect of Burst 2.
+
+          » As a Standard Action, you may trigger one Song, with an Area of Effect of Burst 4.
+
+          » As a Full Action, you may trigger two Songs, each with an Area of Effect of Burst 4.
     sourcePage: "164"
 
   - id: musician-musical-ability
     name: Musical Ability
     tags: [+Special Attack]
     activation: Static
-    summary: Choose Drown Out or Soundproof; you gain the chosen Ability.
+    effect: Choose Drown Out or Soundproof. You gain the chosen Ability.
+    choice:
+      label: Ability
+      options:
+        - name: Drown Out
+        - name: Soundproof
     sourcePage: "164"
     prerequisites: Musician
     relations:
@@ -40,7 +77,8 @@ features:
     name: Mt. Moon Blues
     tags: [+Special Attack]
     activation: Static
-    summary: You learn the Moves Sing and Supersonic.
+    effect: You learn the Moves Sing and Supersonic
+    moveList: {1: [Sing, Supersonic]}
     sourcePage: "164"
     prerequisites: Musician
     relations:
@@ -51,7 +89,8 @@ features:
     name: Cacophony
     tags: [+Special Attack]
     activation: Static
-    summary: You learn the Moves Screech and Metal Sound.
+    effect: You learn the Moves Screech and Metal Sound.
+    moveList: {1: [Screech, Metal Sound]}
     sourcePage: "164"
     prerequisites: Mt. Moon Blues, Adept Charm or Focus
     relations:
@@ -63,7 +102,8 @@ features:
     name: Noise Complaint
     tags: [+Special Attack]
     activation: Static
-    summary: You learn the Moves Uproar and Hyper Voice.
+    effect: You learn the Moves Uproar and Hyper Voice.
+    moveList: {1: [Uproar, Hyper Voice]}
     sourcePage: "164"
     prerequisites: Cacophony, Expert Charm or Focus
     relations:
@@ -75,8 +115,9 @@ features:
     name: Voice Lessons
     tags: [+Special Attack]
     activation: Static
-    summary: You and your Pokémon’s Sonic Moves gain the Friendly keyword (except Perish Song); your Pokémon also
-      gain +1d6 when using Sonic Moves in a Contest.
+    effect: >-
+      You and your Pokémon’s Moves with the Sonic keyword gain the Friendly keyword. Voice Lessons may not affect the Move
+      Perish Song. Additionally, whenever your Pokémon use a Move with the Sonic Keyword in a Contest, they may roll +1d6.
     sourcePage: "164"
     prerequisites: Noise Complaint
     relations:
@@ -87,11 +128,39 @@ features:
     name: Power Chord
     tags: []
     activation: Scene x2 – Free Action
-    summary: When you play a Song, make a Charm or Focus Check and add your Special Attack; foes in the Song’s
-      area take Special Normal-Type Damage equal to the result.
+    trigger: You play a Song
+    effect: >-
+      Make a Charm or Focus Check, and add your Special Attack. Foes in the area of effect take Special Normal-Type Damage
+      equal to the result.
     sourcePage: "164"
     prerequisites: Noise Complaint, Master Charm or Focus
     relations:
       requires:
         - feature: musician-noise-complaint
         - {skill: [Charm, Focus], rank: Master}
+
+grantedFeatures:
+  - id: song-of-courage-musician
+    name: Song of Courage
+    tags: []
+    activation: 1 AP – Special
+    trigger: Song
+    effect: >-
+      All Allies in the Area of Effect gain a +2 Bonus to Skill Checks and Save Checks until the end of your next turn.
+    sourcePage: "164"
+
+  - id: song-of-might-musician
+    name: Song of Might
+    tags: []
+    activation: 1 AP – Special
+    trigger: Song
+    effect: All Allies in the Area of Effect gain a +5 Bonus to Damage Rolls until the end of your next turn.
+    sourcePage: "164"
+
+  - id: song-of-life-musician
+    name: Song of Life
+    tags: []
+    activation: 1 AP – Special
+    trigger: Song
+    effect: All Allies in the Area of Effect gain 5 Damage Reduction until the end of your next turn.
+    sourcePage: "164"

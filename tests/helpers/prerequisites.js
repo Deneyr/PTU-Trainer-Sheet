@@ -19,10 +19,10 @@ function slice(from, to) {
   return app.slice(start, end);
 }
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
-const source = `${line('acquiredIndex')}\n${line('isOrphan')}\n${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'compactClassTreeGraph')}
+const source = `${line('acquiredIndex')}\n${line('isOrphan')}\n${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('choiceControl', 'milestoneStatControl')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'compactClassTreeGraph')}
 ${slice('normalizeSpecializations', 'normalizeClassChoices')}
 ({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount, pickSources, pickChoices, pickIssues, setPick, prunePicks, normalizeGrantedPicks, acquisitionContext,
-   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, featuresOfClass })`;
+   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, choiceIssue, choiceControl, featuresOfClass })`;
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
@@ -36,7 +36,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
   };
   if (legacy) state.classSpecializations = legacy;
   const api = vm.runInNewContext(source, {
-    confirm,
+    confirm, esc: String,
     window, state, SKILLS: SKILLS.map(name => [name]),
     rank: name => RANKS.indexOf(skills[name] || 'Untrained') + 1,
     RANK_SKILL_EDGES: ['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'],

@@ -4,11 +4,26 @@ id: telekinetic
 name: Telekinetic
 group: Supernatural
 tags: [Class, +Special Attack]
-description: Psychic manipulation of objects and combat space.
+roles: [Trainer Combat, Travel and Investigation]
+description: >-
+  Telekinetics are Psychics who can move objects from afar, letting them wield weapons from across the battlefield, or toss
+  foes up in the fair to flail helplessly.
+introduction: >-
+  Masters of one of the most classic supernatural powers, telekinesis, these skilled psionics can manipulate and move
+  objects with nothing more than a simple thought. As their powers grow, they become able to lift themselves off the ground
+  or even incapacitate a foe by levitating them.
+
+  With a more honed technique, Telekinetics can wield their weapons at a great distance and even summon up pure kinetic
+  energy to send their foes flying. Those who find themselves fighting a Telekinetic are often stymied by their defensive
+  capabilities, as psionic barriers rise up to block their path and subtle distortions in the air divert their attacks.
+
+  Teamed up with Psychic Type Pokémon, Telekinetics can easily keep enemies at bay with a continual application of
+  telekinetic pushing or barriers, but their powers are just as well suited toward augmenting the fighting ability of any
+  other type of Pokémon.
 skills: [Focus]
 skillsLabel: Focus
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "191"
 prerequisites: Elemental Connection (Psychic), Iron Mind
 relations:
@@ -20,14 +35,15 @@ features:
     name: Telekinetic
     tags: [Class, +Special Attack]
     activation: Static
-    summary: You gain the Telekinetic Capability.
+    effect: You gain the Telekinetic Capability.
     sourcePage: "191"
 
   - id: telekinetic-pk-alpha
     name: PK Alpha
     tags: [+Special Attack]
     activation: Static
-    summary: You learn the Moves Kinesis and Barrier.
+    effect: You learn the Moves Kinesis and Barrier.
+    moveList: {1: [Kinesis, Barrier]}
     sourcePage: "191"
     prerequisites: Telekinetic
     relations:
@@ -38,7 +54,8 @@ features:
     name: PK Omega
     tags: [+Special Attack]
     activation: Static
-    summary: You learn the Moves Telekinesis and Psychic.
+    effect: You learn the Moves Telekinesis and Psychic.
+    moveList: {1: [Telekinesis, Psychic]}
     sourcePage: "191"
     prerequisites: PK Alpha, Expert Focus
     relations:
@@ -50,7 +67,12 @@ features:
     name: Power of the Mind
     tags: [+Special Attack]
     activation: Static
-    summary: Choose Interference or Levitate. You gain the chosen Ability.
+    effect: Choose Interference or Levitate. You gain the chosen Ability.
+    choice:
+      label: Ability
+      options:
+        - name: Interference
+        - name: Levitate
     sourcePage: "191"
     prerequisites: Telekinetic
     relations:
@@ -59,11 +81,13 @@ features:
 
   - id: telekinetic-pk-combat
     name: PK Combat
-    tags: [Weapon, +Special Attack]
+    tags: [+Special Attack, Weapon]
     activation: Bind 1 AP – Standard Action
-    summary: While this Feature is Bound, you may wield weapons and items with Telekinesis at a range limited by
-      that Capability, provided you can lift them. When wielding Weapons this way, use Focus instead of Combat
-      to qualify for Moves and add Special Attack instead of Attack; attacks remain Physical.
+    effect: >-
+      You may also wield weapons and items with your Telekinesis capability, as long as you are able to lift them. This
+      means you may use Items and Melee Weapons that normally require you to be adjacent to your target at a range limited
+      only by your Telekinesis. When wielding Weapons with your Telekinesis, you qualify for Moves using Focus instead of
+      Combat and may add your Special Attack instead of your Attack Stat. The Attacks remain Physical, however.
     sourcePage: "191"
     prerequisites: Telekinetic, Adept Focus
     relations:
@@ -75,7 +99,7 @@ features:
     name: Telekinetic Burst
     tags: [+Special Attack]
     activation: 1 AP – Swift Action
-    summary: You perform a Disarm, Trip, or Push Maneuver using your Telekinetic Capability.
+    effect: You perform a Disarm, Trip, or Push Maneuver using your Telekinetic Capability.
     sourcePage: "191"
     prerequisites: PK Combat, Expert Focus
     relations:
@@ -87,11 +111,18 @@ features:
     name: Psionic Overload
     tags: [+Special Attack]
     activation: 2 AP – Swift Action
-    summary: "Trigger: You hit with Psychic or use another Telekinetic Move. The effect depends on the triggering
-      Move: Kinesis Confuses the user of the triggering attack; Barrier places 2 additional segments anywhere
-      within 6 meters of you, not necessarily contiguous or touching you; Psychic makes the target Vulnerable
-      for one full round; Telekinesis causes a Lifted target to lose a Tick of Hit Points at the end of each
-      turn it remains Lifted."
+    trigger: You hit with Psychic or use another Telekinetic Move
+    effect: >-
+      The effect of this Feature depends on the Triggering Move.
+
+      » Kinesis: The user of the triggering attack becomes Confused.
+
+      » Barrier: Place 2 additional segments of Barrier, and you may place the Barriers anywhere within 6 meters of
+      yourself. They do not need to remain contiguous, nor does one segment have to touch you.
+
+      » Psychic: The target becomes Vulnerable for one full round.
+
+      » Telekinesis: At the end of each turn that the target remains Lifted, they lose a Tick of Hit Points.
     sourcePage: "191"
     prerequisites: PK Omega, Master Focus
     relations:

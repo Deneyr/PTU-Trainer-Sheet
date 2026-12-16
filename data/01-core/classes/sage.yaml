@@ -4,11 +4,23 @@ id: sage
 name: Sage
 group: Supernatural
 tags: [Class, +HP]
-description: Protective and blessing-oriented powers.
+roles: [Trainer Combat]
+description: Sages defend and protect their allies with Blessing Moves.
+introduction: >-
+  If one side of a coin had a Hex Maniac on it, the other side would have a Sage. These occultists are experts on the
+  various protective Blessings that Pokémon are capable of bestowing on their allies, and can replicate these effects
+  themselves to protect their allies and selves from harm. Sages are often the guardians of sacred sites, such as shrines
+  dedicated to Legendary Pokémon or historical monuments, and utilize these arts to help shield these sites from vandals and
+  criminals. While they can’t pack a punch themselves, their allies will be well guarded enough to do that for them.
+
+  Much like Hex Maniac, Sage doesn’t require much combat investment to get great use out of. It makes an excellent option
+  for a character that focuses on Pokemon Support and wants something defensive to use their Standard Actions on. Healing in
+  combat is scarce in Pokémon Tabletop United, making Sage’s ability to shield allies from damage a very valuable asset to a
+  group of traveling trainers.
 skills: [Occult Education]
 skillsLabel: Occult Education
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "189"
 prerequisites: Novice Occult Education
 relations:
@@ -20,16 +32,18 @@ features:
     tags: [Class, +HP]
     activation: At-Will – Standard Action
     target: An ally within 5 meters
-    summary: As a Standard Action, grant an ally within 5 meters Damage Reduction equal to twice your Occult
-      Education Rank or the ally's Tick Value, whichever is higher, for one full round. Multiple Sages' uses
-      do not stack on the same target.
+    effect: >-
+      The target gains Damage Reduction equal to your Occult Education Rank doubled or their Tick Value, whichever is
+      higher, for one full round.
+    note: Multiple uses of Sage from different Trainers do not stack on one target.
     sourcePage: "189"
 
   - id: sage-sacred-shield
     name: Sacred Shield
     tags: [+HP]
     activation: Static
-    summary: You learn the Moves Reflect and Lucky Chant.
+    effect: You learn the Moves Reflect and Lucky Chant.
+    moveList: {1: [Reflect, Lucky Chant]}
     sourcePage: "189"
     prerequisites: Sage
     relations:
@@ -40,7 +54,8 @@ features:
     name: Mystic Defense
     tags: [+HP]
     activation: Static
-    summary: You learn the Moves Light Screen and Safeguard.
+    effect: You learn the Moves Light Screen and Safeguard.
+    moveList: {1: [Light Screen, Safeguard]}
     sourcePage: "189"
     prerequisites: Sage
     relations:
@@ -51,23 +66,35 @@ features:
     name: Sage’s Benediction
     tags: [+HP]
     activation: 1 AP – Free Action
-    summary: "When an ally activates one of your Moves with the Blessing Keyword, that ally gains an additional
-      benefit after the Blessing and triggering attack resolve: Reflect grants +1 Defense Combat Stage; Light
-      Screen grants +1 Sp. Defense Combat Stage; Safeguard grants +1 Evasion; Lucky Chant grants +1 Accuracy."
+    trigger: An ally activates one of your Moves with the Blessing Keyword.
+    effect: >-
+      The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect after
+      the Blessing and the attack that triggered it are resolved.
+
+      » Reflect: +1 Defense Combat Stage
+
+      » Light Screen: +1 Sp. Defense Combat Stage
+
+      » Safeguard: +1 Evasion
+
+      » Lucky Chant: +1 Accuracy
     sourcePage: "189"
     prerequisites: Sacred Shield or Mystic Defense, Adept Occult Education
     relations:
       requires:
-        - any:
-            - feature: sage-sacred-shield
-            - feature: sage-mystic-defense
+        - {any: [{feature: sage-sacred-shield}, {feature: sage-mystic-defense}]}
         - {skill: Occult Education, rank: Adept}
 
   - id: sage-lay-on-hands
     name: Lay on Hands
     tags: [+HP]
     activation: Static
-    summary: Choose Blessed Touch or Healer. You gain the chosen Ability.
+    effect: Choose Blessed Touch or Healer. You gain the Chosen Ability.
+    choice:
+      label: Ability
+      options:
+        - name: Blessed Touch
+        - name: Healer
     sourcePage: "189"
     prerequisites: Sage, Expert Occult Education
     relations:
@@ -79,9 +106,10 @@ features:
     name: Highly Responsive to Prayers
     tags: [+HP]
     activation: Scene x3 – Free Action
-    summary: When you use Blessed Touch or Healer on an ally, or an ally receives an Injury, you may use the Sage
-      Feature as a Free Action targeting that ally. Multiple instances of the Sage effect you use may stack
-      when used this way.
+    trigger: You use the Blessed Touch or Healer Ability on an ally, or an ally receives an Injury
+    effect: >-
+      You may use the Sage Feature as a Free Action targeting the triggering ally. Multiple instances of Sage’s effect that
+      you use may stack when used this way.
     sourcePage: "189"
     prerequisites: Lay on Hands
     relations:
@@ -93,9 +121,11 @@ features:
     tags: [+HP]
     activation: 2 AP – Free Action, Interrupt
     target: Blessings you generated with a Sage Move
-    summary: Choose a type of Blessing you can generate with a Sage Move. All Blessings you generated of another
-      type become the chosen type. This cannot increase the number of uses beyond those created by the
-      original Move, and each Blessing type may be chosen only once per Scene.
+    effect: >-
+      Choose a type of Blessing you can generate with a Sage Move. All Blessings you generated of another type become
+      Blessings of the chosen type. This may not be used to generate more uses of a Blessing than the original Move creates.
+      For example, three Lucky Chant Blessings would become two Reflect or Light Screen Blessings, not three. You may only
+      choose a Blessing type once per Scene.
     sourcePage: "189"
     prerequisites: Sage’s Benediction, Master Occult Education
     relations:

@@ -33,7 +33,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 537 features, 71 `grantedFeatures` (only gained through another Feature, including Recipes), `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 537 features, 74 `grantedFeatures` (only gained through another Feature, including Recipes), `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
@@ -61,7 +61,7 @@ Values that must not be confused:
 
 - **Skills:** `state.skills` is the *base* (Background) rank. `rank(name)` returns the *effective* rank, 1–6, including Edges. Use `rank()` for rules. `effectRanks()` is the same except that a Virtuoso Skill counts as 8: use it only for effects that scale with a Rank, never for dice or prerequisites.
 - **Stats:** `state.stats` is the *manual allocation*, including the 10/5 baseline. `effectiveStats()` adds Feature and equipment bonuses. The budget and caps use only the allocation; HP, Evasion and the radar use effective values.
-- **Acquisitions** are records such as `{name, featureId, classId, className, level, rank, statChoice, statChoice2}`. `rank` defaults to 1, and each Rank has its own Stat choice. A Class entry keeps its options (Ability, Oath, Mentor Skills…) in `choice`, `choice2`. Match on `featureId`; name matching exists only for legacy saves.
+- **Acquisitions** are records such as `{name, featureId, classId, className, level, rank, statChoice, statChoice2}`. `rank` defaults to 1, and each Rank has its own Stat choice. A Class entry keeps its options (Ability, Oath, Mentor Skills…) in `choice`, `choice2`. A Feature with a `choice` in the catalogue (Abilities or Moves to choose) stores it in `choice`, `choice2`… too, with new options at each Rank: `choiceCount()` gives the number allowed now. Match on `featureId`; name matching exists only for legacy saves.
 - **Class roots:** taking a Class implicitly grants its root Feature, which is *not* stored in `state.features`. `acquiredFeatureIds`, `classFeatureCount`, `statFeatureBonuses`, `renderProfile` and `renderValidation` each account for this.
 - **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features (agreed with the user for Martial Achievements).
 - **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition. A source with a `scope` is made in one entry of a `[Branch]` Class (Researcher's Field Feature).
@@ -101,7 +101,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: the six Introductory Classes, the seven Battling Style Classes, the three Specialist Team Classes, the five Professional Classes, Athlete and Martial Artist are in full text (`effect`); the others still have a `summary`. Proofread and complete the Classes and the remaining `grants` relations (the Orders are done), then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: every Core Class is in full text (`effect`); the Game of Throhs Classes, General Features and Edges still have a `summary`. Proofread and complete the Classes and the remaining `grants` relations (the Orders are done), then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 

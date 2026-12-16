@@ -112,3 +112,18 @@ test('a Class file must be listed in its pack', t => {
 test('YAML syntax errors name the file', t => {
   assert.match(errorAfter(t, edges, text => text.replace('name: Swimmer', 'name: Swimmer: fast')), /01-core\/edges\.yaml: /);
 });
+
+test('only an acquired Feature can have a choice', t => {
+  const add = (text, id) => text.replace(new RegExp(`(  - id: ${id}\n    name: .*\n)`), '$1    choice: {label: Ability, options: [{name: Guts}, {name: Limber}]}\n');
+  const musician = '01-core/classes/musician.yaml', message = /only an acquired Feature can have a choice/;
+  assert.match(errorAfter(t, musician, text => add(text, 'musician-musician')), message);
+  assert.match(errorAfter(t, musician, text => add(text, 'song-of-might-musician')), message);
+  assert.match(errorAfter(t, musician, text => text.replace('      label: Ability\n', '      label: Ability\n      countByFeatures: {3: 2}\n')), message);
+  assert.match(errorAfter(t, musician, text => text.replace('        - name: Soundproof\n', '')), /musical-ability › choice: needs a "label" and at least two "options"/);
+});
+
+test('the options of a Ranked Feature must be enough at each Rank', t => {
+  const hex = '01-core/classes/hex-maniac.yaml';
+  assert.match(errorAfter(t, hex, text => text.replace('{name: Spite, rank: 1}', '{name: Spite, rank: 3}').replace('{name: Curse, rank: 1}', '{name: Curse, rank: 3}')), /has too few options for Rank 2/);
+  assert.match(errorAfter(t, hex, text => text.replace('{name: Hex, rank: 3}', '{name: Hex, rank: 4}')), /"Hex" has no Rank 4/);
+});

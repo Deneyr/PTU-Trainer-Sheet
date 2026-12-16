@@ -90,20 +90,31 @@ function baseSkillIndex(n){return Math.max(0,RANKS.indexOf(state.skills[n]||'Unt
 function statTagOptions(tags){const choices=[];for(const raw of tags||[]){const tag=String(raw).replace(/[\[\]]/g,'').trim();if(/^\+Any Stat$/i.test(tag))choices.push([...STAT_NAMES]);else{const match=tag.match(/^\+(.+?)\s+or\s+(.+)$/i);if(match){const pair=[match[1].trim(),match[2].trim()];if(pair.every(x=>STAT_NAMES.some(n=>n.toLowerCase()===x.toLowerCase())))choices.push(pair.map(x=>STAT_NAMES.find(n=>n.toLowerCase()===x.toLowerCase())));}}}return choices.flat().filter((x,i,a)=>a.indexOf(x)===i);}
 function statTagBonuses(tags,choice){const result=Object.fromEntries(STAT_NAMES.map(n=>[n,0]));for(const raw of tags||[]){const tag=String(raw).replace(/[\[\]]/g,'').trim();const fixed=tag.match(/^\+(.+)$/);if(!fixed)continue;const value=fixed[1].trim();if(STAT_NAMES.some(n=>n.toLowerCase()===value.toLowerCase())){const stat=STAT_NAMES.find(n=>n.toLowerCase()===value.toLowerCase());result[stat]++;continue;}const options=/^Any Stat$/i.test(value)?STAT_NAMES:(value.match(/^(.+?)\s+or\s+(.+)$/i)||[]).slice(1).map(x=>STAT_NAMES.find(n=>n.toLowerCase()===String(x).trim().toLowerCase())).filter(Boolean);if(options.length&&options.includes(choice))result[choice]++;}return result;}
 // Options chosen with a Class: a Martial Artist Ability, two Mentor Skills, the specialization of a [Branch] Class…
+// A Feature can ask for one too, such as the Ability of Underhanded Tactics.
 function classChoiceOptions(cls,entry){return window.PTUSpecializationEngine.chosenOptions(cls,entry);}
 function classChoiceAllowed(cls,option){const needed=cls.choice.skillRank;return !needed||rank(option.name)>window.PTUPrerequisiteEngine.RANKS.indexOf(needed);}
-function classChoiceCount(cls,entry){return window.PTUSpecializationEngine.choiceCount(cls,cls.choice.countByFeatures?classFeatureCount(cls.id,entry):0);}
+function choiceCount(item,entry){return window.PTUSpecializationEngine.choiceCount(item,item.choice.countByFeatures?classFeatureCount(item.id,entry):0)*window.PTUFeatureEngine.rankOf(item,entry);}
 function otherEntriesOf(cls,entry){return state.classes.filter(other=>other!==entry&&classOf(other)?.id===cls.id);}
-// Why the options of a Class entry are not valid, or ''.
+// Options reserved to a higher Rank of the Feature than the one they are chosen at.
+function choicesAboveRank(item,entry){
+ const {choiceKeys,choiceRank}=window.PTUSpecializationEngine;
+ return choiceKeys(item,window.PTUFeatureEngine.maxRank(item)).filter((key,index)=>item.choice.options.some(option=>option.name===entry?.[key]&&option.rank>choiceRank(item,index)));
+}
+// Why the number or Rank of the options chosen with a Class or Feature is not valid, or ''.
+function choiceIssue(item,entry){
+ if(!item?.choice)return '';
+ const {label,plural=`${label}s`,skillRank}=item.choice,count=choiceCount(item,entry),chosen=classChoiceOptions(item,entry);
+ if(chosen.length>count)return `Keep only ${count} ${count>1?plural:label}`;
+ if(chosen.length<count||chosen.some(option=>!classChoiceAllowed(item,option))||choicesAboveRank(item,entry).length)return `Choose ${count>1?`${count} different ${plural}`:`one ${label}`}${skillRank?` at ${skillRank} Rank or higher`:''}`;
+ return '';
+}
 function classChoiceIssue(cls,entry){
  if(!cls)return '';
  const others=otherEntriesOf(cls,entry);
  if(others.length&&!window.PTUSpecializationEngine.isBranch(cls))return `${cls.name} can only be taken once`;
  if(!cls.choice)return '';
- const {label,plural=`${label}s`,skillRank}=cls.choice,count=classChoiceCount(cls,entry),chosen=classChoiceOptions(cls,entry);
- if(chosen.length>count)return `Keep only ${count} ${count>1?plural:label}`;
- if(chosen.length<count||chosen.some(option=>!classChoiceAllowed(cls,option)))return `Choose ${count>1?`${count} different ${plural}`:`one ${label}`}${skillRank?` at ${skillRank} Rank or higher`:''}`;
- const repeated=chosen.map(option=>option.name).filter(name=>others.some(other=>classChoiceOptions(cls,other).some(option=>option.name===name)));
+ const issue=choiceIssue(cls,entry);if(issue)return issue;
+ const repeated=classChoiceOptions(cls,entry).map(option=>option.name).filter(name=>others.some(other=>classChoiceOptions(cls,other).some(option=>option.name===name)));
  return repeated.length?`${repeated.join(', ')} is already chosen for another ${cls.name}`:'';
 }
 // Milestones where the Trainer took something else than Stat points, for Features that then give a Stat bonus.
@@ -143,13 +154,13 @@ function statChoiceControl(item,entry,type,index){
   return `<label class="stat-feature-choice"><span>${ranked?`RANK ${rank}`:'STAT BONUS'}</span><select data-entry="${type}" data-index="${index}" data-key="${key}" aria-label="Choose the Stat increased by ${esc(item.name)}${ranked?`, Rank ${rank}`:''}"><option value="">CHOOSE STAT…</option>${options.map(n=>`<option value="${esc(n)}" ${selected===n?'selected':''}>+1 ${esc(n)}</option>`).join('')}</select></label>`;
  }).join('');
 }
-function classChoiceControl(item,entry,index){
+function choiceControl(item,entry,type,index){
  if(!item?.choice)return '';
- const {label,options}=item.choice,{isBranch,choiceKeys}=window.PTUSpecializationEngine,allKeys=choiceKeys(item),branch=isBranch(item);
- const keys=allKeys.slice(0,Math.max(classChoiceCount(item,entry),...allKeys.map((key,offset)=>entry?.[key]?offset+1:0))),count=keys.length;
+ const {label,options}=item.choice,{isBranch,choiceKeys,choiceRank}=window.PTUSpecializationEngine,allKeys=choiceKeys(item,window.PTUFeatureEngine.maxRank(item)),branch=type==='classes'&&isBranch(item);
+ const keys=allKeys.slice(0,Math.max(choiceCount(item,entry),...allKeys.map((key,offset)=>entry?.[key]?offset+1:0))),count=keys.length;
  const elsewhere=new Set(branch?otherEntriesOf(item,entry).flatMap(other=>classChoiceOptions(item,other)).map(option=>option.name):[]);
- const detail=option=>[option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
- return keys.map((key,offset)=>`<label class="stat-feature-choice class-choice"><span>${esc(label.toUpperCase())}${count>1?` ${offset+1}`:''}</span><select data-entry="classes" data-index="${index}" data-key="${key}" aria-label="Choose the ${esc(item.name)} ${esc(label)}${count>1?` ${offset+1}`:''}"><option value="" ${branch&&entry?.[key]?'disabled':''}>CHOOSE…</option>${options.map(option=>{const selected=entry?.[key]===option.name,blocked=elsewhere.has(option.name)||!classChoiceAllowed(item,option)||keys.some(other=>other!==key&&entry?.[other]===option.name);return `<option value="${esc(option.name)}" ${selected?'selected':blocked?'disabled':''}>${esc([option.name,detail(option)].filter(Boolean).join(' · '))}</option>`;}).join('')}</select>${branch&&offset===count-1?`<small>[Branch] · Add ${esc(item.name)} again to take another specialization. Each one uses a Class slot.</small>`:''}${options.some(option=>option.tags)?`<small>Its Stat tags apply to every ${esc(item.name)} Feature, and again for each Rank.</small>`:''}</label>`).join('');
+ const detail=option=>[option.rank&&`Rank ${option.rank}`,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
+ return keys.map((key,offset)=>`<label class="stat-feature-choice class-choice"><span>${esc(label.toUpperCase())}${count>1?` ${offset+1}`:''}</span><select data-entry="${type}" data-index="${index}" data-key="${key}" aria-label="Choose the ${esc(item.name)} ${esc(label)}${count>1?` ${offset+1}`:''}"><option value="" ${branch&&entry?.[key]?'disabled':''}>CHOOSE…</option>${options.map(option=>{const selected=entry?.[key]===option.name,blocked=elsewhere.has(option.name)||!classChoiceAllowed(item,option)||option.rank>choiceRank(item,offset)||keys.some(other=>other!==key&&entry?.[other]===option.name);return `<option value="${esc(option.name)}" ${selected?'selected':blocked?'disabled':''}>${esc([option.name,detail(option)].filter(Boolean).join(' · '))}</option>`;}).join('')}</select>${branch&&offset===count-1?`<small>[Branch] · Add ${esc(item.name)} again to take another specialization. Each one uses a Class slot.</small>`:''}${options.some(option=>option.tags)?`<small>Its Stat tags apply to every ${esc(item.name)} Feature, and again for each Rank.</small>`:''}</label>`).join('');
 }
 function milestoneStatControl(item,entry,index){
  return milestoneStatLevels(item).map(level=>{const key=`milestoneStat${level}`,{amount,options}=item.milestoneStats;return `<label class="stat-feature-choice"><span>LEVEL ${level}</span><select data-entry="features" data-index="${index}" data-key="${key}" aria-label="Choose the Stat increased by ${esc(item.name)} for the Level ${level} milestone"><option value="">CHOOSE STAT…</option>${options.map(stat=>`<option value="${esc(stat)}" ${entry[key]===stat?'selected':''}>+${amount} ${esc(stat)}</option>`).join('')}</select></label>`;}).join('');
@@ -165,6 +176,7 @@ function stepFeatureRank(index,delta){
  const entry=state.features[index],item=featureOf(entry);if(!item)return;
  const {maxRank,rankOf,statChoiceKey}=window.PTUFeatureEngine,rank=rankOf(item,entry);
  if(delta<0)delete entry[statChoiceKey(rank)];
+ if(delta<0&&item.choice){const {choiceKeys}=window.PTUSpecializationEngine;choiceKeys(item,rank).slice(choiceKeys(item,rank-1).length).forEach(key=>delete entry[key]);}
  entry.rank=Math.max(1,Math.min(maxRank(item),rank+delta));
  if(delta<0)prunePicks();
 }
@@ -338,7 +350,7 @@ function pickChoices({pick,entries,scope},current){
   const elsewhere=new Set(state[type].filter(entry=>!entries.some(used=>used.entry===entry)).map(entry=>pickedItem(type,entry)?.id));
   if(options.every(option=>elsewhere.has(option.id))){
    waive=undefined;
-   options=catalogFor('features').filter(item=>!item.tags.includes('Class')).flatMap(openAcquisitions);
+   options=catalogFor(type).filter(item=>!item.tags?.includes('Class')).flatMap(openAcquisitions);
   }
  }
  return options.map(({id,requires,specialization})=>{
@@ -352,7 +364,7 @@ function pickControl(source){
  return Array.from({length:Math.max(allowed,entries.length)},(_,slot)=>{
   const current=entries[slot],picked=current?pickedItem(type,current.entry):null,isCurrent=({item,specialization=''})=>item.id===picked?.id&&specialization===(current.entry.specialization||''),choices=pickChoices(source,current),problem=slot>=allowed?'no longer available':picked?choices.find(choice=>isCurrent(choice))?.blocked:'';
   const label=`${pick.label}${allowed>1?` ${slot+1}`:''}`;
-  return `<div class="feature-pick ${problem?'is-invalid':''}"><label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span><select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" ${scope?`data-pick-class="${state.classes.indexOf(scope)}"`:''} aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${choices.map(choice=>{const {item,specialization,value,blocked}=choice;return `<option value="${esc(value)}" ${isCurrent(choice)?'selected':blocked?'disabled':''}>${esc(featureLabel(item,{specialization}))}${blocked?` · ${esc(blocked)}`:''}</option>`;}).join('')}</select></label>${picked&&type==='features'?rulesButton(picked):''}${problem?`<small>${esc(problem)}</small>`:''}</div>`;
+  return `<div class="feature-pick ${problem?'is-invalid':''}"><label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span><select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" ${scope?`data-pick-class="${state.classes.indexOf(scope)}"`:''} aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${choices.map(choice=>{const {item,specialization,value,blocked}=choice;return `<option value="${esc(value)}" ${isCurrent(choice)?'selected':blocked?'disabled':''}>${esc(featureLabel(item,{specialization}))}${blocked?` · ${esc(blocked)}`:''}</option>`;}).join('')}</select></label>${picked&&type==='features'?choiceControl(picked,current.entry,type,current.index)+rulesButton(picked):''}${problem?`<small>${esc(problem)}</small>`:''}</div>`;
  }).join('');
 }
 function pickIssues(){
@@ -402,7 +414,7 @@ function prerequisiteContext(cls,scope,knownIds){
    return [...ids].filter(id=>listFeature(id)?.tags?.includes(tag)).length+repeated.length-new Set(repeated.map(entry=>featureOf(entry).id)).size;
   },
   statValue:name=>allocatedStatValue(name)+statFeatureBonuses()[name],
-  chosenOptions:id=>{const cls=item('classes',id),entry=state.classes.find(x=>sameName(x.name,cls.name)),{label,plural=`${label}s`}=cls.choice;return {names:classChoiceOptions(cls,entry).map(option=>option.name),label,plural,allowed:classChoiceCount(cls,entry)};},
+  chosenOptions:id=>{const cls=item('classes',id),entry=state.classes.find(x=>sameName(x.name,cls.name)),{label,plural=`${label}s`}=cls.choice;return {names:classChoiceOptions(cls,entry).map(option=>option.name),label,plural,allowed:choiceCount(cls,entry)};},
   classChoices:id=>{const other=item('classes',id),entries=state.classes.filter(entry=>classOf(entry)?.id===id);return {taken:entries.length,options:entries.flatMap(entry=>classChoiceOptions(other,entry)),all:other.choice?.options||[]};},
   specialization:window.PTUSpecializationEngine.isBranch(cls)?{label:cls.choice.label,count:cls.choice.count||1,options:classChoiceOptions(cls,scope)}:null
  };
@@ -572,7 +584,7 @@ function renderClassTree(classItem,classIndex){
   const ownedIndex=ownedIndexOf(node);
   const action=isRoot?'':(status==='active'||status==='active-invalid'||status==='active-review')&&ownedIndex>=0?`<button type="button" class="tree-node-action remove" data-remove-feature="${ownedIndex}" title="Remove ${esc(node.name)}">×</button>`:(status==='available'||status==='review')?`<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" title="${status==='review'?'Add with prerequisites requiring manual review':'Add '+esc(node.name)}">＋</button>`:'';
   const entry=state.features[ownedIndex],{maxRank,rankOf}=window.PTUFeatureEngine;
-  const controls=entry&&!isRoot?rankControl(node,entry,ownedIndex,{scope:classEntry})+statChoiceControl(node,entry,'features',ownedIndex)+milestoneStatControl(node,entry,ownedIndex):'';
+  const controls=entry&&!isRoot?rankControl(node,entry,ownedIndex,{scope:classEntry})+statChoiceControl(node,entry,'features',ownedIndex)+choiceControl(node,entry,'features',ownedIndex)+milestoneStatControl(node,entry,ownedIndex):'';
   const picks=sources.filter(source=>source.feature.id===node.id).map(pickControl).join('');
   if(controls||picks)featureOptions.push(featureOption(node,controls+picks));
   const rankedActivation=entry&&maxRank(node)>1?activation.replace(/\[Ranked (\d+)\]/,`[Rank ${rankOf(node,entry)} / $1]`):activation;
@@ -645,7 +657,7 @@ function renderEntries(type){
    const linked=(item.choice?.options||[]).filter(option=>option.skills),typeSkillMap=linked.length?`<details class="class-type-skill-map"><summary>SKILLS LINKED TO EACH ${esc(item.choice.label.toUpperCase())} · ${linked.length}</summary><div class="class-type-skill-grid">${linked.map(option=>`<div><strong>${esc(option.name)}</strong><span>${esc(option.skills.join(' / '))}</span></div>`).join('')}</div></details>`:'';
    const coverage=item.featureTreeStatus==='transcribed'?'':`<div class="catalog-coverage-note"><strong>CLASS FEATURE TREE NOT YET TRANSCRIBED</strong><span>Only the base Class Feature is indexed for this Class. Branch Features and their dependencies are not included yet.</span></div>`;
    const classStatChoice=statChoiceControl(item,e,'classes',i);
-   content=`<div class="class-card-meta"><span>${esc(item.group||item.category||'SPECIALIZATION')}</span><span>${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')} · P. ${esc(item.classFeaturePage||'—')}</span></div>${description}${introduction}${roles}${skillsLine}${typeSkillMap}${classStatChoice}${classChoiceControl(item,e,i)}<div class="class-card-prereq"><span>ENTRY REQUIREMENTS</span><strong>${esc(item.prerequisites||'None')}</strong>${unmet}${classMissing}</div>${prereqNote}${levelWarning}${coverage}<div class="class-tree-shell">${tree}</div>`;
+   content=`<div class="class-card-meta"><span>${esc(item.group||item.category||'SPECIALIZATION')}</span><span>${esc(item.source==='game-of-throhs'?'GAME OF THROHS':'CORE 1.05')} · P. ${esc(item.classFeaturePage||'—')}</span></div>${description}${introduction}${roles}${skillsLine}${typeSkillMap}${classStatChoice}${choiceControl(item,e,'classes',i)}<div class="class-card-prereq"><span>ENTRY REQUIREMENTS</span><strong>${esc(item.prerequisites||'None')}</strong>${unmet}${classMissing}</div>${prereqNote}${levelWarning}${coverage}<div class="class-tree-shell">${tree}</div>`;
   }else if(item){
    const category=String(item.category||item.group||type).toUpperCase();
    const summary=rulesText(item);
@@ -723,6 +735,7 @@ function renderValidation(type){
   selected.forEach(e=>{
    const meta=catalogue.find(c=>c.id===e.featureId||c.name.toLowerCase()===String(e.name||'').toLowerCase());
    if(meta&&statChoiceMissing(meta,e))issues.push(`${meta.name}: choose the Stat granted by this Feature.`);
+   const choiceProblem=choiceIssue(featureOf(e),e);if(choiceProblem)issues.push(`${featureLabel(featureOf(e),e)}: ${choiceProblem}.`);
    if(meta)milestoneStatLevels(meta).filter(level=>!meta.milestoneStats.options.includes(e[`milestoneStat${level}`])).forEach(level=>issues.push(`${meta.name}: choose the Stat increased for the Level ${level} milestone.`));
    if(!e.grantedBy&&catalogFor('grantedFeatures').some(item=>item.id===featureOf(e)?.id))issues.push(`${e.name} is only given by other Features. Remove it, then choose it in the options of its Class.`);
    const key=meta&&e.specialization?`${meta.id}:${e.specialization}`:String(e.featureId||meta?.id||`${String(e.name).trim().toLowerCase()}|${e.classId||e.className||''}`);
@@ -749,11 +762,12 @@ function renderValidation(type){
 function rulesButton(item){return `<button type="button" class="feature-rules-button" data-feature-rules="${esc(item.id)}" aria-label="Read the rules of ${esc(item.name)}">FULL RULES</button>`;}
 // Full rules of a Feature, with its Move list and the Features it gives.
 function featureRulesMarkup(item,nested=false){
- const cls=catalogFor('classes').find(x=>x.id===item.classId),chosen=state.classes.filter(entry=>cls&&classOf(entry)?.id===cls.id).flatMap(entry=>classChoiceOptions(cls,entry)).map(option=>option.name);
+ const cls=catalogFor('classes').find(x=>x.id===item.classId),chosenIn=(owner,entries)=>entries.flatMap(entry=>classChoiceOptions(owner,entry)).map(option=>option.name),chosen=chosenIn(cls,state.classes.filter(entry=>cls&&classOf(entry)?.id===cls.id));
  const line=(label,text)=>text?`<div class="feature-rules-line"><dt>${label}</dt><dd>${esc(text)}</dd></div>`:'';
  const isRoot=cls&&sameName(cls.name,item.name);
- const options=isRoot&&cls.choice?`<h4>${esc(cls.choice.label)}</h4><ul class="feature-rules-list">${cls.choice.options.map(option=>`<li class="${chosen.includes(option.name)?'is-chosen':''}">${esc([option.name,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'';
- const moves=Object.entries(item.moveList||{}).map(([rank,list])=>`<h4>Rank ${rank} Moves</h4><ul class="feature-rules-list">${list.map(move=>typeof move==='string'?{move}:move).map(({move,choice})=>`<li class="${choice&&chosen.length&&!chosen.includes(choice)?'is-unavailable':''}">${esc(move)}${choice?` <small>${esc(choice)}</small>`:''}</li>`).join('')}</ul>`).join('');
+ const asking=isRoot?cls:item,current=isRoot?chosen:chosenIn(item,state.features.filter(entry=>featureOf(entry)?.id===item.id));
+ const options=asking.choice?`<h4>${esc(asking.choice.label)}</h4><ul class="feature-rules-list">${asking.choice.options.map(option=>`<li class="${current.includes(option.name)?'is-chosen':''}">${esc([option.name,option.rank&&`Rank ${option.rank}`,option.ability,option.matches,option.skills?.join(' / '),...(option.tags||[]).map(tag=>`[${tag}]`)].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:'';
+ const moves=Object.entries(item.moveList||{}).map(([rank,list])=>`<h4>${window.PTUFeatureEngine.maxRank(item)>1?`Rank ${rank} Moves`:'Moves'}</h4><ul class="feature-rules-list">${list.map(move=>typeof move==='string'?{move}:move).map(({move,choice})=>`<li class="${choice&&chosen.length&&!chosen.includes(choice)?'is-unavailable':''}">${esc(move)}${choice?` <small>${esc(choice)}</small>`:''}</li>`).join('')}</ul>`).join('');
  const details=(item.details||[]).map(({title,text='',items=[]})=>`<h4>${esc(title)}</h4>${text?`<p class="feature-rules-text">${esc(text)}</p>`:''}${items.length?`<dl>${items.map(entry=>`<div class="feature-rules-line"><dt>${esc(entry.name)}</dt><dd>${esc(entry.text)}</dd></div>`).join('')}</dl>`:''}`).join('');
  // Picks with their own prerequisites are a printed table; the others are already listed in the effect.
  const nameOf=condition=>condition.is||listFeature(condition.feature)?.name||catalogFor('edges').find(edge=>edge.id===condition.edge)?.name||'';

@@ -4,11 +4,27 @@ id: warper
 name: Warper
 group: Supernatural
 tags: [Class, +Speed]
-description: Spatial manipulation and teleportation.
+roles: [Trainer Combat, Travel and Investigation]
+description: >-
+  Warpers are teleporting Psychics that aren’t great in combat on their own but pair very well with other fighting Classes.
+introduction: >-
+  These psionics command only a subtle power over time and space, but that is more than enough to make them formidable
+  opponents and useful allies in their own right. The subtlety of their effects can often make their presence go unknown,
+  even as they apply little twists and nudges to reality to allow their allies to strike true or make difficult athletic
+  maneuvers.
+
+  For players who want to play a psychic who has little control over their powers or is even unaware of them, both the base
+  Warper feature and Reality Bender are good representations of subtle changes to reality that someone may be completely
+  unaware that they’re doing.
+
+  These subtle manipulations are only some of the effects in a Warper’s arsenal, however. They are masters of teleportation,
+  often using their powers to narrowly avoid devastating attacks or cross great distances with ease. With concentration,
+  they can alter the laws of reality itself over a field of battle, sending Flying Types crashing to the ground or freezing
+  a foe’s wounds in time and preventing them from healing.
 skills: [Focus, Guile]
 skillsLabel: Focus, Guile
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "175"
 classFeaturePage: "195"
 prerequisites: Elemental Connection (Psychic), Novice Guile
 relations:
@@ -20,14 +36,15 @@ features:
     name: Warper
     tags: [Class, +Speed]
     activation: Static
-    summary: You gain the Probability Control Ability.
+    effect: You gain the Probability Control Ability.
     sourcePage: "195"
 
   - id: warper-space-distortion
     name: Space Distortion
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Teleport and Ally Switch.
+    effect: You learn the Moves Teleport and Ally Switch.
+    moveList: {1: [Teleport, Ally Switch]}
     sourcePage: "195"
     prerequisites: Warper
     relations:
@@ -38,7 +55,8 @@ features:
     name: Warping Ground
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Gravity and Trick.
+    effect: You learn the Moves Gravity and Trick.
+    moveList: {1: [Gravity, Trick]}
     sourcePage: "195"
     prerequisites: Warper
     relations:
@@ -49,7 +67,8 @@ features:
     name: Strange Energy
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Heal Block and Magic Coat.
+    effect: You learn the Moves Heal Block and Magic Coat.
+    moveList: {1: [Heal Block, Magic Coat]}
     sourcePage: "195"
     prerequisites: Warping Ground, Space Distortion
     relations:
@@ -61,10 +80,11 @@ features:
     name: Farcast
     tags: [+Speed]
     activation: Daily x3 – Free Action
-    summary: "Trigger: You use Teleport or activate the Teleporter Capability. Choose one: activate Teleporter as
-      if your Teleporter value were tripled, or take one willing Pokémon or Trainer with you while teleporting
-      if they are touching you when you activate Farcast. You may expend two uses at once to choose both
-      effects."
+    trigger: You use the Move Teleport or activate the Teleporter Capability
+    effect: >-
+      Choose One Effect: You activate Teleporter as if your Teleporter value were three times its normal value or you may
+      take one willing Pokémon or Trainer along with you as you teleport so long as you are touching them when you activate
+      Farcast. You may expend two uses of Farcast at once to choose both effects.
     sourcePage: "195"
     prerequisites: Space Distortion, Expert Guile
     relations:
@@ -76,9 +96,10 @@ features:
     name: Warped Transmission
     tags: [+Speed]
     activation: 2 AP – Swift Action
-    summary: "Trigger: You activate the Teleporter Capability or use Ally Switch. All adjacent foes to the square
-      where you end have Evasion lowered by 3 for one full round and cannot trigger Attacks of Opportunity
-      against you for Shifting until the end of your next turn."
+    trigger: You activate the Teleporter Capability or use the Move Ally Switch
+    effect: >-
+      All adjacent foes to the square you end in after teleporting or using Ally Switch have their Evasion lowered by 3 for
+      one full round and cannot trigger Attacks of Opportunity against you for Shifting until the end of your next turn.
     sourcePage: "195"
     prerequisites: Farcast, Master Guile
     relations:
@@ -90,10 +111,23 @@ features:
     name: Reality Bender
     tags: [+Speed]
     activation: Daily – Free Action
-    summary: "You may influence a random in-world event: the GM offers two possible outcomes and you choose which
-      occurs. You may also produce a common item worth $250 or less that you would normally possess, but only
-      when you have none available and intend to use it immediately; created items cannot be stored. This
-      applies to in-world events, not dice rolls used to play the game."
+    effect: >-
+      You are able to subconsciously alter the fabric of reality to change small facts or circumstances. If your character
+      is confronting a “random” event such as a die roll, coin flip, or cards being dealt, the character may activate this
+      Feature to influence the event. In this scenario, the GM provides you with two possible outcomes, and you pick one of
+      them to actually occur. This means you always decide the outcome of binary events such as a coin flip; cheating cards
+      or slot machines is much harder, as there are multiple outcomes and you only get to pick between two. This Feature can
+      also be used to generate common items worth $250 or less that the character might normally possess, such as a Potion
+      or Poké Ball, when in a pinch. The character just happens to find the needed item among their belongings. This Feature
+      can only create items you wish to use at that moment, and of which you have none available; such as needing to heal a
+      Pokémon but having no Potions left. Items created with Reality Bender must be used quickly after activating the
+      feature and cannot be stored for later.
+    details:
+      - title: Doxy
+        text: >-
+          To be clear, this Feature refers to die rolls –in game-, not any die rolls used to PLAY the game. Also, GMs are
+          encouraged to whap any Warpers on the nose with a rolled up newspaper if they try to apply to this to combat…
+          except, perhaps, if they or their Pokémon attempts to use the Move Metronome…
     sourcePage: "195"
     prerequisites: Warper, Expert Guile
     relations:

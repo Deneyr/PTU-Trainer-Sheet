@@ -1,3 +1,16 @@
+## v0.4.143
+- Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath and Warper now have the full text of the book (Core pp. 174–195). Every Class of the Core book is now complete.
+- The Moves given by Aura Guardian, Aura Mastery and Hex Maniac Studies, and the Abilities given by Hex Maniac, The Power of Aura, Lay on Hands, Power of the Mind and Telepathic Awareness, are chosen on the sheet. Saved Trainers are asked to choose theirs.
+- A Ranked Feature asks for its options again at each Rank. Options reserved to a higher Rank, such as Hex, stay closed until then, and lowering the Rank removes those chosen with it.
+
+## v0.4.142
+- Dancer, Hunter, Musician, Provocateur, Rogue, Roughneck and Tumbler now have the full text of the book (Core pp. 152–153, 156–159, 163–173), so all nine Fighter Classes are complete.
+- The Abilities given by Dancer, Hunter, Musical Ability, Underhanded Tactics and Travel Archive are chosen on the sheet. Saved Trainers are asked to choose theirs.
+- Musician gives its three Songs, which appear on the profile without using a slot (Core p. 164).
+- Push Buttons gives the Demoralize Edge, or another Edge when the Trainer already has it, without using a slot (Core p. 166).
+- The rules of a Feature list the Moves it teaches.
+- Added Athletics to the Associated Skills of Dancer (Core p. 156).
+
 ## v0.4.141
 - Chef, Chronicler, Fashionista, Researcher and Survivalist now have the full text of the book (Core pp. 129–151), with their 26 Recipes, three Archives and nine Terrain Talents.
 - Recipes are listed under the Class tree. Those the Trainer qualifies for are open, and the others show what they need.

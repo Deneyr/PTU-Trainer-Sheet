@@ -30,12 +30,14 @@ trunk.yaml                  Official rules versions, oldest first
 - **`activation`** is written `<frequency> – <action>`, for example `Scene x2 – Free Action`. It can be left out for an Edge, which is Static unless the book says otherwise.
 - **`tags`** are the printed ones, without brackets: `[Class, +Speed, Ranked 3]`.
 - **`effect`** is the full text of the book, with its printed `trigger`, `target` and `note`. Entries not transcribed yet have a short `summary` instead. An element has one or the other.
-- **`moveList`** gives the Moves a Feature teaches, by Rank. Write `{move: Counter, choice: Limber}` for a Move that needs a given Class choice.
+- **`moveList`** gives the Moves a Feature teaches, by Rank. Write `{move: Counter, choice: Limber}` for a Move that needs a given Class choice. A Feature that isn’t Ranked has a single Rank: `{1: [Sing, Supersonic]}`.
 - **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page.
 - **`choice`** (Class) is the option picked with the Class, such as a Martial Artist Ability. The `tags` of the option apply to every Feature of the Class.
   Add `count` when the book asks for several, and `skillRank` when the options are Skills that need a minimum Rank. `plural` is only needed when the label doesn't just take an s.
   Add `countByFeatures: {2: 2, 4: 3}` when more options open with the Features of the Class: two from 2 Features, three from 4.
   An option can also list `skills` (the Type-Linked Skills), or `matches`: what it corresponds to in another Class, such as Attack for Cool.
+  A Feature that asks for options, such as the Ability of Underhanded Tactics, has the same `choice`. The option of a Class Feature goes on its Class.
+  A Ranked Feature asks for `count` options again at each Rank. Add `rank: 3` to an option that is only open from that Rank: `{name: Hex, rank: 3}`.
 - **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.

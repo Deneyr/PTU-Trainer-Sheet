@@ -4,11 +4,33 @@ id: aura-guardian
 name: Aura Guardian
 group: Supernatural
 tags: [Class, +Attack or Special Attack]
-description: Aura perception and Fighting-oriented powers.
+roles: [Trainer Combat, Travel and Investigation]
+description: Mystics who specialize in reading the Auras of others. High in Fighting-Type offense.
+introduction: >-
+  Aura Guardians have the rare ability to perceive and manipulate Aura, or the spiritual essence of all living things. At
+  the most basic level, Aura Guardians can know the intentions and emotions of others at a glance simply by viewing their
+  Aura. Aura Guardians can also project their own thoughts to others.
+
+  These abilities alone make Aura Guardians a boon to any traveling party, whether for the sake of watching out for shady
+  characters on their journey or even for pinpointing other living beings while traveling in the dark.
+
+  However, with training, Aura Guardians can do even more, projecting and manipulating their Aura to take the form of
+  devastating attacks. While similar to the abilities of psionics, the manipulation of Aura is fundamentally different in
+  that it uses raw spiritual energy instead of being a product of honed mental focus.
+
+  Aura Guardians tend to be most at home with Pokémon that can read Auras, though their abilities allow them to easily
+  befriend a variety of species.
 skills: [Intuition]
 skillsLabel: Intuition
+choice:
+  label: Move
+  count: 2
+  options:
+    - name: Detect
+    - name: Vacuum Wave
+    - name: Force Palm
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "177"
 prerequisites: Elemental Connection (Fighting)
 relations:
@@ -19,15 +41,16 @@ features:
     name: Aura Guardian
     tags: [Class, +Attack or Special Attack]
     activation: Static
-    summary: Choose two of Detect, Vacuum Wave, or Force Palm. You learn the chosen Moves.
+    effect: Choose two of Detect, Vacuum Wave, or Force Palm. You learn the chosen Moves.
     sourcePage: "177"
 
   - id: aura-guardian-aura-reader
     name: Aura Reader
     tags: [+Attack or Special Attack]
     activation: 2 AP – Swift Action
-    summary: You gain the Aura Reader Capability for the rest of the scene. If your Intuition is Adept Rank or
-      higher, you also gain the Aura Pulse Capability.
+    effect: >-
+      You gain the Aura Reader Capability for the rest of the scene. If your Intuition is Adept Rank or higher, you also
+      gain the Aura Pulse Capability.
     sourcePage: "177"
     prerequisites: Aura Guardian
     relations:
@@ -38,8 +61,13 @@ features:
     name: The Power of Aura
     tags: [+Attack or Special Attack, Ranked 2]
     activation: Static
-    summary: At each Rank, choose Scrappy or Aura Storm; you gain the chosen Ability. Rank 1 requires Aura
-      Guardian; Rank 2 also requires Expert Intuition.
+    effect: Each Rank, choose Scrappy or Aura Storm. You gain the Chosen Ability.
+    choice:
+      label: Ability
+      plural: Abilities
+      options:
+        - name: Scrappy
+        - name: Aura Storm
     sourcePage: "177"
     prerequisites: "Rank 1: Aura Guardian; Rank 2: Aura Guardian, Expert Intuition"
     relations:
@@ -55,9 +83,10 @@ features:
     tags: [+Attack or Special Attack]
     activation: 2 AP – Swift Action
     trigger: You use a damaging Aura Guardian Move against an adjacent foe
-    summary: When you use a damaging Aura Guardian Move against an adjacent foe, choose whether it deals Physical
-      or Special damage; add both Attack and Special Attack to the Damage Roll, and ignore Damage Reduction.
-      Does not stack with Twisted Power.
+    effect: >-
+      You may have the triggering Move deal damage as if it was your choice of Physical or Special Classes. Regardless, add
+      both your Attack and Special Attack Stats to the Damage Roll, and this attack ignores Damage Reduction. This does not
+      stack with Twisted Power.
     sourcePage: "177"
     prerequisites: Aura Guardian, Adept Intuition
     relations:
@@ -70,11 +99,17 @@ features:
     tags: [+Attack or Special Attack]
     activation: Scene x2 – Swift Action
     trigger: You use a Move with the Aura keyword
-    summary: "When you use a Move with the Aura keyword, gain an Aura Blessing that can be spent as a Free Action
-      Interrupt. Choose one effect: a barrier granting Damage Reduction equal to triple your Intuition Rank to
-      you or an ally within 5 meters until your next turn; cure your Volatile Status Affliction; or gain
-      Blindsense until the end of the Scene. You may have only one Aura Blessing at a time and need Aura Pulse
-      to use this Feature."
+    effect: >-
+      You gain an Aura Blessing that can be spent any time as a Free Action Interrupt. When you spend an Aura Blessing, you
+      choose one of the effects below. You may only have one Aura Blessing at a time, and you must have the Aura Pulse
+      Capability to use Ambient Aura.
+
+      » You create an energy barrier around you or an ally within 5 meters granting Damage Reduction equal to your Intuition
+      Rank tripled until the end of your next turn.
+
+      » You cure yourself of a Volatile Status Affliction.
+
+      » Gain the Blindsense Capability until the end of the Scene.
     sourcePage: "177"
     prerequisites: Aura Reader, Expert Intuition
     relations:
@@ -86,7 +121,15 @@ features:
     name: Aura Mastery
     tags: [+Attack or Special Attack]
     activation: Static
-    summary: Choose two of Aura Sphere, Focus Blast, Drain Punch, or Focus Punch; you learn the chosen Moves.
+    effect: Choose two of Aura Sphere, Focus Blast, Drain Punch, or Focus Punch. You learn the chosen Moves.
+    choice:
+      label: Move
+      count: 2
+      options:
+        - name: Aura Sphere
+        - name: Focus Blast
+        - name: Drain Punch
+        - name: Focus Punch
     sourcePage: "177"
     prerequisites: Aura Guardian, Expert Intuition
     relations:

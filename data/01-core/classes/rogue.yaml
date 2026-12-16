@@ -4,11 +4,21 @@ id: rogue
 name: Rogue
 group: Fighter
 tags: [Class, +Attack]
-description: Dirty fighting and opportunistic offense.
+roles: [Trainer Combat]
+description: A tricky fighter that excels in Dark-Type offense and using the Dirty Fighting Combat Maneuver.
+introduction: >-
+  The streets are a dangerous and eclectic place, where shady lurkers like the Rogue look to make a living off of others.
+  Why work an honest job when you can line your pockets with the wealth of others? The Rogue knows how to hit his enemies
+  when and where they least expect it, to punish them for getting too cocky, to kick them while they’re down.
+
+  Of course, you can’t always win a straight fight, even when fighting dirty, so ambushing them so they don’t have a chance
+  to fight back can always work. The Rogue class is suited for front-line combatants, and pairs up well with other physical
+  classes like Martial Artist and Roughneck. A Rogue who wants to use his mouth as another weapon would likely want to take
+  Provocateur, and of course, Ninjas fit the thief archetype nicely.
 skills: [Acrobatics, Athletics, Stealth]
 skillsLabel: Acrobatics, Athletics, Stealth
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "152"
 classFeaturePage: "169"
 prerequisites: Two of Acrobatics, Athletics, and Stealth at Novice Rank
 relations:
@@ -19,16 +29,19 @@ features:
     name: Rogue
     tags: [Class, +Attack]
     activation: Static
-    summary: You learn the Moves Feint Attack and Thief. Acrobatics, Athletics, and Stealth are your Rogue Skills
-      for Features that refer to Rogue Skills.
+    effect: You learn the Moves Feint Attack and Thief.
+    note: Acrobatics, Athletics, and Stealth are referred to as “Rogue Skills” as short-hand.
+    moveList: {1: [Feint Attack, Thief]}
     sourcePage: "169"
 
   - id: rogue-cutthroat
     name: Cutthroat
-    tags: [Weapon, +Attack]
+    tags: [+Attack, Weapon]
     activation: Static
-    summary: You may use Rogue Moves as Weapon Moves with Small Melee or Short Ranged Weapons, using the weapon’s
-      Range; you may also qualify for those Weapon Moves and resist Disarm Maneuvers using any Rogue Skill.
+    effect: >-
+      You may use Rogue Moves as Weapon Moves when wielding Small Melee Weapons or Short Ranged Weapons. If you do, Rogue
+      Moves instead have the same Range as your Weapon. Additionally, you may qualify for Weapon Moves for Small Melee or
+      Short Ranged Weapons and resist Disarm Maneuvers when wielding such Weapons using any Rogue Skill.
     sourcePage: "169"
     prerequisites: Rogue
     relations:
@@ -39,8 +52,10 @@ features:
     name: Dirty Fighting
     tags: [+Attack]
     activation: 1 AP – Swift Action
-    summary: After hitting with a Weapon Attack, you may immediately use Dirty Trick against a target in range; it
-      automatically hits, but still requires an Opposed Roll.
+    trigger: You hit a foe with Weapon Attack
+    effect: >-
+      After the attack is Resolved, you may immediately use the Dirty Trick Maneuver if the target is within range. You
+      automatically hit with Dirty Trick, but must still make an Opposed Roll.
     sourcePage: "169"
     prerequisites: Rogue, a Rogue Skill at Adept Rank
     relations:
@@ -52,7 +67,8 @@ features:
     name: Unexpected Attacks
     tags: [+Attack]
     activation: Static
-    summary: You learn the Moves Pursuit and Sucker Punch.
+    effect: You learn the Moves Pursuit and Sucker Punch.
+    moveList: {1: [Pursuit, Sucker Punch]}
     sourcePage: "169"
     prerequisites: Rogue, two Rogue Skills at Adept Rank
     relations:
@@ -64,7 +80,12 @@ features:
     name: Underhanded Tactics
     tags: [+Attack]
     activation: Static
-    summary: Choose the Ambush or Cruelty Ability.
+    effect: You gain your choice of Ambush or Cruelty.
+    choice:
+      label: Ability
+      options:
+        - name: Ambush
+        - name: Cruelty
     sourcePage: "169"
     prerequisites: Rogue, a Rogue Skill at Expert Rank
     relations:
@@ -76,7 +97,8 @@ features:
     name: Street Fighter
     tags: [+Attack]
     activation: Static
-    summary: You learn the Moves Assurance and Payback.
+    effect: You learn the Moves Assurance and Payback.
+    moveList: {1: [Assurance, Payback]}
     sourcePage: "169"
     prerequisites: Unexpected Attacks, two Rogue Skills at Expert Rank
     relations:
@@ -88,8 +110,15 @@ features:
     name: Scoundrel’s Strike
     tags: [+Attack]
     activation: Daily x3 – Swift Action
-    summary: After hitting with a Rogue Move, the target loses Hit Points equal to twice your highest Rogue Skill
-      Rank and suffers an additional effect based on Ambush or Cruelty; once per Scene per target.
+    trigger: You hit with a Rogue Move
+    effect: >-
+      The target loses Hit Points equal to your highest Rogue Skill Rank doubled, and an additional effect based on whether
+      you have the Ambush or Cruelty Ability. You may use Scoundrel’s Strike only once per Scene per target.
+
+      » Ambush: For 1 Full Round, the target is Slowed, cannot make Attacks of Opportunity, and takes a -2 penalty to all
+      rolls.
+
+      » Cruelty: For 1 Full Round, the target loses 5 Hit Points upon being hit by any damaging attack.
     sourcePage: "169"
     prerequisites: Underhanded Tactics, Street Fighter
     relations:

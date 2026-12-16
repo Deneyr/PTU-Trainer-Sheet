@@ -4,12 +4,30 @@ id: channeler
 name: Channeler
 group: Supernatural
 tags: [Class]
-description: Mystical bonds and synergy with Pokémon.
+roles: [Active Pokémon Support, Travel and Investigation]
+description: >-
+  A Class with the ability to bond closely with Pokémon and link them together with a mystical power for potent synergy in
+  battle.
+introduction: >-
+  Channelers are humans with rare mystic powers that allow them to commune with Pokémon through their auras at a primal
+  level. Often empathetic people with a great intuitive understanding of others’ emotions, they can take this expertise to a
+  whole other level with Pokémon, even acting as a conduit to connect the hearts of multiple Pokémon at once. For this
+  reason, Channelers are often valued in a traveling party, able to understand the intentions of wild Pokémon to avoid
+  conflict or obtain help.
+
+  A skilled Channeler is able to play upon this link to their Pokémon companions, becoming a one-man reconnaissance team by
+  linking their senses to those of a spread out group of Pokémon. Especially experienced Channelers can utilize the conduit
+  between their Pokémon to even greater effect, allowing their Pokémon to cover each other’s weaknesses through their
+  channeled link or sharing their preparedness for battle.
+
+  Channelers are more often kind than cruel due to their deep natural empathy, but some Channelers can come to prefer
+  Pokémon to humans, treating other humans with disdain and hostility.
 skills: [Intuition]
 skillsLabel: Intuition
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "179"
+classFeaturePages: 179-180
 prerequisites: Mystic Senses
 relations:
   requires:
@@ -20,9 +38,22 @@ features:
     tags: [Class]
     activation: At-Will – Swift Action
     target: A Pokémon.
-    summary: As a Swift Action, Channel a Pokémon. Channeling a Hostile Pokémon requires an Intuition Check (DC
-      15). You may end the Channel as a Free Action, may Channel a number of Pokémon up to your Intuition
-      Rank, and lose the Channel if the Pokémon moves more than 20 meters away.
+    effect: >-
+      You Channel the target Pokémon. If you attempt to Channel a Hostile Pokémon, you must make an Intuition Check with a
+      DC of 15 to Channel the target. You may stop Channeling a Pokémon as a Free Action at any time. You may Channel a
+      number of Pokémon at a time up to your Intuition Rank. If a Channeled Pokémon goes further than 20 meters from you,
+      they stop being Channeled.
+    note: >-
+      Channeler has a couple Features with the [Orders] tag. However, because they require that a Pokémon be Channeled,
+      which isn’t League Legal, they actually aren’t of any use in League Legal battles!
+    details:
+      - title: Channeling
+        text: >-
+          While Channeling a Pokémon, it may communicate its intentions, emotions, and motivations to you and you may
+          communicate similarly with them; neither party may be deceitful in this exchange. You also become aware of all of
+          its Moves, Abilities, and Capabilities. Allied Channeled Pokémon may always attempt Intercept Maneuvers for each
+          other, regardless of Loyalty. If you are Fainted, you stop Channeling all Pokémon. Whenever you Channel a Pokémon,
+          you have a vague knowledge of what has happened in the Pokémon’s past hour as if they were your own memories.
     sourcePage: "179"
 
   - id: channeler-shared-senses
@@ -30,10 +61,11 @@ features:
     tags: []
     activation: Bind 1 AP – Swift Action
     target: A Channeled Pokémon
-    summary: Imprint a Channeled Pokémon for the duration of this Feature and receive all of its sensory
-      information. Imprinted Pokémon ignore the Channeling distance limit. If multiple Pokémon are Imprinted,
-      you may concentrate on only one at a time and choose only one per round; stopping Channeling also ends
-      its Imprint.
+    effect: >-
+      You Imprint the target for the duration of this Feature. You receive all sensory information being sensed by Imprinted
+      Pokémon, and Imprinted Pokémon are not subject to the distance limit on Channeling. If you have Imprinted more than
+      one Pokémon, you may only concentrate on the senses of one Pokémon at a time, and only choose one such Pokémon per
+      round. If you stop Channeling a Pokémon, they are no longer Imprinted as well.
     sourcePage: "179"
     prerequisites: Channeler
     relations:
@@ -45,10 +77,20 @@ features:
     tags: [Orders, Stratagem]
     activation: Bind 2 AP – Standard Action
     target: A Channeled Pokémon
-    summary: "Choose a Channeled Pokémon (optionally as the target). While Bound, it gains an effect based on its
-      highest Combat Stat: Attack or Special Attack grants Bonus Damage for the corresponding attack type;
-      Defense or Special Defense grants matching Damage Reduction; Speed grants an Initiative bonus. Each
-      bonus equals your Intuition Rank."
+    effect: >-
+      When you use Spirit Boost, choose a Channeled Pokémon. You may choose the target of Spirit Boost if you wish. While
+      Spirit Boost is Bound, the target has one of the following effects, depending on the highest Combat Stat of the chosen
+      Pokémon. (In the event of a tie, you choose which Stat to use)
+
+      » Attack: The target gains Bonus Damage when using Physical attacks equal to your Intuition Rank.
+
+      » Defense: The target gains Damage Reduction against Physical attacks equal to your Intuition Rank.
+
+      » Special Attack: The target gains gain Bonus Damage when using Special attacks equal to your Intuition Rank.
+
+      » Special Defense: The target gains Damage Reduction against Special attacks equal to your Intuition Rank.
+
+      » Speed: The target gains a bonus to their Initiative equal to your Intuition Rank.
     sourcePage: "179"
     prerequisites: Channeler
     relations:
@@ -59,8 +101,9 @@ features:
     name: Battle Synchronization
     tags: [Orders]
     activation: Scene x3 – Standard Action
-    summary: For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain
-      +1 Accuracy and +1 Evasion against that foe for the duration of this Feature.
+    effect: >-
+      For one full round, whenever a Channeled Pokémon successfully hits a foe, all Channeled Pokémon gain +1 Accuracy and
+      +1 Evasion against that foe for the duration of this Feature.
     sourcePage: "179"
     prerequisites: Channeler
     relations:
@@ -72,10 +115,15 @@ features:
     tags: []
     activation: 2 AP – Swift Action
     target: Channeled Pokémon
-    summary: "Choose one effect targeting Channeled Pokémon: trade all Combat Stages for one Stat between two
-      Channeled Pokémon; transfer a Coat between them; or expend a willing Pokémon’s Scene or Daily Move use
-      to refresh another Channeled Pokémon’s Scene Move. The refresh option can affect each Pokémon only once
-      per Scene."
+    effect: >-
+      Choose One Effect:
+
+      » Trade all Combat Stages for a single Stat between two Channeled Pokémon
+
+      » Transfer a Coat from one Channeled Pokémon to another.
+
+      » Give up a use of Scene or Daily Move from one willing Channeled Pokémon to regain use of a Scene Move which another
+      Channeled Pokémon has used. This effect may only refresh a Move for each Pokémon once per Scene.
     sourcePage: "180"
     prerequisites: Channeler, Adept Intuition
     relations:
@@ -88,9 +136,11 @@ features:
     tags: []
     activation: Scene x2 – Free Action
     trigger: A Channeled Pokémon would be Fainted by a damaging attack
-    summary: When a Channeled Pokémon would be Fainted by a damaging attack, choose any number of Channeled
-      Pokémon including the triggering one. Divide the attack damage among them; for each that Resists or is
-      Immune to the attack Type, reduce the damage by your Intuition Rank before calculations.
+    effect: >-
+      Choose any number of Channeled Pokémon, which must include the triggering Pokémon. Instead of resolving the attack
+      normally, divide the damage from the attack by the number of chosen Pokémon. Each chosen Pokémon then loses that many
+      Hit Points. For each chosen Pokémon that Resists or is Immune to the Type of the triggering attack, subtract your
+      Intuition Rank from the damage of the attack before all calculations.
     sourcePage: "180"
     prerequisites: Channeler, Expert Intuition
     relations:
@@ -103,8 +153,9 @@ features:
     tags: []
     activation: Daily x2 – Standard Action
     target: Channeled Pokémon
-    summary: Distribute 5 points in any way among Pokémon you are Channeling. Each point assigned to a Pokémon
-      grants it one Tick of Hit Points.
+    effect: >-
+      Distribute 5 points in any way among Pokémon you are Channeling. For each point you assign to a Channeled Pokémon,
+      they gain a Tick of Hit Points.
     sourcePage: "180"
     prerequisites: Pain Dampening, Master Intuition
     relations:

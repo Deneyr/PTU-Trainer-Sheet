@@ -4,11 +4,22 @@ id: tumbler
 name: Tumbler
 group: Fighter
 tags: [Class, +Speed]
-description: Mobile combat and evasive movement.
+roles: [Trainer Combat]
+description: A quick fighter based on mobility and Flying-Type offense.
+introduction: >-
+  Tumblers, much like Athletes, put great emphasis on keeping their bodies in shape and pushing their limits. Where the two
+  differ is that Tumblers put much more focus on their physical finesse and dexterity than they do on power or speed. They
+  also don’t go to the same lengths to coach their Pokémon to do the same. Tumblers don’t like being tied down or staying in
+  one place too long, and not even their own Pokémon are going to hold them back!
+
+  Acrobatics isn’t just for the circus. The high mobility and speed gained from a life of practiced jumps and gives Tumblers
+  an edge in battle that lets them outmaneuver burlier foes. The Tumbler class provides a Trainer with a few additional
+  offensive outlets, but its big draw is mobility; Tumbler is all about jumping, moving, and rolling with the punches. This
+  class provides you a lot of tools to get around a battlefield quickly, and ensure that nothing will slow or hold you down.
 skills: [Acrobatics]
 skillsLabel: Acrobatics
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "153"
 classFeaturePage: "173"
 prerequisites: Acrobat
 relations:
@@ -19,14 +30,15 @@ features:
     name: Tumbler
     tags: [Class, +Speed]
     activation: Static
-    summary: You gain the Run Away Ability.
+    effect: You gain the Run Away Ability.
     sourcePage: "173"
 
   - id: tumbler-aerialist
     name: Aerialist
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Aerial Ace and Splash.
+    effect: You learn the Moves Aerial Ace and Splash.
+    moveList: {1: [Aerial Ace, Splash]}
     sourcePage: "173"
     prerequisites: Tumbler
     relations:
@@ -37,9 +49,10 @@ features:
     name: Quick Gymnastics
     tags: [+Speed]
     activation: 1 AP – Free Action
-    summary: After hitting with an Attack, making a Jump, or standing up from being Tripped, you may Shift 2
-      meters. Until the end of your next turn, you do not count as Flanked or trigger Attacks of Opportunity;
-      the triggering action also does not provoke Attacks of Opportunity.
+    trigger: You hit with an Attack; you make a Jump; or you stand up from being Tripped
+    effect: >-
+      You may may Shift 2 Meters. You don’t count as Flanked or trigger Attacks of Opportunity until the end of your next
+      turn. Additionally, if you activate this Feature, the triggering action does not provoke Attacks of Opportunity.
     sourcePage: "173"
     prerequisites: Tumbler
     relations:
@@ -50,7 +63,7 @@ features:
     name: Quick Reflexes
     tags: [+Speed]
     activation: Static
-    summary: You gain the Dodge Ability.
+    effect: You gain the Dodge Ability.
     sourcePage: "173"
     prerequisites: Tumbler, Expert Acrobatics
     relations:
@@ -62,7 +75,8 @@ features:
     name: Death From Above
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Acrobatics and Bounce.
+    effect: You learn the Moves Acrobatics and Bounce.
+    moveList: {1: [Acrobatics, Bounce]}
     sourcePage: "173"
     prerequisites: Aerialist, Expert Acrobatics
     relations:
@@ -74,9 +88,18 @@ features:
     name: Flip Out
     tags: [+Speed]
     activation: Static
-    summary: "Your Tumbler Moves gain additional effects: Aerial Ace may gain Pass if you forgo its Critical Hit
-      test; Splash can act as an Interrupt once per Scene and grant Damage Reduction; Acrobatics can gain its
-      extra damage while holding an Item; Bounce avoids triggering Hazards and can destroy nearby Hazards."
+    effect: >-
+      Your Tumbler Moves gain additional effects.
+
+      » Aerial Ace: If you choose not to test for a Critical Hit, Aerial Ace gains the Pass Keyword.
+
+      » Splash: Once a Scene, you may use Splash as if it had the Interrupt keyword upon getting hit with an attack. If you
+      do, you gain Damage Reduction against that attack equal to twice your Acrobatics Rank.
+
+      » Acrobatics: You may activate Acrobatics’s extra damage even while holding an Item.
+
+      » Bounce: When you use Bounce, you don’t trigger Hazards that turn and may choose to destroy all Hazards in your
+      landing square and adjacent squares.
     sourcePage: "173"
     prerequisites: Aerialist, Adept Acrobatics
     relations:
@@ -88,8 +111,10 @@ features:
     name: Burst of Speed
     tags: [+Speed]
     activation: Scene – Free Action
-    summary: At the end of your turn, choose an Initiative Count no greater than half your Initiative; you may
-      take an extra turn at that point in the round.
+    trigger: You end your turn
+    effect: >-
+      Select an Initiative Count equal to half of your own Initiative or less; you may take an extra turn at that point in
+      the round.
     sourcePage: "173"
     prerequisites: 5 Tumbler Features, Master Acrobatics
     relations:

@@ -4,11 +4,24 @@ id: roughneck
 name: Roughneck
 group: Fighter
 tags: [Class, +Defense]
-description: Fear-based pressure and personal resilience.
+roles: [Trainer Combat]
+description: >-
+  A fighter specializing in using fear to overwhelm their foes. They can not only debuff their opponents but also come with
+  a suite of Features and Moves to improve their survivability in battle.
+introduction: >-
+  Fear is a powerful tool in battles, and Roughnecks understand that well. As a Roughneck beats down their opponents, they
+  also demoralize them and make it harder for their foe to fight back the longer the fight goes on and the more scare
+  tactics they can apply. To make matters even worse for their opponents, Roughnecks know how to outlast their enemies in a
+  fight, and they will shrug off blows that would knock out lesser fighters.
+
+  Roughneck makes a good counterpart to other Trainer Combat Classes such as Martial Artist or Athlete, Provocateur also
+  makes an obvious pairing for Roughneck, especially with the synergy between Roughneck’s Social Moves and Provocateur’s
+  Push Buttons and Quick Wit Features. Roughneck can also be used to give a little extra versatility to Classes focused on
+  Pokémon Support such as Taskmaster or Tough Expert.
 skills: [Intimidate]
 skillsLabel: Intimidate
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "153"
 classFeaturePage: "171"
 prerequisites: Novice Athletics, Intimidating Presence
 relations:
@@ -21,16 +34,17 @@ features:
     tags: [Class, +Defense]
     activation: 1 AP – Swift Action
     trigger: You hit a foe with an Attack
-    summary: When you hit a foe with an Attack, you may spend 1 AP as a Swift Action to lower one Combat Stage of
-      your choice on that foe.
+    effect: The foe loses a Combat Stage in the Stat of your choice.
     sourcePage: "171"
 
   - id: roughneck-menace
     name: Menace
     tags: [+Defense]
     activation: At-Will – Swift Action
-    summary: After hitting a foe with the Terrorize Manipulation, the target’s Initiative is reduced to 0 until
-      their next turn; for one full round, attacks against them gain an increased Flinch chance.
+    trigger: You hit a foe with the Terrorize Manipulation
+    effect: >-
+      Until their next turn, the target has their Initiative lowered to 0. For one full round, attacks against them cause
+      them to Flinch on 17+ or have their existing Flinch Range increased by +4.
     sourcePage: "171"
     prerequisites: Roughneck
     relations:
@@ -41,9 +55,12 @@ features:
     name: Mettle
     tags: [+Defense]
     activation: Scene x2 – Free Action
-    summary: When you take Massive Damage or Intercept a Damaging Attack, resolve the damage as if the attack were
-      resisted one step; the attacker then loses 2 Combat Stages in the Attack Stat used.
+    target: You take Massive Damage or Intercept a Damaging Attack.
+    effect: >-
+      Resolve Damage as if the triggering attack was resisted one step. The triggering foe then loses 2 Combat Stages in the
+      Attack Stat used by the triggering Attack.
     sourcePage: "171"
+    dataNote: The book prints the Trigger of this Feature after “Target:” (Core p. 171).
     prerequisites: Roughneck
     relations:
       requires:
@@ -53,7 +70,8 @@ features:
     name: Malice
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Mean Look and Chip Away.
+    effect: You learn the Moves Mean Look and Chip Away.
+    moveList: {1: [Mean Look, Chip Away]}
     sourcePage: "171"
     prerequisites: Roughneck, Adept Intimidate
     relations:
@@ -65,10 +83,23 @@ features:
     name: Fearsome Display
     tags: [+Defense]
     activation: 2 AP – Swift Action
-    summary: "When you use Leer or a Roughneck Move, that Move gains the listed additional effect: Leer improves
-      Critical Range against affected foes; Chip Away treats the target as Vulnerable; Headbutt sets
-      Initiative to 0; Glare removes 2 Speed Combat Stages; Mean Look Suppresses; Endure grants Temporary Hit
-      Points; Slack Off cures one Status Affliction."
+    trigger: You use Leer or a Roughneck Move
+    effect: >-
+      The Move gains additional effects.
+
+      » Leer: Attacks against affected foes gain a +2 Bonus to their Critical Range for one full round.
+
+      » Chip Away: The target is considered Vulnerable against this attack.
+
+      » Headbutt: The target has their Initiative set to 0 until the end of their next turn.
+
+      » Glare: The target loses 2 Speed Combat Stages. This occurs whether Glare hits or misses.
+
+      » Mean Look: The target is Suppressed.
+
+      » Endure: You gain two Ticks of Temporary Hit Points.
+
+      » Slack Off: You are cured of one Status Affliction.
     sourcePage: "171"
     prerequisites: Malice
     relations:
@@ -79,7 +110,8 @@ features:
     name: Cruel Gaze
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Glare and Headbutt.
+    effect: You learn the Moves Glare and Headbutt.
+    moveList: {1: [Glare, Headbutt]}
     sourcePage: "171"
     prerequisites: Roughneck, Expert Intimidate
     relations:
@@ -91,7 +123,8 @@ features:
     name: Tough as Nails
     tags: [+Defense]
     activation: Static
-    summary: You learn the Moves Endure and Slack Off.
+    effect: You learn the Moves Endure and Slack Off.
+    moveList: {1: [Endure, Slack Off]}
     sourcePage: "171"
     prerequisites: 3 Roughneck Features, Master Intimidate
     relations:

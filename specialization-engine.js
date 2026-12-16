@@ -12,8 +12,8 @@
   const LEGACY_FIELDS=['specializationId','specializationType','classInstanceId','classInstanceType','chosenType','legacyMigration'];
   const isBranch=item=>Boolean(item?.tags?.includes('Branch'));
   const isRoot=item=>Boolean(item?.tags?.includes('Class'));
-  // Entry fields holding the options of a Class. Most Classes with a choice ask for a single one.
-  const choiceKeys=cls=>Array.from({length:Math.max(cls?.choice?.count||1,...Object.values(cls?.choice?.countByFeatures||{}))},(_,index)=>index?`choice${index+1}`:'choice');
+  // Entry fields holding the options of a Class or Feature. Most choices ask for a single one. ranks: highest Rank of the Feature.
+  const choiceKeys=(item,ranks=1)=>Array.from({length:Math.max(item?.choice?.count||1,...Object.values(item?.choice?.countByFeatures||{}))*ranks},(_,index)=>index?`choice${index+1}`:'choice');
   // How many options a Class asks for now. Some grow with the Features of the Class: {2: 2} means two from 2 Features.
   function choiceCount(cls,classFeatures=0){
     const {count=1,countByFeatures={}}=cls?.choice||{};
@@ -21,9 +21,11 @@
   }
 
   function chosenOptions(cls,entry){
-    const keys=choiceKeys(cls);
-    return (cls?.choice?.options||[]).filter(option=>keys.some(key=>entry?.[key]===option.name));
+    const names=Object.entries(entry||{}).filter(([key])=>/^choice\d*$/.test(key)).map(([,name])=>name);
+    return (cls?.choice?.options||[]).filter(option=>names.includes(option.name));
   }
+  // A Ranked Feature asks for its options again at each Rank. Rank at which the option of that position is chosen.
+  const choiceRank=(item,index)=>Math.floor(index/(item.choice.count||1))+1;
   // A Feature taken again in each specialization of its Class.
   const isRepeatable=(cls,feature)=>isBranch(cls)&&isBranch(feature)&&!isRoot(feature);
 
@@ -81,5 +83,5 @@
     return {classes:entries,features:owned};
   }
 
-  root.PTUSpecializationEngine=Object.freeze({isBranch,isRepeatable,choiceKeys,choiceCount,chosenOptions,specializationOf,holds,migrate});
+  root.PTUSpecializationEngine=Object.freeze({isBranch,isRepeatable,choiceKeys,choiceCount,choiceRank,chosenOptions,specializationOf,holds,migrate});
 })(typeof window!=='undefined'?window:globalThis);

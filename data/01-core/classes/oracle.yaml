@@ -4,11 +4,21 @@ id: oracle
 name: Oracle
 group: Supernatural
 tags: [Class, +Special Defense]
-description: Foresight, divination and investigative abilities.
+roles: [Travel and Investigation, Trainer Combat]
+description: Oracles are mystics who can read the lines of fate and divine the future with their powers.
+introduction: >-
+  Oracles have trained their mystic abilities to a mastery over past and future. With a few minutes of concentration, an
+  Oracle can glean the recent events surrounding an area or object, and their intuitive nature often guides them to draw
+  conclusions or find objects that elude the grasp of others.
+
+  This is not to say that Oracles cannot also apply their powers to battle - it turns out that peering into the future is
+  quite an advantage in battle. Oracles can use their abilities to more readily assure that their attacks and those of their
+  allies strike true or to avoid the attacks of others. Illusions mean nothing to them, and they can warn their allies of
+  such supernatural attempts at misdirection.
 skills: [Intuition, Perception]
 skillsLabel: Intuition, Perception
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "174"
 classFeaturePage: "186"
 prerequisites: Mystic Senses, Novice Perception
 relations:
@@ -20,18 +30,51 @@ features:
     name: Oracle
     tags: [Class, +Special Defense]
     activation: Static
-    summary: You gain the Pickup Ability.
+    effect: You gain the Pickup Ability.
     sourcePage: "186"
 
   - id: oracle-divination
     name: Divination
     tags: [+Special Defense]
     activation: Daily x3 – Extended Action
-    summary: You may perform an Augury or Scrying. Augury provides a vision, dream, or similar that may depict
-      past, present, or future events; its clarity and recall are at the GM’s discretion. Scrying shows
-      visions of what happened to an item you are touching or your current location over the previous 24
-      hours; images may be jumbled or unclear.
-    sourcePage: "186"
+    effect: You may perform an Augury or Scrying.
+    details:
+      - title: Augury
+        text: >-
+          Target: Self
+
+          Effect: The user has a vision, dream, or similar that may depict past, present, or future events. The clarity of
+          the dream may vary, as well as the user’s ability to remember it. See the next page for more details.
+      - title: Scrying
+        text: >-
+          Target: An item you are touching, or your current location
+
+          Effect: You see visions of what has happened to the target over the last 24 hours. The images may be jumbled or
+          unclear, to the discretion of your GM. See the next page for more details.
+      - title: Scrying and Augury
+        text: >-
+          GM’s of the world! It’s up to you to make Scrying and Augury fun, and “worth it”. So here’s some advice.
+
+          First, you and your player should negotiate their PC’s method for scrying and making auguries. Maybe they need to
+          read tea leaves to use this ability; or gaze into open flames. Maybe they trigger it “Accidentally” while
+          sleeping, or during another mundane activity. Maybe they need to pry information from an enigmatic Spiritomb that
+          appears to them after they light a candle and say a prayer. If you want to be thoroughly boring, maybe they only
+          need to focus on activating their mystic abilities. Have fun with coming up with a method; it should be something
+          that’s relatively easy to do though, regardless of their location (don’t make them have to buy expensive items to
+          do it each time, or to scale a specific mountain in the region just to activate this ability!).
+
+          Next, consider how you as a GM want to give information. You shouldn’t feel obligated to spoil plot points that
+          you don’t want to hand out; at the same time, this is a great way to give information to a PC that you DO want
+          them to know. Don’t be afraid to make things vague enough that they don’t make sense at the time, but do make
+          sense later; don’t ALWAYS do this though, or the warnings given to them by their powers will feel more like taunts
+          if they never realize their meaning until it’s too late to do anything about it.
+
+          Scrying is the more straightforward effect and shouldn’t be too difficult. Simply consider how you want to present
+          the information. Augury is a bit more subtle. Again, don’t be afraid to be vague occasionally, or to give
+          incomplete information (e.g. - “You gain a feeling you shouldn’t trust <insert name here>, but you don’t know why”
+          or “You see a rare herd of Kangaskhan and sense that they’re nearby, but you don’t know in which direction” are
+          examples of perfectly acceptable visions).
+    sourcePage: "186–187"
     prerequisites: Oracle
     relations:
       requires:
@@ -41,9 +84,17 @@ features:
     name: Unveiled Sight
     tags: [+Special Defense]
     activation: Static
-    summary: You see through Illusions, are immune to Moves with the Illusion keyword, prevent Double Team from
-      being activated against you, and bypass Substitutes. As a Standard Action, you may create a Burst 4 that
-      dispels all Illusion effects within.
+    effect: >-
+      You can see through Illusions. This means you can spot Illusions from the Illusionist capability, Illusion Ability,
+      and Genjutsu Feature as being fake. You are immune to Moves with the Illusion keyword, Double Team cannot be activated
+      against you, and you bypass Substitutes. As a Standard Action, you can create a Burst 4, dispelling all Illusion
+      effects within.
+    details:
+      - title: Disguises and Illusions
+        text: >-
+          Disguises in general refer to things with physical components; a mundane disguise would be the kind with props and
+          fake moustaches and the like. An example of a magical disguise would be a Ditto’s transformation. Illusions are
+          magical effects, such as the Move Double Team, Substitute, or the Illusion Ability.
     sourcePage: "186"
     prerequisites: Oracle
     relations:
@@ -54,8 +105,9 @@ features:
     name: Small Prophecies
     tags: [+Special Defense]
     activation: 1 AP – Swift Action
-    summary: Roll 1d20 and note the result. Until the end of your next turn, you may replace one d20 roll made by
-      you or a willing ally with that result.
+    effect: >-
+      Roll 1d20 and note the result. Until the end of your next turn, you may choose to replace a single d20 roll you or a
+      willing ally makes with the noted result.
     sourcePage: "186"
     prerequisites: Divination, Adept Perception
     relations:
@@ -68,10 +120,13 @@ features:
     tags: [+Special Defense]
     activation: Bind 1 AP – Extended Action
     target: A willing Trainer
-    summary: Mark a willing Trainer to perceive the world through their senses while you concentrate. You may
-      maintain a number of Marks equal to half your Perception Rank, but concentrate on only one at a time. A
-      target may end the effect or temporarily deny access to their senses; you have a rough sense of each
-      marked target’s distance and direction.
+    effect: >-
+      You mark the target with a mystical power which allows you to close your eyes and focus to perceive the world with
+      their senses from their perspective. You may Bind this Ability multiple times, each time on a different target, but
+      you may only concentrate on one Mark of Vision at a time, and you may only have a number of Marks at one time equal to
+      half your Perception Rank. A target may choose to end this effect at any time, or to deny you access to their senses
+      temporarily without ending the effect entirely. You have a rough sense of how far away and in what direction marked
+      targets are.
     sourcePage: "186"
     prerequisites: Oracle, Adept Perception
     relations:
@@ -83,7 +138,7 @@ features:
     name: Two-Second Preview
     tags: [+Special Defense]
     activation: Static
-    summary: You gain the Instinct Ability.
+    effect: You gain the Instinct Ability.
     sourcePage: "186"
     prerequisites: 3 Oracle Features, Expert Perception
     relations:
@@ -95,7 +150,8 @@ features:
     name: Prescience
     tags: [+Special Defense]
     activation: Scene – Free Action
-    summary: When you are hit by an attack, the attack instead misses.
+    trigger: You are hit by an attack
+    effect: The attack instead misses.
     sourcePage: "186"
     prerequisites: Unveiled Sight, Master Perception
     relations:

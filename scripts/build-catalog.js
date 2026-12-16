@@ -35,7 +35,7 @@ const FIELDS = {
   },
   generalFeature: { ...RULE_FIELDS, tags: 'array!' },
   grantedFeature: {
-    ...RULE_FIELDS, category: 'string', tags: 'array!', prerequisites: 'string', dataNote: 'string', maxTimes: 'number'
+    ...RULE_FIELDS, category: 'string', tags: 'array!', prerequisites: 'string', dataNote: 'string', maxTimes: 'number', choice: 'object'
   },
   class: {
     id: 'string!', name: 'string!', group: 'string!', tags: 'array!', roles: 'array', description: 'string', introduction: 'string', skills: 'array!',
@@ -45,7 +45,7 @@ const FIELDS = {
   },
   classFeature: {
     ...omit(RULE_FIELDS, 'category'), tags: 'array!', prerequisites: 'string',
-    specialization: 'string', dataNote: 'string'
+    specialization: 'string', dataNote: 'string', choice: 'object'
   }
 };
 
@@ -218,16 +218,24 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
       for (const id of kind === 'byChoice' ? Object.values(grant.byChoice) : [grant.feature]) { const problem = grantable(id); if (problem) report(where, problem); }
     }
   }
-  for (const { record, file } of classes) {
+  for (const { record, file } of everything) {
     if (!record.choice) continue;
-    const where = `${file} › choice`, { label, plural = '', options, count = 1, countByFeatures = {}, skillRank, ...unknown } = record.choice;
+    const where = classIds.has(record.id) ? `${file} › choice` : `${file} › ${record.id} › choice`, ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), { label, plural = '', options, count = 1, countByFeatures = {}, skillRank, ...unknown } = record.choice;
     if (typeof label !== 'string' || typeof plural !== 'string' || !Array.isArray(options) || options.length < 2 || Object.keys(unknown).length) report(where, 'needs a "label" and at least two "options"');
     if (!Number.isInteger(count) || count < 1 || (skillRank && !RANKS.includes(skillRank))) report(where, 'has an invalid "count" or "skillRank"');
     if (Object.entries(countByFeatures).some(([needed, total], index, list) => !(Number(needed) > 0) || !Number.isInteger(total) || total <= (index ? list[index - 1][1] : count) || total > options?.length)) report(where, '"countByFeatures" must give more options each time');
-    for (const { name, ability, matches, skills = [], tags = [], ...other } of Array.isArray(options) ? options : []) {
+    for (const { name, ability, matches, rank, skills = [], tags = [], ...other } of Array.isArray(options) ? options : []) {
       if (typeof name !== 'string' || [ability, matches].some(value => value !== undefined && typeof value !== 'string') || VALUES.skill(skills) || Object.keys(other).length) report(where, `invalid option ${JSON.stringify(name)}`);
+      if (rank !== undefined && !(Number.isInteger(rank) && rank >= 1 && rank <= ranks && ranks > 1)) report(where, `"${name}" has no Rank ${rank}`);
       for (const tag of tags) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
     }
+    // Each Rank must find enough options that it may choose and that are still free.
+    for (let at = 1; at <= ranks; at++) if (options?.filter(option => (option.rank || 1) <= at).length < count * at) report(where, `has too few options for Rank ${at}`);
+  }
+  // The choice of a Feature is stored on its entry: a Feature that is only derived can't have one, and that of a Class Feature goes on its Class.
+  const derived = new Set(everything.flatMap(({ record }) => record.relations?.grants || []).flatMap(grant => grant.byChoice ? Object.values(grant.byChoice) : [grant.feature]));
+  for (const { record, file } of [...features, ...grantedFeatures]) {
+    if (record.choice && (record.tags.includes('Class') || derived.has(record.id) || record.choice.countByFeatures)) report(`${file} › ${record.id}`, 'only an acquired Feature can have a choice, without "countByFeatures": the choice of a Class Feature belongs to its Class');
   }
   checkSpecializations();
   const categories = { edges: new Set(edges.map(({ record }) => record.category)), features: new Set(features.map(({ record }) => record.category)) };

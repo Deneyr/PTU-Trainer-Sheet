@@ -4,11 +4,27 @@ id: telepath
 name: Telepath
 group: Supernatural
 tags: [Class, +Special Defense]
-description: Mind reading and mental investigation or attacks.
+roles: [Travel and Investigation, Trainer Combat]
+description: >-
+  Mind readers who have a focus on out-of-battle investigation with their powers but can mentally assault their foes as
+  well.
+introduction: >-
+  It’s hard to keep a secret from a Telepath. They are psionics with a mastery of the mind, both their own and others’. With
+  a thought, they can hone their own minds to better focus in a fight, and they can learn to easily avoid being caught in
+  friendly fire.
+
+  However, their most iconic ability, and that which gives them their reputation, is the ability to read the surface
+  thoughts of others. With training, they can even plant thoughts in others’ heads, guiding them toward lines of thinking
+  that better allow their mind reading to get at secrets that aren’t often on someone’s mind, or guiding them toward a
+  particular action without them being aware at all of the manipulation.
+
+  Telepaths who dedicate themselves to the combat arts find themselves with the advantage of being able to lock onto
+  someone’s movements through their thoughts, ensuring their attacks hit. They can also telepathically warn their allies of
+  their next move, ensuring they never cause a casualty through friendly fire.
 skills: [Focus, Intuition]
 skillsLabel: Focus, Intuition
 featureTreeStatus: transcribed
-classDirectoryPages: 71–72
+classDirectoryPages: "175"
 classFeaturePage: "193"
 prerequisites: Elemental Connection (Psychic), Iron Mind, Novice Intuition
 relations:
@@ -21,14 +37,15 @@ features:
     name: Telepath
     tags: [Class, +Special Defense]
     activation: 2 AP – Swift Action
-    summary: Spend 2 AP as a Swift Action to gain the Telepathy Capability for the rest of the Scene.
+    effect: You gain the Telepathy Capability for the rest of the scene.
     sourcePage: "193"
 
   - id: telepath-honed-mind
     name: Honed Mind
     tags: [+Special Defense]
     activation: Static
-    summary: You learn the Moves Mind Reader and Calm Mind.
+    effect: You learn the Moves Mind Reader and Calm Mind.
+    moveList: {1: [Mind Reader, Calm Mind]}
     sourcePage: "193"
     prerequisites: Telepath
     relations:
@@ -39,7 +56,12 @@ features:
     name: Telepathic Awareness
     tags: [+Special Defense]
     activation: Static
-    summary: Choose Gentle Vibe or Telepathy. You gain the chosen Ability.
+    effect: Choose Gentle Vibe or Telepathy. You gain the chosen Ability.
+    choice:
+      label: Ability
+      options:
+        - name: Gentle Vibe
+        - name: Telepathy
     sourcePage: "193"
     prerequisites: Telepath
     relations:
@@ -50,9 +72,10 @@ features:
     name: Thought Detection
     tags: [+Special Defense]
     activation: Scene – Standard Action
-    summary: You become aware of the number of living Humans or Pokémon within a radius equal to three times your
-      Focus Rank. Pokémon or Trainers with Mindlock are not detected. You may use this Feature only while you
-      have the Telepathy Capability.
+    effect: >-
+      You become aware of the number of living Humans or Pokémon within X meters of yourself; X is equal to your Focus Rank
+      tripled. Pokémon or Trainers with the Mindlock Capability are not detected by this Ability. You may only use Thought
+      Detection as long as you have the Telepathy Capability.
     sourcePage: "193"
     prerequisites: Telepathic Awareness
     relations:
@@ -63,9 +86,11 @@ features:
     name: Telepathic Warning
     tags: [+Special Defense]
     activation: 1 AP – Free Action
-    summary: "Trigger: You or an Ally use an Attack. All allies that would be hit may take a Shift Action as an
-      Interrupt to move out of the attack’s area of effect. This leaves discoverable Psychic Residue on each
-      affected ally; you may use this Feature only while you have the Telepath Capability."
+    trigger: You or an Ally use an Attack
+    effect: >-
+      You’re able to give your allies heed of attacks. All allies that would be hit by the attack may take a Shift Action as
+      an Interrupt to move out of the area of effect of the attack. Using this leaves discoverable Psychic Residue on each
+      affected ally. You may only use Telepathic Warning as long as you have the Telepath Capability.
     sourcePage: "193"
     prerequisites: Telepathic Awareness, Expert Focus or Intuition
     relations:
@@ -77,7 +102,8 @@ features:
     name: Mental Assault
     tags: [+Special Defense]
     activation: Static
-    summary: You learn the Moves Extrasensory and Psyshock.
+    effect: You learn the Moves Extrasensory and Psyshock.
+    moveList: {1: [Extrasensory, Psyshock]}
     sourcePage: "193"
     prerequisites: Telepath, Expert Focus or Intuition
     relations:
@@ -90,11 +116,14 @@ features:
     tags: [+Special Defense]
     activation: Bind 1 AP – Standard Action
     target: Pokémon or Trainers
-    summary: "Target: Pokémon or Trainers. While this Feature is Bound, you plant a thought in the target’s mind;
-      they naturally assume it was their own, but may not act on it if it is against their nature. A specific
-      planted thought may draw related surface thoughts. Use leaves discoverable psychic residue. You may use
-      Suggestion only while you have the Telepathy Capability, but may keep it Bound without Telepathy
-      active."
+    effect: >-
+      You smoothly plant a thought into the subject’s head that lasts as long as this Feature is Bound. They won’t know
+      exactly why or how they thought of it; they will naturally assume they thought of it themselves, and their brain will
+      attempt to get there as logically as it can. The target may not necessarily act on the Suggestion, especially if it is
+      against their nature. Using Suggestion to plant a specific thought may cause the target to think about a specific
+      subject, dredging up surface thoughts related to the matter. Using this on a target leaves discoverable psychic
+      residue. You may only use Suggestion as long as you have the Telepathy Capability, though you may keep it Bound
+      without having Telepathy active.
     sourcePage: "193"
     prerequisites: Honed Mind, Master Focus or Intuition
     relations:

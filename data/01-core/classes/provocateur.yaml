@@ -4,12 +4,23 @@ id: provocateur
 name: Provocateur
 group: Fighter
 tags: [Class, +Speed]
-description: Social disruption and Manipulate tactics.
+roles: [Trainer Combat]
+description: >-
+  Mislead, frighten, and seduce. The Provocateur specializes in disorienting Social Moves and the Manipulate Maneuver.
+introduction: >-
+  Striking someone through the heart doesn’t need a weapon. They often say the pen is mightier than the sword, but the mouth
+  is just as effective. A few choice words can easily make your foes lose their minds, whether through rage, befuddlement,
+  or despair. Who needs to get your hands dirty when your words can do all the work for you?
+
+  Provocateur is a useful Class for all sorts of builds. Pokemon support builds can use it to soften up foes for their
+  pokemon or allies to finish off more quickly, and combat builds can use it to make their foes more vulnerable to their
+  attacks. Of particular note is the breadth of effects one can get from combining this class with Hex Maniac or Roughneck.
 skills: [Charm, Guile, Intimidate]
 skillsLabel: Charm, Guile, Intimidate
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "152"
 classFeaturePage: "166"
+classFeaturePages: 166-167
 prerequisites: One of Confidence Artist, Intimidating Presence, or Charmer
 relations:
   requires:
@@ -22,16 +33,27 @@ features:
     name: Provocateur
     tags: [Class, +Speed]
     activation: Static
-    summary: You learn the Moves Sweet Kiss and Taunt. Your Provocateur Skills are Charm, Guile, and Intimidate.
+    effect: You learn the Moves Sweet Kiss and Taunt.
+    note: The Provocateur Skills are Charm, Guile, and Intimidation.
+    moveList: {1: [Sweet Kiss, Taunt]}
     sourcePage: "166"
 
   - id: provocateur-push-buttons
     name: Push Buttons
     tags: [+Speed]
     activation: Static
-    summary: Your Social Moves do not expend Frequency when they miss. You gain Demoralize (or another Edge if you
-      already have it); its Status Move effects trigger on 18+, and Social Moves triggering its Crit Range
-      cause the target to lose a Tick of Hit Points.
+    effect: >-
+      Your Social Moves’ Frequency is not Expended if they miss. You gain the Demoralize Edge, even if you do not meet the
+      prerequisites. Its effects for Status Moves now trigger on 18+, and Social Moves that activate this “Crit” Range cause
+      their targets to lose a tick of Hit Points. If you already have Demoralize, you may gain another Edge for which you
+      meet the prerequisites.
+    picks:
+      - id: demoralize
+        label: Edge
+        waive: all
+        fallback: true
+        edges:
+          - demoralize
     sourcePage: "166"
     prerequisites: Provocateur
     relations:
@@ -42,7 +64,7 @@ features:
     name: Quick Wit
     tags: [+Speed]
     activation: Scene x3 – Swift Action
-    summary: Make a Manipulate Maneuver or use a Social Move you know, subject to Frequency.
+    effect: You may make a Manipulate Maneuver or use a Social Move you know, Frequency allowing.
     sourcePage: "166"
     prerequisites: Provocateur, a Provocateur Skill at Adept Rank
     relations:
@@ -54,7 +76,8 @@ features:
     name: Mixed Messages
     tags: [+Speed]
     activation: Static
-    summary: You learn the Moves Lovely Kiss and Torment.
+    effect: You learn the Moves Lovely Kiss and Torment.
+    moveList: {1: [Lovely Kiss, Torment]}
     sourcePage: "166"
     prerequisites: Provocateur, two Provocateur Skills at Adept Rank
     relations:
@@ -66,8 +89,23 @@ features:
     name: Powerful Motivator
     tags: [+Speed]
     activation: Static
-    summary: Baby-Doll Eyes, Confide, Leer, Sweet Kiss, Taunt, Torment, and Lovely Kiss gain the listed additional
-      effects, whether they hit or miss.
+    effect: >-
+      Baby-Doll Eyes, Confide, Leer, and your Provocateur Moves gain additional effects. These effects occur whether the
+      Move hits or misses.
+
+      » Baby-Doll Eyes: The target cannot Critically Strike for 1 full round.
+
+      » Confide: The target cannot trigger Effect Ranges for 1 full round.
+
+      » Leer: The target is Slowed for 1 Full Round.
+
+      » Sweet Kiss: The target gains a -3 penalty to Evasion for 1 full round.
+
+      » Taunt: The target gains a -3 penalty to Accuracy Rolls 1 full round.
+
+      » Torment: The target gains a -10 penalty to Damage Rolls against your allies for 1 full round.
+
+      » Lovely Kiss: The target gains a -3 penalty to Save Checks for 1 full round.
     sourcePage: "166"
     prerequisites: Provocateur, two Provocateur Skills at Adept Rank
     relations:
@@ -79,8 +117,27 @@ features:
     name: Play Them Like a Fiddle
     tags: [+Speed]
     activation: Scene x3 – Swift Action
-    summary: After hitting with Leer, Confide, Baby-Doll Eyes, or a Provocateur Move, apply that Move’s listed
-      additional effect; each Move’s effect can be used once per Scene.
+    trigger: You hit with Leer, Confide, Baby-Doll Eyes, or a Provocateur Move
+    effect: >-
+      The Move gains additional effects as listed below. You may use the effects of each Move only once per Scene.
+
+      » Baby-Doll Eyes: The target becomes Infatuated with you for the rest of the Scene, and cannot be cured of this
+      condition by any means, including Taking a Breather. This does not bypass immunity to Infatuation.
+
+      » Confide: You choose a Move the target has used this Scene. That Move becomes Disabled for the target.
+
+      » Leer: The target’s Defense is lowered an additional Combat Stage, and their Special Defense is lowered by 2 Combat
+      Stages.
+
+      » Sweet Kiss: While the target is Confused, they may not perform Disengage Maneuvers, and whenever they hit themselves
+      in Confusion, they provoke an Attack of Opportunity from all of their adjacent foes.
+
+      » Taunt: For 1 full round, the next damaging attack to hit the target of Taunt deals +3d8+10 Damage.
+
+      » Torment: The target’s Ability is disabled until the end of the encounter. If the target has more than one Ability,
+      you choose one of them to disable.
+
+      » Lovely Kiss: The target’s Evasion is lowered by 2 for the rest of the Scene.
     sourcePage: "167"
     prerequisites: Powerful Motivator, a Provocateur Skill at Expert Rank
     relations:
@@ -92,8 +149,9 @@ features:
     name: Enchanting Gaze
     tags: [+Speed]
     activation: 2 AP – Standard Action
-    summary: Choose a Manipulate Maneuver effect and apply it to all foes in a Cone 2; ignore its Frequency
-      limitation and automatically succeed without opposed rolls.
+    effect: >-
+      Choose a Manipulate Maneuver effect; apply that Effect to all foes in a Cone 2. This ignores Frequency Limitations
+      with that Maneuver and automatically succeeds against all targets without an opposed roll.
     sourcePage: "167"
     prerequisites: Quick Wit, two Provocateur Skills at Expert Rank
     relations:

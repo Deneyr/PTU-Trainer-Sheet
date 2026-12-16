@@ -4,11 +4,31 @@ id: dancer
 name: Dancer
 group: Fighter
 tags: [Class, +Speed]
-description: Mobility and Combat Stage support.
-skills: [Acrobatics, Charm]
-skillsLabel: Acrobatics, Charm
+roles: [Trainer Combat, Active Pokémon Support, Passive Pokémon Support]
+description: >-
+  A supportive Class which can boost its own Combat Stages as well as those of its allies. Best as a supplementary Class,
+  paired with other Fighter Classes.
+introduction: >-
+  Dances have been important parts of celebrations and rituals since the birth of civilization. Whether used for simple
+  entertainment or for significant religious ceremonies and practices, dance has been passed down through the ages just like
+  music, storytelling, and other artistic traditions. No one can say exactly when dance became an integral part of human
+  culture, but it’s clear from observing Pokémon such as Spinda and Maractus that it has been an important part of life for
+  many living things since before the time of man.
+
+  A Dancer has learned to apply the art of dance to life as a Pokémon Trainer in a variety of ways, ranging from teaching
+  their Pokémon elegance and tempo to augment their fighting capabilities to applying the acrobatic maneuvers of dance to
+  their own battle techniques. This makes the Dancer a flexible Class that can appeal to many different Trainers. Martial
+  Artists may use the Class to supplement their offensive Moves while Ace Trainers and other more passive Classes may use
+  Dancer Features to play a more active support role in battles.
+skills: [Acrobatics, Athletics, Charm]
+skillsLabel: Acrobatics, Athletics, Charm
+choice:
+  label: Ability
+  options:
+    - name: Spinning Dance
+    - name: Own Tempo
 featureTreeStatus: transcribed
-classDirectoryPages: 70–71
+classDirectoryPages: "152"
 classFeaturePage: "157"
 prerequisites: Novice Acrobatics; Novice Athletics or Charm
 relations:
@@ -20,15 +40,39 @@ features:
     name: Dancer
     tags: [Class, +Speed]
     activation: Static
-    summary: Choose Spinning Dance or Own Tempo; Dance Moves can be created through Dance Form.
+    effect: Choose Spinning Dance or Own Tempo. You gain the chosen Ability.
     sourcePage: "157"
 
   - id: dancer-dance-form
     name: Dance Form
     tags: [+Speed]
     activation: Static
-    summary: Create and learn two Dance Moves, plus one for each other Dancer Feature; gain another whenever you
-      gain a Dancer Feature.
+    effect: >-
+      Create and learn two Dance Moves, plus one more for each other Dancer Feature you have. Whenever you gain another
+      Dancer Feature, create and learn another Dance Move.
+    details:
+      - title: Dance Moves
+        text: >-
+          Dance Moves you create with the Dance Form Feature look like the Move on the right. First, name the Dance Move
+          whatever you like. Secondly, choose two Combat Stage gains for the effect. This may either be +2 Combat Stages to
+          a single Stat, like Swords Dance, or +1 Combat Stage to two different Stats, like Dragon Dance. Once chosen, this
+          cannot be changed. Dragon Dance, Quiver Dance, and Swords Dance count as Dance Moves for the purposes of Dancer
+          Features as well. A Dance Move’s Contest Type must be chosen from a Contest Type associated with a Stat that the
+          Dance Move affects. Cool is associated with Attack, Tough is associated with Defense, Beauty is associated with
+          Special Attack, Smart is associated with Special Defense, and Cute is associated with Speed.
+        items:
+          - name: Type
+            text: Normal
+          - name: Frequency
+            text: EOT
+          - name: AC
+            text: None
+          - name: Class
+            text: Status
+          - name: Range
+            text: Self
+          - name: Contest Effect
+            text: Get Ready!
     sourcePage: "157"
     prerequisites: Dancer
     relations:
@@ -39,8 +83,10 @@ features:
     name: Beguiling Dance
     tags: [+Speed]
     activation: Static
-    summary: "When creating Dance Moves, you may use the Beguiling Dance template: range 4, one target, AC 3, and
-      a chosen Combat Stat is lowered by 2 Combat Stages; Contest Effect becomes Excitement."
+    effect: >-
+      When creating Dance Moves, you can choose to create a Dance Move that has Range: 4, 1 Target, AC 3, and lowers a
+      Combat Stat (chosen at creation) by -2 Combat Stages. This Move is otherwise the same as other Dance Moves you could
+      create except that Dance Moves created with this template have the Contest Effect Excitement instead of Get Ready!.
     sourcePage: "157"
     prerequisites: Dance Form
     relations:
@@ -52,7 +98,9 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
-    summary: Teach a Dance Move you created to a Pokémon with at least 2 Tutor Points, spending 2 of its Tutor Points.
+    effect: >-
+      The target loses 2 Tutor Point and learns a Dance Move created by yourself. Choreographer may target a Pokémon
+      multiple times.
     sourcePage: "157"
     prerequisites: Dance Form; Adept Acrobatics, Athletics, or Charm
     relations:
@@ -64,9 +112,15 @@ features:
     name: Power Pirouette
     tags: [+Speed]
     activation: Scene x2 – Swift Action
-    summary: "When you perform a Dance Move, choose one: Confuse all adjacent targets; gain +1 Combat Stage in a
-      Stat not raised by the Move; or destroy Hazards within 5 meters and remove Leech Seed, Trapped, and
-      Stuck from yourself."
+    trigger: You perform a Dance Move
+    effect: >-
+      Choose one effect:
+
+      » All adjacent targets are Confused.
+
+      » You gain +1 Combat Stage to a Stat of your choice not raised by the triggering Move.
+
+      » Destroy all Hazards within 5 meters, and remove Leech Seed, Trapped, and Stuck from yourself.
     sourcePage: "157"
     prerequisites: Dance Form; Expert Acrobatics, Athletics, or Charm
     relations:
@@ -79,8 +133,9 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
-    summary: Teach one Pokémon with at least 2 Tutor Points either Spinning Dance or Own Tempo, spending 2 of its
-      Tutor Points; each Pokémon can be targeted only once.
+    effect: >-
+      The target loses 2 Tutor Points and gains your choice of Spinning Dance or Own Tempo. Dance Practice may target a
+      Pokémon only once.
     sourcePage: "157"
     prerequisites: Dancer
     relations:
@@ -91,8 +146,10 @@ features:
     name: Passing Waltz
     tags: [+Speed]
     activation: 1 AP – Free Action
-    summary: When you or a Pokémon with Own Tempo or Spinning Dance uses a Dance Move, an ally within 3 meters of
-      the user gains the Combat Stages from that Move instead.
+    trigger: You or one of your Pokémon with Own Tempo or Spinning Dance uses a Dance Move
+    effect: >-
+      Choose an ally within 3 meters of the triggering target. That ally gains Combat Stages from the triggering Move
+      instead of the user.
     sourcePage: "157"
     prerequisites: Dance Practice; Master Acrobatics, Athletics, or Charm
     relations:
