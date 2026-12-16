@@ -1,0 +1,194 @@
+# Pokémon Tabletop United 1.05 Core: Weapons
+
+id: weapons
+name: Weapons
+category: battle
+effect: >-
+  Weapons are perhaps the most common type of Equipment. Weapons are Main Hand Equipment pieces that modify Struggle
+  Attacks. Weapons may also allow Trainers to use Moves as long as they have a high enough Combat Skill Rank. Weapons come
+  in three quality categories, Crude, Simple, and Fine. Crude Weapons do not grant Moves but instead only modify Struggle
+  Attacks. Simple Weapons grant a single Move that can be used if the wielder has Adept Combat or higher, and Fine Weapons
+  grant two Moves, one at Adept Combat or higher and another at Master Combat or higher.
+
+  Roughly speaking, Crude Weapons are usually more everyday items that have been adapted to use as weapons, Simple Weapons
+  are “proper” weapons but unexceptional, and Fine Weapons are weapons of a quality you may expect on law enforcement or
+  anyone else wielding a weapon in a professional capacity.
+
+  There are four kinds of Weapons; Large Melee Weapons, Small Melee Weapons, Short-Range Weapons, and Long-Range Weapons. If
+  a Weapon is One-Handed, it simply takes up the Main Hand slot – if it’s two handed, it takes up the Off-Hand Slot as well.
+  When wielding a One-Handed Weapon in the Off-Hand slot, Trainers do not gain a Master Move from that Weapon and take a -2
+  penalty to Accuracy Rolls for all Weapon Attacks made with that Weapon.
+
+  Large Melee Weapons raise the AC of the Attack by +1, and raise the Damage Base by +2. Large Melee Weapons are two-handed.
+
+  Small Melee Weapons raise the Damage Base by +1. These weapons are obviously one-handed!
+
+  Foot Weapons: Hey, if someone wants to make Steel-Toed Boots or similar as Weapons and equip them in the Foot Slot … let
+  them go for it. These are Small Melee Weapons, but also raise the AC of the attack by +1.
+
+  Short Range Weapons have a Range of 4 meters. Short-Range weapons are one-handed.
+
+  Long Range Weapons raise the AC of the Attack by +1, have a range of 12 meters, and raise the Damage Base by +1. Long
+  Range Weapons can’t target Pokémon or Trainers that are closer than 4 meters from the user. Long Range Weapons are
+  two-handed.
+
+  Improvised Weapons: If your Trainers make attacks with unconventional objects, let them benefit from having a weapon, but
+  impose a penalty based on the item. Perhaps the item can only attack once and then breaks. Perhaps an item is badly
+  balanced, like a thrown stone, and takes a -1 penalty to AC. Or perhaps it’s just not very good at dishing out pain; lower
+  the Damage Base by -1 or more. Hitting with a Pillow might be a DB1 attack no matter how strong you are, for example.
+
+  Weapons may also have additional characteristics based on what they are, such as a spear granting the Reach Capability for
+  attacks made with the weapon or sword breakers giving a bonus to Disarm Maneuvers.
+
+  All modifications that a Weapon makes to Struggle Attacks also apply to the Moves they grant and to Moves granted by
+  Features with the [Weapon] tag. However, these Moves can never benefit from STAB. For example, a Large Melee Weapon with
+  an AC 2 DB 4 Move would cause the wielder to use it as if it had AC 3 and DB 6. A Long or Short Range weapon granting a
+  Move would use the Move as if it had a range equal to the Weapon’s.
+
+  GM Tips: The cost of weapons should be very dependent on the region. However, Crude Weapons are universally cheap and can
+  be bought for $500 or less, assuming one doesn’t simply go into the kitchen and grab a knife there or take a crowbar from
+  the tool box.
+
+  Simple Weapons and Fine Weapons are unmistakably designed to be used as weapons and nothing more, so their prices are more
+  subject to the legality and treatment of weapons in your setting. If weapons are commonplace and legal, Simple Weapons may
+  be as cheap as $2000 and Fine Weapons $4000. If all weapons are very illegal, Simple Weapons may cost $5000 and Fine
+  Weapons $10,000 or more. On average, they should cost about $3000 for Simple Weapons and $6000 for Fine Weapons.
+
+  Another thing to think about is what sort of weapons are allowed. Maybe the police is going to show up very quickly at the
+  sight of teenagers traveling with swords, bows, and spears – definitely Simple or Fine Weapons. But what about baseball
+  bats, slingshots, and hockey sticks as Crude Weapons? Establishing the framework of what constitutes a common ‘weapon’ in
+  your campaign is important, and can help set the tone of the campaign.
+details:
+  - title: Weapon Moves
+    text: >-
+      How do you determine what Moves a Simple or Fine Weapon grants? Weapons actually have a whole list of Moves all to
+      themselves, which are designed for you to mix and match to best fit a given weapon’s fluff. Simply look through the
+      list and pick Moves that make sense. For example, Pierce! would go well on a spear, but Bash! would not.
+
+      Weapon Moves are read in the same format as regular Moves, though there is a bit of extra notation for them.
+
+      » “WR” is short for “Weapon Range” refers to the Weapon’s innate range. That is, Melee for Large and Small Melee
+      Weapons, 4 meters for Short Range Weapons, and 12 meters for Long Range Weapons with a restriction that they can’t
+      target anyone closer than 4 meters.
+
+      » Limitations refer to the kinds of weapons that can be granted the Move. For example, Backswing can only be found on
+      Large Melee Weapons.
+
+      » Weapon Suggestions are simply our suggestions for what kinds of weapons the Move makes sense for, in case it was
+      confusing or you need a bit of guidance.
+
+      Some Features also allow you to use Moves you learn as a Trainer “as a Weapon Attack”. What this means is you apply
+      the Damage, AC, etc. modifiers from your Weapon to the Move, and your Move gains the Weapon’s Range instead if it is
+      1-Target. Line and Ranged Blast Moves retain their area-of-effect keyword but use the Weapon’s Range. Burst, Cone, and
+      Close Blast Moves remain their normal range.
+sourcePage: "286–292"
+items:
+  - id: kitchen-knife
+    name: Kitchen Knife
+    group: Crude Weapons
+    slots: [Main Hand, Off-Hand]
+    weaponType: Small Melee
+    effect: Small Melee Weapon
+    sourcePage: "292"
+
+  - id: baseball-bat
+    name: Baseball Bat
+    group: Crude Weapons
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    effect: Large Melee Weapon
+    sourcePage: "292"
+
+  - id: weighted-rope
+    name: Weighted Rope
+    group: Crude Weapons
+    slots: [Main Hand, Off-Hand]
+    weaponType: Short Range
+    effect: Short Range Weapon
+    sourcePage: "292"
+
+  - id: slingshot
+    name: Slingshot
+    group: Crude Weapons
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Long Range
+    effect: Long Range Weapon
+    sourcePage: "292"
+
+  - id: survival-knife
+    name: Survival Knife
+    group: Simple Weapons
+    slots: [Main Hand, Off-Hand]
+    weaponType: Small Melee
+    weaponMoves: {Adept: cheap-shot}
+    effect: Small Melee Weapon
+    sourcePage: "292"
+
+  - id: quarterstaff
+    name: Quarterstaff
+    group: Simple Weapons
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    weaponMoves: {Adept: backswing}
+    effect: Large Melee Weapon, grants Reach for Weapon Attacks
+    sourcePage: "292"
+
+  - id: throwing-hammers
+    name: Throwing Hammers
+    group: Simple Weapons
+    slots: [Main Hand, Off-Hand]
+    weaponType: Short Range
+    weaponMoves: {Adept: bash}
+    effect: Short Range Weapon
+    sourcePage: "292"
+
+  - id: hunting-bow
+    name: Hunting Bow
+    group: Simple Weapons
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Long Range
+    weaponMoves: {Adept: pierce}
+    effect: Long Range Weapon
+    sourcePage: "292"
+
+  - id: honed-claws
+    name: Honed Claws
+    group: Fine Weapons
+    slots: [Main Hand, Off-Hand]
+    weaponType: Small Melee
+    weaponMoves: {Adept: wounding-strike, Master: gouge}
+    effect: Small Melee Weapon
+    sourcePage: "292"
+
+  - id: meteor-masher
+    name: Meteor Masher
+    group: Fine Weapons
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    weaponMoves: {Adept: backswing, Master: titanic-slam}
+    effect: Large Melee Weapon
+    sourcePage: "292"
+
+  - id: super-lucky-throwing-stars
+    name: Super Lucky Throwing Stars
+    group: Fine Weapons
+    slots: [Main Hand, Off-Hand]
+    weaponType: Short Range
+    weaponMoves: {Adept: bullseye, Master: deadly-strike}
+    effect: Short Range Weapon
+    sourcePage: "292"
+
+  - id: twin-needled-bow
+    name: Twin-Needled Bow
+    group: Fine Weapons
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Long Range
+    weaponMoves: {Adept: double-swipe, Master: triple-threat}
+    effect: Long Range Weapon
+    sourcePage: "292"

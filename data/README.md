@@ -23,6 +23,7 @@ trunk.yaml                  Official rules versions, oldest first
   moves/<type>.yaml         Moves of one Type, which comes from the file name (optional)
   moves/<other>.yaml        Other Moves, such as the weapon ones. Each one gives its `type`
   move-keywords.yaml        Keywords of the Moves, with their rules (optional)
+  items/<section>.yaml      One section of the book with its shared rules, and its items (optional)
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
@@ -52,6 +53,11 @@ trunk.yaml                  Official rules versions, oldest first
 - **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
 - **An Ability** has the `keywords` printed in its effect, such as `Defensive`. `connection` is the Move of the keyword Connection. `evasionBonus` adds to the Evasion of a Trainer who has it. Ids are only unique among Abilities, or among Moves, so a link always says `ability:` or `move:`.
 - **A Move** has the printed lines. `ac` is left out when the book says None, and `damageBase` is a number or the printed text (`See Effect`). Its `keywords` come from the `range`: only write those printed elsewhere, such as `[Vortex]`. `capabilityBonuses` are those of its `special` that the sheet tracks. Weapon Moves have a `weaponRank`, a `limitation` and `weaponSuggestions`. `dataNote` says where the book contradicts itself.
+- **An item** belongs to the section of its file, which gives the rules printed once for all of them, and the inventory `category`. An item can have its own `category`, and a `group` such as Tier 1 Berries.
+  `cost` is the printed price, left out when there is none. `slots` are the Equipment slots a Trainer can use for it, and `twoHanded: true` takes both hands. `held: true` marks a Held Item.
+  `variants` lists its kinds, such as `[Red, Orange]` or `{name: Old Rod, cost: 1000}`, or is `Type`, `Stat`, `Contest Stat` or `Species`. `aliases` are other printed names.
+  `note: treat` shows a footnote written once in the `notes` of the section. `also` holds what another section prints about the same item.
+  A weapon has a `weaponType` and its `weaponMoves` by Combat Rank. A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
@@ -71,6 +77,7 @@ The `relations` block holds an element's links to other elements. The build publ
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
 - `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`. Add `ifQualified: true` when the element is only gained once its own prerequisites are met.
   `ability: id` gives an Ability and `move: id` a Move. Add `choice: Fire` when it depends on the Class `choice`, `rank: 2` when it needs that Rank of the Feature, `pokemon: true` when a Pokémon gains it instead of the Trainer, and `temporary: true` when it is only for a time. What the options of a `choice` already offer isn't repeated here.
+- `crafts` lists the items the element lets its owner make: `item: id`, with the crafting `cost`. Add `rank: 2` for a Rank of the Feature, `choice: Charm` for a Class option, or `skill: Intuition` and `skillRank: Adept` for a Skill Rank.
 
 ```yaml
 relations:

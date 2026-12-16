@@ -166,6 +166,10 @@ grantedFeatures:
     relations:
       requires:
         - feature: fashionista-fashionista
+      crafts:
+        - {item: contest-accessory, cost: 750}
+        - {item: contest-fashion, cost: 500}
+        - {item: fancy-clothes, cost: 2500}
 
   - id: basic-fashion-fashionista
     name: Basic Fashion
@@ -175,43 +179,17 @@ grantedFeatures:
     effect: >-
       You create one of the Basic Fashion Items below for which you have the chosen Fashionista Skill. These are Accessory
       Slot Items and may be used as Held Items by Pokémon.
-    details:
-      - title: Basic Fashion Items
-        items:
-          - name: Adorable Fashion
-            text: >-
-              Fashionista Skill: Charm
-
-              Effect: The holder may activate this item once a Scene as a Free Action to gain +2 Evasion for one full round.
-          - name: Elegant Fashion
-            text: >-
-              Fashionista Skill: Intuition
-
-              Effect: The holder may activate this item once a Scene as a Free Action when losing Combat Stages from a foe’s
-              effect to instead not lose those Combat Stages.
-          - name: Rad Fashion
-            text: >-
-              Fashionista Skill: Command
-
-              Effect: The holder may activate this item once a Scene as a Free Action to gain a +4 bonus to a single Save
-              Check.
-          - name: Rough Fashion
-            text: >-
-              Fashionista Skill: Intimidate
-
-              Effect: The holder may activate this item once a Scene as a Free Action to cause a foe within 5 meters to take
-              a -2 penalty to all rolls for one full round.
-          - name: Slick Fashion
-            text: >-
-              Fashionista Skill: Guile
-
-              Effect: The holder may activate this item once a Scene as a Free Action when provoking an Attack of
-              Opportunity to instead not provoke one.
     sourcePage: "138"
     prerequisites: Fashionista
     relations:
       requires:
         - feature: fashionista-fashionista
+      crafts:
+        - {item: adorable-fashion, cost: 500, choice: Charm}
+        - {item: elegant-fashion, cost: 500, choice: Intuition}
+        - {item: rad-fashion, cost: 500, choice: Command}
+        - {item: rough-fashion, cost: 500, choice: Intimidate}
+        - {item: slick-fashion, cost: 500, choice: Guile}
 
   - id: practical-fashion-fashionista
     name: Practical Fashion
@@ -223,6 +201,10 @@ grantedFeatures:
     relations:
       requires:
         - feature: dashing-makeover-fashionista
+      crafts:
+        - {item: go-goggles, cost: 750}
+        - {item: safety-goggles, cost: 750}
+        - {item: winter-cloak, cost: 750}
 
   - id: focused-fashion-fashionista
     name: Focused Fashion
@@ -234,6 +216,9 @@ grantedFeatures:
     relations:
       requires:
         - feature: style-is-eternal-fashionista
+      crafts:
+        - {item: focus-band, cost: 2000}
+        - {item: focus-sash, cost: 2000}
 
   - id: incense-maker-fashionista
     name: Incense Maker
@@ -245,3 +230,7 @@ grantedFeatures:
     relations:
       requires:
         - feature: parfumier-fashionista
+      crafts:
+        - {item: lax-incense, cost: 1000}
+        - {item: luck-incense, cost: 900}
+        - {item: full-incense, cost: 450}

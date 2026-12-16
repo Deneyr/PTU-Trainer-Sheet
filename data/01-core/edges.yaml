@@ -104,6 +104,14 @@
       - any:
           - {skill: Survival, rank: Novice}
           - {skill: Technology Education, rank: Adept}
+    crafts:
+      - item: level-ball
+      - item: moon-ball
+      - item: lure-ball
+      - item: friend-ball
+      - item: love-ball
+      - item: fast-ball
+      - item: heavy-ball
 
 - id: basic-balls
   name: Basic Balls
@@ -114,6 +122,9 @@
   relations:
     requires:
       - {skill: Technology Education, rank: Novice}
+    crafts:
+      - {item: basic-ball, cost: 100}
+      - {item: great-ball, cost: 175}
 
 - id: basic-cooking
   name: Basic Cooking
@@ -126,6 +137,9 @@
   relations:
     requires:
       - {skill: Intuition, rank: Novice}
+    crafts:
+      - {item: candy-bar, cost: 50}
+      - {item: baby-food, cost: 50}
 
 - id: gem-lore
   name: Gem Lore
@@ -175,6 +189,9 @@
   relations:
     requires:
       - {skill: [Medicine Education, Technology Education], rank: Novice}
+    crafts:
+      - {item: repel, cost: 100}
+      - {item: super-repel, cost: 150}
 
 - id: tag-scribe
   name: Tag Scribe
@@ -186,6 +203,8 @@
   relations:
     requires:
       - {skill: Occult Education, rank: Novice}
+    crafts:
+      - item: cleanse-tag
 
 - id: beast-master
   name: Beast Master

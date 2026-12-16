@@ -1,0 +1,113 @@
+# Pokémon Tabletop United 1.05 Core: Crafting Kits
+
+id: crafting
+name: Crafting Kits
+category: keyItems
+effect: >-
+  These items are either required to use certain crafting Edges and Features or greatly aid in their use by finding raw
+  material items.
+details:
+  - title: Scrap and Crafting Items
+    text: >-
+      Scrap is a mechanic that allows Trainers with Crafting Edges and Features to make better use of them without causing
+      other items to be too easily acccessible due to the amount of money they have on hand. Put simply Scrap is money that
+      can only be used to pay for a certain category of Crafting Edge or Feature.
+
+      For example, a Chef taking home leftover ingredients from a restaurant at the end of a day might have Scrap to pay for
+      $500 of Chef Features. A gadgeteer rooting through a junkyard might be able to salvage parts equal to $1000 worth of
+      Poké Ball crafting. This lets a GM to regularly reward players who rely on Crafting with the resources they need to
+      function without tempting players with extra crash to buy TMs or other luxury items.
+
+      Trainers can also disassemble any item they are capable of crafting to gain Scrap equal to half the cost they would
+      pay to create the item. For example, a Fashionista can cut up Fancy Clothes for cloth Scraps worth $1250 for using
+      their other Features.
+
+      Scrap is always tied to a particular item category. Here are some suggestions for those categories.
+
+      » Food: Snack Items, Refreshment Items, Bait Items, Baby Food
+
+      » Medicines: All Basic Restoratives, X-Items, Dire Hit, Guard Spec, Vitamins
+
+      » Repellents: All Repel Items, all Pester Balls
+
+      » Poké Balls: All Poké Balls
+
+      » Fashion Items: Items the Fashionista creates
+sourcePage: "284–285"
+items:
+  - id: chemistry-set
+    name: Chemistry Set
+    cost: 1000
+    effect: Used to create Repels, Potions, and other objects. Costs $1000.
+    sourcePage: "284"
+
+  - id: cooking-set
+    name: Cooking Set
+    cost: 1000
+    effect: Used by Chefs to create Snacks and Refreshments. Costs $1000.
+    sourcePage: "284"
+
+  - id: dowsing-rod
+    name: Dowsing Rod
+    cost: 2000
+    effect: >-
+      Dowsing Rods have been attuned to the energy resonance given off by Shards. They may be used while in any route, cave,
+      or outside area and can be bought for $2000. They may be activated by spending 10 minutes searching an area, and may
+      be activated a number of times per day equal to half of the trainer’s Occult Education Rank.
+
+      After the 10 minutes, roll 1d6 per Occult Education Rank. If the area being searched is a beach, cave, desert, or any
+      other sandy or rocky area, roll +1d6. If you have Skill Stunt (Dowsing), you roll an additional 1d6.
+
+      For each die that results in 4 or higher, you find 1 Shard of a random color: Red, Orange, Yellow, Green, Blue, or
+      Violet. You may reroll any die that result in 6, gaining that shard and potentially more.
+    sourcePage: "284"
+
+  - id: poffin-mixer
+    name: Poffin Mixer
+    cost: 500
+    effect: >-
+      A Poffin Mixer can be used by any Trainer to create Poffins. You simply insert cooking ingredients worth $500, and at
+      least one of the listed berries. You create two Poffins that raises the Contest Stat most represented by the berries
+      used by +1 Contest Die. Some Berries can raise multiple Contest Stats; you choose which to raise when using these
+      Berries to make Poffins.
+
+      Cheri, Figy, Razz, Spelon and Belue Berries raise Cool; Chesto, Wiki, Bluk, Spelon and Pamtre Berries raise Beauty;
+      Pecha, Mago, Nanab, Pamtre, and Watmel Berries raise Cute; Rawst, Aguav, Wepear, Watmel, and Durin Berries raise
+      Smart; Aspear, Iapapa, Pinap, Durin, and Belue Berries raise Tough. Poffins can be purchased for $500 in bakeries and
+      Contest halls, and Poffin Mixers cost $500 as well.
+    sourcePage: "284"
+
+  - id: poke-ball-tool-box
+    name: Poké Ball Tool Box
+    cost: 500
+    effect: >-
+      These tool boxes let those with the know-how craft and repair Poké Balls. They cost $500 and can be found in most Poké
+      Marts.
+    sourcePage: "284"
+
+  - id: portable-grower
+    name: Portable Grower
+    cost: 2000
+    aliases: [Berry Planter]
+    effect: >-
+      Portable Growers can be used to grow berries and herbs. Portable Growers protect the plants within them from external
+      weather, and never need to be fertilized. Each Grower holds one plant. Portable Growers cost $2000.
+    sourcePage: "284"
+
+  - id: shard
+    name: Shard
+    category: resources
+    variants: [Red, Orange, Yellow, Green, Blue, Violet]
+    effect: >-
+      Shards are bits of colored energized crystal and are used for various crafting purposes. Each color is associated with
+      three Types. Red is Fire, Fairy, and Psychic; Orange is Normal, Fighting, and Dragon; Yellow is Electric, Rock and
+      Steel; Green is Bug, Grass, and Ground; Blue is Water, Ice, and Flying; Violet is Poison, Dark, and Ghost.
+    sourcePage: "284"
+
+  - id: poffin
+    name: Poffin
+    category: food
+    cost: 500
+    effect: Poffins can be purchased for $500 in bakeries and Contest halls
+    dataNote: "A Poffin is made with a Poffin Mixer: see its rules."
+    sourcePage: "284"

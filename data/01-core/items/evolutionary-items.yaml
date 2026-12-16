@@ -1,0 +1,164 @@
+# Pokémon Tabletop United 1.05 Core: Evolutionary Items
+
+id: evolutionary-items
+name: Evolutionary Items
+category: resources
+effect: >-
+  Some Pokémon evolve upon contact with radioactive Elemental Stones, while rarer evolutions take place only once a Pokémon
+  becomes bonded to a keepsake of sorts. Here are the relevant Elemental Stones and a list of Evolutionary Keepsake. All of
+  these items can be bought for $3000 in major stores.
+sourcePage: "298"
+items:
+  - id: fire-stone
+    name: Fire Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Vulpix, Growlithe, Eevee, Pansear
+    sourcePage: "298"
+
+  - id: water-stone
+    name: Water Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Poliwhirl, Shellder, Staryu, Eevee, Lombre, Panpour
+    sourcePage: "298"
+
+  - id: thunder-stone
+    name: Thunder Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Pikachu, Eevee, Eelektrik
+    sourcePage: "298"
+
+  - id: leaf-stone
+    name: Leaf Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Gloom, Weepinbell, Exeggcute, Eevee, Nuzleaf, Pansage
+    sourcePage: "298"
+
+  - id: moon-stone
+    name: Moon Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Nidorina, Nidorino, Clefairy, Jigglypuff, Eevee, Skitty, Munna
+    sourcePage: "298"
+
+  - id: sun-stone
+    name: Sun Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Gloom, Sunkern, Cottonee, Petilil, Helioptile
+    sourcePage: "298"
+
+  - id: shiny-stone
+    name: Shiny Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Eevee, Togetic, Roselia, Minccino, Floette
+    sourcePage: "298"
+
+  - id: dusk-stone
+    name: Dusk Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Eevee, Murkrow, Misdreavus, Lampent, Doublade
+    sourcePage: "298"
+
+  - id: dawn-stone
+    name: Dawn Stone
+    group: Evolutionary Stones
+    cost: 3000
+    effect: Evolves Eevee, Male Kirlia, Female Snorunt
+    sourcePage: "298"
+
+  - id: deepseascale
+    name: Deepseascale
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Clamperl
+    sourcePage: "298"
+
+  - id: deepseatooth
+    name: Deepseatooth
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Clamperl
+    sourcePage: "298"
+
+  - id: dragon-scale
+    name: Dragon Scale
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Seadra
+    sourcePage: "298"
+
+  - id: dubious-disc
+    name: Dubious Disc
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Porygon2
+    sourcePage: "298"
+
+  - id: electirizer
+    name: Electirizer
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Electabuzz
+    sourcePage: "298"
+
+  - id: oval-stone
+    name: Oval Stone
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Happiny
+    sourcePage: "298"
+
+  - id: magmarizer
+    name: Magmarizer
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Magmar
+    sourcePage: "298"
+
+  - id: metal-coat
+    name: Metal Coat
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Onix, Scyther
+    sourcePage: "298"
+
+  - id: protector
+    name: Protector
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Rhydon
+    sourcePage: "298"
+
+  - id: reaper-cloth
+    name: Reaper Cloth
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Dusclops
+    sourcePage: "298"
+
+  - id: sachet
+    name: Sachet
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Spritzee
+    sourcePage: "298"
+
+  - id: up-grade
+    name: Up-Grade
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Porygon
+    sourcePage: "298"
+
+  - id: whipped-dream
+    name: Whipped Dream
+    group: Evolutionary Keepsakes
+    cost: 3000
+    effect: Evolves Swirlix
+    sourcePage: "298"

@@ -1,0 +1,37 @@
+# Pokémon Tabletop United 1.05 Core: Bandages and Poultices
+
+id: bandages
+name: Bandages and Poultices
+category: medicine
+effect: >-
+  Bandages are important medical supplies for traveling Trainers that aren’t quite the same as other Restorative Items.
+
+  Bandages are applied as Extended Actions on Pokémon or Trainers. Bandages last for 6 hours; while applied, they double the
+  Natural Healing Rate of Pokémon or Trainers, meaning a Pokémon or Trainer will heal 1/8th of their Hit Points per half
+  hour.
+
+  Bandages also immediately heal one Injury if they remain in place for their full duration.
+
+  If a Pokémon is damaged or loses Hit Points in any way, the Bandages immediately stop working.
+
+  Bandages can be found in even minor convenience stores for $300. Poultices have the same effect as Bandages, but are itchy
+  and irritating to the skin – they may lower the loyalty of Pokémon if used too often, much like Repulsive medicine.
+
+  Note: Multiple Bandages may be used throughout the day to heal injuries, but only 3 Injuries can be removed per day
+  through any combination of Items, Features, or Natural Healing.
+
+  Bandages are incredibly helpful for extended treks in the wilderness where you might accrue multiple injuries over days
+  without seeing a Pokémon Center.
+sourcePage: "277"
+items:
+  - id: bandages
+    name: Bandages
+    cost: 300
+    effect: See attached Section
+    sourcePage: "277"
+
+  - id: poultices
+    name: Poultices
+    cost: 225
+    effect: See attached Section - Repulsive
+    sourcePage: "277"

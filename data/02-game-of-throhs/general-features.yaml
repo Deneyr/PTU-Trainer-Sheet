@@ -41,6 +41,20 @@
       2:
         - {skill: Focus, rank: Adept}
         - {skill: Athletics, rank: Adept}
+    crafts:
+      - {item: survival-knife, cost: 1000}
+      - {item: quarterstaff, cost: 1000}
+      - {item: throwing-hammers, cost: 1000}
+      - {item: hunting-bow, cost: 1000}
+      - {item: light-shield, cost: 1500}
+      - {item: light-armor, cost: 4000}
+      - {item: honed-claws, cost: 2000, rank: 2}
+      - {item: meteor-masher, cost: 2000, rank: 2}
+      - {item: super-lucky-throwing-stars, cost: 2000, rank: 2}
+      - {item: twin-needled-bow, cost: 2000, rank: 2}
+      - {item: helmet, cost: 1125, rank: 2}
+      - {item: heavy-shield, cost: 2250, rank: 2}
+      - {item: heavy-armor, cost: 5000, rank: 2}
 
 - id: type-sync
   name: Type Sync

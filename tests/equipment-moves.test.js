@@ -169,7 +169,7 @@ test('Equipment & Moves text stays readable without changing other tabs',()=>{
  assert.match(css,/\.inventory-item input\{[^}]*font-size:13px/);
  assert.match(css,/\.inventory-quantity>span\{[^}]*font:11px/);
  assert.match(css,/\.equipment-empty-state\{[^}]*font:13px/);
- assert.match(css,/\.inventory-item-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(css,/\.inventory-item-grid\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,260px\),1fr\)\)/);
  assert.match(css,/@media\(max-width:440px\)\{[\s\S]*?\.equipment-panel-head h2\{font-size:20px\}[\s\S]*?\.equipment-slot-label>span\{font-size:12px\}/);
 });
 

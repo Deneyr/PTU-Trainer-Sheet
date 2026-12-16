@@ -181,6 +181,8 @@ features:
       requires:
         - feature: researcher-apothecary
         - {skill: Medicine Education, rank: Adept}
+      crafts:
+        - item: restorative-patch
 
   - id: researcher-medical-techniques
     name: Medical Techniques
@@ -350,6 +352,10 @@ features:
     relations:
       requires:
         - {feature: researcher-seed-bag, rank: 1}
+      crafts:
+        - item: energy-powder
+        - item: heal-powder
+        - item: poultices
 
   - id: researcher-chemist
     name: Chemist
@@ -722,6 +728,13 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-apothecary
+      crafts:
+        - {item: antidote, cost: 100}
+        - {item: paralyze-heal, cost: 100}
+        - {item: awakening, cost: 100}
+        - {item: burn-heal, cost: 100}
+        - {item: ice-heal, cost: 100}
+        - {item: potion, cost: 100}
 
   - id: super-cures-researcher
     name: Super Cures
@@ -734,6 +747,9 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-patch-cure
+      crafts:
+        - {item: revive, cost: 200}
+        - {item: super-potion, cost: 200}
 
   - id: hyper-cures-researcher
     name: Hyper Cures
@@ -745,6 +761,10 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-medical-techniques
+      crafts:
+        - {item: full-heal, cost: 300}
+        - {item: hyper-potion, cost: 400}
+        - {item: full-restore, cost: 700}
 
   - id: performance-enhancers-researcher
     name: Performance Enhancers
@@ -759,6 +779,9 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-medicinal-blend
+      crafts:
+        - {item: pp-up, cost: 4900}
+        - {item: heart-booster, cost: 4900}
 
   - id: type-booster-researcher
     name: Type Booster
@@ -772,6 +795,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-crystal-artificer
+      crafts:
+        - item: type-booster
 
   - id: type-brace-researcher
     name: Type Brace
@@ -784,6 +809,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-crystal-artificer
+      crafts:
+        - item: type-brace
 
   - id: focus-gem-researcher
     name: Focus Gem
@@ -798,6 +825,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-crystal-resonance
+      crafts:
+        - item: focus
 
   - id: chakra-crystal-researcher
     name: Chakra Crystal
@@ -810,6 +839,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-crystal-resonance
+      crafts:
+        - item: stat-booster
 
   - id: rainbow-gem-researcher
     name: Rainbow Gem
@@ -826,6 +857,8 @@ grantedFeatures:
       requires:
         - feature: researcher-rainbow-light
         - {skill: Occult Education, rank: Expert}
+      crafts:
+        - item: rainbow-gem
 
   - id: plate-crafter-researcher
     name: Plate Crafter
@@ -839,6 +872,8 @@ grantedFeatures:
       requires:
         - feature: researcher-rainbow-light
         - {skill: Occult Education, rank: Expert}
+      crafts:
+        - item: type-plate
 
   - id: enhancers-researcher
     name: Enhancers
@@ -851,6 +886,15 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-chemist
+      crafts:
+        - {item: x-attack, cost: 100}
+        - {item: x-defend, cost: 100}
+        - {item: x-special, cost: 100}
+        - {item: x-sp-def, cost: 100}
+        - {item: x-speed, cost: 100}
+        - {item: x-accuracy, cost: 100}
+        - {item: dire-hit, cost: 100}
+        - {item: guard-spec, cost: 100}
 
   - id: pester-balls-disorient-researcher
     name: "Pester Balls: Disorient"
@@ -863,6 +907,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-chemist
+      crafts:
+        - {item: pester-ball, cost: 50}
 
   - id: pester-balls-pain-researcher
     name: "Pester Balls: Pain"
@@ -875,6 +921,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-chemical-warfare
+      crafts:
+        - {item: pester-ball, cost: 50}
 
   - id: pester-balls-shut-down-researcher
     name: "Pester Balls: Shut Down"
@@ -887,3 +935,5 @@ grantedFeatures:
     relations:
       requires:
         - feature: researcher-caustic-chemistry
+      crafts:
+        - {item: pester-ball, cost: 50}

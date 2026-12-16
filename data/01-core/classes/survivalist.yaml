@@ -114,6 +114,11 @@ features:
       requires:
         - feature: survivalist-survivalist
         - {skill: Survival, rank: Adept}
+      crafts:
+        - item: dust-trap
+        - item: tangle-trap
+        - item: slick-trap
+        - item: abrasion-trap
 
   - id: survivalist-wilderness-guide
     name: Wilderness Guide

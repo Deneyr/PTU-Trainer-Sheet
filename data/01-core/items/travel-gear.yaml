@@ -1,0 +1,140 @@
+# Pokémon Tabletop United 1.05 Core: Travel Gear
+
+id: travel-gear
+name: Travel Gear
+category: keyItems
+notes:
+  rope: >-
+    Rope has many different uses, and is thus popular gear for explorers, campers, and hikers. Rope can only be damaged by
+    Fire-Type attacks, or attacks made with sharp objects – knives, swords, sharp teeth, and Moves like Scratch, Slash, Leaf
+    Blade, Razor Leaf, etc. The Move Cut ignores all Damage Reduction against Rope. Rope can be bought in any length of 25
+    Feet up to 300. The listed prices below reflect 25 feet of rope; simply multiply the price appropriately for more.
+sourcePage: "271, 274"
+items:
+  - id: pokedex
+    name: Pokédex
+    cost: 12000
+    effect: >-
+      This hand-held computer with an advanced camera and image recognition software is given out to new trainers at the
+      start of their journey. As a Standard Action, a Trainer can use their Pokédex to identify a Pokémon within 10 meters
+      using the Pokédex’s scanner. Doing so reveals the average height and weight of the species, height and weight of the
+      individual being targeted, Moves that the Species learns through Level Up, and some brief facts about the species’
+      typical behavior.
+
+      These machines may also function as mobile phones, radios, and hand-held internet browsers, much like typical
+      smartphones. Other apps may be installed to grant them further uses. They cost $12,000 or more, but in most
+      circumstances they should be made available for free to starting characters.
+    sourcePage: "271"
+
+  - id: bait
+    name: Bait
+    category: resources
+    cost: 250
+    effect: >-
+      Bait is a tasty, strong-smelling morsel of food designed to attract Pokémon. It may be used in two ways; to lure
+      Pokémon, or to distract Pokémon. Bait can be bought for $250.
+
+      To lure Pokémon, set the bait on a route. Every 15 minutes thereafter, roll 1d20 until you roll 15 or higher. If you
+      roll 3 times without success, the bait loses its potency and fails. If you succeed however, a random Pokémon, based on
+      your GM’s discretion will appear. The Pokémon attracted with bait should usually be of a Level comparable to the
+      party’s Pokémon. Bait is often used for Fishing in this way.
+
+      To distract Pokémon, throw it at a Wild Pokémon as a Standard Action. The target must then make a Focus Roll with a DC
+      of 12. If they fail, the Pokémon gives up its next Standard Action to eat the food.
+    sourcePage: "274"
+
+  - id: collection-jar
+    name: Collection Jar
+    cost: 100
+    effect: >-
+      A simple sealable glass jar. Useful when collecting Items from Pokémon, such as Honey from Pokémon with the Honey
+      Gather Ability, or MooMoo Milk from Pokémon with the Milk Collection Ability. Available almost everywhere, and cost
+      $100.
+    sourcePage: "274"
+
+  - id: first-aid-kit
+    name: First Aid Kit
+    category: medicine
+    cost: 500
+    effect: >-
+      Required to use the First Aid Expertise Feature. By Draining 1 AP, any Trainer can make a Medicine Education Check on
+      a target as an Extended Action. The target gains Hit Points equal to the result, and is cured of Burn, Poison, and
+      Paralysis. Costs $500.
+    sourcePage: "274"
+
+  - id: fishing-lure
+    name: Fishing Lure
+    cost: 1500
+    effect: >-
+      Instead of Bait, some trainers may opt to use a Fishing Lure when attempting to Fish. Fishing Lures work just like
+      Bait, but can be used multiple times. If the line snaps or the fish gets away, they may take your lure with them,
+      however. Fishing Lures cost $1500.
+    sourcePage: "274"
+
+  - id: saddle
+    name: Saddle
+    cost: 2000
+    effect: >-
+      Saddles help Trainers ride Pokémon. They are created with a specific Pokémon species in mind, and only Pokémon with
+      that body type can wear the saddle. A common Saddle type fits Ponyta, Rapidash, Blitzle, and Zebstrika, for example.
+      Saddles grant a +3 bonus to all Skill Checks made to mount Pokémon, or to remain on the Saddle when hit by an attack.
+      Costs $2000.
+    sourcePage: "274"
+
+  - id: basic-rope
+    name: Basic Rope
+    cost: 100
+    effect: Basic Fiber Rope. Has a tensile strength of 35 kg or 77 lbs. It has 5 Hit Points. Costs $100
+    note: rope
+    sourcePage: "274"
+
+  - id: utility-rope
+    name: Utility Rope
+    cost: 200
+    effect: >-
+      Braided Utility Rope. Has a tensile strength of 80 kg or 176 lbs. It has 20 Hit Points and 10 Damage Reduction. Costs
+      $200
+    note: rope
+    sourcePage: "274"
+
+  - id: sturdy-rope
+    name: Sturdy Rope
+    cost: 400
+    effect: >-
+      Sturdy Rope with a tensile strength of 225 kg or roughly 500lbs. 30 Hit Points and 20 Damage Reduction. Costs $400
+    note: rope
+    sourcePage: "274"
+
+  - id: sleeping-bag
+    name: Sleeping Bag
+    variants: [{name: Single, cost: 1000}, {name: Double, cost: 1800}]
+    effect: A standard sleeping bag. Costs $1000 for a single, or $1800 for a double.
+    sourcePage: "274"
+
+  - id: tent
+    name: Tent
+    effect: >-
+      Standard outdoor tents. Provide protection from the elements of nature. Costs $400 per meter cubed. (A small one
+      person tent would be about 1m x 1.5m x 1.5m, or 2.25 cubic meters– meaning 900 in price. )
+    sourcePage: "274"
+
+  - id: lighter
+    name: Lighter
+    cost: 150
+    variants: [{name: Waterproof, cost: 1000}]
+    effect: >-
+      For creating flames in a hurry. A regular convenience store lighter costs $150; a waterproof lighter costs $1000.
+    sourcePage: "274"
+
+  - id: flashlight
+    name: Flashlight
+    cost: 200
+    variants: [{name: Waterproof, cost: 600}]
+    effect: For, you know, seeing. In the dark. Yes. Costs $200 for a regular Flashlight; + $400 to make it Waterproof.
+    sourcePage: "274"
+
+  - id: water-filter
+    name: Water Filter
+    cost: 500
+    effect: Can ensure that river or pond water is clean to drink after being filtered. Costs $500.
+    sourcePage: "274"

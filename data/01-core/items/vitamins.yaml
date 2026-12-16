@@ -1,0 +1,93 @@
+# Pokémon Tabletop United 1.05 Core: Vitamins
+
+id: vitamins
+name: Vitamins
+category: medicine
+effect: >-
+  Vitamins are special nutritional drinks which can permanently improve aspects of your Pokémon. However, you may only get
+  use out of up to five Vitamins per Pokémon. After you have used five Vitamins on a Pokémon, any Vitamins fed to a Pokémon
+  afterwards will have no effect.
+notes:
+  pp-up: >-
+    PP Ups work differently than they have in previous versions.
+
+    At-Will Moves cannot have their Frequency increased further. EOT Moves become At-Will. Daily and Scene Moves gain an
+    additional use in their Frequency’s unit of time. For example, a Daily Move becomes Daily x2, and a Scene x2 Move
+    becomes Scene x3.
+sourcePage: "299"
+items:
+  - id: hp-up
+    name: HP Up
+    cost: 4900
+    effect: Raise the user’s HP Base Stat 1.
+    sourcePage: "299"
+
+  - id: protein
+    name: Protein
+    cost: 4900
+    effect: Raise the user’s Attack Base Stat 1.
+    sourcePage: "299"
+
+  - id: iron
+    name: Iron
+    cost: 4900
+    effect: Raise the user’s Defense Base Stat 1.
+    sourcePage: "299"
+
+  - id: calcium
+    name: Calcium
+    cost: 4900
+    effect: Raise the user’s Special Attack Base Stat 1.
+    sourcePage: "299"
+
+  - id: zinc
+    name: Zinc
+    cost: 4900
+    effect: Raise the user’s Special Defense Base Stat 1.
+    sourcePage: "299"
+
+  - id: carbos
+    name: Carbos
+    cost: 4900
+    effect: Raise the user’s Speed Base Stat 1.
+    sourcePage: "299"
+
+  - id: heart-booster
+    name: Heart Booster
+    cost: 9800
+    effect: The Pokémon gains 2 Tutor Points. Use only one per Pokémon.
+    sourcePage: "299"
+
+  - id: pp-up
+    name: PP Up
+    cost: 9800
+    effect: Raise one of the user’s Move’s Frequency one level. Use only one per Pokémon.
+    note: pp-up
+    sourcePage: "299"
+
+  - id: heart-scale
+    name: Heart Scale
+    effect: >-
+      This tiny rainbow scale from a Luvdisc is valued by Apothecary Researchers, because it can be used to create the Heart
+      Booster vitamin. Luvdiscs will produce them occasionally; they can be found along sandy beaches, and ancient ones can
+      be found in desert, caves, or underground. Heart Scales cannot normally be bought, but Heart Boosters are detailed in
+      the vitamins section.
+    sourcePage: "299"
+
+  - id: rare-candy
+    name: Rare Candy
+    cost: 9800
+    effect: >-
+      These very rare treats are created from Shuckles that have held a Berry for a long time. When ingested by a Pokémon,
+      the eater gains enough experience to reach its next Level. Pokémon may benefit from up to five Rare Candies in their
+      lifetime. Rare Candies can cost $9800 or more.
+    sourcePage: "299"
+
+  - id: stat-suppressant
+    name: Stat Suppressant
+    cost: 500
+    variants: Stat
+    effect: >-
+      These medicines have an identical effect to the Suppressant Berries – they lower one of the user’s Base Stats by 1
+      point and only function if the Trainer of the Pokémon wants them to. These cost $500.
+    sourcePage: "299"

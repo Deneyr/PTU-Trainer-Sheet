@@ -457,6 +457,16 @@
       - edge: basic-balls
       - edge: pok-ball-repair
       - {skill: Technology Education, rank: Expert}
+    crafts:
+      - {item: dusk-ball, cost: 700}
+      - {item: dive-ball, cost: 700}
+      - {item: heal-ball, cost: 700}
+      - {item: luxury-ball, cost: 700}
+      - {item: net-ball, cost: 700}
+      - {item: nest-ball, cost: 700}
+      - {item: quick-ball, cost: 700}
+      - {item: repeat-ball, cost: 700}
+      - {item: timer-ball, cost: 700}
 
 - id: pok-maniac
   name: PokéManiac

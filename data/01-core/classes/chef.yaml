@@ -157,44 +157,18 @@ grantedFeatures:
     tags: []
     cost: "$100"
     effect: You create a Salty Surprise, Spicy Wrap, Sour Candy, Dry Wafer, Bitter Treat, or Sweet Confection.
-    details:
-      - title: Snacks
-        items:
-          - name: Salty Surprise
-            text: >-
-              Effect: The user may trade in this Snack’s Digestion Buff when being hit by an attack to gain 5 Temporary Hit
-              Points. If the user likes Salty Flavors, they gain 10 Temporary Hit Points Instead. If the user dislikes Salty
-              Food, they become Enraged.
-          - name: Spicy Wrap
-            text: >-
-              Effect: The user may trade in this Snack’s Digestion Buff when making a Physical attack to deal +5 additional
-              Damage. If the user prefers Spicy Food, it deals +10 additional Damage instead. If the user dislikes Spicy
-              Food, they become Enraged.
-          - name: Sour Candy
-            text: >-
-              Effect: The user may trade in this Snack’s Digestion Buff when being hit by a Physical Attack to increase
-              their Damage Reduction by +5 against that attack. If the user prefers Sour Food, they gain +10 Damage
-              Reduction instead. If the user dislikes Sour Food, they become Enraged.
-          - name: Dry Wafer
-            text: >-
-              Effect: The user may trade in this Snack’s Digestion Buff when making a Special attack to deal +5 additional
-              Damage. If the user prefers Dry Food, it deals +10 additional Damage instead. If the user dislikes Dry Food,
-              they become Enraged.
-          - name: Bitter Treat
-            text: >-
-              Effect: The user may trade in this Snack’s Digestion Buff when being hit by a Special Attack to increase their
-              Damage Reduction by +5 against that attack. If the user prefers Bitter Food, they gain +10 Damage Reduction
-              instead. If the user dislikes Bitter Food, they become Enraged.
-          - name: Sweet Confection
-            text: >-
-              Effect: The user may trade in this Snack’s Digestion Buff to gain +4 Evasion until the end of their next turn.
-              If the user prefers Sweet Food, they gain +4 Accuracy as well. If the user dislikes Sweet Food, they become
-              Enraged.
     sourcePage: "132"
     prerequisites: Chef
     relations:
       requires:
         - feature: chef-chef
+      crafts:
+        - {item: salty-surprise, cost: 100}
+        - {item: spicy-wrap, cost: 100}
+        - {item: sour-candy, cost: 100}
+        - {item: dry-wafer, cost: 100}
+        - {item: bitter-treat, cost: 100}
+        - {item: sweet-confection, cost: 100}
 
   - id: meal-planner-chef
     name: Meal Planner
@@ -215,6 +189,11 @@ grantedFeatures:
     relations:
       requires:
         - feature: chef-chef
+      crafts:
+        - {item: enriched-water, cost: 40, skill: Intuition, skillRank: Novice}
+        - {item: super-soda-pop, cost: 65, skill: Intuition, skillRank: Adept}
+        - {item: sparkling-lemonade, cost: 125, skill: Intuition, skillRank: Expert}
+        - {item: moomoo-milk, cost: 250, skill: Intuition, skillRank: Master}
 
   - id: hearty-meal-chef
     name: Hearty Meal
@@ -231,6 +210,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: hits-the-spot-chef
+      crafts:
+        - item: hearty-meal
 
   - id: bait-mixer-chef
     name: Bait Mixer
@@ -246,6 +227,10 @@ grantedFeatures:
     relations:
       requires:
         - feature: culinary-appreciation-chef
+      crafts:
+        - {item: bait, cost: 150}
+        - {item: super-bait, cost: 200}
+        - {item: vile-bait, cost: 200}
 
   - id: preserves-chef
     name: Preserves
@@ -260,6 +245,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: accentuated-taste-chef
+      crafts:
+        - {item: preserves, cost: 50}
 
   - id: leftovers-chef
     name: Leftovers
@@ -272,6 +259,8 @@ grantedFeatures:
     relations:
       requires:
         - feature: complex-aftertaste-chef
+      crafts:
+        - {item: leftovers, cost: 100}
 
   - id: vitamins-chef
     name: Vitamins
@@ -283,3 +272,11 @@ grantedFeatures:
     relations:
       requires:
         - feature: dietician-chef
+      crafts:
+        - {item: hp-up, cost: 2450}
+        - {item: protein, cost: 2450}
+        - {item: iron, cost: 2450}
+        - {item: calcium, cost: 2450}
+        - {item: zinc, cost: 2450}
+        - {item: carbos, cost: 2450}
+        - {item: stat-suppressant, cost: 200}

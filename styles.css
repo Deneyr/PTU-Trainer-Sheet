@@ -2813,7 +2813,7 @@ body::after{z-index:-1;background:
 .trainer-move-heading input{font-weight:700}
 .trainer-move-details{display:block;margin:6px 0 0 20px}
 .trainer-move-card textarea{min-height:42px;resize:vertical;line-height:1.35}
-.inventory-category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 8px 0}
+.inventory-category-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:4px;padding:8px 8px 0}
 .inventory-category-tab{
   display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:6px 3px;
   border:1px solid transparent;border-bottom-color:#63717a;background:transparent;color:#e0e6e9;
@@ -2822,7 +2822,7 @@ body::after{z-index:-1;background:
 .inventory-category-tab>span{color:#f0c382;font-size:16px}
 .inventory-category-tab small{color:#edf1f3;font:700 11px var(--mono)}
 .inventory-category-tab.is-active{border-color:#a88b67;border-bottom-color:#f0bd7d;border-radius:5px 5px 0 0;background:#3a454b;color:#fff0d4}
-.inventory-item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}
+.inventory-item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:7px;padding:9px}
 .inventory-item{
   display:grid;grid-template-columns:24px minmax(0,1fr) 50px 28px;align-items:center;gap:5px;
   min-width:0;padding:6px;border:1px solid #697780;border-radius:5px;
@@ -2831,6 +2831,7 @@ body::after{z-index:-1;background:
 .inventory-item-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#29363e;color:#f0c382;font-size:16px}
 .inventory-item-name,.inventory-quantity{display:block;min-width:0}
 .inventory-item input{padding:7px 6px;font-size:13px}
+.inventory-item p{grid-column:2/-1;margin:0;color:#dbe3e7;font:13px/1.45 var(--display)}
 .inventory-quantity>span{display:block;margin:0 0 2px;color:#e2e7e9;font:11px var(--mono)}
 .inventory-remove{width:27px;height:27px;padding:0;border-color:#768089;border-radius:4px;background:#333e46;color:#e3b2a5;font:700 17px/1 var(--display)}
 .inventory-remove:hover{border-color:#df8980;background:#553d3e;color:#ffe0d7}
@@ -2959,8 +2960,6 @@ body::after{z-index:-1;background:
   .inventory-header-actions{max-width:138px}
   .inventory-header-actions .equipment-add-button{padding:6px;font-size:9px}
   .custom-equipment-category-cards{grid-template-columns:minmax(0,1fr)}
-  .inventory-category-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .inventory-item-grid{grid-template-columns:minmax(0,1fr)}
   .equipment-slot-label>span{font-size:12px}
 }
 

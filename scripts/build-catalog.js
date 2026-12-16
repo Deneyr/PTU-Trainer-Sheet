@@ -56,7 +56,13 @@ const FIELDS = {
     keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', note: 'string',
     contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
   },
-  keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' }
+  keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' },
+  itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
+  item: {
+    id: 'string!', name: 'string!', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
+    weaponType: 'string', weaponMoves: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
+    note: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
+  }
 };
 
 const SKILLS = [
@@ -70,6 +76,9 @@ const TYPES = [
 const FREQUENCY = /^(?:At-Will|EOT|Static|See Text|(?:Scene|Daily)(?: x\d)?)$/;
 const DAMAGE_CLASSES = ['Physical', 'Special', 'Status', 'Static'];
 const CONTEST_TYPES = ['Beauty', 'Cool', 'Cute', 'Smart', 'Tough'];
+const ITEM_CATEGORIES = ['pokeballs', 'medicine', 'food', 'battle', 'tms', 'resources', 'keyItems'];
+const SLOTS = ['Head', 'Main Hand', 'Off-Hand', 'Body', 'Feet', 'Accessory'];
+const WEAPON_TYPES = ['Small Melee', 'Large Melee', 'Short Range', 'Long Range'];
 const STAT = '(?:HP|Attack|Defense|Special Attack|Special Defense|Speed)';
 const TAG = new RegExp(`^(?:Class|Branch|Orders|Stratagem|Training|Weapon|Special|Ranked [2-9]|\\+(?:Any Stat|${STAT}(?: or ${STAT})?))$`);
 // "<frequency> – <action>[, modifier]", as printed in the books.
@@ -135,7 +144,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], damageChart = {};
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], itemSections = [], items = [], damageChart = {};
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -161,6 +170,20 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
         const { id, name: title, ...rest } = record;
         if (Boolean(type) === (record.type !== undefined)) report(`${file} › ${id}`, type ? 'the Type comes from the file name' : 'missing field "type"');
         moves.push({ file, record: { id, name: title, ...(type && { type }), ...rest, source } });
+      }
+    }
+    // One file per section of the book. An item has the category of its section, unless it gives its own.
+    const itemDir = path.join(dataDir, dir, 'items');
+    for (const name of fs.existsSync(itemDir) ? fs.readdirSync(itemDir).sort() : []) {
+      const file = `${dir}/items/${name}`, section = read(file);
+      if (!section || !checkRecord('itemSection', section, file)) continue;
+      if (`${section.id}.yaml` !== name) report(file, `id "${section.id}" does not match the file name`);
+      const { items: own, notes = {}, ...rest } = section;
+      itemSections.push({ file, record: { ...rest, source } });
+      for (const record of Array.isArray(own) ? own : []) {
+        if (!checkRecord('item', record, file)) continue;
+        if (record.note !== undefined && !notes[record.note]) report(`${file} › ${record.id}`, `unknown note "${record.note}"`);
+        items.push({ file, record: { ...record, section: section.id, category: record.category || section.category, ...(record.note && { note: notes[record.note] }), source } });
       }
     }
     if (fs.existsSync(path.join(dataDir, dir, 'damage-chart.yaml'))) Object.assign(damageChart, read(`${dir}/damage-chart.yaml`));
@@ -197,7 +220,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   // Links are only checked once every pack is loaded, so they may cross files.
   const everything = [...classes, ...edges, ...features, ...grantedFeatures];
-  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords]]]) {
+  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, itemSections, items, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, itemSections, items]]]) {
     for (const list of lists) {
       const seen = new Map();
       for (const { record, file } of list) {
@@ -251,6 +274,29 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   const moveNames = new Set(moves.map(({ record }) => record.name));
   checkAbilities();
   checkMoves();
+  checkItems();
+  function checkItems() {
+    const sections = ids(itemSections), knownMove = linkTo(ids(moves), 'move');
+    for (const { record, file } of itemSections) {
+      if (!ITEM_CATEGORIES.includes(record.category)) report(file, `unknown category "${record.category}"`);
+      checkDetails(record.details, file);
+    }
+    for (const { record, file } of items) {
+      const where = `${file} › ${record.id}`, { category, slots = [], weaponType, weaponMoves = {}, variants = [], aliases = [], also, twoHanded } = record;
+      const checks = [[ITEM_CATEGORIES.includes(category), 'category'], [slots.every(slot => SLOTS.includes(slot)), 'slots'], [!twoHanded || slots.join() === 'Main Hand', 'twoHanded'],
+        [weaponType === undefined || WEAPON_TYPES.includes(weaponType), 'weaponType'], [Object.keys(weaponMoves).every(rank => weaponType && RANKS.includes(rank)), 'weaponMoves'],
+        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
+        [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote].some(value => value !== undefined), 'effect']];
+      for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
+      for (const move of [...Object.values(weaponMoves), ...(record.move === undefined ? [] : [record.move])]) { const problem = knownMove(move); if (problem) report(where, problem); }
+    }
+  }
+  function checkDetails(details, where) {
+    const text = value => value === undefined || typeof value === 'string';
+    for (const { title, text: body, items: lines = [], ...unknown } of details || []) {
+      if (typeof title !== 'string' || !text(body) || Object.keys(unknown).length || lines.some(item => typeof item?.name !== 'string' || typeof item.text !== 'string')) report(where, `invalid details ${JSON.stringify(title)}`);
+    }
+  }
   function checkAbilities() {
     const keywords = abilityKeywords.map(({ record }) => record.name), known = oneOf(keywords, 'keyword');
     for (const { record, file } of abilities) {
@@ -290,6 +336,16 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     const problem = linkTo(elementIds[kind], kind)(id) || (!Number.isInteger(rank) || rank < 1 || rank > ranks ? `has no Rank ${rank}` : null) || (choice !== undefined && linkTo(new Set(options), 'choice')(choice));
     if (problem) report(where, problem);
     if (Object.keys(unknown).length || [pokemon, temporary].some(flag => ![undefined, true].includes(flag))) report(where, `invalid grant of "${id}"`);
+  }
+  // What an element lets its owner make: {item: id}, with its `cost`. `rank` is the Rank of the Feature it needs, `choice` the
+  // Class option, and `skill` with `skillRank` a Skill Rank.
+  function checkCrafts(list, where, options, ranks) {
+    if (!Array.isArray(list) || !list.length) { report(where, 'crafts must be a non-empty list'); return; }
+    for (const { item, cost, rank = 1, choice, skill, skillRank, ...unknown } of list) {
+      const problem = linkTo(ids(items), 'item')(item) || (!Number.isInteger(rank) || rank < 1 || rank > ranks ? `has no Rank ${rank}` : null) || (choice !== undefined && linkTo(new Set(options), 'choice')(choice)) || (skill !== undefined && VALUES.skill(skill));
+      if (problem) report(where, problem);
+      if (Object.keys(unknown).length || (cost !== undefined && !(Number.isInteger(cost) && cost > 0)) || (skill !== undefined) !== RANKS.includes(skillRank)) report(where, `invalid craft of "${item}"`);
+    }
   }
   function checkGrants(list, where, options, ranks) {
     if (!Array.isArray(list) || !list.length) { report(where, 'grants must be a non-empty list'); return; }
@@ -377,18 +433,16 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     }
   }
   for (const { record, file } of everything) {
-    const where = `${file} › ${record.id}`, text = value => value === undefined || typeof value === 'string';
+    const where = `${file} › ${record.id}`;
     for (const pick of record.picks || []) checkPick(pick, where, ['Class', 'Branch'].every(tag => (record.tags || []).includes(tag)));
-    for (const { title, text: body, items = [], ...unknown } of record.details || []) {
-      if (typeof title !== 'string' || !text(body) || Object.keys(unknown).length || items.some(item => typeof item?.name !== 'string' || typeof item.text !== 'string')) report(where, `invalid details ${JSON.stringify(title)}`);
-    }
+    checkDetails(record.details, where);
     if (Object.keys(record.capabilityBonuses || {}).some(name => !CAPABILITIES.includes(name))) report(where, 'unknown Capability');
     const stats = record.milestoneStats;
     if (stats && (!Number.isInteger(stats.amount) || !Array.isArray(stats.options) || stats.options.some(stat => !TAG.test(`+${stat}`)))) report(where, 'invalid milestoneStats');
   }
 
   // Objects and relations are edited together but published apart.
-  const relations = { requires: {}, requiresByRank: {}, grants: {} };
+  const relations = { requires: {}, requiresByRank: {}, grants: {}, crafts: {} };
   for (const { record, file } of everything) {
     const where = `${file} › ${record.id}`, own = record.relations || {};
     delete record.relations;
@@ -396,10 +450,12 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     // The printed prerequisites of a granted Feature may only restate how it is gained.
     if (expected !== structured && !(expected && grantedIds.has(record.id))) report(where, expected ? 'prerequisites text has no matching relations' : 'relations need a prerequisites text');
     if (own.requires && own.requiresByRank) report(where, 'use either requires or requiresByRank');
+    const ownRanks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), ownOptions = choices.get(record.classId || record.id) || [];
     for (const [name, value] of Object.entries(own)) {
       if (!relations[name]) { report(where, `unknown relation "${name}"`); continue; }
       if (name === 'requires') checkConditions(value, where);
-      else if (name === 'grants') checkGrants(value, where, choices.get(record.classId || record.id) || [], Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1));
+      else if (name === 'grants') checkGrants(value, where, ownOptions, ownRanks);
+      else if (name === 'crafts') checkCrafts(value, where, ownOptions, ownRanks);
       else {
         const ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 0), listed = Object.keys(value || {});
         if (listed.join() !== Array.from({ length: ranks }, (_, index) => index + 1).join()) report(where, `requiresByRank must list ranks 1 to ${ranks} (tag "Ranked ${ranks}")`);
@@ -414,7 +470,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   return {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), damageChart, relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), itemSections: records(itemSections), items: records(items), damageChart, relations, classFeatureTrees
   };
 }
 
@@ -445,7 +501,7 @@ function main() {
       throw new Error(`${file} is out of date. Run "npm run build:data".`);
     }
   }
-  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves.`);
+  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves, ${catalog.items.length} items.`);
 }
 
 if (require.main === module) {

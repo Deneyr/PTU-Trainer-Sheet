@@ -1,0 +1,216 @@
+# Pokémon Tabletop United 1.05 Core: Poké Balls
+
+id: poke-balls
+name: Poké Balls
+category: pokeballs
+effect: >-
+  Poké Balls are specialized pieces of technology that capture Pokémon by transforming them into an energy form and storing
+  them in a shrinkable metal ball. They come in many varieties, designed for different situations. Some are better suited
+  for capturing particular Types of Pokémon while others have special effects upon capture.
+
+  Throwing Poké Balls is an AC6 Status Attack, with a range equal to the Trainer’s Throwing Range: 4 plus their Athletics
+  Rank. Resolve the attack like you would any other. If it misses, the Poké Ball lands harmlessly in the terrain beyond the
+  target. If it hits, and the Pokémon is able to be Captured, you then make a Capture Roll by rolling 1d100 and subtracting
+  the Trainer’s Level. The Type of Ball will also modify the Capture Roll. Poké Balls can recall Pokémon into them from 8
+  meters away.
+
+  Poké Balls cannot ever capture a Pokémon that’s been reduced to 0 Hit Points or less. The energizing process is too
+  dangerous for seriously injured Pokémon and is thus halted by a failsafe built into all Poké Balls and Poké Ball parts
+  sold on the market for self-assembly.
+
+  And of course, Poké Balls fail to activate against owned Pokémon already registered to a Trainer and Ball!
+
+  Basic Balls are sold for $250, Great Balls for $400 and Ultra Balls for $800. All Special balls are usually sold for $800
+  as well, though they may not always be available in every shop.
+
+  Why are Poké Balls so cheap for pieces of advanced technology, especially compared to other items available in the Pokémon
+  Tabletop United handbook? Well, it’s largely because the game is so dependent on their easy accessibility. If you need an
+  in-setting reason, Poké Ball production is likely subsidized by the government due to their ubiquity.
+details:
+  - title: GM Tip
+    text: >-
+      A good way to give towns in your campaign a little flavor is to make different kinds of Special Poké Balls be
+      available in each. This can be based on what sort of Apricorns grow nearby, or simply due to the location of the town;
+      a town next to a large cave system may produce Dusk Balls, while a town by the beach may produce Lure or Dive Balls.
+
+      You may even want to invent your own custom Poké Balls for your campaign. Think about what kinds of customizations
+      would be useful to the locals or visitors. A snowy mountain town may have invented a variation of the Net Ball that
+      catches Rock and Ice Type Pokémon more easily, for example.
+sourcePage: "271–273"
+items:
+  - id: basic-ball
+    name: Basic Ball
+    aliases: [Poké Ball]
+    cost: 250
+    modifier: "+0"
+    effect: Basic Poké Ball; often called just a “Poké Ball”.
+    sourcePage: "272"
+
+  - id: great-ball
+    name: Great Ball
+    cost: 400
+    modifier: "-10"
+    effect: A better Poké Ball with no special effects.
+    sourcePage: "272"
+
+  - id: ultra-ball
+    name: Ultra Ball
+    cost: 800
+    modifier: "-15"
+    effect: The best generic Poké Ball.
+    sourcePage: "272"
+
+  - id: master-ball
+    name: Master Ball
+    modifier: "-100"
+    effect: Incredibly Rare. Worth at least $300,000. Sold nowhere.
+    sourcePage: "272"
+
+  - id: safari-ball
+    name: Safari Ball
+    cost: 800
+    modifier: "+0"
+    effect: Used during Safari hunts.
+    sourcePage: "272"
+
+  - id: level-ball
+    name: Level Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if the target is under half the level your active Pokémon is."
+    sourcePage: "272"
+
+  - id: lure-ball
+    name: Lure Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if the target was baited into the encounter with food."
+    sourcePage: "272"
+
+  - id: moon-ball
+    name: Moon Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if the target evolves with an Evolution Stone."
+    sourcePage: "272"
+
+  - id: friend-ball
+    name: Friend Ball
+    cost: 800
+    modifier: "-5"
+    effect: A caught Pokémon will start with +1 Loyalty.
+    sourcePage: "272"
+
+  - id: love-ball
+    name: Love Ball
+    cost: 800
+    modifier: "+0"
+    effect: >-
+      -30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite
+      gender. Does not work with genderless Pokémon.
+    sourcePage: "272"
+
+  - id: heavy-ball
+    name: Heavy Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-5 Modifier for each Weight Class the target is above 1."
+    sourcePage: "272"
+
+  - id: fast-ball
+    name: Fast Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if the target has a Movement Capability above 7."
+    sourcePage: "272"
+
+  - id: sport-ball
+    name: Sport Ball
+    cost: 800
+    modifier: "+0"
+    effect: Used during Safari hunts.
+    sourcePage: "272"
+
+  - id: premier-ball
+    name: Premier Ball
+    cost: 800
+    modifier: "+0"
+    effect: Given as promotional balls during sales.
+    sourcePage: "272"
+
+  - id: repeat-ball
+    name: Repeat Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if you already own a Pokémon of the target’s species."
+    sourcePage: "272"
+
+  - id: timer-ball
+    name: Timer Ball
+    cost: 800
+    modifier: "+5"
+    effect: "-5 to the Modifier after every round since the beginning of the encounter, until the Modifier is -20."
+    sourcePage: "272"
+
+  - id: nest-ball
+    name: Nest Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if the target is under level 10."
+    sourcePage: "272"
+
+  - id: net-ball
+    name: Net Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier, if the target is Water or Bug type."
+    sourcePage: "272"
+
+  - id: dive-ball
+    name: Dive Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier, if the target was found underwater or underground."
+    sourcePage: "272"
+
+  - id: luxury-ball
+    name: Luxury Ball
+    cost: 800
+    modifier: "-5"
+    effect: A caught Pokémon is easily pleased and starts with a raised happiness.
+    sourcePage: "272"
+
+  - id: heal-ball
+    name: Heal Ball
+    cost: 800
+    modifier: "-5"
+    effect: A caught Pokémon will heal to Max HP immediately upon capture.
+    sourcePage: "273"
+
+  - id: quick-ball
+    name: Quick Ball
+    cost: 800
+    modifier: "-20"
+    effect: +5 to Modifier after 1 round of the encounter, +10 to Modifier after round 2, +20 to modifier after round 3.
+    sourcePage: "273"
+
+  - id: dusk-ball
+    name: Dusk Ball
+    cost: 800
+    modifier: "+0"
+    effect: "-20 Modifier if it is dark, or if there is very little light out, when used."
+    sourcePage: "273"
+
+  - id: cherish-ball
+    name: Cherish Ball
+    cost: 800
+    modifier: "-5"
+    effect: A decorative Poké Ball often given out during special events.
+    sourcePage: "273"
+
+  - id: park-ball
+    name: Park Ball
+    cost: 800
+    modifier: "-15"
+    effect: Used during Safari hunts.
+    sourcePage: "273"

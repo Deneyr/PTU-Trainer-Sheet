@@ -1,0 +1,360 @@
+# Pokémon Tabletop United 1.05 Core: Held Items
+
+id: held-items
+name: Held Items
+category: battle
+effect: >-
+  During battle, a Pokémon may be given a single “Held Item”. Berries, Herbs, and Snack Foods are common consumable held
+  items that are destroyed when used, but there are many other items crafted especially for battle.
+
+  On the following page is a chart listing various Held Items that grant a specific boon while held as a Static ability.
+  They do not need to be activated; simply holding them is enough. Held Items may be dropped by Pokémon on their turn as a
+  Free Action. Many held items can be used by Trainers as well. When this is the case, they’re described with the associated
+  equipment slot used by a Trainer. Not all Held Items can be purchased. Some are rare and must be found; these Held Items
+  are marked with a -- in place of a price.
+
+  Fluffing Held Items: Fluffing Held Items may in some cases be a little awkward. The most convenient explanation is to
+  simply view them as amulets to be worn on a cord around the Pokémon’s neck or on a collar. Or perhaps a nice hat; everyone
+  loves hats. Some Items like Stat Boosters may be fluffed as armor that covers the Pokémon, or even weapons that can be
+  attached to the Pokémon’s natural weapons.
+sourcePage: "296–297"
+items:
+  - id: big-root
+    name: Big Root
+    cost: 1000
+    held: true
+    effect: HP stealing moves restore double HP. Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: bright-powder
+    name: Bright Powder
+    cost: 2000
+    held: true
+    effect: +2 to Speed Evasion. Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: choice-item
+    name: Choice Item
+    cost: 3000
+    held: true
+    variants: Stat
+    effect: >-
+      Choice Items are tied to a Specific Stat. While worn, the default state of the Stat is +2 Combat Stages instead of 0.
+      However, the user is Suppressed and cannot be cured until the end of Combat, even if the item is removed. Cannot be
+      used by Trainers.
+    sourcePage: "296"
+
+  - id: contest-accessory
+    name: Contest Accessory
+    cost: 1500
+    held: true
+    effect: The user rolls +2d6 during the Introduction Stage of a Contest. Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: contest-fashion
+    name: Contest Fashion
+    cost: 1000
+    held: true
+    variants: Contest Stat
+    effect: >-
+      These Items have a chosen Contest Stat; Beauty, Cool, Cute, Smart, or Tough. When held, once per Contest, the holder
+      may re-roll any 1s made when using a Move of the chosen Type. Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: everstone
+    name: Everstone
+    cost: 1500
+    held: true
+    effect: Evolution is prevented for the holder. Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: eviolite
+    name: Eviolite
+    cost: 4000
+    held: true
+    effect: >-
+      Only affects not-fully-evolved Pokémon of a single family, decided when the Eviolite is made. Grants a +5 Bonus to two
+      different Stats, after Combat Stages, decided when the Eviolite is made. Prevents Pokémon from evolving when held.
+      Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: expert-belt
+    name: Expert Belt
+    cost: 3500
+    slots: [Accessory]
+    held: true
+    effect: >-
+      Whenever the holder deals Super Effective Damage, they deal an additional 5 damage (this damage is not multiplied).
+      Accessory Item for Trainers.
+    sourcePage: "296"
+
+  - id: flame-orb
+    name: Flame Orb
+    cost: 3800
+    slots: [Off-Hand]
+    held: true
+    effect: Induces burn on holder. Off-Hand Item for Trainers. Standard Action to drop.
+    sourcePage: "296"
+
+  - id: focus-band
+    name: Focus Band
+    cost: 4700
+    slots: [Accessory]
+    held: true
+    effect: >-
+      Whenever the user faints, roll 1d20. Once a Scene on a result of 16+, the holder does not faint, and is left with 1
+      Hit Point. Accessory Item for Trainers.
+    sourcePage: "296"
+
+  - id: focus-sash
+    name: Focus Sash
+    cost: 4700
+    slots: [Accessory]
+    held: true
+    effect: >-
+      Once a Scene, if damage from a Move would take Focus Sash’s holder’s Hit Points from Max to 0 or less, Focus Sash’s
+      holder instead has 1 Hit Point remaining. Accessory Item for Trainers.
+    sourcePage: "296"
+
+  - id: full-incense
+    name: Full Incense
+    cost: 900
+    held: true
+    effect: The holder gains the Stall ability. Cannot be used by Trainers.
+    sourcePage: "296"
+
+  - id: go-goggles
+    name: Go-Goggles
+    cost: 1500
+    slots: [Head]
+    held: true
+    effect: The user does not take damage from Sandstorm. Head Item for Trainers.
+    sourcePage: "296"
+
+  - id: iron-ball
+    name: Iron Ball
+    cost: 900
+    slots: [Main Hand, Off-Hand]
+    held: true
+    effect: >-
+      The Holder’s Speed is halved, and any immunity to Ground Type is lost. Hand Item for Trainers. Standard Action to
+      drop.
+    sourcePage: "296"
+
+  - id: kings-rock
+    name: King’s Rock
+    cost: 2500
+    slots: [Head]
+    held: true
+    effect: >-
+      Attacks cause Flinch on a roll of 19+. This does not stack with any abilities, moves, or effects that extend flinch
+      rate. Head Item for Trainers.
+    also:
+      section: evolutionary-items
+      effect: Evolves Poliwhirl, Slowpoke
+      cost: 3000
+      sourcePage: "298"
+    sourcePage: "296"
+
+  - id: lagging-item
+    name: Lagging Item
+    cost: 900
+    held: true
+    variants: Stat
+    effect: >-
+      The Lagging Items are tied to a specific Stat. When held, they set that Stat to -4 Combat Stages. Cannot be used by
+      Trainers. Standard Action to drop.
+    sourcePage: "297"
+
+  - id: lax-incense
+    name: Lax Incense
+    cost: 2000
+    held: true
+    effect: +1 to all Stat Evasions. Cannot be used by Trainers.
+    sourcePage: "297"
+
+  - id: life-orb
+    name: Life Orb
+    cost: 3700
+    slots: [Off-Hand]
+    held: true
+    effect: >-
+      Whenever the holder deals direct damage, increase the damage by +5, and then the holder loses Hit Points equal to
+      1/16th of their Max Hit Points. Off-Hand Item for Trainers.
+    sourcePage: "297"
+
+  - id: luck-incense
+    name: Luck Incense
+    cost: 1800
+    held: true
+    effect: Grants +1 Bonus to all Accuracy Rolls. A roll of 1 always misses. Cannot be used by Trainers.
+    sourcePage: "297"
+
+  - id: quick-claw
+    name: Quick Claw
+    cost: 4200
+    slots: [Accessory]
+    held: true
+    effect: The user adds +10 to their Initiative. Accessory Item for Trainers.
+    sourcePage: "297"
+
+  - id: razor-claw
+    name: Razor Claw
+    cost: 3000
+    held: true
+    effect: The holder’s damaging attacks have their Critical Hit Range extended by +1.
+    also:
+      section: evolutionary-items
+      effect: Evolves Sneasel
+      cost: 3000
+      sourcePage: "298"
+    dataNote: The book doesn’t print the slot it takes when used by a Trainer.
+    sourcePage: "297"
+
+  - id: razor-fang
+    name: Razor Fang
+    cost: 3000
+    slots: [Accessory]
+    held: true
+    effect: The holder’s damaging attacks cause an Injury on a roll of 19+. Accessory Item for Trainers.
+    also:
+      section: evolutionary-items
+      effect: Evolves Gligar
+      cost: 3000
+      sourcePage: "298"
+    sourcePage: "297"
+
+  - id: safety-goggles
+    name: Safety Goggles
+    cost: 1500
+    slots: [Accessory, Head]
+    held: true
+    effect: The holder is immune to Moves with the Powder Keyword. Accessory or Head Item for Trainers.
+    sourcePage: "297"
+
+  - id: shell-bell
+    name: Shell Bell
+    cost: 5200
+    slots: [Accessory]
+    held: true
+    effect: Whenever the user damages a foe, they gain a Tick of Temporary Hit Points. Accessory Item for Trainers.
+    sourcePage: "297"
+
+  - id: shock-collar
+    name: Shock Collar
+    cost: 3500
+    held: true
+    effect: >-
+      Comes with a remote activator, which when pressed, causes the Pokémon or Trainer wearing the shock collar to lose Hit
+      Points equal to 1/6th of their Max Hit Points. This may be used to activate the “Press” Feature. Collars that work on
+      Ground Type Pokémon are available for an additional $500.
+    dataNote: The book doesn’t print the slot it takes when used by a Trainer.
+    sourcePage: "297"
+
+  - id: stat-booster
+    name: Stat Booster
+    cost: 4000
+    slots: [Accessory]
+    held: true
+    variants: [Attack, Defense, Special Attack, Special Defense, Speed, Evasion, Accuracy]
+    effect: >-
+      These items have a chosen Stat, either Attack, Defense, Special Attack, Special Defense, Speed, Evasion, or Accuracy.
+      These items cause the default Stage of their linked Stat to be +1 Combat Stage instead of 0, or simply +1 for Accuracy
+      and Evasion. Accessory Item for Trainers.
+    sourcePage: "297"
+
+  - id: toxic-orb
+    name: Toxic Orb
+    cost: 4800
+    slots: [Off-Hand]
+    held: true
+    effect: Induces Poison on holder. Off-Hand Item for Trainers. Standard Action to drop.
+    sourcePage: "297"
+
+  - id: type-booster
+    name: Type Booster
+    cost: 1800
+    slots: [Accessory]
+    held: true
+    variants: Type
+    effect: >-
+      These items come in a variety of each of the Elemental Types, and grants a +5 Damage Bonus to all direct damage Moves
+      of its Specific Type when performed by the user. Accessory Item for Trainers.
+    sourcePage: "297"
+
+  - id: type-brace
+    name: Type Brace
+    cost: 2000
+    slots: [Accessory]
+    held: true
+    variants: Type
+    effect: >-
+      These items come in a variety of each of the Elemental Types, and grant the holder 15 Damage Reduction against that
+      specific Type. Accessory Item for Trainers.
+    sourcePage: "297"
+
+  - id: winter-cloak
+    name: Winter Cloak
+    cost: 1500
+    slots: [Accessory]
+    held: true
+    effect: The user does not take damage from Hail. Accessory Item for Trainers.
+    sourcePage: "297"
+
+  - id: type-gem
+    name: Type Gem
+    slots: [Off-Hand, Accessory]
+    held: true
+    variants: Type
+    effect: >-
+      These items come in a variety of each of the Elemental Types, and are consumed as a Free Action to give a +3 Damage
+      Base bonus to one attack of their Type. Off-hand or Accessory Slot Item for Trainers
+    sourcePage: "297"
+
+  - id: type-plate
+    name: Type Plate
+    slots: [Accessory]
+    held: true
+    variants: Type
+    effect: >-
+      These Rare items come in a variety of each of the Elemental Types, and act as both a Type Booster and a Type Brace.
+      Accessory Slot Item for Trainers.
+    sourcePage: "297"
+
+  - id: mega-stone
+    name: Mega Stone
+    held: true
+    effect: >-
+      An item that allows a Pokémon to Mega Evolve when used in conjunction with a Mega Ring. Each Mega Stone is specific to
+      one species and Mega Evolved form.
+    sourcePage: "297"
+
+  - id: metal-powder
+    name: Metal Powder
+    held: true
+    effect: >-
+      When held by an untransformed Ditto, increases both Defense and Special Defense by +2 Combat Stages. Cannot be used by
+      Trainers.
+    sourcePage: "297"
+
+  - id: rare-leek
+    name: Rare Leek
+    held: true
+    effect: >-
+      When held by a Farfetch’d, this rare Leek increase the holder’s critical range by 2. Rare Leeks are Wielded. Cannot be
+      used by Trainers.
+    sourcePage: "297"
+
+  - id: thick-club
+    name: Thick Club
+    held: true
+    effect: >-
+      When held by a Cubone or Marowak, this rare, dense bone grants the Pure Power Ability. Thick Clubs are Wielded. Cannot
+      be used by Trainers.
+    sourcePage: "297"
+
+  - id: pink-pearl
+    name: Pink Pearl
+    held: true
+    effect: Acts as a Psychic Type Booster. If held by a Spoink, it also acts as a Special Attack Stat Booster.
+    sourcePage: "297"

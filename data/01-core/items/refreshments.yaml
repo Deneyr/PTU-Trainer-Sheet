@@ -1,0 +1,41 @@
+# Pokémon Tabletop United 1.05 Core: Refreshment Items
+
+id: refreshments
+name: Refreshment Items
+category: food
+effect: >-
+  Pokémon and Trainers alike love to relax and have some food. Refreshments are Items that grant their effects when they are
+  consumed as an Extended Action outside of combat.
+
+  While they can’t heal in a pinch like Potions do, they are a cheaper alternative for healing while outside of battle. A
+  Pokémon or Trainer can only consume one refreshment per half hour, unless they have the Gluttony Ability.
+sourcePage: "279"
+items:
+  - id: enriched-water
+    name: Enriched Water
+    cost: 75
+    effect: Heals 20 Hit Points.
+    sourcePage: "279"
+
+  - id: shuckles-berry-juice
+    name: Shuckle’s Berry Juice
+    effect: Heals 30 Hit Points.
+    sourcePage: "279"
+
+  - id: super-soda-pop
+    name: Super Soda Pop
+    cost: 125
+    effect: Heals 30 Hit Points.
+    sourcePage: "279"
+
+  - id: sparkling-lemonade
+    name: Sparkling Lemonade
+    cost: 250
+    effect: Heals 50 Hit Points.
+    sourcePage: "279"
+
+  - id: moomoo-milk
+    name: MooMoo Milk
+    cost: 500
+    effect: Heals 80 Hit Points.
+    sourcePage: "279"

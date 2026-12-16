@@ -1,0 +1,197 @@
+# Pokémon Tabletop United 1.05 Core: Medicines
+
+id: medicines
+name: Medicines
+category: medicine
+effect: >-
+  Potions and other Basic Restorative Items are a useful way for Trainers to keep their Pokémon in fighting shape without
+  needing to return to a Pokémon center every single time they run into an angry wild Pokémon. Potions are sold in small,
+  one time use spray bottles that when sprayed on a Pokémon, sterilize and heal wounds.
+
+  Potions and other Basic Restoratives can be used on Pokémon and Humans alike to repair damaged tissue and seal wounds. If
+  the entire bottle of Potion isn’t used, it cannot take effect on the Pokémon.
+
+  Be careful with “Repulsive” medicines! They decrease a Pokémon’s loyalty with repeated use.
+
+  Most of these items are available for sale at PokéMarts. They are essential equipment that adventuring Trainers need to
+  have access to while they are out on the road, far from any Pokémon Centers.
+
+  X-Items on the other hand are a bit rarer, often sold only in specialty shops or large shopping centers. Unlike Basic
+  Restorative items, they only function on Pokémon – not on Trainers – and are used for augmenting Combat Stages in battle
+  rather than healing wounds. Their effect lasts until the end of an encounter.
+
+  Using Items: Applying Restorative Items, or X Items is a Standard Action, which causes the target to forfeit their next
+  Standard Action and Shift Action, unless the user has the “Medic Training” Edge. The target of these items may refuse to
+  stay still and be healed; in that case, the item is not used, and the target does not forfeit their actions.
+
+  If you use a Restorative Item on yourself it is a Full-Round action, but you do not forfeit any further actions.
+
+  Some Items may operate under different rules, if stated in their description.
+sourcePage: "276"
+items:
+  - id: potion
+    name: Potion
+    group: Basic Restoratives
+    cost: 200
+    effect: Heals 20 Hit Points
+    sourcePage: "276"
+
+  - id: super-potion
+    name: Super Potion
+    group: Basic Restoratives
+    cost: 380
+    effect: Heals 35 Hit Points
+    sourcePage: "276"
+
+  - id: hyper-potion
+    name: Hyper Potion
+    group: Basic Restoratives
+    cost: 800
+    effect: Heals 70 Hit Points
+    sourcePage: "276"
+
+  - id: antidote
+    name: Antidote
+    group: Basic Restoratives
+    cost: 200
+    effect: Cures Poison
+    sourcePage: "276"
+
+  - id: paralyze-heal
+    name: Paralyze Heal
+    group: Basic Restoratives
+    cost: 200
+    effect: Cures Paralysis
+    sourcePage: "276"
+
+  - id: burn-heal
+    name: Burn Heal
+    group: Basic Restoratives
+    cost: 200
+    effect: Cures Burns
+    sourcePage: "276"
+
+  - id: ice-heal
+    name: Ice Heal
+    group: Basic Restoratives
+    cost: 200
+    effect: Cures Freezing
+    sourcePage: "276"
+
+  - id: full-heal
+    name: Full Heal
+    group: Basic Restoratives
+    cost: 450
+    effect: Cures all Persistent Status Afflictions
+    sourcePage: "276"
+
+  - id: full-restore
+    name: Full Restore
+    group: Basic Restoratives
+    cost: 1450
+    effect: Heals a Pokémon for 80 Hit Points and cures any Status Afflictions
+    sourcePage: "276"
+
+  - id: revive
+    name: Revive
+    group: Basic Restoratives
+    cost: 300
+    effect: Revives fainted Pokémon and sets to 20 Hit Points
+    sourcePage: "276"
+
+  - id: energy-powder
+    name: Energy Powder
+    group: Basic Restoratives
+    cost: 150
+    effect: Heals 25 Hit Points - Repulsive
+    sourcePage: "276"
+
+  - id: energy-root
+    name: Energy Root
+    group: Basic Restoratives
+    cost: 500
+    effect: Heals 70 Hit Points - Repulsive
+    also:
+      section: plants
+      sourcePage: "281"
+      note: "*Energy Roots can be grown and harvested like Herbs, but are not Snack Items."
+    sourcePage: "276"
+
+  - id: heal-powder
+    name: Heal Powder
+    group: Basic Restoratives
+    cost: 350
+    effect: Cure all Persistent Status Afflictions – Repulsive
+    sourcePage: "276"
+
+  - id: revival-herb
+    name: Revival Herb
+    group: Basic Restoratives
+    cost: 350
+    effect: Revives Pokémon and sets to 50% Hit Points - Repulsive
+    also:
+      section: plants
+      sourcePage: "281"
+    sourcePage: "276"
+
+  - id: x-attack
+    name: X Attack
+    group: X-Items
+    cost: 350
+    effect: Increases the Pokémon’s Attack by two Combat Stages
+    sourcePage: "276"
+
+  - id: x-defend
+    name: X Defend
+    group: X-Items
+    cost: 350
+    effect: Increases the Pokémon’s Defense by two Combat Stages
+    sourcePage: "276"
+
+  - id: x-special
+    name: X Special
+    group: X-Items
+    cost: 350
+    effect: Increases the Pokémon’s Special Attack by two Combat Stages
+    sourcePage: "276"
+
+  - id: x-sp-def
+    name: X Sp. Def
+    group: X-Items
+    cost: 350
+    effect: Increases the Pokémon’s Special Defense by two Combat Stages
+    sourcePage: "276"
+
+  - id: x-speed
+    name: X Speed
+    group: X-Items
+    cost: 350
+    effect: Increases the Pokémon’s Speed by two Combat Stages
+    sourcePage: "276"
+
+  - id: dire-hit
+    name: Dire Hit
+    group: X-Items
+    cost: 600
+    effect: Increases Critical Hit Range of all moves by +2.
+    sourcePage: "276"
+
+  - id: x-accuracy
+    name: X Accuracy
+    group: X-Items
+    cost: 600
+    effect: Increases Accuracy by +2
+    sourcePage: "276"
+
+  - id: guard-spec
+    name: Guard Spec
+    group: X-Items
+    cost: 700
+    effect: Prevents reduction of Combat Stages or Accuracy on the Pokémon for 5 Turns
+    sourcePage: "276"
+
+  - id: awakening
+    name: Awakening
+    group: Basic Restoratives
+    dataNote: The book names it (Core pp. 141, 463), but prints neither its effect nor its price.
+    sourcePage: "141"

@@ -163,3 +163,13 @@ test('Moves and links to them are checked', t => {
   assert.match(errorAfter(t, rogue, text => text.replace('move: thief', '{move: thief, rank: 2}')), /has no Rank 2/);
   assert.match(errorAfter(t, abilities, text => text.replace('connection: Stockpile', 'connection: Stockpiles')), /unknown move "Stockpiles"/);
 });
+
+test('items and crafting links are checked', t => {
+  const gear = '01-core/items/equipment.yaml', berries = '01-core/items/plants.yaml', weapons = '01-core/items/weapons.yaml', chef = '01-core/classes/chef.yaml';
+  assert.match(errorAfter(t, gear, text => text.replace('slots: [Body]', 'slots: [Torso]')), /invalid "slots"/);
+  assert.match(errorAfter(t, gear, text => text.replace('category: battle', 'category: gear')), /unknown category "gear"/);
+  assert.match(errorAfter(t, berries, text => text.replace('note: treat', 'note: treats')), /unknown note "treats"/);
+  assert.match(errorAfter(t, weapons, text => text.replace('Adept: cheap-shot', 'Adept: cheap-shots')), /unknown move "cheap-shots"/);
+  assert.match(errorAfter(t, chef, text => text.replace('item: super-soda-pop', 'item: soda')), /unknown item "soda"/);
+  assert.match(errorAfter(t, chef, text => text.replace('skill: Intuition, skillRank: Adept', 'skill: Intuition')), /invalid craft of "super-soda-pop"/);
+});

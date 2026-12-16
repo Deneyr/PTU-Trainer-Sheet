@@ -1,0 +1,649 @@
+# Pokémon Tabletop United 1.05 Core: Apricorns, Berries, and Herbs
+
+id: plants
+name: Apricorns, Berries, and Herbs
+category: food
+effect: >-
+  Berries and Herbs are a particular kind of snack food item which grow naturally throughout the world. Some berries, like
+  Oran Berries, are very common, while others are very rare. Herbs in general tend to be rare in the wild. Common Berries
+  are easily found in Pokémon supply stores, grocery stores, and similar. Rare berries and herbs may only be found at
+  specialty shops.
+
+  Apricorns, Berries, and Herbs may be grown by a Trainer with the appropriate Features or Edges, assuming they have access
+  to enough space to plant their Plants.
+
+  Once planted, it takes two days for a Plant to Mature. After becoming Mature, a plant’s caretaker should roll the plant’s
+  Yield Roll every day. They gain a number of Berries (or Herbs, Apricorns, etc.) equal to the result of the Yield Roll; if
+  the result is zero or a negative number, no Berries are received that day.
+
+  Yield Rolls may be modified by Soil Quality however. The Yield Rolls above assume a +0 Soil Quality. Portable Growers, or
+  exceptionally fertile natural spots have a Soil Quality of +1 instead, which means all Plants growing there increase Yield
+  Rolls by +1. And many places have considerably WORSE soil quality (good luck growing berries in sand; hint it’s not going
+  to work).
+
+  Mulch may be used to temporarily increase soil Quality; it may be applied to a Plant to increase the Soil Quality of a
+  plant by +1 for the following day. This cannot make a Soil Quality go above +2. Mulch costs $200 per unit.
+details:
+  - title: Yield Rolls
+    items:
+      - {name: "Tier 1 Berries", text: 1d3-1}
+      - {name: "Apricorns", text: 1d2-2}
+      - {name: "Mental Herbs, White Herbs, Power Herbs, Tiny Mushrooms & Tier 2 Berries", text: 1d3-2}
+      - {name: "Revival Herbs, Energy Roots, Big Mushrooms, Balm Mushrooms & Tier 3 Berries", text: 1d4-3}
+  - title: Apricorns
+    text: >-
+      Apricorns are fruit that can be turned into Apricorn Poké Balls. Finding a smith to make them isn’t always easy. It’s
+      usually simpler to buy the Poké Balls in stores.
+  - title: Herbs
+    text: >-
+      Herbs have varied effects, ranging from acting as repulsive restorative items to giving Pokémon unique advantages in
+      the middle of battle. Energy Roots and Revival Herbs are used as restorative items in battle.
+
+      Mental, Power, and White Herbs are Snack Items.
+
+      Mushrooms are Held Items and consumed as a Shift Action in combat.
+notes:
+  treat: >-
+    Treat Berries heal 1/8th of the Pokémon’s Max HP. If the user likes the Treat’s flavor, it heals 1/6th instead. If the
+    user dislikes the treat’s flavor, the user is Confused.
+  suppressant: >-
+    Suppressant Berries lower the indicated Base Stat by 1 when consumed by a Pokémon. This effect only works if the
+    Pokémon’s trainer wishes it to.
+  weaken: >-
+    Berries that Weaken a Type of Move allow the user to trade in their Digestion Buff to grant one step of resistance when
+    hit by a Move of the indicated type.
+  mushroom: >-
+    Mushrooms may be identified with a DC 20 Survival Check. If identified, you may roll to see which stats that mushroom
+    affects ahead of time.
+sourcePage: "280–283"
+items:
+  - id: cheri-berry
+    name: Cheri Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cures Paralysis, Cool Poffin Ingredient
+    sourcePage: "282"
+
+  - id: chesto-berry
+    name: Chesto Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cures Sleep, Beauty Poffin Ingredient
+    sourcePage: "282"
+
+  - id: pecha-berry
+    name: Pecha Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cures Poison, Cute Poffin Ingredient
+    sourcePage: "282"
+
+  - id: rawst-berry
+    name: Rawst Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cures Burn, Smart Poffin Ingredient
+    sourcePage: "282"
+
+  - id: aspear-berry
+    name: Aspear Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cures Freeze, Tough Poffin Ingredient
+    sourcePage: "282"
+
+  - id: oran-berry
+    name: Oran Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Restores 5 Hit Points
+    sourcePage: "282"
+
+  - id: persim-berry
+    name: Persim Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cures Confusion
+    sourcePage: "282"
+
+  - id: razz-berry
+    name: Razz Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cool Poffin Ingredient
+    sourcePage: "282"
+
+  - id: bluk-berry
+    name: Bluk Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Beauty Poffin Ingredient
+    sourcePage: "282"
+
+  - id: nanab-berry
+    name: Nanab Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Cute Poffin Ingredient
+    sourcePage: "282"
+
+  - id: wepear-berry
+    name: Wepear Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Smart Poffin Ingredient
+    sourcePage: "282"
+
+  - id: pinap-berry
+    name: Pinap Berry
+    group: Tier 1 Berries
+    cost: 150
+    effect: Tough Poffin Ingredient
+    sourcePage: "282"
+
+  - id: lum-berry
+    name: Lum Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cures any single status ailment
+    sourcePage: "282"
+
+  - id: sitrus-berry
+    name: Sitrus Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Restores 15 Hit Points
+    sourcePage: "282"
+
+  - id: figy-berry
+    name: Figy Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Spicy Treat*, Cool Poffin Ingredient
+    note: treat
+    sourcePage: "282"
+
+  - id: wiki-berry
+    name: Wiki Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Dry Treat*, Beauty Poffin Ingredient
+    note: treat
+    sourcePage: "282"
+
+  - id: mago-berry
+    name: Mago Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Sweet Treat*, Cute Poffin Ingredient
+    note: treat
+    sourcePage: "282"
+
+  - id: aguav-berry
+    name: Aguav Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Bitter Treat*, Smart Poffin Ingredient
+    note: treat
+    sourcePage: "282"
+
+  - id: iapapa-berry
+    name: Iapapa Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Sour Treat*, Tough Poffin Ingredient
+    note: treat
+    sourcePage: "282"
+
+  - id: liechi-berry
+    name: Liechi Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: +1 Attack CS.
+    sourcePage: "282"
+
+  - id: ganlon-berry
+    name: Ganlon Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: +1 Defense CS
+    sourcePage: "282"
+
+  - id: salac-berry
+    name: Salac Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: +1 Speed CS
+    sourcePage: "282"
+
+  - id: petaya-berry
+    name: Petaya Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: +1 Special Attack CS
+    sourcePage: "282"
+
+  - id: apicot-berry
+    name: Apicot Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: +1 Special Defense CS
+    sourcePage: "282"
+
+  - id: lansat-berry
+    name: Lansat Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Increases Critical Range by +1 for the remainder of the encounter.
+    sourcePage: "282"
+
+  - id: starf-berry
+    name: Starf Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: +2 CS to a random Stat. May be used only at 25% HP or lower.
+    sourcePage: "282"
+
+  - id: enigma-berry
+    name: Enigma Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: User gains Temporary HP equal to 1/6th of their Max HP when hit by a Super Effective Move.
+    sourcePage: "282"
+
+  - id: micle-berry
+    name: Micle Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Increases Accuracy by +1.
+    sourcePage: "282"
+
+  - id: jaboca-berry
+    name: Jaboca Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Foe dealing Physical Damage to the user loses 1/8 of their Maximum HP.
+    sourcePage: "282"
+
+  - id: rowap-berry
+    name: Rowap Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Foe dealing Special Damage to the user loses 1/8 of their Maximum HP.
+    sourcePage: "282"
+
+  - id: cornn-berry
+    name: Cornn Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cures Disabled Condition.
+    sourcePage: "282"
+
+  - id: magost-berry
+    name: Magost Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cures Enraged condition.
+    sourcePage: "282"
+
+  - id: rabuta-berry
+    name: Rabuta Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cures Suppressed condition.
+    sourcePage: "282"
+
+  - id: nomel-berry
+    name: Nomel Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cures Infatuated condition.
+    sourcePage: "282"
+
+  - id: spelon-berry
+    name: Spelon Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cool or Beauty Poffin Ingredient
+    sourcePage: "282"
+
+  - id: pamtre-berry
+    name: Pamtre Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cute or Beauty Poffin Ingredient
+    sourcePage: "282"
+
+  - id: watmel-berry
+    name: Watmel Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cute or Smart Poffin Ingredient
+    sourcePage: "282"
+
+  - id: durin-berry
+    name: Durin Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Smart or Tough Poffin Ingredient
+    sourcePage: "282"
+
+  - id: belue-berry
+    name: Belue Berry
+    group: Tier 2 Berries
+    cost: 250
+    effect: Cool or Tough Poffin Ingredient
+    sourcePage: "282"
+
+  - id: leppa-berry
+    name: Leppa Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Restores a Scene Move.
+    sourcePage: "282"
+
+  - id: pomeg-berry
+    name: Pomeg Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: HP Suppressant*
+    note: suppressant
+    sourcePage: "283"
+
+  - id: kelpsy-berry
+    name: Kelpsy Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Attack Suppressant*
+    note: suppressant
+    sourcePage: "283"
+
+  - id: qualot-berry
+    name: Qualot Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Defense Suppressant*
+    note: suppressant
+    sourcePage: "283"
+
+  - id: hondew-berry
+    name: Hondew Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Special Attack Suppressant*
+    note: suppressant
+    sourcePage: "283"
+
+  - id: grepa-berry
+    name: Grepa Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Special Defense Suppressant*
+    note: suppressant
+    sourcePage: "283"
+
+  - id: tamato-berry
+    name: Tamato Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Speed Suppressant*
+    note: suppressant
+    sourcePage: "283"
+
+  - id: occa-berry
+    name: Occa Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Fire-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: passho-berry
+    name: Passho Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Water-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: wacan-berry
+    name: Wacan Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Electric-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: rindo-berry
+    name: Rindo Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Grass-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: yache-berry
+    name: Yache Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Ice-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: chople-berry
+    name: Chople Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Fighting-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: kebia-berry
+    name: Kebia Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Poison-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: shuca-berry
+    name: Shuca Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Ground-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: coba-berry
+    name: Coba Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Flying-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: payapa-berry
+    name: Payapa Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Psychic-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: tanga-berry
+    name: Tanga Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Bug-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: charti-berry
+    name: Charti Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Rock-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: kasib-berry
+    name: Kasib Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Ghost-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: haban-berry
+    name: Haban Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Dragon-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: colbur-berry
+    name: Colbur Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Dark-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: babiri-berry
+    name: Babiri Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s super effective Steel-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: chilan-berry
+    name: Chilan Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s Normal-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: roseli-berry
+    name: Roseli Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Weakens foe’s supereffective Fairy-type move*
+    note: weaken
+    sourcePage: "283"
+
+  - id: custap-berry
+    name: Custap Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: Grants the Priority keyword to any Move. May only be used at 25% HP or lower.
+    sourcePage: "283"
+
+  - id: kee-berry
+    name: Kee Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: +1 Defense CS. Activates as a Free Action when hit by a Physical Move.
+    sourcePage: "283"
+
+  - id: maranga-berry
+    name: Maranga Berry
+    group: Tier 3 Berries
+    cost: 500
+    effect: +1 Special Defense CS. Activates as a Free Action when hit by a Special Move.
+    sourcePage: "283"
+
+  - id: red-apricorn
+    name: Red Apricorn
+    group: Apricorns
+    effect: Level Ball
+    sourcePage: "281"
+
+  - id: yellow-apricorn
+    name: Yellow Apricorn
+    group: Apricorns
+    effect: Moon Ball
+    sourcePage: "281"
+
+  - id: blue-apricorn
+    name: Blue Apricorn
+    group: Apricorns
+    effect: Lure Ball
+    sourcePage: "281"
+
+  - id: green-apricorn
+    name: Green Apricorn
+    group: Apricorns
+    effect: Friend Ball
+    sourcePage: "281"
+
+  - id: pink-apricorn
+    name: Pink Apricorn
+    group: Apricorns
+    effect: Love Ball
+    sourcePage: "281"
+
+  - id: white-apricorn
+    name: White Apricorn
+    group: Apricorns
+    effect: Fast Ball
+    sourcePage: "281"
+
+  - id: black-apricorn
+    name: Black Apricorn
+    group: Apricorns
+    effect: Heavy Ball
+    sourcePage: "281"
+
+  - id: mental-herb
+    name: Mental Herb
+    group: Herbs
+    cost: 300
+    effect: Cures all Volatile Status Effects.
+    sourcePage: "281"
+
+  - id: power-herb
+    name: Power Herb
+    group: Herbs
+    cost: 300
+    effect: Eliminates the Set-Up turn of Moves with the Set-Up Keyword.
+    sourcePage: "281"
+
+  - id: white-herb
+    name: White Herb
+    group: Herbs
+    cost: 300
+    effect: Any negative Combat Stages are set to 0.
+    sourcePage: "281"
+
+  - id: tiny-mushroom
+    name: Tiny Mushroom
+    group: Herbs
+    effect: The user loses 5 HP, and gains +1 Combat Stage in a random Stat.
+    note: mushroom
+    sourcePage: "281"
+
+  - id: big-mushroom
+    name: Big Mushroom
+    group: Herbs
+    effect: The user becomes Poisoned; if they do, they gain +1 Combat Stage in two random Stats.
+    note: mushroom
+    sourcePage: "281"
+
+  - id: balm-mushroom
+    name: Balm Mushroom
+    group: Herbs
+    effect: The user is cured of Burn, Paralysis, or Poison. If they are, they lose 1 Combat Stage in a random Stat.
+    note: mushroom
+    sourcePage: "281"
+
+  - id: mulch
+    name: Mulch
+    category: resources
+    cost: 200
+    effect: >-
+      Mulch may be used to temporarily increase soil Quality; it may be applied to a Plant to increase the Soil Quality of a
+      plant by +1 for the following day. This cannot make a Soil Quality go above +2. Mulch costs $200 per unit.
+    sourcePage: "280"

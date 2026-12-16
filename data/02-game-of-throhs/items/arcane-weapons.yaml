@@ -1,0 +1,22 @@
+# Game of Throhs: Arcane Weapons
+
+id: arcane-weapons
+name: Arcane Weapons
+category: battle
+effect: >-
+  Game of Throhs introduces a new kind of weapon: Arcane Weapons! These weapons represent everything from staves, to wands,
+  to magical instruments, and serve as foci for Trainers who favor Special Attacks over normal ones. A Trainer requires the
+  Arcane Training Feature (found on page 47) in order to wield one of these weapons.
+
+  Arcane weapons can come in both the Small and Large Melee variety, and can also be Short or Long Ranged. So it’s totally
+  possible for one Trainer to have a Short Ranged Arcane wand, and another to have a Large Melee Arcane staff, for example.
+
+  They also come at the same price points for Crude, Simple, and Fine weapons listed in the core book. All Arcane Weapons
+  modify Struggle Attacks to be Special Attacks. Simple and Fine Arcane Weapons also have their own list of Weapon Moves
+  gained at Novice and Expert Rank. Additionally, you qualify for Arcane Weapon Moves and bonus Struggle Attack Damage Bases
+  using Occult Education Ranks, not Combat Ranks.
+
+  Additional effects, such as Moves and Abilities, on Alchemized Arcane Weapons are not subject to the normal restriction on
+  Typed Damage that normal Arcane Weapons have, nor do they gain Damage Base bonuses from Arcanist’s Soul Bond.
+sourcePage: "44"
+items: []

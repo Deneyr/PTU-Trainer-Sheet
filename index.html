@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.149</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.150</span>
     </div>
   </header>
   <main class="shell">
@@ -151,7 +151,7 @@
           <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><div class="inventory-header-actions"><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button><button class="equipment-add-button inventory-create-gear" type="button" data-add-custom-equipment>＋ ADD EQUIPMENT</button></div></div>
           <div class="custom-equipment-list" id="customEquipmentList" aria-label="Custom equipment cards" aria-live="polite"></div>
           <div class="inventory-category-tabs" id="inventoryCategoryTabs" role="tablist" aria-label="Inventory categories"></div>
-          <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div>
+          <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div><datalist id="itemNames"></datalist>
         </section>
       </div>
 
@@ -196,7 +196,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.149</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.150</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -240,6 +240,7 @@
   <script src="capability-engine.js"></script>
   <script src="specialization-engine.js"></script>
   <script src="feature-engine.js"></script>
+  <script src="item-engine.js"></script>
   <script type="application/json" id="pokemonPartyData">
   {
     "partyLimit": 6,

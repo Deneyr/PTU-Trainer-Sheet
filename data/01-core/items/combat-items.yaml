@@ -1,0 +1,97 @@
+# Pokémon Tabletop United 1.05 Core: Combat Items
+
+id: combat-items
+name: Combat Items
+category: battle
+effect: >-
+  The following are items that are largely consumables to be used in combat. That isn’t to say that all of them are strictly
+  combat items, but their primary use will be during fights.
+sourcePage: "302"
+items:
+  - id: caltrops
+    name: Caltrops
+    cost: 500
+    effect: >-
+      These items let the user use the Move Spikes and Toxic Spikes, respectively, as a Standard Action. The item is then
+      consumed. Caltrops are not usually sold in stores, but may be found from specialty shops for $500.
+    sourcePage: "302"
+
+  - id: toxic-caltrops
+    name: Toxic Caltrops
+    cost: 500
+    effect: >-
+      These items let the user use the Move Spikes and Toxic Spikes, respectively, as a Standard Action. The item is then
+      consumed. Caltrops are not usually sold in stores, but may be found from specialty shops for $500.
+    sourcePage: "302"
+
+  - id: dream-mist
+    name: Dream Mist
+    cost: 500
+    effect: >-
+      Dream Mist may be used as an AC 6 Melee Status Attack, performed as a Standard Action. If it hits, the target falls
+      Asleep. Dream Mist is collected from Pokémon with the eponymous Capability using a Collection Jar but is also in rare
+      occult shops for $500.
+    sourcePage: "302"
+
+  - id: magic-flute
+    name: Magic Flute
+    cost: 4000
+    effect: >-
+      Magic Flutes are rare artifacts made only by skilled crafters with occult knowledge. They are not usually found in
+      stores. When a Flute is crafted, it is tied to a particular Status Condition. Once per day, the Flute may be played as
+      a Standard Action. All Pokémon and Trainers within 20 meters of the Flute are cured of that Status. These rare
+      artifacts cannot be found in most ordinary stores but may cost upwards of $4000 from an appropriate occult vendor.
+    sourcePage: "302"
+
+  - id: cleanse-tag
+    name: Cleanse Tag
+    cost: 500
+    effect: >-
+      Cleanse Tags are small strips of paper with a prayer or incantation written on them. When created, the creator makes
+      an Occult Education Roll; this is the Cleanse Tag’s Power Value.
+
+      When glued, taped, or nailed to a surface, they stop Pokémon or Trainers within 30 meters of the tag from Phasing
+      through that surface, as if it was solid, unless they make a Focus Skill Check with a result greater than the Tag’s
+      Power Value. On a success, the tag is destroyed; on failure, the tag holds, and the encroacher cannot try again for at
+      least an hour.
+
+      They may also be stuck onto a weapon or appendage to let a Normal or Fighting-Type Attack hit a Ghost-Type Pokémon for
+      Regularly-Effective Damage; once damage has been dealt, the Cleanse Tag is destroyed.
+
+      Those with an Occult Education of Novice or higher can also burn a Cleanse Tag as a Standard Action to remove the
+      Cursed, Suppressed, or Disabled condition from a single target within 5 meters.
+
+      Those with an Occult Education of Expert or higher can burn a Cleanse Tags to cause all Pokémon and Trainers within 30
+      meters with the Invisibility and Phasing Capabilities to make a Focus Check; those whose result does not exceed the
+      Tag’s Power Value lose both capabilities for 5 minutes.
+
+      Cleanse Tags are simply made of paper and prayer and cannot normally be purchased. However, select occult shops may
+      carry them for $500 or more depending on the rarity of occult knowledge in the setting.
+
+      Tip: Don’t make your players have to purchase paper to make these … but also, if your Trainer for some reason can’t
+      access his belongings at all, they may not be able to create Cleanse Tags unless they can find a scrap of paper and a
+      writing utensil.
+    sourcePage: "302"
+
+  - id: pester-ball
+    name: Pester Ball
+    cost: 350
+    variants: [Rage, Confusion, Burn, Poison, Paralysis, Sleep]
+    effect: >-
+      Pester Balls are small balls full of chemicals that come in six varieties, each of which inflicts a different Status
+      Affliction when they hit a target. The Status Afflictions they can cause are: Rage, Confusion, Burn, Poison,
+      Paralysis, and Sleep.
+
+      After being hit by any Pester Ball, a target becomes immune to the effects of further Pester Balls for 1 hour.
+      Throwing and hitting with Pester Balls is the same as with Poké Balls.
+
+      Pester Balls cost $350.
+    sourcePage: "302"
+
+  - id: smoke-ball
+    name: Smoke Ball
+    cost: 500
+    effect: >-
+      When used, a Smoke Ball creates a 3 meter blast that fills the area with smoke, as if the move Smokescreen had been
+      used. Smoke Balls can only be found in specialty shops for around $500.
+    sourcePage: "302"

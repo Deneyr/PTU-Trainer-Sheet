@@ -1,0 +1,50 @@
+# Pokémon Tabletop United 1.05 Core: Snacks
+
+id: snacks
+name: Snacks
+category: food
+effect: >-
+  Food Items are just what they sound like. By far the largest category of Food Items is Berries, but many other kinds of
+  food exist too. Candy Bars and Refreshments are commonly sold in PokéMarts. Leftovers or Black Sludge must be found in
+  more specialized shops.
+
+  Snacks may be consumed at any time by a Pokémon or Trainer as an Extended Action to grant a Digestion Buff. A Pokémon or
+  Trainer may only have one Digestion Buff stored at a time unless they have the Gluttony Ability, and they made trade in
+  this Buff during battle to use the effect of the Snack. Berries are considered snacks.
+
+  Some Snacks require a certain condition to be met before a Digestion Buff can be traded in. For example, Digestion Buffs
+  from Berries cannot be traded in unless the user is at 50% Hit Points or lower or unless the user is suffering from a
+  Status Affliction the Berry’s Digestion Buff can cure. Some Berries specify alternate conditions instead, such as being
+  dealt a certain kind of damage or being hit by a Type of attack.
+
+  Candy Bars and Leftovers are the two other most common forms of snacks. Chefs however, are capable of creating diverse
+  varieties of Snacks by using ingredients.
+sourcePage: "278"
+items:
+  - id: candy-bar
+    name: Candy Bar
+    cost: 75
+    effect: Snack. Grants a Digestion Buff that heals 5 Hit Points.
+    sourcePage: "278"
+
+  - id: honey
+    name: Honey
+    cost: 100
+    effect: Snack. Grants a Digestion Buff that heals 5 Hit Points. May be used as Bait
+    sourcePage: "278"
+
+  - id: leftovers
+    name: Leftovers
+    cost: 350
+    effect: >-
+      Snack. When their Digestion Buff is traded in, the user recovers 1/16th of their max Hit Points at the beginning of
+      each turn for the rest of the encounter.
+    sourcePage: "278"
+
+  - id: black-sludge
+    name: Black Sludge
+    cost: 500
+    effect: >-
+      Poison-Type Pokémon may consume the Black Sludge as a Snack Item; when the Digestion Buff is traded in, they recover
+      1/8th of their Max Hit Points at the beginning of each turn for the rest of the encounter.
+    sourcePage: "278"

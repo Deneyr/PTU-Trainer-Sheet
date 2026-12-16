@@ -1,0 +1,311 @@
+# Game of Throhs: Alchemized Items
+
+id: alchemized-items
+name: Alchemized Items
+category: battle
+effect: >-
+  Step 1: Choose the Base
+
+  First off, you need an item that you are attempting to alchemize a magical property upon. This item is known as the Base
+  of your alchemical formula. Most mundane equipment, such as weapons, clothing, armor, accessories and tools, make fine
+  Bases.
+
+  Consumables and perishables typically do not work as Bases, nor does trying to use a living organism as a Base work. One
+  could, for example, alchemically enchant some ink and then tattoo it onto a person, but you could not directly alchemize
+  the enchantment onto that person.
+
+  While a Base that has previously been enchanted can be used as a Base in an attempt to change or empower its enchantment,
+  doing so is not easy and the other reagents required to successfully perform the procedure are both scarce, and expensive.
+
+  Step 2: Choose the Catalyst
+
+  The Catalyst is usually an elemental stone, TM, keepsake, or other common held item. They define the main quality of the
+  alchemized item, usually a Type alignment but sometimes a particular tendency like being used for Injuries or Flinching.
+  Fossils can also be used as Catalysts, and sometimes especially rare Catalysts can be used such as Type Plates, which have
+  the effect of a normal Type aligned Catalyst but with a bonus.
+
+  Step 3: Add Extras
+
+  Extras are typically disposable or consumable items that can give an alchemized item quirks such as berries, type gems,
+  dream mist, cleanse tags, etc. Multiple Extras must often be used in the alchemy formula. Three is a good baseline.
+
+  As their name implies, Extras aren’t required for Alchemy to work. Maybe the item is being made on a budget, or someone
+  doesn’t care about the ‘of Fairy Buttkicking’ part of the Badass Fire Sword, so they don’t need the Extras.
+
+  Step 4: Alchemize!
+
+  If you haven’t already found an Alchemist to perform the procedure, now’s the time to do so! Once an Alchemist has a Base,
+  a Catalyst, and the required Extras, they are ready to perform the procedure.
+
+  The one caveat here is that an Alchemist can only Alchemize items when they are within their Alchemical Lodge. An
+  Alchemical Lodge is essentially a workshop that contains a collection of symbols, writings, tools, fetishes and other
+  mystical materials that help the Alchemist record their lore, expand their talent and practice Alchemy.
+
+  The actual contents of these Lodges differ from Alchemist to Alchemist (an Irish Blacksmith who also practices Alchemy is
+  not going to have the same sort of lodge as an Indian Sherpa), but their functionality is more or less identical in that
+  an Alchemist needs to be in their comfort zone and place of power to perform the ritual.
+
+  The ritual itself takes an Extended Action to perform, after which the item is enchanted.
+
+  Alchemical Lodges are normally stationary, but can be set up and taken down in the event the Alchemist has to move.
+  Setting up or taking down a Lodge takes about an hour, but it can take up to a week for an Alchemist to feel acclimated to
+  it once its been moved to a new location.
+details:
+  - title: Catalyst Examples
+    text: >-
+      Below we’ve listed some examples of what type of items might be considered a Catalyst, and how they might affect the
+      Base item. Note that additional Moves granted by Alchemized weapons are in addition to the Moves the weapon would
+      normally have.
+
+      Elemental Stone and Keepsake effects:
+
+      • On a weapon, change the damage to the Type of the stone at Scene x3 frequency.
+
+      • On a weapon, Grant a Move that is of the associated Type, usually Simple Weapon tier (Ex: Reaper Cloth → Shadow
+      Sneak).
+
+      • On armor, grant +5 Damage Reduction against attacks that the Type of the armor resists.
+
+      • On armor, resist an attack the Type of the armor resists once a Scene.
+
+      Type Plate effects:
+
+      • In addition to normal Elemental Stone or Keepsake effect, grant an Ability associated with the Type (ex: Fox Fire
+      for a Staff + Fire Plate).More powerful custom effects that are in theme with the Type.
+
+      Held Item effects:
+
+      • On a weapon, attacks with the weapon have the effect of the Accessory/Held Item (Ex: King’s Rock, Razor Claw, etc).
+
+      • On armor, grant the wearer a chance to ignore the effects the Held Item causes. (Ex: King’s Rock granting a chance
+      to resist Flinch).
+
+      Fossil effects
+
+      • Grant an Ability known by the Pokémon that it’s a Fossil of (ex: Boots of the Rampardos that grant Run Up).
+
+      • On a weapon, Grant the Ancient Power Spirit Surge effect to all attacks made with the weapon.
+  - title: Extra Examples
+    text: >-
+      Much like the previous section, these are just examples of what some items could grant as an Extra.
+
+      Type Gem effects
+
+      • On a weapon with a matching Type Primary Catalyst, turn the Simple Weapon tier granted Move into a Fine Weapon tier
+      granted Move or a Status Move (Ex: Shadow Claw instead of Shadow Sneak).
+
+      • On a weapon, deal +5 bonus damage against enemies weak to the Type of the Gem.
+
+      Berry effects
+
+      • On armor, give a +2 bonus to Save Checks for the status effect the Berry heals.
+
+      Cleanse Tag effects
+
+      • On a weapon, attacks made with the Moves granted by it are treated as if the user had Scrappy.
+
+      • On a weapon, disable Capabilities of damaged Targets like Invisibility, Phasing, etc.
+
+      • On armor, grant Immunity to Curse.
+
+      Dream Mist effects
+
+      • On a weapon, add a 19-20 sleep effect range on weapon
+
+      • Grant the Sleep Talk Move.
+  - title: Example Legendary Alchemy Items
+    text: >-
+      While the Badass Fire Sword of Fairy Buttkicking might be awesome, its still not Legendary. These are less like
+      creative alchemy and more like using highly powerful symbolic items, requiring parts from Legendary Pokémon or
+      Philosopher Stones to conjure the “memory” of a legendary artifact and bring it into existence once more. It is not
+      enough to merely possess the ingredients either - knowledge of the legend behind the item is required as well, and a
+      great deal of personal power. Crafting these is usually accompanied by some sort of ritual or a pilgrimage to a sacred
+      place.
+sourcePage: "37–43"
+items:
+  - id: storm-gloves
+    name: Storm Gloves
+    group: Example Alchemized Items
+    slots: [Main Hand, Off-Hand]
+    weaponType: Small Melee
+    reagents: Simple Glove Weapon + Water Stone
+    effect: Small Melee Weapon, grants Aqua Jet.
+    sourcePage: "41"
+
+  - id: spread-needle
+    name: Spread Needle
+    group: Example Alchemized Items
+    slots: [Main Hand, Off-Hand]
+    weaponType: Short Range
+    reagents: Fine Ranged Weapon + Omastar Fossil
+    effect: >-
+      Short Range Weapon, Grants Barrage. When using Barrage with this weapon, make the 1d8 roll for Five Strike before you
+      roll Accuracy. Then, you attack a number of different targets up to the number of attacks you rolled with a DB 2
+      attack, as if using Barrage without the Five Strike keyword.
+    sourcePage: "41"
+
+  - id: staff-of-the-nine-flames
+    name: Staff of the Nine Flames
+    group: Example Alchemized Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Staff Weapon + Fire Plate + 3x Fire Gem
+    effect: Large Arcane Weapon, grants Flame Burst and the Fox Fire Ability.
+    sourcePage: "41"
+
+  - id: blood-scythe
+    name: Blood Scythe
+    group: Example Alchemized Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Scythe Weapon + Big Root + 3x Dark Gem
+    effect: >-
+      Large Melee Weapon, grants Slash. Once a Scene heal Hit Points equal to half the damage dealt by an attack made with
+      the Weapon, deals +5 damage to enemies weak to Dark.
+    sourcePage: "41"
+
+  - id: robes-of-the-songbird
+    name: Robes of the Songbird
+    group: Example Alchemized Items
+    slots: [Body]
+    reagents: Light Armor + Really Freaking Good Altaria Cloud Fluff + 3x Chesto Berry
+    effect: Light Armor, grants the Cloud Nine Ability, +2 to Save Checks vs Sleep.
+    sourcePage: "41"
+
+  - id: heartwarming-flute
+    name: Heartwarming Flute
+    group: Example Alchemized Items
+    reagents: Magic Flute (Cures Paralysis) + Shiny Stone + 3x Cleanse Tag
+    effect: >-
+      Can be used 1/Scene instead of 1/Day, grants up to Occult Rank allies affected by the Flute +5 Damage Reduction
+      against Ghost Attacks for the rest of the Scene.
+    sourcePage: "41"
+
+  - id: brimstone-blade
+    name: Brimstone blade
+    group: Example Alchemized Items
+    slots: [Main Hand, Off-Hand]
+    weaponType: Small Melee
+    reagents: Fine Knife Weapon + Dark Plate + 3x Fire Gem
+    effect: Small Melee Weapon, Grants Night Slash, Critical Hits with the weapon inflict the Burn Status Effect.
+    sourcePage: "42"
+
+  - id: stampede-boots
+    name: Stampede Boots
+    group: Example Alchemized Items
+    slots: [Feet]
+    reagents: Jungle Boots + Cranidos Fossil + 3x Cheri Berry
+    effect: Boots with Naturewalk (Mountains, Caves), Run Up Ability, and +2 to Paralyze Save Checks.
+    sourcePage: "42"
+
+  - id: thunder-beast-skewer
+    name: Thunder Beast Skewer
+    group: Example Alchemized Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Polearm Weapon + Manectric Mega Stone + 3xLuxray Fangs
+    effect: Large Melee Weapon, grants Thunder Fang and grants Rivalry Ability.
+    sourcePage: "42"
+
+  - id: shadow-walkers
+    name: Shadow Walkers
+    group: Example Alchemized Items
+    slots: [Feet]
+    reagents: Foot Equipment + Sealed Gengar Soul
+    effect: Original foot slot equipment effects + grants the Shadow Meld Capability
+    sourcePage: "42"
+
+  - id: badass-fire-sword-of-fairy-buttkicking
+    name: Badass Fire Sword of Fairy Buttkicking
+    group: Example Alchemized Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Longsword + Charizard Mega Stone + 3xColdsteel Ingots
+    effect: >-
+      Large Melee Weapon, grants Flametounge (A Fire-Shifted Slash). Moves used with the Badass Fire Sword of Fairy
+      Buttkicking deal Super Effective damage to Fairy Types.
+    sourcePage: "42"
+
+  - id: the-candy-hammer
+    name: The Candy Hammer
+    group: Example Alchemized Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Warhammer Weapon + tears of a virgin maiden + 3xRare Candies
+    effect: >-
+      Large Melee Weapon, attacks made with The Candy Hammer deal Candy Type Damage (Neutral to everything). Once a day you
+      may lick the Candy Hammer to restore 2 Ticks of Hit Points.
+    sourcePage: "42"
+
+  - id: kaladanda
+    name: Kaladanda
+    group: Legendary Alchemy Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Polearm Weapon + Griseous Orb + 3x bottled Spiritomb Souls
+    effect: >-
+      Large Melee Weapon, grants Phantom Force, Shadow Claw and Shadow Force. Foes knocked out with this weapon cannot wake
+      again until 24 hours have passed.
+    sourcePage: "43"
+
+  - id: svalinn
+    name: Svalinn
+    group: Legendary Alchemy Items
+    slots: [Off-Hand]
+    reagents: Heavy Shield + Regice Core + 3x Occa Berry
+    effect: >-
+      Heavy Shield, user has immunity to Burn and to Fire Type attacks, allies within 2 meters resist Fire one step further.
+    sourcePage: "43"
+
+  - id: yata-no-kagami
+    name: Yata no Kagami
+    group: Legendary Alchemy Items
+    slots: [Off-Hand]
+    reagents: Mirror + Reshiram’s Light Stone + 2x Fire Gem, 2x Dragon Gem
+    effect: >-
+      Off-Hand Item, User is immune to Illusion effects and can tell when someone reflected in the mirror is wearing a
+      disguise or is Transformed. Once Daily you may force a target looking at the mirror to answer a single question
+      truthfully.
+    sourcePage: "43"
+
+  - id: ruyi-jingu-bang
+    name: Ruyi Jingu Bang
+    group: Legendary Alchemy Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: Fine Staff Weapon + Blessed Fire given by an Infernape Outer God + 3x Fighting Gem
+    effect: >-
+      Large Melee Weapon, grants Mach Punch, Fire Punch and Brick Break,. The wielder has Reach 5 when making attacks with
+      this weapon. At Scene x2 frequency they may use any attack from this weapon with Smite and as a Burst of size 1 to 3
+      or a Close Blast of size 2 to 4.
+    sourcePage: "43"
+
+  - id: excalibur
+    name: Excalibur
+    group: Legendary Alchemy Items
+    slots: [Main Hand, Off-Hand]
+    weaponType: Small Melee
+    reagents: Fine Longsword Weapon + Steel blessed by Arceus + one of each Type Plate
+    effect: >-
+      Small Melee Weapon, grants Sacred Sword and the Regal Challenge Ability. You may change Sacred Sword’s Type as a Swift
+      Action.
+    sourcePage: "43"
+
+  - id: chaos-dunker
+    name: Chaos Dunker
+    group: Legendary Alchemy Items
+    slots: [Main Hand]
+    twoHanded: true
+    weaponType: Large Melee
+    reagents: The Candy Hammer + A Diglett’s Lower Body + A Philosopher Stone
+    effect: >-
+      Large Melee Weapon, grants Earthquake, Land’s Wrath, and Precipice Blades with the Friendly keyword. Moves used with
+      Chaos Dunker bypass Ground Immunity.
+    sourcePage: "43"

@@ -16,7 +16,7 @@ const files = [
   'equipment-engine.js',
   'capability-engine.js',
   'specialization-engine.js',
-  'feature-engine.js'
+  'feature-engine.js', 'item-engine.js'
 ];
 
 function copyRequiredFile(relativePath) {

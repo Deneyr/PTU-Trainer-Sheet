@@ -1,0 +1,16 @@
+# Pokémon Tabletop United 1.05 Core: Miscellaneous Food
+
+id: miscellaneous-food
+name: Miscellaneous Food
+category: food
+effect: >-
+  Food under this category is basically only food fluff-wise; they are consumable items that require an Extended Action to
+  consume, have varying effects, and do not affect how many Snacks or Refreshments you can eat or drink.
+sourcePage: "279"
+items:
+  - id: baby-food
+    name: Baby Food
+    effect: >-
+      A nutritious food that causes young Pokémon to grow quickly. When consumed, increases Experience Gain of Pokémon at
+      level 15 or lower by 20% for the rest of the day.
+    sourcePage: "279"

@@ -1,0 +1,51 @@
+# Pokémon Tabletop United 1.05 Core: Pokémon Toolkits
+
+id: pokemon-toolkits
+name: Pokémon Toolkits
+category: keyItems
+effect: The following Items help with various tasks related to the raising of Pokémon.
+sourcePage: "298"
+items:
+  - id: egg-warmer
+    name: Egg Warmer
+    cost: 2500
+    effect: >-
+      Egg Warmers are insulated cases that carry up to four Pokémon Eggs and protect them from harm. They also cause Pokémon
+      to hatch twice as fast; each day spent in an Egg Warmer counts as 2 days for the purposes of Hatch Rate. Egg Warmers
+      cost $2500.
+    sourcePage: "298"
+
+  - id: groomers-kit
+    name: Groomer’s Kit
+    cost: 500
+    effect: Used by Trainers with the Groomer Edge to clean their Pokémon. Costs $500.
+    sourcePage: "298"
+
+  - id: reanimation-machine
+    name: Reanimation Machine
+    variants: [Portable]
+    effect: >-
+      Can be used to revive Fossils. Reanimation Machines also come in a smaller but more expensive Portable variety. Prices
+      are up to GM discretion, often upwards of $10,000. See the Pokémon Fossils section for more details (page 216).
+    sourcePage: "298"
+
+  - id: fossil
+    name: Fossil
+    category: resources
+    variants: Species
+    effect: >-
+      Fossils are calcified imprints of a long dead Pokémon that still contain a bit of Pokémon DNA.
+
+      Omanyte, Kabuto, Aerodactyl, Lileep, Anorith, Cranidos, Shieldon, Tirtouga, Archen, Amaura, and Tyrunt can often only
+      be found as fossils, but that doesn’t mean Fossils of other Pokémon don’t exist.
+
+      Rock Type, Water Type, Bug Type, and Grass Type Pokémon make especially apt fossils, or this may be a good opportunity
+      to give a PC a Rock-Shifted Pokémon!
+
+      A Trainer with the Paleontologist Edge can use a Reanimation Machine or Portable Reanimation Machine to create an Egg
+      from a viable Fossil. The Egg is hatched at Level 10 unlike normal eggs.
+
+      If they succeed, an Egg of the Pokémon is created with Gender, Nature, Abilities, Moves and such determined by the GM.
+      Like a normal Wild Pokémon, this Pokémon has the potential to be Shiny. The GM may also decide to give the newly
+      hatched Pokémon an Inheritance Move List.
+    sourcePage: "216"

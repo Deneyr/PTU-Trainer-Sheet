@@ -1,3 +1,11 @@
+## v0.4.150
+- Added the 411 items of the Core book (Core pp. 271–302, and those made by Classes pp. 132–149), and the 18 Alchemized Items of Game of Throhs (pp. 41–43), with the rules of each section.
+- The Inventory Bag offers the names of the items as you type. A known item shows its price, goes to its category, and opens its full rules.
+- The inventory has three more categories: Food, Battle, and TMs & HMs.
+- Recipes, Crafting Edges and the other crafting Features list the items they make, with their crafting cost.
+- Edges have a Full Rules button, as Features do.
+- Item names are no longer cut off in the inventory.
+
 ## v0.4.149
 - Added the 612 Moves of the Core book, by Type (Core pp. 346–435), its 20 weapon Moves (pp. 288–291), and 14 Moves of Game of Throhs (pp. 34, 44–45), with their keywords (Core pp. 339–342) and the Damage Charts (p. 237).
 - Trainer Moves lists the Moves learned from Features and Edges, with their figures. Select one to read its rules. A Move added by hand is completed when its name is known.

@@ -1,0 +1,32 @@
+# Pokémon Tabletop United 1.05 Core: Repels
+
+id: repels
+name: Repels
+category: resources
+effect: >-
+  Repels can be sprayed on one’s self in order to ward off wilds with a subtle smell that greatly annoys Pokémon. It’s best
+  to not make your own Pokémon endure the smell while using Repels yourself. Most wild Pokémon won’t bother you when you
+  spray Repel on yourself, and will make themselves scarce before you even approach.
+
+  Spraying a wild Pokémon directly with Repel will cause that Pokémon, if the Repel can affect Pokémon of that level, to
+  immediately shift away from the user as far as the Pokémon is able as an Interrupt, forfeiting their next Shift Action.
+  Spraying a Pokémon with a Repel is an AC6 Status Attack.
+sourcePage: "275"
+items:
+  - id: repel
+    name: Repel
+    cost: 200
+    effect: Lasts 1 hour; causes Pokémon of level 15 or lower to flee.
+    sourcePage: "275"
+
+  - id: super-repel
+    name: Super Repel
+    cost: 300
+    effect: Lasts 2 hours; causes Pokémon of level 25 or lower to flee.
+    sourcePage: "275"
+
+  - id: max-repel
+    name: Max Repel
+    cost: 400
+    effect: Lasts 5 hours; causes Pokémon of level 35 or lower to flee.
+    sourcePage: "275"

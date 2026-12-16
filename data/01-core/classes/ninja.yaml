@@ -49,6 +49,11 @@ features:
     relations:
       requires:
         - feature: ninja-ninja
+      crafts:
+        - {item: antidote, cost: 100}
+        - {item: smoke-ball, cost: 100}
+        - {item: caltrops, cost: 100}
+        - {item: toxic-caltrops, cost: 100}
 
   - id: ninja-poison-weapons
     name: Poison Weapons
