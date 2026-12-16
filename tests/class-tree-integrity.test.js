@@ -17,7 +17,7 @@ test('every Class tree is connected to its root and has no cycle', () => {
     for (const node of graph.nodes) if (node.id !== root.id) assert.ok(parents(graph, node.id).length, `${node.id} is connected`);
     nodes += graph.nodes.length;
   }
-  assert.equal(nodes, 519);
+  assert.equal(nodes, 506);
 });
 
 test('tree links follow the printed prerequisites', () => {

@@ -4,7 +4,19 @@ id: duelist
 name: Duelist
 group: Battling Style
 tags: [Class]
-description: Momentum control and focused single-Pokémon tactics.
+roles: [Active Pokémon Support, Passive Pokémon Support]
+description: One of four Classes based on the four Training Features, Duelist hones in on the Focused Training Feature and
+  the battling style it promotes. Their core mechanic is based on controlling the momentum of battle and gaining a steady
+  advantage using one Pokémon at a time without much switching.
+introduction: >-
+  Duelists mark their foes and then let their Pokémon tear them apart with ruthless efficiency. Even in the midst of a
+  crowded battlefield, they are able to pinpoint priority targets and ensure their Pokémon have the focus to take them
+  down without distraction. Unlike Jugglers, who prefer to rotate through their entire roster of Pokémon quickly in a
+  battle, Duelists battle with one Pokémon at a time, building up momentum and pushing their advantage further and
+  further.
+
+  Trainers with primarily passive Pokémon support options can take advantage of Duelist’s unique and powerful Orders,
+  filling their Standard Actions. This makes Duelist a good counterpart to Classes such as Ace Trainer and Stat Ace.
 skills: [Focus]
 skillsLabel: Focus
 featureTreeStatus: transcribed
@@ -21,10 +33,25 @@ features:
     tags: [Class]
     activation: At-Will – Swift Action
     target: A Pokémon or Trainer
-    summary: As a Swift Action, Tag or untag a foe (only one foe can be Tagged this way). Your Pokémon under
-      Focused Training gain a bonus to Accuracy and Evasion against Tagged foes equal to half their Momentum,
-      rounded up; Momentum builds each round and when they hit a Tagged foe, up to 6, and is lost when they
-      faint, are recalled, or combat ends.
+    effect: >-
+      The Foe becomes Tagged; or if the foe is already Tagged, the foe loses the Tag. Only one foe can be Tagged this way
+      at a time. If a new Foe is Tagged, all other Tags are lost.
+
+      Your Pokémon under the effects of Focused Training gain half their Momentum (rounded up) as a Bonus to Accuracy and
+      Evasion against Tagged Foes, but as long as a Foe is Tagged, they do not benefit from Focused Training’s Accuracy
+      Bonus against other foes.
+    details:
+      - title: Mechanic – Momentum
+        text: >-
+          » Your Pokémon begins each Scene with 0 Momentum.
+
+          » At the end of each Combat round, your Pokémon gains +1 Momentum.
+
+          » Whenever your Pokémon hits a Tagged foe, they gain +1 Momentum.
+
+          » Your Pokémon has a maximum of 6 Momentum. So use a d6 to track it.
+
+          » All Momentum is lost when your Pokémon Faints, your Pokémon is recalled, or combat ends.
     sourcePage: "96"
 
   - id: duelist-expend-momentum
@@ -32,8 +59,14 @@ features:
     tags: [Orders]
     activation: At-Will – Standard Action
     target: Your Pokémon under the effects of Focused Training
-    summary: Spend 1, 2, or 3 Momentum to restore an EOT Move, set one d20 roll on the Pokémon’s next turn to 11,
-      or restore a Scene Frequency Move (once per Scene per Pokémon).
+    effect: >-
+      Apply one of the following effects on the target by spending that much Momentum.
+
+      » Spend 1 Momentum: Your Pokémon regains use of a EOT Frequency Move.
+
+      » Spend 2 Momentum: Your Pokémon automatically rolls an 11 on one d20 Roll of your choice on their next turn.
+
+      » Spend 3 Momentum: Your Pokémon regains a use of Scene Frequency Move. May be chosen only once per Scene per Pokémon.
     sourcePage: "96"
     prerequisites: Duelist
     relations:
@@ -45,8 +78,8 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
-    summary: The target loses 2 Tutor Points and gains either the Exploit or Tolerance Ability. A Pokémon may only
-      be targeted once.
+    effect: Your Pokémon loses 2 Tutor Points and gains your choice of the Exploit or Tolerance Ability. You may only target
+      a Pokémon once with Effective Methods.
     sourcePage: "96"
     prerequisites: Duelist
     relations:
@@ -57,8 +90,8 @@ features:
     name: Directed Focus
     tags: []
     activation: Static
-    summary: Your Pokémon with Exploit or Tolerance gains +1 Momentum after being targeted by an [Order], dealing
-      Super-Effective Damage, or taking Super-Effective Damage.
+    effect: Whenever your Pokémon with the Exploit or Tolerance Ability are targeted by an [Order], deal Super-Effective
+      Damage, or take Super-Effective Damage, they gain +1 Momentum after all effects of the Move or Order are resolved.
     sourcePage: "96"
     prerequisites: Effective Methods
     relations:
@@ -70,8 +103,14 @@ features:
     tags: []
     activation: Scene x2 – Free Action
     trigger: See Effect
-    summary: Spend 2 Momentum when the stated Tolerance or Exploit condition occurs to improve resistance or
-      attack effectiveness by one step.
+    effect: >-
+      Effects depend on whether your Pokémon has the Tolerance or Exploit ability.
+
+      » Whenever your Pokémon with Tolerance takes Super-Effective damage from a Tagged foe, your Pokémon may lose 2 Momentum
+      to Resist that attack one step.
+
+      » Whenever your Pokémon with Exploit deals Resisted damage to a Tagged foe, your Pokémon may lose 2 Momentum to
+      increase the effectiveness of the attack one step.
     sourcePage: "96"
     prerequisites: Effective Methods, Adept Focus
     relations:
@@ -84,7 +123,19 @@ features:
     tags: [Orders]
     activation: 2 AP – Standard Action
     target: Your Pokémon under the effects of Focused Training
-    summary: Choose an effect based on the Pokémon’s current Momentum; the Feature does not spend Momentum.
+    effect: >-
+      Apply one of the following effects. To choose an effect, your Pokémon must have a certain amount of Momentum.
+      (Duelist’s Manual does not spend Momentum).
+
+      » 1 Momentum: Your Pokémon doubles their bonuses from Tolerance or Exploit until the end of their next turn and may
+      change their Tolerance Ability into Exploit, or vice versa, until the end of their next turn.
+
+      » 2 Momentum: Your Pokémon’s next Pass, Cone, Close Blast, or Burst attack becomes a single target Melee attack, or
+      their next Line or Ranged Blast attack becomes a single target Ranged attack. If this attack hits, the target becomes
+      Vulnerable for one full round and has their Initiative set to 0 until the end of their next turn.
+
+      » 3 Momentum: Your Pokémon may act while ignoring the Confused, Rage, Infatuation, and Suppressed Volatile Status on
+      their next turn as long as they attempt to attack a Tagged foe. May only be used once per Scene per Pokémon.
     sourcePage: "97"
     prerequisites: Expend Momentum, Effective Methods, Expert Focus
     relations:
@@ -98,8 +149,10 @@ features:
     tags: []
     activation: Scene x2 – Free Action
     trigger: Your Pokémon would gain Momentum while already at 6 Momentum
-    summary: When the Pokémon would gain Momentum at 6 Momentum, it resets to 1 and may immediately make an
-      Interrupt attack against a Tagged foe.
+    effect: Your Pokémon loses 6 Momentum, and then gains +1 Momentum. Your Pokémon may immediately make an attack as an
+      Interrupt, but this attack must target only a Tagged Foe. If the attack misses, it still deals damage as if it had the
+      Smite keyword. If the attack hits, it’s automatically a Critical Hit. If it would have already been a Critical Hit,
+      your Pokémon gains Hit Points equal to half of its maximum Hit Points. May be used only once per Scene per Pokémon.
     sourcePage: "97"
     prerequisites: Duelist, Master Focus
     relations:

@@ -20,25 +20,10 @@ skillsLabel: Command
 featureTreeStatus: transcribed
 classDirectoryPages: "67"
 classFeaturePage: "81"
-choice:
-  label: Order Feature
-  options:
-    - name: Ravager Orders
-    - name: Marksman Orders
-    - name: Trickster Orders
-    - name: Guardian Orders
-    - name: Precision Orders
 prerequisites: Novice Command
 relations:
   requires:
     - {skill: Command, rank: Novice}
-  grants:
-    - byChoice:
-        Ravager Orders: ravager-orders
-        Marksman Orders: marksman-orders
-        Trickster Orders: trickster-orders
-        Guardian Orders: guardian-orders
-        Precision Orders: precision-orders
 features:
   - id: commander-commander
     name: Commander
@@ -46,6 +31,11 @@ features:
     activation: Static
     effect: Choose one of Ravager Orders, Marksman Orders, Trickster Orders, Guardian Orders, or Precision Orders. You
       gain the chosen Feature, even if you do not meet its prerequisites.
+    picks:
+      - id: order-feature
+        label: Order Feature
+        waive: all
+        features: [ravager-orders, marksman-orders, trickster-orders, guardian-orders, precision-orders]
     sourcePage: "81"
 
   - id: mobilize-commander

@@ -66,10 +66,10 @@ test('links to missing elements are rejected', t => {
 });
 
 test('grants link Features to the Features they give', t => {
-  const { relations, grantedFeatures, classes } = loadCatalog(), general = '01-core/general-features.yaml';
+  const { relations, grantedFeatures, classes, features } = loadCatalog(), general = '01-core/general-features.yaml';
   assert.deepEqual(relations.grants['ravager-orders'], [{ feature: 'reckless-advance' }, { feature: 'strike-again' }]);
-  assert.equal(relations.grants['commander-commander'][0].byChoice['Ravager Orders'], 'ravager-orders');
-  const granted = new Set(Object.values(relations.grants).flat().flatMap(grant => grant.byChoice ? Object.values(grant.byChoice) : grant.feature));
+  const picked = [...features, ...grantedFeatures].flatMap(item => item.picks || []).flatMap(pick => pick.features || []).map(option => option.feature || option);
+  const granted = new Set([...picked, ...Object.values(relations.grants).flat().flatMap(grant => grant.byChoice ? Object.values(grant.byChoice) : grant.feature)]);
   assert.deepEqual(grantedFeatures.filter(item => !granted.has(item.id)), [], 'every granted Feature is given by something');
   assert.equal(classes.find(item => item.id === 'martial-artist').choice.options.length, 6);
   assert.match(errorAfter(t, martialArtist, text => text.replace('Guts: martial-artist-wrestlemania', 'Gut: martial-artist-wrestlemania')), /byChoice must list every option/);
@@ -77,6 +77,15 @@ test('grants link Features to the Features they give', t => {
   assert.match(errorAfter(t, martialArtist, text => text.replace('    effect: Learn two', '    summary: x\n    effect: Learn two')), /either "effect"/);
   assert.match(errorAfter(t, general, text => text.replace('- feature: strike-again', '- feature: strike-twice')), /ravager-orders: unknown feature "strike-twice"/);
   assert.match(errorAfter(t, general, text => text.replace('- feature: strike-again', '- gives: strike-again')), /ravager-orders: unknown grant/);
+});
+
+test('picks are checked', t => {
+  const broken = (from, to) => errorAfter(t, '01-core/classes/hobbyist.yaml', text => text.replace(from, to));
+  assert.match(broken('- acrobat\n', '- acrobatt\n'), /unknown edge "acrobatt"/);
+  assert.match(broken('- quick-switch\n', '- quick-swap\n'), /unknown feature "quick-swap"/);
+  assert.match(broken('{category: Skill}', '{category: Skills}'), /unknown category "Skills"/);
+  assert.match(broken('waive: skills', 'waive: some'), /invalid pick "edge"/);
+  assert.match(broken('requires: [{edge: grace}]', 'requires: [{edge: graces}]'), /unknown edge "graces"/);
 });
 
 test('malformed conditions are rejected', t => {

@@ -4,7 +4,21 @@ id: hobbyist
 name: Hobbyist
 group: Introductory
 tags: [Class]
-description: Broad, flexible talents across several disciplines.
+roles: [Active Pokémon Support, Passive Pokémon Support, Crafting, Trainer Combat, Travel and Investigation]
+description: A jack of all trades, perfect for characters who aren’t committed to a certain path yet. Hobbyists dabble in a
+  variety of fields and can gain talents representing many different roles.
+introduction: >-
+  Not all Trainers walk down the path of a narrow specialty. Some Trainers choose to dabble in a variety of skills, choosing
+  to learn what’s useful for their immediate journey and then moving on instead of dedicating their life to one art. These
+  Hobbyists are fast learners, picking up practical skills easily without necessarily having the background or training
+  usually required.
+
+  Trainers who become Hobbyists are usually those who truly do travel across the land, searching far and wide. They meet many
+  different Trainers on their journey and can learn from watching them practice their skills.
+
+  Fitting their eclectic skillset, Hobbyists rarely display a theme or pattern to the Pokémon they catch, choosing to catch
+  whatever is around as they travel. A Hobbyist pairs well with most classes, filling in the holes that the more specialized
+  classes have in their skillsets.
 skills: [General Education, Perception]
 skillsLabel: General Education, Perception
 featureTreeStatus: transcribed
@@ -20,17 +34,80 @@ features:
     name: Hobbyist
     tags: [Class]
     activation: Static
-    summary: Gain three Skill Edges for which you qualify. Hobbyist Features may count as General Features when an
-      effect grants a General Feature.
+    effect: You gain three Skill Edges for which you qualify.
+    specialRules: You may count Hobbyist Features as “General Features” for the purposes of any effect that would grant you a
+      General Feature.
+    picks:
+      - id: skill-edge
+        label: Skill Edge
+        count: 3
+        edges: [{category: Skill}]
     sourcePage: "86"
 
   - id: dilettante-hobbyist
     name: Dilettante
     tags: [Ranked 4]
     activation: Static
-    summary: Each Rank grants one Edge and one General Feature from the book’s specified lists. Skill Rank
-      applications/Skill Checks mandated directly by these choices may instead use General Education or
-      Perception.
+    effect: >-
+      Each Rank of Dilettante, you gain both an Edge and a General Feature from the lists below. You may gain the chosen Edge
+      and Feature even if you do not meet the Skill prerequisites. You must meet any other Prerequisites.
+
+      » Edges: Acrobat, Apricorn Balls, Basic Balls, Basic Cooking, Basic Martial Arts, Beast Master, Breeder, Dynamism, Gem
+      Lore, Grace, Green Thumb, Groomer, Instinctive Aptitude, Instruction, Intimidating Presence, Iron Mind, Medic Training,
+      Mounted Prowess, Repel Crafter, Slippery, Swimmer, Train the Reserves.
+
+      » Features: Command Versatility, Commander’s Voice, Defender, Dive, First Aid Expertise, Let Me Help You With That, Poké
+      Ball Crafter, PokéManiac, Press, Quick Switch, Skill Monkey, Species Savant, any [Training] Feature, Tutoring, Walk It
+      Off.
+
+      Whenever you gain a Feature or Edge this way, change any Skill Rank applications or Skill Checks mandated directly by the
+      Edge or Feature into your choice of General Education or Perception Skill Checks or Rank applications instead.
+    picks:
+      - id: edge
+        label: Edge
+        waive: skills
+        edges:
+          - acrobat
+          - apricorn-balls
+          - basic-balls
+          - basic-cooking
+          - basic-martial-arts
+          - beast-master
+          - breeder
+          - dynamism
+          - gem-lore
+          - grace
+          - green-thumb
+          - groomer
+          - instinctive-aptitude
+          - instruction
+          - intimidating-presence
+          - iron-mind
+          - medic-training
+          - mounted-prowess
+          - repel-crafter
+          - slippery
+          - swimmer
+          - train-the-reserves
+      - id: feature
+        label: General Feature
+        waive: skills
+        features:
+          - command-versatility
+          - commander-s-voice
+          - defender
+          - dive
+          - first-aid-expertise
+          - let-me-help-you-with-that
+          - pok-ball-crafter
+          - pok-maniac
+          - press
+          - quick-switch
+          - skill-monkey
+          - species-savant
+          - {category: Training}
+          - tutoring
+          - walk-it-off
     sourcePage: "86"
     prerequisites: Hobbyist
     relations:
@@ -41,8 +118,17 @@ features:
     name: Dabbler
     tags: []
     activation: Static
-    summary: At Level 5, 10, 20, 30 and 40 milestones, if choosing Bonus Stats also gain a qualifying Edge; if
-      choosing Bonus Edges or Features, also gain +2 Attack or Special Attack (retroactive).
+    effect: At the Level 5, 10, 20, 30, and 40 Character Advancement Level Milestones, if you choose to gain Bonus Stats, you
+      also gain an Edge for which you qualify. If you choose Bonus Edges or Features, you also gain +2 to your choice of Attack
+      or Special Attack. This applies retroactively.
+    note: It takes a long time for this Feature to bear fruit. Talk to your GM about how long the campaign will last and whether
+      you will reach higher Levels.
+    picks:
+      - id: edge
+        label: Milestone Edge
+        per: statMilestone
+        edges: [{category: any}]
+    milestoneStats: {amount: 2, options: [Attack, Special Attack]}
     sourcePage: "86"
     prerequisites: Hobbyist, Expert General Education or Perception
     relations:
@@ -54,8 +140,31 @@ features:
     name: Look and Learn
     tags: []
     activation: x2 Uses – Extended Action
-    summary: Gain one eligible class Feature without its normal prerequisites, but meet the listed special
-      prerequisite. One use for a Scene Feature and one for an Action Point Feature.
+    effect: When you activate Look and Learn, you may gain any of the Features below even though they are Features from other
+      Classes. You do not need to meet their normal prerequisites, but you must meet their Prerequisites listed here. Look and
+      Learn can be used two times; once to learn a Feature from the “Scene Features” List, and once to learn a Feature from the
+      “Action Point Features List”.
+    picks:
+      - id: scene
+        label: Scene Feature
+        features:
+          - {feature: critical-moment-ace-trainer, requires: [{feature: commander-s-voice}]}
+          # The table prints “Capture Techniques (False Strike and Catch Combo only)”.
+          - {feature: false-strike-capture-specialist, requires: [{feature: pok-ball-crafter}]}
+          - {feature: catch-combo-capture-specialist, requires: [{feature: pok-ball-crafter}]}
+          - {feature: enduring-soul-staying-power, requires: [{edge: medic-training}]}
+          - {feature: trickster-sleight, requires: [{feature: command-versatility}]}
+          - {feature: researcher-chemical-warfare, requires: [{edge: repel-crafter}]}
+          - {feature: roughneck-mettle, requires: [{feature: defender}]}
+      - id: action-point
+        label: Action Point Feature
+        features:
+          - {feature: nuanced-performance-coordinator, requires: [{edge: grace}]}
+          - {feature: juggler-round-trip, requires: [{feature: quick-switch}]}
+          - {feature: hits-the-spot-chef, requires: [{edge: basic-cooking}]}
+          - {feature: style-is-eternal-fashionista, requires: [{edge: groomer}]}
+          - {feature: coaching-athlete, requires: [{edge: swimmer}]}
+          - {feature: tumbler-quick-gymnastics, requires: [{edge: acrobat}]}
     sourcePage: "86"
     prerequisites: Hobbyist, Expert General Education or Perception
     relations:

@@ -4,7 +4,29 @@ id: ace-trainer
 name: Ace Trainer
 group: Introductory
 tags: [Class]
-description: General-purpose Pokémon training and team development.
+roles: [Passive Pokémon Support, Active Pokémon Support]
+description: A generalist battler that makes the most of Training Features and downtime training to ensure their Pokémon
+  are always in peak condition.
+introduction: >-
+  Ace Trainers aim to be the very best at Pokémon Battles – and they’re willing to work hard to gain the skills to back
+  up this ambition.
+
+  More than any other trainer, Ace Trainers are characterized by their dedication and hard working natures. Not content
+  to coast by on whatever natural talents they and their Pokémon may develop, Ace Trainers tend to study strategy and
+  technique, and train their Pokémon daily to ensure they are prepared for any coming battles.
+
+  Many people may find an Ace Trainer’s dedication bordering on fanatical, and their dedication to training to be cruel
+  to their Pokémon. There may be some truth to this; callous and power-hungry Ace Trainers often overwork their Pokémon
+  in their quest to be the best. But many Ace Trainers are able to reach understandings with their Pokémon, and working
+  within this partnership, they actually become closer to their Pokémon than many other types of trainers.
+
+  And regardless of an Ace Trainer’s personal bond with their Pokémon, their constant training is of course effective.
+  Other Types of Trainers may be better at pushing Pokémon towards specific goals, but Ace Trainers are experts at
+  drawing out a Pokémon’s innate potential.
+
+  In campaigns that feature a Pokémon League challenge, Ace Trainers are likely to be highly interested in obtaining Gym
+  Badges and competing in Tournaments. Some may even be interested in competing in other events such as Contests or
+  Pokéathlons, to help train their Pokémon.
 skills: [Command]
 skillsLabel: Command
 featureTreeStatus: transcribed
@@ -20,15 +42,19 @@ features:
     tags: [Class]
     activation: Drain 1 AP – Extended Action
     trigger: You spend at least half an hour training your Pokémon
-    summary: After at least 30 minutes training, choose one non-HP Stat for each trained Pokémon; it becomes
-      Trained until an Extended Rest. Trained defaults to +1 Combat Stage. One Trained Stat per Pokémon.
+    effect: For each Pokémon that has been trained during this time, choose a Stat besides HP; that Stat becomes Trained
+      until an Extended Rest is taken. The default State of Trained Stats is +1 Combat Stages instead of 0. A Pokémon may
+      have only one Trained Stat at a time.
+    note: Just to clarify, this Feature Drains 1 AP per training session, not per Pokémon. So train as many as you can to
+      get the most out of this Feature!
     sourcePage: "75"
 
   - id: perseverance-ace-trainer
     name: Perseverance
     tags: []
     activation: 1 AP – Free Action
-    summary: When your Pokémon would gain an Injury, it does not. Once per Scene per target.
+    trigger: Your Pokémon gains an Injury
+    effect: The target instead does not gain an Injury. Perseverance may activate only once per Scene per target.
     sourcePage: "75"
     prerequisites: Ace Trainer
     relations:
@@ -39,8 +65,15 @@ features:
     name: Elite Trainer
     tags: []
     activation: Static
-    summary: Choose Agility Training, Brutal Training, Focused Training, or Inspired Training; gain it even
-      without its prerequisites. During training, apply up to two different Training Features to each Pokémon.
+    effect: Choose Agility Training, Brutal Training, Focused Training, or Inspired Training. You gain the chosen Feature,
+      even if you do not meet the prerequisites. When training, you may apply up to two different [Training] Features on
+      each of your Pokémon. If you already have all of these Features, instead pick another Feature for which you qualify.
+    picks:
+      - id: training
+        label: Training Feature
+        waive: all
+        fallback: true
+        features: [agility-training, brutal-training, focused-training, inspired-training]
     sourcePage: "75"
     prerequisites: Ace Trainer
     relations:
@@ -51,7 +84,8 @@ features:
     name: Critical Moment
     tags: [Orders]
     activation: Scene x2 – Standard Action
-    summary: Target a Pokémon with Training Features applied; triple their bonuses until the end of your next turn.
+    target: Your Pokemon with [Training] Features applied
+    effect: The bonuses from your Pokemon’s [Training] are tripled until the end of your next turn.
     sourcePage: "75"
     prerequisites: Elite Trainer, Adept Command
     relations:
@@ -63,8 +97,9 @@ features:
     name: Top Percentage
     tags: []
     activation: At-Will – Free Action
-    summary: When a Pokémon reaches a Level divisible by 5, it gains an extra Tutor Point. Maximum four uses per
-      Pokémon; after the fourth, increase each Base Stat by +1.
+    trigger: Your Pokémon levels up to a Level evenly divisible by 5
+    effect: Your Pokémon gains an extra Tutor Point. Top Percentage may be used on a single Pokémon a maximum of 4 times.
+      Once a Pokémon has gained 4 Tutor Points in this way, increase each of that Pokémon’s Base Stats by +1.
     sourcePage: "75"
     prerequisites: Ace Trainer, Expert Command
     relations:
@@ -76,10 +111,57 @@ features:
     name: Signature Technique
     tags: []
     activation: At-Will – Extended Action
-    summary: A Pokémon with at least 2 Tutor Points spends 2 Tutor Points to designate one known Move as its
-      Signature Technique and apply one eligible modification. One at a time; replacing/forgetting it refunds
-      1 Tutor Point.
-    sourcePage: "75"
+    target: Your Pokémon with at least 2 Tutor Points remaining
+    effect: The target loses 2 Tutor Points. Choose one Move on the Target’s Move List. That Move becomes the target’s
+      Signature Technique, and you may apply one of the modifications on the next page to the Move. The Move being modified
+      must fit the category of the modification, and you must have the associated Training Feature to apply a modification.
+      A Pokémon may only have one Signature Technique at a time. If you choose to teach a Pokémon a different Signature
+      Technique, the old one is lost, and 1 Tutor Point is refunded. 1 Tutor Point is also refunded if the Pokémon ever
+      forgets a Signature Technique Move.
+    note: Be sure to give a cool name to your Pokémon’s Signature Technique!
+    details:
+      - title: Cone, Line, Burst, and Blast Moves
+        items:
+          - name: Scattershot – Agility Training
+            text: Instead of the Move’s normal range, it has a range of 4m, 3 Targets.
+          - name: Shock and Awe – Inspired Training
+            text: Foes targeted by the Move take a -2 penalty to Save Checks and a -1 Penalty to Evasion until the end of
+              the user’s next turn. This effect applies whether the attack hits or misses.
+          - name: Vicious Storm – Brutal Training
+            text: The Move gains the Smite keyword. Applicable to Damaging Moves only.
+      - title: Single Target Moves
+        items:
+          - name: Guarding Strike – Inspired Training
+            text: If this Move hits, the user gains +5 Damage Reduction against the target of the attack until the end of
+              their next turn.
+          - name: Unbalancing Blow – Brutal Training
+            text: Whether the Move hits or misses, the target becomes Vulnerable until the next time they are hit by a
+              Damaging Attack or one full round has passed, whichever comes first.
+          - name: Reliable Attack – Focused Training
+            text: If the Move misses its target, its Frequency is not spent and the user may immediately make a Struggle
+              Attack as a Free Action. Cannot be applied to Moves with the Smite keyword.
+      - title: Damaging Moves
+        items:
+          - name: Alternative Energy – Focused Training
+            text: Switch the Class of the Move from Physical to Special or vice versa.
+          - name: Bloodied Speed – Agility Training
+            text: This Move may be used as Priority (Advanced) if the user has less than half of their maximum Hit Points.
+          - name: Double Down – Brutal Training
+            text: The Move gains the Double Strike keyword. Effects and Effect-Ranges may be triggered only once (but
+              either roll may trigger the effect). This may only be applied to Moves with a Damage Base of 4 or less, and
+              may not be applied to Moves whose Damage Base change upon certain conditions (such as Fury Cutter or Ice
+              Ball) or moves with Special-Case Damage (such as Night Shade).
+      - title: Status Moves
+        items:
+          - name: Burst of Motivation – Inspired Training
+            text: After this Move is Resolved, the user may increase any Stats with negative Combat Stages by up to +2
+              Combat Stages (but this cannot put Combat Stages above +0 CS total).
+          - name: Supreme Concentration – Focused Training
+            text: This Move may be used even if the user is Paralyzed, Flinched, Enraged, or has failed their Confusion
+              Save Check.
+          - name: Double Curse – Agility Training
+            text: The user may target an additional foe with this Attack. This may be applied only to 1-Target Moves.
+    sourcePage: 75–76
     prerequisites: Elite Trainer, Expert Command
     relations:
       requires:
@@ -90,8 +172,8 @@ features:
     name: Champ in the Making
     tags: []
     activation: Drain 1 AP – Free Action
-    summary: When using Ace Trainer to give Trained Stats, choose two Trained Stats per Pokémon instead of one.
-      Maximum two.
+    trigger: You use Ace Trainer to give Pokémon Trained Stats
+    effect: Choose two Trained Stats for each Pokémon instead of one. A Pokémon may only have two Trained Stats this way.
     sourcePage: "75"
     prerequisites: 4 Ace Trainer Features, Master Command
     relations:

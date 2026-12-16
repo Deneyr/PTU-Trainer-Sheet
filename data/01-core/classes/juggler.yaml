@@ -4,9 +4,24 @@ id: juggler
 name: Juggler
 group: Battling Style
 tags: [Class, +Speed]
-description: Rapid team rotation and switching tactics.
-skills: [Acrobatics]
-skillsLabel: Acrobatics
+roles: [Active Pokémon Support]
+description: Jugglers swiftly swap through their entire Pokémon teams in a fight, forcing opponents to keep on their toes.
+  They can make the most of a versatile team by ensuring that they always have the Pokémon they want out facing their foes
+  and catching them off guard.
+introduction: >-
+  Jugglers are quick, clever, and exceptionally dexterous.
+
+  In truth, the “Juggler” Class doesn’t need to represent just jugglers, but anyone that’s skilled and quick enough to
+  handle Poké Balls with grace and precision. Jugglers can put their natural talents toward combat or even contests, but
+  they truly shine in Pokémon Battles, especially when there are no restrictions on switching. Jugglers have mastered
+  techniques that help their Pokémon emulate the effects of Pokémon Moves such as U-Turn or Baton Pass.
+
+  Jugglers pair best with clever and subtle classes that focus on Pokémon Battling; Masterminds and Smart Experts are
+  natural fits. Due to their physical inclinations they also pair well with Ninjas, Rogues, or other physically oriented
+  trainers that don’t mind raising their Acrobatics.
+# The Class list (p. 68) only prints Acrobatics; the Class's own page (p. 100) adds Guile, like its prerequisites.
+skills: [Acrobatics, Guile]
+skillsLabel: Acrobatics, Guile
 featureTreeStatus: transcribed
 classDirectoryPages: "68"
 classFeaturePage: "101"
@@ -21,8 +36,8 @@ features:
     name: Juggler
     tags: [Class, +Speed]
     activation: Static
-    summary: Quick Switch costs only 1 AP. Whenever you send a Pokémon into an encounter from a Poké Ball, it
-      gains +10 Initiative for that round.
+    effect: Using Quick Switch costs only 1 AP. Whenever you send a Pokémon into an encounter from a Poké Ball, they receive
+      a +10 bonus to their Initiative during that round.
     sourcePage: "101"
 
   - id: juggler-bounce-shot
@@ -30,8 +45,8 @@ features:
     tags: [+Speed]
     activation: At-Will – Free Action
     trigger: You throw a Poké Ball
-    summary: After the Poké Ball hits its mark or lands, it bounces 3 meters in any direction; capture or release
-      may trigger before or after the bounce.
+    effect: After hitting its mark or landing, your Poké Ball bounces 3 meters in any direction. You may have your Poké Ball
+      trigger captures or releases before or after the bounce.
     sourcePage: "101"
     prerequisites: Juggler
     relations:
@@ -43,7 +58,7 @@ features:
     tags: [+Speed]
     activation: 1 AP – Free Action
     trigger: You recall a Pokémon
-    summary: The next Pokémon sent out is treated as if the recalled Pokémon had used Baton Pass.
+    effect: The next Pokémon you send out is treated as if the recalled Pokémon had used Baton Pass on it.
     sourcePage: "101"
     prerequisites: Round Trip, Expert Acrobatics or Guile
     relations:
@@ -55,8 +70,8 @@ features:
     name: Juggling Show
     tags: [+Speed]
     activation: Static
-    summary: During the Introduction Stage of a Contest, roll an additional Xd6, where X is half your Acrobatics
-      Rank; choose any Contest Stat for the roll.
+    effect: You may roll an additional Xd6 during the Introduction Stage of a Contest, where X is half of your Acrobatics
+      Rank. You may choose any Contest Stat to attempt to gain Dice for with this roll.
     sourcePage: "101"
     prerequisites: Juggler
     relations:
@@ -67,7 +82,7 @@ features:
     name: Emergency Release
     tags: [+Speed]
     activation: 2 AP – Shift Action, Interrupt
-    summary: You may Release a Pokémon as an Interrupt.
+    effect: You may Release a Pokémon as an Interrupt.
     sourcePage: "101"
     prerequisites: Juggler, Expert Acrobatics or Guile
     relations:
@@ -79,9 +94,9 @@ features:
     name: Round Trip
     tags: [+Speed]
     activation: 1 AP – Free Action
-    trigger: Your Pokémon uses a Move
-    summary: Immediately switch the Pokémon that just used a Move for another Pokémon; this permits switching
-      while Trapped.
+    trigger: Your Pokémon uses a Move.
+    effect: You may immediately switch your Pokémon that just performed a Move for another of your Pokémon. This effect lets
+      Pokémon with the Trapped condition switch out.
     sourcePage: "101"
     prerequisites: Juggler, Adept Acrobatics or Guile
     relations:
@@ -94,8 +109,8 @@ features:
     tags: [+Speed]
     activation: Scene – Free Action
     trigger: You release a Pokémon from its Poké Ball
-    summary: If a Pokémon turn is available this round or next, the Pokémon may use a Move as an Interrupt when
-      sent out; this consumes that Pokémon turn.
+    effect: If you have a Pokémon turn available this round or next, your Pokémon may use a Move as an Interrupt as soon as it
+      is sent out. This consumes your Pokémon turn for the round (or the following round) as normal.
     sourcePage: "101"
     prerequisites: Tag In, Master Acrobatics or Guile
     relations:

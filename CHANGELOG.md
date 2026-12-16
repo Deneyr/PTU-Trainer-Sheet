@@ -1,9 +1,22 @@
+## v0.4.138
+- Cheerleader, Duelist, Enduring Soul, Juggler, Rider, Taskmaster and Trickster now have the full text of the book (Core pp. 68–69, 92–109), including the Cheerleader conditions, Momentum, Hardened and the Stacked Deck table.
+- Added the four Trickster Techniques. Each Rank of Bag of Tricks gives two of them, chosen in the options of the Class, without using a slot (Core pp. 108–109).
+- Added Guile to the Associated Skills of Juggler (Core p. 100).
+
+## v0.4.137
+- Ace Trainer, Capture Specialist, Coordinator, Hobbyist and Mentor now have the full text of the book (Core pp. 74–89), including Signature Technique modifications and Innovation Moves.
+- Features and Edges given by another Feature are chosen in the options of its Class and no longer use a slot: Elite Trainer, Hobbyist, Dilettante, Dabbler, Look and Learn and Commander's Order Feature.
+- Capture Techniques are given two by two by Capture Specialist and each Rank of Advanced Capture Techniques (Core p. 78). Saved ones are kept and free their slots.
+- The Lessons Feature gives every Mentor Lesson the Trainer qualifies for (Core p. 88).
+- The two Mentor Skills are chosen with the Class, and their prerequisites are now checked.
+- Dabbler gives an Edge or +2 Attack or Special Attack for each Level milestone.
+
 ## v0.4.136
 - Commander, Athlete and Martial Artist now have the full text of the book (Core pp. 80–81, 154–155, 160–162), including their Moves and the six Martial Achievements.
 - Select a Feature's name to read its full rules.
 - [Ranked X] Features can be raised Rank by Rank. Each Rank checks its prerequisites, uses a Feature slot, applies the tags again and has its own Stat choice (Core p. 58).
 - Martial Artist Abilities and Swarmlord Embraces are chosen with the Class and apply their Stat tags to each of its Features. Druid Oaths use the same choice, and saved ones are kept.
-- Commander's Order Feature is chosen with the Class. The Features and Orders it gives, like Martial Achievements, appear on the profile without using a slot.
+- The Orders given by Order Features, and Martial Achievements, appear on the profile without using a slot.
 - Rank and Stat choices of Class Features moved below the tree.
 - Manual review messages now name the condition to check.
 

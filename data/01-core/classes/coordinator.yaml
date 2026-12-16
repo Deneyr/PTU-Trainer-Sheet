@@ -4,7 +4,26 @@ id: coordinator
 name: Coordinator
 group: Introductory
 tags: [Class]
-description: Pokémon Contests and performance-oriented support.
+roles: [Active Pokémon Support, Passive Pokémon Support]
+description: Pokémon’s not just about battles. Coordinators take to the stage in Pokémon Contests to show off their
+  companions in exciting and fabulous ways, but they can hold their own in a battle as well.
+introduction: >-
+  Coordinators specialize not in Pokémon Battles, but in Pokémon Contests. In Pokémon Contests, Pokémon compete not to hurt
+  each other, but to use their attacks and abilities to impress the contest judges and the watching crowds. The world of
+  Pokémon Contests is just as competitive as the Pokémon Battling scene, and so it’s not enough to merely groom a Pokémon’s
+  physical appearance; Coordinators must learn to guide their Pokémon to act with grace and charm, and innovate so they can
+  stand out from the crowds. In facing these challenges, Coordinators naturally acquire an ability for guidance and
+  leadership, and this talent for directing others can even be exploited to their benefit in battle; here they can distract
+  and disrupt enemies, or bolster their allies with encouragement or opportunities.
+
+  Although many Coordinators shun Pokémon Battles, ironically their training improves the Battle abilities of their Pokémon
+  too. Their Pokémon learn to stay calm under pressure and give it their all, whether on the stage or the arena. And like
+  Ace Trainers, the sheer amount of dedication Coordinators have towards their Pokémon lends itself to making strong bonds
+  with their partners. And this willingness on the part of their Pokémon to do their best can make all the difference.
+
+  Coordinators are rare in settings without Pokémon Contests, but that’s not to say they cannot be used there. Coordinators
+  can represent trainers who train their Pokémon with poise and polish, and value cohesion and dependency over risky
+  maneuvers.
 skills: [Charm, Command, Guile, Intimidate, Intuition]
 skillsLabel: Charm, Command, Guile, Intimidate, Intuition
 featureTreeStatus: transcribed
@@ -20,15 +39,17 @@ features:
     name: Coordinator
     tags: [Class]
     activation: At-Will – Free Action
-    summary: Your Pokémon may reroll one Appeal Roll or Damage Roll. Once per Contest and once per Pokémon per Scene.
+    effect: Your Pokémon may reroll a single Appeal Roll or Damage Roll. This Ability may be used only once per Contest, and
+      once per Pokémon per Scene.
     sourcePage: "83"
 
   - id: decisive-director-coordinator
     name: Decisive Director
     tags: [Orders]
     activation: At-Will – Standard Action
-    summary: Target a Pokémon; add or subtract twice your Charm Rank from its Initiative until the end of your
-      next turn.
+    target: A Pokémon
+    effect: Add or subtract X from the target’s Initiative until the end of your next turn. X is equal to your Charm Rank
+      doubled.
     sourcePage: "83"
     prerequisites: Coordinator
     relations:
@@ -39,8 +60,10 @@ features:
     name: Adaptable Performance
     tags: []
     activation: Scene – Free Action
-    summary: "On your Pokémon’s Contest Move turn, choose two of its Moves: use the Contest Typing of one and the
-      effects of the other. Neither chosen Move may be used next round. Once per Contest."
+    trigger: Your Pokémon’s Turn to use a Move in a Contest
+    effect: Choose two of your Pokémon’s Moves. Your Pokémon may perform your Contest Move as if had the Contest Typing of
+      one of your chosen Moves, and had the effects of the other. You may not use either move on the next round of the
+      contest. This effect may be used once per Contest.
     sourcePage: "83"
     prerequisites: Coordinator
     relations:
@@ -51,8 +74,9 @@ features:
     name: Flexible Preparations
     tags: []
     activation: Daily – Extended Action
-    summary: A Pokémon with Poffin-derived Contest Stats reallocates up to 2d6 of those stats between Contest
-      Stats until end of day.
+    target: A Pokémon that has Contest Stats from Poffins
+    effect: The target may reallocate up to 2d6 of Poffin-Derived Contest Stats from one Contest Stat to another. This effect
+      lasts until the end of the day.
     sourcePage: "83"
     prerequisites: Adaptable Performance, Adept Charm, Command, Guile, Intimidate, or Intuition
     relations:
@@ -64,9 +88,55 @@ features:
     name: Innovation
     tags: []
     activation: Daily – Extended Action
-    summary: A Pokémon with at least 1 Tutor Point spends 1 Tutor Point to learn a Move you create using the
-      Innovation rules. Only one Innovation Move per Pokémon.
-    sourcePage: "83"
+    target: A Pokémon with at least 1 Tutor Point.
+    effect: The target loses 1 Tutor Point, and then learns a Move created with Innovation. See the next section for details
+      on creating Moves for this Feature. A Pokémon may only have one Move created by Innovation at a time.
+    details:
+      - title: Innovation Moves
+        text: >-
+          The Coordinator’s “Innovation” Feature lets the Coordinator create new Moves for their Pokémon. These Moves can
+          serve to fill voids in Move Lists for both Battles and Contests and provide utility.
+
+          To create a Move, first choose a Contest Type. This affects the Move’s effects and of course its role in Contests.
+
+          Next choose a Contest Effect. Look at the “Contest Effects” section (page 266) under “Contests” for the full list.
+          Pick one. That’s right, any of them. This determines what the Move does during a Contest, of course.
+
+          Third, choose one of the four templates below. This determines the Move’s effects in Battle. These are modified by
+          the Contest Type of the Move. Remember, Cool is associated with Attack, Tough with Defense, Beauty with Special
+          Attack, Smart with Special Defense, and Cute with Speed.
+
+          And finally, name your Move! This is the best part!
+      - title: "Template #1"
+        text: "Type: Normal\nFrequency: Scene\nAC: None\nClass: Status\nRange: Self\nEffect: The user generates 3 Contest
+          Boons. These may be used as a Swift Action on their turn to gain one of the effects below, based on this Move’s
+          Contest Type."
+        items:
+          - name: Beauty
+            text: Use when declaring an attack (before Accuracy Roll) to gain a +3 bonus to Effect Range for that attack.
+          - name: Cool
+            text: Use when declaring an attack (before Accuracy Roll) to gain a +3 bonus to Critical Hit Range for that
+              attack.
+          - name: Cute
+            text: Use during your turn to gain +3 Evasion for one full round.
+          - name: Smart
+            text: Use when declaring an attack (before Accuracy Roll) to gain a +3 bonus to Accuracy for that attack.
+          - name: Tough
+            text: Use at the start of a turn to avoid all loss of Hit Points from Status Afflictions, Weather, and Recoil for
+              that turn.
+      - title: "Template #2"
+        text: "Type: Normal\nFrequency: Scene x2\nAC: None\nClass: Status\nRange: 6, 1 Target\nEffect: The target has the Stat
+          associated with this Move’s Contest Type lowered by -2 Combat Stages. This Move cannot miss."
+      - title: "Template #3"
+        text: "Type: Varies\nFrequency: EOT\nAC: Varies\nClass: Varies\nRange: Varies, Spirit Surge\nEffect: Make a Struggle
+          Attack, increasing the damage roll by +5. Follow all other normal rules for making Struggle attacks, including any
+          modifications from capabilities, features, or special effects. On 18+, the user’s Stat associated with the Contest
+          Type of this Move is raised by +1 Combat Stage. This Move’s Effect Range is extended by +1 for every two Contest
+          Dice the user has that matches this Move’s Contest Type."
+      - title: "Template #4"
+        text: "Type: Normal\nFrequency: Scene\nAC: None\nClass: Status\nRange: Burst 2\nEffect: All allies in the Burst
+          besides the user gain +1 Combat Stage in the Stat associated with the Contest Type of this Move."
+    sourcePage: 83–84
     prerequisites: Adaptable Performance
     relations:
       requires:
@@ -76,8 +146,9 @@ features:
     name: Nuanced Performance
     tags: []
     activation: 1 AP – Free Action
-    summary: When your Pokémon misses all targets with a Move, that Move’s Frequency is not expended. Does not
-      work with Moves that can fail to activate.
+    trigger: Your Pokémon miss all targets with a Move
+    effect: That Move’s Frequency is not expended. This does not work with Moves that may fail to activate, such as moves with
+      the Execute keyword.
     sourcePage: "83"
     prerequisites: Coordinator, Expert Charm, Command, Guile, Intimidate, or Intuition
     relations:
@@ -89,8 +160,10 @@ features:
     name: Reliable Performance
     tags: []
     activation: 2 AP – Free Action
-    summary: For an Appeal Roll, gain 1 Appeal Point per die instead of rolling; for Accuracy Checks, treat result
-      as 10; for Skill Checks, use floor(3.5 × Pokémon Skill Rank). Apply modifiers normally.
+    trigger: Your Pokémon makes an Appeal Roll, Accuracy Check, or Skill Check
+    effect: For appeal rolls, instead of making the Appeal Roll, you gain 1 Appeal Point for each Dice you would have rolled.
+      For Accuracy Checks, act as if you had rolled a 10. For Skill Checks, multiply 3.5 by your Pokémon’s Skill Rank, and use
+      the resulting number as the result of your roll, rounded down. For all rolls, add or subtract any modifiers as normal.
     sourcePage: "83"
     prerequisites: Nuanced Performance, Master Charm, Command, Guile, Intimidate, or Intuition
     relations:

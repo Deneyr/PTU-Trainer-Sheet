@@ -62,13 +62,26 @@ test('Class roots, Class Feature counts and tags are counted', () => {
 });
 
 test('Orders given by a Feature count, including the one chosen with Commander', () => {
-  const commander = { name: 'Commander', choice: 'Ravager Orders' };
+  const orders = [{ featureId: 'ravager-orders', grantedBy: 'commander-commander', pick: 'order-feature' }];
   assert.equal(trainer({ features: ['ravager-orders'] }).check('commander-s-voice').ok, true);
-  assert.equal(trainer({ classes: [commander] }).check('commander-s-voice').ok, true);
-  assert.equal(trainer({ classes: [commander] }).check('complex-orders-commander').ok, true, 'Mastermind is Commander');
-  assert.equal(trainer({ classes: [commander] }).owns('strike-again'), true);
+  assert.equal(trainer({ classes: ['Commander'], features: orders }).check('commander-s-voice').ok, true);
+  assert.equal(trainer({ classes: ['Commander'], features: orders }).check('complex-orders-commander').ok, true, 'Mastermind is Commander');
+  assert.equal(trainer({ classes: ['Commander'], features: orders }).owns('strike-again'), true);
   assert.equal(trainer({ classes: ['Commander'] }).check('complex-orders-commander').ok, false, 'no Order is guessed before the choice');
   assert.deepEqual([...trainer({ features: ['ravager-orders'] }).check('complex-orders-commander').missing], ['Commander']);
+});
+
+test('Mentor Skills are chosen with the Class, and decide the Lessons', () => {
+  const skills = { Charm: 'Expert', Intuition: 'Novice' }, features = ['lessons-mentor'];
+  const unsure = trainer({ classes: ['Mentor'], skills, features });
+  assert.equal(state(unsure.check('move-tutor-mentor')), 'unknown');
+  assert.equal(unsure.owns('empowered-development-mentor'), false);
+  const mentor = trainer({ classes: [{ name: 'Mentor', choice: 'Charm', choice2: 'Intuition' }], skills, features });
+  assert.equal(mentor.check('move-tutor-mentor').ok, true);
+  assert.deepEqual([...mentor.check('lifelong-learning-mentor').missing], ['Move Tutor', 'Master in a Mentor Skill']);
+  assert.equal(mentor.owns('empowered-development-mentor'), true);
+  assert.equal(mentor.owns('changing-viewpoints-mentor'), true);
+  assert.equal(mentor.owns('corrective-learning-mentor'), false, 'Intimidate is not a Mentor Skill here');
 });
 
 test('Athlete accepts Athletic Initiative, printed "Athletic Prowess"', () => {

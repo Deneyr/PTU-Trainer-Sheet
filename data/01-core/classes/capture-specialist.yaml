@@ -4,7 +4,23 @@ id: capture-specialist
 name: Capture Specialist
 group: Introductory
 tags: [Class, +Speed]
-description: Capture techniques, field skills and Poké Ball use.
+roles: [Travel and Investigation, Trainer Combat]
+description: Gotta catch ‘em all! An expert at using Poké Balls and other capture tools to their maximum potential.
+introduction: >-
+  Unafraid to brave the dangers of the wilderness in their quest, Capture Specialists are unparalleled in skill when
+  using Poké Balls, nets, and other devices to capture Pokémon. Many Capture Specialists are on a quest to “Catch ‘Em
+  All”, while others are only interested in catching strong and rare Pokémon, and others still may have their own specific
+  criteria, such as only capturing Bug Pokémon.
+
+  Capture Specialists are motivated for multiple reasons; some may simply be trying to find the strongest Pokémon they can
+  for use in their own personal journey. Others may simply like the challenge. Some Capture Pokémon to trade and sell; this
+  kind of Capture Specialists tend to be cold-hearted poachers, who capture endangered Pokémon, or devastate entire wild
+  communities in their search for profit. Whatever their reasons, no one can deny Capture Specialists are good at what they
+  do.
+
+  Capture Specialists tend to be versatile and well-rounded characters; many of them focus on improving many different
+  skills such as Perception or Survival, to aid them in their quests into the wilderness. Many of them also learn to create
+  and modify their own Poké Balls, to cut down on the costs of their chosen career.
 skills: [Acrobatics, Athletics, Stealth, Survival, Perception, Guile]
 skillsLabel: Acrobatics, Athletics, Stealth, Survival, Perception, Guile
 featureTreeStatus: transcribed
@@ -20,15 +36,34 @@ features:
     name: Capture Specialist
     tags: [Class, +Speed]
     activation: Static
-    summary: Gain two Capture Techniques of your choice, meeting each technique’s prerequisites.
+    effect: You gain two Capture Techniques of your choice, found on the next page. You must meet any prerequisites of the
+      Technique.
+    picks:
+      - &techniques
+        id: technique
+        label: Capture Technique
+        count: 2
+        features:
+          - capture-skills-capture-specialist
+          - curve-ball-capture-specialist
+          - devitalizing-throw-capture-specialist
+          - fast-pitch-capture-specialist
+          - snare-capture-specialist
+          - tools-of-the-trade-capture-specialist
+          - catch-combo-capture-specialist
+          - false-strike-capture-specialist
+          - relentless-pursuit-capture-specialist
     sourcePage: "78"
 
   - id: advanced-capture-techniques-capture-specialist
     name: Advanced Capture Techniques
     tags: [+Speed, Ranked 4]
     activation: Static
-    summary: "At each Rank, gain two Capture Techniques. Eligible Skills: Acrobatics, Athletics, Stealth,
-      Survival, Guile, Perception."
+    effect: At each Rank, you gain two Capture Techniques of your choice, found on the next page. You must meet any
+      prerequisites of the Technique. You may qualify for Advanced Capture Techniques’ prerequisites with the Acrobatics,
+      Athletics, Stealth, Survival, Guile, or Perception Skills only.
+    picks:
+      - *techniques
     sourcePage: "78"
     prerequisites: "Rank 1: Capture Specialist; Rank 2: Capture Specialist, any 2 Skills at Adept Rank; Rank 3:
       Capture Specialist, any 2 Skills at Expert Rank; Rank 4: Capture Specialist, any 3 Skills at Expert
@@ -51,9 +86,16 @@ features:
     name: Captured Momentum
     tags: [+Speed]
     activation: At-Will – Free Action
-    summary: "After a successful capture, choose: +2 to your or your Pokémon’s next Accuracy Roll this combat;
-      subtract your highest eligible Skill Rank from your next Capture Roll this combat; or gain 1 Temporary
-      AP that expires after one full round."
+    trigger: You successfully Capture a Pokémon
+    effect: >-
+      Choose One Effect:
+
+      » You or your Pokémon gain a +2 bonus to their next Accuracy Roll during this combat.
+
+      » You subtract your highest Skill Rank out of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception from your
+      next Capture Roll during this combat.
+
+      » You gain 1 Temporary Action Point that disappears after one full round.
     sourcePage: "78"
     prerequisites: Advanced Capture Techniques Rank 2
     relations:
@@ -64,73 +106,83 @@ features:
     name: Gotta Catch ‘Em All
     tags: [+Speed]
     activation: Daily x3 – Swift Action
-    summary: When making a Capture Roll, switch the digits on the 1d100 result. A 1 does not become a Natural 100.
+    trigger: Your make a Capture Roll.
+    effect: You may switch the rolled digits on your 1d100 roll. For example, if you roll a 91, that can be switched to a
+      19. This does not turn a roll of 1 into a “Natural” roll of 100.
     sourcePage: "78"
     prerequisites: Advanced Capture Techniques Rank 3
     relations:
       requires:
         - {feature: advanced-capture-techniques-capture-specialist, rank: 3}
 
+# Capture Techniques
+grantedFeatures:
   - id: capture-skills-capture-specialist
     name: Capture Skills
     tags: []
     activation: Static
-    summary: Gain a Skill Edge you qualify for, applied to Acrobatics, Athletics, Stealth, Survival, Guile, or
-      Perception. May be taken twice.
-    sourcePage: "78"
-    prerequisites: None
+    effect: You gain a Skill Edge for which you qualify. It must be applied to Acrobatics, Athletics, Stealth, Survival,
+      Guile, or Perception. You may take Capture Skills up to two times.
+    maxTimes: 2
+    picks:
+      - id: skill-edge
+        label: Skill Edge
+        # Categoric Inclination applies to a category, never to one of these Skills.
+        edges: [basic-skills, adept-skills, expert-skills, master-skills, skill-stunt, skill-enhancement, virtuoso]
+        skills: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception]
+    sourcePage: "79"
 
   - id: curve-ball-capture-specialist
     name: Curve Ball
     tags: []
     activation: Static
-    summary: When a Poké Ball hits a target, you may deal damage as a Struggle Attack before the Ball’s functions
-      resolve.
-    sourcePage: "78"
-    prerequisites: None
+    effect: Whenever you hit a target with a Poké Ball, you may deal damage as if you had hit them with a Struggle Attack.
+      This damage triggers before any of the Poké Ball’s functions (such as making a Capture Check, releasing a Pokémon,
+      etc.).
+    sourcePage: "79"
 
   - id: devitalizing-throw-capture-specialist
     name: Devitalizing Throw
     tags: []
     activation: 1 AP – Free Action
-    summary: "When a Pokémon escapes from your thrown Poké Ball, choose: Slowed, -1 Combat Stage in a chosen Stat,
-      or -3 to its next Save Roll."
-    sourcePage: "78"
-    prerequisites: None
+    trigger: A Pokémon escapes from a Poké Ball you threw
+    effect: "Choose One Effect: The triggering target becomes Slowed; the triggering target loses one Combat Stage in a Stat
+      of your choice; or the triggering target suffers a -3 penalty to their next Save Roll."
+    sourcePage: "79"
 
   - id: fast-pitch-capture-specialist
     name: Fast Pitch
     tags: []
     activation: 1 AP – Standard Action, Priority (Advanced)
-    summary: Immediately throw a Poké Ball.
-    sourcePage: "78"
-    prerequisites: None
+    effect: You immediately throw a Poké Ball.
+    sourcePage: "79"
 
   - id: snare-capture-specialist
     name: Snare
     tags: []
     activation: Static
-    summary: Apply -10 to Capture Rolls against Pokémon drawn by Bait and distracted by it, or currently
-      restrained by specified capture tools.
-    sourcePage: "78"
-    prerequisites: None
+    effect: You subtract -10 from Capture Rolls made against Pokémon drawn into an encounter by Bait, that are currently
+      distracted by Bait, or are in a Hand Net, Lasso, Weighted Net, or Stuck because of a Glue Cannon.
+    sourcePage: "79"
 
   - id: tools-of-the-trade-capture-specialist
     name: Tools of the Trade
     tags: []
     activation: Static
-    summary: +2 to Accuracy Rolls with Poké Balls, Hand Nets, Lassos, Weighted Nets and Glue Cannons; +2 to
-      relevant Fishing Rod Athletics Checks; +4 to 1d20 attraction rolls for Bait/Fishing Lure.
-    sourcePage: "78"
-    prerequisites: None
+    effect: Add +2 to all Accuracy Rolls made with Poké Balls, Hand Nets, Lassos, Weighted Nets, and Glue Cannons. Add +2 to
+      Athletics Checks made when reeling in a Pokémon with a Fishing Rod, and add +4 to 1d20 rolls made to see if a Pokémon
+      is attracted by Bait or a Fishing Lure.
+    sourcePage: "79"
 
   - id: catch-combo-capture-specialist
     name: Catch Combo
     tags: []
     activation: Daily – Free Action
-    summary: When your Pokémon faints a Wild Pokémon, immediately throw a Poké Ball; it can be captured while
-      KO’d. Calculate Capture Rate as if it had 1 HP.
-    sourcePage: "78"
+    trigger: Your Pokémon’s attack faints a Wild Pokémon.
+    effect: You may immediately throw a Poké Ball against the triggering Wild Pokémon, and it may be Captured even though it
+      is knocked out. Calculate Capture Rate as if the target had 1 HP. If the Capture Attempt fails, the Pokémon is
+      knocked out as normal.
+    sourcePage: "79"
     prerequisites: 3 of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception Skills at Expert Rank
     relations:
       requires:
@@ -140,8 +192,9 @@ features:
     name: False Strike
     tags: []
     activation: Scene x2 – Free Action
-    summary: When you or your Pokémon faints a Wild Pokémon, it is instead reduced to 1 HP.
-    sourcePage: "78"
+    trigger: You or your Pokémon’s attack faints a Wild Pokémon.
+    effect: The Wild Pokémon is instead lowered to 1 Hit Point.
+    sourcePage: "79"
     prerequisites: 3 of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception at Expert Rank
     relations:
       requires:
@@ -151,9 +204,10 @@ features:
     name: Relentless Pursuit
     tags: []
     activation: 2 AP – Free Action, Interrupt
-    summary: When a foe attempts to flee, one of your Pokémon may Shift and make a Struggle Attack as an
-      Interrupt; on hit, the target is Tripped.
-    sourcePage: "78"
+    trigger: A foe attempts to run away
+    effect: Before the target moves from its starting location, one of your Pokémon on the field may immediately Shift and
+      use a Struggle Attack as an Interrupt. If this attack hits, the target is Tripped.
+    sourcePage: "79"
     prerequisites: 3 of Acrobatics, Athletics, Stealth, Survival, Guile, or Perception Skills at Expert Rank
     relations:
       requires:

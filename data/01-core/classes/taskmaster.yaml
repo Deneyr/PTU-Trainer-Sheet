@@ -4,7 +4,23 @@ id: taskmaster
 name: Taskmaster
 group: Battling Style
 tags: [Class]
-description: High-risk training and offensive pressure.
+roles: [Active Pokémon Support, Passive Pokémon Support]
+description: One of four Classes based on the four Training Features, Taskmaster embraces the cruel battling style of the
+  Brutal Training Feature. It is a high-risk, high-reward Class that gains an offensive edge at the expense of giving their
+  own Pokémon Injuries through a grueling training regime.
+introduction: >-
+  Taskmasters are known for their brutal and demanding style, pushing their Pokémon harder in training than most other
+  Trainers would dare. Many assume that Taskmasters rule their Pokémon through threats and abuse, but some Taskmasters have
+  a deeper understanding with their Pokémon, who accept and embrace their grueling training regimes. However, the sad truth
+  is others do indeed mistreat their Pokémon and rule through fear, instilling in them an overwhelming need to achieve
+  victory in order to avoid harsh consequences.
+
+  Regardless of their methods, it can’t be denied that the results are effective. Their brutal training produces brutal
+  Pokémon that can better fight through the pain of battle and use cruel techniques on their opponents with devastating
+  effect.
+
+  Many Taskmasters are Ace Trainers, but they can come from all walks of life; Rogues, Roughnecks, and Tough Experts are
+  especially apt to become Taskmasters.
 skills: [Intimidate]
 skillsLabel: Intimidate
 featureTreeStatus: transcribed
@@ -21,18 +37,35 @@ features:
     tags: [Class]
     activation: At-Will – Free Action
     trigger: You apply Brutal Training as a Training action
-    summary: "When you apply Brutal Training, you may give your Pokémon up to three Injuries. A Pokémon with at
-      least one Injury becomes Hardened, gaining benefits based on its Injury count: it avoids HP loss from
-      acting while Heavily Injured, gains combat bonuses at higher Injury thresholds, and eventually gains
-      increased damage resistance and protection from HP-loss effects."
+    effect: You may grant your Pokémon up to three injuries. If your Pokémon has at least one Injury, it becomes Hardened.
+    details:
+      - title: Mechanic – Hardened
+        text: >-
+          Hardened Pokemon receive the following benefits:
+
+          » They do not lose Hit Points from acting while Heavily Injured
+
+          » Injuries beyond the 5th do not lower their Maximum Hit Points
+
+          » If they have 1 or more injuries, they gain +1 to Critical Hit and Effect Range.
+
+          » If they have 3 or more injuries, they gain +1 Evasion and +5 to Initiative.
+
+          » If they have 5 or more injuries, they gain +5 Damage Reduction.
+
+          » If they have 7 or more injuries, they are immune to Loss of Hit Points (but not damage) from all effects.
+
+          » If they have 9 or more injuries, they resist all damage one step further.
     sourcePage: "105"
 
   - id: taskmaster-quick-healing
     name: Quick Healing
     tags: []
     activation: At-Will – Extended Action
-    summary: Your Hardened Pokémon may remove up to three Injuries and gains two Ticks of Hit Points for each
-      Injury removed.
+    effect: Your Hardened Pokémon may use Quick Healing to remove up to three injuries, and gains two Ticks of Hit Points for
+      each Injury removed this way.
+    note: The Injury Removal from this Feature counts as Natural Healing, and thus counts against the total number of
+      Injuries that can be removed in a day.
     sourcePage: "105"
     prerequisites: Taskmaster
     relations:
@@ -44,8 +77,8 @@ features:
     tags: []
     activation: 1 AP – Free Action
     trigger: Your Pokémon with 1 or more injuries takes Damage
-    summary: The Pokémon gains Damage Reduction equal to its Tick Value multiplied by its number of Injuries; once
-      per Scene per Pokémon.
+    effect: Your Pokémon gains X Damage Reduction against the triggering attack, where X is its Tick Value multiplied by the
+      number of Injuries it has. This may be triggered once per Scene per Pokémon.
     sourcePage: "105"
     prerequisites: Taskmaster, Adept Intimidate
     relations:
@@ -58,7 +91,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
-    summary: The target loses 2 Tutor Points and gains the Cruelty Ability.
+    effect: The target loses 2 Tutor Points, and gains the Cruelty Ability.
     sourcePage: "105"
     prerequisites: Taskmaster
     relations:
@@ -69,7 +102,15 @@ features:
     name: Press On!
     tags: []
     activation: Static
-    summary: Hardened Pokémon gain additional benefits at Expert and Master Intimidate ranks.
+    effect: >-
+      Your Hardened Pokemon gain the following benefits, based on your Intimidate Rank
+
+      » Expert: When your Pokemon Faints, you may pay 1 AP. If you do, your Pokemon Faints at -30% Hit Points instead.
+
+      » Master: While acting at 0 Hit Points or less, your Pokemon’s Critical Hit, Effect Range, Evasion, Initiative, Damage
+      Reduction, and Resistance Bonuses from being Hardened are doubled.
+    note: Pokémon cannot use the Moves Explosion, Endure, Pain Split, or Self-Destruct while they have 0 Hit Points or less.
+      Pokémon with the Soulless capability cannot benefit from Press On!
     sourcePage: "105"
     prerequisites: Taskmaster, Expert Intimidate
     relations:
@@ -82,9 +123,14 @@ features:
     tags: []
     activation: At-Will – Swift Action
     trigger: You use Press
-    summary: "When you use Press, apply one or more listed effects to the Pokémon hit: give it an Injury and
-      Temporary Hit Points, spend 1 AP to cure specified Volatile Status, or use a known [Order] as a Free
-      Action."
+    effect: >-
+      You may apply 1 or more of the following effects to the Pokémon hit by Press:
+
+      » Give the target 1 Injury and a Tick of Temporary Hit Points.
+
+      » Spend 1 AP and cure the target of Confusion, Infatuation, Rage, and Suppression.
+
+      » Use an [Order] you know with targets on the target as a Free Action.
     sourcePage: "105"
     prerequisites: Taskmaster, Press
     relations:
@@ -96,9 +142,10 @@ features:
     name: Desperate Strike
     tags: []
     activation: Scene x2 – Free Action
-    trigger: Your Pokémon triggers Cruelty, or scores a Critical Hit with a damaging attack
-    summary: Your Pokémon may apply Cruelty’s effects to the attack without expending Cruelty’s Frequency;
-      purchase effects as if the foe had additional Injuries equal to the user’s Injuries.
+    trigger: Your Pokémon triggers Cruelty, or scores a Critical Hit with damaging attack.
+    effect: Your Pokemon may apply the effects of Cruelty to the attack without expending Cruelty’s Frequency. Cruelty’s
+      effects may be purchased as if the foe had additional injuries equal to the number of injuries on the user. Desperate
+      Strike may be used once per Scene per Pokémon.
     sourcePage: "106"
     prerequisites: Savage Strike, Expert Intimidate
     relations:
@@ -111,8 +158,11 @@ features:
     tags: []
     activation: Scene – Free Action
     trigger: Your Pokémon is the target of a foe’s damaging melee attack
-    summary: The triggering melee attack automatically hits as a Critical Hit; before damage, your Pokémon may
-      make a 1-target damaging attack as an Interrupt, also automatically hitting as a Critical Hit.
+    effect: The triggering attack automatically hits as if it was a Critical Hit. Before damage resolves, your Pokémon may use
+      a 1-Target damaging attack on the foe making the triggering attack as an Interrupt, Frequency allowing, and also
+      automatically hits as a Critical Hit. Damage for both attacks then resolve at the same time.
+    note: This effect bypasses immunity to Critical Hits on your own Pokémon, but not on the target. Though both attacks hit
+      automatically and are Critical Hits, you may still roll to activate effects.
     sourcePage: "106"
     prerequisites: 5 Taskmaster Features, Master Intimidate
     relations:

@@ -4,7 +4,20 @@ id: enduring-soul
 name: Enduring Soul
 group: Battling Style
 tags: [Class]
-description: Durability and defensive support for Pokémon.
+roles: [Passive Pokémon Support]
+description: A defensive Class that seeks to outlast its opponents, the Enduring Soul can give even the most frail Pokémon
+  immense staying power. They may not aim to hit the hardest, but they will be sure to remain standing at the end of the
+  day.
+introduction: >-
+  Enduring Souls understand the value of sheer tenacity. Where others would throw in the towel, they keep going. Through
+  impressive stamina and focus, they will themselves to victory. It’s just this endurance and tenacity that can lead an
+  Enduring Soul’s Pokémon to persevere through Critical Hits and Status Afflictions that would cripple lesser Pokémon.
+
+  Enduring Soul is a good fit for any trainer that wants to push the endurance of their Pokémon in battle, and thus it’s a
+  path most taken by Ace Trainers, Tough Experts, or other classes that specialize in training Pokémon, but is also a good
+  fit with classes such as Athlete or Martial Artist that enhance the endurance of the Trainer; this way both Pokémon and
+  Trainer can become tougher together. Psychics specializing in Focus may find this class an attractive way to enhance
+  their Pokémon as well.
 skills: [Athletics, Focus]
 skillsLabel: Athletics, Focus
 featureTreeStatus: transcribed
@@ -20,8 +33,8 @@ features:
     name: Enduring Soul
     tags: [Class]
     activation: Static
-    summary: When your Pokémon level up, you may increase their HP stat without applying Base Relation, and you do
-      not need to correct other Stats to account for the increased HP.
+    effect: You may add to your Pokémon’s HP stat when they level up, ignoring Base Relation, and you do not need to
+      “correct” Stats due to this inflated HP.
     sourcePage: "99"
 
   - id: enduring-soul-staying-power
@@ -29,8 +42,8 @@ features:
     tags: []
     activation: Scene – Free Action
     trigger: Your Pokémon Takes a Breather
-    summary: Your Pokémon may Take a Breather while Confused or Enraged, without Tripping or shifting away; you
-      choose whether Combat Stages reset.
+    effect: Your Pokémon may “Take a Breather” even if it is Confused or Enraged, and it does not Trip or have to Shift away
+      from enemies as part of the action. You may choose whether or not your Pokémon resets their Combat Stages to default.
     sourcePage: "99"
     prerequisites: Enduring Soul
     relations:
@@ -42,8 +55,8 @@ features:
     tags: []
     activation: 2 AP – Free Action
     trigger: Your Pokémon is hit by a Critical Hit or gains a Status Affliction (or both)
-    summary: The Pokémon does not gain the triggering Status Affliction, and the triggering attack deals damage as
-      if it were not a Critical Hit. Once per target per Scene.
+    effect: Your Pokémon does not gain a Status Affliction, and the triggering attack does damage as if it was not a Critical
+      Hit. Resilience may only be used once per target per Scene.
     sourcePage: "99"
     prerequisites: Awareness, Expert Athletics or Focus
     relations:
@@ -55,8 +68,8 @@ features:
     name: Shrug Off
     tags: []
     activation: Static
-    summary: Once per day, each Pokémon may spend a Shift Action to remove 1 Injury; this may also be activated as
-      a Free Action when it Takes a Breather.
+    effect: Once per day, each of your Pokémon may spend a Shift Action to remove 1 Injury from themselves; this may also be
+      activated as a Free Action whenever your Pokémon Take a Breather.
     sourcePage: "99"
     prerequisites: Staying Power
     relations:
@@ -67,7 +80,7 @@ features:
     name: Awareness
     tags: []
     activation: Static
-    summary: Your Pokémon gain +2 to all Save Checks.
+    effect: Your Pokémon add +2 to all Save Checks.
     sourcePage: "99"
     prerequisites: Enduring Soul, 3 Pokémon with a Defensive Ability*
     relations:
@@ -79,8 +92,10 @@ features:
     name: Not Yet!
     tags: []
     activation: Scene – Free Action
-    trigger: Your Pokémon is Fainted, but is not at less than -100% Hit Points
-    summary: Before fainting, the Pokémon gains an Injury and may use a Move as an Interrupt, then immediately faints.
+    trigger: Your Pokémon is Fainted, but is not at less than -100% Hit Points.
+    effect: Before fainting, the targeted Pokémon gains an Injury, and may then use a Move as an Interrupt. When the Move is
+      resolved, the Pokémon then immediately faints. This consumes a Pokémon turn as normal. This cannot be used with the
+      Moves Explosion, Pain Split, or Self-Destruct.
     sourcePage: "99"
     prerequisites: Enduring Soul, Expert Athletics or Focus
     relations:
@@ -93,7 +108,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
-    summary: The target loses 2 Tutor Points and gains the Vigor Ability.
+    effect: The target loses 2 Tutor Points, and gains the Vigor Ability.
     sourcePage: "99"
     prerequisites: Shrug Off, Master Athletics or Focus
     relations:

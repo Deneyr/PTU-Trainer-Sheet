@@ -18,7 +18,8 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', moveList: 'object', sourcePage: 'string!', sourceSection: 'string',
+  trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', moveList: 'object', details: 'array',
+  picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   prerequisites: 'string!', relations: 'object'
 };
 const omit = (fields, ...names) => Object.fromEntries(Object.entries(fields).filter(([name]) => !names.includes(name)));
@@ -26,11 +27,11 @@ const FIELDS = {
   version: { id: 'string!', name: 'string!', packs: 'array!' },
   pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string!', classes: 'array!' },
   edge: {
-    ...omit(RULE_FIELDS, 'tags', 'sourceSection'),
+    ...omit(RULE_FIELDS, 'tags', 'sourceSection', 'picks', 'milestoneStats'),
     capabilityBonuses: 'object', capabilitySkillSubstitute: 'string', skillCheckBonuses: 'object'
   },
   generalFeature: { ...RULE_FIELDS, tags: 'array!' },
-  grantedFeature: { ...omit(RULE_FIELDS, 'category', 'relations'), tags: 'array!', activation: 'string!', prerequisites: 'string' },
+  grantedFeature: { ...omit(RULE_FIELDS, 'category'), tags: 'array!', prerequisites: 'string', maxTimes: 'number' },
   class: {
     id: 'string!', name: 'string!', group: 'string!', tags: 'array!', roles: 'array', description: 'string', introduction: 'string', skills: 'array!',
     skillsLabel: 'string!', typeLinkedSkills: 'object', prerequisites: 'string!', prerequisiteNotes: 'string', relations: 'object',
@@ -40,7 +41,7 @@ const FIELDS = {
   classFeature: {
     ...omit(RULE_FIELDS, 'category'), tags: 'array!', prerequisites: 'string',
     fieldStudy: 'string', fieldSelectionRule: 'string', typeAceType: 'string', sharedAcrossSpecializations: 'boolean',
-    typeLinkedSkills: 'object', choiceOptions: 'array', specialRules: 'string', dataNote: 'string'
+    typeLinkedSkills: 'object', choiceOptions: 'array', dataNote: 'string'
   }
 };
 
@@ -56,7 +57,7 @@ const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Dail
 // Extra fields of each condition kind. `!` marks a required field.
 const CONDITION_FIELDS = {
   feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
-  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, stat: { min: 'number!' }
+  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenSkill: { is: 'string', rank: 'string' }, stat: { min: 'number!' }
 };
 
 const typeOf = value => Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
@@ -165,7 +166,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   const oneOf = (allowed, label) => value => allowed.includes(value) ? null : `unknown ${label} "${value}"`;
   const linkTo = (known, label) => value => known.has(value) ? null : `unknown ${label} "${value}"`;
   const VALUES = {
-    feature: linkTo(featureIds, 'feature'), edge: linkTo(edgeIds, 'edge'), classFeatures: linkTo(classIds, 'class'),
+    feature: linkTo(featureIds, 'feature'), edge: linkTo(edgeIds, 'edge'), classFeatures: linkTo(classIds, 'class'), chosenSkill: linkTo(classIds, 'class'),
     skill: value => value === 'any' ? null : [].concat(value).map(oneOf(SKILLS, 'Skill')).find(Boolean) || null,
     typeLinkedSkill: oneOf(RANKS, 'rank'),
     level: value => Number.isInteger(value) ? null : 'level must be a whole number',
@@ -185,34 +186,61 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     for (const [field, type] of Object.entries(fields)) {
       if (type.endsWith('!') && condition[field] === undefined) report(where, `missing "${field}" in a "${kind}" condition`);
     }
-    if (kind === 'skill' && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
+    if (['skill', 'chosenSkill'].includes(kind) && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
   }
   function checkConditions(list, where) {
     if (!Array.isArray(list) || !list.length) { report(where, 'conditions must be a non-empty list'); return; }
     list.forEach(condition => checkCondition(condition, where));
   }
 
-  // A grant is {feature: id}, or {byChoice: {option: id}} when it depends on the choice made with the Class.
+  // A grant is {feature: id}, with `ifQualified: true` when its prerequisites must be met, or {byChoice: {option: id}}
+  // when it depends on the choice made with the Class.
   const grantedIds = ids(grantedFeatures), choices = new Map(classes.map(({ record }) => [record.id, (record.choice?.options || []).map(option => option.name)]));
   const grantable = linkTo(new Set([...featureIds, ...grantedIds]), 'feature');
   const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
   function checkGrants(list, where, options) {
     if (!Array.isArray(list) || !list.length) { report(where, 'grants must be a non-empty list'); return; }
     for (const grant of list) {
-      const [kind, ...extra] = Object.keys(grant || {});
-      if (extra.length || !['feature', 'byChoice'].includes(kind)) { report(where, `unknown grant ${JSON.stringify(grant)}`); continue; }
+      const { ifQualified, ...link } = grant || {}, [kind, ...extra] = Object.keys(link);
+      if (extra.length || ![undefined, true].includes(ifQualified) || !['feature', 'byChoice'].includes(kind)) { report(where, `unknown grant ${JSON.stringify(grant)}`); continue; }
       if (kind === 'byChoice' && !sameList(Object.keys(grant.byChoice), options)) report(where, 'byChoice must list every option of the Class choice');
       for (const id of kind === 'byChoice' ? Object.values(grant.byChoice) : [grant.feature]) { const problem = grantable(id); if (problem) report(where, problem); }
     }
   }
   for (const { record, file } of classes) {
     if (!record.choice) continue;
-    const where = `${file} › choice`, { label, options, ...unknown } = record.choice;
+    const where = `${file} › choice`, { label, options, count = 1, skillRank, ...unknown } = record.choice;
     if (typeof label !== 'string' || !Array.isArray(options) || options.length < 2 || Object.keys(unknown).length) report(where, 'needs a "label" and at least two "options"');
+    if (!Number.isInteger(count) || count < 1 || (skillRank && !RANKS.includes(skillRank))) report(where, 'has an invalid "count" or "skillRank"');
     for (const { name, ability, tags = [], ...other } of Array.isArray(options) ? options : []) {
       if (typeof name !== 'string' || (ability !== undefined && typeof ability !== 'string') || Object.keys(other).length) report(where, `invalid option ${JSON.stringify(name)}`);
       for (const tag of tags) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
     }
+  }
+  const categories = { edges: new Set(edges.map(({ record }) => record.category)), features: new Set(features.map(({ record }) => record.category)) };
+  function checkPick(pick, where) {
+    const { id, label, count = 1, per, waive, fallback = false, skills = [], edges: edgeOptions, features: featureOptions, ...unknown } = pick || {};
+    if (!ID.test(id) || typeof label !== 'string' || !Number.isInteger(count) || count < 1 || typeof fallback !== 'boolean' || Object.keys(unknown).length
+      || ![undefined, 'statMilestone'].includes(per) || ![undefined, 'all', 'skills'].includes(waive)) report(where, `invalid pick ${JSON.stringify(id)}`);
+    for (const skill of skills) { const problem = VALUES.skill(skill); if (problem) report(where, problem); }
+    const options = edgeOptions || featureOptions, type = edgeOptions ? 'edges' : 'features';
+    if (!Array.isArray(options) || !options.length || Boolean(edgeOptions) === Boolean(featureOptions)) { report(where, `pick "${id}" needs either "edges" or "features"`); return; }
+    for (const option of options) {
+      if (option?.category) { if (option.category !== 'any' && !categories[type].has(option.category)) report(where, `unknown category "${option.category}"`); continue; }
+      const { feature = option, requires, ...extra } = typeof option === 'object' ? option : {};
+      const problem = Object.keys(extra).length ? `invalid option ${JSON.stringify(option)}` : type === 'edges' ? VALUES.edge(option) : grantable(feature);
+      if (problem) report(where, problem);
+      if (requires) checkConditions(requires, where);
+    }
+  }
+  for (const { record, file } of everything) {
+    const where = `${file} › ${record.id}`, text = value => value === undefined || typeof value === 'string';
+    for (const pick of record.picks || []) checkPick(pick, where);
+    for (const { title, text: body, items = [], ...unknown } of record.details || []) {
+      if (typeof title !== 'string' || !text(body) || Object.keys(unknown).length || items.some(item => typeof item?.name !== 'string' || typeof item.text !== 'string')) report(where, `invalid details ${JSON.stringify(title)}`);
+    }
+    const stats = record.milestoneStats;
+    if (stats && (!Number.isInteger(stats.amount) || !Array.isArray(stats.options) || stats.options.some(stat => !TAG.test(`+${stat}`)))) report(where, 'invalid milestoneStats');
   }
   for (const { record, file } of everything) {
     if (!record.moveList) continue;
@@ -229,9 +257,9 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   for (const { record, file } of everything) {
     const where = `${file} › ${record.id}`, own = record.relations || {};
     delete record.relations;
-    // A granted Feature is gained without meeting its printed prerequisites.
-    const expected = !grantedIds.has(record.id) && !/^none$/i.test(record.prerequisites || 'None');
-    if (expected !== Boolean(own.requires || own.requiresByRank)) report(where, expected ? 'prerequisites text has no matching relations' : 'relations need a prerequisites text');
+    const expected = !/^none$/i.test(record.prerequisites || 'None'), structured = Boolean(own.requires || own.requiresByRank);
+    // The printed prerequisites of a granted Feature may only restate how it is gained.
+    if (expected !== structured && !(expected && grantedIds.has(record.id))) report(where, expected ? 'prerequisites text has no matching relations' : 'relations need a prerequisites text');
     if (own.requires && own.requiresByRank) report(where, 'use either requires or requiresByRank');
     for (const [name, value] of Object.entries(own)) {
       if (!relations[name]) { report(where, `unknown relation "${name}"`); continue; }

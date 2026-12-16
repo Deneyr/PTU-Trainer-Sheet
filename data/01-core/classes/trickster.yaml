@@ -4,11 +4,24 @@ id: trickster
 name: Trickster
 group: Battling Style
 tags: [Class]
-description: Status moves, battlefield hazards and tactical disruption.
+roles: [Active Pokémon Support, Passive Pokémon Support]
+description: Tricksters are specialists in commanding their Pokémon to use Status-Class Moves, whether they are inflicting
+  their foes with Poison and Burn, flooding the battlefield with Hazards, or weakening their opponents with Combat Stage
+  reducing Moves.
+introduction: >-
+  Tricksters scorn the direct approach to battle, preferring clever use of Status Afflictions and Hazards over pummeling
+  their opponents with overwhelming force. While many Tricksters prefer to turn fights into battles of attrition, slowly
+  wearing down their foes with Burn, Poison, and similar effects, others use their expertise with Status-Class Moves as
+  part of a versatile arsenal, setting up their opponents for well-timed and devastating attacks.
+
+  One needs not do it all when building a Trickster character – in fact, it’s usually to your advantage to focus and
+  cherry-pick your Features as this Class covers a wider range of Status-Class Moves than most Trainers will regularly use.
+  Combined with an Enduring Soul, a Trickster may rely on Hazards and damage over time to outlast their foes. Combined with
+  a Rogue, Pokémon and Trainer can team up to give their enemies a double-whammy of disorientation and confusion.
 skills: [Guile]
 skillsLabel: Guile
 featureTreeStatus: transcribed
-classDirectoryPages: "68"
+classDirectoryPages: "69"
 classFeaturePage: "108"
 prerequisites: Novice Guile
 relations:
@@ -20,16 +33,25 @@ features:
     tags: [Class]
     activation: 1 AP – Free Action
     trigger: Your Pokémon hits a foe with a Status-Class Move or a foe triggers your Pokémon’s Hazard
-    summary: When your Pokémon hits a foe with a Status-Class Move or a foe triggers its Hazard, it may perform a
-      Dirty Trick or Manipulate Maneuver against that foe after the Move resolves. The Maneuver is a Free
-      Action and automatically hits, but the target must be in range; use your Guile for Manipulate Rolls.
+    effect: After the Move is resolved, your Pokémon may perform a Dirty Trick or Manipulate Maneuver on that foe as a Free
+      Action. The Maneuver automatically hits, but the target must be in range for the chosen Maneuver. Use your own Guile to
+      resolve Manipulate Rolls.
     sourcePage: "108"
 
   - id: trickster-bag-of-tricks
     name: Bag of Tricks
     tags: [Ranked 2]
     activation: Static
-    summary: Gain two Trickster Techniques of your choice; the techniques are listed on Core p. 109.
+    effect: You gain two Trickster Techniques of your choice, found on the next page.
+    picks:
+      - id: technique
+        label: Trickster Technique
+        count: 2
+        features:
+          - trickster-mind-games
+          - trickster-escape-artist
+          - trickster-shell-game
+          - trickster-impromptu-trick
     sourcePage: "108"
     prerequisites: "Rank 1: Trickster; Rank 2: Trickster"
     relations:
@@ -43,8 +65,17 @@ features:
     name: Flourish
     tags: []
     activation: Static
-    summary: Your Pokémon’s Status-Class Moves affecting foes ignore non-Stat Evasion and may Critical Hit on a
-      20; choose one of the listed additional effects on such a Critical Hit.
+    effect: >-
+      Your Pokémon’s Status-Class Moves that affect foes ignore non-Stat Evasion. They may Critically Hit like damaging Moves
+      on a roll of 20. Upon such a Critical Hit, choose one effect from the list below. This Critical Hit rate may be modified
+      as normal.
+
+      » If the Move inflicts a Status Affliction with a Save Check, all affected targets get a -4 penalty to their first Save
+      Check.
+
+      » If the Move lowers Combat Stages, then pick a Stat that the Move lowers and lower it by 1 additional Combat Stage.
+
+      » Your Pokémon gains a Tick of Temporary Hit Points.
     sourcePage: "108"
     prerequisites: Trickster
     relations:
@@ -55,9 +86,18 @@ features:
     name: Stacked Deck
     tags: []
     activation: 1 AP – Free Action
-    trigger: Your Pokémon hits a foe suffering from a Status Affliction or another listed condition
-    summary: Choose a Status Affliction or listed condition affecting the target; it suffers the corresponding
-      additional effect. Once per Scene per foe.
+    trigger: Your Pokémon hits a foe suffering from a Status Affliction or one of the other conditions in the table below
+    effect: Choose a Status Affliction or condition the triggering target is suffering from; the target suffers an additional
+      effect according to the table below. Stacked Deck may only affect a foe once per Scene.
+    details:
+      - title: Condition – Effect
+        items:
+          - name: Bad Dreams, Cursed, Seeded, Burn, Poison
+            text: Whenever the target loses Hit Points from the chosen condition, they lose an additional 5 Hit Points.
+          - name: Paralysis, Frozen, Vortex, Sleep
+            text: The next time the target passes their Save Check for the chosen condition, they become Tripped and Slowed.
+          - name: Confuse, Enrage, Suppression, Infatuation
+            text: The target suffers a -2 penalty to their Accuracy and Evasion while suffering from the chosen condition.
     sourcePage: "108"
     prerequisites: Trickster, Adept Guile
     relations:
@@ -69,9 +109,12 @@ features:
     name: Encore Performance
     tags: []
     activation: Daily x3 – Free Action
-    trigger: Your Pokémon uses a Status-Class Move that does not target foes
-    summary: When your Pokémon uses a Status-Class Move that does not target foes, choose one of the listed
-      additional effects.
+    trigger: Your Pokémon uses a Status-Class Move that does not target foes.
+    effect: "Choose One Effect: Your Pokémon gains +1 Combat Stage in any Stat in which they haven’t gained a Combat Stage
+      this turn; or gains a second Standard Action this round that must be used to make an At-Will action that does not
+      trigger Encore Peformance; or, if they are placing Hazards, they may place an additional two units; or, if they are
+      activating a Weather Effect, it lasts an additional two turns; or, if they are activating a Blessing, it gains an
+      additional use."
     sourcePage: "108"
     prerequisites: 3 Trickster Features, Expert Guile
     relations:
@@ -83,11 +126,54 @@ features:
     name: Sleight
     tags: []
     activation: Scene x2 – Free Action
-    summary: Your Pokémon may activate Sleight as an Interrupt to immediately take its turn and use a Status-Class
-      Move as a Standard Action.
+    effect: Your Pokémon may activate Sleight as an Interrupt to immediately take their turn and use a Status-Class Move as a
+      Standard Action. If this Move targets a foe, it ignores Substitute and Defensive Abilities, and Blessings may not be
+      activated against the Move.
     sourcePage: "108"
     prerequisites: 4 Trickster Features, Master Guile
     relations:
       requires:
         - {classFeatures: trickster, count: 4}
         - {skill: Guile, rank: Master}
+
+# Trickster Techniques
+grantedFeatures:
+  - id: trickster-mind-games
+    name: Mind Games
+    tags: []
+    activation: Scene x2 – Free Action
+    trigger: Your Pokémon hits a foe with a Move with the Social keyword
+    effect: The foe becomes Vulnerable for one full round. If the foe is afflicted with Rage, Suppression, Infatuation, or
+      Confusion you may change one of the listed Volatile Status to another listed Volatile Status. Mind Games may only be
+      activated once per Scene per foe. When inflicting Infatuation this way, the object of Infatuation is your Pokémon,
+      regardless of gender.
+    sourcePage: "109"
+
+  - id: trickster-escape-artist
+    name: Escape Artist
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: Your Pokémon targets an adjacent foe with a Status-Class Move
+    effect: The triggering Move cannot provoke an Attack of Opportunity, and your Pokémon may immediately perform a Disengage
+      Maneuver as a Free Action. Escape Artist may only be activated once per Scene per Pokémon.
+    sourcePage: "109"
+
+  - id: trickster-shell-game
+    name: Shell Game
+    tags: []
+    activation: Scene x2 – Special
+    target: Allied Hazards
+    effect: Your Pokémon may activate Shell Game when placing Hazards as as Free Action or otherwise as a Standard Action.
+      Choose one type of Hazard and move all allied instances of that Hazard up to X meters, where X is equal to half your
+      Guile Rank; they do not have to remain contiguous. You may use Shell Game to place Hazards of different types on the
+      same square or create layers of Toxic Spikes.
+    sourcePage: "109"
+
+  - id: trickster-impromptu-trick
+    name: Impromptu Trick
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: A foe triggers an Attack of Opportunity from your Pokémon
+    effect: Your Pokémon may use a Move with the Hazard Keyword or an At-Will or EOT Frequency Status-Class Move targeting that
+      foe instead of a Struggle Attack.
+    sourcePage: "109"

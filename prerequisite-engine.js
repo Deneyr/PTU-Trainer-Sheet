@@ -66,6 +66,12 @@
       const owned=context.taggedFeatureCount(taggedFeatures);
       return owned>=count?met():unmet(`${count} [${taggedFeatures}] ${count>1?'Features':'Feature'} (${owned}/${count})`);
     },
+    // A Skill chosen with a Class, such as a Mentor Skill. Until every choice is made, nothing is confirmed.
+    chosenSkill:({chosenSkill:classId,is,rank},context)=>{
+      const {names,label,count}=context.chosenSkills(classId),text=is?`${is} as a ${label}`:`${rank} in a ${label}`;
+      if(names.some(name=>(!is||name===is)&&(!rank||context.skillRank(name)>=RANKS.indexOf(rank)+1)))return met();
+      return names.length<count?review(text):unmet(text);
+    },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
     manual:({manual})=>review(manual)
   };

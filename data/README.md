@@ -33,7 +33,10 @@ trunk.yaml                  Official rules versions, oldest first
 - **`moveList`** gives the Moves a Feature teaches, by Rank. Write `{move: Counter, choice: Limber}` for a Move that needs a given Class choice.
 - **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page.
 - **`choice`** (Class) is the option picked with the Class, such as a Martial Artist Ability. The `tags` of the option apply to every Feature of the Class.
-- **`grantedFeatures`** (Class) holds the Features that only another Feature of that Class gives. Their printed prerequisites stay as text, because they are gained automatically.
+  Add `count` when the book asks for several, and `skillRank` when the options are Skills that need a minimum Rank.
+- **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
+- **`picks`** lists what a Feature lets the player choose: see below.
+- **`details`** holds long rules printed apart from the effect, as a list of `title`, `text` and `items`. `specialRules` is the text printed after “Special:”.
 - **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.
 - **Don't repeat what the build adds**: the source book, the Class name, and the prerequisites of the Class Feature that shares its Class's name.
 - **Errata** already applied to this base are explained in `prerequisiteNotes` (Class) or `dataNote` (Class Feature), with what the book prints.
@@ -45,7 +48,7 @@ The `relations` block holds an element's links to other elements. The build publ
 
 - `requires` is a list of conditions that must all be met.
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
-- `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`.
+- `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`. Add `ifQualified: true` when the element is only gained once its own prerequisites are met.
 
 ```yaml
 relations:
@@ -65,10 +68,31 @@ relations:
 | `level: 20` | Trainer Level |
 | `classFeatures: class-id`, `count: 4` | Owns that many Features of the Class |
 | `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant |
+| `chosenSkill: mentor` | One of the Skills chosen with the Class. Add `is: Charm` for a given Skill, or `rank: Expert` for a minimum Rank |
 | `stat: Speed`, `min: 20` | Has the Stat total |
 | `chosenType: Bug`, `typeLinkedSkill: Adept` | Type Ace specialization |
 | `any: [...]`, `all: [...]` | Groups conditions |
-| `manual: text` | The sheet can't check it. It is shown for manual review |
+| `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
+
+## Picks
+
+A Feature such as Elite Trainer or Dilettante lets the player choose another Feature or an Edge, which uses no slot.
+
+```yaml
+picks:
+  - id: edge                  # permanent, like any id
+    label: Edge
+    count: 2                  # for each Rank; 1 by default
+    waive: skills             # ignores Skill prerequisites, or "all" of them
+    edges:                    # or features:
+      - acrobat
+      - {category: Skill}     # every Edge of a category, or "any"
+```
+
+- An option can replace the normal prerequisites: `{feature: coaching-athlete, requires: [{edge: swimmer}]}`.
+- `skills` limits the Skills a picked Skill Edge can apply to.
+- `per: statMilestone` counts the Level milestones spent on Stat points (Dabbler).
+- `fallback: true` opens every Feature the Trainer qualifies for, once all the options are owned (Elite Trainer).
 
 The accepted fields are listed in `FIELDS` in [`scripts/build-catalog.js`](../scripts/build-catalog.js).
 

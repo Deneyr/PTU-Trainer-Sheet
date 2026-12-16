@@ -4,7 +4,23 @@ id: rider
 name: Rider
 group: Battling Style
 tags: [Class, +Speed]
-description: Mounted combat and Trainer–Pokémon coordination.
+roles: [Passive Pokémon Support, Active Pokémon Support, Trainer Combat]
+description: One of four Classes based on the four Training Features, Rider makes the most of Agility Training by applying
+  it to the art of mounted combat. From the back of their Pokémon, they can bark Orders or swat away would-be attackers
+  that get too close. Trainer and Pokémon work in concert to create a devastating combination.
+introduction: >-
+  In the world of Pokémon, it’s pretty commonplace for Trainers to use their Pokémon to get from place to place. Anyone
+  can, with a little practice and maybe a saddle, learn to ride their Rapidash to expedite those trips into town or surf on
+  their Lapras to get to faraway islands. Riders elevate this practice into a finely tuned combat art, guiding their
+  Pokémon with skill and finesse to outmaneuver their opponents and strike with blinding speed.
+
+  Becoming a Rider requires not only coordination and physical training; a good Rider has a strong grasp of leadership
+  skills and commands their Pokémon with great spirit. Under the guidance of a skilled Rider, a Pokémon delivers
+  devastating charges that can bring down several foes at once or zips across the battlefield while leaving a swath of
+  destruction in their wake.
+
+  Direct combat Classes like Martial Artist or Ninja are common complements to a Rider because it’s hard to avoid being in
+  the midst of battle when you’re riding on your Pokémon!
 skills: [Acrobatics, Athletics]
 skillsLabel: Acrobatics, Athletics
 featureTreeStatus: transcribed
@@ -21,7 +37,7 @@ features:
     name: Rider
     tags: [Class, +Speed]
     activation: Static
-    summary: While mounted on a Pokémon affected by Agility Training, the bonuses granted by Agility Training are
+    effect: While you are Mounted on a Pokemon under the effects of Agility Training, the bonuses from Agility Training are
       doubled.
     sourcePage: "103"
 
@@ -30,7 +46,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
-    summary: The target loses 2 Tutor Points and gains the Run Up Ability.
+    effect: The target loses 2 Tutor Points and gains the Run Up Ability.
     sourcePage: "103"
     prerequisites: Rider
     relations:
@@ -42,7 +58,7 @@ features:
     tags: [+Speed]
     activation: Scene x2 – Free Action
     trigger: You and your Mount both take Damage from a Burst, Blast, Cone, or Line
-    summary: You and your Mount each Resist the triggering attack one step further.
+    effect: Both you and your Mount Resist the attack one step further.
     sourcePage: "103"
     prerequisites: Ride as One
     relations:
@@ -54,8 +70,8 @@ features:
     tags: [Orders, +Speed]
     activation: At-Will – Standard Action
     target: Your Pokémon with Run Up
-    summary: This round, while used as a Mount, the target may use Dash, Burst, Blast, Cone, or Line range Moves
-      with a range of Pass instead of their usual range.
+    effect: This round, if being used as a Mount, the target may use Dash, Burst, Blast, Cone, or Line range Moves with a
+      range of Pass instead of their usual range.
     sourcePage: "103"
     prerequisites: Ramming Speed, Adept Acrobatics or Athletics
     relations:
@@ -68,7 +84,7 @@ features:
     tags: [+Speed]
     activation: 1 AP – Free Action
     trigger: An adjacent foe hits your Mount with an attack
-    summary: You may make a Struggle Attack against the adjacent foe that hit your Mount.
+    effect: You may make a Struggle Attack against the triggering foe.
     sourcePage: "103"
     prerequisites: Ride as One, Expert Acrobatics or Athletics
     relations:
@@ -80,8 +96,10 @@ features:
     name: Ride as One
     tags: [+Speed]
     activation: Static
-    summary: While Mounted, you and your Mount each use the higher of your Speed Evasion; if tied, each gains +1
-      Speed Evasion. Either may take the turn when one receives Initiative.
+    effect: While you are Mounted, you and your Mount each use the highest of each other’s Speed Evasion. If both you and your
+      Mount have the same Speed Evasion, you instead each receive a +1 bonus to Speed Evasion. Whenever one of you receives
+      Initiative, either of you may take your turn. When the next person would receive initiative, the person that did not
+      take their turn then takes it.
     sourcePage: "103"
     prerequisites: Rider
     relations:
@@ -93,8 +111,8 @@ features:
     tags: [+Speed]
     activation: Scene x2 – Free Action
     trigger: Your Mount with Run Up makes a Damage Roll for a Dash or Pass Move
-    summary: Your Mount with Run Up adds its Speed Stat to the Damage Roll; the target gains Damage Reduction
-      equal to its own Speed Stat.
+    effect: Your Pokémon adds their Speed Stat in addition to their normal attacking Stat to their Damage Roll. The target
+      gains Damage Reduction against this attack equal to their own Speed Stat.
     sourcePage: "103"
     prerequisites: Conqueror’s March, Expert Acrobatics or Athletics
     relations:

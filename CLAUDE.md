@@ -33,14 +33,14 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 550 features, 16 `grantedFeatures` (only gained through another Feature), `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 537 features, 33 `grantedFeatures` (only gained through another Feature), `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
 | `skill-creation-engine.js` | `PTUSkillCreationEngine`: level 1 Background allocation |
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement and Throwing Range. Edges declare `capabilityBonuses` / `capabilitySkillSubstitute` in the catalogue |
-| `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, and Features given by other Features |
+| `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features given by other Features, and picks |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
@@ -60,16 +60,17 @@ Values that must not be confused:
 
 - **Skills:** `state.skills` is the *base* (Background) rank. `rank(name)` returns the *effective* rank, 1–6, including Edges. Use `rank()` for rules. `effectRanks()` is the same except that a Virtuoso Skill counts as 8: use it only for effects that scale with a Rank, never for dice or prerequisites.
 - **Stats:** `state.stats` is the *manual allocation*, including the 10/5 baseline. `effectiveStats()` adds Feature and equipment bonuses. The budget and caps use only the allocation; HP, Evasion and the radar use effective values.
-- **Acquisitions** are records such as `{name, featureId, classId, className, level, rank, statChoice, statChoice2}`. `rank` defaults to 1, and each Rank has its own Stat choice. A Class entry keeps its option (Ability, Oath, Order Feature…) in `choice`. Match on `featureId`; name matching exists only for legacy saves.
+- **Acquisitions** are records such as `{name, featureId, classId, className, level, rank, statChoice, statChoice2}`. `rank` defaults to 1, and each Rank has its own Stat choice. A Class entry keeps its options (Ability, Oath, Mentor Skills…) in `choice`, `choice2`. Match on `featureId`; name matching exists only for legacy saves.
 - **Class roots:** taking a Class implicitly grants its root Feature, which is *not* stored in `state.features`. `acquiredFeatureIds`, `classFeatureCount`, `statFeatureBonuses`, `renderProfile` and `renderValidation` each account for this.
-- **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features.
+- **Granted Features** are derived, never stored: `ownedFeatureIds()` is the acquired ones plus `grantedFeatureIds()`. They meet prerequisites but use no slot and don't count as Class Features (agreed with the user for Martial Achievements).
+- **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition.
 - **Type Ace** is the exception: one `state.classes` entry, Types in `state.classSpecializations`, and a root Feature acquired explicitly per Type via `specializationId`. Selecting a Type tab is only navigation.
 
 ### Prerequisites
 
-Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features an element gives; `[Orders]` counts include them. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`.
+Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features an element gives; `[Orders]` counts include them. Every `manual` condition must be quoted in `PENDING.md`. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`.
 
-`prereqStatus(item)` evaluates them, and Class trees are drawn from the same links (`prerequisiteLinks`). Results have three states: `ok`, `invalid` (confirmed unmet) and `unknown` (needs manual review). Never turn `unknown` into pass or fail: what the sheet doesn't track (Pokémon, choices such as Mentor Skills) is `unknown`.
+`prereqStatus(item)` evaluates them, and Class trees are drawn from the same links (`prerequisiteLinks`). Results have three states: `ok`, `invalid` (confirmed unmet) and `unknown` (needs manual review). Never turn `unknown` into pass or fail: what the sheet doesn't track (Pokémon, Researcher fields) is `unknown`.
 
 Validation is advisory: the sheet reports over- or under-spending rather than blocking most edits.
 
@@ -97,7 +98,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: Commander, Athlete and Martial Artist are in full text (`effect`); the others still have a `summary`. Proofread and complete the Classes and the remaining `grants` relations (the Orders are done), then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: the six Introductory Classes, the seven Battling Style Classes, Athlete and Martial Artist are in full text (`effect`); the others still have a `summary`. Proofread and complete the Classes and the remaining `grants` relations (the Orders are done), then add Abilities, Moves (one file per Type), items and Poké Edges. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 
@@ -163,14 +164,15 @@ Check against the book's example, level 1 with Adept Athletics and Novice Acroba
 
 Verified against the code. None is deliberate: all are to be fixed, following the books strictly. Ask only when a book is ambiguous.
 
+Rules that wait for an unfinished part of the sheet (Abilities, Moves, Pokémon, combat) are in `PENDING.md`, sorted by what unblocks them. Add to it whenever you transcribe a rule the sheet can't apply yet, and go through the matching section when that part is finished.
+
 - The free Training Feature is flagged when its prerequisites are unmet, and extra Training Features are reported as over the limit instead of using regular slots.
 - Several Type Ace Types count as a single Class slot. Other Branch Classes can't hold per-specialization copies of their Features.
 - Type Refresh and Move Sync are treated as shared across Types, although the book tags them `[Branch]` (p. 119).
 - Skill Stunt, Skill Enhancement, Virtuoso and Tutoring are repeatable in the book but blocked after the first.
 - Virtuoso only affects Capabilities. Features that change Capabilities (e.g. Maelstrom, +2 Swim) aren't passed to the capability engine.
 - Not enforced: milestone Stat points restricted to Attack / Special Attack, and the level 2 / 6 / 12 bonus Edge restrictions.
-- Edges or Features granted by other Features (e.g. Researcher, Breadth of Knowledge) don't raise the slot totals. Researcher Fields of Study aren't tracked.
-- The Athlete's Trained Stats aren't tracked, as Combat Stages aren't modelled. Moves learned from Features aren't recorded until Moves are in the database.
+- Classes still in summary form don't declare what their Features give yet (e.g. Researcher, Breadth of Knowledge): add `picks` or `grants` when transcribing them. Researcher Fields of Study aren't tracked.
 - Smith and Type Sync are missing from the catalogue.
 - After level 1, the per-Stat cap (5 + points gained since) is the app's own rule, not the book's.
-- Bound and Drained AP, Weight Class and equipment effects other than Stat bonuses aren't modelled.
+- Weight Class and equipment effects other than Stat bonuses aren't modelled.

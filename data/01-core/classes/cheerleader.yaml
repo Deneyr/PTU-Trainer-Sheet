@@ -4,7 +4,23 @@ id: cheerleader
 name: Cheerleader
 group: Battling Style
 tags: [Class]
-description: Motivational Orders and ally support.
+roles: [Active Pokémon Support, Passive Pokémon Support]
+description: One of four Classes based on the four Training Features, Cheerleader expands on the battling style of the
+  Inspired Training Feature. They’re able to motivate their allies with Orders and are great for a Trainer with Pokémon
+  that can defend and support allies.
+introduction: >-
+  For some Trainers, the path to victory isn’t paved with complicated strategy or incredibly harsh training. Instead,
+  they believe in their Pokémon and try to motivate them to battle to their best, even in the face of overwhelming odds.
+  True to their name, Cheerleaders cheer on their Pokémon and drive them to greater heights of battle with their
+  optimistic attitudes.
+
+  Cheerleaders bring shine and happiness to traveling groups of Trainers, their words of motivation keeping their allies
+  going even after devastating attacks. This doesn’t mean they’re all about blind optimism with no substance, however.
+  Cheerleaders need leadership skills, and under their guidance, allies can find their second wind or push themselves to
+  act quicker in battle.
+
+  Teamed up with cheery and motivating Pokémon, a Cheerleader can keep a traveling party in high spirits and fighting at
+  their best all the time.
 skills: [Charm]
 skillsLabel: Charm
 featureTreeStatus: transcribed
@@ -21,9 +37,24 @@ features:
     tags: [Class]
     activation: X AP – Free Action
     trigger: You use Orders
-    summary: "When you use Orders, choose Cheered, Excited, or Motivated; allies affected by that Order gain the
-      chosen condition. The AP cost depends on the number of allies affected: 0 AP for one ally, 1 AP for two
-      or more."
+    effect: Choose Cheered, Excited, or Motivated. All allies affected by the triggering effect gain the chosen condition.
+      This Feature costs 0 AP if the triggering effect affects only one ally, and costs 1 AP if it affects two or more.
+    details:
+      - title: Mechanic
+        text: Cheerleader’s Features can deliver several beneficial conditions on their allies – Cheered, Excited, or
+          Motivated. Targets can have more than once “instance” of the same condition, but for Cheered and Excited only one
+          instance may be activated per trigger (that is to say, you can’t add +10 Damage Reduction against one attack using
+          Excited, and you can’t use Cheered to roll four times for the same Save Check!)
+        items:
+          - name: Cheered
+            text: Pokémon or Trainers may give up the Cheered condition when making a Save Check to roll twice, and take the
+              best result.
+          - name: Excited
+            text: Pokémon or Trainers may give up the Excited condition when hit by a Damaging Attack to gain +5 Damage
+              Reduction against that attack.
+          - name: Motivated
+            text: Pokémon or Trainers may give up the Motivated condition as a Free Action to increase a Combat Stage that is
+              below its Default Value (usually 0 CS) by +1 CS.
     sourcePage: "93"
 
   - id: cheerleader-cheer-brigade
@@ -31,7 +62,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
-    summary: The target Pokémon loses 2 Tutor Points and gains the Friend Guard Ability.
+    effect: Your Pokémon loses 2 Tutor Points and gains the Friend Guard Ability.
     sourcePage: "93"
     prerequisites: Cheerleader
     relations:
@@ -43,7 +74,7 @@ features:
     tags: [Orders]
     activation: At-Will – Standard Action
     target: Up to two Allied Trainers
-    summary: Each target gains 1 Temporary Action Point; these Action Points disappear after one full Round.
+    effect: Each target gains 1 Temporary Action Point. These Action Points disappear after one full Round.
     sourcePage: "93"
     prerequisites: Cheerleader
     relations:
@@ -54,8 +85,8 @@ features:
     name: Gleeful Interference
     tags: []
     activation: 1 AP – Free Action
-    trigger: Your Pokémon with Friend Guard hits a foe with a damaging attack
-    summary: The triggering foe takes a -2 penalty to Accuracy for one full Round.
+    trigger: Your Pokémon with the Friend Guard Ability hits a foe with a damaging attack
+    effect: The triggering foe gains a -2 penalty to Accuracy for one full Round.
     sourcePage: "93"
     prerequisites: Cheer Brigade, Adept Charm
     relations:
@@ -67,8 +98,10 @@ features:
     name: Inspirational Support
     tags: []
     activation: Static
-    summary: You may trigger Cheerleader as a Free Action when your Pokémon with Friend Guard activates an Ability
-      or Status Move that affects only allies.
+    effect: You may trigger Cheerleader as a Free Action when your Pokémon with Friend Guard activate an Ability or Status
+      Move that affects only allies.
+    note: When considering effects that could trigger Cheerleader this way, aside from the obvious Moves like Helping Hand
+      and Abilities like Plus and Minus, think about Blessings, Coats, etc too!
     sourcePage: "93"
     prerequisites: Cheer Brigade, Adept Charm
     relations:
@@ -80,7 +113,15 @@ features:
     name: Go, Fight, Win!
     tags: [Orders]
     activation: At-Will – Standard Action + Swift Action
-    summary: Choose and perform one of three cheers; each Cheer may be performed only once per Scene.
+    effect: >-
+      Choose and perform one of the cheers below. You may perform each Cheer only once per Scene.
+
+      » Show Your Best!: Choose Defense or Special Defense. All allies on the field gain +1 Combat Stage in the Chosen Stat
+      and become Motivated.
+
+      » Don’t Stop Now!: All allies on the field gain Temporary Hit Points equal to your Charm Rank and become Excited.
+
+      » I Believe In You!: All allies on the field gain a +2 bonus to Evasion for one full Round, and become Cheered.
     sourcePage: "93"
     prerequisites: Moment of Action, Expert Charm
     relations:
@@ -93,8 +134,8 @@ features:
     tags: []
     activation: Daily x2 – Free Action
     trigger: Your Pokémon or an Ally Trainer with over 1 Hit Point is reduced to 0 Hit Points or lower
-    summary: When an ally with more than 1 Hit Point would be reduced to 0 or fewer Hit Points, it is reduced to 1
-      Hit Point instead and gains Temporary Hit Points equal to double your Charm Rank.
+    effect: That Ally’s Hit Point count is reduced to 1 instead, and then gains Temporary Hit Points equal to your Charm
+      Rank doubled.
     sourcePage: "94"
     prerequisites: 5 Cheerleader Features, Master Charm
     relations:

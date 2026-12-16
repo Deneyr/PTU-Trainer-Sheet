@@ -18,22 +18,24 @@ function slice(from, to) {
   assert.ok(start >= 0 && end > start, `app.js functions ${from} to ${to} are present`);
   return app.slice(start, end);
 }
-const source = `${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'typeAceEntryFor').replace(/let selectedClassIndex[\s\S]*$/, '')}
-({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount })`;
+const source = `${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'typeAceEntryFor').replace(/let selectedClassIndex[\s\S]*$/, '')}
+({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount, pickSources, pickChoices, pickIssues, setPick, prunePicks, normalizeGrantedPicks, acquisitionContext })`;
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 
 // Ranks and names are the ones shown in the app; features are catalogue ids.
-function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5 } = {}) {
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {} } = {}) {
   const state = {
-    level, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
+    level, statMilestones: milestones, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
     features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
     edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
   };
   const api = vm.runInNewContext(source, {
     window, state, SKILLS: SKILLS.map(name => [name]),
     rank: name => RANKS.indexOf(skills[name] || 'Untrained') + 1,
+    RANK_SKILL_EDGES: ['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'],
+    milestoneChoices: () => [5, 10, 20, 30, 40].filter(value => value <= level).map(value => ({ level: value })),
     catalogFor: type => catalog[type] || [],
     listFeature: id => [...catalog.features, ...catalog.grantedFeatures].find(item => item.id === id),
     allocatedStatValue: name => name === 'Speed' ? speed : 5,
@@ -45,6 +47,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     return found;
   };
   return {
+    ...api, state,
     check: (id, context) => api.prereqStatus(item(id), context),
     owns: id => api.ownedFeatureIds().has(id),
     classFeatureCount: id => api.classFeatureCount(id),
