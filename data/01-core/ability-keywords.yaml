@@ -10,7 +10,9 @@
 
 - id: defensive
   name: Defensive
-  dataNote: The book prints this keyword without a definition.
+  dataNote: >-
+    The book prints this keyword without a definition. Some effects ignore Defensive Abilities: Perfect Aim (p. 62), Sleight
+    (p. 108) and Mold Breaker (p. 324).
   sourcePage: "310"
 
 - id: immune

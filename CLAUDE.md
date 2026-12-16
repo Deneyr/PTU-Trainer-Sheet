@@ -139,7 +139,7 @@ Printed page numbers equal PDF page numbers in both books. "GoT" is *Game of Thr
 | Trainer Hit Points | level × 2 + HP × 3 + 10 |
 | Pokémon Hit Points (p. 198) | level + HP × 3 + 10 |
 | Action Points | 5 + level / 5 |
-| Evasion (Physical / Special / Speed) | Defense / Sp. Defense / Speed ÷ 5, max +6 from Stats |
+| Evasion (Physical / Special / Speed) | Defense / Sp. Defense / Speed ÷ 5, max +6 from Stats. All sources together raise an Accuracy Check by at most +9 (p. 234) |
 | Power | 4, +1 at Novice Athletics, +1 at Adept Combat |
 | High Jump | 0, +1 at Adept Acrobatics, +1 more at Master |
 | Long Jump | Acrobatics rank / 2 |

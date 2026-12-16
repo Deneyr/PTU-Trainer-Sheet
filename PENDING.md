@@ -58,6 +58,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 ## Once combat is modelled
 
+- **Evasion from Moves and effects** (Core p. 234): it goes from -6 to +6, applies to every type of Evasion and is cleared with Combat Stages. Add it in `trainerEvasion()`, which already applies the +9 limit on all sources together.
 - **Abilities of the Trainer** are listed with their rules, but only Instinct changes a value. The others depend on the situation, such as Sand Veil (+2 Evasion in a Sandstorm) or Infiltrator (+2 to Stealth Checks, Core p. 321).
 - **Travel Archive** (Core p. 134): its Ability only applies in a recorded Location. **Oceanic Feeling** (GoT p. 93) gives its Abilities for one round: they are only shown in its rules.
 - **Combat Stages**: the Athlete's Trained Stats and their default Stage (Core p. 155).

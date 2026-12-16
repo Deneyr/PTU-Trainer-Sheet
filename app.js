@@ -227,9 +227,10 @@ function trainerCapabilities(){
  const owned=new Set(state.edges.map(entry=>String(entry?.name||'').toLowerCase()));
  return window.PTUCapabilityEngine.calculate(effectRanks(),[...catalogFor('edges').filter(item=>owned.has(item.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature)]);
 }
-// Stats give at most +6 Evasion (Core p. 16); an Ability such as Instinct adds to it.
+// Stats give at most +6 Evasion. An Ability such as Instinct adds to it, but Evasion from all sources never raises an
+// Accuracy Check by more than +9 (Core p. 234).
 function trainerEvasion(stats){
- const bonus=[...trainerAbilities().keys()].reduce((sum,ability)=>sum+(ability.evasionBonus||0),0),evasion=name=>Math.min(6,Math.floor(stats[name]/5))+bonus;
+ const bonus=[...trainerAbilities().keys()].reduce((sum,ability)=>sum+(ability.evasionBonus||0),0),evasion=name=>Math.min(9,Math.min(6,Math.floor(stats[name]/5))+bonus);
  return {physical:evasion('Defense'),special:evasion('Special Defense'),speed:evasion('Speed')};
 }
 function renderDerived(){
@@ -796,8 +797,8 @@ function rulesLine(label,text){return text?`<div class="feature-rules-line"><dt>
 function sourceLine(item){return `<p class="feature-rules-source">${esc(item.source==='game-of-throhs'?'Game of Throhs':'Core 1.05')} · p. ${esc(item.sourcePage)}</p>`;}
 // Rules of an Ability, with those of its keywords (Core p. 310).
 function abilityRulesMarkup(ability){
- const keywords=(ability.keywords||[]).map(name=>catalogFor('abilityKeywords').find(keyword=>keyword.name===name)).filter(keyword=>keyword?.effect);
- return `<dl>${rulesLine('FREQUENCY',ability.activation)}${rulesLine('RANGE',ability.range)}${rulesLine('TRIGGER',ability.trigger)}${rulesLine('TARGET',ability.target)}${rulesLine('EFFECT',ability.effect)}${rulesLine('SOURCE NOTE',ability.dataNote)}${keywords.map(({name,effect,items=[]})=>rulesLine(`KEYWORD · ${name.toUpperCase()}`,[effect,...items.map(item=>`${item.name}: ${item.text}`)].join('\n'))).join('')}</dl>${sourceLine(ability)}`;
+ const keywords=(ability.keywords||[]).map(name=>catalogFor('abilityKeywords').find(keyword=>keyword.name===name)).filter(Boolean);
+ return `<dl>${rulesLine('FREQUENCY',ability.activation)}${rulesLine('RANGE',ability.range)}${rulesLine('TRIGGER',ability.trigger)}${rulesLine('TARGET',ability.target)}${rulesLine('EFFECT',ability.effect)}${rulesLine('SOURCE NOTE',ability.dataNote)}${keywords.map(({name,effect,dataNote,items=[]})=>rulesLine(`KEYWORD · ${name.toUpperCase()}`,[effect,dataNote,...items.map(item=>`${item.name}: ${item.text}`)].filter(Boolean).join('\n'))).join('')}</dl>${sourceLine(ability)}`;
 }
 // Abilities an element gives or lets choose. Those tied to another choice of the Class are left out once it is made.
 function abilityListMarkup(item){

@@ -73,3 +73,19 @@ test('Instinct adds +2 to Evasion, above the +6 given by Stats (Core pp. 16, 321
   assert.deepEqual(evasion(trainer()), { physical: 2, special: 6, speed: 1 });
   assert.deepEqual(evasion(trainer({ classes: ['Oracle'], features: ['oracle-two-second-preview'] })), { physical: 4, special: 8, speed: 3 });
 });
+
+test('Evasion from all sources is limited to +9 (Core p. 234)', () => {
+  const instinct = catalog.abilities.find(item => item.id === 'instinct'), printed = instinct.evasionBonus;
+  instinct.evasionBonus = 5;
+  try {
+    const sheet = trainer({ classes: ['Oracle'], features: ['oracle-two-second-preview'] });
+    assert.deepEqual(plain(sheet.trainerEvasion({ Defense: 30, 'Special Defense': 20, Speed: 5 })), { physical: 9, special: 9, speed: 6 });
+  } finally { instinct.evasionBonus = printed; }
+});
+
+test('the note on Defensive names every effect that ignores it', () => {
+  const { dataNote } = catalog.abilityKeywords.find(item => item.id === 'defensive');
+  const ignoring = [...everything, ...catalog.abilities].filter(item => /ignores .*Defensive Abilities/.test(item.effect || ''));
+  assert.deepEqual(plain(ignoring.map(item => item.name)).sort(), ['Mold Breaker', 'Perfect Aim', 'Sleight']);
+  for (const { name, sourcePage } of ignoring) assert.ok(dataNote.includes(`${name} (p. ${sourcePage})`), name);
+});

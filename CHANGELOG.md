@@ -2,7 +2,8 @@
 - Added the 365 Abilities of the Core book in full text (Core pp. 311–336), with their keywords (p. 310), and Phase Shift (GoT p. 35).
 - The Trainer HUD lists the Trainer's Abilities, chosen or given by Features. Select one to read its rules.
 - The rules of a Feature now include the full text of the Abilities it gives, to the Trainer or to a Pokémon.
-- Instinct adds +2 to Evasion (Core p. 321).
+- Instinct adds +2 to Evasion (Core p. 321). Evasion from all sources is limited to +9 (Core p. 234).
+- The keyword Defensive, which the book leaves undefined, names the effects that ignore it.
 
 ## v0.4.147
 - The General Features and Edges of the Core book now have their full text (Core pp. 52–64). Every Class, Feature and Edge of both books is now complete.
