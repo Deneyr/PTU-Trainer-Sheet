@@ -1200,6 +1200,7 @@
     released from a Poké Ball. This change is aesthetic and does not affect typing or Moves. The illusion allows the user to
     vaguely mimic sounds made by its marked target, but it is not capable of intelligible speech. Whenever the user is hit
     by a damaging Move, the Illusion is destroyed. The user may also dismiss the Illusion as a Free Action.
+  capabilities: [{capability: illusionist}]
   sourcePage: "321"
 
 - id: immunity
@@ -1363,6 +1364,7 @@
   effect: >-
     The Pokémon is immune to the damage and effects of Ground Type Moves, and gains a Levitate Speed of 4, or has existing
     Levitate Speeds increased by +2. Defensive.
+  capabilityBonuses: {levitate: 4}
   sourcePage: "322"
 
 - id: life-force
@@ -1478,6 +1480,7 @@
   effect: >-
     Until the end of the user’s next turn, the target may not move more then 8-meters away from the user and/or may not move
     closer than 3-meters to the user.
+  capabilities: [{capability: magnetic}]
   sourcePage: "323"
 
 - id: marvel-scale
@@ -1508,6 +1511,7 @@
   activation: Static
   effect: >-
     While the user is at 50% Hit Points or less, it gains the Telekinetic Capability and may add STAB to Psychic-Type Moves.
+  capabilities: [{capability: telekinetic, temporary: true}]
   sourcePage: "323"
 
 - id: mimitree

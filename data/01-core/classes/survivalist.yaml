@@ -40,6 +40,8 @@ prerequisites: Novice Survival
 relations:
   requires:
     - {skill: Survival, rank: Novice}
+  grants:
+    - {capability: naturewalk, terrains: chosen}
 features:
   - id: survivalist-survivalist
     name: Survivalist
@@ -145,6 +147,8 @@ features:
       requires:
         - feature: survivalist-survivalist
         - {skill: Survival, rank: Expert}
+      grants:
+        - {capability: stealth, temporary: true}
 
   - id: survivalist-adaptive-geography
     name: Adaptive Geography
@@ -222,6 +226,8 @@ grantedFeatures:
     relations:
       requires:
         - {chosenOption: survivalist, is: Forest}
+      grants:
+        - capability: stealth
 
   - id: marsh-stomper-survivalist
     name: Marsh Stomper

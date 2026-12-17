@@ -48,6 +48,9 @@ features:
     relations:
       requires:
         - feature: earth-shaker-earth-shaker
+      grants:
+        - capability: tremorsense
+        - {capability: naturewalk, terrains: [Cave, Mountain, Desert]}
 
   - id: earth-shaker-ground-out
     name: Ground Out

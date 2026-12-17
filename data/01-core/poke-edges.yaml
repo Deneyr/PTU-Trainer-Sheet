@@ -213,6 +213,8 @@ pokeEdges:
         - pokemonLevel: 30
         - capability: Aura Reader
         - trainerCapability: Aura Pulse
+      grants:
+        - {capability: aura-pulse, pokemon: true}
 
   - id: enticing-bait
     name: Enticing Bait

@@ -26,7 +26,7 @@ ${slice('visibleSlotIds', 'allocatedStatValue')}
 ${slice('weaponMoves', 'renderTrainerMoves')}
 ${slice('normalizeSpecializations', 'normalizeClassChoices')}
 ({ prereqStatus, classFeatureGraph, prerequisiteConditions, ownedFeatureIds, classFeatureCount, pickSources, pickChoices, pickIssues, setPick, prunePicks, normalizeGrantedPicks, acquisitionContext,
-   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, choiceIssue, choiceControl, freeTrainingEntry, elementsOf, trainerAbilities, trainerMoves, isKnownMove, trainerEvasion, trainerCapabilities, equipmentStatBonuses, equipmentEffects, weaponMoves, weaponCards, featuresOfClass })`;
+   acquiredIndex, removeClass, setClassChoice, normalizeSpecializations, classLabel, isOrphan, classChoiceIssue, choiceIssue, choiceControl, freeTrainingEntry, elementsOf, trainerAbilities, trainerMoves, isKnownMove, trainerEvasion, trainerCapabilities, trainerSpecialCapabilities, equipmentStatBonuses, equipmentEffects, weaponMoves, weaponCards, featuresOfClass })`;
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
 const GEAR_SLOTS = ['head', 'body', 'mainHand', 'offHand', 'accessory', 'feet'];

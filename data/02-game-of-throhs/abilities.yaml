@@ -7,4 +7,5 @@
     The user changes its Ghost-Typing to Dark-Type or vice versa.
 
     Has the Phasing Capability while Ghost-Type, and Mindlock while Dark-Type.
+  capabilities: [{capability: phasing, temporary: true}, {capability: mindlock, temporary: true}]
   sourcePage: "35"

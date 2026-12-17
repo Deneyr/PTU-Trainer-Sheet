@@ -58,6 +58,9 @@ features:
     relations:
       requires:
         - feature: aura-guardian-aura-guardian
+      grants:
+        - {capability: aura-reader, temporary: true}
+        - {capability: aura-pulse, temporary: true}
 
   - id: aura-guardian-the-power-of-aura
     name: The Power of Aura
@@ -119,6 +122,8 @@ features:
       requires:
         - feature: aura-guardian-aura-reader
         - {skill: Intuition, rank: Expert}
+      grants:
+        - {capability: blindsense, temporary: true}
 
   - id: aura-guardian-aura-mastery
     name: Aura Mastery

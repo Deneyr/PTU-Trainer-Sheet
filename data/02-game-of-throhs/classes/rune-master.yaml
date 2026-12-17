@@ -28,6 +28,9 @@ relations:
   requires:
     - manual: Own 2 Unown
     - {skill: Occult Education, rank: Novice}
+  grants:
+    - capability: gather-unown
+    - {capability: letter-press, pokemon: true}
 features:
   - id: rune-master-rune-master
     name: Rune Master

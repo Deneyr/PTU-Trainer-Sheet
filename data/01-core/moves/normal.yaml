@@ -1711,6 +1711,7 @@
     the Combat Stages gained from the Stockpiled count are removed.
   contestType: Tough
   contestEffect: Get Ready!
+  capabilities: [{capability: inflatable}]
   sourcePage: "409"
 
 - id: stomp
@@ -1944,6 +1945,7 @@
     its previous Move List. The user’s Stats do not change from using Transform. Transform cannot miss.
   contestType: Smart
   contestEffect: Catching Up
+  capabilities: [{capability: shapeshifter}]
   sourcePage: "412"
 
 - id: tri-attack

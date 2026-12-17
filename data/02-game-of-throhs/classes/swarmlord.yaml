@@ -49,6 +49,9 @@ features:
     relations:
       requires:
         - feature: swarmlord-swarmlord
+      grants:
+        - capability: threaded
+        - capability: wallclimber
 
   - id: swarmlord-enhanced-embrace
     name: Enhanced Embrace

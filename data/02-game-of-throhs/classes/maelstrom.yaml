@@ -24,6 +24,8 @@ relations:
     - {edge: elemental-connection, choice: Water}
     - {skill: Athletics, rank: Novice}
     - {skill: Acrobatics, rank: Novice}
+  grants:
+    - capability: gilled
 features:
   - id: maelstrom-maelstrom
     name: Maelstrom

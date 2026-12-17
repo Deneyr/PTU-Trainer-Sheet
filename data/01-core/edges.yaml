@@ -587,6 +587,8 @@
   relations:
     requires:
       - {skill: Stealth, rank: Expert}
+    grants:
+      - capability: stealth
 
 - id: elemental-connection
   name: Elemental Connection

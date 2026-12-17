@@ -605,6 +605,7 @@
   special: Grants Teleporter 4
   contestType: Cool
   contestEffect: Saving Grace
+  capabilityBonuses: {teleporter: 4}
   sourcePage: "425"
 
 - id: trick

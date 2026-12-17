@@ -93,6 +93,7 @@ test('the sheet passes effective ranks and acquired Edges, and refreshes the Ski
     catalogFor: type => catalog[type],
     ownedFeatureIds: () => new Set(['plains-runner-survivalist']),
     equipmentEffects: () => ({ capabilityBonuses: { throwing: 1 } }),
+    trainerAbilities: () => new Map(),
     trainerMoves: () => new Map([[catalog.moves.find(move => move.id === 'splash'), ['Aerialist']]]),
     listFeature: id => catalog.grantedFeatures.find(item => item.id === id)
   };

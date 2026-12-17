@@ -62,6 +62,7 @@
   special: Grants Burrow +3
   contestType: Smart
   contestEffect: Special Attention
+  capabilityBonuses: {burrow: 3}
   sourcePage: "385"
 
 - id: drill-run

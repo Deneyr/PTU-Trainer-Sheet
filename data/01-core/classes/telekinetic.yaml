@@ -31,6 +31,8 @@ relations:
   requires:
     - {edge: elemental-connection, choice: Psychic}
     - edge: iron-mind
+  grants:
+    - capability: telekinetic
 features:
   - id: telekinetic-telekinetic
     name: Telekinetic

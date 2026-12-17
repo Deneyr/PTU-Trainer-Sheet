@@ -49,6 +49,8 @@ features:
     relations:
       requires:
         - feature: frost-touched-frost-touched
+      grants:
+        - {capability: naturewalk, terrains: [Tundra]}
 
   - id: frost-touched-glacial-defense
     name: Glacial Defense

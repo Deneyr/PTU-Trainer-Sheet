@@ -53,6 +53,8 @@ features:
       requires:
         - {feature: spark-master-storm-wizard, rank: 1}
         - {skill: Acrobatics, rank: Adept}
+      grants:
+        - capability: magnetic
 
   - id: spark-master-body-of-lightning
     name: Body of Lightning

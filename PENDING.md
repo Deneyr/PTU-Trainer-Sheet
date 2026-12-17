@@ -43,9 +43,8 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 Gear cards apply the permanent effects of their item (`equipped` in `data/`). These effects are only shown.
 
 - **Equipment that depends on the situation** (Core pp. 293–294): Flippers while submerged, Snow Boots on ice, Stealth Clothes, readied Shields, and a Shield used two-handed as a Small Melee Weapon.
-- **Capabilities** of goggles and boots, such as Naturewalk or Darkvision: see the next section.
 - **Held Items used by Trainers** (Core pp. 296–297): only the Evasion of a Stat Booster is applied. Default Combat Stages, Accuracy and the others need combat.
-- **Alchemized Items** (GoT pp. 41–43): the Abilities, Moves and Capabilities they grant.
+- **Alchemized Items** (GoT pp. 41–43): the Abilities and Moves they grant, and their bonuses to Save Checks. Shadow Walkers keep the effects of the boots they are made from.
 - **Dashing Makeover** (Fashionista, Core p. 137): the effects of an item without its slot.
 - **Weapon of Choice** (Core p. 55): the weapon type is free text on the sheet: list the types instead.
 - **Smith** (GoT p. 47): its links list the example weapons of each quality. The Moves of another weapon are decided with the Game Master.
@@ -54,13 +53,17 @@ Gear cards apply the permanent effects of their item (`equipped` in `data/`). Th
 - **Hearty Meal** (Core p. 132): +2 maximum Action Points until the end of the next Extended Rest.
 - **Crafting costs**: the cost is shown, but crafting doesn't change the cash or the inventory. Scrap pays for one category of items (Core p. 285).
 
-## Once Trainer Capabilities are recorded
+## Trainer Capabilities: what remains
 
-- **Capabilities granted by Moves** (`special`, Core p. 338): only Power, High Jump, Long Jump and Swim are applied. The others, such as Sky +3 (Fly), Burrow +3 (Dig), Threaded or Teleporter 4, wait for this section.
-- **Levitate** (Ability, Core p. 322): Levitate Speed of 4, or +2 to an existing one. Wind Runner and Power of the Mind give it to the Trainer. Phase Shift gives Phasing or Mindlock (GoT p. 35).
-- **Naturewalk** for each Mastered Terrain, with +2 to five Skills there (Survivalist, Core p. 149), **Stealth** (Forest Ranger, Core p. 151; Art of Stealth, Core p. 56), **Mindlock** (Mental Resistance, Core p. 145), **Telekinetic** (Telekinetic, Core p. 191), **Gather Unown**, used as a level 20 Pokémon (Rune Master, GoT p. 51), **Threaded** and **Wallclimber** (How To Shoot Web, GoT p. 63), **Darkvision** (World of Darkness, GoT p. 65), **Magnetic** (Magnetize, GoT p. 69), **Heater** (Fiery Soul, GoT p. 73), **Tremorsense** and Naturewalk (Earthen Bond, GoT p. 81), Naturewalk (Green Path, GoT p. 79; The Cold Never Bothered Me Anyway, GoT p. 83), **Illusionist** (Lucent Mirage, GoT p. 85), **Gilled** (Maelstrom, GoT p. 93).
-- **Levitate Speed** (Wind Runner, GoT p. 75): 4 + half of the higher of Acrobatics or Perception Rank. Flight adds one of these Ranks for a Sky Speed.
-- **Capabilities active for a Scene**: Aura Reader and Aura Pulse (Aura Reader, Core p. 177), Blindsense (Ambient Aura, Core p. 177), Telepathy (Telepath, Core p. 193). While a Feature is Bound: Dead Silent (Silent Assassin) and Phasing (Shadow Form, GoT p. 77). Ambient Aura, Thought Detection, Telepathic Warning and Suggestion need theirs to be active.
+The sheet lists the Capabilities that the Trainer has for good. These are only shown in the rules.
+
+- **Capabilities active for a time**, marked `temporary`: Aura Reader and Aura Pulse (Core p. 177), Blindsense (Ambient Aura, Core p. 177), Telepath (Core p. 193), Stealth (Wilderness Guide, Core p. 150), Telekinetic under half Hit Points (Migraine, Core p. 323), Phasing or Mindlock (Phase Shift, GoT p. 35). While a Feature is Bound: Dead Silent and Phasing (GoT p. 77). Ambient Aura, Thought Detection, Telepathic Warning and Suggestion need theirs to be active.
+- **Flight** (Wind Runner, GoT p. 75): a Sky Speed for a time, equal to the Levitate Speed plus the Acrobatics or Perception Rank.
+- **Naturewalk** (Survivalist, Core p. 149): +2 to five Skills in each Mastered Terrain.
+- **Gather Unown** (Rune Master, GoT p. 51): used as a level 20 Pokémon.
+- **Re-Breather** (Core p. 293): Gilled, for up to an hour.
+- **Figures that depend on a Rank**: lifting and range of Telekinetic, range of Telepath, speed of Wallclimber (Core pp. 308–309).
+- **Levitate** (Ability, Core p. 322) adds 2 to an existing Levitate Speed: only a Pokémon can have one.
 
 ## Once combat is modelled
 

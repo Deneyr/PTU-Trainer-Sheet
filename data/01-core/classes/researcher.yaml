@@ -554,6 +554,8 @@ features:
     relations:
       requires:
         - feature: researcher-witch-hunter
+      grants:
+        - capability: mindlock
 
   - id: researcher-immutable-mind
     name: Immutable Mind

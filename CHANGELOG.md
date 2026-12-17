@@ -1,3 +1,9 @@
+## v0.4.153
+- Added the 78 Capabilities, Basic and Special (Core pp. 222–223, 303–309), with their full text.
+- The profile lists the Trainer's Special Capabilities, given by Features, Edges, Abilities, Moves and equipped gear. Naturewalk gathers its terrains. Those that last for a time are shown in the rules of what gives them.
+- Derived Stats show Levitate, Sky, Burrow and Teleporter when the Trainer has them, such as the Levitate Speed of a Wind Runner (Game of Throhs p. 75).
+- Select a Basic Capability, such as Power, to read its rules and its weight limits.
+
 ## v0.4.152
 - Added the 20 Poké Edges (Core pp. 204–205), with their cost, limits and prerequisites. Game of Throhs has none.
 - The rules of Empowered Development (Core p. 89) and Pusher (Core p. 147) include the full text of the Poké Edges they give.

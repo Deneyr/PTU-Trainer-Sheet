@@ -199,6 +199,7 @@ items:
     group: Example Alchemized Items
     slots: [Feet]
     reagents: Jungle Boots + Cranidos Fossil + 3x Cheri Berry
+    equipped: {capabilities: [{capability: naturewalk, terrains: [Mountain, Cave]}]}
     effect: Boots with Naturewalk (Mountains, Caves), Run Up Ability, and +2 to Paralyze Save Checks.
     sourcePage: "42"
 
@@ -217,6 +218,7 @@ items:
     group: Example Alchemized Items
     slots: [Feet]
     reagents: Foot Equipment + Sealed Gengar Soul
+    equipped: {capabilities: [{capability: shadow-meld}]}
     effect: Original foot slot equipment effects + grants the Shadow Meld Capability
     sourcePage: "42"
 

@@ -77,6 +77,7 @@ items:
     name: Dark Vision Goggles
     cost: 1000
     slots: [Head]
+    equipped: {capabilities: [{capability: darkvision}]}
     effect: These Goggles simply grant the Darkvision Capability while worn.
     sourcePage: "293"
 
@@ -120,6 +121,7 @@ items:
     name: Snow Boots
     cost: 1500
     slots: [Feet]
+    equipped: {capabilities: [{capability: naturewalk, terrains: [Tundra]}]}
     effect: >-
       Snow Boots grant you the Naturewalk (Tundra) capability, but lower your Overland Speed by -1 while on ice or deep
       snow.
@@ -148,6 +150,7 @@ items:
     name: Jungle Boots
     cost: 1500
     slots: [Feet]
+    equipped: {capabilities: [{capability: naturewalk, terrains: [Forest]}]}
     effect: Jungle Boots grant you the Naturewalk (Forest) capability
     sourcePage: "293"
 

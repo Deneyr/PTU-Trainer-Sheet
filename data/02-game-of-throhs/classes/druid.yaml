@@ -49,6 +49,8 @@ features:
     relations:
       requires:
         - feature: druid-druid
+      grants:
+        - {capability: naturewalk, terrains: [Grassland, Forest]}
 
   - id: druid-druids-call
     name: Druid's Call

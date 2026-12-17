@@ -81,6 +81,6 @@ test('Signature Move must be a known Move', () => {
 });
 
 test('Moves grant the Capabilities printed after “Special” (Core p. 338)', () => {
-  const printed = { 'Grants High Jump +1': { highJump: 1 }, 'Grants Long Jump +1': { longJump: 1 }, 'Grants +1 Power': { power: 1 }, 'Swim +3': { swim: 3 } };
+  const printed = { 'Grants High Jump +1': { highJump: 1 }, 'Grants Long Jump +1': { longJump: 1 }, 'Grants +1 Power': { power: 1 }, 'Swim +3': { swim: 3 }, 'Grants Sky +3': { sky: 3 }, 'Grants Burrow +3': { burrow: 3 }, 'Grants Teleporter 4': { teleporter: 4 } };
   for (const item of catalog.moves) assert.deepEqual(plain(item.capabilityBonuses ?? null), printed[item.special] ?? null, item.id);
 });

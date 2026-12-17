@@ -25,6 +25,7 @@ trunk.yaml                  Official rules versions, oldest first
   move-keywords.yaml        Keywords of the Moves, with their rules (optional)
   items/<section>.yaml      One section of the book with its shared rules, and its items (optional)
   poke-edges.yaml           Poké Edges, with the rules they share and their categories (optional)
+  capabilities.yaml         Basic and Special Capabilities, by group (optional)
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
@@ -61,11 +62,13 @@ trunk.yaml                  Official rules versions, oldest first
   A weapon has a `weaponType` and its `weaponMoves` by Combat Rank; `arcane: true` marks an Arcane Weapon.
   `equipped` holds what the sheet applies while a Trainer wears the item: `evasionBonus`, `damageReduction`, `capabilityBonuses`, `skillBonus: {skills, bonus, maxTotal}`, `statBonus` (the Stat is the variant), `unique` (only one item with this name applies) and `byVariant: {name: effects}`. Only put permanent effects there: one that depends on the situation stays in the text.
   A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
+- **A Capability** with a figure has the name of its `value` in `capability-engine.js`. The others are in the group Special.
+  An Ability, a Move or an `equipped` item lists what it gives in `capabilities`: `{capability: naturewalk, terrains: [Tundra]}`, with `temporary: true` when it depends on the situation. The build reads “Grants Threaded” in the `special` of a Move: only write what the book prints elsewhere.
 - **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
-- **`capabilityBonuses`** (`{overland: 2}`), **`swimAtOverland`** and **`capabilitySkillSubstitute`** change the Trainer's Capabilities, on any Edge or Feature.
+- **`capabilityBonuses`** (`{overland: 2}`), **`capabilityTotals`** (`{levitate: {base: 4, halfRank: [Acrobatics, Perception]}}`), **`swimAtOverland`** and **`capabilitySkillSubstitute`** change the Trainer's Capabilities, on any Edge or Feature.
 - **`picks`** lists what a Feature lets the player choose: see below.
 - **`details`** holds long rules printed apart from the effect, as a list of `title`, `text` and `items`. `specialRules` is the text printed after “Special:”.
 - **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.
@@ -81,6 +84,7 @@ The `relations` block holds an element's links to other elements. The build publ
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
 - `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`. Add `ifQualified: true` when the element is only gained once its own prerequisites are met.
   `ability: id` gives an Ability and `move: id` a Move. Add `choice: Fire` when it depends on the Class `choice`, `rank: 2` when it needs that Rank of the Feature, `pokemon: true` when a Pokémon gains it instead of the Trainer, and `temporary: true` when it is only for a time. What the options of a `choice` already offer isn't repeated here.
+  `capability: id` gives a Capability, with the same marks. Naturewalk also needs its `terrains`, or `terrains: chosen` for those chosen with the Class.
   `pokeEdge: id` gives a Poké Edge to a Pokémon. Without `ifQualified: true`, its prerequisites are ignored.
 - `crafts` lists the items the element lets its owner make: `item: id`, with the crafting `cost`. Add `rank: 2` for a Rank of the Feature, `choice: Charm` for a Class option, or `skill: Intuition` and `skillRank: Adept` for a Skill Rank.
 

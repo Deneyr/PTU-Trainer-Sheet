@@ -81,6 +81,8 @@ features:
       requires:
         - feature: apparition-apparition
         - {skill: [Intimidate, Occult Education], rank: Adept}
+      grants:
+        - {capability: dead-silent, temporary: true}
 
   - id: apparition-phantom-menace
     name: Phantom Menace
@@ -130,3 +132,5 @@ features:
       requires:
         - feature: apparition-silent-assassin
         - {skill: [Intimidate, Occult Education], rank: Expert}
+      grants:
+        - {capability: phasing, temporary: true}

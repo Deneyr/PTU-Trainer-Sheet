@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.152</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.153</span>
     </div>
   </header>
   <main class="shell">
@@ -73,7 +73,7 @@
       <section class="panel derived-card-panel capabilities-panel" data-tab-panel="trainerHud" aria-label="Trainer Capabilities">
         <div class="card-title">CAPABILITIES</div>
         <div class="capabilities-content">
-          <div class="capability-metric" title="Base 4; +1 at Novice Athletics and +1 at Adept Combat."><span>Power</span><b id="capabilityPower">4</b></div>
+          <div class="capability-metric" title="Base 4; +1 at Novice Athletics and +1 at Adept Combat."><span><button type="button" class="feature-rules-link" data-capability-rules="power" aria-label="Read the rules of Power">Power</button></span><b id="capabilityPower">4</b></div>
         </div>
       </section>
       </div>
@@ -82,7 +82,7 @@
         <section class="panel skills-panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">
           <div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div><div id="skillCreationValidation" class="skill-creation-validation" aria-live="polite"></div>
         </section>
-        <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">FEATURES, EDGES & ABILITIES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div><div class="summary-block"><span>ABILITIES</span><div id="hudAbilities" class="summary-tags">NO ABILITIES</div></div></section>
+        <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">FEATURES, EDGES & ABILITIES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div><div class="summary-block"><span>ABILITIES</span><div id="hudAbilities" class="summary-tags">NO ABILITIES</div></div><div class="summary-block"><span>SPECIAL CAPABILITIES</span><div id="hudCapabilities" class="summary-tags">NO SPECIAL CAPABILITIES</div></div></section>
       </div>
       </div>
 
@@ -196,7 +196,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.152</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.153</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">

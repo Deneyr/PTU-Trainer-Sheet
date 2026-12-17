@@ -170,6 +170,8 @@ features:
     relations:
       requires:
         - {feature: style-expert-beautiful-ballet, rank: 1}
+      grants:
+        - {capability: alluring, pokemon: true, temporary: true}
 
   - id: style-expert-cool-conduct
     name: Cool Conduct

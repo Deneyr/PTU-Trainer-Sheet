@@ -5,7 +5,7 @@ const app = fs.readFileSync('app.js', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 
 test('Derived Stats uses consistent labeled metric groups', () => {
-  for (const label of ['EVASION', 'MOVEMENT', 'RANGE', 'Physical', 'Special', 'Speed', 'Overland', 'Swim', 'High Jump', 'Long Jump', 'Throwing']) {
+  for (const label of ['EVASION', 'MOVEMENT', 'RANGE', 'Physical', 'Special', 'Speed', "metric('overland'", "metric('swim'", "metric('high-jump'", "metric('long-jump'", 'Throwing']) {
     assert.ok(app.includes(label), `Missing Derived Stats label: ${label}`);
   }
   assert.match(css, /derived-group\{\s*display:grid;grid-template-columns:74px minmax\(0,1fr\)/);

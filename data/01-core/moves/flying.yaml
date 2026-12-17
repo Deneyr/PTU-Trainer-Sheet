@@ -160,6 +160,7 @@
   special: Grants Sky +3
   contestType: Smart
   contestEffect: Special Attention
+  capabilityBonuses: {sky: 3}
   sourcePage: "374"
 
 - id: gust

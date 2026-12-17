@@ -1,12 +1,15 @@
 /* PTU Trainer Capabilities derived from Skill Ranks (Core p. 16).
  * Catalogue entries passed as sources can declare:
- *   capabilityBonuses: {power, highJump, longJump, overland, swim, throwing}
+ *   capabilityBonuses: {power, highJump, longJump, overland, swim, throwing, sky, levitate, burrow, teleporter}
+ *   capabilityTotals: {levitate: {base, halfRank: [Skill…]}}: the Speed is the base plus half of the highest of these Ranks
  *   capabilitySkillSubstitute: Skill usable in place of Athletics/Acrobatics
  *   swimAtOverland: Swim equals Overland instead of half
  */
 (function(root){
   'use strict';
-  const CAPABILITIES=['power','highJump','longJump','overland','swim','throwing'];
+  const CAPABILITIES=['power','highJump','longJump','overland','swim','throwing','sky','levitate','burrow','teleporter'];
+  // Movement Capabilities that a Trainer only has when something gives them (Core p. 223).
+  const EXTRA=['sky','levitate','burrow','teleporter'];
   const NOVICE=3,ADEPT=4,MASTER=6,MAX_RANK=8;
 
   function rankValue(ranks,skill){
@@ -29,13 +32,15 @@
     function bonus(capability){
       return entries.reduce((sum,item)=>sum+(Number(item.capabilityBonuses?.[capability])||0),0);
     }
+    const total=name=>Math.max(bonus(name),...entries.map(item=>item.capabilityTotals?.[name]).filter(Boolean).map(({base,halfRank})=>base+Math.floor(Math.max(...halfRank.map(skill=>rankValue(ranks,skill)))/2)));
     return {
       power:4+(powerRank>=NOVICE?1:0)+(combat>=ADEPT?1:0)+bonus('power'),
       highJump:(jumpRank>=ADEPT?1:0)+(jumpRank>=MASTER?1:0)+bonus('highJump'),
       longJump:Math.floor(jumpRank/2)+bonus('longJump'),
       overland,
       swim:(entries.some(item=>item.swimAtOverland)?overland:Math.floor(overland/2))+bonus('swim'),
-      throwing:4+athletics+bonus('throwing')
+      throwing:4+athletics+bonus('throwing'),
+      ...Object.fromEntries(EXTRA.map(name=>[name,total(name)]).filter(([,value])=>value>0))
     };
   }
   root.PTUCapabilityEngine={calculate,CAPABILITIES};

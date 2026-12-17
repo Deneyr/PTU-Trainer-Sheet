@@ -107,6 +107,8 @@ features:
       requires:
         - feature: shade-caller-shade-caller
         - {skill: [Guile, Stealth], rank: Adept}
+      grants:
+        - capability: darkvision
 
   - id: shade-caller-dark-soul
     name: Dark Soul

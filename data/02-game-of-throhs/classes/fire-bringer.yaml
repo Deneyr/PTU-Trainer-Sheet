@@ -50,6 +50,8 @@ features:
     relations:
       requires:
         - feature: fire-bringer-fire-bringer
+      grants:
+        - capability: heater
 
   - id: fire-bringer-firebrand
     name: Firebrand
