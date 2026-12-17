@@ -20,7 +20,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
 - **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
-- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45). The homebrew makes them Adept and Master (decided by the user): change their `weaponRank`, and `weaponRanks()` in `equipment-engine.js`, with the Arcane Weapons of the Items lot. Add the Move to those of the Trainer when they wield a Weapon of its type.
+- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45). The homebrew makes them Adept and Master (decided by the user), and the sheet gives them at those Ranks. Add the Move to those of the Trainer when they wield a Weapon of its type.
 - **Ninja’s Arsenal** (homebrew): the Trainer counts as knowing Smokescreen, Spikes and Toxic Spikes for Features and prerequisites, without learning them.
 - **Moves for a time**, marked `temporary` in `grants`: Seed Bag, for the day (Core p. 143), and Natural Fighter, by terrain (Core p. 149). They are only shown in the rules.
 
@@ -66,8 +66,8 @@ The reference names them, but gives no rules for them. Each is a placeholder in 
 - **Pokébots** and their Parts (Engineer Research Field), **Augmentations** (Upgrader Research Field), **Cap Cannon** and its ammunition (Capsule Science).
 - **Poké Ball Modifications** (Poké Ball Mods): not even their names.
 - **I Am Error** (Glitch Bender): its chart of Status Afflictions.
-- **First Aid Manual** and **Combat Medic’s Primer**, which Medic and Front Line Healer use: the core of the reference has them. Add them with the Books of the Items lot, then apply Medic.
-- **Study Points** (Bookworm, Researcher): 2, plus 1 for each other General Research Feature. They replace Action Points to study Books: add them with the Books of the Items lot.
+- **Combat Medic’s Primer**, which Medic and Front Line Healer use: the reference names it without its rules.
+- **Study Points** (Bookworm, Researcher): 2, plus 1 for each other General Research Feature. They replace the Action Points Drained to study Books.
 
 ## Equipped gear: what remains
 
@@ -81,6 +81,7 @@ Gear cards apply the permanent effects of their item (`equipped` in `data/`). Th
 - **Smith** (GoT p. 47): its links list the example weapons of each quality. The Moves of another weapon are decided with the Game Master.
 - **Arcane Weapons** (GoT pp. 44–47): wielding one requires Arcane Training, which the sheet doesn't check. Soul Bond (Arcanist, GoT p. 54) isn't applied.
 - **Backpacker Talents** (homebrew): Hat Trick, Sole Power and Wear it Better need Head, Feet or Body Equipment worth at least $1000. Gear cards have no price.
+- **Sci-Fi Gear** (homebrew): the Hazmat Suit and the Spacesuit take the Body and Head slots together, and the sheet only joins the two hands (`twoHanded`). Mind Aegis gives Mindlock only with Iron Mind. Vacuum Immunity, Free Floating and Hazard Immunity are named without their rules.
 - **Accessorize** (Core p. 137): a second Accessory Slot Item, of another type.
 - **Hearty Meal** (Core p. 132): +2 maximum Action Points until the end of the next Extended Rest.
 - **Crafting costs**: the cost is shown, but crafting doesn't change the cash or the inventory. Scrap pays for one category of items (Core p. 285).
@@ -110,6 +111,7 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 - **Combat Stages**: the Athlete's Trained Stats and their default Stage (Core p. 155).
 - **Edges that change combat values** (Core pp. 54–56): Dynamism (Initiative), Bad Mood (Critical Hit Range), Smooth (Evasion and Save Checks), Stamina (Temporary Hit Points), Instinctive Aptitude (+2 for AP spent on a roll). Type Expertise gives STAB for its Types (Core p. 63).
 - **Action Points**: Bound and Drained AP, and Temporary AP such as Moment of Action (Core p. 93).
+- **Books** (homebrew): each Rank studied lasts while 1 AP stays Drained for it, until an Extended Rest. Record the Books and Ranks studied with the Drained AP. Medic counts as Binding Rank 1 of the First Aid Manual and of the Combat Medic’s Primer for free.
 - **Momentum** (Duelist, Core p. 96): counter from 0 to 6 for each Pokémon, reset when it faints, is recalled or combat ends.
 - **Hardened** (Taskmaster, Core p. 105): bonuses by number of Injuries. Press On! changes when the Pokémon faints and can double them.
 - **Channeled Pokémon** (Channeler, Core p. 179): up to the Intuition Rank, with those Imprinted or under Spirit Boost. Also the Marks of Vision, up to half the Perception Rank (Oracle, Core p. 186).

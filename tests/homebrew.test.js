@@ -57,7 +57,7 @@ test('Pickup gives Scavenger, which keeps the table of the book', () => {
 
 test('the homebrew adds and changes Moves, and removes none', () => {
   const added = homebrew.moves.filter(item => item.source === 'homebrew'), changed = homebrew.moves.filter(item => item.changedBy);
-  assert.deepEqual([added.length, changed.length, homebrew.moves.length], [239, 59, published.moves.length + 239]);
+  assert.deepEqual([added.length, changed.length, homebrew.moves.length], [239, 71, published.moves.length + 239]);
   // The notes in brackets of the reference ("Mould* [Hex]") aren't part of a name.
   for (const { id, name } of added) assert.doesNotMatch(name, /[*[\]]/, id);
 });
@@ -229,7 +229,8 @@ test('the Recipes of a homebrew Field open with the Feature they need', () => {
 });
 
 test('the items that a homebrew Field makes exist, and say when their rules are missing', () => {
-  const added = homebrew.items.filter(item => item.source === 'homebrew'), named = added.filter(item => item.placeholder);
+  const made = new Set(['poke-ball-cases', 'pokebots', 'augmentations', 'equipment']);
+  const added = homebrew.items.filter(item => item.source === 'homebrew' && made.has(item.section)), named = added.filter(item => item.placeholder);
   assert.deepEqual([...new Set(named.map(item => item.section))].sort(), ['augmentations', 'equipment', 'pokebots']);
   assert.deepEqual(added.filter(item => item.section === 'poke-ball-cases' && !item.effect), []);
   const crafted = new Set(Object.values(homebrew.relations.crafts).flat().map(link => link.item));
@@ -355,4 +356,32 @@ test('Medic and Glitch Bender give what their Features name', () => {
   const glitch = brewer({ classes: ['Glitch Bender'], features: ['glitch-bender-null-error'] });
   assert.deepEqual([...glitch.trainerAbilities().keys()].map(ability => ability.name), ['Synchronize']);
   assert.deepEqual([...glitch.trainerMoves().keys()].map(move => move.name).sort(), ['Disable', 'Snatch']);
+});
+
+test('the homebrew adds Books, Future Drugs, Sci-Fi Gear and Poké Ball Accessories', () => {
+  const count = id => homebrew.items.filter(item => item.section === id).length;
+  assert.deepEqual(['books', 'future-drugs', 'sci-fi-gear', 'poke-ball-accessories'].map(count), [18, 12, 20, 4]);
+  assert.ok(['books', 'future-drugs', 'sci-fi-gear', 'poke-ball-accessories'].every(id => !published.itemSections.some(section => section.id === id)));
+  assert.ok(find('items', 'first-aid-manual').effect.includes('Rank 2 – Expert Medicine Education'), 'Medic names it');
+  assert.equal(find('items', 'combat-medics-primer').placeholder, true, 'the reference names it without its rules');
+  assert.deepEqual(['poke-ball-cannon', 'lifting-frame'].map(id => find('items', id).twoHanded), [true, true]);
+  for (const id of ['master-ball', 'shock-collar']) assert.equal(find('items', id).cost, find('items', id, published).cost, 'a price that the reference gets wrong stays as in the book');
+});
+
+test('Sci-Fi Gear applies its permanent effects when it is worn', () => {
+  const sheet = brewer({ gear: { head: { itemId: 'x-ray-goggles' }, mainHand: { itemId: 'lifting-frame' }, offHand: { itemId: 'handheld-propeller' } } });
+  assert.deepEqual([...sheet.trainerSpecialCapabilities().keys()].map(capability => capability.id), ['x-ray-vision']);
+  const plain = brewer();
+  assert.equal(sheet.trainerCapabilities().power, plain.trainerCapabilities().power + 2);
+  assert.equal(sheet.trainerCapabilities().swim, plain.trainerCapabilities().swim + 3);
+});
+
+test('Arcane Weapon Moves are Adept and Master in the homebrew, and a saved Arcane Weapon keeps its Moves', () => {
+  const weapon = { type: 'Large Melee', arcane: true, moves: { Novice: 'energy-blast', Expert: 'bane' } };
+  const moves = (sheet, rank) => [...sheet({ skills: { 'Occult Education': rank }, gear: { mainHand: { weapon } } }).weaponMoves().map(entry => entry.move.name)];
+  assert.deepEqual(moves(trainer, 'Novice'), ['Energy Blast']);
+  assert.deepEqual(moves(brewer, 'Novice'), []);
+  assert.deepEqual(moves(brewer, 'Adept'), ['Energy Blast']);
+  assert.deepEqual(moves(brewer, 'Master'), ['Energy Blast', 'Bane']);
+  assert.ok(homebrew.moves.filter(move => move.arcane).every(move => ['Adept', 'Master'].includes(move.weaponRank)));
 });

@@ -1,0 +1,66 @@
+# Homebrew: Future Drugs and Medicine
+
+id: future-drugs
+name: Future Drugs and Medicine
+category: medicine
+effect: Advances in biotechnology allow scientists to create ever more complex and effective drugs in a sci-fi civilization. Sci-fi settings are often filled with a cornucopia of medicines that accomplish tasks we would think impossible today. The following items can help Pokémon and Trainers alike in a variety of situations and are generally appropriate for campaigns with a Transhuman Age level of technology or higher, though some of these options may also fit in a Robotic Age campaign.
+items:
+  - id: anti-radiation-pills
+    name: Anti-Radiation Pills
+    cost: 400
+    effect: An advanced version of the real life potassium iodide pills. These not only protect the thyroid but instead guard against all forms of radiation poisoning, granting the user Hazard Immunity for radioactive environments only for 24 hours.
+
+  - id: prescient-powder
+    name: Prescient Powder
+    cost: 2500
+    effect: An illegal and dangerous substance produced by desert-dwelling Steelix. Taking the drug inflicts 3 injuries on the user and allows them to use either a Scry or Augury once. The user also gains the Psychic Navigator Edge for two hours. Habitual use of the drug can lead to addiction and health problems.
+
+  - id: berserker-bolus
+    name: Berserker Bolus
+    cost: 500
+    effect: A combat drug used by street gangs. Immediately inflicts 1 injury on the user upon taking it, but for the duration of the Scene, the user is immune to Flinch effects, gains a +2 bonus to Save Rolls, and adds 5 to all Damage Rolls. However, they are Enraged and may not make Save Rolls to end the effect until all combat ceases for at least a few minutes.
+
+  - id: locus-lozenge
+    name: Locus Lozenge
+    cost: 500
+    effect: A drug to help the user focus on a single task. The user gains a +3 bonus to Focus and Intuition checks for the next hour but suffers a -4 penalty to Perception checks to notice outside events.
+
+  - id: oxygenation-vial
+    name: Oxygenation Vial
+    cost: 500
+    effect: These vials contain a solution of oxygen-encasing lipids that are injected directly into the bloodstream. One injection is enough to allow the user to go without breathing for up to thirty minutes. Subsequent injections extend the effect, but each one after the first in a 24 hour period causes the user to take one injury as their body suffers complications from the imbalance caused by the solution. These are often carried as a last resort device for astronauts and deep sea divers, as well as used by EMTs to stabilize patients.
+
+  - id: puissance-pellet
+    name: Puissance Pellet
+    cost: 450
+    effect: This painkiller and adrenaline injection lets the user temporarily ignore their debilitating injuries. A user with 5 or more injuries does not suffer Hit Point loss equal to their number of injuries when taking Standard Actions. If you are using the optional rule to decrease combat stages for each Injury, the user ignores these combat stage losses. This effect lasts for 5 turns, and at the end of the effect, the user automatically takes another injury.
+
+  - id: rambo-roids
+    name: Rambo Roids
+    cost: 750
+    effect: The user treats their Power Capability as increased by 2 for the next hour. However, each time they lift an object or perform a feat of strength beyond their normal means, they must make an Athletics check with a DC of 12. If they fail, they take an Injury immediately. Each such feat of strength induces a cumulative -1 penalty to these Athletics checks.
+
+  - id: shock-syringe
+    name: Shock Syringe
+    cost: 500
+    effect: This drug enhances the sensitivity of the user’s nerves, enhancing their perception and making it incredibly useful for scouts and recon missions. However, the enhanced sense of touch greatly lowers the user’s pain tolerance. The user gains a +3 bonus to Perception, Focus, and Guile and a +1 bonus to Accuracy. However, each time the user takes an Injury, they are Flinched. The effects of Shock Syringe last for an hour.
+
+  - id: soldier-pill
+    name: Soldier Pill
+    cost: 750
+    effect: A potentially dangerous stimulant that provides the user enough energy to go 24 hours without sleep. Upon taking the pill twice in a 48 hour period, the user begins to take 1 injury every 2 hours until they choose to go to sleep. The user of a Soldier Pill gets a +3 bonus to rolls to wake up from Sleep.
+
+  - id: spritz-spray
+    name: Spritz Spray
+    cost: 250
+    effect: A drug that improves reflexes at the cost of mental focus. The user of Spritz gains +5 initiative and +1 Evasion for the next 5 rounds of combat but suffers a -3 penalty to Perception and Focus checks for the next hour.
+
+  - id: volatile-machine
+    name: Volatile Machine
+    dataNote: The reference gives its price as “10x the cost of the equivalent TM”.
+    effect: An experimental variant of the technology used in creating TMs and HMs, Volatile Machines, or VMs for short, teach a specific Move like their counterparts but can be used by any Pokémon regardless of normal Move compatibility. VMs usually take the form of highly advanced drugs for gene therapy and often require a Pokémon stay under monitoring in a medical facility for the duration of application, during which time they receive several different drug formulas. Applying a VM can take anywhere from a day to a week to even longer, by GM discretion. VMs are very powerful items and not appropriate for all campaigns. Moves taught via VM take up two Move slots and a Vitamin slot, and as a result Pokémon who use a VM may only ever learn a maximum of 5 moves by default, of which only one other may be a TM or Tutor Move. Pokémon can only have one VM Move at a time, even if Features or other effects would normally allow them to have more.
+
+  - id: white-light
+    name: White Light
+    cost: 800
+    effect: So named for the soft white glow the liquid gives off, White Light is a crude “truth serum”. It is slow-acting, taking upwards of an hour to take full effect on a victim. The victim becomes more suggestible and gullible. All of their Guile, Intuition, and Focus Checks made during an interrogation are subject to a -5 penalty.

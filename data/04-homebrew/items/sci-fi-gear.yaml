@@ -1,0 +1,188 @@
+# Homebrew: Sci-Fi Gear
+
+id: sci-fi-gear
+name: Sci-Fi Gear
+category: battle
+effect: |-
+  Of course, this book wouldn’t try to claim all of these items are appropriate for all sci-fi campaigns. The staggering variation in genres calls for separating items and equipment by tech level so GMs and players have a sense for whether a particular piece of technology is appropriate for their campaign. The tech levels described below aren’t meant to be hard and fast rules but instead general guidelines.
+  Modern Age: This category covers gear that is plausible to acquire in modern times. For GMs intending only to add a little sci-fi to their campaign, all of these items would be appropriate.
+  Robotic Age: Commercial robotics have taken off, space travel is more common, and colonization of the solar system is underway. Most items will fall into this category, and even modern campaigns might borrow selected items from this tech level. All Pokébots will also fall under this tech level.
+  Transhuman Age: Despite the name, this doesn’t necessarily imply the ultratech of many transhuman sci-fi works but simply the age when technology to surpass human limits becomes more viable, including much in the way of biotech and virtual reality technology. All cybernetic augmentations fall under this tech level.
+  Galactic Age: Civilization spans the stars, and space travel is ubiquitous. Galactic level tech can verge on the fantastical and be mistaken for magic. It is appropriate for very high tech soft sci-fi campaigns.
+  Genre Tech: This category is for genre-specific items and equipment that don’t fit neatly into tech levels.
+items:
+  - id: poke-ball-cannon
+    name: Poké Ball Cannon
+    group: Modern Age Gear
+    cost: 4500
+    slots:
+      - Main Hand
+    twoHanded: true
+    effect: Increases Poké Ball and Pester Ball accuracy by +1 and range to 15 meters. Balls deal 2d6 unreducible damage upon hitting a target. Balls take a Shift Action to ready in the Poké Ball Cannon.
+
+  - id: hazmat-suit
+    name: Hazmat Suit
+    group: Modern Age Gear
+    cost: 3500
+    slots:
+      - Body
+    effect: Acts as a Gas Mask but also grants the Hazard Immunity capability and immunity to non-damaging Poison Type Moves.
+    dataNote: It takes the Body and Head slots together (“Body + Head”).
+
+  - id: spacesuit
+    name: Spacesuit
+    group: Modern Age Gear
+    cost: 8000
+    slots:
+      - Body
+    effect: Grants Vacuum Immunity and Free Floating 4. Weighs 200 pounds and is thus difficult for most Trainers to use in normal gravity. A Robotic Age upgraded version costing an extra 2000 confers Hazard Immunity too and weighs only 100 pounds instead.
+    dataNote: It takes the Body and Head slots together (“Body + Head”).
+
+  - id: thermal-goggles
+    name: Thermal Goggles
+    group: Modern Age Gear
+    cost: 1000
+    slots:
+      - Head
+    effect: Allows you to see in the IR spectrum, enabling you to easily pick out a person or Pokémon in camouflage or to identify sources of heat.
+
+  - id: handheld-propeller
+    name: Handheld Propeller
+    group: Modern Age Gear
+    cost: 3500
+    slots:
+      - Off-Hand
+    equipped:
+      capabilityBonuses:
+        swim: 3
+    effect: Increases Swim speed by +3.
+
+  - id: lifting-frame
+    name: Lifting Frame
+    group: Robotic Age Gear
+    cost: 3000
+    slots:
+      - Main Hand
+    twoHanded: true
+    equipped:
+      capabilityBonuses:
+        power: 2
+    effect: A mechanized frame worn over each arm with motorized muscles. Grants +2 to Power Capability. The frames are too unwieldy to use other equipment such as weapons while wearing them.
+
+  - id: extendable-grabby-arm
+    name: Extendable Grabby Arm
+    group: Robotic Age Gear
+    cost: 750
+    slots:
+      - Main Hand
+    effect: A dexterous and flexible arm with a hand at the end. Can be used to grab and manipulate objects from 3 meters away.
+
+  - id: thermal-dampening-suit
+    name: Thermal Dampening Suit
+    group: Robotic Age Gear
+    cost: 2000
+    slots:
+      - Body
+    effect: The user is invisible to thermal imaging gear.
+
+  - id: treecko-gear
+    name: Treecko Gear
+    group: Robotic Age Gear
+    cost: 3500
+    slots:
+      - Main Hand
+      - Off-Hand
+      - Feet
+    equipped:
+      capabilities:
+        - capability: wallclimber
+    effect: Grants the Wallclimber capability.
+
+  - id: pheromone-emitter
+    name: Pheromone Emitter
+    group: Transhuman Age Gear
+    cost: 2000
+    slots:
+      - Accessory
+    effect: Emits pheromones as a Swift Action that give a +4 bonus to a Charm or Intimidate check against wild Pokémon. Requires a Pheromone Cartridge to use. Comes with 1 Cartridge. More can be bought for 250 apiece.
+
+  - id: sonic-filter
+    name: Sonic Filter
+    group: Transhuman Age Gear
+    cost: 2500
+    slots:
+      - Accessory
+    effect: Creates a portable field of directed white noise with a 2 meter radius when activated. Anyone within can hold a conversation normally, but anyone outside the field just hears static coming from the direction of the wearer. Moves with the Sonic Keyword aimed at a target within the field require 2 more on Accuracy Roll to hit.
+
+  - id: mind-aegis
+    name: Mind Aegis
+    group: Transhuman Age Gear
+    cost: 4000
+    slots:
+      - Head
+    effect: Grants a +6 bonus to Focus checks to resist Telepathy. If the wearer has the Iron Mind Edge, Mind Aegis grants the Mindlock capability instead.
+
+  - id: scrubbing-spray
+    name: Scrubbing Spray
+    group: Transhuman Age Gear
+    cost: 3500
+    slots:
+      - Off-Hand
+    effect: Sprays a chemical agent over an area that destroys most forensic evidence, such as trace biomatter. Perception checks to track someone or to search for forensic evidence take a -6 penalty. Requires a Scrub Cartridge to use. Comes with 1 Cartridge. More can be bought for 300 apiece.
+
+  - id: universal-translator
+    name: Universal Translator
+    group: Galactic Age Gear
+    cost: 10000
+    slots:
+      - Head
+    effect: You understand any spoken language recognized by the Universal Translator and can speak into it and have your words translated immediately. Usually programmed with all of the major human languages. Can be used to speak with Pokémon.
+
+  - id: gravity-modulation-suit
+    name: Gravity Modulation Suit
+    group: Galactic Age Gear
+    cost: 4000
+    slots:
+      - Body
+    effect: You may treat the local gravity as if it were 1 lower or 1 higher. Changing the setting on the suit is an At-Will Extended Action requiring time for the suit to adjust to the new settings.
+
+  - id: pokeradar
+    name: Pokéradar
+    group: Galactic Age Gear
+    cost: 5000
+    slots:
+      - Off-Hand
+    effect: Contrary to its name, this handheld device actually detects both human and Pokémon lifesigns in a 20 meter radius and can display their relative location to you on a screen. No information is given about specific species.
+
+  - id: x-ray-goggles
+    name: X-Ray Goggles
+    group: Galactic Age Gear
+    cost: 8000
+    slots:
+      - Head
+    equipped:
+      capabilities:
+        - capability: x-ray-vision
+    effect: Grants the user the X-Ray Vision Capability.
+
+  - id: dimensional-field-analyzer
+    name: Dimensional Field Analyzer
+    group: Genre Tech
+    category: keyItems
+    cost: 5000
+    effect: A handheld device the size of a Geiger counter for campaigns featuring time travel or interdimensional travel of some other sort. This device can be calibrated to recognize a ‘home’ universe or timeline and can measure the amount of difference between a parallel universe and that home universe.
+
+  - id: anomaly-detector
+    name: Anomaly Detector
+    group: Genre Tech
+    category: keyItems
+    cost: 2150
+    effect: When pointed at a person, Pokémon, or object, this handheld device can determine whether or not it belongs to this timeline or parallel universe. It gives no indication to the nature of the home universe, however.
+
+  - id: glitch-detection-crystal
+    name: Glitch Detection Crystal
+    group: Genre Tech
+    cost: 800
+    slots:
+      - Accessory
+    effect: A crystal necklace which begins to display pixelated effects and static when near Glitch phenomena. Pixellation and static effects intensify proportionally to proximity to the phenomena.

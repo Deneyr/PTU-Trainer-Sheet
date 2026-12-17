@@ -1345,8 +1345,8 @@ function renderEquipmentEditorVariant(selected=''){
  $('equipmentEditorVariant').innerHTML=`<option value="">CHOOSE…</option>${names.map(name=>`<option value="${esc(name)}" ${name===(selected||found?.variant?.name)?'selected':''}>${esc(name)}</option>`).join('')}`;
 }
 function renderEquipmentEditorWeapon(){
- const {WEAPON_TYPES,weaponRanks}=window.PTUEquipmentEngine,weapon=equipmentEditorWeapon,{skill,ranks}=weaponRanks(weapon);
- const moveField=rank=>`<label class="equipment-editor-field"><span>${rank.toUpperCase()} MOVE</span><select data-editor-weapon-move="${rank}"><option value="">NONE</option>${catalogFor('moves').filter(move=>move.weaponRank===rank).map(move=>`<option value="${esc(move.id)}" ${weapon.moves[rank]===move.id?'selected':''}>${esc(move.name)}${move.limitation&&move.limitation!=='None'?` · ${esc(move.limitation)}`:''}</option>`).join('')}</select></label>`;
+ const {WEAPON_TYPES,weaponRanks}=window.PTUEquipmentEngine,weapon=equipmentEditorWeapon,{skill,ranks}=weaponRanks(weapon,catalogFor('moves'));
+ const moveField=(rank,index)=>`<label class="equipment-editor-field"><span>${rank.toUpperCase()} MOVE</span><select data-editor-weapon-move="${index}"><option value="">NONE</option>${catalogFor('moves').filter(move=>move.weaponRank===rank&&Boolean(move.arcane)===weapon.arcane).map(move=>`<option value="${esc(move.id)}" ${weapon.moves[index]===move.id?'selected':''}>${esc(move.name)}${move.limitation&&move.limitation!=='None'?` · ${esc(move.limitation)}`:''}</option>`).join('')}</select></label>`;
  $('equipmentEditorWeapon').innerHTML=`<label class="equipment-editor-field"><span>WEAPON TYPE</span><select data-editor-weapon-type><option value="">NOT A WEAPON</option>${WEAPON_TYPES.map(type=>`<option value="${type}" ${weapon?.type===type?'selected':''}>${type}</option>`).join('')}</select></label>${weapon?`<label class="equipment-editor-field"><span>KIND</span><select data-editor-weapon-kind><option value="">Weapon</option><option value="arcane" ${weapon.arcane?'selected':''}>Arcane Weapon</option></select></label>${ranks.map(moveField).join('')}<p>A Simple Weapon grants one Move, at ${ranks[0]} ${skill}, and a Fine Weapon a second one, at ${ranks[1]}.${weapon.arcane?' Wielding it requires the Feature Arcane Training (GoT p. 44).':''}</p>`:''}`;
 }
 // Starts the card from the item: whatever the player already wrote is kept.
@@ -1355,7 +1355,7 @@ function fillEquipmentEditor(){
  if(!$('equipmentEditorName').value.trim())$('equipmentEditorName').value=item.name;
  const category=$('equipmentEditorCategory'),open=item.slots.map(label=>EQUIPMENT_SLOTS.find(slot=>slot.label===label).id).filter(id=>getEquipmentSlotIds().includes(id));
  if(!category.value&&open.length)category.value=open[0];
- if(item.weaponType&&!equipmentEditorWeapon){equipmentEditorWeapon={type:item.weaponType,arcane:!!item.arcane,moves:{...item.weaponMoves}};renderEquipmentEditorWeapon();}
+ if(item.weaponType&&!equipmentEditorWeapon){equipmentEditorWeapon={type:item.weaponType,arcane:!!item.arcane,moves:window.PTUEquipmentEngine.weaponMoveList(item.weaponMoves)};renderEquipmentEditorWeapon();}
 }
 function renderEquipmentEditorBonuses(){
  const container=$('equipmentEditorBonuses');
@@ -1426,11 +1426,11 @@ equipmentCardDialog.addEventListener('click',event=>{
 equipmentCardDialog.addEventListener('change',event=>{
  const field=event.target;
  if(field.id==='equipmentEditorItem'){fillEquipmentEditor();return;}
- if(field.dataset.editorWeaponMove!==undefined){equipmentEditorWeapon.moves[field.dataset.editorWeaponMove]=field.value;return;}
+ if(field.dataset.editorWeaponMove!==undefined){equipmentEditorWeapon.moves[Number(field.dataset.editorWeaponMove)]=field.value||null;return;}
  if(field.dataset.editorWeaponType!==undefined||field.dataset.editorWeaponKind!==undefined){
   // The Moves of the other kind of Weapon are not the same.
-  if(field.dataset.editorWeaponKind!==undefined)equipmentEditorWeapon={...equipmentEditorWeapon,arcane:field.value==='arcane',moves:{}};
-  else equipmentEditorWeapon=field.value?{arcane:false,moves:{},...equipmentEditorWeapon,type:field.value}:null;
+  if(field.dataset.editorWeaponKind!==undefined)equipmentEditorWeapon={...equipmentEditorWeapon,arcane:field.value==='arcane',moves:[null,null]};
+  else equipmentEditorWeapon=field.value?{arcane:false,moves:[null,null],...equipmentEditorWeapon,type:field.value}:null;
   renderEquipmentEditorWeapon();return;
  }
  if(field.dataset.equipmentEditorStat!==undefined){
@@ -1603,7 +1603,7 @@ function renderEquipment(){
 // Moves granted by the equipped Weapons at the current Ranks, with the figures the Weapon gives them (Core p. 287).
 function weaponMoves(){
  const engine=window.PTUEquipmentEngine;
- return equippedGear().filter(({card})=>card.weapon).flatMap(({card,slotId})=>engine.weaponMoveIds(card.weapon,slotId,rank).map(({id,rank:needed})=>({card,slotId,needed,move:listElement('move',{id})})).filter(entry=>entry.move).map(entry=>({...entry,attack:{...entry.move,...engine.weaponAttack(entry.move,card.weapon,slotId)}})));
+ return equippedGear().filter(({card})=>card.weapon).flatMap(({card,slotId})=>engine.weaponMoveIds(card.weapon,slotId,rank,catalogFor('moves')).map(({id,rank:needed})=>({card,slotId,needed,move:listElement('move',{id})})).filter(entry=>entry.move).map(entry=>({...entry,attack:{...entry.move,...engine.weaponAttack(entry.move,card.weapon,slotId)}})));
 }
 function weaponCards(button){
  const engine=window.PTUEquipmentEngine,moves=weaponMoves();

@@ -1,0 +1,74 @@
+# Arcane Weapon Moves: the homebrew gives them the Ranks of the other Weapon Moves.
+
+changes:
+  - type: move
+    id: arcane-fury
+    set:
+      weaponRank: Adept
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: energy-blast
+    set:
+      weaponRank: Adept
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: energy-sphere
+    set:
+      weaponRank: Adept
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: rending-spell
+    set:
+      weaponRank: Adept
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: resonance-beam
+    set:
+      weaponRank: Adept
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: secret-force
+    set:
+      weaponRank: Adept
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: arcane-storm
+    set:
+      weaponRank: Master
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: bane
+    set:
+      weaponRank: Master
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: cone-of-force
+    set:
+      weaponRank: Master
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: energy-vortex
+    set:
+      weaponRank: Master
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: magic-burst
+    set:
+      weaponRank: Master
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).
+
+  - type: move
+    id: spirit-lance
+    set:
+      weaponRank: Master
+    note: Soul Investment and Expanded Repertoire name Adept and Master Arcane Weapon Moves (decided by the user).

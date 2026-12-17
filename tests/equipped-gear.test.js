@@ -28,10 +28,13 @@ test('a card of the player’s own design works as before, without any item', ()
 
 test('the link and the Weapon of a card are saved, and invalid ones dropped', () => {
   const read = card => plain(engine.normalizeCards([{ id: 'a', name: 'A', categoryId: 'mainHand', ...card }], ['mainHand'])[0]);
-  const weapon = { type: 'Small Melee', arcane: false, moves: { Adept: 'cheap-shot', Master: 'gouge' } };
+  const weapon = { type: 'Small Melee', arcane: false, moves: ['cheap-shot', 'gouge'] };
   assert.deepEqual(read({ itemId: 'focus', itemVariant: 'Speed', weapon }), { ...read({}), itemId: 'focus', itemVariant: 'Speed', weapon });
   assert.deepEqual(read({ itemId: '<b>', itemVariant: 3, weapon: { type: 'toString' } }), read({}));
-  assert.deepEqual(read({ weapon: { ...weapon, arcane: true } }).weapon.moves, {}, 'Arcane Weapons have Novice and Expert Moves');
+  assert.deepEqual(read({ weapon: { ...weapon, moves: ['<b>'] } }).weapon.moves, [null, null]);
+  // Older saves key the two Moves by Rank: they are kept in order, whatever the Ranks of the rules version.
+  assert.deepEqual(read({ weapon: { ...weapon, moves: { Adept: 'cheap-shot', Master: 'gouge' } } }).weapon, weapon);
+  assert.deepEqual(read({ weapon: { ...weapon, arcane: true, moves: { Expert: 'bane' } } }).weapon.moves, [null, 'bane']);
 });
 
 test('worn items give their permanent effects', () => {
@@ -95,7 +98,7 @@ test('Arcane Weapons use Occult Education and Special attacks (GoT p. 44)', () =
 });
 
 test('every Weapon Move of the catalogue belongs to the Ranks of its kind of Weapon', () => {
-  const ranks = new Set([false, true].flatMap(arcane => [...engine.weaponRanks({ arcane }).ranks]));
-  for (const move of catalog.moves.filter(entry => entry.weaponRank)) assert.ok(ranks.has(move.weaponRank), move.name);
+  for (const move of catalog.moves.filter(entry => entry.weaponRank)) assert.ok(engine.weaponRanks({ arcane: Boolean(move.arcane) }, catalog.moves).ranks.includes(move.weaponRank), move.name);
+  assert.deepEqual([...engine.weaponRanks({ arcane: true }, catalog.moves).ranks], ['Novice', 'Expert']);
   for (const { id, weaponType } of catalog.items.filter(entry => entry.weaponType)) assert.ok(engine.WEAPON_TYPES.includes(weaponType), id);
 });

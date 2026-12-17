@@ -22,15 +22,23 @@
     'Long Range': { ac: 1, damageBase: 1, range: '12 meters, not within 4', twoHanded: true }
   });
 
-  // Skill and Ranks that open the two Moves of a Weapon (Core p. 287, GoT p. 44).
-  function weaponRanks(weapon) {
-    return weapon?.arcane ? { skill: 'Occult Education', ranks: ['Novice', 'Expert'] } : { skill: 'Combat', ranks: ['Adept', 'Master'] };
+  const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
+  // Skill and Ranks that open the two Moves of a Weapon (Core p. 287, GoT p. 44). Those of Arcane Weapons are the Ranks of
+  // the Arcane Weapon Moves of the rules version (moves: its catalogue), which a later version can change.
+  function weaponRanks(weapon, moves = []) {
+    if (!weapon?.arcane) return { skill: 'Combat', ranks: ['Adept', 'Master'] };
+    const ranks = RANKS.filter(rank => moves.some(move => move.arcane && move.weaponRank === rank));
+    return { skill: 'Occult Education', ranks: ranks.length === 2 ? ranks : ['Novice', 'Expert'] };
+  }
+  // The two Moves of a Weapon, first and second, whatever its Ranks. Older saves and the catalogue key them by Rank.
+  const POSITIONS = [['Novice', 'Adept'], ['Expert', 'Master']];
+  function weaponMoveList(moves) {
+    const list = Array.isArray(moves) ? moves : POSITIONS.map(names => names.map(name => moves?.[name]).find(Boolean));
+    return [0, 1].map(index => typeof list[index] === 'string' && ID.test(list[index]) ? list[index] : null);
   }
   function normalizeWeapon(value) {
     if (!value || typeof value !== 'object' || !Object.hasOwn(WEAPONS, value.type)) return null;
-    const weapon = { type: value.type, arcane: value.arcane === true, moves: {} };
-    weaponRanks(weapon).ranks.forEach(rank => { const id = value.moves?.[rank]; if (typeof id === 'string' && ID.test(id)) weapon.moves[rank] = id; });
-    return weapon;
+    return { type: value.type, arcane: value.arcane === true, moves: weaponMoveList(value.moves) };
   }
 
   function normalizeCards(value, categoryIds = [], fallbackCategoryId = null, legacyCategories = {}) {
@@ -173,9 +181,12 @@
   }
   // Moves a Weapon grants at these effective Ranks, 1 to 6: {Skill: rank}. In the Off-Hand slot, a one-handed Weapon
   // doesn't grant its second one (Core p. 287).
-  function weaponMoveIds(weapon, slotId, ranksOf) {
-    const { skill, ranks } = weaponRanks(weapon), RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
-    return ranks.filter((rank, index) => weapon.moves[rank] && ranksOf(skill) > RANKS.indexOf(rank) && !(index === 1 && slotId === 'offHand' && !WEAPONS[weapon.type].twoHanded)).map(rank => ({ rank: `${rank} ${skill}`, id: weapon.moves[rank] }));
+  // moves: the catalogue of the rules version, as for weaponRanks().
+  function weaponMoveIds(weapon, slotId, ranksOf, moves) {
+    const { skill, ranks } = weaponRanks(weapon, moves);
+    return ranks.map((rank, index) => ({ rank, index, id: weapon.moves[index] }))
+      .filter(({ rank, index, id }) => id && ranksOf(skill) > RANKS.indexOf(rank) && !(index === 1 && slotId === 'offHand' && !WEAPONS[weapon.type].twoHanded))
+      .map(({ rank, id }) => ({ rank: `${rank} ${skill}`, id }));
   }
 
   global.PTUEquipmentEngine = Object.freeze({
@@ -183,6 +194,7 @@
     MAX_CARDS,
     WEAPON_TYPES: Object.freeze(Object.keys(WEAPONS)),
     weaponRanks,
+    weaponMoveList,
     isTwoHanded,
     equip,
     equipmentEffects,

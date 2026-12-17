@@ -63,7 +63,7 @@ const FIELDS = {
   move: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
     keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', capabilities: 'array', note: 'string',
-    contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
+    contestType: 'string', contestEffect: 'string', weaponRank: 'string', arcane: 'boolean', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {

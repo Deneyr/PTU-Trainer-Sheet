@@ -10,6 +10,7 @@
   range: Cone 2
   effect: Arcane Fury’s Targets become Vulnerable on 19+.
   weaponRank: Novice
+  arcane: true
   limitation: None
   sourcePage: "44"
 
@@ -23,6 +24,7 @@
   range: WR, Blast 2
   effect: You gain +1 Special Attack on 19+.
   weaponRank: Novice
+  arcane: true
   limitation: None
   sourcePage: "44"
 
@@ -36,6 +38,7 @@
   range: Burst 1
   effect: You gain +1 Special Defense Combat Stage on 19+.
   weaponRank: Novice
+  arcane: true
   limitation: None
   sourcePage: "44"
 
@@ -49,6 +52,7 @@
   range: WR, 1 Target
   effect: The target loses a Tick of Hit Points on 16+.
   weaponRank: Novice
+  arcane: true
   limitation: None
   sourcePage: "44"
 
@@ -64,6 +68,7 @@
     All targets have their Special Defense lowered by 1 Combat Stage on 20+. This Effect Range is extended by +1 for each
     foe targeted by this Move.
   weaponRank: Novice
+  arcane: true
   limitation: None
   sourcePage: "44"
 
@@ -79,6 +84,7 @@
     When calculating damage, the target subtracts their Defense from Secret Force’s damage instead of their Special Defense.
     Secret Force is still otherwise Special.
   weaponRank: Novice
+  arcane: true
   limitation: Melee Weapons Only
   sourcePage: "45"
 
@@ -92,6 +98,7 @@
   range: WR, Blast 3
   effect: All targets of Arcane Storm are Slowed and Vulnerable for 1 Full Round.
   weaponRank: Expert
+  arcane: true
   limitation: Ranged Weapons only
   sourcePage: "45"
 
@@ -107,6 +114,7 @@
     The target loses a Tick of Hit Points at the start of their next three turns and suffers a -2 penalty to all Save Checks
     on those turns.
   weaponRank: Expert
+  arcane: true
   limitation: None
   sourcePage: "45"
 
@@ -120,6 +128,7 @@
   range: Cone 2, Push
   effect: Cone of Force Pushes all targets 2 meters, and lowers their Evasion by -2 for 1 full round..
   weaponRank: Expert
+  arcane: true
   limitation: Melee Weapons Only
   sourcePage: "45"
 
@@ -134,6 +143,7 @@
   keywords: [Vortex]
   effect: The target is put in a Vortex.
   weaponRank: Expert
+  arcane: true
   limitation: None
   sourcePage: "45"
 
@@ -147,6 +157,7 @@
   range: Burst 1, Friendly
   effect: Foes hit by Magic Burst can’t make Attacks of Opportunity for 1 full round.
   weaponRank: Expert
+  arcane: true
   limitation: Melee Weapons Only
   sourcePage: "45"
 
@@ -160,5 +171,6 @@
   range: Line 6
   effect: Spirit Lance deals +3 damage to all targets for each target beyond the first that it successfully hits.
   weaponRank: Expert
+  arcane: true
   limitation: None
   sourcePage: "45"

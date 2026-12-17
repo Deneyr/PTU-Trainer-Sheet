@@ -1,0 +1,26 @@
+# Homebrew: Poké Ball Accessories
+
+id: poke-ball-accessories
+name: Poké Ball Accessories
+category: pokeballs
+effect: These are assorted accessories for Poké Balls which don’t take the form of a Case and thus can be used on Poké Balls contained in Cases. Similar to Cases, however, they are attached with a Standard Action and removed with a Shift Action.
+items:
+  - id: bait-attachment
+    name: Bait Attachment
+    cost: 300
+    effect: These attachments affix a piece of bait to the triggering device of a Poké Ball. When the bait is taken, the attachment automatically triggers a capture attempt along with any effect that would be caused by a Poké Ball Case.
+
+  - id: camera-kit
+    name: Camera Kit
+    cost: 1200
+    effect: A small camera, microphone, and speaker set affixed to the outside of a Poké Ball or Case. These allow a Trainer to remotely release and command their Pokémon or attempt to capture a Pokémon.
+
+  - id: poke-ball-alarm
+    name: Poké Ball Alarm
+    cost: 1000
+    effect: A belt with six slots for Poké Balls. Poké Balls affixed to the belt are locked in place with a number pad password to unlock them. Tampering with the belt triggers the password prompt, and failure to input the correct password within a minute triggers a loud alarm system.
+
+  - id: poke-ball-tracking-chip
+    name: Poké Ball Tracking Chip
+    cost: 200
+    effect: A chip embedded in the inner workings of the Poké Ball that emits a signal allowing the Ball’s owner to remotely track the location of the Ball. Depending on the setting, these may be built in by default.
