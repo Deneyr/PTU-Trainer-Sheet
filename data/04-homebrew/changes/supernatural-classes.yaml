@@ -1,0 +1,170 @@
+# Supernatural Classes that the homebrew changes.
+
+classFeatures:
+  - class: sage
+    after: sage-sage-s-benediction
+    id: sage-mountain-of-faith
+    name: Mountain of Faith
+    tags: [+HP]
+    activation: Static
+    effect: Choose Wishmaster or Soothing Tone. You gain the Chosen Ability and learn its Connected Move.
+    choice:
+      label: Ability
+      of: ability
+      options:
+        - name: Wishmaster
+        - name: Soothing Tone
+    prerequisites: Sage, Expert Occult Education
+    relations:
+      requires:
+        - feature: sage-sage
+        - {skill: Occult Education, rank: Expert}
+
+changes:
+  - type: class
+    id: ninja
+    set:
+      tags: [Class, +Speed, Gift]
+      prerequisites: Novice Stealth
+    requires:
+      - {skill: Stealth, rank: Novice}
+
+  - type: feature
+    id: ninja-ninja
+    set:
+      tags: [Class, +Speed, Gift]
+      effect: |-
+        You learn the Moves Double Team and Poison Powder.
+        Bonus: You gain the Sneak’s Tricks Edge, even if you do not meet the prerequisites.
+      picks:
+        - id: sneaks-tricks
+          label: Edge
+          waive: all
+          fallback: true
+          edges:
+            - sneak-s-tricks
+
+  - type: feature
+    id: ninja-ninja-s-arsenal
+    set:
+      effect: You may craft an Antidote, Smoke Ball, Caltrops, or Toxic Caltrops for $100. You are treated as if you know the Moves Smokescreen, Spikes, and Toxic Spikes for any Features or Prerequisites.
+
+  - type: feature
+    id: ninja-poison-weapons
+    set:
+      activation: Static
+      effect: You learn the Moves Cross Poison and Poison Fang. You may use these Moves as Weapon Attacks when wielding Melee or Short Range Weapons.
+    unset: [trigger]
+    grants:
+      add:
+        - move: cross-poison
+        - move: poison-fang
+
+  - type: feature
+    id: ninja-genjutsu
+    set:
+      effect: |-
+        You form an Illusion around yourself. This Illusion may be used to hide yourself in a shroud of darkness if in darkness, or to make yourself look like a mundane object (such as a crate, potted plant, or similar). The Illusion can even fool Aura, concealing you from Aura Sight for its duration. However, the Illusion requires complete concentration, and is broken if you take any actions at all. Anyone that interacts with the Illusion directly may make an Occult Education or Intuition Check with a DC equal to 10 plus your Stealth Rank; if they succeed, the Illusion is broken.
+        Bonus: You gain the Blender Capability.
+    grants:
+      add:
+        - capability: blender
+
+  - type: feature
+    id: ninja-utility-drop
+    set:
+      effect: You may use a Smoke Ball, Caltrops, or Toxic Caltrops as a Free Action during your Shift. Instead of the Move’s usual area of effect, you leave one square of Smokescreen, Spikes, or Toxic Spikes on each square you leave as you Shift. Once you have placed 8 meters of Smoke, Spikes, or Toxic Spikes, you may not place any more.
+
+  - type: feature
+    id: ninja-weightless-step
+    set:
+      choice:
+        label: Ability
+        of: ability
+        options:
+          - name: Infiltrator
+          - name: Quick Feet
+      effect: Choose Infiltrator or Quick Feet. You gain the chosen Ability.
+    grants:
+      remove:
+        - ability: infiltrator
+
+  - type: class
+    id: oracle
+    grants:
+      add:
+        - ability: forewarn
+      remove:
+        - ability: pickup
+
+  - type: feature
+    id: oracle-oracle
+    set:
+      effect: You gain the Forewarn Ability.
+
+  - type: feature
+    id: oracle-unveiled-sight
+    set:
+      effect: You gain the Darkvision capability, and you may see through Invisibility and Illusions. You are immune to and ignore the effects of foes’ Moves with the Illusion keyword, and these Moves may not be activated against you. You may target characters removed from the field due to Ghost Step, Phasing, or any Ghost-Type Move as if they were in the square from which they disappeared, and you ignore the effects of the Blender and Stealth Capabilities. Additionally, when you spend AP to increase an Accuracy roll, you gain a +2 bonus instead of +1 (this bonus stacks with Instinctive Aptitude).
+    grants:
+      add:
+        - capability: darkvision
+
+  - type: feature
+    id: oracle-two-second-preview
+    set:
+      tags: [+Special Defense, Gift, Ranked 2]
+      picks:
+        - id: sight
+          label: Feature
+          waive: all
+          features:
+            - dive
+            - all-seeing-eyes
+        - id: reflex
+          label: Edge
+          waive: all
+          edges:
+            - hawkeye
+            - saw-that-coming
+      effect: Each Rank, you gain one of Dive or All-Seeing Eyes, and one of Hawkeye or Saw That Coming, even if you do not meet the prerequisites.
+      prerequisites: "Rank 1: 2 Oracle Features, Adept Perception; Rank 2: Prescience"
+    requiresByRank:
+      "1":
+        - {classFeatures: oracle, count: 2}
+        - {skill: Perception, rank: Adept}
+      "2":
+        - feature: oracle-prescience
+    grants:
+      remove:
+        - ability: instinct
+
+  - type: feature
+    id: sage-sage
+    set:
+      activation: X AP – Standard Action
+      effect: The target gains Damage Reduction equal to your Occult Education Rank doubled or their Tick Value, whichever is higher, for one full round. If used as a Standard Action on your turn to target one Ally, Sage costs 0 AP. However, you may pay 1 AP to use Sage as an Interrupt, or you may pay 1 AP to use Sage on two different Allies. You may spend 2 AP for both of these effects.
+      note: Multiple uses of Sage from different Trainers do not stack on the same target.
+
+  - type: feature
+    id: sage-sage-s-benediction
+    set:
+      effect: |-
+        The triggering ally gains an additional benefit as follows, depending on the Move used. The benefit takes effect before the Blessing and the attack that triggered it are resolved.
+        » Reflect: +1 Defense Combat Stage
+        » Light Screen: +1 Sp. Defense Combat Stage
+        » Safeguard: +1 Evasion
+        » Lucky Chant: +1 Accuracy
+
+  - type: feature
+    id: sage-lay-on-hands
+    remove: true
+
+  - type: feature
+    id: sage-highly-responsive-to-prayers
+    set:
+      trigger: You use Wish or Heal Bell, or an ally receives an Injury
+      effect: You may use the Sage Feature as a Free Action targeting one of the triggering allies. Multiple instances of Sage’s effect that you use may stack when used this way.
+      prerequisites: Mountain of Faith
+    requires:
+      - feature: sage-mountain-of-faith

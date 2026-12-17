@@ -1,0 +1,83 @@
+# Fighter Classes that the homebrew changes.
+
+changes:
+  - type: class
+    id: athlete
+    set:
+      prerequisites: Adept Athletics OR Novice Athletics, One of Athletic Initiative, Mounted Prowess, Power Boost, Stamina, or Swimmer
+    requires:
+      - any:
+          - {skill: Athletics, rank: Adept}
+          - all:
+              - {skill: Athletics, rank: Novice}
+              - any:
+                  - edge: athletic-initiative
+                  - edge: mounted-prowess
+                  - edge: power-boost
+                  - edge: stamina
+                  - edge: swimmer
+
+  - type: feature
+    id: training-regime-athlete
+    set:
+      effect: |-
+        You gain additional static bonuses based on your Trained Stats.
+        » Attack: You gain a +2 Bonus on Accuracy Checks to hit with Combat Maneuvers.
+        » Defense: You gain 5 Damage Reduction when Intercepting attacks.
+        » Special Attack: Your Damaging Athlete Moves may be your choice of Physical or Special, adding the appropriate Attack stat.
+        » Special Defense: You gain +1 Evasion against Combat Maneuvers and a +2 Bonus to Opposed Checks to resist them.
+        » Speed: When you Sprint, you double your Movement Capability instead of increasing it by 50%.
+
+  - type: feature
+    id: coaching-athlete
+    set:
+      effect: |-
+        Your Pokémon gains a bonus based on the type of Combat maneuver they are making. This Feature may be triggered once per Scene per Pokémon.
+        » Your Pokémon gains a +1 bonus to its Accuracy Roll, and a +1d6 bonus to any Opposed Acrobatics, Athletics, Combat, or Stealth Skill Checks.
+        » If your Pokémon was Sprinting, they double their Movement Capabilities instead of increasing by 50%, and they may make a Struggle Attack any time during their Sprint as a Free Action. They may continue their movement afterwards if they wish.
+        » If your Pokémon was making an Attack of Opportunity, they automatically hit.
+        » You may also activate this Feature to let your Pokémon Intercept for any Ally regardless of Loyalty, and they automatically succeed on the Skill Check to do so. They gain 5 DR for this Intercept.
+
+  - type: feature
+    id: hunter-surprise
+    set:
+      effect: Make two attack rolls for the triggering action, and use the better result to finalize the attack. If both attacks would hit, the target is Flinched. Surprise! may be used only once per Scene per target. If the triggering attack was a Poké Ball, Hand Net, Weighted Net, Glue Cannon, Cap Cannon, or Struggle Attack, Surprise! costs 1 AP to activate; otherwise, it costs 2 AP.
+    note: The core of the reference adds the Cap Cannon.
+
+  - type: class
+    id: roughneck
+    set:
+      prerequisites: Intimidating Presence
+    requires:
+      - edge: intimidating-presence
+
+  - type: feature
+    id: roughneck-roughneck
+    set:
+      activation: 1 AP – Free Action
+      trigger: You hit with an Attack on your turn
+      effect: One target of the attack loses a Combat Stage in the Stat of your choice. Roughneck may only be used once per Round.
+
+  - type: feature
+    id: roughneck-menace
+    set:
+      trigger: You hit a foe with the Terrorize Manipulation, or you activate Roughneck
+      effect: Until their next turn, the target has their Initiative lowered to 0. For one full round, attacks against them cause them to lose a Tick of Hit Points and become Vulnerable for one full round on 16+. Menace may only affect each foe once per Scene.
+
+  - type: feature
+    id: roughneck-mettle
+    set:
+      effect: Resolve Damage as if the triggering attack was resisted one step further. The triggering foe then loses 2 Combat Stages in the Attack Stat used by the triggering Attack.
+
+  - type: feature
+    id: roughneck-fearsome-display
+    set:
+      effect: |-
+        The Move gains additional effects. You may only use each of these effects once per Scene.
+        » Leer: Affected foes immediately Shift away from you using their highest available Movement capability. This movement provokes Attacks of Opportunity as normal.
+        » Chip Away: The target is considered Vulnerable against this attack, and may not activate Interrupts or Moves with the Shield Keyword in response to it.
+        » Headbutt: The target is automatically Flinched, and you may initiate a Push Maneuver against the target, using your Intimidate or Athletics skill. This Maneuver automatically hits, but you must still roll an opposed check.
+        » Glare: The target loses 2 Speed Combat Stages, and is Slowed for one full round. This occurs whether Glare hits or misses.
+        » Mean Look: The target is Suppressed for one full round, and has a random Move Disabled.
+        » Endure: You gain two Ticks of Temporary Hit Points, and gain 5 Damage Reduction for one full round.
+        » Slack Off: You are cured of one Status Affliction. You may activate Fearsome Display to use Slack Off even if you would be denied your turn by a Status Affliction.

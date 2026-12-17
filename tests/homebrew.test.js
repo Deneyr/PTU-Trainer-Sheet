@@ -270,3 +270,36 @@ test('Natural Fighter links the two Moves it lists for each terrain', () => {
   assert.equal(printed.length, 18);
   assert.deepEqual(homebrew.relations.grants['survivalist-natural-fighter'].map(link => find('moves', link.move).name).sort(), printed.sort());
 });
+
+test('Athlete opens with Adept Athletics alone, and Roughneck no longer needs Athletics', () => {
+  assert.equal(brewer({ skills: { Athletics: 'Adept' } }).check('athlete').ok, true);
+  assert.equal(trainer({ skills: { Athletics: 'Adept' } }).check('athlete').ok, false);
+  assert.equal(brewer({ edges: ['Intimidating Presence'] }).check('roughneck').ok, true);
+});
+
+test('Ninja gives Sneak’s Tricks and the Moves of Poison Weapons, and Weightless Step a choice', () => {
+  const sheet = brewer({ classes: ['Ninja'], features: ['ninja-poison-weapons', { featureId: 'ninja-weightless-step', choice: 'Quick Feet' }] });
+  const source = [...sheet.pickSources()].find(({ pick }) => pick.id === 'sneaks-tricks');
+  assert.deepEqual([...source.pick.edges], ['sneak-s-tricks']);
+  assert.deepEqual([...sheet.trainerMoves().keys()].map(move => move.name).sort(), ['Cross Poison', 'Double Team', 'Poison Fang', 'Poison Powder']);
+  assert.deepEqual([...sheet.trainerAbilities().keys()].map(ability => ability.name), ['Quick Feet']);
+  assert.equal(brewer({ skills: { Stealth: 'Novice' } }).check('ninja').ok, true, 'no Combat needed');
+});
+
+test('Oracle gives Forewarn, and Two-Second Preview gives a Feature and an Edge at each Rank', () => {
+  const abilities = sheet => [...sheet.trainerAbilities().keys()].map(ability => ability.name);
+  assert.deepEqual(abilities(brewer({ classes: ['Oracle'] })), ['Forewarn']);
+  assert.deepEqual(abilities(trainer({ classes: ['Oracle'] })), ['Pickup']);
+  const sheet = brewer({ classes: ['Oracle'], features: [{ featureId: 'oracle-two-second-preview', rank: 2 }] });
+  const allowed = Object.fromEntries([...sheet.pickSources()].map(({ pick, allowed }) => [pick.id, allowed]));
+  assert.deepEqual(allowed, { sight: 2, reflex: 2 });
+  assert.ok(!homebrew.relations.grants['oracle-two-second-preview']);
+});
+
+test('Mountain of Faith replaces Lay on Hands, and its Ability teaches its Connected Move', () => {
+  assert.ok(find('features', 'sage-lay-on-hands', published) && !find('features', 'sage-lay-on-hands'));
+  assert.ok(!JSON.stringify(homebrew.relations).includes('sage-lay-on-hands'));
+  const sheet = brewer({ classes: ['Sage'], features: [{ featureId: 'sage-mountain-of-faith', choice: 'Wishmaster' }] });
+  assert.deepEqual([...sheet.trainerAbilities().keys()].map(ability => ability.name), ['Wishmaster']);
+  assert.ok([...sheet.trainerMoves().keys()].some(move => move.name === 'Wish'));
+});
