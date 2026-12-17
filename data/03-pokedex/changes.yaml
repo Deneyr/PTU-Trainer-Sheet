@@ -1,9 +1,11 @@
-# An item named in the Evolution of Milotic, without rules.
+# An item named in the Evolution of Milotic.
 
 items:
   - section: evolutionary-items
     id: prism-scale
     name: Prism Scale
     group: Evolutionary Keepsakes
-    placeholder: true
+    cost: 3000
+    effect: Evolves Feebas
+    dataNote: The Pokédex only names it, in the Evolution of Milotic. Its price is the one of every Evolutionary Item (Core p. 298).
     sourcePage: "469"

@@ -1,0 +1,209 @@
+# Moves that the base version doesn’t have.
+
+- id: apple-acid
+  name: Apple Acid
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Cone 2
+  effect: The target’s Special Defense is lowered by 1 CS.
+  contestType: Smart
+  contestEffect: Unsettling
+
+- id: artillerolives
+  name: Artillerolives
+  frequency: EOT
+  ac: 3
+  damageBase: 5
+  damageClass: Special
+  range: 4, 2 Targets; or 4, 1 Target (see Effect)
+  effect: Once per Scene, you may create Slick Hazards in two Blasts 3, anywhere within range. If used on only 1 target, this Move gains the Double Strike keyword, and if Slick Hazards are created, you may create them in a single Blast 5, centered on the target.
+  special: The user may ignore Slick Hazards and does not have to stop shifting or become Vulnerable from them.
+
+- id: branch-poke
+  name: Branch Poke
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 2, 1 Target
+  effect: None
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: chloroblast
+  name: Chloroblast
+  frequency: Daily
+  ac: 3
+  damageBase: 12
+  damageClass: Special
+  range: Line 8, Smite, Spirit Surge
+  effect: The user’s Hit Points are reduced by 50% of their full Hit Point value. This Hit Point loss cannot be prevented or reduced in any way.
+  contestType: Beauty
+  contestEffect: Big Show
+
+- id: drum-beating
+  name: Drum Beating
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: The target’s Speed is lowered by 1 CS.
+  contestType: Smart
+  contestEffect: Big Show
+
+- id: flower-trick
+  name: Flower Trick
+  frequency: Scene x2
+  damageBase: 7
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: This Move cannot miss. If this Move hits, it is a Critical Hit.
+  contestType: Cool
+  contestEffect: Excitement
+
+- id: grassy-glide
+  name: Grassy Glide
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, Pass, Spirit Surge
+  effect: If the user is on Grassy Terrain, Grassy Glide may be used with Priority. After Grassy Glide has been resolved, the user may choose to create Grassy Terrain in the spaces Passed over (including those it started and ended in), that lasts for 5 turns. Any creatures in those spaces are affected as if by the Field Move Grassy Terrain, rather than any other Field Move.
+  contestType: Smart
+  contestEffect: Unsettling
+
+- id: grav-apple
+  name: Grav Apple
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: The target’s Defense is lowered by 1 CS. Once a Scene, if the area is Warped, you may have Grav Apple’s Damage Base be 12 instead (3d12+10 / 30).
+  contestType: Smart
+  contestEffect: Excitement
+
+- id: ivy-cudgel
+  name: Ivy Cudgel
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Ivy Cudgel may be any Type the user currently possesses. Ivy Cudgel is a critical hit on a roll of 18+.
+
+- id: jungle-healing
+  name: Jungle Healing
+  frequency: Daily x2
+  damageClass: Status
+  range: Burst 1
+  effect: The user and any allies in the burst regain Hit Points equal to 1/4 of their Maximum Hit Point Value, and are cured of any Persistent or Volatile Status Conditions.
+  contestType: Smart
+  contestEffect: Reflective Appeal
+
+- id: leafage
+  name: Leafage
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: None
+  contestType: Beauty
+  contestEffect: Steady Performance
+
+- id: matcha-gotcha
+  name: Matcha Gotcha
+  frequency: Scene x2
+  ac: 4
+  damageBase: 8
+  damageClass: Special
+  range: Cone 2
+  effect: After the targets take damage, choose one of the targets; the user gains HP equal to half of the damage they dealt to that target. Matcha Gotcha Burns all Legal Targets on 17+.
+
+- id: mould
+  name: Mould
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Once a Scene, if the target has a Status Affliction, you may have this Move’s Damage Base be 13 instead (4d10+10 / 35).
+  contestType: Smart
+  contestEffect: Incentives
+
+- id: snap-trap
+  name: Snap Trap
+  frequency: Scene x2
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target is trapped in a Vortex. The DC to escape the Vortex is increased by 3.
+  keywords: [Vortex]
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: solar-blade
+  name: Solar Blade
+  frequency: Scene x2
+  ac: 2
+  damageBase: 13
+  damageClass: Physical
+  range: Melee, 1 Target, Set-Up
+  setUpEffect: If the weather is not Sunny, the user gains +1 Combat Stage in Attack and Special Defense, and the user’s turn ends. If the weather is Sunny, immediately proceed to the Resolution Effect instead and this Move loses the Set-Up keyword.
+  resolutionEffect: The user attacks with Solar Blade. If the weather is Rainy, Sandstorming, or Hailing, Solar Blade’s Damage Base is lowered to 6 (2d6+8 / 15).
+  keywords: [Slice]
+  contestType: Cool
+  contestEffect: Special Attention
+
+- id: spicy-extract
+  name: Spicy Extract
+  frequency: Scene x2
+  damageClass: Status
+  range: Self or 4, 1 Target
+  effect: Choose either Attack or Special Attack. Raise the chosen Stat of the user or an ally within range by +3 Combat Stages. You cannot make the same choice twice in the same Scene.
+
+- id: strength-sap
+  name: Strength Sap
+  frequency: Daily x2
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The user gains Hit Points equal to the higher of the target’s Attack or Special Attack; the target then loses 1 Combat Stage in that Stat.
+  contestType: Smart
+  contestEffect: Incentives
+
+- id: syrup-bomb
+  name: Syrup Bomb
+  frequency: At-Will
+  ac: 5
+  damageBase: 6
+  damageClass: Special
+  range: 6, 1 Target, Smite
+  effect: The target and all foes adjacent to them are Slowed for 1 full Round. If an affected foe was already Slowed or Stuck, it becomes Stuck instead.
+
+- id: trailblaze
+  name: Trailblaze
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Full Action
+  effect: The user Shifts before or after attacking, ignoring Slow Terrain. If the user did not move through Slow Terrain during this Shift, raise the user’s Speed 1 Combat Stage.
+  contestType: Tough
+  contestEffect: Excitement
+
+- id: trop-kick
+  name: Trop Kick
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target receives a -5 penalty to damage rolls for 1 round.
+  contestType: Tough
+  contestEffect: Double Time

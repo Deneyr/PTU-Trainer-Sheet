@@ -1,0 +1,148 @@
+# Moves that the base version doesn’t have.
+
+- id: aura-wheel
+  name: Aura Wheel
+  frequency: Scene x2
+  ac: 2
+  damageBase: 11
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The user’s Speed is increased 1 CS.
+  special: If the user is in Hangry Mode, Aura Wheel is Dark-Type.
+  contestType: Cool
+  contestEffect: Special Attention
+
+- id: bolt-beak
+  name: Bolt Beak
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Against targets with a lower initiative that have not yet acted this round, Bolt Beak deals +10 damage.
+  contestType: Cool
+  contestEffect: Catching Up
+
+- id: double-shock
+  name: Double Shock
+  frequency: Daily x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Close Blast 2, Smite, Spirit Surge
+  effect: If the user is an Electric Type, they lose the Electric Type until the start of their next turn.
+
+- id: electro-drift
+  name: Electro Drift
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Melee, Dash, Pass
+  effect: After dealing damage, the user may Disengage 4 meters in a straight line. Whenever this Move deals Super-Effective Damage to a target, that target treats your Damage Roll as if it was increased by +10.
+
+- id: electro-shot
+  name: Electro Shot
+  frequency: Scene
+  ac: 4
+  damageBase: 13
+  damageClass: Special
+  range: Line 4, Full Action, Smite
+  effect: For 1 round, any ally that enters a square adjacent to the user, or starts movement there, may Disengage into any square of the Area of Effect of this Move without expending Movement, and then continue their Shift. If the user is in Rainy Weather, this Move is a Standard Action.
+
+- id: overdrive
+  name: Overdrive
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Cone 2, Sonic
+  effect: None
+  contestType: Cool
+  contestEffect: Attention Grabber
+
+- id: plasma-fists
+  name: Plasma Fists
+  frequency: Scene
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target, Smite
+  effect: The target’s next damaging Normal Type Move instead becomes Electric Type.
+  contestType: Cool
+  contestEffect: Special Attention
+
+- id: rising-voltage
+  name: Rising Voltage
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: Burst 2, Groundsource, Spirit Surge
+  effect: After Rising Voltage is resolved, you may create Electric Terrain in a Blast 7, centered on the user, that lasts for 5 turns. Any creatures in those spaces are affected as if by the Field Move Electric Terrain, rather than any other Field Move. This Effect may trigger only once per Scene.
+  contestType: Cool
+  contestEffect: Attention Grabber
+
+- id: supercell-slam
+  name: Supercell Slam
+  frequency: At-Will
+  ac: 3
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Dash, Pass
+  effect: If this Move misses, the user loses Hit Points equal to 1/4th of their Max Hit Points. A failure to hit due to a Move with the Shield keyword does not count as a miss. This Move cannot be used if Gravity is in effect.
+  contestType: Tough
+  contestEffect: Seen Nothing Yet
+
+- id: surge
+  name: Surge
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: The target cannot make Attacks of Opportunity for 1 full round.
+
+- id: thunder-cage
+  name: Thunder Cage
+  frequency: Daily x2
+  ac: 4
+  damageBase: 8
+  damageClass: Special
+  range: 8, Ranged Blast 2, Spirit Surge
+  effect: The targets are trapped in a Vortex. The DC to escape the Vortex is increased by 3.
+  keywords: [Vortex]
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: thunderclap
+  name: Thunderclap
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 3, 1 Target
+  effect: If a foe within Range uses a damaging Move, or leaves Range, the user may use this Move as an Interrupt against that foe. If they do, the target receives a -10 damage penalty to its next Move, or the triggering one, if any.
+
+- id: wildbolt-storm
+  name: Wildbolt Storm
+  frequency: Scene
+  ac: 5
+  damageBase: 10
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: The target is Paralyzed on a 15+.
+  keywords: [Wind]
+  contestType: Cool
+  contestEffect: Unsettling
+
+- id: zing-zap
+  name: Zing Zap
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Zing Zap Flinches the target on 15+.
+  contestType: Cool
+  contestEffect: Tease

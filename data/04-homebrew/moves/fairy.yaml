@@ -1,0 +1,142 @@
+# Moves that the base version doesn’t have.
+
+- id: alluring-voice
+  name: Alluring Voice
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Burst 1, Sonic, Spirit Surge
+  effect: After this Move has resolved, the user may choose to Confuse foes within 5m that have had any CS raised since the beginning of that foe’s last turn. This Effect may trigger only once per Scene.
+
+- id: butterfly-knife
+  name: Butterfly Knife
+  frequency: At-Will
+  ac: 3
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Slice
+  effect: If this Move is used successfully and consecutively on the same target, the Damage Base is increased by +4 to a maximum of 16. For example, the first hit would have a DB of 4; the second hit a DB of 8; the third hit a DB of 12; the fourth and further hits a DB of 16. If this Move misses or fails to damage its target, its Damage Base resets.
+  dataNote: "Its source skips the words “the Damage Base is increased by +4 to a”: they are those of Fury Cutter, the Move it comes from."
+
+- id: crush
+  name: Crush
+  frequency: At-Will
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target becomes Infatuated with the user on 17+.
+
+- id: decorate
+  name: Decorate
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The target gains +2 CS in both Attack and Special Attack.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+
+- id: fey-wild
+  name: Fey Wild
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Reckless
+  effect: The user’s Defense and Special Defense are each lowered by -1 Combat Stage.
+
+- id: fleur-cannon
+  name: Fleur Cannon
+  frequency: Scene
+  ac: 4
+  damageBase: 13
+  damageClass: Special
+  range: Line 9, Smite
+  effect: Lower the user’s Special Attack 2 Combat Stages after damage.
+  contestType: Beauty
+  contestEffect: Seen Nothing Yet
+
+- id: floral-healing
+  name: Floral Healing
+  frequency: Daily x2
+  damageClass: Status
+  range: Melee, 1 Target, Healing
+  effect: The target regains Hit Points equal to half of its full Hit Point value. If the field is Grassy Terrain, the target gains 2/3 of its full Hit Point value instead.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+
+- id: magical-torque
+  name: Magical Torque
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Dash, Pass
+  effect: Confuses all legal targets on 15+.
+  contestType: Cute
+  contestEffect: Catching Up
+
+- id: misty-explosion
+  name: Misty Explosion
+  frequency: Daily
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Burst 3, Friendly, Smite
+  effect: The user’s Hit Points are set to -50% of their full Hit Point value. This Hit Point loss cannot be prevented or reduced in any way. After Misty Explosion is resolved, create Misty Terrain in a Blast 7, centered on the user, that lasts for 5 turns. Any creatures in those spaces are affected as if by the Field Move Misty Terrain, rather than any other Field Move.
+  contestType: Cute
+  contestEffect: Sabotage
+
+- id: natures-madness
+  name: Nature’s Madness
+  frequency: Scene
+  ac: 4
+  damageClass: Special
+  range: 4, 1 Target
+  effect: The target loses 1/2 of their current Hit Points.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: spirit-break
+  name: Spirit Break
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target’s Special Attack stat is lowered 1 CS.
+  contestType: Tough
+  contestEffect: Sabotage
+
+- id: springtide-storm
+  name: Springtide Storm
+  frequency: Scene
+  ac: 5
+  damageBase: 10
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: If the user is not in Therian Forme, the user has each of its stats raised by +1 CS on a 16+. If the user is in Therian Forme, the target has each of its stats lowered by -1 CS on a 16+.
+  keywords: [Wind]
+  contestType: Cute
+  contestEffect: Desperation
+
+- id: strange-steam
+  name: Strange Steam
+  frequency: Scene x2
+  ac: 3
+  damageBase: 9
+  damageClass: Special
+  range: Burst 1
+  effect: The target is Confused on 17+.
+  contestType: Beauty
+  contestEffect: Good Show!
+
+- id: sugar-rush
+  name: Sugar Rush
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Full Action
+  effect: The user Shifts before or after attacking, ignoring Slow Terrain. If the user did not move through Slow Terrain during this Shift, raise the user’s Speed 1 Combat Stage.

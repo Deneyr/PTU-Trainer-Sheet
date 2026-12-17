@@ -1,0 +1,307 @@
+# Moves that the homebrew changes. The Moves with the keywords Slice and Wind are those that Sharpness and Wind Power list.
+
+changes:
+  - type: move
+    id: aerial-ace
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: aeroblast
+    set:
+      frequency: Scene
+
+  - type: move
+    id: air-cutter
+    set:
+      keywords: [Slice, Wind]
+
+  - type: move
+    id: air-slash
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: astonish
+    set:
+      damageBase: 6
+
+  - type: move
+    id: blizzard
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: cross-poison
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: cut
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: dark-void
+    set:
+      ac: 10
+
+  - type: move
+    id: dragon-claw
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: fairy-wind
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: fell-stinger
+    set:
+      damageBase: 5
+
+  - type: move
+    id: flying-press
+    set:
+      damageBase: 10
+
+  - type: move
+    id: fury-cutter
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: gust
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: heat-wave
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: howl
+    set:
+      frequency: EOT
+      range: Burst 1
+      effect: The user and all allies in the Burst have their Attack CS raised by 1.
+
+  - type: move
+    id: hurricane
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: icy-wind
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: judgment
+    set:
+      frequency: Scene
+
+  - type: move
+    id: leaf-blade
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: leech-life
+    set:
+      frequency: Scene x2
+      damageBase: 8
+
+  - type: move
+    id: luster-purge
+    set:
+      frequency: EOT
+
+  - type: move
+    id: magnetic-flux
+    set:
+      frequency: Scene x2
+      effect: Choose +1 or -1. All targets that are Electric-Type or have the Magnetic Capability receive that many Defense and Special Defense Combat Stages.
+      special: Grants Magnetic
+
+  - type: move
+    id: magnitude
+    set:
+      ac: 2
+
+  - type: move
+    id: metal-claw
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: mist-ball
+    set:
+      frequency: EOT
+
+  - type: move
+    id: mystical-fire
+    set:
+      damageBase: 8
+
+  - type: move
+    id: night-slash
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: ominous-wind
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: parabolic-charge
+    set:
+      ac: 2
+      damageBase: 7
+
+  - type: move
+    id: petal-blizzard
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: psycho-cut
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: rage
+    set:
+      damageBase: 6
+
+  - type: move
+    id: rapid-spin
+    set:
+      damageBase: 5
+      effect: Rapid Spin destroys all Hazards within 5 meters, removes Leech Seeds, and removes the user’s Trapped or Stuck status. If Rapid Spin hits, the user’s speed raises 1 CS.
+
+  - type: move
+    id: razor-leaf
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: razor-shell
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: razor-wind
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: sacred-sword
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: sandstorm
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: secret-sword
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: seed-flare
+    set:
+      range: 6, Ranged Blast 3, Smite, Spirit Surge
+
+  - type: move
+    id: shadow-claw
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: shock-wave
+    set:
+      frequency: EOT
+
+  - type: move
+    id: silver-wind
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: slash
+    set:
+      keywords: [Slice]
+
+  - type: move
+    id: solar-beam
+    set:
+      range: Line 6, Set-Up
+
+  - type: move
+    id: spacial-rend
+    set:
+      frequency: Scene x2
+      keywords: [Slice]
+
+  - type: move
+    id: spark
+    set:
+      damageBase: 7
+
+  - type: move
+    id: stored-power
+    set:
+      frequency: Scene x2
+
+  - type: move
+    id: sucker-punch
+    set:
+      damageBase: 7
+
+  - type: move
+    id: swagger
+    set:
+      ac: 5
+
+  - type: move
+    id: tackle
+    set:
+      damageBase: 4
+
+  - type: move
+    id: tailwind
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: thunder-wave
+    set:
+      ac: 4
+      effect: Thunder Wave Paralyzes the target. Targets immune to Electric Attacks are immune to Thunder Wave’s effects.
+
+  - type: move
+    id: triple-kick
+    set:
+      damageBase: 4
+      effect: After attacking with Triple Kick, hit or miss, the user may Disengage 2m and attack a different target with Triple Kick. This effect may be repeated a second time, targeting a creature that has not been targeted by either prior attack. Before making each attack roll, the user can elect to give up triggering all remaining additional shifts and attacks. Triple Kick gains +1 Accuracy and +2 DB for each attack that is given up. Triple Kick always benefits from the Technician Ability.
+
+  - type: move
+    id: twister
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: whirlwind
+    set:
+      keywords: [Wind]
+
+  - type: move
+    id: x-scissor
+    set:
+      keywords: [Slice]

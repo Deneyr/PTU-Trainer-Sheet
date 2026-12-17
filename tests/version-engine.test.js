@@ -28,11 +28,13 @@ changes:
   - {type: class, id: martial-artist, sourcePage: "4", set: {name: Fighter, prerequisites: None}}
 `
 };
-function dataWith(t, files = PATCH) {
+function dataWith(t, files = PATCH, draft = false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ptu-version-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.cpSync(path.join(root, 'data'), dir, { recursive: true });
-  fs.appendFileSync(path.join(dir, 'trunk.yaml'), '\n- {id: patched, name: Patched rules, packs: [99-test]}\n');
+  // Right after the published versions: a draft can't come before it.
+  const trunk = path.join(dir, 'trunk.yaml'), published = fs.readFileSync(trunk, 'utf8').split(/^(?=- id:)/m).filter(entry => !/draft: true/.test(entry)).join('');
+  fs.writeFileSync(trunk, `${published}\n- {id: patched, name: Patched rules, packs: [99-test]${draft ? ', draft: true' : ''}}\n`);
   fs.mkdirSync(path.join(dir, '99-test'));
   for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, '99-test', name), text);
   return dir;
@@ -74,6 +76,22 @@ test('a patch adds, changes and removes elements without touching the first vers
   assert.deepEqual([rootFeature.name, rootFeature.className, rootFeature.prerequisites], ['Fighter', 'Fighter', 'None'], 'the Class Feature follows its Class');
   assert.equal(patched.relations.requires['martial-artist-martial-artist'], undefined);
   assert.equal(byId(patched.features, 'martial-artist-second-strike').className, 'Fighter');
+});
+
+test('a draft is checked but not published', t => {
+  const dir = dataWith(t, PATCH, true);
+  assert.deepEqual(loadCatalog(dir).versions.map(version => version.id), ['base']);
+  assert.deepEqual(loadCatalog(dir, { drafts: true }).versions.map(version => version.id), ['base', 'patched']);
+  fs.appendFileSync(path.join(dir, 'trunk.yaml'), '- {id: later, name: Later, packs: []}\n');
+  assert.throws(() => loadCatalog(dir), /follows a draft/);
+});
+
+test('a large patch can be split, and a source without pages needs none', t => {
+  const dir = dataWith(t, { 'pack.yaml': '{id: test-patch, name: Test Patch, label: Test Patch, scope: Test}\n', 'edges.yaml': '- {id: patched-edge, name: Patched Edge, category: Combat, effect: New text., prerequisites: None}\n' });
+  fs.mkdirSync(path.join(dir, '99-test', 'changes'));
+  for (const [name, id] of [['one', 'swimmer'], ['two', 'acrobat']]) fs.writeFileSync(path.join(dir, '99-test', 'changes', `${name}.yaml`), `changes:\n  - {type: edge, id: ${id}, set: {effect: Changed.}}\n`);
+  const patched = catalogAt(loadCatalog(dir), 'patched');
+  assert.deepEqual(['swimmer', 'acrobat'].map(id => byId(patched.edges, id).effect), ['Changed.', 'Changed.']);
 });
 
 test('mistakes in a patch are rejected', t => {

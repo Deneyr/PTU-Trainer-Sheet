@@ -1,0 +1,17 @@
+# Only defined by the third version of the reference.
+
+- id: versatile
+  name: Versatile
+  effect: This move’s damage may be calculated with the user’s choice of Attack or Special Attack. If the Class of the Move is listed as “Versatile” as well, it always changes to match the chosen Stat.
+
+- id: slice
+  name: Slice
+  effect: Moves with this Keyword involve attacking with a sharpened blade and may be affected by certain effects such as the Sharpness Ability.
+
+- id: wind
+  name: Wind
+  effect: Moves with this Keyword produce wind and may be affected by certain effects such as the Wind Power Ability.
+
+- id: slick-hazards
+  name: Slick Hazards
+  effect: A Slick Hazard is a special type of Hazard. Any Pokémon or Trainer moving into a Slick Hazard is moved in a straight line, in the direction they entered, ignoring Movement Capabilities, until they are in a square that no longer contains a Slick Hazard, or they would be moved into a square they cannot enter. Foes must then end their Shift, and become Vulnerable for 1 full round. Slick Hazards affect larger Pokémon even if they are only partially standing on them. Foes standing on Slick Hazards may not Jump.

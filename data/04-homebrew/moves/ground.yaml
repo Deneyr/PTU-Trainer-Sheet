@@ -1,0 +1,107 @@
+# Moves that the base version doesn’t have.
+
+- id: clayball
+  name: Clayball
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 4, 1 Target, Dash, Push
+  effect: The user may push the target up to 2 meters away.
+
+- id: headlong-rush
+  name: Headlong Rush
+  frequency: Scene
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target, Smite, Reckless
+  effect: The user’s Defense and Special Defense are each lowered by -1 Combat Stage. Headlong Rush may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Headlong Rush Trips the target on a hit.
+  contestType: Tough
+  contestEffect: Big Show
+
+- id: high-horsepower
+  name: High Horsepower
+  frequency: Scene x2
+  ac: 3
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: High Horsepower may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, High Horsepower gains Smite.
+  contestType: Tough
+  contestEffect: Big Show
+
+- id: mudslide
+  name: Mudslide
+  frequency: Scene x2
+  ac: 4
+  damageBase: 8
+  damageClass: Special
+  range: 6, Ranged Blast 3, Groundsource
+  effect: Choose a direction. All legal targets are Pushed 2 meters in that direction.
+
+- id: sandstorm-sear
+  name: Sandstorm Sear
+  frequency: Scene
+  ac: 5
+  damageBase: 10
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: The target is Burned on a 15+.
+  keywords: [Wind]
+  contestType: Tough
+  contestEffect: Unsettling
+
+- id: scorching-sands
+  name: Scorching Sands
+  frequency: Scene x2
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: 5, 1 Target
+  effect: Scorching Sands Burns the target on 15+.
+  contestType: Smart
+  contestEffect: Steady Performance
+
+- id: shore-up
+  name: Shore Up
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: The user regains Hit Points equal to half of its full Hit Point value. If it is Sandstorming, the user gains 2/3 of its full Hit Point value instead. If it is Sunny, Rainy or Hailing the user gains 1/4 of their full Hit Point value instead.
+  contestType: Tough
+  contestEffect: Reflective Appeal
+
+- id: stomping-tantrum
+  name: Stomping Tantrum
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If the user’s last attack failed or missed, Stomping Tantrum is DB 15 (4d10+20 / 45) instead.
+  contestType: Tough
+  contestEffect: Unsettling
+  dataNote: Its source prints “4d10+10” for Damage Base 15.
+
+- id: thousand-arrows
+  name: Thousand Arrows
+  frequency: Scene
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: 6, 1 Target
+  effect: When calculating Weakness and Resistance for Thousand Arrows, Flying-Typed targets calculate damage as if Flying was neutral to Ground. Thousand Arrows ignores the Levitate ability. The target is knocked down to ground level, and loses all Sky or Levitate Speeds for 3 turns. During this time, they may be hit by Ground-Type Moves even if normally immune.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: thousand-waves
+  name: Thousand Waves
+  frequency: Scene
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Burst 1, Groundsource
+  effect: Legal Targets are Trapped for 2 rounds.
+  contestType: Tough
+  contestEffect: Tease

@@ -1,4 +1,4 @@
-# The Capabilities of the species that change form, and those whose rules the Pokédex doesn’t print (`placeholder: true`).
+# The Capabilities of the species that change form, and those whose rules the Pokédex doesn’t print. These come from the reference of the homebrew (`completed: true`).
 
 groups: []
 capabilities:
@@ -41,19 +41,15 @@ capabilities:
   - id: forme-change
     name: Forme Change
     group: Special
-    placeholder: true
+    completed: true
+    effect: The user is capable of changing formes through a Move, Ability, or other effect. Keep a set of Base Stats for each of the user’s forme. All Formes must have the same total HP Stat value. If anything (such as an Ability, Nature, Vitamin, etc.) alters the user’s base stats, all forms are affected in the same way.
     sourcePage: "418"
-
-  - id: illusory-disguise
-    name: Illusory Disguise
-    group: Special
-    placeholder: true
-    sourcePage: "544"
 
   - id: leaf-crafter
     name: Leaf Crafter
     group: Special
-    placeholder: true
+    completed: true
+    effect: The user knows how to make useful accessories from mere common leaves, seeds, and other mundane plant materials. Once per day as an extended action, the user may craft a Grass or Bug Type Booster or Brace. These Held Items last the rest of the day and then degrade.
     sourcePage: "72"
 
   - id: sticky-hold

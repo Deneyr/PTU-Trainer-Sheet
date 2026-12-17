@@ -1,0 +1,35 @@
+# Moves that the base version doesn’t have.
+
+- id: beak-blast
+  name: Beak Blast
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: 6, 1 Target, Priority
+  effect: Beak Blast must be declared at the start of the round. If the user is hit by a Melee attack this round, their attacker is Burned. At the end of the round, the user may shift and attack with Beak Blast.
+  contestType: Cool
+  contestEffect: Special Attention
+
+- id: bleakwind-storm
+  name: Bleakwind Storm
+  frequency: Scene
+  ac: 5
+  damageBase: 10
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: The target is Flinched on a 15+ and Frozen on a 19+.
+  keywords: [Wind]
+  contestType: Cool
+  contestEffect: Unsettling
+
+- id: dual-wingbeat
+  name: Dual Wingbeat
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: None
+  contestType: Cool
+  contestEffect: Reliable

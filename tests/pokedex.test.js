@@ -46,12 +46,17 @@ test('what a species names is in the catalogue', () => {
   }
 });
 
-test('placeholders have no rules, and PENDING.md lists them for the next version', () => {
-  const section = fs.readFileSync('PENDING.md', 'utf8').split(/^## /m).find(part => part.startsWith('Placeholders'));
-  const listed = [...section.matchAll(/^- \*\*.+?\*\*: (.+)\.$/gm)].flatMap(match => match[1].split(', ')).sort();
-  const found = LISTS.flatMap(list => catalog[list].filter(item => item.placeholder));
-  assert.deepEqual(listed, found.map(item => `${item.name} (p. ${item.sourcePage})`).sort());
-  for (const item of found) for (const field of ['effect', 'summary', 'details', 'activation', 'frequency']) assert.equal(item[field], undefined, item.id);
+test('nothing is left without rules in the base version', () => {
+  for (const list of LISTS) assert.deepEqual(catalog[list].filter(item => item.placeholder), [], list);
+  const completed = list => catalog[list].filter(item => item.completed);
+  assert.deepEqual(LISTS.map(list => completed(list).length), [30, 2, 2, 0]);
+  for (const item of LISTS.flatMap(completed)) assert.ok(item.effect && item.source === 'pokedex-playtest', item.id);
+  // The Abilities and Moves their rules name are there too.
+  for (const name of ['Chlorophyll', 'Leaf Guard', 'Overcoat', 'Run Away', 'Grass Pelt', 'Rivalry', 'Thick Fat', 'Designer']) assert.ok(catalog.abilities.some(item => item.name === name), name);
+  for (const name of ['Egg Bomb', 'Hyperspace Fury', ...completed('abilities').flatMap(item => item.connection || [])]) assert.ok(catalog.moves.some(item => item.name === name), name);
+  for (const form of ['Plant', 'Sandy', 'Trash']) assert.ok(species(`Wormadam ${form} Cloak Form`).abilities.advanced.includes('adaptability'), form);
+  const scale = catalog.items.find(item => item.id === 'prism-scale');   // Core p. 298: every Evolutionary Item costs $3000
+  assert.deepEqual([scale.cost, scale.effect], [3000, 'Evolves Feebas']);
 });
 
 test('the Capability Sticky Hold has the rules of the Ability (Core p. 331)', () => {
@@ -66,7 +71,7 @@ test('the build refuses a broken link, and a placeholder with rules', () => {
     fs.cpSync('data', copy, { recursive: true });
     const change = (file, from, to) => { const target = path.join(copy, '03-pokedex', file), text = fs.readFileSync(target, 'utf8'); assert.ok(text.includes(from), from); fs.writeFileSync(target, text.replace(from, to)); };
     change('species/fire.yaml', 'basic: [blaze', 'basic: [blazing');
-    change('abilities.yaml', '\n  placeholder: true', '\n  placeholder: true\n  effect: Invented');
+    change('abilities.yaml', '\n  completed: true', '\n  placeholder: true');
     assert.throws(() => loadCatalog(copy), error => /fire\.yaml.*blazing/.test(error.message) && /a placeholder has no rules/.test(error.message));
   } finally { fs.rmSync(copy, { recursive: true, force: true }); }
 });
@@ -80,5 +85,6 @@ test('the entry of a species links to the rules of what it names', () => {
   assert.ok(charizard.includes('87.5% male · 12.5% female') && charizard.includes('Pokédex Playtest 1.05+ · p. 32'));
   assert.ok(sheet.speciesRulesMarkup(species('Wormadam Plant Cloak Form')).includes('data-species-rules="wormadam-sandy-cloak-form"'), 'its other forms');
   for (const item of catalog.species) assert.doesNotMatch(sheet.speciesRulesMarkup(item), /undefined|\[object/, item.id);
-  assert.match(sheet.abilityRulesMarkup(catalog.abilities.find(item => item.placeholder)), /names it without giving its rules/);
+  assert.match(sheet.abilityRulesMarkup({ id: 'x', name: 'X', placeholder: true, sourcePage: '1' }), /names it without giving its rules/);
+  assert.match(sheet.abilityRulesMarkup(catalog.abilities.find(item => item.completed)), /only names it\. Its rules come from a community database/);
 });

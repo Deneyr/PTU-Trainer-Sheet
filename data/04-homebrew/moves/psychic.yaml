@@ -1,0 +1,220 @@
+# Moves that the base version doesn’t have.
+
+- id: eerie-spell
+  name: Eerie Spell
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: The user may choose to Disable the target’s last Move used. This effect may only be activated once per Scene.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: esper-wing
+  name: Esper Wing
+  frequency: Scene x2
+  ac: 4
+  damageBase: 8
+  damageClass: Special
+  range: Melee, Pass, Priority
+  effect: Esper Wing is a Critical Hit on an 18+.
+  contestType: Smart
+  contestEffect: Steady Performance
+
+- id: expanding-force
+  name: Expanding Force
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Burst 1, Spirit Surge
+  effect: After Expanding Force is resolved, you may create Psychic Terrain in a Blast 7, centered on the user, that lasts for 5 turns. Any creatures in those spaces are affected as if by the Field Move Psychic Terrain, rather than any other Field Move. This Effect may trigger only once per Scene.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: flash-step
+  name: Flash Step
+  frequency: EOT
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: This Move cannot miss. Before attacking, the user may Teleport 4 into a square adjacent to a foe as a Shift Action.
+
+- id: freezing-glare
+  name: Freezing Glare
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Freezing Glare Freezes the target on a 19+. Once per Scene, Freezing Glare may instead be used as an Ice-Type Move.
+  contestType: Beauty
+  contestEffect: Unsettling
+
+- id: instruct
+  name: Instruct
+  frequency: Scene x2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The target immediately reuses the attack it performed last, ignoring frequency, as a Free Action. They may choose new targets for the copied attack. Instruct may not be used if the Target’s last Move was a Set-Up Move, a Trigger Move, or Instruct, or if the Target is currently affected by Exhaust.
+  contestType: Smart
+  contestEffect: Catching Up
+
+- id: lumina-crash
+  name: Lumina Crash
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: The target’s Special Defense is lowered by -2 Combat Stages.
+
+- id: lunar-blessing
+  name: Lunar Blessing
+  frequency: Daily
+  damageClass: Status
+  range: Self
+  effect: The user regains Hit Points equal to 50% of its Hit Point total, cures all of its Status conditions, and gains +2 Evasion.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+
+- id: magic-powder
+  name: Magic Powder
+  frequency: Daily
+  ac: 2
+  damageClass: Status
+  range: 5, 1 Target
+  effect: The target gains the Psychic Type in addition to its other Types for 5 turns.
+  contestType: Smart
+  contestEffect: Safe Option
+
+- id: mystical-power
+  name: Mystical Power
+  frequency: Scene x2
+  ac: 4
+  damageBase: 7
+  damageClass: Special
+  range: 6, 2 Targets, Spirit Surge
+  effect: The user receives +1 Combat Stage in their highest non-HP stat.
+  contestType: Smart
+  contestEffect: Get Ready!
+
+- id: occult-razor
+  name: Occult Razor
+  frequency: Scene
+  ac: 5
+  damageBase: 11
+  damageClass: Physical
+  range: Melee, 1 Target, Slice
+  effect: This Move automatically Critically Hits targets at or below half of their Max Hit Points. After dealing damage, the target becomes Suppressed for 1 full round.
+
+- id: photon-geyser
+  name: Photon Geyser
+  frequency: Scene
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Burst 2
+  effect: This attack uses the highest of the user’s Attack or Special Attack Stat, though it remains a Special Move. This Move ignores any Abilities that would cause it to fail or miss, such as Dodge or Wonder Guard; those Abilities cannot be activated in response to Photon Geyser.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+
+- id: prismatic-laser
+  name: Prismatic Laser
+  frequency: Daily x2
+  ac: 4
+  damageBase: 16
+  damageClass: Special
+  range: Line 8, Smite, Exhaust
+  effect: None
+  contestType: Cool
+  contestEffect: Exhausting Act
+
+- id: psy-kick
+  name: Psy Kick
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 4, 1 Target, Dash, Push
+  effect: The user may push the target up to 2 meters.
+
+- id: psyblade
+  name: Psyblade
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Slice
+  effect: This Move deals +10 damage if the user or target are in Electric Terrain.
+
+- id: psychic-fangs
+  name: Psychic Fangs
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: Light Screen, Reflect and Aurora Veil cannot be declared in response to Psychic Fangs.
+  contestType: Smart
+  contestEffect: Steady Performance
+
+- id: psychic-noise
+  name: Psychic Noise
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Burst 1, Sonic
+  effect: Choose a legal target. The chosen target may not gain Hit Points or Temporary Hit Points from any source, until it is switched out. This counts as a Volatile Affliction.
+  contestType: Smart
+  contestEffect: Good Show!
+
+- id: psychic-terrain
+  name: Psychic Terrain
+  frequency: Daily x2
+  damageClass: Status
+  range: Field
+  effect: The Field becomes Weird for five rounds. While the Field is Weird, non-Flying and non-Levitating Pokémon cannot declare Priority or Interrupt Moves outside their own Initiatives. Damaging Psychic-Type attacks deal an additional 10 damage.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: psyshield-bash
+  name: Psyshield Bash
+  frequency: EOT
+  ac: 4
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The user gains +5 DR for one full round.
+  contestType: Smart
+  contestEffect: Good Show!
+
+- id: speed-swap
+  name: Speed Swap
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The user and the target trade Initiative values.
+  contestType: Cute
+  contestEffect: Inversed Appeal
+
+- id: take-heart
+  name: Take Heart
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: The user gains +1 CS in all its stats and cures all of its Status conditions.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+
+- id: twin-beam
+  name: Twin Beam
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 6, 2 Targets; or 6, 1 Target (see Effect)
+  effect: If used on only 1 target, this Move gains the Double Strike keyword.

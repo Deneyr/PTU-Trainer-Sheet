@@ -1,0 +1,186 @@
+# Moves that the base version doesn’t have.
+
+- id: blood-moon
+  name: Blood Moon
+  frequency: Scene x2
+  ac: 2
+  damageBase: 14
+  damageClass: Special
+  range: Line 4, Smite, Reckless
+  effect: After dealing damage, the user becomes Slowed and Vulnerable until the end of their next turn.
+
+- id: court-change
+  name: Court Change
+  frequency: Daily
+  damageClass: Status
+  range: Field
+  effect: All Blessings and Hazards swap which side that they belong to.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: doodle
+  name: Doodle
+  frequency: Scene
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The user gains 1 Ability of their choice from the target, and may also grant that Ability to an ally within range, both for the remainder of the encounter. This Move cannot miss.
+
+- id: fillet-away
+  name: Fillet Away
+  frequency: Daily x2
+  damageClass: Status
+  range: Self
+  effect: |-
+    The next successful damaging Psychic attack made by the user is automatically a Critical Hit. The user may sacrifice three Ticks of Hit Points. If they do so, choose one:
+    - Fillet Away becomes a Swift Action.
+    - An adjacent Ally gains 3 Ticks of Temporary Hit Points.
+
+- id: hyper-drill
+  name: Hyper Drill
+  frequency: Scene
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Pass, Smite
+  effect: Blessings or Moves with the Shield keyword may not be activated in response to this Move.
+
+- id: laser-focus
+  name: Laser Focus
+  frequency: Scene x2
+  damageClass: Status
+  range: Self
+  effect: The next successful damaging attack made by the user is automatically a Critical Hit.
+  contestType: Smart
+  contestEffect: Get Ready!
+
+- id: multi-attack
+  name: Multi-Attack
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Multi-Attack is the same Type as the Memory Disc, Plate, or Drive Item held.
+  contestType: Cool
+  contestEffect: Reflective Appeal
+
+- id: population-bomb
+  name: Population Bomb
+  frequency: Scene x2
+  ac: 5
+  damageBase: 8
+  damageClass: Physical
+  range: 4, 1 Target, Smite, Slice
+  effect: |-
+    Roll Accuracy for this Move 3 times. If one of these rolls succeeds, this Move hits. For each successful roll after the first, choose one of the following additional effects:
+    - The target is Vulnerable until the end of their next turn.
+    - The target’s Moves are resisted 1 step further until the end of their next turn.
+    - This Move’s damage cannot be resisted.
+    If one or more of the rolls crit, this Move is a Critical Hit, and you may choose an additional effect.
+
+- id: power-shift
+  name: Power Shift
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: The user’s Attack stat and Defense stat are switched and the user’s Special Attack stat and Special Defense stat are switched. These changes last for the remainder of the scene, or until the user is switched out or Fainted.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+
+- id: revelation-dance
+  name: Revelation Dance
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Revelation Dance is the same Type as the user’s primary Type (the first one listed in the Pokédex). Revelation Dance deals +5 Bonus Damage for every other Dance Move used by the user this round, to a maximum of +15.
+  contestType: Beauty
+  contestEffect: Reliable
+
+- id: revival-blessing
+  name: Revival Blessing
+  frequency: Daily
+  damageClass: Status
+  range: None
+  effect: An ally that Fainted this Scene may use a Move as a Free Action as if they were not Fainted, originating from a square adjacent to the user. The chosen ally may be a Pokémon in a Poké Ball.
+
+- id: shed-tail
+  name: Shed Tail
+  frequency: Scene
+  damageClass: Status
+  range: Self, Coat, Illusion, Interrupt, Shield
+  effect: If the user is hit by a Move while above 1/4th Hit Points, after being told how much damage it would deal, they may use this Move. The user is instead not hit by the triggering Move, and does not take any damage, nor are they affected by any of the Move’s effects. Instead, they lose 1/4th of their maximum Hit Points. This Hit Point loss cannot be prevented in any way. The user may then Disengage up to their full Movement as a Free Action, or be switched out, even if they are Trapped. They leave behind a Tail Token on any one square they occupied. The Tail Token counts as Rough Terrain for foes, and if an ally Shifts over it, they may remove it from the field to gain the same amount of Temporary Hit Points as the user lost when activating this Move. This Move may not be activated against Moves with the Sonic keyword.
+
+- id: spotlight
+  name: Spotlight
+  frequency: Daily
+  damageClass: Status
+  range: 6, 1 Target, Priority
+  effect: Until the end of the user’s next turn, the target is Blinded and Vulnerable.
+  contestType: Smart
+  contestEffect: Attention Grabber
+
+- id: stuff-cheeks
+  name: Stuff Cheeks
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: The user immediately consumes one of its Food Buffs, regardless of any conditions that need to be met, gaining its benefit if applicable. If a Buff is consumed, the user’s Defense CS is raised by 2.
+  contestType: Cute
+  contestEffect: Get Ready!
+
+- id: tearful-look
+  name: Tearful Look
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Burst 1, Social, Friendly
+  effect: Tearful Look lowers all Legal Targets’ Attack and Special Attack 1 Combat Stage.
+  contestType: Cute
+  contestEffect: Sabotage
+
+- id: teatime
+  name: Teatime
+  frequency: Scene
+  damageClass: Status
+  range: Field, Social
+  effect: All participants in the battle may choose to immediately consume one of their Food Buffs, regardless of if the conditions to do so are met.
+  contestType: Cute
+  contestEffect: Safe Option
+
+- id: tera-blast
+  name: Tera Blast
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Versatile
+  range: 8, 1 Target, Versatile
+  effect: If the user is Terastalized, this move’s Type becomes the user’s Tera Type.
+
+- id: tera-starstorm
+  name: Tera Starstorm
+  frequency: Scene
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: "Place a Star Shard in any square of the Area of Effect. Any ally entering that square, or starting their turn on it, may consume the Shard to gain a +10 Damage Bonus on their next successful damaging attack. If a target has changed Forme, this attack is one step more effective against that target. This may not cause the Effectiveness to be raised above Doubly Super Effective. Note: Changing Forme includes any effect that switches Base Stat Sets, such as the Abilities like Stance Change or Schooling; Mega Evolution; Dynamax; Terastilization; or being in any Altered, Origin, or Primal Forme; even if they started the encounter that way."
+
+- id: terrain-pulse
+  name: Terrain Pulse
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: Close Blast 3
+  effect: If the user is under the effects of a Terrain, Terrain Pulse has a Damage Base of 10 (3d8+10 / 24). In addition, Terrain Pulse becomes the Type that corresponds with the Move that creates that Terrain. (For example, if in Misty Terrain, it would become Fairy Type.) If the user is under the effects of multiple Terrains, choose one to affect this Move.
+  contestType: Cool
+  contestEffect: Reflective Appeal
+
+- id: tidy-up
+  name: Tidy Up
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: Choose Slow or Rough Terrain. The chosen Terrain, any Terrain Effects of your choice caused by Moves, and all Hazards are removed from the squares within a Burst 4. Then, the user’s Attack and Speed are raised by +1 Combat Stage.

@@ -1,3 +1,7 @@
+## v0.4.159
+- The 36 elements that the Pokédex names without rules are completed, so the base version stands on its own: 30 Abilities, Hyperspace Hole, Forme Change, Leaf Crafter and Prism Scale. Hyperspace Fury, which the entry of Hoopa names, is added. Their rules say where they come from.
+- Wormadam has Adaptability instead of “Adaptation”, and Zorua and Zoroark no longer have “Illusory Disguise”, which no source explains: they keep Illusionist.
+
 ## v0.4.158
 - Added the Pokédex Playtest 1.05+: 735 entries, with Base Stats, Abilities, Evolution, Capabilities, Skills and Move lists. Mega Evolutions and other forms are included.
 - Search a species at the top of the Pokémons & Party tab to open its entry. Its Abilities, Moves, Capabilities and relatives open their own rules, and BACK returns to the entry.

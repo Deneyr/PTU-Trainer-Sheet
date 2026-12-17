@@ -1,0 +1,130 @@
+# Moves that the base version doesn’t have.
+
+- id: astral-barrage
+  name: Astral Barrage
+  frequency: Daily
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: 8, Ranged Blast 2, Smite, Friendly
+  effect: Legal targets hit by Astral Barrage are Slowed for one full round.
+  contestType: Smart
+  contestEffect: Unsettling
+
+- id: beckon
+  name: Beckon
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: 7, 1 Target, Sonic
+  effect: The target immediately Shifts towards the user, forfeiting their next Shift Action. This movement does not provoke Attacks of Opportunity. On 17+, the target additionally is Infatuated with the user and Trapped.
+
+- id: bitter-malice
+  name: Bitter Malice
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Legal targets hit by Bitter Malice are Stuck and Trapped until the end of their next turn on a 19+. Once a Scene, if Bitter Malice’s target has a Status Condition, you may have Bitter Malice’s Damage Base be 12 instead (3d12+10 / 30).
+  contestType: Smart
+  contestEffect: Unsettling
+
+- id: infernal-parade
+  name: Infernal Parade
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Special
+  range: 8, Ranged Blast 2
+  effect: Legal targets hit by Infernal Parade are Burned on a 17+. Once a Scene, if at least one of Infernal Parade’s targets has a Status Condition, you may have Infernal Parade’s Damage Base be 12 instead (3d12+10 / 30).
+  contestType: Beauty
+  contestEffect: Sabotage
+
+- id: last-respects
+  name: Last Respects
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: |-
+    This Move gains additional Effects depending on the number of allies that have Fainted this Scene. These Effects are cumulative.
+    - 1: The target is Flinched on 15+.
+    - 2: The target is Cursed on 17+.
+    - 3: This Move gains Smite.
+    Once per Scene, this Move may deal damage of a Type of any of the Fainted allies instead of Ghost. This does not affect whether this Move gains STAB or not.
+
+- id: moongeist-beam
+  name: Moongeist Beam
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: Line 6
+  effect: This Move ignores any Abilities that would cause it to fail or miss, such as Dodge or Wonder Guard; those Abilities cannot be activated in response to Moongeist Beam.
+  contestType: Smart
+  contestEffect: Good Show!
+
+- id: poltergeist
+  name: Poltergeist
+  frequency: Scene
+  ac: 4
+  damageBase: 11
+  damageClass: Physical
+  range: 8, Ranged Blast 3, Smite
+  effect: If a target is holding a Held Item or Main or Off-Hand item, they must either drop it immediately or lose a Tick of Hit Points. This may only cause a target to lose at most one Tick of Hit Points, no matter how many items they were holding. On each of the target’s subsequent turns, if it is still holding the item(s) in question it loses a Tick of Hit Points.
+  contestType: Smart
+  contestEffect: Unsettling
+
+- id: rage-fist
+  name: Rage Fist
+  frequency: Scene x2
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If the user has at least 1 Injury when using this Move, its Damage Base gets doubled to DB 10 (3d8+10 / 24). Additionally, if the user is under 50% Max HP, this Move instead becomes DB 12 (3d12+10 / 30) and cannot miss.
+
+- id: shadow-bone
+  name: Shadow Bone
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target’s Defense is lowered by 1 Combat Stage on a 17+.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: spectral-thief
+  name: Spectral Thief
+  frequency: Scene
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Before rolling damage, transfer all Combat Stages on the target to the user.
+  contestType: Smart
+  contestEffect: Attention Grabber
+
+- id: spirit-shackle
+  name: Spirit Shackle
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: 8, 1 Target
+  effect: The Target is Trapped for 2 rounds.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: spook
+  name: Spook
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Special
+  range: 4, 1 Target
+  effect: Lower the target’s Special Defense by -1 Combat Stage on 18+.

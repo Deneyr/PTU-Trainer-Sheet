@@ -1,0 +1,994 @@
+# Abilities that the base version doesn’t have.
+
+- id: accelerate
+  name: Accelerate
+  activation: Scene x2 – Free Action
+  effect: The user may use a damaging Move to which they add STAB as a Priority Move. If the Move hits, the user adds half their Speed Stat to the Damage Roll. If the Move already had Priority, the attack gains a +4 Bonus to Accuracy.
+
+- id: anchored
+  name: Anchored
+  activation: Static
+  effect: |-
+    Dhelmise has an Anchor token on the field, which occupies one square as if it is Medium sized but is otherwise ignored for cover and targeting. Dhelmise cannot move or be moved more than 3 meters away from its Anchor, willingly or otherwise. The Anchor token itself cannot be pushed, pulled, or moved against Dhelmise’s will in any way. Dhelmise may shift their Anchor Token as a Swift Action, moving it to any open space within 3 meters of itself.
+    Bonus: When the user Shifts the Anchor, it may immediately afterwards originate a damaging attack from its Anchor if it has the appropriate action available, giving that attack the following properties: the attack’s range changes to “Melee, 1 Target”, the attack deals +2d6 damage, and the attack’s Class changes to Physical if it wasn’t already.
+
+- id: ball-fetch
+  name: Ball Fetch
+  activation: Scene – Free Action, Reaction
+  trigger: A Pokémon is Released onto the battlefield
+  effect: The user may move up to their speed as a Free Action. They must end this movement closer to the triggering Pokémon.
+
+- id: battery
+  name: Battery
+  activation: Scene x2 – Swift Action
+  effect: The target’s next Special Attack deals +2d6+4 damage. If that attack is Electric-Typed, it deals +3d6+6 more damage instead.
+
+- id: beast-boost
+  name: Beast Boost
+  activation: At-Will – Free Action
+  trigger: The user’s Damaging Attack causes an opponent to Faint
+  effect: The user receives +1 Combat Stage in their highest non-HP stat.
+
+- id: berserk
+  name: Berserk
+  activation: At-Will – Free Action
+  trigger: The user drops to half HP or below for the first time in an encounter, or becomes Enraged
+  effect: The user receives +1 Special Attack Combat Stage.
+
+- id: chemical-romance
+  name: Chemical Romance
+  activation: Static
+  keywords: [Connection]
+  connection: Sweet Scent
+  effect: Connection – Sweet Scent. Whenever the user hits a male target with Poison Gas, Smog, Sweet Scent, Toxic, or Venom Drench, that target becomes Infatuated with the user.
+
+- id: chilling-neigh
+  name: Chilling Neigh
+  activation: At-Will – Free Action
+  trigger: The user causes a foe to Faint with a damaging attack
+  effect: The user’s Attack is raised by 1 Combat Stage. In addition, all foes within 3m of the user take a -2 penalty to evasion for one full round.
+
+- id: comatose
+  name: Comatose
+  activation: At-Will – Shift Action
+  effect: |-
+    The user falls Asleep, and regains a Tick of Hit Points.
+    Bonus: The user may act normally while Asleep and ignores all other penalties from being Asleep. While Asleep, the user does not make Save Checks to wake up, and wakes up from being hit only if they want to.
+  dataNote: "Its source prints “Move Action”, an action that doesn’t exist: it is read as a Shift Action."
+
+- id: corrosion
+  name: Corrosion
+  activation: Static
+  effect: The user’s Poison-Type attacks are resisted one step less, and deal damage to Immune targets as if they were doubly resisted. The user may Poison and Poisons Steel and Poison-Type Pokémon.
+  dataNote: "“Poison and Poisons” is what its source prints: a word may be missing."
+
+- id: cotton-down
+  name: Cotton Down
+  activation: Scene – Free Action, Reaction
+  trigger: The user is hit by an attack
+  effect: All Pokémon in a Burst 1 around the user have their speed lowered by 1 CS, and are Slowed for one full round.
+
+- id: curious-medicine
+  name: Curious Medicine
+  activation: Scene – Swift Action
+  effect: |-
+    All allies within 2m of the user have their CS reset to their default values.
+    Special: The user may instead trigger this as a Free Action Reaction when entering the field.
+
+- id: dancer
+  name: Dancer
+  activation: Scene x2 – Free Action
+  trigger: Someone within 10 meters uses a Status-Class Dance Move
+  effect: The user may immediately use the triggering Move as a Free Action.
+
+- id: dauntless-shield
+  name: Dauntless Shield
+  activation: Static
+  effect: The user’s default Defense Combat Stages are increased by +1.
+
+- id: dazzling
+  name: Dazzling
+  activation: Scene x2 – Swift Action
+  effect: |-
+    For the rest of the Scene, the target’s Initiative is lowered by 10 and cannot use Priority Moves.
+    Bonus: Interrupt Moves may not be declared in response to the user’s actions.
+
+- id: disguise
+  name: Disguise
+  activation: Daily – Free Action
+  keywords: [Defensive]
+  trigger: The user is hit by a Damaging Move.
+  effect: The triggering attack instead misses and has no effect. The user then gains +1 CS in a Stat of their choice. Defensive.
+
+- id: dragons-maw
+  name: Dragon’s Maw
+  activation: Scene x2 – Free Action
+  trigger: The user hits with a damaging Dragon-Type Move
+  effect: One target hit by the attack becomes one stage more vulnerable to the attack (applied after all other modifiers). Immune targets are treated as initially double-resistant for the purposes of this Ability, and may be damaged normally.
+
+- id: electric-surge
+  name: Electric Surge
+  activation: Scene x3 – Swift Action
+  effect: The Field becomes Electrified, as if affected by the Move Electric Terrain, for one full round.
+
+- id: emergency-exit
+  name: Emergency Exit
+  activation: Scene – Free Action
+  keywords: [Defensive]
+  effect: |-
+    When the user’s Hit Points drop below half their maximum, their trainer may immediately recall the user and send out another Pokémon as a Free Action. If the user hasn’t taken their turn yet, their replacement may act this round. Defensive.
+    Bonus: The user is immune to being Trapped.
+
+- id: flavorful-aroma
+  name: Flavorful Aroma
+  activation: At-Will – Free Action
+  keywords: [Connection]
+  connection: Aromatic Mist
+  trigger: The user uses Aromatic Mist
+  effect: Connection – Aromatic Mist. All allies affected by Aromatic Mist gain +1 to Accuracy Rolls and +5 to Damage Rolls for one full round.
+
+- id: fluffy
+  name: Fluffy
+  activation: Static
+  keywords: [Defensive]
+  effect: The user resists damaging Melee attacks one step further, but resists Fire-Type attacks one step less. Defensive.
+
+- id: full-metal-body
+  name: Full Metal Body
+  activation: Static
+  keywords: [Defensive]
+  effect: The user’s Combat Stages may not be lowered by the effect of foes’ Features, Abilities, or Moves. Status Afflictions may still alter their Combat Stages. Defensive.
+
+- id: galvanize
+  name: Galvanize
+  activation: At-Will – Free Action
+  trigger: The user uses a Normal-Type damaging Move
+  effect: The Move is changed to be Electric-Type.
+
+- id: glisten
+  name: Glisten
+  activation: Static
+  keywords: [Defensive]
+  effect: |-
+    The user is immune to Fairy-Type attacks. Defensive.
+    Bonus: If the user is hit by a damaging Fairy-Type attack, they receive +1 Defense or Special Defense Combat Stages.
+
+- id: gorilla-tactics
+  name: Gorilla Tactics
+  activation: Scene – Swift Action
+  trigger: The user uses a Move
+  effect: The user gains a +10 bonus to damage rolls until the end of the Scene, including on the triggering Move. However, until the end of the Scene, they may only use Moves that they have already used in this Scene before triggering this Ability (the triggering Move is included in those usable).
+
+- id: grassy-surge
+  name: Grassy Surge
+  activation: Scene x3 – Swift Action
+  effect: The Field becomes Grassy, as if affected by the Move Grassy Terrain, for one full round.
+
+- id: grim-neigh
+  name: Grim Neigh
+  activation: At-Will – Free Action
+  trigger: The user causes a foe to Faint with a damaging attack
+  effect: The user’s Special Attack is raised by 1 Combat Stage. In addition, all foes within 3m of the user take a -2 penalty to Accuracy for one full round.
+
+- id: gulp-missile
+  name: Gulp Missile
+  activation: Scene x2 – Free Action
+  keywords: [Connection]
+  connection: Stockpile
+  trigger: The user uses Stockpile, Surf, or Dive
+  effect: Connection – Stockpile. The next time the user is damaged, it rolls an AC 4 Physical Attack against the attacker, even if the user Faints. On a hit, the target loses 2 ticks of HP. In addition, if the hit roll was successful, on an even roll the target is Paralyzed; on an odd roll, the target instead loses 1 Defense CS.
+
+- id: horde-break
+  name: Horde Break
+  activation: At-Will – Free Action
+  trigger: The user changes from School Form to Solo Form
+  effect: The user is cured of all Status Conditions.
+
+- id: hunger-switch
+  name: Hunger Switch
+  activation: Static
+  effect: At the beginning of each of the user’s turns, the user must choose whether it’s in Full Belly Mode or Hangry Mode until the beginning of its next turn. In Full Belly Mode, it gains a +2 bonus to Accuracy. In Hangry Mode, it gains a +5 Bonus to Damage Rolls.
+
+- id: ice-face
+  name: Ice Face
+  activation: Static
+  effect: The user begins the battle with two ticks of temporary hit points. As a Standard Action in Hail, they may gain two ticks of temporary hit points. The user is immune to damage from Hail. While the user has Temporary Hit Points from this Feature, it is in Ice Face form, otherwise it is in Noice Face form.
+
+- id: ice-scales
+  name: Ice Scales
+  activation: Static
+  keywords: [Defensive]
+  effect: The user resists Special Moves one step further. Defensive.
+
+- id: innards-out
+  name: Innards Out
+  activation: Scene x2 – Free Action
+  trigger: The user is hit by a Damaging Attack
+  effect: The user resists the triggering attack one step further. After the attack is resolved, a foe within 2 meters loses Hit Points equal to twice the amount of Hit Points lost by the user from the triggering attack, even if the triggering attack caused the user to Faint.
+
+- id: intrepid-sword
+  name: Intrepid Sword
+  activation: Static
+  effect: The user’s default Attack Combat Stages are increased by +1.
+
+- id: liquid-voice
+  name: Liquid Voice
+  activation: At-Will – Free Action
+  trigger: The user uses a Move with the Sonic keyword
+  effect: The triggering move loses the Sonic keyword, but gains the Friendly keyword and becomes Water Typed. If the Move was a Status Class Move, you may treat it as a Special Move with DB1.
+
+- id: long-reach
+  name: Long Reach
+  activation: Static
+  effect: The user may use damaging attacks as if they had a range of “8, 1 Target” instead of their usual range.
+
+- id: merciless
+  name: Merciless
+  activation: Static
+  effect: If the user hits a poisoned target with a damaging attack, it automatically becomes a Critical Hit.
+
+- id: mimicry
+  name: Mimicry
+  activation: Scene – Free Action
+  effect: |-
+    The user changes their Type to match the field. Pick one type from the following table. If two or more rows are relevant (such as because of Weather), pick one.
+    Beach: Ground or Water
+    Cave: Rock or Dark
+    Desert: Ground or Rock
+    Forest: Grass
+    Freshwater / Ocean: Water
+    Grassland: Normal or Grass
+    Marsh: Water or Poison
+    Mountain: Rock or Ground
+    Rainforest: Grass or Poison
+    Taiga: Ice or Grass
+    Tundra: Ice
+    Urban: Normal or Steel
+    Sunny: Fire
+    Rainy: Water
+    Hailing: Ice
+    Sandstorming: Rock
+    Your GM may provide additional options should they choose (for instance, an Ethereal Forest may provide Psychic and Fairy options.) Note: This table may be used for Camouflage, too.
+
+- id: mirror-armor
+  name: Mirror Armor
+  activation: At-Will – Free Action, Reaction
+  trigger: A foe’s Move or Ability directly lowers the user’s CS (including Effect Ranges, but not including things like Status)
+  effect: The user’s CS are instead not lowered, and the triggering foe’s CS in the affected stats are instead lowered the same amount the user’s would have been.
+
+- id: missile-launch
+  name: Missile Launch
+  activation: Scene x2 – Standard Action
+  keywords: [Connection]
+  connection: Dragon Darts
+  effect: Connection – Dragon Darts. The user places two Dreepy Tokens within 6m. The user may move all Dreepy Tokens it controls 4m as a Swift Action. A Dreepy Token can freely enter other creatures’ squares as part of this movement, which destroys the token, and causes the creature to suffer an AC2 DB 5 Physical Dragon-Type attack as if from the user of Missile Launch. Dreepy Tokens may be targeted. They have the same evasions as the user, and any damage destroys them (including from Smite damage).
+
+- id: misty-surge
+  name: Misty Surge
+  activation: Scene x3 – Swift Action
+  effect: The Field becomes Misty, as if affected by the Move Misty Terrain, for one full round.
+
+- id: mud-shield
+  name: Mud Shield
+  activation: Scene – Swift Action
+  keywords: [Defensive]
+  effect: |-
+    The user gains two ticks worth of Temporary Hit Points.
+    Bonus: When standing on any muddy or dirty terrain that is either Slow or Rough Terrain, the user gains +5 Damage Reduction. Defensive.
+
+- id: neuroforce
+  name: Neuroforce
+  activation: Static
+  effect: Whenever you deal Super-Effective Damage to a target, that target treats your Damage Roll as if it were increased by +10.
+
+- id: neutralizing-gas
+  name: Neutralizing Gas
+  activation: Static
+  effect: Abilities may not be Triggered in a burst 1 around the user, and Defensive abilities do not function in that area (the user is unaffected by this). If the user uses Poison Gas, Smog, Clear Smog, or Strange Steam, targets hit by those Moves may not trigger Abilities or benefit from Defensive Abilities for one full round.
+
+- id: pastel-veil
+  name: Pastel Veil
+  activation: Static
+  keywords: [Defensive]
+  effect: The user and allies within 3 meters cannot be Poisoned or Badly Poisoned. Defensive.
+
+- id: perish-body
+  name: Perish Body
+  activation: Daily – Standard Action, Reaction
+  keywords: [Defensive]
+  trigger: The user is hit with a Melee attack
+  effect: The triggering creature and the user each receive a Perish Count of 3. At the beginning of each of the target’s turns, their Perish count is lowered by 1. Once a Perish Count reaches 0, set the Pokémon’s Hit Points to 0. A Perish Count disappears if a target returns to their Poké Ball, Takes a Breather, or is knocked out. Perish Body never causes Massive Damage. Defensive.
+
+- id: power-construct
+  name: Power Construct
+  activation: Daily – Swift Action
+  effect: |-
+    The user changes to Complete Forme until the end of the Scene, and gains Temporary Hit Points equal to half of the maximum hit points that Complete Forme would have. The user cannot gain Temporary Hit Points from other sources while in Complete Forme.
+    Special: The user can only use Power Construct while below 50% HP. The user still uses the HP total and HP Maximum of the Forme that it was in (10% or 50% Forme) before entering Complete Forme. Both Formes must still follow BSR.
+
+- id: power-spot
+  name: Power Spot
+  activation: Static
+  effect: Allies within 2m of the user gain a +5 bonus to damage rolls.
+
+- id: power-of-alchemy
+  name: Power of Alchemy
+  activation: Scene – Free Action
+  effect: The Pokémon gains an Ability known by the Target for the remainder of the encounter, or until it is Fainted.
+
+- id: prism-armor
+  name: Prism Armor
+  activation: Static
+  keywords: [Defensive]
+  effect: The user gains +5 Damage Reduction against Super-Effective Damage. Defensive.
+
+- id: propeller-tail
+  name: Propeller Tail
+  activation: Scene – Swift Action
+  effect: |-
+    The user may make a Sprint Maneuver as a Free Action.
+    Bonus: The user may not be Intercepted, nor may any Abilities, Moves, or Features be activated to change the user’s target. Any of those existing effects (such as Follow Me) fail.
+
+- id: psionic-screech
+  name: Psionic Screech
+  activation: Scene x2 – Free Action
+  trigger: The user uses a Flying-Type Move
+  effect: The Move is changed to be the Psychic Type. Any targets hit by the attack are Flinched.
+
+- id: psychic-surge
+  name: Psychic Surge
+  activation: Scene x3 – Swift Action
+  effect: The Field becomes Weird, as if affected by the Move Psychic Terrain, for one full round.
+
+- id: punk-rock
+  name: Punk Rock
+  activation: Static
+  keywords: [Defensive]
+  effect: |-
+    The user gains +2 DB to moves that have the Sonic keyword.
+    Bonus: The user resists moves with the Sonic keyword one step further. Defensive.
+
+- id: queenly-majesty
+  name: Queenly Majesty
+  activation: Scene x2 – Free Action
+  keywords: [Connection]
+  connection: Stomp
+  trigger: An adjacent foe uses a Priority Move or an Interrupt action
+  effect: |-
+    Connection – Stomp. The user may attack the triggering foe with Stomp as a Free Action Interrupt.
+    Bonus: The user cannot be targeted by Interrupt Moves and Interrupts may not be declared in response to the user’s actions.
+
+- id: quick-draw
+  name: Quick Draw
+  activation: Scene – Free Action, Interrupt
+  keywords: [Defensive]
+  trigger: A foe uses a Move, and the user has not acted this round
+  effect: |-
+    The user immediately uses a Move on the triggering foe as a Standard Action Interrupt (this Move must still obey Frequency and Range). If this Move hits, the foe also gains a -2 penalty to their attack roll for the triggering attack, unless the foe cannot Flinch.
+    Bonus: The user cannot be Flinched. Defensive.
+
+- id: rks-system
+  name: RKS System
+  activation: Scene – Free Action
+  effect: |-
+    If the user is hit by a damaging attack, they may calculate damage as if they were Normal-Type instead. If they were already Normal-Type, they instead resist the damage one step further.
+    Bonus: The user’s Type changes to match the Type of their held Memory Disc.
+
+- id: radiant-beam
+  name: Radiant Beam
+  activation: Static
+  effect: The user may use damaging Grass-Type attacks as if they had a range of “Line 4” instead of their usual range.
+
+- id: receiver
+  name: Receiver
+  activation: Special – Free Action
+  effect: |-
+    Each effect below may be used once per scene when triggered:
+    - When an ally faints, the user selects one of their Abilities. The user gains that Ability until the end of the encounter.
+    - When the user faints, they may grant use of one of their Basic Abilities to an ally on the field for the rest of the encounter.
+
+- id: revelation
+  name: Revelation
+  activation: Scene x2 – Free Action
+  trigger: Someone within 10 meters uses a Damaging Dance Move
+  effect: |-
+    The user may immediately use the triggering Move as a Standard Action interrupt.
+    Bonus: Whenever the user uses a Dance Move, they gain +2 to Accuracy Rolls until the end of their next turn.
+
+- id: ripen
+  name: Ripen
+  activation: Static
+  effect: Any numeric benefits of Berry Food Buffs the user trades in are doubled. (Oran Berries restore 10 HP, Liechi increases Attack by +2 CS, Jaboca causes ¼ Hit Point loss, Occa Weakens a Move 2 stages, etc.). This does not increase the number of statuses cured, Scene Moves restored, stats lowered by suppressants, or allow triggering at double the usual HP one must be at.
+
+- id: sand-spit
+  name: Sand Spit
+  activation: Scene – Free Action, Reaction
+  keywords: [Connection]
+  connection: Sand Attack
+  trigger: The user is damaged by an attack from a foe within 2m
+  effect: Connection – Sand Attack. The user attacks the triggering foe with Sand Attack as a Free Action.
+
+- id: schooling
+  name: Schooling
+  activation: Daily – Free Action
+  effect: |-
+    The user changes to Schooling Forme, and gains Temporary Hit Points equal to half of its own maximum Hit Points. The user cannot gain Temporary Hit Points from other sources while in Schooling Forme. When the user is below half Maximum HP and has no Temporary Hit Points left, they change back into Solo Forme.
+    Bonus: The user has two sets of base stats; Solo and Schooling. The HP of both forms must be the same.
+
+- id: screen-cleaner
+  name: Screen Cleaner
+  activation: Daily – Standard Action
+  effect: |-
+    All Blessings on the field, both ally and enemy, are removed.
+    Bonus: The user is immune to non-Blocking Hazards, and destroys them when moving over them. Blocking Hazards are treated instead as Slow Terrain for the purposes of movement only (the user may still not target through them), and are destroyed if moved through.
+
+- id: shadow-shield
+  name: Shadow Shield
+  activation: Static
+  keywords: [Defensive]
+  effect: While at full Hit Points, the user resists all damage one step further. Defensive.
+
+- id: shields-down
+  name: Shields Down
+  activation: Static
+  effect: The user has two sets of base stats; Meteor and Core. The HP of both forms must be the same. When the user is in Meteor Forme and are reduced to half Maximum HP or lower, they change to Core Forme. The user returns to Meteor Forme while outside of combat if above half Maximum HP.
+
+- id: slush-rush
+  name: Slush Rush
+  activation: Static
+  effect: While in Hailing Weather or under half maximum Hit Points, the user’s Initiative is doubled.
+
+- id: soul-heart
+  name: Soul Heart
+  activation: Scene x2 – Free Action
+  trigger: A combatant in the encounter Faints
+  effect: The user receives +2 Special Attack Combat Stages and gains a tick of Temporary Hit Points.
+
+- id: splendorous-rider
+  name: Splendorous Rider
+  activation: Scene x2 – Swift Action
+  effect: The user may pick a Move from their Mount’s known Moves that they do not already know. For the rest of the user’s Turn, they may use that Move as though it was one of their own Moves. Note that this does not remove any frequency limitations – a Daily Move that the Mount knows may not be used more than once. This Ability may not be copied or transferred.
+
+- id: stakeout
+  name: Stakeout
+  activation: Static
+  effect: The user gains a +2d6+4 bonus on damage rolls against foes that were released from a Pokéball or entered the encounter since the user’s last turn.
+
+- id: stalwart
+  name: Stalwart
+  activation: Scene – Free Action, Reaction
+  trigger: The user receives Massive Damage
+  effect: |-
+    The user’s Attack, Special Attack, Defense, and Special Defense all increase by 1 CS.
+    Bonus: The user may not be Intercepted, nor may any Abilities, Moves, or Features be activated to change the user’s target. Any of those existing effects (such as Follow Me) fail.
+
+- id: stamina
+  name: Stamina
+  activation: At-Will – Free Action
+  keywords: [Defensive]
+  trigger: The user is hit by a Damaging Attack
+  effect: The user receives +1 Defense Combat Stage. Defensive.
+
+- id: steam-engine
+  name: Steam Engine
+  activation: Scene x2 – Swift Action, Reaction
+  keywords: [Connection]
+  connection: Smokescreen
+  trigger: The user is hit by a damaging Fire-Type or Water-Type Move, or begins their turn in Rainy Weather
+  effect: Connection – Smokescreen. The user may use Smokescreen as a Free Action, ignoring frequency, centered on the user.
+
+- id: steelworker
+  name: Steelworker
+  activation: Scene – Free Action
+  trigger: The user takes damage while adjacent to its Anchor
+  effect: |-
+    The user calculates damage as if it was only Steel-Typed.
+    Bonus: The user gains STAB on Steel-Type Moves that originate from its Anchor.
+
+- id: surge-surfer
+  name: Surge Surfer
+  activation: Static
+  effect: On Electric Terrain or while under half maximum Hit Points, the user’s Initiative is doubled.
+
+- id: tangling-hair
+  name: Tangling Hair
+  activation: At-Will – Free Action
+  trigger: The user is hit by a Melee Attack
+  effect: The attacker receives -1 Speed Combat Stage and is Slowed until the end of its next turn.
+
+- id: toxic-nourishment
+  name: Toxic Nourishment
+  activation: Scene – Swift Action
+  effect: The target is cured of their Poison and the user gains 3 ticks of Temporary Hit Points.
+
+- id: transistor
+  name: Transistor
+  activation: Scene x2 – Free Action
+  trigger: The user hits with a damaging Electric-Type Move
+  effect: One target hit by the attack becomes one stage more vulnerable to the attack (applied after all other modifiers). Immune targets are treated as initially double-resistant for the purposes of this Ability, and may be damaged normally.
+
+- id: triage
+  name: Triage
+  activation: Static
+  effect: The user’s moves with the Healing keyword may be used as Priority moves.
+
+- id: unseen-fist
+  name: Unseen Fist
+  activation: Static
+  effect: Reactions, Interrupts, and Blessings may not be activated in response to the user’s Melee Attacks.
+
+- id: wandering-spirit
+  name: Wandering Spirit
+  activation: Scene – Free Action, Reaction
+  trigger: The user is hit by a Melee attack
+  effect: The user exchanges Wandering Spirit with a random Ability of the opposing Pokémon, as per the Move Skill Swap.
+
+- id: water-bubble
+  name: Water Bubble
+  activation: Static
+  keywords: [Defensive]
+  effect: |-
+    The user resists Fire-Type attacks one step further, is immune to being Burned, and may always act as though in Rainy Weather. Defensive.
+    Bonus: The user may attack with Water-Type Moves as if they had a range of “Melee, 1 target”. If they do, that Move’s Class is changed to Physical and it deals +1d6+2 damage.
+
+- id: water-compaction
+  name: Water Compaction
+  activation: At-Will – Free Action
+  keywords: [Defensive]
+  trigger: The user is hit by a Water Type Move
+  effect: The user receives +2 Defense Combat Stages. Defensive.
+
+- id: wily
+  name: Wily
+  activation: Static
+  effect: The user’s X-target Status Class Moves may target an additional target within range.
+
+- id: zen-snowed
+  name: Zen Snowed
+  activation: Scene – Swift Action
+  effect: The user changes into Zen Mode forme for the rest of the Scene, and may use the Moves “Ice Punch” and “Fire Punch” as if they were on its Move List.
+
+- id: anger-shell
+  name: Anger Shell
+  activation: At-Will – Free Action
+  trigger: The user becomes Enraged for the first time in a Scene, or receives one or more Injuries
+  effect: The user receives +1 Attack, Special Attack, and Speed Combat Stages, but loses -1 Defense and Special Defense Combat Stages.
+
+- id: armor-tail
+  name: Armor Tail
+  activation: Scene x2 – Swift Action
+  effect: |-
+    Create a Ranged 4, Blast 3. Foes in this Area may not declare Priority or Interrupt Moves outside their own Initiatives for 1 full round. While this effect persists, whenever a foe enters or leaves the Blast area, the user may make an Attack of Opportunity against them, ignoring Range, but following other restrictions.
+    Bonus: The user’s Struggle Attacks may be Psychic-Typed.
+
+- id: ballistic
+  name: Ballistic
+  activation: Static
+  keywords: [Connection]
+  connection: Rollout
+  effect: Connection – Rollout. The user increases the Damage Base of Rollout, Steamroller, Steel Roller, and all Moves with “Ball” in the name by +2, and these Moves gain the Versatile Keyword for the user.
+
+- id: beads-of-ruin
+  name: Beads of Ruin
+  activation: Scene – Swift Action
+  effect: Blessing – Any user affected by Beads of Ruin may activate it when dealing Special Damage to deal damage one step more effectively against one target of their attack. Beads of Ruin may be activated 2 times, then disappears.
+
+- id: box-step
+  name: Box Step
+  activation: At-Will – Swift Action
+  trigger: The user makes a damaging attack while at positive Speed Combat Stages
+  effect: After the move resolves, set Speed Combat Stages to default. For each Combat Stage lost this way, one target of the triggering attack loses a tick of HP, and the user gains +1 Evasion until the end of their next turn.
+
+- id: burning-blaze
+  name: Burning Blaze
+  activation: Scene x2 – Free Action
+  trigger: The user hits a target with an Electric-Type Move
+  effect: |-
+    The triggering target is Burned.
+    Bonus: While in Sunny Weather, the user may also activate Moves as if in Rainy Weather.
+
+- id: commander
+  name: Commander
+  activation: At-Will – Swift Action
+  target: An adjacent Ally
+  effect: |-
+    The user Attaches to the target. While Attached, the user occupies the target’s square and replaces their Movement capabilities with the target’s. Once per Round, the user and target may Intercept attacks for each other as a Free Action.
+    Bonus: If the user is at least Level 30, while Attached, the target may use Order Up as though it were on their Move List.
+    Special: If the target has the Mouthful Ability, they and the user may Intercept attacks any number of times per round for each other, instead of once.
+
+- id: costar
+  name: Costar
+  activation: Scene – Free Action
+  target: An ally within 3 meters with positive Combat Stages
+  effect: The user’s Combat Stages are changed to match the target’s Combat Stages.
+
+- id: cud-chew
+  name: Cud Chew
+  activation: Scene – Swift Action
+  effect: The effect of a consumable item used by the user earlier in the encounter is used again as if it had not been destroyed. The item is still gone.
+
+- id: earth-eater
+  name: Earth Eater
+  activation: Static
+  keywords: [Defensive]
+  effect: The user is immune to the damage and effects of Ground-Type attacks, and whenever they are hit with a Ground-Type attack, they gain a Tick of Hit Points. Defensive.
+
+- id: electromorphosis
+  name: Electromorphosis
+  activation: Scene – Swift Action, Reaction
+  keywords: [Connection]
+  connection: Charge
+  trigger: An adjacent foe hits the user with a damaging Move
+  effect: Connection – Charge. The user may use Charge as a Free Action.
+
+- id: embody-aspect
+  name: Embody Aspect
+  activation: At-Will – Extended Action
+  keywords: [Innate]
+  effect: |-
+    The user may change between its four different Formes by changing masks, changing its Types and granting an Ability. Innate.
+    - Mask: Teal, Type: Grass, Ability: Defiant
+    - Mask: Wellspring, Type: Grass/Water, Ability: Water Absorb
+    - Mask: Hearthflame, Type: Grass/Fire, Ability: Mold Breaker
+    - Mask: Cornerstone, Type: Grass/Rock, Ability: Full Guard
+  dataNote: "Its source prints “Ability: Mold” for the Hearthflame Mask."
+
+- id: family-unit
+  name: Family Unit
+  activation: Static
+  effect: |-
+    The user has two tokens instead of one, which may share a square, and do so when sent out. When the user Shifts, both tokens may move independently and do not need to remain adjacent. The user cannot be hit by a Move twice due to both tokens being targeted. The two tokens and their allies may treat each other as different Pokémon for the purposes of positioning effects such as flanking, Moves like Beat Up, or Abilities such as Friend Guard and Pack Hunt.
+    Bonus: The user may make two Attacks of Opportunity per round instead of one.
+
+- id: fungus-lord
+  name: Fungus Lord
+  activation: Scene – Shift Action
+  effect: |-
+    The user creates Grassy Terrain in a Burst 2 that lasts until the end of the Scene. Any creatures in those squares are affected as if by the Field Move Grassy Terrain, rather than any other Field Move.
+    Bonus: The user may originate a Move they gain STAB on from any square that is Grassy Terrain.
+
+- id: good-as-gold
+  name: Good As Gold
+  activation: At-Will – Swift Action
+  keywords: [Defensive]
+  trigger: The user attacks a foe
+  effect: |-
+    For one full round, if the triggering foe uses an Attack that doesn’t target the user, that foe becomes Slowed for one full round. If the foe then is adjacent to the user, they instead become Stuck.
+    Bonus: The user is immune to Status Moves used by foes. Defensive.
+
+- id: guard-dog
+  name: Guard Dog
+  activation: Scene – Free Action, Reaction
+  keywords: [Defensive]
+  trigger: A foe directly lowers the user’s CS (including Accuracy and Effect Range, but not including things like Status Afflictions).
+  effect: |-
+    The user’s CS are instead raised by the same amount they would have been lowered.
+    Bonus: The user is immune to Push effects, and the effects of Roar. Defensive.
+
+- id: hadron-engine
+  name: Hadron Engine
+  activation: Scene – Swift Action
+  trigger: The user uses a Special Move
+  effect: |-
+    The triggering Move gains Smite for this use. After resolving, create Electric Terrain in a Blast 5, centered on the user, that lasts until the end of the Encounter. Any combatants in those squares are affected as if by the Field Move Electric Terrain, rather than any other Field Move.
+    Bonus: The squares in a Burst 1 around the user count as Electric Terrain.
+
+- id: haunting-elegy
+  name: Haunting Elegy
+  activation: At-Will – Free Action
+  trigger: The user uses a Move with the Sonic keyword
+  effect: The triggering Move may be originated from any square within 3 meters of the user and may become Ghost Typed. If the Move was a Status Class Move, you may treat it as a Special Move with DB1. This ability may not be used with Perish Song.
+
+- id: hospitality
+  name: Hospitality
+  activation: Scene x2 – Free Action
+  trigger: The user uses a Move
+  effect: The triggering Move may gain the Friendly Keyword. After resolving, choose an ally that is adjacent to any target of the triggering move. The chosen Ally gains 2 ticks of temporary Hit Points. You may expend both uses of this Ability at once to choose an additional Ally.
+
+- id: ice-jet
+  name: Ice Jet
+  activation: Scene – Shift Action
+  effect: |-
+    The user creates an area of Snow in a Burst 2 around themselves, as per the Move Snowscape, which lasts until the end of the user’s next round. The user may also choose to Shift as though they had a speed of Sky 6, and does not provoke Attacks of Opportunity when moving this way. This movement may be made before or after creating the Snowstorm.
+    Bonus: The user adds +1 to their Jump Capabilities.
+
+- id: lingering-aroma
+  name: Lingering Aroma
+  activation: Scene – Swift Action
+  target: All foes and allies within 2 meters
+  effect: Foes within range are pushed 1 meter towards the user. Allies within Range gain Lingering Aroma until the end of the Scene or until they are switched out, if they don’t already have it.
+
+- id: minds-eye
+  name: Mind’s Eye
+  activation: Static
+  keywords: [Connection]
+  connection: Blood Moon
+  effect: |-
+    Connection – Blood Moon. Blood Moon deals damage one step more Effectively against the target in the end square of the Line, if that target has no cardinally adjacent allies.
+    Bonus: The user’s Accuracy cannot be lowered, their attacks cannot have Accuracy Penalties (such as from Illuminate), and the user is immune to the Blind condition (but not Total Blindness). Ghost-Types are not immune to the user’s Normal-Type Moves.
+
+- id: mouthful
+  name: Mouthful
+  activation: Scene – Swift Action
+  keywords: [Connection]
+  connection: Order Up
+  trigger: The user hits a smaller foe with a Melee Move
+  effect: |-
+    Connection – Order Up. The user may attempt a Grapple as a Free Action; this Grapple automatically hits, but still requires an opposed Skill Check.
+    Bonus: While dominant in a Grapple, the user does not suffer the usual penalties for being in a Grapple.
+
+- id: mycelium-might
+  name: Mycelium Might
+  activation: Scene – Free Action
+  trigger: A Round of Initiative ends
+  effect: The user may target a foe with a Status-Class Move as a Free Action. The foe’s Abilities are ignored for this Move, Grass-Types are affected even if the Move has the Powder keyword, and Blessings or Interrupts cannot be activated in response.
+
+- id: neurotoxin
+  name: Neurotoxin
+  activation: Static
+  keywords: [Connection]
+  connection: Poison Fang
+  effect: Connection – Poison Fang. Whenever the user inflicts Poisoned or Badly Poisoned with a damaging Poison-Type Attack, the target is also Paralyzed.
+
+- id: noble-steed
+  name: Noble Steed
+  activation: Scene – Free Action
+  effect: |-
+    The user may use a 1-Target Damaging Move this turn as though it had the Pass keyword.
+    Bonus: Whenever you Shift through a square occupied by an ally that is equal or smaller in size, you can move the ally with you. Allies moved this way do not provoke Attacks of Opportunity. At the end of the Shift, the user chooses if the ally is released in an adjacent square or if the ally begins mounting the user. In addition, the user’s Pass moves gain the Friendly Keyword.
+
+- id: opportunist
+  name: Opportunist
+  activation: At-Will – Free Action
+  trigger: The Combat Stages of a foe are raised
+  effect: The Combat Stages of either the user or an adjacent ally are raised the same amount.
+
+- id: orichalcum-pulse
+  name: Orichalcum Pulse
+  activation: Scene – Swift Action
+  trigger: The user uses a Physical Move
+  effect: |-
+    The triggering Move gains Smite for this use. After resolving, create Prehistoric Weather in a Blast 5, centered on the user, that lasts until the end of the Encounter. Any combatants in those squares are affected by Prehistoric Weather, rather than any other Weather Effect. Prehistoric Weather counts as Sunny Weather for the purposes of any Abilities, Features or Moves, but Fire-type Moves gain a +10 damage bonus instead. Additionally, Combatants in Prehistoric Weather are immune to Frozen.
+    Bonus: The squares in a Burst 1 around the user count as Prehistoric Weather.
+
+- id: poison-puppeteer
+  name: Poison Puppeteer
+  activation: At-Will – Swift Action
+  target: A Poisoned or Badly Poisoned foe within 3m
+  effect: The target is Pushed 3m in any direction of the user’s choice. If this movement is stopped by Blocking Terrain, the target becomes Confused. If this movement is stopped by another foe, choose that foe or the target to become Poisoned or Confused.
+
+- id: protosynthesis
+  name: Protosynthesis
+  activation: Static
+  effect: While in Sunny Weather or under 50% max hitpoints, the user receives +1 Combat Stage in their highest non-HP stat.
+
+- id: purifying-salt
+  name: Purifying Salt
+  activation: Static
+  keywords: [Defensive]
+  effect: The user gains resistance to Ghost-type moves, and cannot be Burned, Frozen, Paralyzed, Poisoned, Cursed, or put to Sleep. Defensive.
+
+- id: quark-drive
+  name: Quark Drive
+  activation: Static
+  effect: While in Electric Terrain or under 50% max hitpoints, the user receives +1 Combat Stage in their highest non-HP stat.
+
+- id: quill-and-rock
+  name: Quill & Rock
+  activation: Static
+  keywords: [Innate]
+  effect: |-
+    Squawkabilly’s Advanced and High Abilities depend on their plumage color (decided upon generation). Innate.
+    - Color: Green, Advanced: Rockabilly, High: Intimidate
+    - Color: Blue, Advanced: Pack Hunt, High: Defiant
+    - Color: Yellow, Advanced: Vicious, High: Reckless
+    - Color: White, Advanced: Teamwork, High: Ambush
+
+- id: rockabilly
+  name: Rockabilly
+  activation: Static
+  effect: The user’s Sonic Moves gain the Versatile Keyword.
+
+- id: rocky-payload
+  name: Rocky Payload
+  activation: Static
+  keywords: [Connection]
+  connection: Fling
+  effect: |-
+    Connection – Fling. The user may use Fling as if it was a Flying-Type or Rock-Type move. They may ignore the effects of held Items in their possession.
+    Bonus: The user gains STAB on Rock-Type Moves.
+
+- id: seed-sower
+  name: Seed Sower
+  activation: Scene – Free Action, Reaction
+  keywords: [Connection]
+  connection: Leech Seed
+  trigger: The user is damaged by a foe within 2m
+  effect: |-
+    Connection – Leech Seed. The user may use Leech Seed as a Free Action on the triggering foe. This attack cannot miss.
+    Bonus: The user counts as in Grassy Terrain when targeting foes affected by Leech Seed.
+
+- id: sharpness
+  name: Sharpness
+  activation: Scene – Free Action
+  trigger: The user uses a Move with the Slice keyword
+  effect: |-
+    The triggering Move ignores non-Speed Evasion, any DR, and the target’s positive CS. Blessings may not be activated against it. After the Move is resolved, the user may Disengage up to 3m into any square adjacent to a target, as a Free Action.
+    Bonus: The user increases the Damage Base of Moves with the Slice keyword by +2.
+    Slice Moves: Aerial Ace, Air Cutter, Air Slash, Aqua Cutter, Behemoth Blade, Bitter Blade, Butterfly Knife*, Ceaseless Edge, Cross Poison, Cut, Dragon Claw, Fury Cutter, Kowtow Cleave, Leaf Blade, Metal Claw, Mighty Cleave, Night Slash, Occult Razor*, Population Bomb, Psyblade, Psycho Cut, Razor Leaf, Razor Shell, Razor Wind, Sacred Sword, Secret Sword, Shadow Claw, Slash, Solar Blade, Spacial Rend, Stone Axe, Tachyon Cutter, X-Scissor
+
+- id: showdown-mode
+  name: Showdown Mode
+  activation: Scene – Swift Action, Priority (Limited)
+  effect: The user enters Showdown Mode. While in Showdown Mode, the user’s Melee Moves gain a +2 bonus to Critical Hit Range, deal bonus damage equal to the user’s Tick Value, and after dealing damage with them, the user loses a Tick of Hit Points. The user may exit Showdown Mode as a Free Action.
+
+- id: sleight-of-hand
+  name: Sleight of Hand
+  activation: At-Will – Free Action
+  trigger: The user attacks with a damaging Move that cannot miss.
+  effect: The triggering Move instead has an AC of 2, but one legal target is Flinched on a successful hit. A target can only be flinched once per Scene by this effect. This effect must be declared before making the attack.
+
+- id: slick-trail
+  name: Slick Trail
+  activation: Scene – Swift Action
+  effect: |-
+    The user leaves behind Slick Hazards in every square they move into this Turn, including the one their movement starts on.
+    Bonus: The user may ignore Slick Hazards and does not have to stop shifting or become Vulnerable from them.
+
+- id: stellar-blast
+  name: Stellar Blast
+  activation: At-Will – Swift Action
+  keywords: [Connection]
+  connection: Tera Blast
+  trigger: The user hits a foe with a Move
+  effect: |-
+    Connection – Tera Blast. Choose a Type of the triggering foe. The user then Radiates that Type until the end of the Encounter or they begin Radiating another Type. While Radiating, the user and all allies within a Burst 2 around them receive a +10 Damage Bonus when using Moves of that Type.
+    Bonus: While Radiating a Type, the user may use Tera Blast as that Type. This does not change whether or not they gain STAB. Additionally, when using Tera Blast against a target that has changed Forme, it is one step more effective. This may not cause the Effectiveness to be raised above Doubly Super Effective.
+    Note: Changing Forme includes any effect that switches Base Stat Sets, such as the Abilities like Stance Change or Schooling; Mega Evolution; Dynamax; Terastilization; or being in any Altered, Origin, or Primal Forme; even if they started the encounter that way. If a GM desires to emulate a Pokémon being Stellar Type, they should grant this Ability.
+
+- id: supersweet-syrup
+  name: Supersweet Syrup
+  activation: Static
+  effect: All foes within a Burst 2 around the user have their Evasion lowered by -2 as long as they remain within this range.
+
+- id: supremacy
+  name: Supremacy
+  activation: Scene – Free Action
+  trigger: The user hits with a Move that cannot miss
+  effect: Choose a legal target of the triggering Move. That target then reveals its Moves. Choose one of those Moves. That Move becomes Disabled for that target.
+
+- id: supreme-overlord
+  name: Supreme Overlord
+  activation: Static
+  effect: The user gains a +1d6 bonus to Damage Rolls, and an additional +1d6 bonus to Damage Rolls for each ally that Fainted during this encounter.
+
+- id: sword-of-ruin
+  name: Sword of Ruin
+  activation: Scene – Swift Action
+  effect: Blessing – Any user affected by Sword of Ruin may activate it when dealing Physical Damage to deal damage one step more effectively against one target of their attack. Sword of Ruin may be activated 2 times, then disappears.
+
+- id: tablets-of-ruin
+  name: Tablets of Ruin
+  activation: Scene – Swift Action
+  effect: Blessing – Any user affected by Tablets of Ruin may activate it when receiving Physical Damage to resist the damage one step. Tablets of Ruin may be activated 2 times, then disappears.
+
+- id: tera-cudgel
+  name: Tera Cudgel
+  activation: At-Will – Free Action
+  keywords: [Connection, Innate]
+  connection: Ivy Cudgel
+  trigger: The user hits a target with Ivy Cudgel.
+  effect: |-
+    Connection – Ivy Cudgel. Tera Cudgel’s Effect depends on the user’s current Embody Aspect Forme. Innate.
+    - Teal Mask: The user may choose to have the attack deal damage as though it were one step less Effective; if they do so, they may then Disengage 3m and attack a different target with Ivy Cudgel as a Free Action, ignoring Frequency, dealing damage as though it were one step less Effective.
+    - Wellspring Mask: The triggering target becomes Thornbound by the user until the end of the user’s next turn. Thornbound characters suffer a -2 Accuracy and -10 damage penalty when targeting characters other than the user, and are treated as Slowed when Shifting away from the user.
+    - Hearthflame Mask: The triggering target is Slowed for one full Round and all foes cardinally adjacent to it become Burned. If the user has not used their Shift Action this turn, they may expend it to additionally have the target become Stuck and all foes adjacent to them Slowed for one full Round.
+    - Cornerstone Mask: The user may create 5 squares of Rocks. Each square must be cardinally adjacent to another square, and at least one must be adjacent to the user. Rocks count as Blocking Terrain against foes’ Ranged Attacks, and deal a Tick of Hit Point Loss to grounded foes who step onto them. This Hit Point Loss applies only once per turn. Rocks disappear at the start of the user’s next turn.
+
+- id: tera-shell
+  name: Tera Shell
+  activation: Scene – Free Action, Interrupt
+  trigger: The user is hit by a Move
+  effect: |-
+    The user becomes the Type of their choice as long as that Type resists the Type of the triggering Move, until the end of the encounter. Replace all other Types.
+    Special: When the user changes type, they never change on what Moves they gain STAB. If they would gain STAB on a Move they did not before, they instead gain a +10 Damage Bonus.
+
+- id: teraform-zero
+  name: Teraform Zero
+  activation: Scene – Free Action
+  keywords: [Connection]
+  connection: Tera Starstorm
+  trigger: The user starts their turn while having changed Type, or Radiating a Type.
+  effect: |-
+    Connection – Tera Starstorm. All Weather and Terrain effects currently on the Field end, and the user may choose any Weather Effect to replace them. The user may then change their Type to the one associated with the chosen Weather. Additionally, choose one and create the chosen Terrain anywhere within a Burst 4:
+    » Three continuous squares of Blocking Terrain.
+    » Two Blasts 3 of Slow Terrain
+    » Two Blasts 3 of Rough Terrain
+    Bonus: When using Tera Starstorm, it always changes to match the user’s Type.
+
+- id: thermal-exchange
+  name: Thermal Exchange
+  activation: At-Will – Free Action
+  keywords: [Defensive]
+  trigger: The user is hit by a Fire-Type Move.
+  effect: |-
+    The user receives +1 Attack Combat Stage.
+    Bonus: The user is immune to Burns. Defensive.
+
+- id: tower-shield
+  name: Tower Shield
+  activation: Static
+  effect: The user counts as Blocking Terrain for the purposes of foes’ Ranged attacks against allies.
+
+- id: toxic-chain
+  name: Toxic Chain
+  activation: Scene – Swift Action
+  trigger: The user Poisons a foe
+  effect: Choose another foe, they become Poisoned, and it and the triggering foe become Chained to each other. Whenever a foe is damaged, every foe Chained to them becomes Vulnerable for one full round.
+
+- id: toxic-debris
+  name: Toxic Debris
+  activation: Scene x2 – Free Action
+  keywords: [Connection]
+  connection: Toxic Spikes
+  trigger: The Target is hit by a damaging Physical Move
+  effect: Connection – Toxic Spikes. The user may use the Move Toxic Spikes as a Free Action Reaction, ignoring frequency, targeting all tiles in a Burst 1 around the user.
+
+- id: treasure-hoard
+  name: Treasure Hoard
+  activation: At-Will – Swift Action
+  effect: |-
+    The user leaves their chest behind in an adjacent square, changing from Chest Forme to Roaming Forme. The chest counts as Blocking Terrain, and may not be moved. When next to their chest, the user may activate this ability again to remove the chest from the field and revert to Chest Forme. When the user faints or is recalled, the chest disappears and they revert to Chest Forme.
+    Bonus: While in Chest Forme, the user receives +5 Damage Reduction. While in Roaming Forme, the user does not provoke Attacks of Opportunity and gains +3 Overland.
+
+- id: variable-transmission
+  name: Variable Transmission
+  activation: Daily – Extended Action
+  keywords: [Innate]
+  trigger: The user is having a [Training] Feature applied by its Trainer.
+  effect: |-
+    Connection – See Below. The user may choose one of the following Types. Until that [Training] Feature no longer applies, the user gains STAB on Moves of that Type and grants the Ability associated with that Type, as well as letting the user learn the Move of that Type as if it was a Move with the Connection keyword for this Ability. Innate.
+    - Type: Dark, Ability: Intimidate, Move: Wicked Torque
+    - Type: Fire, Ability: Speed Boost, Move: Blazing Torque
+    - Type: Poison, Ability: Toxic Debris, Move: Noxious Torque
+    - Type: Fairy, Ability: Misty Surge, Move: Magical Torque
+    - Type: Fighting, Ability: Stamina, Move: Combat Torque
+
+- id: vessel-of-ruin
+  name: Vessel of Ruin
+  activation: Scene – Swift Action
+  effect: Blessing – Any user affected by Vessel of Ruin may activate it when receiving Special Damage to resist the damage one step. Vessel of Ruin may be activated 2 times, then disappears.
+
+- id: well-baked-body
+  name: Well-Baked Body
+  activation: Static
+  keywords: [Defensive]
+  effect: The user is immune to the damage and effects of Fire-Type attacks, and whenever they are hit with a Fire-Type attack, they gain +2 Defense Combat Stages. Defensive.
+
+- id: wind-power
+  name: Wind Power
+  activation: Scene – Swift Action, Reaction
+  keywords: [Connection]
+  connection: Charge
+  trigger: A foe or ally within 4m uses a Move with the Wind keyword
+  effect: |-
+    Connection – Charge. The user may use Charge as a Free Action.
+    Wind Moves: Air Cutter, Bleakwind Storm, Blizzard, Fairy Wind, Gust, Heat Wave, Hurricane, Icy Wind, Ominous Wind, Petal Blizzard, Sandsear Storm, Sandstorm, Silver Wind, Springtide Storm, Tailwind, Twister, Whirlwind, Wildbolt Storm
+
+- id: wind-rider
+  name: Wind Rider
+  activation: At-Will – Free Action, Reaction
+  keywords: [Defensive]
+  trigger: A foe or ally within 4m uses a Move with the Wind keyword
+  effect: |-
+    The user may Disengage as a Free Action. Once per Scene, the user may also gain +1 CS in either Attack or Special Attack.
+    Bonus: Whenever the user Disengages for any reason, they may Shift 2 meters instead of 1. Additionally, they are immune to the damage and effects of Moves with the Wind keyword. Defensive.
+
+- id: zero-to-hero
+  name: Zero to Hero
+  activation: Scene – Shift Action
+  keywords: [Innate]
+  trigger: An ally is Fainted by a foe
+  effect: |-
+    The user is removed from the field. When they gain Initiative the next time, choose an ally or the triggering foe. The user reappears on a square adjacent to the chosen target in Hero forme. The user returns to Zero forme when combat ends. Innate.
+    Special: The user has two sets of Base Stats and Abilities; Zero and Hero. The HP of both forms must be the same.

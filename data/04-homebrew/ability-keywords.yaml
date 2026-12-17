@@ -1,0 +1,5 @@
+# Only defined by the third version of the reference.
+
+- id: innate
+  name: Innate
+  effect: Innate Abilities may not be disabled or copied in any way, and Skill Swap fails when used against them. If an Ability has a Bonus, then this keyword will be applied to each separately. If only one portion of an Ability is Innate, then the other part may be disabled, copied (but the copier does not get the Innate part) or Skill Swapped (but the Innate part remains with the original owner).

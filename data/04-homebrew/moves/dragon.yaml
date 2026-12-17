@@ -1,0 +1,169 @@
+# Moves that the base version doesn’t have.
+
+- id: breaking-swipe
+  name: Breaking Swipe
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Close Blast 2
+  effect: The target’s Attack is lowered 1 CS.
+  contestType: Tough
+  contestEffect: Desperation
+
+- id: clanging-scales
+  name: Clanging Scales
+  frequency: Scene x2
+  ac: 2
+  damageBase: 11
+  damageClass: Special
+  range: 6, 1 Target or Burst 1
+  effect: The user adds half their Defense Stat to Clanging Scales’ Damage Roll. After the Move is resolved, the user’s Defense is lowered by 1 CS.
+  contestType: Cool
+  contestEffect: Good Show!
+
+- id: clangorous-soul
+  name: Clangorous Soul
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: The user loses 1/3rd of their Max Hit Points and has each of its stats raised by +1 Combat Stage.
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+
+- id: core-enforcer
+  name: Core Enforcer
+  frequency: Daily x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 6, Ranged Blast 3, Spirit Surge
+  effect: Each target has its Ability disabled until the end of the encounter. If a target has more than one Ability, you choose one of them to disable.
+  contestType: Cool
+  contestEffect: Unsettling
+
+- id: draco-jet
+  name: Draco Jet
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None
+
+- id: dragon-cheer
+  name: Dragon Cheer
+  frequency: Scene
+  damageClass: Status
+  range: Blessing
+  effect: Blessing - Any user affected by this Blessing may activate it when making a successful attack to turn the attack into a Critical Hit against one legal target of their choice. The Blessing may be activated 2 times, then disappears. The first time a Scene a Dragon-Type Pokémon activates this Blessing, that activation does not count towards this limit.
+  contestType: Cute
+  contestEffect: Sabotage
+
+- id: dragon-darts
+  name: Dragon Darts
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: 6, 1 Target, Double Strike; or 6, 2 Targets
+  effect: None
+  contestType: Smart
+  contestEffect: Double Time
+
+- id: dragon-energy
+  name: Dragon Energy
+  frequency: Daily x2
+  ac: 2
+  damageBase: 15
+  damageClass: Special
+  range: Cone 3 or Line 8
+  effect: For each 10% of HP the user is missing, Dragon Energy’s Damage Base is reduced by 1.
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+
+- id: dragon-hammer
+  name: Dragon Hammer
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target or Line 3
+  effect: None
+  contestType: Cool
+  contestEffect: Big Show
+
+- id: dynamax-cannon
+  name: Dynamax Cannon
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 6, 1 Target
+  effect: The DB of Dynamax Cannon increases by +2 for each positive CS the target has, to a maximum of DB 20.
+  contestType: Cool
+  contestEffect: Unsettling
+
+- id: eternabeam
+  name: Eternabeam
+  frequency: Scene
+  ac: 4
+  damageBase: 16
+  damageClass: Special
+  range: Line 6, Smite, Exhaust
+  effect: None
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+
+- id: fickle-beam
+  name: Fickle Beam
+  frequency: Scene
+  ac: 5
+  damageBase: 12
+  damageClass: Special
+  range: Line 3
+  effect: |-
+    Roll Accuracy for this Move 3 times. For each target, if one of these rolls succeeds, this Move hits that target. For each successful roll after the first, choose one of the following additional effects:
+    - That target is Slowed for 1 full round.
+    - That target is Suppressed.
+    If one or more of the rolls crit, this Move is a Critical Hit. This Move is 1 step more effective against targets that have hit the user for Super Effective damage since the beginning of their last turn.
+
+- id: glaive-rush
+  name: Glaive Rush
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, Pass, Smite, Reckless
+  effect: On hit, you may choose to become Vulnerable for 1 full round. If you do, this attack is one step more effective. Additionally, the next successful damaging attack against you while Vulnerable this way is automatically a Critical Hit.
+  contestType: Tough
+  contestEffect: Exhausting Act
+
+- id: order-up
+  name: Order Up
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Versatile
+  range: Melee, 1 Target, Versatile, Spirit Surge
+  effect: If the user, target, an Attached Commander or a Pokémon Grappled by the user has a Food Buff, you may consume one of those Buffs (ignoring its normal trigger condition), gain its effects, and this attack is one step more effective. The target cannot activate Food Buffs in response to this Move.
+
+- id: redline
+  name: Redline
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Versatile
+  range: Melee, 1 Target, Dash, Versatile
+  effect: The target may not make Attacks of Opportunity until the end of the Round. If the target has any positive Combat Stages, it loses them, and this Move is 1 step more Effective. After attacking, the user may Move up to their remaining Movement as a Free Action.
+
+- id: scale-shot
+  name: Scale Shot
+  frequency: EOT
+  ac: 4
+  damageBase: 3
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: The user’s Speed is raised 1 CS, and the user’s Defense is lowered 1 CS.
+  contestType: Tough
+  contestEffect: Desperation

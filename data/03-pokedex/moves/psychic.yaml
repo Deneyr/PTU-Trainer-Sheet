@@ -1,6 +1,15 @@
-# Named in the Pokédex, which doesn’t print their rules: `placeholder: true` until a later rules version gives them.
+# Named in the Pokédex, which doesn’t print its rules. Those come from the reference of the homebrew (`completed: true`).
 
 - id: hyperspace-hole
   name: Hyperspace Hole
-  placeholder: true
+  completed: true
+  frequency: Daily
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: Melee, 3 Targets
+  effect: Make and resolve each of Hyperspace Hole’s attacks separately. In between each attack, the user may Shift using their Teleporter capability, ending the Shift next to a legal target. Interrupts may not be triggered against Hyperspace Hole.
+  contestType: Smart
+  contestEffect: Gamble
+  dataNote: Its source prints “Make and resolve of Hyperspace Hole’s attacks”.
   sourcePage: "746"

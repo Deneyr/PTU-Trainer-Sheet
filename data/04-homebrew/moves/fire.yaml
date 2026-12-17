@@ -1,0 +1,141 @@
+# Moves that the base version doesn’t have.
+
+- id: armor-cannon
+  name: Armor Cannon
+  frequency: Scene
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: Line 4, Reckless
+  effect: The user’s Defense and Special Defense are each lowered by -1 Combat Stage.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+
+- id: bitter-blade
+  name: Bitter Blade
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Slice
+  effect: After the target takes damage, the user gains HP equal to half of the damage they dealt to the target.
+  contestType: Smart
+  contestEffect: Good Show!
+
+- id: blazing-torque
+  name: Blazing Torque
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Dash, Pass
+  effect: Burns all legal targets on 15+.
+  contestType: Beauty
+  contestEffect: Catching Up
+
+- id: burn-up
+  name: Burn Up
+  frequency: Daily x2
+  ac: 2
+  damageBase: 13
+  damageClass: Special
+  range: Burst 1, Smite
+  effect: Until the end of the encounter, the user loses its Fire-Type. Pure Fire-Types instead become Normal-Type.
+  contestType: Beauty
+  contestEffect: Attention Grabber
+
+- id: burning-bulwark
+  name: Burning Bulwark
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: If the user is hit by an attack, the user may use this Move. The user is instead not hit by the attack. You do not take any damage nor are you affected by any of the attack’s effects. In addition, if the triggering attack was Melee ranged, the attacker is Burned.
+
+- id: burning-jealousy
+  name: Burning Jealousy
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Special
+  range: Burst 1, Spirit Surge
+  effect: After Burning Jealousy has resolved, the user may choose to Burn foes within 5m that have had any CS raised since the beginning of that foe’s last turn. This Effect may trigger only once per Scene.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: fire-lash
+  name: Fire Lash
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: 2, 1 Target
+  effect: The target’s Defense is lowered by 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Safe Option
+
+- id: mind-blown
+  name: Mind Blown
+  frequency: Daily
+  ac: 2
+  damageBase: 15
+  damageClass: Special
+  range: 6, Ranged Blast 3, Smite
+  effect: The user’s Hit Points are reduced by 50% of their full Hit Point value. This Hit Point loss cannot be prevented or reduced in any way.
+  contestType: Beauty
+  contestEffect: Big Show
+
+- id: pyro-ball
+  name: Pyro Ball
+  frequency: Scene x2
+  ac: 4
+  damageBase: 12
+  damageClass: Physical
+  range: 6, 1 Target, Smite
+  effect: The target is Burned on 19+.
+  contestType: Cool
+  contestEffect: Attention Grabber
+
+- id: raging-fury
+  name: Raging Fury
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: Burst 1, Spirit Surge
+  effect: The user becomes Enraged. Legal targets become Enraged on a 16+.
+  contestType: Tough
+  contestEffect: Exhausting Act
+
+- id: shell-trap
+  name: Shell Trap
+  frequency: Scene
+  ac: 2
+  damageBase: 15
+  damageClass: Special
+  range: Melee, 1 Target, Interrupt, Trigger
+  effect: If the user is hit by a Melee attack, they may use Shell Trap as an Interrupt.
+  contestType: Tough
+  contestEffect: Desperation
+
+- id: temper-flare
+  name: Temper Flare
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If the user’s last attack failed or missed, this Move is DB 15 (4d10+20 / 45) instead.
+  contestType: Cool
+  contestEffect: Seen Nothing Yet
+  dataNote: Its source prints “4d10+10” for Damage Base 15.
+
+- id: torch-song
+  name: Torch Song
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 5, 1 Target, Sonic
+  effect: Raise the Special Attack of either the user or an ally within 3 meters by +1 Combat Stage.
+  contestType: Beauty
+  contestEffect: Big Show

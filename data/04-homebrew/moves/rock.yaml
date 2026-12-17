@@ -1,0 +1,65 @@
+# Moves that the base version doesn’t have.
+
+- id: accelerock
+  name: Accelerock
+  frequency: At-Will
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: None
+  contestType: Tough
+  contestEffect: Saving Grace
+
+- id: meteor-beam
+  name: Meteor Beam
+  frequency: Scene x2
+  ac: 4
+  damageBase: 12
+  damageClass: Special
+  range: Cone 3, Set-Up
+  setUpEffect: The user’s Special Attack is raised by +1 Combat Stage.
+  resolutionEffect: The user attacks with Meteor Beam.
+  contestType: Tough
+  contestEffect: Special Attention
+
+- id: mighty-cleave
+  name: Mighty Cleave
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target, Spirit Surge, Slice
+  effect: The user gains +10 Damage Reduction for 1 full round. Interrupts may not be activated in response to this Move.
+
+- id: salt-cure
+  name: Salt Cure
+  frequency: EOT
+  ac: 2
+  damageBase: 4
+  damageClass: Physical
+  range: 4, 1 Target
+  effect: The target becomes Lightly Salted as a Volatile Affliction. While Lightly Salted, they lose 1 Tick of HP at the beginning of each of their turns. Water and Steel-Type Pokémon hit by Salt Cure lose 2 Ticks of HP instead.
+
+- id: stone-axe
+  name: Stone Axe
+  frequency: EOT
+  ac: 4
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Stone Axe is a critical hit on an 18+. Once per scene, on a hit, the target may be put in a Vortex.
+  keywords: [Vortex, Slice]
+  contestType: Tough
+  contestEffect: Reliable
+
+- id: tar-shot
+  name: Tar Shot
+  frequency: Scene
+  ac: 2
+  damageClass: Status
+  range: Cone 2
+  effect: The target gains a Coat that is automatically expended upon being hit with a Fire Type attack in order to make them one step more vulnerable to that attack. In addition, the target’s Speed is lowered by 1 CS.
+  keywords: [Coat]
+  contestType: Tough
+  contestEffect: Sabotage

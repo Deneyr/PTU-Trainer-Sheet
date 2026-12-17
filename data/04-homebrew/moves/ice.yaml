@@ -1,0 +1,95 @@
+# Moves that the base version doesn’t have.
+
+- id: aurora-veil
+  name: Aurora Veil
+  frequency: Scene
+  damageClass: Status
+  range: Blessing
+  effect: Blessing – Any user affected by Aurora Veil may activate it when receiving Damage to resist the Damage one step. Aurora Veil may be activated 2 times, and then disappears.
+  special: Aurora Veil can only be used when the user is in Hailing Weather. The Blessings persist even after Hailing Weather has ended, however.
+  contestType: Beauty
+  contestEffect: Excitement
+
+- id: chilly-reception
+  name: Chilly Reception
+  frequency: Scene
+  damageClass: Status
+  range: Field
+  effect: The weather changes to Snowy for 5 rounds and the user may immediately be recalled in the same turn. A new Pokémon may immediately be sent out. Using this Move lets a Trapped user be recalled. If the user is not recalled, their movement this turn does not provoke Attacks of Opportunity instead.
+  note: If you are using the Weathers from Domovoi’s Rework, the user’s side also gains 2 charges of the [Hailing] Blessing, as if they used Hail or Snowscape.
+  contestType: Beauty
+  contestEffect: Catching Up
+
+- id: glacial-lance
+  name: Glacial Lance
+  frequency: Daily
+  ac: 2
+  damageBase: 13
+  damageClass: Physical
+  range: Line 8, Smite
+  effect: Legal targets hit by Glacial Lance are Stuck and Trapped until the end of their next turn.
+  contestType: Smart
+  contestEffect: Special Attention
+
+- id: ice-hammer
+  name: Ice Hammer
+  frequency: EOT
+  ac: 4
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The user’s Speed is lowered by 1 Combat Stage.
+  contestType: Cool
+  contestEffect: Good Show!
+
+- id: ice-spinner
+  name: Ice Spinner
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Burst 1
+  effect: All targets are Tripped on a roll of 18+. If the user moves through an area of Terrain, or a Field-range Terrain is active, those effects immediately end.
+  contestType: Beauty
+  contestEffect: Steady Performance
+
+- id: icebreaker
+  name: Icebreaker
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Recoil 1/3
+  effect: You may use this Move as if it had the Priority and Pass keywords in the first round after joining an encounter. Switching out resets this requirement.
+
+- id: mountain-gale
+  name: Mountain Gale
+  frequency: EOT
+  ac: 5
+  damageBase: 10
+  damageClass: Physical
+  range: 5, 1 Target
+  effect: The target is Flinched on a 15+.
+  contestType: Cool
+  contestEffect: Sabotage
+
+- id: snowscape
+  name: Snowscape
+  frequency: Daily x2
+  damageClass: Status
+  range: Field, Weather
+  effect: The weather changes to Snowy for 5 rounds. While it is Snowing, all Ice-Type Pokémon gain 5 Damage Reduction, or +2 to any existing Damage Reduction.
+  note: For all intents and purposes, Snowscape retroactively replaces Hail in all contexts, including Movepools and Ability effects. If you are using the Weathers from Domovoi’s Rework however, Snowscape should be replaced again with Hail from that Homebrew in anything but Name.
+  contestType: Beauty
+  contestEffect: Sabotage
+
+- id: triple-axel
+  name: Triple Axel
+  frequency: EOT
+  ac: 4
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: After attacking with Triple Axel, hit or miss, the user may Disengage 2m and attack a different target with Triple Axel. This effect may be repeated a second time, targeting a creature that has not been targeted by either prior attack. Before making each attack roll, the user can elect to give up triggering all remaining additional shifts and attacks. Triple Axel gains +1 Accuracy and +1 DB for each attack that is given up. Triple Axel always benefits from the Technician Ability.
+  contestType: Cool
+  contestEffect: Special Attention

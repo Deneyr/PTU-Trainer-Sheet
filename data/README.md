@@ -36,7 +36,9 @@ coverage.yaml               What is transcribed on each page of the books, and w
 03-pokedex/                 Same layout, and the species
   species/<type>.yaml       Families whose first stage has this first Type
   changes.yaml              New items of sections that exist
-<patch>/                    Same layout, with only the files it needs, and changes.yaml
+04-homebrew/                Community rules, being written (draft). Its source has no pages
+<patch>/                    Same layout, with only the files it needs, and changes.yaml.
+                            A large patch splits it into changes/<kind>.yaml
 ```
 
 ## Conventions
@@ -77,7 +79,8 @@ coverage.yaml               What is transcribed on each page of the books, and w
   `species` is the name shared by entries that are forms or genders of one species, such as Wormadam. What an entry prints for Mega Evolution or another form on the same page goes in its `forms`.
   An Ability slot is an id, `{ability: type-aura, choice: Fire}`, or `{options: [drought, drizzle], note: …}` when the book offers two. A Special Capability is an id, or `{capability: naturewalk, terrains: [Forest]}`, with a `value` for Reach and Mountable X.
   `genderRatio` is the percentage of males. `signatureMoves` are marked § in the Level Up list, and `heartScaleMoves` (N) in the Tutor list. `dataNote` lists the misprints corrected.
-- **`placeholder: true`** marks an Ability, Move, Capability or item that a book names without giving its rules. It only has a name, its `type` or `group` and the page that names it. They are listed in `PENDING.md`. A later version completes it with `set` and `unset: [placeholder]`.
+- **`placeholder: true`** marks an Ability, Move, Capability or item that a book names without giving its rules. It only has a name, its `type` or `group` and the page that names it. A later version completes it with `set` and `unset: [placeholder]`. The base version has none left.
+- **`completed: true`** marks one whose rules come from the reference of the homebrew, as its book only names it. The sheet says so. `dataNote` gives what was corrected in them.
 - **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
@@ -164,9 +167,14 @@ A patch is a pack with a `changes.yaml`, listed in a new version of `trunk.yaml`
   name: Playtest Packet
   packs: [04-playtest-packet]
   notes: Shown under the version choice. Optional.
+  draft: true               # optional: being written, so checked but not published
 ```
 
 Each version builds on every one above it. The order of the packs matters, and a published version only changes to fix a transcription error. The build checks each version as a whole, then publishes the first one in full and what each later one changes.
+
+A draft can only be followed by other drafts. `loadCatalog(undefined, { drafts: true })` reads them, and so does `npm run compare:reference -- --version=<id>`, which lists what still differs from the reference site.
+
+`sourcePage` is required, except when `pack.yaml` has no `pages`: its source has none. Correct the typing errors of a source, never its rules, and use `dataNote` when a correction is a choice.
 
 New elements go in the usual files. `changes.yaml` has the rest, in up to three lists:
 

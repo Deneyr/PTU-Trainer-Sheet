@@ -15,11 +15,11 @@ test('every Ability of the books is there, counted page by page', () => {
   const count = (source, page) => catalog.abilities.filter(item => item.source === source && item.sourcePage === String(page)).length;
   assert.deepEqual(printed.map((_, index) => count('core', 311 + index)), printed);
   assert.equal(count('game-of-throhs', 35), 1);
-  assert.equal(catalog.abilities.filter(item => !item.placeholder).length, 366);
+  assert.equal(catalog.abilities.filter(item => !item.completed).length, 366);
 });
 
 test('the keywords of an Ability are the ones printed in its text (Core p. 310)', () => {
-  for (const { id, effect, keywords = [], connection } of catalog.abilities.filter(item => !item.placeholder)) {
+  for (const { id, effect, keywords = [], connection } of catalog.abilities) {
     assert.equal(keywords.includes('Defensive'), /Defensive\.?$/.test(effect), id);
     assert.equal(keywords.includes('Last Chance'), /gains Last Chance with/.test(effect), id);
     assert.equal(connection, /Connection [-–] ([^.]+)\./.exec(effect)?.[1], id);

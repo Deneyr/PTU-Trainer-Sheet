@@ -1,0 +1,174 @@
+# Moves that the base version doesn’t have.
+
+- id: anchor-shot
+  name: Anchor Shot
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The Target is Trapped for 2 rounds. Anchor Shot may only be used from the user’s Anchor Token.
+  contestType: Tough
+  contestEffect: Catching Up
+
+- id: behemoth-bash
+  name: Behemoth Bash
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The DB of Behemoth Bash increases by +2 for each positive CS the target has, to a maximum of DB 20.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: behemoth-blade
+  name: Behemoth Blade
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The DB of Behemoth Blade increases by +2 for each positive CS the target has, to a maximum of DB 20.
+  keywords: [Slice]
+  contestType: Cool
+  contestEffect: Good Show!
+
+- id: double-iron-bash
+  name: Double Iron Bash
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Double Strike
+  effect: Double Iron Bash Flinches the targets on 15+. This move is affected by Iron Fist.
+  contestType: Tough
+  contestEffect: Reliable
+
+- id: gear-up
+  name: Gear Up
+  frequency: Scene x2
+  damageClass: Status
+  range: Burst 4
+  effect: All targets that are Steel-Typed receive +1 Attack and Special Attack Combat Stages.
+  contestType: Smart
+  contestEffect: Get Ready!
+
+- id: gigaton-hammer
+  name: Gigaton Hammer
+  frequency: Scene x2
+  ac: 2
+  damageBase: 16
+  damageClass: Physical
+  range: Melee, 1 Target, Smite, Reckless
+  effect: After dealing damage, the user becomes Slowed and Vulnerable until the end of their next turn.
+  contestType: Tough
+  contestEffect: Exhausting Act
+
+- id: glint
+  name: Glint
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: 5, 1 Target
+  effect: The target cannot make Attacks of Opportunity for 1 full round and their Attack is lowered by -1 Combat Stage.
+
+- id: hard-press
+  name: Hard Press
+  frequency: Scene x2
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If the target’s Hit Points are above 50%, this Move’s Damage Base is doubled to Damage Base 12 (3d12+10 / 30).
+  contestType: Tough
+  contestEffect: Seen Nothing Yet
+
+- id: make-it-rain
+  name: Make It Rain
+  frequency: Scene
+  ac: 2
+  damageBase: 12
+  damageClass: Special
+  range: Cone 3
+  effect: The user’s Special Attack is lowered by -1 Combat Stage. Once per Day, this Move scatters metal coins equal in value to 1d8 times the user’s Level. If it is a trainer battle, the winner gets to pick up the coins.
+
+- id: shelter
+  name: Shelter
+  frequency: Scene
+  damageClass: Status
+  range: Self
+  effect: The user gains +1 CS in Defense and Special Defense, and +2 Evasion.
+  contestType: Tough
+  contestEffect: Sabotage
+
+- id: smart-strike
+  name: Smart Strike
+  frequency: EOT
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Smart Strike cannot miss.
+  contestType: Smart
+  contestEffect: Safe Option
+
+- id: spin-out
+  name: Spin Out
+  frequency: EOT
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Burst 1
+  effect: This Move may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line and ended in range of a target. When used this way, this Move gains the Smite keyword, and lowers the user’s Speed by -2 Combat Stages.
+
+- id: steel-beam
+  name: Steel Beam
+  frequency: Daily
+  ac: 3
+  damageBase: 14
+  damageClass: Special
+  range: Cone 3, Smite
+  effect: The user’s Hit Points are reduced by 50% of their full Hit Point value. This Hit Point loss cannot be prevented or reduced in any way.
+  contestType: Smart
+  contestEffect: Big Show
+
+- id: steel-roller
+  name: Steel Roller
+  frequency: Daily x2
+  ac: 2
+  damageBase: 13
+  damageClass: Physical
+  range: Melee, Pass, Dash, Smite, Spirit Surge
+  effect: Legal targets hit by Steel Roller are Tripped on a roll of 15+. Any Hazards in spaces Passed through or adjacent to those spaces are removed (they are removed before they can affect the user). If the user moves through an area of Terrain, or a Field-range Terrain is active, those effects immediately end.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: sunsteel-strike
+  name: Sunsteel Strike
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Close Blast 2
+  effect: This Move ignores any Abilities that would cause it to fail or miss, such as Dodge or Wonder Guard; those Abilities cannot be activated in response to Sunsteel Strike.
+  contestType: Cool
+  contestEffect: Big Show
+
+- id: tachyon-cutter
+  name: Tachyon Cutter
+  frequency: EOT
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: 6, 2 Targets, Slice
+  effect: If the targets are not adjacent to each other, this Move cannot miss.
+
+- id: zantetsuken
+  name: Zantetsuken
+  frequency: Scene
+  ac: 5
+  damageBase: 11
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: This Move automatically Critically Hits targets at or below half of their Max Hit Points. After dealing damage, the target becomes Vulnerable for one full round.

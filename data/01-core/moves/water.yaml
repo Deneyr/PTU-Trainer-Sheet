@@ -233,7 +233,7 @@
   damageClass: Special
   range: Line 6
   effect: >-
-    As a Shift Action, the user may Move to any open square in Surf ’s area of effect without provoking any Attacks of
+    As a Shift Action, the user may Move to any open square in Surf’s area of effect without provoking any Attacks of
     Opportunity.
   contestType: Beauty
   contestEffect: Exhausting Act

@@ -350,7 +350,7 @@
   damageClass: Physical
   range: Melee, 1 Target
   effect: >-
-    Thief takes the target’s Held Item or Accessory Slot Item and attaches it to Thief ’s user, if the user is not holding
+    Thief takes the target’s Held Item or Accessory Slot Item and attaches it to Thief’s user, if the user is not holding
     anything.
   contestType: Tough
   contestEffect: Attention Grabber

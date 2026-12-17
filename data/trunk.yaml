@@ -3,3 +3,9 @@
 - id: base
   name: Core 1.05 + Game of Throhs
   packs: [01-core, 02-game-of-throhs, 03-pokedex]
+
+# Being written: checked by the build, but not published until `draft` is removed.
+- id: homebrew
+  name: Homebrew
+  packs: [04-homebrew]
+  draft: true

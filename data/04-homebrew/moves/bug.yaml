@@ -1,0 +1,66 @@
+# Moves that the base version doesn’t have.
+
+- id: first-impression
+  name: First Impression
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Priority
+  effect: You may only use First Impression with Priority upon joining an encounter; if you do, First Impression Flinches the target. Switching out resets the requirement of joining an encounter.
+  contestType: Smart
+  contestEffect: Exhausting Act
+
+- id: lunge
+  name: Lunge
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Lunge may be used as a Free Action at the end of a Sprint Maneuver taken as a Standard Action, as long as the user Shifted at least 3 meters in a straight line towards the target. When used this way, Lunge’s target receives a -5 penalty to damage rolls for 1 round.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: pollen-puff
+  name: Pollen Puff
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Once per Scene, Pollen Puff may instead be used on an ally; when used this way, the target recovers 50% of their maximum Hit Points and the Move has the Healing keyword.
+  contestType: Beauty
+  contestEffect: Reflective Appeal
+
+- id: pounce
+  name: Pounce
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: After dealing damage, the target is Slowed for 1 round. A target may only be Slowed by this Move once per Scene.
+  special: Grants Overland and Long Jump +1
+  capabilityBonuses: {overland: 1, longJump: 1}
+
+- id: silk-trap
+  name: Silk Trap
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: If the user is hit by a Move, the user may use this Move. The user is instead not hit by the triggering Move. You do not take any damage nor are you affected by any of the Move’s effects. In addition, if the triggering Move was Melee ranged, the attacker’s Speed is lowered by -2 Combat Stages and they are Slowed until the end of the user’s next turn. If the target already has negative Speed Combat Stages, the target is Stuck and Trapped instead of Slowed.
+  special: Grants Threaded
+  contestType: Smart
+  contestEffect: Inversed Appeal
+
+- id: skitter-smack
+  name: Skitter Smack
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Full Action
+  effect: The user Shifts up to its Overland Capability, ignoring Attacks of Opportunity, before attacking with Skitter Smack. On a hit, the target’s Special Attack is lowered 1 CS.
+  contestType: Smart
+  contestEffect: Reliable

@@ -1,0 +1,102 @@
+# Moves that the base version doesn’t have.
+
+- id: baneful-bunker
+  name: Baneful Bunker
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: If the user is hit by an attack, the user may use Baneful Bunker. The user is instead not hit by the Move. You do not take any damage nor are you affected by any of the Move’s effects. In addition, if the triggering attack was Melee ranged, the attacker is Poisoned.
+  contestType: Smart
+  contestEffect: Inversed Appeal
+
+- id: barb-barrage
+  name: Barb Barrage
+  frequency: EOT
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: 6, 1 Target, Five Strike
+  effect: The target is Poisoned on a 17+. Once a Scene, if Barb Barrage’s target has a Status Condition, you may choose to not roll for Five Strike. Instead, treat Barb Barrage as though it automatically rolled an 8 for Five Strike.
+  contestType: Smart
+  contestEffect: Reliable
+
+- id: corrosive-gas
+  name: Corrosive Gas
+  frequency: EOT
+  ac: 2
+  damageClass: Status
+  range: Burst 1
+  effect: Targets hit have their current Held Item(s) unable to be used for the remainder of the Scene. In addition, Steel-Type targets hit lose their immunity to Poison until they Faint or Take A Breather; Poison instead counts as neutral against Steel.
+  contestType: Smart
+  contestEffect: Sabotage
+
+- id: dire-claw
+  name: Dire Claw
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Dire Claw is a Critical Hit on a 19+. Dire Claw gives the target a Status ailment on a 15+. If this is triggered, roll 1d3; on 1 the target is Poisoned; on 2 the target is Paralyzed; on 3 the target is Flinched.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: malignant-chain
+  name: Malignant Chain
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Special
+  range: 6, 1 Target
+  effect: The target is Poisoned. Then, choose an ally. That ally and the target become Linked to each other. Whenever the Linked ally takes damage, the Linked foe loses a Tick of Hit Points. This effect ends when the user is Fainted or the Scene ends.
+
+- id: mortal-spin
+  name: Mortal Spin
+  frequency: Scene
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: Burst 1, Spirit Surge
+  effect: This Move destroys all Hazards within a Burst 5 that were placed by foes, removes Leech Seeds, and removes the user’s Trapped or Stuck conditions. All targets that are hit are Poisoned.
+
+- id: noxious-torque
+  name: Noxious Torque
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Dash, Pass
+  effect: Poisons all targets on 15+.
+  contestType: Tough
+  contestEffect: Catching Up
+
+- id: purify
+  name: Purify
+  frequency: Scene
+  damageClass: Status
+  range: Melee, 1 Target
+  effect: The target is cured of all Persistent and Volatile Statuses. For every status removed, the user recovers a Tick of Hit Points.
+  contestType: Smart
+  contestEffect: Reflective Appeal
+  dataNote: Its source prints “Permanent and Volatile Statuses”.
+
+- id: shell-side-arm
+  name: Shell Side Arm
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 6, 1 Target
+  effect: This attack uses the highest of the user’s Attack or Special Attack Stat, though this does not change the Class of the Move. In addition, if the target’s Defense is lower than its Special Defense, this attack targets Defense, becoming a Physical Move. The target is Poisoned on a 17+.
+  contestType: Smart
+  contestEffect: Seen Nothing Yet
+
+- id: toxic-thread
+  name: Toxic Thread
+  frequency: Scene x2
+  ac: 2
+  damageClass: Status
+  range: 6, 1 Target
+  effect: The target is Poisoned and has their Speed lowered by 1 Combat Stage. If the target is already Poisoned, they instead lose a Tick of Hit Points and have their Speed lowered by 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Excitement

@@ -12,17 +12,6 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 - **retraining**, **pokemon**, **combat**, **contests**: to transcribe with that part of the sheet.
 
-## Placeholders to complete in the homebrew version
-
-The Pokédex Playtest 1.05+ names these elements, but no book of the base version has their rules. They are in `data/03-pokedex/` with `placeholder: true`. The next version gives their rules with `set`, and removes the mark with `unset: [placeholder]`. The page is the first one that names them.
-
-- **Abilities**: Adaptation (p. 286), Aqua Bullet (p. 436), Combo Striker (p. 518), Designer (p. 72), Dream Smoke (p. 496), Eggscellence (p. 401), Empower (p. 12), Full Guard (p. 72), Giver (p. 602), Handyman (p. 602), Heliovolt (p. 488), Juicy Energy (p. 586), Lancer (p. 314), Leaf Rush (p. 24), Leafy Cloak (p. 72), Line Charge (p. 256), Maelstrom Pulse (p. 305), Needles (p. 399), Nimble Strikes (p. 251), Ragelope (p. 277), Sacred Bell (p. 382), Seasonal (p. 277), Snuggle (p. 492), Sol Veil (p. 24), Sorcery (p. 45), Spike Shot (p. 397), Tingle (p. 281), Tonguelash (p. 281), Trinity (p. 326), Type Aura (p. 159), Weird Power (p. 221).
-- **Moves**: Hyperspace Hole (p. 746).
-- **Capabilities**: Forme Change (p. 418), Illusory Disguise (p. 544), Leaf Crafter (p. 72).
-- **Items**: Prism Scale (p. 469).
-
-Designer, the Ability of Sewaddle, isn’t Fashion Designer (Core p. 317): confirmed by the user.
-
 ## Once Trainers record their own Moves
 
 - **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count as Moves to review in `knownMoves`.
@@ -85,6 +74,7 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 - **Levitate** (Ability, Core p. 322) adds 2 to an existing Levitate Speed: only a Pokémon can have one.
 
 ## Once combat is modelled
+- **Homebrew Abilities** that change Stats or Evasion all the time, such as Abominable (+5 Base HP): only `evasionBonus` is applied.
 
 - **Evasion from Moves and effects** (Core p. 234): it goes from -6 to +6, applies to every type of Evasion and is cleared with Combat Stages. Add it in `trainerEvasion()`, which already applies the +9 limit on all sources together.
 - **Abilities of the Trainer** are listed with their rules, but only Instinct changes a value. The others depend on the situation, such as Sand Veil (+2 Evasion in a Sandstorm) or Infiltrator (+2 to Stealth Checks, Core p. 321).

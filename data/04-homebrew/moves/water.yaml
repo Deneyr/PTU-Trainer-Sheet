@@ -1,0 +1,164 @@
+# Moves that the base version doesn’t have.
+
+- id: aqua-cutter
+  name: Aqua Cutter
+  frequency: EOT
+  ac: 2
+  damageBase: 7
+  damageClass: Physical
+  range: 6, 1 Target, Slice
+  effect: This Move is a Critical Hit on 18+.
+
+- id: aqua-step
+  name: Aqua Step
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Spirit Surge
+  effect: Raise the user’s Speed 1 Combat Stage.
+
+- id: chilling-water
+  name: Chilling Water
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: 5, 1 Target
+  effect: The target cannot make Attacks of Opportunity for 1 full round and their Attack is lowered by -1 Combat Stage.
+
+- id: fishious-rend
+  name: Fishious Rend
+  frequency: Scene x2
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: Against targets with a lower initiative that have not yet acted this round, Fishious Rend deals +10 damage.
+  contestType: Cool
+  contestEffect: Catching Up
+
+- id: flip-turn
+  name: Flip Turn
+  frequency: At-Will
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: If Flip Turn successfully hits its target, the user deals damage and then immediately is returned to its Poké Ball in the same turn. A New Pokémon may immediately be sent out. Using Flip Turn lets a Trapped user be recalled.
+  contestType: Cool
+  contestEffect: Inversed Appeal
+
+- id: hydro-steam
+  name: Hydro Steam
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 6, 1 Target
+  effect: This Move does not deal reduced damage in Sunny Weather. It instead deals +10 damage in Sunny Weather.
+  note: If you are using the Weathers from Domovoi’s Rework, the [Sun Shining] Blessing may not be activated against this Move.
+
+- id: jet-punch
+  name: Jet Punch
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Priority
+  effect: None
+
+- id: life-dew
+  name: Life Dew
+  frequency: Daily x2
+  damageClass: Status
+  range: Burst 1, Healing
+  effect: The user and all allies in the burst regain Hit Points equal to 1/4 of their Maximum Hit Points.
+  contestType: Beauty
+  contestEffect: Saving Grace
+
+- id: liquidation
+  name: Liquidation
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target’s Defense is lowered by 1 Combat Stage on a 17+.
+  contestType: Beauty
+  contestEffect: Steady Performance
+
+- id: snipe-shot
+  name: Snipe Shot
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Special
+  range: 8, 1 Target
+  effect: Snipe Shot is a Critical Hit on 18+. This Move may not be Intercepted, nor may any Abilities, Moves, or Features be activated to change this Move’s target. Any of those existing effects (such as Follow Me) fail.
+  contestType: Beauty
+  contestEffect: Reliable
+
+- id: sparkling-aria
+  name: Sparkling Aria
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: Melee, 2 Targets
+  effect: When you hit a target with Sparkling Aria, the user may choose to deal no damage and instead cure that target of Burn, Confusion, Infatuation, or Rage.
+  contestType: Beauty
+  contestEffect: Attention Grabber
+
+- id: steam-eruption
+  name: Steam Eruption
+  frequency: Scene
+  ac: 3
+  damageBase: 11
+  damageClass: Special
+  range: Burst 1
+  effect: Steam Eruption Burns all Legal Targets on 15+. Steam Eruption may be used even if the user is Frozen, and cures the user and all Legal Targets of the Frozen condition.
+  contestType: Beauty
+  contestEffect: Inversed Appeal
+
+- id: surging-strikes
+  name: Surging Strikes
+  frequency: EOT
+  ac: 2
+  damageBase: 3
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If Surging Strikes hits, it is a Critical Hit. After attacking with Surging Strikes, hit or miss, the user may Shift 2m, ignoring Attacks of Opportunity from their target. It may then make an additional attack with this Move on a different target. This effect may be repeated a second time, the third attack targeting a creature that has not yet been targeted by either prior attack. Before making each attack roll, the user can elect to give up triggering all remaining additional shifts and attacks. Surging Strikes gains +3 DB for each attack that is given up.
+  contestType: Cool
+  contestEffect: Special Attention
+
+- id: triple-dive
+  name: Triple Dive
+  frequency: EOT
+  ac: 3
+  damageBase: 6
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: After attacking, hit or miss, the user may Disengage 2 meters and attack a different target with this Move. This effect may be repeated a second time, targeting a creature that has not been targeted by either prior attack. Before making each Accuracy Check, the user can elect to give up triggering all remaining additional Shifts and attacks. This Move gains +5 to its damage roll for each attack that is given up.
+
+- id: wave-crash
+  name: Wave Crash
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Priority, Recoil 1/4
+  effect: None
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: wave-dash
+  name: Wave Dash
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Physical
+  range: Melee, 1 Target, Dash
+  effect: The user may make the Disengage Maneuver as a Free Action either right before or after using this Move.
+  contestType: Tough
+  contestEffect: Excitement

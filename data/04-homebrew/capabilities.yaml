@@ -1,0 +1,20 @@
+# Only defined by the third version of the reference.
+
+groups: []
+capabilities:
+  - id: scavenger
+    name: Scavenger
+    group: Special
+    effect: |-
+      Once per day during an Extended Rest or as an Extended Action, the user may roll 1d20 and consult the Pickup Table to see what item they gain.
+      Note: When homebrewing, feel free to retroactively grant this Capability to any Pokémon in previous generations capable of taking Pickup as an Ability.
+      Pickup Table (Core p. 310):
+      - 1-5 · None: You find nothing
+      - 6-7 · X-Item: One X Attack, or X Defend, Etc.
+      - 8-10 · Berries: Any Random Berry
+      - 11-13 · Poké Ball: Any Random Poké Ball
+      - 14-16 · Status/Healing: Any Random Status healing item or HP healing item
+      - 17 · Evolutionary Stones: Any Random Evolutionary Stone
+      - 18 · Performance Enhancers: Any Random Vitamin
+      - 19 · Hold Item: Any Random Hold Item
+      - 20 · TM: Any Random TM

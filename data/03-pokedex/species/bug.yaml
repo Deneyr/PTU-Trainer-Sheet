@@ -475,7 +475,7 @@
   species: Wormadam
   types: [Bug, Grass]
   baseStats: {HP: 6, Attack: 6, Defense: 9, Special Attack: 8, Special Defense: 11, Speed: 4}
-  abilities: {basic: [anticipation], advanced: [overcoat, adaptation, tolerance], high: [grass-pelt]}
+  abilities: {basic: [anticipation], advanced: [overcoat, adaptability, tolerance], high: [grass-pelt]}
   evolution: [{stage: 1, species: Burmy}, {stage: 2, species: Wormadam, minLevel: 20, condition: Female}]
   height: 1’ 8” / 0.5m
   size: Small
@@ -491,6 +491,7 @@
   levelUpMoves: {10: [protect], 15: [bug-bite], 20: [hidden-power], 23: [confusion], 26: [razor-leaf], 29: [growth], 32: [psybeam], 35: [captivate], 38: [flail], 41: [attract], 44: [psychic], 47: [leaf-storm]}
   tmMoves: [toxic, venoshock, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, energy-ball, giga-impact, flash, struggle-bug, psych-up, infestation, dream-eater, grass-knot, swagger, sleep-talk, substitute]
   tutorMoves: [bug-bite, bullet-seed, electroweb, endeavor, giga-drain, natural-gift, seed-bomb, signal-beam, skill-swap, sleep-talk, snore, string-shot, sucker-punch, synthesis, uproar, worry-seed]
+  dataNote: "The Pokédex prints the Ability “Adaptation”, which has no rules: it is Adaptability."
   sourcePage: "286"
 
 - id: wormadam-sandy-cloak-form
@@ -498,7 +499,7 @@
   species: Wormadam
   types: [Bug, Ground]
   baseStats: {HP: 7, Attack: 8, Defense: 11, Special Attack: 6, Special Defense: 9, Speed: 3}
-  abilities: {basic: [anticipation], advanced: [overcoat, adaptation, tolerance], high: [sand-veil]}
+  abilities: {basic: [anticipation], advanced: [overcoat, adaptability, tolerance], high: [sand-veil]}
   evolution: [{stage: 1, species: Burmy}, {stage: 2, species: Wormadam, minLevel: 20, condition: Female}]
   height: 1’ 8” / 0.5m
   size: Small
@@ -514,6 +515,7 @@
   levelUpMoves: {10: [protect], 15: [bug-bite], 20: [hidden-power], 23: [confusion], 26: [rock-blast], 29: [harden], 32: [psybeam], 35: [captivate], 38: [flail], 41: [attract], 44: [psychic], 47: [fissure]}
   tmMoves: [toxic, venoshock, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, energy-ball, giga-impact, flash, struggle-bug, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute]
   tutorMoves: [bug-bite, earth-power, electroweb, endeavor, gunk-shot, mud-slap, natural-gift, signal-beam, skill-swap, snore, stealth-rock, string-shot, sucker-punch, uproar]
+  dataNote: "The Pokédex prints the Ability “Adaptation”, which has no rules: it is Adaptability."
   sourcePage: "287"
 
 - id: wormadam-trash-cloak-form
@@ -521,7 +523,7 @@
   species: Wormadam
   types: [Bug, Steel]
   baseStats: {HP: 6, Attack: 7, Defense: 10, Special Attack: 7, Special Defense: 10, Speed: 4}
-  abilities: {basic: [anticipation], advanced: [overcoat, adaptation, tolerance], high: [clear-body]}
+  abilities: {basic: [anticipation], advanced: [overcoat, adaptability, tolerance], high: [clear-body]}
   evolution: [{stage: 1, species: Burmy}, {stage: 2, species: Wormadam, minLevel: 20, condition: Female}]
   height: 1’ 8” / 0.5m
   size: Small
@@ -537,6 +539,7 @@
   levelUpMoves: {10: [protect], 15: [bug-bite], 20: [hidden-power], 23: [confusion], 26: [mirror-shot], 29: [metal-sound], 32: [psybeam], 35: [captivate], 38: [flail], 41: [attract], 44: [psychic], 47: [iron-head]}
   tmMoves: [toxic, venoshock, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, energy-ball, giga-impact, flash, struggle-bug, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute]
   tutorMoves: [bug-bite, endeavor, gunk-shot, iron-defense, iron-head, magnet-rise, natural-gift, signal-beam, skill-swap, snore, stealth-rock, string-shot, sucker-punch, uproar]
+  dataNote: "The Pokédex prints the Ability “Adaptation”, which has no rules: it is Adaptability."
   sourcePage: "288"
 
 - id: mothim

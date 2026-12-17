@@ -1,0 +1,804 @@
+# Abilities that the homebrew changes.
+
+changes:
+  - type: ability
+    id: abominable
+    set:
+      effect: The user’s Base HP is increased by +5. Additionally, the user ignores the Recoil Keyword when attacking.
+  - type: ability
+    id: absorb-force
+    set:
+      effect: |-
+        The user takes damage as if the attack was resisted one step further.
+        Bonus: The user gains 5 Damage Reduction against Physical Attacks
+    unset: [trigger]
+  - type: ability
+    id: adaptability
+    set:
+      effect: The user gains a +1d10 Bonus to Damage Rolls with Moves with which they apply STAB.
+  - type: ability
+    id: aftermath
+    set:
+      trigger: The user becomes Fainted
+      effect: The user creates a Burst 1. Everything in the Burst loses three Ticks of Hit Points.
+  - type: ability
+    id: ambush
+    set:
+      effect: The user may activate this Ability to use a Move with a Damage Base of 6 (before applying STAB or other modifiers) or lower as if it had the Priority keyword. If it hits, the target is Flinched and has a -2 penalty to Accuracy Rolls for 1 full round.
+  - type: ability
+    id: arena-trap
+    set:
+      effect: Once Arena Trap is activated, all foes within 5 meters of the user are considered Slowed and Trapped. This does not affect targets of the Flying Type, or with a Levitate, Sky, or Burrow Speed of 4 or higher. The user may end the effect as a Free Action, and the effect ends if the user is Fainted or returned to a Poké Ball.
+  - type: ability
+    id: aroma-veil
+    set:
+      effect: The user and all adjacent Pokémon and Trainers cannot become Confused, Enraged, or Suppressed. Defensive.
+  - type: ability
+    id: aura-break
+    set:
+      activation: Scene – Swift Action
+      effect: The foe reveals its abilities. Pick one ability; any Damage Bonuses (either Damage Base increases or Damage Roll bonuses) granted by the ability instead become Damage Penalties of the same value.
+  - type: ability
+    id: aura-storm
+    set:
+      effect: For each injury the user has, they gain a +3 Bonus to Damage Rolls.
+  - type: ability
+    id: bad-dreams
+    set:
+      activation: At-Will – Swift Action
+      effect: All Sleeping targets within 5 meters lose a Tick of Hit Points. If at least one target lost Hit Points this way, the user gains a tick of Temporary Hit Points.
+  - type: ability
+    id: beautiful
+    set:
+      activation: Scene – Standard Action
+      effect: The user may activate Beautiful to either gain +2 Beauty Dice in a Contest, or to gain +1 Special Attack Combat Stage and cure all allies within 5 meters of the Enraged Condition.
+  - type: ability
+    id: blessed-touch
+    set:
+      activation: Scene – Standard Action
+      target: An adjacent ally below 50% of their maximum Hit Points
+      effect: The target gains three Ticks of temporary Hit Points, and their next Move cannot miss.
+  - type: ability
+    id: blow-away
+    set:
+      effect: |-
+        Connection – Whirlwind. When the user uses Whirlwind, all targets hit are pushed an additional 2 meters and lose a Tick of Hit Points.
+        Bonus: The user may use Whirlwind as a Swift Action.
+  - type: ability
+    id: bodyguard
+    set:
+      activation: Scene x2 – Free Action
+      trigger: An adjacent Ally is hit by an attack
+      effect: The user and the triggering Ally switch places, and the user becomes the target of the triggering attack instead, taking damage from the attack as if resisted one step further. If switching places would not move the triggering Ally out of the area-of-effect of a Burst, Blast, Cone, or Line, this Ability does not prevent the ally from being hit. Defensive.
+  - type: ability
+    id: bone-lord
+    set:
+      activation: At-Will – Free Action
+      effect: |-
+        Connection – Bonemerang. Once per Scene per Move, the following Moves may be used as if they had the following bonuses:
+        - Bone Club: Bone Club’s target loses 1 Defense and Special Attack CS.
+        - Bonemerang: Has a Range of Line 6 but loses the Double Strike keyword
+        - Bone Rush: Bone Rush automatically “hits” four times (as per the Five Strike keyword).
+  - type: ability
+    id: bone-wielder
+    set:
+      effect: The user’s Bone Club, Bonemerang, and Bone Rush Moves ignore immunity against Ground-Type Moves.
+  - type: ability
+    id: brimstone
+    set:
+      effect: Whenever the user inflicts Burned or Poison with a damaging Fire-Type or Poison-Type Attack, the target becomes both Burned and Poisoned.
+  - type: ability
+    id: celebrate
+    set:
+      activation: At-Will – Swift Action
+      trigger: The user hits a foe with a damaging attack
+      effect: |-
+        The user may immediately Disengage as a Free Action.
+        Bonus: Whenever the user Disengages for any reason, they may Shift 2 meters instead of 1.
+  - type: ability
+    id: chlorophyll
+    set:
+      effect: While in Sunny Weather or under 50% Max Hit Points, the user’s Initiative is doubled.
+  - type: ability
+    id: clay-cannons
+    set:
+      effect: Until the end of the round, the user may originate any Ranged Move they use from any square within 2 meters of itself.
+  - type: ability
+    id: crush-trap
+    set:
+      activation: Static
+      effect: Connection – Wrap. As long as the user has Dominance in a Grapple, they do not become Vulnerable because of that Grapple. If the user begins their turn as part of a Grapple and has Dominance, they may use the actions listed in the Grapple Maneuver as a Swift Action instead of a Full Action.
+    unset: [trigger]
+  - type: ability
+    id: cute-charm
+    set:
+      target: An adjacent foe
+      effect: The target becomes Infatuated with the user.
+    unset: [trigger]
+  - type: ability
+    id: damp
+    set:
+      effect: |-
+        Whenever anyone within 10 meters would use the Moves Self-Destruct or Explosion or activate the Aftermath Ability, those effects fail and instead do nothing.
+        Bonus: The user gains a +1d10 Bonus to Damage Rolls with Water-Typed Moves.
+  - type: ability
+    id: danger-syrup
+    set:
+      trigger: The user is hit by an attack
+      effect: Connection - Sweet Scent. When this Ability is activated the user may use Sweet Scent as a Free Action, ignoring Frequency. Whenever the user hits a foe with Sweet Scent, that foe is Blinded for 1 full round.
+  - type: ability
+    id: defeatist
+    set:
+      effect: The user gains a +2d6 Bonus to Damage Rolls while over 50% of its Maximum Hit Points. While at 50% Max Hit Points or lower, the user gains a -5 penalty to Damage Rolls and +10 Initiative.
+  - type: ability
+    id: defy-death
+    set:
+      activation: At-Will – Swift Action
+      effect: The user instantly removes up to three injuries, and gains a Tick of Hit Points for each injury removed this way. Defy Death may be used to cure up to three Injuries per day. Injuries removed this way do not count towards the total number of injuries that can be healed per day.
+  - type: ability
+    id: desert-weather
+    set:
+      effect: The user is immune to Sandstorm Damage, resists Fire-Type Moves in Sunny Weather, and gains a Tick of Temporary Hit Points at the end of each of its turns while in Rainy Weather.
+  - type: ability
+    id: download
+    set:
+      activation: Scene – Swift Action
+      effect: The target must reveal whether its Defense or Special Defense Stats are lower. If the Defense Stat is lower, the user gains a +1 Attack CS. If the Special Defense Stat is lower, the user instead gains +1 Special Attack CS. If both are tied, the user gains +1 CS to any Stat of their choice.
+  - type: ability
+    id: dreamspinner
+    set:
+      activation: Scene x3 – Swift Action
+      effect: All Sleeping Foes within 3 meters lose a Tick of Hit Points, and the user gains a Tick of Temporary Hit Points.
+  - type: ability
+    id: drizzle
+    set:
+      activation: Scene x3 – Swift Action
+      effect: The Weather changes to be Rainy for 1 full round.
+  - type: ability
+    id: drought
+    set:
+      activation: Scene x3 – Swift Action
+      effect: The Weather changes to be Sunny for 1 full round.
+  - type: ability
+    id: drown-out
+    set:
+      activation: Scene x2 – Free Action
+      effect: The triggering Move fails and has no effect.
+  - type: ability
+    id: dust-cloud
+    set:
+      activation: Static
+      effect: Connection - Poison Powder. The user may use Moves with the Powder Keyword as if they had a Range of “Burst 1”.
+  - type: ability
+    id: early-bird
+    set:
+      effect: The user gains a bonus to Initiative equal to half its Speed, and a +3 Bonus on Save Checks against Sleep.
+  - type: ability
+    id: electrodash
+    set:
+      activation: Scene x2 – Swift Action
+      effect: |-
+        The user may make a Sprint Action as a Free Action.
+        Bonus: The user may free itself from the Stuck condition as a Shift Action. The user does not provoke Attacks of Opportunity when Sprinting.
+  - type: ability
+    id: filter
+    set:
+      effect: The user gains +5 Damage Reduction against Super-Effective damage. Defensive.
+  - type: ability
+    id: flare-boost
+    set:
+      activation: Scene – Swift Action
+      effect: The user gains +3 Attack and Special Attack Combat Stages. Flare Boost may only be used while Burned.
+  - type: ability
+    id: flash-fire
+    set:
+      effect: The user is immune to the damage and effects of Fire-Type attacks. If the user is hit by a Fire-Type attack, they gain +1 CS in their choice of Attack or Special Attack. Defensive.
+  - type: ability
+    id: flower-gift
+    set:
+      activation: Scene – Swift Action
+      effect: Flower Gift may only be used if the Weather is Sunny or if the user is under 50% Hit Points. When activated, the user may pick two Stats, gaining +2 Combat Stages in each Stat. All targets within 2 meters also gain +1 Combat Stage in each of the chosen Stats.
+  - type: ability
+    id: flower-power
+    set:
+      activation: Static
+      effect: The user may perform damaging Grass Type Moves as if they were their choice of either Physical or Special.
+    unset: [target]
+  - type: ability
+    id: flower-veil
+    set:
+      effect: Grass-Type Pokémon within 5 meters cannot have their Combat Stages lowered.
+    unset: [keywords]
+  - type: ability
+    id: forest-lord
+    set:
+      effect: This turn, the user may originate a Move they gain STAB on from any fully grown tree within 10 meters. Moves performed this way gain a +2 Bonus on their Accuracy Roll.
+  - type: ability
+    id: fox-fire
+    set:
+      keywords: [Connection]
+      connection: Ember
+      effect: Connection - Ember. The user creates 3 Fire Wisps. Whenever the user is targeted by a foe within 6 meters, they may spend a Fire Wisp to use the Move Ember against that foe as a Free Action after the triggering Move is resolved.
+  - type: ability
+    id: frighten
+    set:
+      activation: Scene x2 – Swift Action
+      target: Pokémon or Trainer within 5m
+      effect: The target immediately Shifts 3m away from the user using their highest usable movement capability, and towards their Trainer if possible. The target is then Slowed for 1 full round. You may target a specific foe only once per Scene with Frighten.
+  - type: ability
+    id: frisk
+    set:
+      activation: Static
+      effect: The user gains a +2 Bonus to all Accuracy Rolls against adjacent targets.
+    unset: [target]
+  - type: ability
+    id: gale-wings
+    set:
+      keywords: [Connection]
+      connection: Quick Attack
+      effect: Connection – Quick Attack. The user may use Quick Attack as a Flying-Type Move.
+      dataNote: This Ability was replaced by Accelerate in the Sun and Moon Pokédex.
+  - type: ability
+    id: gluttony
+    set:
+      effect: The user may have up to three Food Buffs at once, use up to three Food Buffs per Scene, and may eat two refreshments per half hour.
+  - type: ability
+    id: gore
+    set:
+      activation: Scene x2 – Swift Action
+      trigger: The user uses Horn Attack
+      effect: Connection - Horn Attack. Horn Attack gains the Double Strike keyword, and pushes its target 2 meters.
+  - type: ability
+    id: grass-pelt
+    set:
+      activation: Scene – Swift Action
+      effect: |-
+        The user gains two ticks worth of Temporary Hit Points.
+        Bonus: When standing on any grassy or leafy terrain that is either Slow or Rough Terrain, the user gains +5 Damage Reduction. Defensive.
+  - type: ability
+    id: heatproof
+    set:
+      effect: The user resists Fire Type moves one step further, and does not lose Hit Points from the Burned Condition.
+  - type: ability
+    id: heavy-metal
+    set:
+      effect: The user’s Weight Class is increased by +2. Their Defense Base Stat is increased by +2, but their Speed Base Stat is decreased by 2.
+  - type: ability
+    id: helper
+    set:
+      effect: Connection - Helping Hand. Whenever the user uses a Move that targets a single ally, that ally gains a +1 Bonus to Accuracy, Evasion, and Skill Checks until the end of the user’s next turn.
+  - type: ability
+    id: honey-paws
+    set:
+      effect: The user may consume Honey to gain a Food Buff as if they had consumed Leftovers. This Food Buff does not count against their normal limit.
+  - type: ability
+    id: huge-power
+    set:
+      effect: The user’s Base Attack Stat is increased by +5, and by +1 more for every 10 Levels the user has. This Ability cannot be disabled in any way.
+  - type: ability
+    id: hustle
+    set:
+      effect: The user receives a -2 penalty to all Accuracy Rolls and gains a +10 Bonus to All Damage Rolls.
+  - type: ability
+    id: hydration
+    set:
+      activation: Scene – Swift Action
+      effect: The user is cured of one Status Affliction. Hydration’s Frequency is ignored if used during Rainy Weather.
+  - type: ability
+    id: ice-body
+    set:
+      activation: Daily x5 – Swift Action
+      effect: |-
+        The user gains a Tick of Hit Points. Ice Body may only be used while the user is under 50% Hit Points or in Hailing Weather.
+        Bonus: The user is immune to Hit Point loss from Hail
+  - type: ability
+    id: imposter
+    set:
+      activation: Static
+      effect: If the user is not Transformed, they may use Transform as a Free-Action Interrupt.
+    unset: [trigger]
+  - type: ability
+    id: inner-focus
+    set:
+      effect: The user cannot be Flinched, and their Initiative cannot be unwillingly lowered by any effects.
+    unset: [keywords]
+  - type: ability
+    id: interference
+    set:
+      activation: Scene – Swift Action
+      effect: The accuracy of all foes within 3 meters is reduced by -2 for 1 full round.
+  - type: ability
+    id: intimidate
+    set:
+      activation: Scene x2 – Swift Action
+      target: A Pokémon or Trainer within 5m
+      effect: The target is Flinched and loses 1 Combat Stage in your choice of Attack or Special Attack. You may target a specific foe only once per Scene with Intimidate.
+  - type: ability
+    id: justified
+    set:
+      trigger: The user is hit by a damaging Dark Type Move or an Attack of Opportunity
+      effect: |-
+        The user may raise its Attack or Special Attack by +1 Combat Stage.
+        Bonus: The user always gains a +4 bonus to Skill Checks made to Intercept.
+  - type: ability
+    id: kampfgeist
+    set:
+      activation: Scene – Free Action
+      trigger: The user takes Bug, Dark, or Rock-Type Damage
+      effect: |-
+        The triggering damage is resisted one step further.
+        Bonus: The user gains STAB on Fighting-Type Moves.
+  - type: ability
+    id: klutz
+    set:
+      activation: Scene – Free Action
+      trigger: The user hits with a Melee Attack
+      effect: |-
+        Choose one of the target’s Held Items or Accessory Slot Items. It is knocked to the ground.
+        Bonus: The Pokémon ignores the effects of all held Items in its possession. The user may drop Held Items At-Will as a Free Action during their turn, even if they have Status Afflictions that prevent them from taking actions.
+  - type: ability
+    id: leaf-guard
+    set:
+      activation: Scene – Swift Action
+      effect: The user is cured of one Status Affliction. Leaf Guard’s Frequency is ignored if used during Sunny Weather.
+  - type: ability
+    id: leaf-rush
+    set:
+      dataNote: This Ability was replaced by Accelerate in the Sun and Moon Pokédex.
+  - type: ability
+    id: life-force
+    set:
+      activation: Daily x3 – Swift Action
+      effect: The user gains two Ticks of Hit Points.
+  - type: ability
+    id: light-metal
+    set:
+      effect: The user’s Weight Class is decreased by 2. Their Speed Base Stat is increased by +2, but their Defense Base Stat is decreased by 2.
+  - type: ability
+    id: lightning-kicks
+    set:
+      effect: The user may activate this Ability to use any Move with “Kick” in the name as a Priority Move, and gain a +4 Bonus to the attack’s Accuracy Roll.
+  - type: ability
+    id: lightning-rod
+    set:
+      effect: |-
+        The Move is turned into a 1-Target Move and is re-directed at the user without fail, and cannot miss. This negates Lock-On or Mind Reader. The user’s Special Attack is then raised by +1 Combat Stage.
+        Bonus: The user is immune to the damage and effects of Electric Type attacks. Defensive.
+  - type: ability
+    id: liquid-ooze
+    set:
+      effect: This user resists Poison-Type Damage one step further. Additionally, when this user is damaged by Absorb, Drain Punch, Giga Drain, Horn Leech, Leech Life, or Mega Drain, that Move gains Recoil ½ and the Move’s user does not gain any HP. If the user is hit by Leech Seed, the user does not lose Hit Points from Leech Seed; instead Leech Seed’s user loses Hit Points equal to this user’s Tick Value.
+  - type: ability
+    id: lunchbox
+    set:
+      trigger: The user trades in a Food Buff
+      effect: The user gains a Tick of Temporary Hit Points. These Temporary Hit Points stack with any Temporary Hit Points granted by the triggering Food Buff.
+  - type: ability
+    id: maelstrom-pulse
+    set:
+      dataNote: This Ability was replaced by Accelerate in the Sun and Moon Pokédex.
+  - type: ability
+    id: magma-armor
+    set:
+      effect: |-
+        Whenever a foe hits you with a Melee Attack or ends their turn grappling you, they lose a tick of Hit Points. Foes immune to Burned do not suffer this effect.
+        Bonus: The user cannot be Frozen. Defensive.
+  - type: ability
+    id: magnet-pull
+    set:
+      activation: Scene x3 – Swift Action
+      effect: |-
+        Pick Two Effects:
+        - The target is pushed or pulled X meters directly away or towards the user. X is up to 6 meters minus the target’s Weight Class.
+        - Until the end of the user’s next turn, the target may not move more than 6 meters away from the user.
+        - Until the end of the user’s next turn, the target may not move closer than 3 meters to the user.
+  - type: ability
+    id: mega-launcher
+    set:
+      effect: The user increases the Damage Base of Aura Sphere, Dark Pulse, Dragon Pulse, and Water Pulse by +3.
+  - type: ability
+    id: memory-wipe
+    set:
+      effect: If used as a Swift Action, the last Move used by the target becomes Disabled. If used as a Standard Action, the target is Flinched and Paralyzed. If used as an Extended Action that takes about 1 minute, it can erase up to 10 minutes that have occurred within the last 30 minutes from the target’s memory.
+  - type: ability
+    id: migraine
+    set:
+      activation: Scene x2 – Free Action
+      keywords: [Connection]
+      connection: Confusion
+      trigger: The user hits with Confusion while at 50% Hit Points or less
+      effect: Connection - Confusion. Confusion automatically gives its target the Confusion Affliction and is a Critical Hit.
+    unset: [capabilities]
+  - type: ability
+    id: minus
+    set:
+      activation: Scene x2 – Free Action, Reaction
+      trigger: A foe within 10m has Combat Stages lowered
+      effect: The target loses an additional Combat Stage in one stat lowered by the triggering effect.
+    unset: [target]
+  - type: ability
+    id: moody
+    set:
+      activation: Static
+      effect: At the end of the user’s turn, roll 1d6 to determine a Stat to be raised by +2 Combat Stages, then roll 1d6 to determine a Stat to be lowered by 1 Combat Stage. 1 is Attack, 2 is Defense, 3 is Special Attack, 4 is Special Defense, 5 is Speed, and 6 is Accuracy.
+    unset: [trigger]
+  - type: ability
+    id: multiscale
+    set:
+      effect: While at full Hit Points, all damage taken is resisted one step further. Defensive.
+  - type: ability
+    id: mummy
+    set:
+      activation: At-Will – Free Action
+      effect: Disable one of the user’s Abilities for the rest of the Scene or until they are switched out.
+  - type: ability
+    id: no-guard
+    set:
+      effect: The user gains a +3 bonus to all Attack Rolls; however all foes gain a +3 Bonus on Attack Rolls against the user.
+  - type: ability
+    id: normalize
+    set:
+      effect: The user’s attacks cannot deal Super-Effective or Resisted Damage; they instead resolve as if dealing Neutral Damage. The user also takes neutral damage from all attacks to which they are not immune. This does not affect Immunities.
+  - type: ability
+    id: odious-spray
+    set:
+      activation: Static
+      effect: Connection - Poison Gas. The user may use Poison Gas as if it had a Range “8, 1 Target”, an AC of 2, and Flinched its target when it hit.
+  - type: ability
+    id: perception
+    set:
+      activation: Static
+      effect: The user gains +1 Evasion. Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves.
+      evasionBonus: 1
+    unset: [trigger]
+  - type: ability
+    id: permafrost
+    set:
+      effect: The user is immune to damage and Hit Point loss from Hazards, Weather, Status Afflictions, Vortexes, Recoil, Hay Fever, Iron Barbs, Rough Skin, and Leech Seed. Defensive.
+  - type: ability
+    id: pickpocket
+    set:
+      trigger: The user is hit by an opponent with a Melee Attack
+  - type: ability
+    id: pickup
+    set:
+      activation: Scene – Swift Action
+      target: A combatant within 5 meters that is holding an Item.
+      effect: |-
+        Choose an Item the target is holding. The user gains a faux copy of the Item. This copy has the same effects as the Item copied, but disappears at the end of the Encounter. If the Item was a consumable, the original is also destroyed at the same time if it wasn’t consumed by then.
+        Bonus: Grants Scavenger
+      capabilities:
+        - capability: scavenger
+    unset: [keywords]
+  - type: ability
+    id: plus
+    set:
+      activation: Scene x2 – Free Action, Reaction
+      trigger: An ally within 10m has Combat Stages raised
+      effect: The target gains an additional Combat Stage in one stat raised by the triggering effect.
+    unset: [target]
+  - type: ability
+    id: poltergeist
+    set:
+      effect: |-
+        Rotom gains an Ability depending on what Form it has taken. If Rotom is level 40 or higher, it also may use a Move based on its Forme as if that Move was on their Move List.
+        Standard Rotom: Levitate - None
+        Heat Rotom: Flash Fire - Overheat
+        Wash Rotom: Water Absorb - Hydro Pump
+        Frost Rotom: Winter’s Kiss - Blizzard
+        Fan Rotom: Windveiled - Hurricane
+        Mow Rotom: Sap Sipper - Leaf Storm
+  - type: ability
+    id: prankster
+    set:
+      activation: Scene – Swift Action
+      effect: |-
+        The user may use a Status Move targeting foes as a Free Action. This Move cannot benefit from Priority.
+        Bonus: The user may use Status Moves as Priority (Advanced).
+  - type: ability
+    id: pressure
+    set:
+      activation: Scene – Swift Action
+      effect: All foes within 3 meters become Suppressed.
+  - type: ability
+    id: prime-fury
+    set:
+      effect: The user becomes Enraged, and gains +1 Combat Stage in each of Attack and Special Attack.
+  - type: ability
+    id: pumpkingrab
+    set:
+      activation: Scene – Standard Action
+      effect: The user automatically Grapples an adjacent foe and gains dominance.
+  - type: ability
+    id: pure-power
+    set:
+      effect: The user’s Base Attack Stat is increased by +5, and by +1 more for every 10 Levels the user has. This Ability cannot be disabled in any way.
+  - type: ability
+    id: quick-curl
+    set:
+      effect: Connection - Defense Curl. The user may activate this Ability to use Defense Curl as a Standard Action Interrupt and gain +10 Damage Reduction for 1 full round.
+  - type: ability
+    id: quick-feet
+    set:
+      effect: When Poisoned, Burned, Paralyzed, Frozen or put to Sleep, the user’s Speed is raised 2 Combat Stages. The user’s Initiative is not halved by Paralysis. If the user is healed all Status Conditions, their Speed is lowered appropriately.
+  - type: ability
+    id: rain-dish
+    set:
+      activation: Daily x5 – Swift Action
+      effect: The user gains a Tick of Hit Points. Rain Dish may only be used while the user is under 50% Hit Points or in Rainy Weather.
+  - type: ability
+    id: rally
+    set:
+      effect: The user and all allies within 10 meters may immediately Disengage 1 Meter as a free Action. Rally does not work on sleeping, paralyzed, stuck, fainted, or otherwise incapacitated allies.
+  - type: ability
+    id: rattled
+    set:
+      effect: The user’s Speed is raised by +1 Combat Stage, and may immediately Disengage as a Free Action.
+  - type: ability
+    id: reckless
+    set:
+      effect: |-
+        Increases the Damage Base of Moves with the Exhaust, Recoil, or Reckless Keywords by +3.
+        Reckless Moves: Jump Kick, High Jump Kick, Close Combat, Draco Meteor, Hammer Arm, Leaf Storm, Outrage, Overheat, Petal Dance, Psycho Boost, Superpower, Thrash, and V-Create.
+  - type: ability
+    id: regal-challenge
+    set:
+      effect: Ask the target if they will show deference or defiance. If they choose Deference, the target loses their next Shift action and loses 3 CS in the Stat of the user’s choice. If they choose Defiance, the user gains a +10 Bonus to all Damage Rolls for the rest of the Scene.
+  - type: ability
+    id: rock-head
+    set:
+      effect: The user ignores the Recoil keyword when attacking. If the user moves at least 4 meters in a straight line towards a foe before attacking that foe with a physical attack, they may add a +2d6 Bonus to the Damage Roll against that foe.
+  - type: ability
+    id: rocket
+    set:
+      activation: Scene – Free Action
+      trigger: A Round Begins
+      effect: |-
+        The user may take their turn at the top of the round. Priority, Interrupt, or Reaction Moves or Abilities cannot be declared in response to the user’s turn.
+        Bonus: The user’s Sky capability is increased by +2
+  - type: ability
+    id: root-down
+    set:
+      effect: Connection - Ingrain. While the user has the Ingrain Coat, they may activate this Ability to gain 5 Damage Reduction.
+  - type: ability
+    id: run-away
+    set:
+      effect: The user does not provoke Attacks of Opportunity by Shifting. The user cannot be Trapped.
+  - type: ability
+    id: sand-force
+    set:
+      effect: |-
+        While on sandy terrain or in Sandstorms, the user’s Ground, Rock, and Steel-Typed damaging moves deal +5 Damage.
+        Bonus: The user is immune to Hit Point loss from Sandstorms.
+  - type: ability
+    id: sand-rush
+    set:
+      effect: |-
+        While in Sandstorming Weather or under 50% Max Hit Points, the user’s Initiative is doubled.
+        Bonus: The user is immune to Hit Point loss from Sandstorms.
+  - type: ability
+    id: sand-stream
+    set:
+      activation: Scene x3 – Swift Action
+      effect: |-
+        The Weather changes to a Sandstorm for 1 full round.
+        Bonus: The user is immune to Hit Point loss from Sandstorms.
+  - type: ability
+    id: sand-veil
+    set:
+      effect: The user gains +1 Evasion. This is increased to +2 Evasion while in a Sandstorm or sandy terrain. While in a Sandstorm, the user and adjacent allies do not lose Hit Points due to the Sandstorm.
+      evasionBonus: 1
+  - type: ability
+    id: sap-sipper
+    set:
+      effect: The user is immune to the damage and effects of Grass-Type attacks. If the user is hit by a Grass-Type attack, they gain +1 CS in their choice of Attack or Special Attack. Defensive.
+  - type: ability
+    id: sequence
+    set:
+      activation: At-Will – Free Action
+      effect: For every Electric-Type Pokémon adjacent to the user, the triggering Attack deals an additional +3 Damage.
+  - type: ability
+    id: serpents-mark
+    set:
+      effect: |-
+        Arbok’s Advanced and High Abilities depend on the Arbok’s hood pattern. To determine its pattern, roll 1d6 upon evolution or upon generation. If an Arbok is bred, it will have the same pattern as its parent. If both parents are Arboks with different patterns, flip a coin to decide which pattern is inherited.
+        Pattern Name - Adv Ability / High Ability
+        1) Attack Pattern - Strong Jaw / Guts
+        2) Crush Pattern - Crush Trap / Frisk
+        3) Fear Pattern - Unnerve / Regal Challenge
+        4) Life Pattern – Regenerator / Defy Death
+        5) Speed Pattern - Run Away / Speed Boost
+        6) Stealth Pattern - Infiltrator / Ambush
+  - type: ability
+    id: shackle
+    set:
+      activation: Scene – Swift Action
+  - type: ability
+    id: sheer-force
+    set:
+      effect: Moves with an Effect Range gain a +10 Bonus to Damage, but Effect Ranges can never be triggered.
+  - type: ability
+    id: shell-shield
+    set:
+      effect: Connection - Withdraw. The user may activate this Ability to use Withdraw as a Standard Action Interrupt and gain +10 Damage Reduction for 1 full round.
+  - type: ability
+    id: shield-dust
+    set:
+      effect: The user ignores the secondary effects that trigger during Accuracy Roll of damaging Moves that target the user. For example, Flamethrower can never inflict the Burned Condition. Defensive.
+  - type: ability
+    id: silk-threads
+    set:
+      effect: Connection - String Shot. Whenever the user uses String Shot, all targets hit become Slowed and Vulnerable for 1 full round.
+  - type: ability
+    id: sniper
+    set:
+      effect: When the user gets a Critical Hit, the attack deals +3d10 additional damage.
+  - type: ability
+    id: snow-cloak
+    set:
+      effect: The user gains +1 Evasion. This is increased to +2 Evasion while in Hail or snowy terrain. While in Hail, the user and adjacent allies do not lose Hit Points due to the Hail.
+      evasionBonus: 1
+  - type: ability
+    id: solar-power
+    set:
+      activation: Scene x2 – Swift Action
+      trigger: The user rolls Damage
+      effect: The user loses a Tick of Hit Points, and gains a bonus to the triggering damage roll equal to 5 + their Tick Value. Solar Power may be activated ignoring Frequency while in Sunny Weather.
+  - type: ability
+    id: solid-rock
+    set:
+      effect: The user gains +5 Damage Reduction against Super-Effective damage. Defensive.
+  - type: ability
+    id: sonic-courtship
+    set:
+      effect: Connection - Attract. The user may use Attract as if it had a range of “Burst 3, Sonic, Friendly”.
+  - type: ability
+    id: soothing-tone
+    set:
+      effect: Connection - Heal Bell. Whenever the user uses a Move that targets allies, those allies gain temporary Hit Points equal to the user’s Special Attack. This may affect a specific ally only once per Scene.
+  - type: ability
+    id: soulstealer
+    set:
+      effect: The user removes one Injury from themselves and gains Hit Points equal to 25% of their Max Hit Points. If the triggering attack killed its target, the user instead removes all Injuries and recovers Hit Points equal to 50% of the user’s Max Hit Points.
+  - type: ability
+    id: sound-lance
+    set:
+      effect: Connection – Supersonic. The target of Supersonic loses Hit Points equal to the user’s Special Attack. This occurs even if Supersonic misses.
+  - type: ability
+    id: spray-down
+    set:
+      activation: Scene x2 – Free Action
+  - type: ability
+    id: sprint
+    set:
+      effect: |-
+        The user gains +2 Speed Combat Stages.
+        Bonus: The user’s Overland Speed is increased by +2.
+  - type: ability
+    id: starlight
+    set:
+      activation: Daily – Swift Action
+      effect: The user may activate Starlight while exposed to moonlight or starlight to become Luminous. As a Swift Action, the user may expend the Luminous condition to gain +2 Special Defense CS and +2 Evasion for the rest of the Scene.
+  - type: ability
+    id: starswirl
+    set:
+      effect: Connection – Rapid Spin. The user may activate this Ability to use Rapid Spin as a Swift Action.
+  - type: ability
+    id: steadfast
+    set:
+      trigger: The user would be Flinched
+      effect: |-
+        The user’s Speed is raised by +1 Combat Stage.
+        Bonus: The user’s Initiative is increased by +5.
+  - type: ability
+    id: stench
+    set:
+      effect: The Pokémon’s Moves Flinch Targets on a roll of 18+. If a move already has a chance of Flinching foes, the Effect Range is increased by +3 instead. Whenever the user Flinches a foe with an attack, that foe gains a -2 penalty to Accuracy Rolls for 1 full round.
+  - type: ability
+    id: storm-drain
+    set:
+      effect: |-
+        The Move is turned into a 1-Target Move and is re-directed at the user without fail, and cannot miss. This negates Lock-On or Mind Reader. The user’s Special Attack is then raised by +1 Combat Stage.
+        Bonus: The user is immune to the damage and effects of Water Type attacks. Defensive.
+  - type: ability
+    id: sturdy
+    set:
+      effect: The user is immune to Moves with the Execute Keyword. If a single source of Damage or Hit Point Loss would cause the user to lose more than X Hit Points, the damage or Hit Point loss is instead reduced to X. X is equal to 50% of their Max Hit Points. Defensive.
+  - type: ability
+    id: suction-cups
+    set:
+      activation: At-Will – Shift Action
+      effect: |-
+        The user gains +5 Damage Reduction for 1 full round.
+        Bonus: The user is immune to Push effects. Defensive.
+  - type: ability
+    id: sumo-stance
+    set:
+      activation: At-Will – Shift Action
+      trigger: The user hits a foe with a Melee Attack
+      effect: |-
+        The triggering foe is Pushed 1 meter away from the user and the user is immune to Push Effects for 1 full round.
+        Bonus: The user’s Weight Class is increased by +1.
+    unset: [keywords]
+  - type: ability
+    id: sun-blanket
+    set:
+      activation: Daily x5 – Swift Action
+      trigger: The user gains Initiative.
+      effect: The user gains a Tick of Hit Points. Sun Blanket may only be triggered while the user is under 50% Hit Points or in Sunny Weather.
+  - type: ability
+    id: sunglow
+    set:
+      activation: Daily – Swift Action
+      effect: The user may activate Sunglow while exposed to sunlight to become Radiant. As a Swift Action, the user may expend the Radiant condition to gain +2 Attack CS and +2 Accuracy for the rest of the Scene.
+  - type: ability
+    id: swift-swim
+    set:
+      effect: While in Rainy Weather or under 50% Max Hit Points, the user’s Initiative is doubled.
+  - type: ability
+    id: symbiosis
+    set:
+      activation: Scene – Swift Action
+      effect: The user chooses a Held Item they are holding. If the target is willing, they also gain the effects of the chosen item for the rest of the Scene. Items that are activated at a frequency may be activated independently by the user and the target.
+  - type: ability
+    id: tangled-feet
+    set:
+      effect: While Confused or Slowed, the user gains +3 Evasion. The user is immune to the Vulnerable Condition.
+  - type: ability
+    id: telepathy
+    set:
+      activation: Static
+      effect: The user gains +1 Evasion. Whenever an Ally uses a damaging area-of-effect attack that would hit you, you may Disengage as a Free Action before the attack resolves.
+      evasionBonus: 1
+    unset: [trigger]
+  - type: ability
+    id: teravolt
+    set:
+      activation: Static
+      effect: The user’s Electric-Type Attacks ignore the effect of enemies’ Defensive Abilities, and if they would be resisted they deal neutral damage instead.
+    unset: [trigger]
+  - type: ability
+    id: toxic-boost
+    set:
+      activation: Scene – Swift Action
+      effect: "The user gains +3 Attack and Special Attack Combat Stages. Toxic Boost may only be used while Poisoned or Badly Poisoned. Special: If the user has the Immunity Ability, they can still become Poisoned and Badly Poisoned but do not lose Hit Points from these conditions."
+  - type: ability
+    id: transporter
+    set:
+      trigger: You Teleport
+      effect: |-
+        Connection – Teleport.
+        Choose one effect: You activate Teleporter as if your Teleporter value were three times its normal value; or you may take one willing adjacent Pokémon or Trainer along with you as you teleport so long as you are touching them when you activate Transporter. You may expend two uses of Transporter at once to choose both effects.
+  - type: ability
+    id: unaware
+    set:
+      effect: Whenever the user attacks, they ignore all positive Combat Stages to the target’s Defense, Special Defense, and Speed.
+  - type: ability
+    id: unburden
+    set:
+      effect: The default state of the user’s Speed is +2 Combat Stages. While holding a Held Item, the user’s Speed is lowered by 2 Combat Stages.
+  - type: ability
+    id: unnerve
+    set:
+      activation: At-Will – Swift Action
+      target: A Pokémon or Trainer within 6m
+      effect: The target cannot trade in Food Buffs or gain positive Combat Stages until the user targets a different foe with this Ability, and becomes Suppressed. Any target may only be Suppressed by this Ability once per Scene.
+  - type: ability
+    id: weird-power
+    set:
+      effect: If the user’s Attack is higher than its Special Attack, the user may add its Attack Stat to its Special Damage Rolls. If their Special Attack is higher, the user may add its Special Attack Stat to its Physical Damage Rolls. This does not stack with Mixed Power.
+    unset: [dataNote]
+  - type: ability
+    id: whirlwind-kicks
+    set:
+      connection: Triple Kick
+      effect: Connection – Triple Kick. When the user uses the Moves “Rapid Spin” or “Triple Kick”, they have a range of “Burst 1”.
+  - type: ability
+    id: windveiled
+    set:
+      effect: The user is immune to the damage and effects of Flying-Type attacks. If the user is hit by a Flying-Type attack, the user gains +1 Speed CS. Defensive.
+  - type: ability
+    id: zen-mode
+    set:
+      activation: Scene – Swift Action
+      effect: The user changes into Zen Mode forme for the rest of the Scene, and may use the Moves “Flamethrower” and “Psychic” as if they were on its Move List.

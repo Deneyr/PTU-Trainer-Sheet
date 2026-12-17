@@ -30,8 +30,8 @@ const RULE_FIELDS = {
 };
 const omit = (fields, ...names) => Object.fromEntries(Object.entries(fields).filter(([name]) => !names.includes(name)));
 const FIELDS = {
-  version: { id: 'string!', name: 'string!', packs: 'array!', notes: 'string' },
-  pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string!', classes: 'array' },
+  version: { id: 'string!', name: 'string!', packs: 'array!', notes: 'string', draft: 'boolean' },
+  pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string', classes: 'array' },
   // What a patch does to the elements of the versions before it.
   changeFile: { classFeatures: 'array', items: 'array', changes: 'array' },
   change: {
@@ -57,17 +57,17 @@ const FIELDS = {
     specialization: 'string', dataNote: 'string', choice: 'object'
   },
   ability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
+    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
     effect: 'string!', evasionBonus: 'number', capabilityBonuses: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   move: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
+    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
     keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', capabilities: 'array', note: 'string',
     contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
+    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   pokeEdgeFile: { effect: 'string!', sourcePage: 'string!', categories: 'array!', pokeEdges: 'array!' },
   pokeEdge: {
@@ -82,7 +82,7 @@ const FIELDS = {
   rangeKeyword: { id: 'string!', name: 'string!', pattern: 'string!', effect: 'string!', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
+    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
     note: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
@@ -114,7 +114,7 @@ const TYPES = [
 const TERRAINS = ['Grassland', 'Forest', 'Wetlands', 'Ocean', 'Tundra', 'Mountain', 'Cave', 'Urban', 'Desert'];
 const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
 const FREQUENCY = /^(?:At-Will|EOT|Static|See Text|(?:Scene|Daily)(?: x\d)?)$/;
-const DAMAGE_CLASSES = ['Physical', 'Special', 'Status', 'Static'];
+const DAMAGE_CLASSES = ['Physical', 'Special', 'Status', 'Static', 'Versatile'];
 const CONTEST_TYPES = ['Beauty', 'Cool', 'Cute', 'Smart', 'Tough'];
 const ITEM_CATEGORIES = ['pokeballs', 'medicine', 'food', 'battle', 'tms', 'resources', 'keyItems'];
 const SLOTS = ['Head', 'Main Hand', 'Off-Hand', 'Body', 'Feet', 'Accessory'];
@@ -147,6 +147,7 @@ function parseYaml(text) {
 // Loads the packs of the first `count` versions and checks the result. Returns the full catalogue and the list of versions.
 function loadVersion(dataDir, count) {
   const problems = [];
+  let hasPages = true; // false while reading a pack whose source has no pages
   const report = (where, message) => problems.push(`${where}: ${message}`);
 
   function read(file) {
@@ -165,8 +166,9 @@ function loadVersion(dataDir, count) {
       else if (!expected.includes(typeOf(value))) report(where, `"${field}" must be ${expected.join(' or ')}, found ${typeOf(value)}`);
     }
     for (const [field, type] of Object.entries(FIELDS[kind])) {
-      if (type.endsWith('!') && record[field] === undefined && !(record.placeholder && !PLACEHOLDER_FIELDS.includes(field))) report(where, `missing field "${field}"`);
+      if (type.endsWith('!') && record[field] === undefined && !(field === 'sourcePage' && !hasPages) && !(record.placeholder && !PLACEHOLDER_FIELDS.includes(field))) report(where, `missing field "${field}"`);
     }
+    if (record.completed !== undefined && (record.completed !== true || record.placeholder)) report(where, '"completed" is true, or left out, and replaces "placeholder"');
     if (record.placeholder !== undefined && (record.placeholder !== true || Object.keys(record).some(field => !PLACEHOLDER_FIELDS.includes(field)))) report(where, 'a placeholder has no rules: remove "placeholder" when they are added');
     if (typeof record.id === 'string' && !ID.test(record.id)) report(where, 'id must be lowercase words joined by hyphens');
     for (const tag of Array.isArray(record.tags) ? record.tags : []) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
@@ -192,8 +194,9 @@ function loadVersion(dataDir, count) {
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
     if (!pack || !checkRecord('pack', pack, packFile)) continue;
+    hasPages = pack.pages !== undefined;
     // A patch only has the files it needs.
-    const source = pack.id, isPatch = fs.existsSync(path.join(dataDir, dir, 'changes.yaml')), readBasic = isPatch ? readOptional : readList;
+    const source = pack.id, patches = patchFiles(dir), isPatch = patches.length > 0, readBasic = isPatch ? readOptional : readList;
     sources.push({ id: source, name: pack.name, scope: pack.scope, pages: pack.pages });
 
     for (const { record, file } of readBasic('edge', `${dir}/edges.yaml`)) {
@@ -272,7 +275,14 @@ function loadVersion(dataDir, count) {
       }
       if (!hasRoot) report(file, 'needs a Class Feature with the same name as the Class');
     }
-    if (isPatch) applyPatch(`${dir}/changes.yaml`, source);
+    for (const file of patches) applyPatch(file, source);
+  }
+  hasPages = true;
+
+  // changes.yaml, or the files of changes/ for a large patch.
+  function patchFiles(dir) {
+    const folder = path.join(dataDir, dir, 'changes');
+    return [...(fs.existsSync(path.join(dataDir, dir, 'changes.yaml')) ? [`${dir}/changes.yaml`] : []), ...(fs.existsSync(folder) ? fs.readdirSync(folder).sort().map(name => `${dir}/changes/${name}`) : [])];
   }
 
   // Adds elements to a Class or an item section that exists, then changes or removes elements.
@@ -736,8 +746,8 @@ function loadVersion(dataDir, count) {
   } };
 }
 
-// The first version in full, then what each later one changes. Every version is checked as a whole.
-function loadCatalog(dataDir = path.join(root, 'data')) {
+// The first version in full, then what each later one changes. Every version is checked as a whole, but a draft isn't published.
+function loadCatalog(dataDir = path.join(root, 'data'), { drafts = false } = {}) {
   const { catalog, versions } = loadVersion(dataDir, 1), steps = [];
   let before = catalog;
   for (let count = 2; count <= versions.length; count++) {
@@ -747,7 +757,9 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     steps.push(changes);
     before = after;
   }
-  return { ...catalog, versions: versions.map(({ packs, ...version }, index) => ({ ...version, ...(index && { changes: steps[index - 1] }) })) };
+  const firstDraft = versions.findIndex(version => version.draft), published = drafts || firstDraft < 0 ? versions : versions.slice(0, firstDraft);
+  if (firstDraft === 0 || (firstDraft > 0 && versions.slice(firstDraft).some(version => !version.draft))) throw new Error('A version that follows a draft is a draft too.');
+  return { ...catalog, versions: published.map(({ packs, draft, ...version }, index) => ({ ...version, ...(index && { changes: steps[index - 1] }) })) };
 }
 
 // One record per line, so a data change gives a readable Git diff.

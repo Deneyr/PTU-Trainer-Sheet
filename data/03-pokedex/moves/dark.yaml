@@ -1,0 +1,14 @@
+# Named in the Pokédex, which doesn’t print its rules. Those come from the reference of the homebrew (`completed: true`).
+
+- id: hyperspace-fury
+  name: Hyperspace Fury
+  completed: true
+  frequency: Daily
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Burst 2
+  effect: Interrupts may not be triggered against Hyperspace Fury. The user’s Defense is lowered by -1 Combat Stage.
+  contestType: Tough
+  contestEffect: Double Time
+  sourcePage: "747"

@@ -395,12 +395,13 @@
   diet: [Herbivore]
   habitat: [Forest, Grassland]
   capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
-  specialCapabilities: [darkvision, stealth, tracker, pack-mon, illusionist, illusory-disguise, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  specialCapabilities: [darkvision, stealth, tracker, pack-mon, illusionist, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
   skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 4d6+1, Perception: 2d6, Focus: 2d6+1}
   levelUpMoves: {1: [leer, scratch], 5: [pursuit], 9: [fake-tears], 13: [fury-swipes], 17: [feint-attack], 21: [scary-face], 25: [taunt], 29: [foul-play], 33: [torment], 37: [agility], 41: [embargo], 45: [punishment], 49: [nasty-plot], 53: [imprison], 57: [night-daze]}
   tmMoves: [cut, hone-claws, calm-mind, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, fling, incinerate, embargo, payback, retaliate, swords-dance, psych-up, grass-knot, swagger, sleep-talk, substitute, snarl, dark-pulse]
   eggMoves: [captivate, copycat, counter, dark-pulse, detect, extrasensory, memento, snatch, sucker-punch]
   tutorMoves: [bounce, covet, dark-pulse, foul-play, hyper-voice, knock-off, sleep-talk, snatch, snore, spite, trick, uproar]
+  dataNote: "The Pokédex also prints the Capability “Illusory Disguise”, which has no rules: it is left out, as Illusionist covers it."
   sourcePage: "544"
 
 - id: zoroark
@@ -418,12 +419,13 @@
   diet: [Omnivore]
   habitat: [Forest]
   capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 4}
-  specialCapabilities: [darkvision, stealth, tracker, pack-mon, illusionist, illusory-disguise, {capability: naturewalk, terrains: [Forest, Grassland]}]
+  specialCapabilities: [darkvision, stealth, tracker, pack-mon, illusionist, {capability: naturewalk, terrains: [Forest, Grassland]}]
   skills: {Athletics: 3d6+1, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 5d6+4, Perception: 3d6, Focus: 3d6+2}
   levelUpMoves: {5: [pursuit], 9: [hone-claws], 13: [fury-swipes], 17: [feint-attack], 21: [scary-face], 25: [taunt], 29: [foul-play], 30: [night-slash], 34: [torment], 39: [agility], 44: [embargo], 49: [punishment], 54: [nasty-plot], 59: [imprison], 64: [night-daze]}
   tmMoves: [cut, hone-claws, calm-mind, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, flamethrower, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, embargo, shadow-claw, payback, retaliate, giga-impact, swords-dance, psych-up, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, snarl, dark-pulse]
   tutorMoves: [bounce, covet, dark-pulse, foul-play, hyper-voice, imprison, knock-off, low-kick, night-daze, sleep-talk, snatch, snore, spite, trick, uproar, u-turn]
   heartScaleMoves: [imprison, night-daze, u-turn]
+  dataNote: "The Pokédex also prints the Capability “Illusory Disguise”, which has no rules: it is left out, as Illusionist covers it."
   sourcePage: "545"
 
 - id: inkay

@@ -1,156 +1,246 @@
-# Named in the Pokédex, which doesn’t print their rules: `placeholder: true` until a later rules version gives them.
-
-- id: adaptation
-  name: Adaptation
-  placeholder: true
-  sourcePage: "286"
+# Named in the Pokédex, which doesn’t print their rules. Those come from the reference of the homebrew (`completed: true`).
 
 - id: aqua-bullet
   name: Aqua Bullet
-  placeholder: true
+  completed: true
+  activation: Static
+  keywords: [Connection]
+  connection: Aqua Jet
+  effect: Connection - Aqua Jet. The user may use Water-Type Moves as a Full Action to gain Sky 10 and shift in a straight line before attempting to use their Move. When shifting this way, the user does not provoke attacks of opportunity.
   sourcePage: "436"
 
 - id: combo-striker
   name: Combo Striker
-  placeholder: true
+  completed: true
+  activation: At-Will – Free Action
+  trigger: The user rolls a natural 1, 10, or 11 on an attack roll
+  effect: "After the triggering attack is resolved, the user may use a Struggle Attack as a Free Action. Note: Yes, Struggle Attacks made due to Combo Striker may trigger Combo Striker."
   sourcePage: "518"
 
 - id: designer
   name: Designer
-  placeholder: true
+  completed: true
+  activation: At-Will – Extended Action
+  effect: The user is adept at crafting clothes for itself out of common leaves. When activating this ability to create a leaf suit, the user may choose two Types; the user resists the chosen types one step further while wearing that suit. The user may only have one leaf suit at a time, and creating a new suit destroys the old one.
   sourcePage: "72"
 
 - id: dream-smoke
   name: Dream Smoke
-  placeholder: true
+  completed: true
+  activation: Scene – Free Action
+  trigger: The user is hit by a Melee Attack
+  effect: The attacking foe falls Asleep.
   sourcePage: "496"
 
 - id: eggscellence
   name: Eggscellence
-  placeholder: true
+  completed: true
+  activation: Static
+  keywords: [Connection]
+  connection: Barrage
+  effect: Connection – Barrage. The user receives STAB when using Barrage and Egg Bomb. If Normal Typed, these Moves deal Damage as if one step more effective on 16+.
   sourcePage: "401"
 
 - id: empower
   name: Empower
-  placeholder: true
+  completed: true
+  activation: Scene – Swift Action
+  effect: The user may use a self-targeting Status-Class Move as a Free Action.
   sourcePage: "12"
 
 - id: full-guard
   name: Full Guard
-  placeholder: true
+  completed: true
+  activation: Scene – Swift Action
+  keywords: [Defensive]
+  trigger: You take Damage while having Temporary Hit Points
+  effect: |-
+    You resist the triggering Damage one step further.
+    Bonus: Whenever you take Super-Effective Damage and you have no Temporary Hit Points, you gain a tick of Temporary Hit Points. Defensive.
+  dataNote: The Trigger of its source stops at “Temporary Hit”.
   sourcePage: "72"
 
 - id: giver
   name: Giver
-  placeholder: true
+  completed: true
+  activation: Scene x2 – Swift Action
+  keywords: [Connection]
+  connection: Present
+  effect: |-
+    Connection - Present. After rolling to determine Present’s Damage Base, you may choose to ignore the roll and act as if you had rolled a 1 or a 5.
+    Bonus: The user may know any number of TM and Tutor Moves, instead of a maximum of three.
   sourcePage: "602"
 
 - id: handyman
   name: Handyman
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user may hold two Held Items at once. Whenever an Ability or Move affects the user’s Held Items, you may choose which one is affected.
   sourcePage: "602"
 
 - id: heliovolt
   name: Heliovolt
-  placeholder: true
+  completed: true
+  activation: At-Will – Swift Action
+  trigger: The user uses an Electric-Type Move
+  effect: For 1 full round, the user gains +1 Evasion and is considered to be in Sunny Weather.
   sourcePage: "488"
 
 - id: juicy-energy
   name: Juicy Energy
-  placeholder: true
+  completed: true
+  activation: Daily – Free Action
+  trigger: The user trades in a Berry Juice Food Buff
+  effect: Instead of gaining 30 Hit Points, the user gains Hit Points equal to their Level
   sourcePage: "586"
 
 - id: lancer
   name: Lancer
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: During their turn, if the user Shifts at least 3 meters, they gain a +3 Bonus to Critical Hit Range until the beginning of their next turn. If they do not Shift or Disengage at all, they gain +5 Damage Reduction until the beginning of their next turn.
   sourcePage: "314"
 
 - id: leaf-rush
   name: Leaf Rush
-  placeholder: true
+  completed: true
+  activation: Scene x2 – Free Action, Priority
+  effect: The user may activate Leaf Rush to use a Grass-Type Move with Priority. If the Move is a Damaging Move, the user adds half their Speed Stat to the Damage Roll.
   sourcePage: "24"
 
 - id: leafy-cloak
   name: Leafy Cloak
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: Whenever the user activates Designer, they choose two of Chlorophyll, Leaf Guard, or Overcoat. Until the user activates Designer again, they gain the chosen Abilities.
   sourcePage: "72"
 
 - id: line-charge
   name: Line Charge
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user can only shift in cardinal directions on the grid. However, they do not provoke attacks of opportunity from Shifting.
   sourcePage: "256"
 
 - id: maelstrom-pulse
   name: Maelstrom Pulse
-  placeholder: true
+  completed: true
+  activation: Scene x2 – Free Action, Priority
+  effect: The user may activate Maelstrom Pulse to use a Water-Type Move with Priority. If the Move is a Damaging Move, the user adds half their Speed Stat to the Damage Roll.
   sourcePage: "305"
 
 - id: needles
   name: Needles
-  placeholder: true
+  completed: true
+  activation: Static
+  keywords: [Connection]
+  connection: Needle Arm
+  effect: Connection – Needle Arm. Whenever the user hits a target with a Physical Melee attack, that target loses a Tick of Hit Points.
   sourcePage: "399"
 
 - id: nimble-strikes
   name: Nimble Strikes
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user adds half their Speed Stat to the Damage Rolls of their physical Normal-Type Moves.
   sourcePage: "251"
 
 - id: ragelope
   name: Ragelope
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: "The user’s Physical Attacks gain the following Effect Range: On 18+, the user becomes Enraged and gains +1 Speed CS. If the user is already Enraged, they gain +1 Attack CS instead."
   sourcePage: "277"
 
 - id: sacred-bell
   name: Sacred Bell
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user resists Dark and Ghost-Type Damage one step further.
   sourcePage: "382"
 
 - id: seasonal
   name: Seasonal
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: |-
+    The user gains an Ability based on the season.
+    - Spring: Run Away
+    - Summer: Grass Pelt
+    - Autumn: Rivalry
+    - Winter: Thick Fat
   sourcePage: "277"
 
 - id: snuggle
   name: Snuggle
-  placeholder: true
+  completed: true
+  activation: Scene – Standard Action
+  effect: The user and the target each gain two ticks of Temporary Hit Points.
   sourcePage: "492"
 
 - id: sol-veil
   name: Sol Veil
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user gains +1 Evasion. This is increased to +2 Evasion while in Sunny Weather or on grassy terrain. While in Sunny Weather, the user gains +5 Damage Reduction.
+  evasionBonus: 1
   sourcePage: "24"
 
 - id: sorcery
   name: Sorcery
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user’s Base Special Attack Stat is increased by +5, and by +1 more for every 10 Levels the user has. This Ability cannot be disabled in any way.
   sourcePage: "45"
 
 - id: spike-shot
   name: Spike Shot
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user may use Moves with a Range of “Melee, 1-Target” as if they had a Range of “8, 1-Target” instead.
   sourcePage: "397"
 
 - id: tingle
   name: Tingle
-  placeholder: true
+  completed: true
+  activation: At-Will – Free Action
+  trigger: The user hits an adjacent target foe with a 1-Target Move
+  effect: The target loses a Tick of Hit Points and takes a -5 penalty to Damage Rolls for 1 full round.
+  dataNote: The Trigger of its source stops at “1-Target”.
   sourcePage: "281"
 
 - id: tonguelash
   name: Tonguelash
-  placeholder: true
+  completed: true
+  activation: Scene x2 – Free Action
+  keywords: [Connection]
+  connection: Lick
+  trigger: The user hits a target with Lick
+  effect: |-
+    Connection – Lick. Lick automatically Paralyzes and Flinches its target.
+    Bonus: The user may use Lick as if it was Normal-Typed.
   sourcePage: "281"
 
 - id: trinity
   name: Trinity
-  placeholder: true
+  completed: true
+  activation: Static
+  keywords: [Connection]
+  connection: Tri Attack
+  effect: Connection - Tri Attack. You may use Tri Attack as if it had a range of “Melee, 3 Targets”. Make a different attack roll for each target. If Tri-Attack’s effect range is activated, do not roll for the effect; the first target can only be Frozen, the second can only be Burned, and the third can only be Paralyzed. Additionally, you may use Tri-Attack as a Physical Attack if you wish.
   sourcePage: "326"
 
 - id: type-aura
   name: Type Aura
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: The user and all allies within 3 meters gain a +5 Bonus to Damage Rolls with Moves matching the user’s Primary Type.
   sourcePage: "159"
 
 - id: weird-power
   name: Weird Power
-  placeholder: true
+  completed: true
+  activation: Static
+  effect: If the user’s Attack is higher than its Special Attack, the user may add its Attack Stat to its Special Damage Rolls. If their Special Attack is higher, the user may add its Special Attack Stat to its Physical Damage Rolls.
+  dataNote: Its source adds that it doesn’t stack with Mixed Power, which isn’t in this rules version.
   sourcePage: "221"

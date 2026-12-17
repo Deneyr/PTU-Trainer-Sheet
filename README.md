@@ -46,6 +46,7 @@ npm run build:data  # Regenerate the catalogue from data/
 npm run check       # Catalogue freshness and JavaScript syntax checks
 npm test            # Regression test suite
 npm run build:pages # Prepare the static site in dist/
+npm run compare:reference # Compare the local reference data (documentation/data, not in the repository)
 ```
 
 The Pages build copies only the files needed to run the application and its `assets/` directory. It also checks that local files referenced by `index.html` exist. Generated `dist/` output is ignored by Git.
@@ -111,6 +112,8 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── data/                        # PTU rules data in YAML (edit here)
 ├── scripts/build-catalog.js     # Checks data/ and generates the catalogue
 ├── scripts/build-pages.js       # Creates the deployable dist/ site
+├── scripts/compare-reference.js # Compares the reference data with the rules database (local tool)
+├── scripts/reference/           # Readers, comparison and report pages of that tool
 ├── tests/                       # Node.js regression tests
 ├── app.js                       # Application behavior and UI rendering
 ├── catalog.js / catalog.json    # Generated from data/; do not edit

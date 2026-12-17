@@ -1,0 +1,192 @@
+# Moves that the base version doesn’t have.
+
+- id: brutal-beatdown
+  name: Brutal Beatdown
+  frequency: Scene x2
+  ac: 2
+  damageBase: 12
+  damageClass: Physical
+  range: Melee, 1 Target, Dash, Reckless
+  effect: The user’s Defense and Special Defense are each lowered by -1 Combat Stage.
+
+- id: brutal-swing
+  name: Brutal Swing
+  frequency: EOT
+  ac: 2
+  damageBase: 6
+  damageClass: Physical
+  range: Burst 1
+  effect: None
+  contestType: Tough
+  contestEffect: Steady Performance
+  dataNote: The data files of its source leave out its Class.
+
+- id: ceaseless-edge
+  name: Ceaseless Edge
+  frequency: Scene x2
+  ac: 4
+  damageBase: 7
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target is put in a Vortex. Ceaseless Edge is a Critical Hit on a 19+.
+  keywords: [Vortex, Slice]
+  contestType: Smart
+  contestEffect: Safe Option
+
+- id: comeuppance
+  name: Comeuppance
+  frequency: Scene
+  damageClass: Physical
+  range: Any, 1 Target, Reaction, Trigger
+  effect: This Move may be used as a Reaction when the user is hit by a damaging attack. Resolve the triggering attack, with the user resisting the attack one step further. After the attack is resolved, if the user was not Fainted, the triggering foe then loses Hit Points equal to the amount of Hit Points lost by the user from the triggering attack. The triggering foe then becomes Tripped and you may choose 2 allies. The chosen allies may Disengage 2 meters towards the triggering foe as a Free Action.
+  contestType: Beauty
+  contestEffect: Double Time
+
+- id: darkest-lariat
+  name: Darkest Lariat
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: This Move ignores the target’s positive Defense Combat Stages and all Damage Reduction.
+  contestType: Tough
+  contestEffect: Inversed Appeal
+
+- id: disorient
+  name: Disorient
+  frequency: At-Will
+  ac: 2
+  damageBase: 5
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Confuses the target on 19+.
+  contestType: Smart
+  contestEffect: Steady Performance
+
+- id: false-surrender
+  name: False Surrender
+  frequency: EOT
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: False Surrender cannot miss.
+  contestType: Smart
+  contestEffect: Reliable
+
+- id: fiery-wrath
+  name: Fiery Wrath
+  frequency: EOT
+  ac: 2
+  damageBase: 9
+  damageClass: Special
+  range: 6, 1 Target
+  effect: Fiery Wrath Flinches the target on a 17+. Once per Scene, Fiery Wrath may instead be used as a Fire-Type Move.
+  contestType: Tough
+  contestEffect: Inversed Appeal
+
+- id: jaw-lock
+  name: Jaw Lock
+  frequency: Scene x2
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: You may perform a Grapple Maneuver against the target as a Free Action.
+  contestType: Tough
+  contestEffect: Sabotage
+
+- id: kowtow-cleave
+  name: Kowtow Cleave
+  frequency: EOT
+  damageBase: 9
+  damageClass: Physical
+  range: Melee, 1 Target, Slice
+  effect: This Move cannot miss.
+  contestType: Smart
+  contestEffect: Desperation
+
+- id: lash-out
+  name: Lash Out
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: If the user has lost CS from a source other than itself since the end of its last turn, Lash Out is instead DB 15 (4d10+20 / 45). Any given foe may be the target of this increased damage only once per Scene.
+  contestType: Smart
+  contestEffect: Reliable
+
+- id: obstruct
+  name: Obstruct
+  frequency: Scene
+  damageClass: Status
+  range: Self, Interrupt, Shield, Trigger
+  effect: If the user is hit by a Move, the user may use Obstruct. The user is instead not hit by the Move. You do not take any damage nor are you affected by any of the Move’s effects. In addition, if the triggering attack was Melee ranged, the attacker’s Defense is lowered by 2 Combat Stages.
+  contestType: Smart
+  contestEffect: Inversed Appeal
+
+- id: power-trip
+  name: Power Trip
+  frequency: Scene x2
+  ac: 2
+  damageBase: 2
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: This Move gains +2 to its Damage Base for every positive Combat Stage held by the user, to a maximum of DB 20.
+  contestType: Tough
+  contestEffect: Incentives
+
+- id: ruination
+  name: Ruination
+  frequency: Scene x2
+  ac: 4
+  damageClass: Status
+  range: 4, 1 Target
+  effect: The target becomes Cursed and Vulnerable until it is switched out.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: throat-chop
+  name: Throat Chop
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target
+  effect: The target cannot use Moves with the Sonic keyword for the next two turns.
+  contestType: Tough
+  contestEffect: Unsettling
+
+- id: wicked-blow
+  name: Wicked Blow
+  frequency: EOT
+  ac: 2
+  damageBase: 8
+  damageClass: Physical
+  range: Melee, 1 Target, Push
+  effect: If Wicked Blow hits, it is a Critical Hit. The target is Pushed 6 meters minus their Weight Class. On a roll of 15+, the target is also Tripped.
+  contestType: Tough
+  contestEffect: Steady Performance
+
+- id: wicked-torque
+  name: Wicked Torque
+  frequency: Scene x2
+  ac: 2
+  damageBase: 10
+  damageClass: Physical
+  range: Melee, Dash, Pass
+  effect: All legal targets fall Asleep on 18+.
+  contestType: Smart
+  contestEffect: Catching Up
+
+- id: wither
+  name: Wither
+  frequency: Scene x2
+  ac: 7
+  damageBase: 11
+  damageClass: Special
+  range: 6, 1 Target, Smite, Spirit Surge
+  effect: Suppresses all legal targets on 15+. Any foes adjacent to the target lose 10 Hit Points.
+  contestType: Beauty
+  contestEffect: Exhausting Act
