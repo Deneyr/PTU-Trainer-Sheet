@@ -22,7 +22,7 @@ test('the 17 Skills have their rules, and the Edges of their page', () => {
 test('every tag and frequency printed on an element has its rule', () => {
   const features = [...catalog.features, ...catalog.grantedFeatures];
   // Arrays of the catalogue come from another context, so they are copied before being compared.
-  const tags = new Set(features.flatMap(feature => [...feature.tags || []])), moves = new Set([...catalog.moves].map(move => move.frequency));
+  const tags = new Set(features.flatMap(feature => [...feature.tags || []])), moves = new Set([...catalog.moves].filter(move => !move.placeholder).map(move => move.frequency));
   const frequencies = new Set([...features, ...catalog.edges].map(item => item.activation).filter(Boolean));
   // The books use these without a definition on pp. 57-58 or 337.
   assert.deepEqual([...tags].filter(tag => explained('tag', tag).length !== 1), ['Special']);

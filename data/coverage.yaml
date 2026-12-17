@@ -1,4 +1,4 @@
-# Page-by-page inventory of both books. tests/coverage.test.js checks that every page is listed once, and that the pages
+# Page-by-page inventory of the books. tests/coverage.test.js checks that every page is listed once, and that the pages
 # marked transcribed are the ones the catalogue cites.
 #
 # status
@@ -95,3 +95,14 @@
     - { pages: 47, topic: General Edges and Features, status: transcribed }
     - { pages: 48–93, topic: The 22 Classes, status: transcribed }
     - { pages: 94–121, topic: "Campaign settings: Six Duchies, Visiwa", status: none }
+
+- book: pokedex-playtest
+  pages: 748
+  entries:
+    - { pages: 1–6, topic: "Cover, contents, layout of an entry", status: none }
+    - { pages: 7–10, topic: How to read an entry, status: transcribed }
+    - { pages: 11, topic: Title page, status: none }
+    - { pages: 12–681, topic: "Species, one per page; Rotom has two", status: transcribed }
+    - { pages: 682, topic: Introduction to Legendary Pokémon, status: transcribed }
+    - { pages: 683–747, topic: Legendary Pokémon, status: transcribed }
+    - { pages: 748, topic: Credits, status: none }

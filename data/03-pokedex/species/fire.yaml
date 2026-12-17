@@ -1,0 +1,1015 @@
+# Species of the families whose first Stage has the first Type Fire, in the order of the book.
+
+- id: charmander
+  name: Charmander
+  types: [Fire]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 6, Special Defense: 5, Speed: 7}
+  abilities: {basic: [blaze, rattled], advanced: [solar-power, courage], high: [dodge]}
+  evolution: [{stage: 1, species: Charmander}, {stage: 2, species: Charmeleon, minLevel: 15}, {stage: 3, species: Charizard, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 18.7 lbs. / 8.5kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Monster, Dragon]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [firestarter, glow, {capability: naturewalk, terrains: [Mountain]}, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [scratch], 3: [growl], 7: [ember], 10: [smokescreen], 16: [dragon-rage], 19: [scary-face], 25: [fire-fang], 28: [flame-burst], 34: [slash], 37: [flamethrower], 43: [fire-spin], 46: [inferno]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, toxic, hidden-power, sunny-day, protect, frustration, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, round, echoed-voice, overheat, fling, incinerate, will-o-wisp, shadow-claw, swords-dance, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [air-cutter, ancient-power, beat-up, belly-drum, bite, counter, crunch, dragon-dance, dragon-rush, flare-blitz, focus-punch, metal-claw, outrage, rock-slide, swords-dance]
+  tutorMoves: [body-slam, counter, defense-curl, double-edge, dynamic-punch, fire-pledge, fire-punch, fury-cutter, heat-wave, iron-tail, mega-kick, mega-punch, mud-slap, outrage, rage, seismic-toss, sleep-talk, snore, swift, thunder-punch]
+  sourcePage: "30"
+
+- id: charmeleon
+  name: Charmeleon
+  types: [Fire]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 8, Special Defense: 7, Speed: 8}
+  abilities: {basic: [blaze, intimidate], advanced: [solar-power, prime-fury], high: [white-flame]}
+  evolution: [{stage: 1, species: Charmander}, {stage: 2, species: Charmeleon, minLevel: 15}, {stage: 3, species: Charizard, minLevel: 30}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 41.9 lbs. / 19kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Monster, Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [firestarter, glow, {capability: naturewalk, terrains: [Mountain]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {7: [ember], 10: [smokescreen], 17: [dragon-rage], 21: [scary-face], 28: [fire-fang], 32: [flame-burst], 39: [slash], 43: [flamethrower], 50: [fire-spin], 54: [inferno]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, toxic, hidden-power, sunny-day, protect, frustration, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, round, echoed-voice, overheat, fling, incinerate, will-o-wisp, shadow-claw, swords-dance, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, defense-curl, double-edge, dynamic-punch, fire-pledge, fire-punch, focus-punch, fury-cutter, heat-wave, iron-tail, outrage, mega-kick, mega-punch, metal-claw, mud-slap, rage, seismic-toss, sleep-talk, snore, swift, thunder-punch]
+  sourcePage: "31"
+
+- id: charizard
+  name: Charizard
+  types: [Fire, Flying]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 11, Special Defense: 9, Speed: 10}
+  abilities: {basic: [blaze, intimidate], advanced: [solar-power, prime-fury], high: [white-flame]}
+  evolution: [{stage: 1, species: Charmander}, {stage: 2, species: Charmeleon, minLevel: 15}, {stage: 3, species: Charizard, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 199.5 lbs. / 90.5kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Monster, Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 5, sky: 8, high-jump: 2, long-jump: 3, power: 8}
+  specialCapabilities: [firestarter, glow, heater, {capability: naturewalk, terrains: [Mountain]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6+3, Stealth: 1d6, Perception: 2d6, Focus: 4d6}
+  levelUpMoves: {7: [ember], 10: [smokescreen], 17: [dragon-rage], 21: [scary-face], 28: [fire-fang], 32: [flame-burst], 36: [wing-attack], 41: [slash], 47: [flamethrower], 56: [fire-spin], 62: [inferno], 71: [heat-wave], 77: [flare-blitz]}
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, roost, frustration, solar-beam, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, round, echoed-voice, overheat, steel-wing, focus-blast, fling, sky-drop, incinerate, will-o-wisp, shadow-claw, giga-impact, swords-dance, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [air-cutter, air-slash, blast-burn, body-slam, counter, defense-curl, double-edge, dragon-claw, dragon-pulse, dynamic-punch, fire-pledge, fire-punch, focus-punch, fury-cutter, growl, heat-wave, hold-hands, iron-tail, mega-kick, mega-punch, metal-claw, mud-slap, ominous-wind, outrage, rage, roost, seismic-toss, shadow-claw, sleep-talk, snore, steel-wing, swift, tailwind, thunder-punch, twister]
+  heartScaleMoves: [air-slash, dragon-claw, shadow-claw]
+  forms: [{name: Mega Evolution X, types: [Fire, Dragon], ability: tough-claws, statChanges: {Attack: 5, Defense: 3, Special Attack: 2}}, {name: Mega Evolution Y, ability: drought, statChanges: {Attack: 2, Special Attack: 5, Special Defense: 3}}]
+  sourcePage: "32"
+
+- id: cyndaquil
+  name: Cyndaquil
+  types: [Fire]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 6, Special Defense: 5, Speed: 7}
+  abilities: {basic: [blaze, flame-body], advanced: [run-away, celebrate], high: [flash-fire]}
+  evolution: [{stage: 1, species: Cyndaquil}, {stage: 2, species: Quilava, minLevel: 15}, {stage: 3, species: Typhlosion, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 17.4 lbs. / 7.9kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, burrow: 2, power: 2}
+  specialCapabilities: [firestarter, heater, glow, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+3, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle, leer], 6: [smokescreen], 10: [ember], 13: [quick-attack], 19: [flame-wheel], 22: [defense-curl], 28: [flame-charge], 31: [swift], 37: [lava-plume], 40: [flamethrower], 46: [inferno], 49: [rollout], 55: [double-edge], 58: [eruption]}
+  tmMoves: [cut, toxic, hidden-power, sunny-day, protect, frustration, return, dig, double-team, flamethrower, fire-blast, aerial-ace, facade, flame-charge, rest, attract, round, overheat, incinerate, will-o-wisp, swagger, sleep-talk, substitute, wild-charge, nature-power]
+  eggMoves: [covet, crush-claw, double-kick, double-edge, extrasensory, flame-burst, flare-blitz, foresight, fury-swipes, howl, nature-power, quick-attack, reversal, thrash]
+  tutorMoves: [body-slam, covet, fire-pledge, heat-wave, mud-slap, rollout, sleep-talk, snore]
+  sourcePage: "33"
+
+- id: quilava
+  name: Quilava
+  types: [Fire]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 8, Special Defense: 7, Speed: 8}
+  abilities: {basic: [blaze, flame-body], advanced: [run-away, celebrate], high: [flash-fire]}
+  evolution: [{stage: 1, species: Cyndaquil}, {stage: 2, species: Quilava, minLevel: 15}, {stage: 3, species: Typhlosion, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 41.9 lbs. / 19kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, burrow: 3, power: 3}
+  specialCapabilities: [firestarter, heater, glow, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6+3, Perception: 3d6+3, Focus: 3d6}
+  levelUpMoves: {6: [smokescreen], 10: [ember], 13: [quick-attack], 20: [flame-wheel], 24: [defense-curl], 31: [swift], 35: [flame-charge], 42: [lava-plume], 46: [flamethrower], 53: [inferno], 57: [rollout], 64: [double-edge], 68: [eruption]}
+  tmMoves: [cut, strength, roar, toxic, hidden-power, sunny-day, protect, frustration, return, dig, brick-break, double-team, flamethrower, fire-blast, aerial-ace, facade, flame-charge, rest, attract, round, overheat, incinerate, will-o-wisp, swagger, sleep-talk, substitute, wild-charge, rock-smash, nature-power]
+  tutorMoves: [body-slam, covet, fire-pledge, focus-punch, fury-cutter, heat-wave, mud-slap, rollout, sleep-talk, snore]
+  sourcePage: "34"
+
+- id: typhlosion
+  name: Typhlosion
+  types: [Fire]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 11, Special Defense: 9, Speed: 10}
+  abilities: {basic: [blaze, flame-body], advanced: [heat-mirage, celebrate], high: [flash-fire]}
+  evolution: [{stage: 1, species: Cyndaquil}, {stage: 2, species: Quilava, minLevel: 15}, {stage: 3, species: Typhlosion, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 175.3 lbs. / 79.5kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 9, swim: 5, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [firestarter, heater, glow, {capability: naturewalk, terrains: [Grassland]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6+3, Perception: 4d6+3, Focus: 4d6}
+  levelUpMoves: {6: [smokescreen], 10: [ember], 13: [quick-attack], 20: [flame-wheel], 24: [defense-curl], 31: [swift], 35: [flame-charge], 43: [lava-plume], 48: [flamethrower], 56: [inferno], 61: [rollout], 69: [double-edge], 74: [eruption]}
+  tmMoves: [cut, strength, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, solar-beam, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, round, overheat, focus-blast, fling, incinerate, will-o-wisp, shadow-claw, giga-impact, gyro-ball, bulldoze, rock-slide, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch, confide]
+  tutorMoves: [blast-burn, body-slam, counter, covet, dynamic-punch, fire-pledge, fire-punch, focus-punch, fury-cutter, gyro-ball, heat-wave, mega-kick, mega-punch, low-kick, mud-slap, rollout, seismic-toss, sleep-talk, snore, swift, thunder-punch]
+  heartScaleMoves: [gyro-ball]
+  sourcePage: "35"
+
+- id: torchic
+  name: Torchic
+  types: [Fire]
+  baseStats: {HP: 5, Attack: 6, Defense: 4, Special Attack: 7, Special Defense: 5, Speed: 5}
+  abilities: {basic: [blaze, klutz], advanced: [speed-boost, tangled-feet], high: [moxie]}
+  evolution: [{stage: 1, species: Torchic}, {stage: 2, species: Combusken, minLevel: 15}, {stage: 3, species: Blaziken, minLevel: 35}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 5.5 lbs. / 2.5kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 1}
+  specialCapabilities: [heater, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+3, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 1d6}
+  levelUpMoves: {1: [growl, scratch], 5: [ember], 10: [sand-attack], 14: [peck], 19: [fire-spin], 23: [quick-attack], 28: [flame-burst], 32: [focus-energy], 37: [slash], 41: [mirror-move], 46: [flamethrower]}
+  tmMoves: [cut, strength, hone-claws, toxic, hidden-power, sunny-day, protect, frustration, return, dig, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, round, echoed-voice, overheat, incinerate, will-o-wisp, shadow-claw, swords-dance, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [agility, baton-pass, counter, crush-claw, curse, endure, feather-dance, feint, flame-burst, last-resort, low-kick, night-slash, reversal, rock-slide, smelling-salts, swagger]
+  tutorMoves: [body-slam, bounce, double-edge, heat-wave, helping-hand, fire-pledge, last-resort, low-kick, mega-kick, mega-punch, mud-slap, seismic-toss, sleep-talk, snore, swift]
+  sourcePage: "36"
+
+- id: combusken
+  name: Combusken
+  types: [Fire, Fighting]
+  baseStats: {HP: 6, Attack: 9, Defense: 6, Special Attack: 9, Special Defense: 6, Speed: 6}
+  abilities: {basic: [blaze, klutz], advanced: [speed-boost, tangled-feet], high: [moxie]}
+  evolution: [{stage: 1, species: Torchic}, {stage: 2, species: Combusken, minLevel: 15}, {stage: 3, species: Blaziken, minLevel: 35}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 43 lbs. / 19.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland]
+  capabilities: {overland: 8, swim: 3, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [firestarter, heater, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 3d6+3, Acrobatics: 4d6+3, Combat: 3d6+2, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [ember], 10: [sand-attack], 14: [peck], 16: [double-kick], 20: [flame-charge], 25: [quick-attack], 31: [bulk-up], 36: [focus-energy], 42: [slash], 47: [mirror-move], 53: [sky-uppercut], 58: [flare-blitz]}
+  tmMoves: [cut, strength, hone-claws, toxic, bulk-up, hidden-power, sunny-day, protect, frustration, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, low-sweep, round, echoed-voice, overheat, focus-blast, fling, incinerate, will-o-wisp, shadow-claw, swords-dance, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, bounce, counter, double-edge, dual-chop, dynamic-punch, fire-pledge, fire-punch, focus-punch, fury-cutter, heat-wave, helping-hand, last-resort, low-kick, mega-kick, mega-punch, mud-slap, seismic-toss, sleep-talk, snore, swift, thunder-punch, vacuum-wave, work-up]
+  sourcePage: "37"
+
+- id: blaziken
+  name: Blaziken
+  types: [Fire, Fighting]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 11, Special Defense: 7, Speed: 8}
+  abilities: {basic: [blaze, klutz], advanced: [speed-boost, tangled-feet], high: [moxie]}
+  evolution: [{stage: 1, species: Torchic}, {stage: 2, species: Combusken, minLevel: 15}, {stage: 3, species: Blaziken, minLevel: 35}]
+  height: 6’ 3” / 1.9m
+  size: Medium
+  weight: 114.6 lbs. / 52kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland]
+  capabilities: {overland: 10, swim: 4, high-jump: 3, long-jump: 4, power: 7}
+  specialCapabilities: [firestarter, {capability: naturewalk, terrains: [Grassland]}, heater]
+  skills: {Athletics: 4d6+3, Acrobatics: 5d6+3, Combat: 5d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {5: [ember], 10: [sand-attack], 14: [peck], 16: [double-kick], 20: [flame-charge], 25: [quick-attack], 31: [bulk-up], 36: [blaze-kick], 37: [focus-energy], 44: [slash], 50: [brave-bird], 57: [sky-uppercut], 63: [flare-blitz]}
+  tmMoves: [cut, strength, hone-claws, roar, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, protect, frustration, solar-beam, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, flame-charge, rest, attract, low-sweep, round, echoed-voice, overheat, focus-blast, fling, incinerate, will-o-wisp, acrobatics, shadow-claw, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [blast-burn, body-slam, bounce, counter, double-edge, dual-chop, dynamic-punch, fire-pledge, fire-punch, focus-punch, fury-cutter, heat-wave, helping-hand, high-jump-kick, knock-off, last-resort, low-kick, magic-coat, mega-kick, mega-punch, mirror-move, mud-slap, rock-climb, role-play, seismic-toss, sleep-talk, snore, superpower, swift, thunder-punch, vacuum-wave, work-up]
+  heartScaleMoves: [fire-punch, high-jump-kick]
+  forms: [{name: Mega Evolution, ability: speed-boost, statChanges: {Attack: 4, Defense: 1, Special Attack: 2, Special Defense: 1, Speed: 2}}]
+  sourcePage: "38"
+
+- id: chimchar
+  name: Chimchar
+  types: [Fire]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 6}
+  abilities: {basic: [blaze, pickup], advanced: [decoy, iron-fist], high: [celebrate]}
+  evolution: [{stage: 1, species: Chimchar}, {stage: 2, species: Monferno, minLevel: 15}, {stage: 3, species: Infernape, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 13.7 lbs. / 6.2kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field, Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [firestarter, glow, {capability: naturewalk, terrains: [Forest, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 1d6}
+  levelUpMoves: {1: [leer, scratch], 7: [ember], 9: [taunt], 15: [fury-swipes], 17: [flame-wheel], 23: [nasty-plot], 25: [torment], 31: [facade], 33: [fire-spin], 39: [acrobatics], 41: [slack-off], 47: [flamethrower]}
+  tmMoves: [cut, strength, hone-claws, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, frustration, return, dig, brick-break, double-team, flamethrower, fire-blast, aerial-ace, torment, facade, flame-charge, rest, attract, low-sweep, round, overheat, fling, incinerate, will-o-wisp, acrobatics, shadow-claw, swords-dance, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [assist, blaze-kick, counter, double-kick, encore, fake-out, quick-guard, fire-punch, focus-energy, focus-punch, heat-wave, helping-hand, submission, thunder-punch]
+  tutorMoves: [covet, endeavor, fire-pledge, fire-punch, gunk-shot, heat-wave, helping-hand, iron-tail, low-kick, magic-coat, mud-slap, rock-climb, role-play, rollout, sleep-talk, snore, stealth-rock, swift, thunder-punch, uproar, vacuum-wave]
+  dataNote: The Type of Slack Off is printed “Fire”.
+  sourcePage: "39"
+
+- id: monferno
+  name: Monferno
+  types: [Fire, Fighting]
+  baseStats: {HP: 6, Attack: 8, Defense: 5, Special Attack: 8, Special Defense: 5, Speed: 8}
+  abilities: {basic: [blaze, pickup], advanced: [decoy, iron-fist], high: [celebrate]}
+  evolution: [{stage: 1, species: Chimchar}, {stage: 2, species: Monferno, minLevel: 15}, {stage: 3, species: Infernape, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 48.5 lbs. / 22kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field, Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 3, power: 5}
+  specialCapabilities: [firestarter, heater, glow, {capability: naturewalk, terrains: [Forest, Mountain]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+2, Combat: 3d6, Stealth: 3d6+2, Perception: 3d6+3, Focus: 2d6}
+  levelUpMoves: {7: [ember], 9: [taunt], 15: [mach-punch], 16: [fury-swipes], 19: [flame-wheel], 26: [feint], 29: [torment], 36: [close-combat], 39: [fire-spin], 46: [acrobatics], 49: [slack-off], 56: [flare-blitz]}
+  tmMoves: [cut, strength, hone-claws, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, frustration, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, torment, facade, flame-charge, rest, attract, low-sweep, round, overheat, focus-blast, fling, incinerate, will-o-wisp, acrobatics, shadow-claw, retaliate, swords-dance, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [covet, dual-chop, endeavor, fire-pledge, fire-punch, focus-punch, gunk-shot, heat-wave, helping-hand, iron-tail, low-kick, magic-coat, mud-slap, rock-climb, role-play, rollout, sleep-talk, snore, stealth-rock, swift, thunder-punch, uproar, vacuum-wave, work-up]
+  sourcePage: "40"
+
+- id: infernape
+  name: Infernape
+  types: [Fire, Fighting]
+  baseStats: {HP: 8, Attack: 10, Defense: 7, Special Attack: 10, Special Defense: 7, Speed: 10}
+  abilities: {basic: [blaze, pickup], advanced: [decoy, iron-fist], high: [celebrate]}
+  evolution: [{stage: 1, species: Chimchar}, {stage: 2, species: Monferno, minLevel: 15}, {stage: 3, species: Infernape, minLevel: 30}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 121.3 lbs. / 55kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field, Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 8, swim: 4, high-jump: 3, long-jump: 4, power: 8}
+  specialCapabilities: [firestarter, heater, glow, {capability: naturewalk, terrains: [Forest, Mountain]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 6d6+2, Combat: 5d6, Stealth: 4d6+2, Perception: 3d6+3, Focus: 3d6}
+  levelUpMoves: {7: [ember], 9: [taunt], 15: [mach-punch], 16: [fury-swipes], 19: [flame-wheel], 26: [feint], 29: [punishment], 36: [close-combat], 42: [fire-spin], 52: [acrobatics], 58: [calm-mind], 68: [flare-blitz]}
+  tmMoves: [cut, strength, hone-claws, calm-mind, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, torment, facade, flame-charge, rest, attract, low-sweep, round, overheat, focus-blast, fling, incinerate, will-o-wisp, acrobatics, shadow-claw, retaliate, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [blast-burn, covet, dual-chop, endeavor, fire-pledge, fire-punch, focus-punch, gunk-shot, heat-wave, helping-hand, iron-tail, low-kick, magic-coat, mud-slap, rock-climb, role-play, rollout, sleep-talk, snore, stealth-rock, swift, thunder-punch, uproar, vacuum-wave, work-up]
+  sourcePage: "41"
+
+- id: tepig
+  name: Tepig
+  types: [Fire]
+  baseStats: {HP: 7, Attack: 6, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 5}
+  abilities: {basic: [blaze, thick-fat], advanced: [gluttony, reckless], high: [bodyguard]}
+  evolution: [{stage: 1, species: Tepig}, {stage: 2, species: Pignite, minLevel: 15}, {stage: 3, species: Emboar, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 21.8 lbs. / 9.9kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [firestarter, heater, tracker, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 3: [tail-whip], 7: [ember], 9: [odor-sleuth], 13: [defense-curl], 15: [flame-charge], 19: [smog], 21: [rollout], 25: [take-down], 27: [heat-crash], 31: [assurance], 33: [flamethrower], 37: [head-smash], 39: [roar], 43: [flare-blitz]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, protect, frustration, solar-beam, return, double-team, flamethrower, fire-blast, rock-tomb, facade, flame-charge, rest, attract, round, echoed-voice, overheat, incinerate, will-o-wisp, gyro-ball, grass-knot, swagger, sleep-talk, substitute, wild-charge, rock-smash]
+  eggMoves: [body-slam, covet, curse, endeavor, heavy-slam, magnitude, sleep-talk, sucker-punch, superpower, thrash, yawn]
+  tutorMoves: [covet, endeavor, fire-pledge, heat-wave, helping-hand, iron-tail, sleep-talk, snore, superpower]
+  sourcePage: "42"
+
+- id: pignite
+  name: Pignite
+  types: [Fire, Fighting]
+  baseStats: {HP: 9, Attack: 9, Defense: 6, Special Attack: 7, Special Defense: 6, Speed: 6}
+  abilities: {basic: [blaze, thick-fat], advanced: [gluttony, reckless], high: [bodyguard]}
+  evolution: [{stage: 1, species: Tepig}, {stage: 2, species: Pignite, minLevel: 15}, {stage: 3, species: Emboar, minLevel: 30}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 122.4 lbs. / 55.5kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [firestarter, heater, tracker, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {3: [tail-whip], 7: [ember], 9: [odor-sleuth], 13: [defense-curl], 15: [flame-charge], 17: [arm-thrust], 20: [smog], 23: [rollout], 28: [take-down], 31: [heat-crash], 36: [assurance], 39: [flamethrower], 44: [head-smash], 47: [roar], 52: [flare-blitz]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, protect, frustration, solar-beam, return, brick-break, double-team, flamethrower, fire-blast, rock-tomb, facade, flame-charge, rest, attract, low-sweep, round, echoed-voice, overheat, focus-blast, fling, incinerate, will-o-wisp, stone-edge, gyro-ball, bulldoze, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch, confide]
+  tutorMoves: [covet, endeavor, fire-pledge, fire-punch, heat-wave, helping-hand, iron-tail, low-kick, sleep-talk, snore, superpower, thunder-punch, work-up]
+  sourcePage: "43"
+
+- id: emboar
+  name: Emboar
+  types: [Fire, Fighting]
+  baseStats: {HP: 11, Attack: 12, Defense: 7, Special Attack: 10, Special Defense: 7, Speed: 7}
+  abilities: {basic: [blaze, thick-fat], advanced: [gluttony, reckless], high: [bodyguard]}
+  evolution: [{stage: 1, species: Tepig}, {stage: 2, species: Pignite, minLevel: 15}, {stage: 3, species: Emboar, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 330.7 lbs. / 150kg
+  weightClass: 5
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [firestarter, heater, {capability: naturewalk, terrains: [Grassland]}, tracker]
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 4d6+3, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {3: [tail-whip], 7: [ember], 9: [odor-sleuth], 13: [defense-curl], 15: [flame-charge], 17: [arm-thrust], 20: [smog], 23: [rollout], 28: [take-down], 31: [heat-crash], 38: [assurance], 43: [flamethrower], 50: [head-smash], 55: [roar], 62: [flare-blitz]}
+  tmMoves: [strength, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, smack-down, earthquake, return, brick-break, double-team, flamethrower, fire-blast, rock-tomb, facade, flame-charge, rest, attract, low-sweep, round, echoed-voice, overheat, focus-blast, scald, fling, incinerate, will-o-wisp, giga-impact, stone-edge, gyro-ball, bulldoze, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch, confide]
+  tutorMoves: [blast-burn, block, covet, endeavor, fire-pledge, fire-punch, hammer-arm, heat-wave, helping-hand, iron-head, iron-tail, low-kick, sleep-talk, snore, superpower, thunder-punch, work-up]
+  heartScaleMoves: [hammer-arm]
+  sourcePage: "44"
+
+- id: fennekin
+  name: Fennekin
+  types: [Fire]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 6, Special Defense: 6, Speed: 6}
+  abilities: {basic: [blaze, forewarn], advanced: [magician, sorcery], high: [fox-fire]}
+  evolution: [{stage: 1, species: Fennekin}, {stage: 2, species: Braixen, minLevel: 15}, {stage: 3, species: Delphox, minLevel: 30}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 20.7 lbs. / 9.4kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [firestarter, {capability: naturewalk, terrains: [Forest, Grassland]}, tracker, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6+2, Focus: 3d6+1}
+  levelUpMoves: {1: [scratch, tail-whip], 5: [ember], 11: [howl], 14: [flame-charge], 17: [psybeam], 20: [fire-spin], 25: [lucky-chant], 31: [psyshock], 34: [flamethrower], 38: [will-o-wisp], 41: [psychic], 43: [sunny-day], 46: [magic-room], 48: [fire-blast]}
+  tmMoves: [cut, psyshock, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, solar-beam, return, psychic, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, echoed-voice, overheat, incinerate, will-o-wisp, embargo, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, power-up-punch, confide]
+  eggMoves: [heat-wave, hypnosis, magic-coat, wish]
+  tutorMoves: [covet, fire-pledge, foul-play, heat-wave, iron-tail, magic-coat, magic-room, snore]
+  sourcePage: "45"
+
+- id: braixen
+  name: Braixen
+  types: [Fire]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 9, Special Defense: 7, Speed: 7}
+  abilities: {basic: [blaze, forewarn], advanced: [magician, sorcery], high: [fox-fire]}
+  evolution: [{stage: 1, species: Fennekin}, {stage: 2, species: Braixen, minLevel: 15}, {stage: 3, species: Delphox, minLevel: 30}]
+  height: 3’ 03” / 1m
+  size: Medium
+  weight: 32 lbs. / 14.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 6, swim: 2, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [firestarter, {capability: naturewalk, terrains: [Forest, Grassland]}, tracker, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 4d6+2, Focus: 4d6+1}
+  levelUpMoves: {1: [scratch, tail-whip], 5: [ember], 11: [howl], 14: [flame-charge], 18: [psybeam], 22: [fire-spin], 27: [lucky-chant], 30: [light-screen], 34: [psyshock], 41: [flamethrower], 45: [will-o-wisp], 48: [psychic], 51: [sunny-day], 53: [magic-room], 55: [fire-blast]}
+  tmMoves: [cut, psyshock, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, solar-beam, return, psychic, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, echoed-voice, overheat, incinerate, will-o-wisp, embargo, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, power-up-punch, confide]
+  tutorMoves: [covet, fire-pledge, fire-punch, foul-play, heat-wave, iron-tail, low-kick, magic-coat, magic-room, recycle, shock-wave, skill-swap, snatch, snore, thunder-punch, trick, wonder-room, zen-headbutt]
+  dataNote: The Type of Light Screen is printed “Normal”.
+  sourcePage: "46"
+
+- id: delphox
+  name: Delphox
+  types: [Fire, Psychic]
+  baseStats: {HP: 8, Attack: 7, Defense: 7, Special Attack: 11, Special Defense: 10, Speed: 10}
+  abilities: {basic: [blaze, forewarn], advanced: [magician, sorcery], high: [fox-fire]}
+  evolution: [{stage: 1, species: Fennekin}, {stage: 2, species: Braixen, minLevel: 15}, {stage: 3, species: Delphox, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 86 lbs. / 39kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [firestarter, {capability: naturewalk, terrains: [Forest, Grassland]}, telekinetic, telepath, tracker]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 4d6, Stealth: 3d6, Perception: 4d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [scratch, tail-whip], 5: [ember], 11: [howl], 14: [flame-charge], 18: [psybeam], 22: [fire-spin], 27: [lucky-chant], 30: [light-screen, mystical-fire], 34: [psyshock], 42: [flamethrower], 47: [will-o-wisp], 51: [psychic], 55: [sunny-day], 58: [magic-room], 61: [fire-blast], 69: [future-sight]}
+  tmMoves: [cut, psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, solar-beam, return, psychic, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, echoed-voice, overheat, incinerate, will-o-wisp, embargo, giga-impact, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, confide]
+  tutorMoves: [blast-burn, covet, fire-pledge, fire-punch, foul-play, future-sight, heat-wave, iron-tail, low-kick, magic-coat, magic-room, recycle, role-play, shock-wave, skill-swap, snatch, snore, switcheroo, thunder-punch, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [future-sight, role-play, switcheroo]
+  dataNote: “Telekinesis” is printed for Telekinetic. The Type of Light Screen is printed “Normal”.
+  sourcePage: "47"
+
+- id: magby
+  name: Magby
+  types: [Fire]
+  baseStats: {HP: 5, Attack: 8, Defense: 4, Special Attack: 7, Special Defense: 6, Speed: 8}
+  abilities: {basic: [flame-body, oblivious], advanced: [vital-spirit, flash-fire], high: [{ability: type-aura, choice: Fire}]}
+  evolution: [{stage: 1, species: Magby}, {stage: 2, species: Magmar, minLevel: 30}, {stage: 3, species: Magmortar, minLevel: 40, condition: Holding Magmarizer, item: magmarizer}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 47.2 lbs. / 21.4kg
+  weightClass: 2
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [egg-warmer, {capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 1d6+1, Stealth: 1d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [smog, leer], 5: [ember], 8: [smokescreen], 12: [feint-attack], 15: [fire-spin], 19: [clear-smog], 22: [flame-burst], 26: [confuse-ray], 29: [fire-punch], 33: [lava-plume], 36: [sunny-day], 40: [flamethrower], 43: [fire-blast]}
+  tmMoves: [toxic, hidden-power, sunny-day, protect, frustration, return, psychic, brick-break, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, fling, incinerate, will-o-wisp, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [barrier, belch, belly-drum, cross-chop, dynamic-punch, flare-blitz, focus-energy, iron-tail, karate-chop, mach-punch, mega-punch, power-swap, screech, thunder-punch]
+  tutorMoves: [body-slam, counter, covet, double-edge, dual-chop, fire-punch, focus-punch, heat-wave, helping-hand, iron-tail, mega-kick, mud-slap, seismic-toss, sleep-talk, snore, thunder-punch, uproar]
+  sourcePage: "162"
+
+- id: magmar
+  name: Magmar
+  types: [Fire]
+  baseStats: {HP: 7, Attack: 10, Defense: 6, Special Attack: 10, Special Defense: 9, Speed: 10}
+  abilities: {basic: [flame-body, oblivious], advanced: [vital-spirit, flash-fire], high: [{ability: type-aura, choice: Fire}]}
+  evolution: [{stage: 1, species: Magby}, {stage: 2, species: Magmar, minLevel: 30}, {stage: 3, species: Magmortar, minLevel: 40, condition: Holding Magmarizer, item: magmarizer}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 98.1 lbs. / 44.5kg
+  weightClass: 3
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [egg-warmer, firestarter, glow, {capability: naturewalk, terrains: [Cave, Mountain]}, heater]
+  skills: {Athletics: 3d6+3, Acrobatics: 2d6, Combat: 3d6, Stealth: 1d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {5: [ember], 8: [smokescreen], 12: [feint-attack], 15: [fire-spin], 19: [clear-smog], 22: [flame-burst], 26: [confuse-ray], 29: [fire-punch], 36: [lava-plume], 42: [sunny-day], 49: [flamethrower], 55: [fire-blast]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, return, psychic, brick-break, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, low-sweep, round, overheat, focus-blast, fling, incinerate, will-o-wisp, giga-impact, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, covet, double-edge, dual-chop, dynamic-punch, fire-punch, focus-punch, heat-wave, helping-hand, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, seismic-toss, sleep-talk, smog, snore, thunder-punch, uproar]
+  sourcePage: "163"
+
+- id: magmortar
+  name: Magmortar
+  types: [Fire]
+  baseStats: {HP: 8, Attack: 10, Defense: 7, Special Attack: 13, Special Defense: 10, Speed: 8}
+  abilities: {basic: [flame-body, oblivious], advanced: [vital-spirit, flash-fire], high: [{ability: type-aura, choice: Fire}]}
+  evolution: [{stage: 1, species: Magby}, {stage: 2, species: Magmar, minLevel: 30}, {stage: 3, species: Magmortar, minLevel: 40, condition: Holding Magmarizer, item: magmarizer}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 149.9 lbs. / 68kg
+  weightClass: 4
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 2, power: 6}
+  specialCapabilities: [egg-warmer, firestarter, glow, {capability: naturewalk, terrains: [Cave, Mountain]}, heater]
+  skills: {Athletics: 4d6+3, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 1d6, Perception: 4d6, Focus: 4d6+2}
+  levelUpMoves: {5: [ember], 8: [smokescreen], 12: [feint-attack], 15: [fire-spin], 19: [clear-smog], 22: [flame-burst], 26: [confuse-ray], 29: [fire-punch], 36: [lava-plume], 42: [sunny-day], 49: [flamethrower], 55: [fire-blast], 62: [hyper-beam]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, thunderbolt, earthquake, return, psychic, brick-break, double-team, flamethrower, fire-blast, rock-tomb, torment, facade, flame-charge, rest, attract, thief, low-sweep, round, overheat, focus-blast, fling, incinerate, will-o-wisp, giga-impact, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, covet, double-edge, dual-chop, dynamic-punch, fire-punch, focus-punch, heat-wave, helping-hand, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, rock-climb, seismic-toss, sleep-talk, smog, snore, thunder-punch, uproar]
+  heartScaleMoves: [smog, thunder-punch]
+  sourcePage: "164"
+
+- id: vulpix
+  name: Vulpix
+  types: [Fire]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 5, Special Defense: 7, Speed: 7}
+  abilities: {basic: [flash-fire], advanced: [fox-fire, competitive, cute-charm], high: [drought]}
+  evolution: [{stage: 1, species: Vulpix}, {stage: 2, species: Ninetales, minLevel: 20, condition: Fire Stone, item: fire-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 21.8 lbs. / 9.9kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland, Mountain, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Forest, Mountain]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [ember], 4: [tail-whip], 7: [roar], 9: [baby-doll-eyes], 10: [quick-attack], 12: [confuse-ray], 15: [fire-spin], 18: [payback], 20: [will-o-wisp], 23: [feint-attack], 26: [hex], 28: [flame-burst], 31: [extrasensory], 34: [safeguard], 36: [flamethrower], 39: [imprison], 42: [fire-blast], 44: [grudge], 47: [captivate], 50: [inferno]}
+  tmMoves: [roar, toxic, hidden-power, sunny-day, protect, safeguard, frustration, return, dig, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, round, overheat, energy-ball, incinerate, will-o-wisp, payback, psych-up, swagger, sleep-talk, substitute, dark-pulse]
+  eggMoves: [captivate, disable, energy-ball, extrasensory, feint-attack, flail, flare-blitz, heat-wave, hex, howl, hypnosis, power-swap, psych-up, secret-power, spite, tail-slap]
+  tutorMoves: [body-slam, covet, dark-pulse, double-edge, foul-play, heat-wave, iron-tail, magic-coat, ominous-wind, pain-split, role-play, sleep-talk, snore, spite, swift, zen-headbutt]
+  sourcePage: "407"
+
+- id: ninetales
+  name: Ninetales
+  types: [Fire]
+  baseStats: {HP: 7, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 10, Speed: 10}
+  abilities: {basic: [flash-fire], advanced: [fox-fire, competitive, cursed-body], high: [drought]}
+  evolution: [{stage: 1, species: Vulpix}, {stage: 2, species: Ninetales, minLevel: 20, condition: Fire Stone, item: fire-stone}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 43.9 lbs. / 19.9kg
+  weightClass: 2
+  genderRatio: 25
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [firestarter, tracker, {capability: naturewalk, terrains: [Forest, Mountain]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6+2, Combat: 3d6+2, Stealth: 4d6+3, Perception: 4d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [ember], 4: [tail-whip], 7: [roar], 9: [baby-doll-eyes], 10: [quick-attack], 12: [confuse-ray], 15: [fire-spin], 18: [payback], 20: [will-o-wisp], 23: [feint-attack], 26: [hex], 28: [flame-burst], 31: [extrasensory], 34: [safeguard], 36: [flamethrower], 39: [imprison], 42: [fire-blast], 44: [grudge], 47: [captivate], 50: [inferno]}
+  tmMoves: [psyshock, calm-mind, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, safeguard, frustration, solar-beam, return, dig, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, round, overheat, energy-ball, incinerate, will-o-wisp, payback, giga-impact, psych-up, dream-eater, swagger, sleep-talk, substitute, dark-pulse]
+  tutorMoves: [body-slam, confuse-ray, covet, dark-pulse, double-edge, fire-spin, flamethrower, foul-play, heat-wave, imprison, iron-tail, magic-coat, nasty-plot, ominous-wind, pain-split, quick-attack, role-play, safeguard, sleep-talk, snore, spite, swift, zen-headbutt]
+  heartScaleMoves: [confuse-ray, flamethrower, imprison, nasty-plot, safeguard]
+  sourcePage: "408"
+
+- id: growlithe
+  name: Growlithe
+  types: [Fire]
+  baseStats: {HP: 6, Attack: 7, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 6}
+  abilities: {basic: [intimidate, flash-fire], advanced: [justified, bodyguard], high: [conqueror]}
+  evolution: [{stage: 1, species: Growlithe}, {stage: 2, species: Arcanine, minLevel: 20, condition: Fire Stone, item: fire-stone}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 41.9 lbs. / 19kg
+  weightClass: 2
+  genderRatio: 75
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Grassland, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 2d6}
+  levelUpMoves: {1: [bite, roar], 6: [ember], 8: [leer], 10: [odor-sleuth], 12: [helping-hand], 17: [flame-wheel], 19: [reversal], 21: [fire-fang], 23: [take-down], 28: [flame-burst], 30: [agility], 32: [retaliate], 34: [flamethrower], 39: [crunch], 41: [heat-wave], 43: [outrage], 45: [flare-blitz]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, protect, safeguard, frustration, return, dig, double-team, flamethrower, fire-blast, aerial-ace, facade, flame-charge, rest, attract, thief, round, overheat, incinerate, will-o-wisp, retaliate, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl]
+  eggMoves: [body-slam, close-combat, covet, crunch, double-kick, double-edge, fire-spin, flare-blitz, heat-wave, howl, iron-tail, morning-sun, safeguard, thrash]
+  tutorMoves: [covet, heat-wave, helping-hand, iron-tail, mud-slap, outrage, sleep-talk, snore, swift]
+  sourcePage: "409"
+
+- id: arcanine
+  name: Arcanine
+  types: [Fire]
+  baseStats: {HP: 9, Attack: 11, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 10}
+  abilities: {basic: [intimidate, flash-fire], advanced: [justified, bodyguard], high: [conqueror]}
+  evolution: [{stage: 1, species: Growlithe}, {stage: 2, species: Arcanine, minLevel: 20, condition: Fire Stone, item: fire-stone}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 341.7 lbs. / 155kg
+  weightClass: 5
+  genderRatio: 75
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 3, power: 8}
+  specialCapabilities: [firestarter, tracker, {capability: naturewalk, terrains: [Grassland, Mountain]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 6d6+3, Acrobatics: 3d6+1, Combat: 4d6, Stealth: 2d6+2, Perception: 5d6+2, Focus: 3d6+1}
+  levelUpMoves: {1: [bite, roar], 6: [ember], 8: [leer], 10: [odor-sleuth], 12: [helping-hand], 17: [flame-wheel], 19: [reversal], 21: [fire-fang], 23: [take-down], 28: [flame-burst], 30: [agility], 32: [retaliate], 34: [flamethrower, extreme-speed], 39: [crunch], 41: [heat-wave], 43: [outrage], 45: [flare-blitz]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, safeguard, frustration, solar-beam, return, dig, double-team, flamethrower, fire-blast, aerial-ace, facade, flame-charge, rest, attract, thief, round, overheat, incinerate, will-o-wisp, retaliate, giga-impact, bulldoze, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl]
+  tutorMoves: [body-slam, covet, double-edge, dragon-pulse, fire-fang, heat-wave, helping-hand, iron-head, iron-tail, mud-slap, outrage, sleep-talk, snore, swift, thunder-fang]
+  heartScaleMoves: [fire-fang, thunder-fang]
+  sourcePage: "410"
+
+- id: ponyta
+  name: Ponyta
+  types: [Fire]
+  baseStats: {HP: 5, Attack: 9, Defense: 6, Special Attack: 7, Special Defense: 7, Speed: 9}
+  abilities: {basic: [flash-fire, run-away], advanced: [flame-body, sprint], high: [vanguard]}
+  evolution: [{stage: 1, species: Ponyta}, {stage: 2, species: Rapidash, minLevel: 35}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 66.1 lbs. / 30kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 7, swim: 2, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [egg-warmer, firestarter, glow, heater, {capability: naturewalk, terrains: [Grassland]}, {capability: mountable-x, value: 1}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 2d6, Perception: 3d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [tackle, growl], 4: [tail-whip], 9: [ember], 13: [flame-wheel], 17: [stomp], 21: [flame-charge], 25: [fire-spin], 29: [take-down], 33: [inferno], 37: [agility], 41: [fire-blast], 45: [bounce], 49: [flare-blitz]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, protect, frustration, solar-beam, return, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, round, echoed-voice, overheat, incinerate, will-o-wisp, swagger, sleep-talk, substitute, wild-charge]
+  eggMoves: [ally-switch, captivate, charm, double-kick, double-edge, flame-wheel, horn-drill, hypnosis, iron-tail, low-kick, morning-sun, thrash]
+  tutorMoves: [body-slam, bounce, heat-wave, iron-tail, low-kick, sleep-talk, snore, swift, quick-attack]
+  sourcePage: "411"
+
+- id: rapidash
+  name: Rapidash
+  types: [Fire]
+  baseStats: {HP: 7, Attack: 10, Defense: 7, Special Attack: 8, Special Defense: 8, Speed: 11}
+  abilities: {basic: [flash-fire, run-away], advanced: [flame-body, sprint], high: [vanguard]}
+  evolution: [{stage: 1, species: Ponyta}, {stage: 2, species: Rapidash, minLevel: 35}]
+  height: 5’ 7” / 1.7m
+  size: Large
+  weight: 209.4 lbs. / 95kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 10, swim: 4, high-jump: 2, long-jump: 3, power: 6}
+  specialCapabilities: [egg-warmer, firestarter, glow, heater, {capability: naturewalk, terrains: [Grassland]}, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 6d6+4, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 2d6, Perception: 5d6+2, Focus: 4d6+2}
+  levelUpMoves: {4: [tail-whip], 9: [ember], 13: [flame-wheel], 17: [stomp], 21: [flame-charge], 25: [fire-spin], 29: [take-down], 33: [inferno], 37: [agility], 40: [fury-attack], 41: [fire-blast], 45: [bounce], 49: [flare-blitz]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, solar-beam, return, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, round, echoed-voice, overheat, incinerate, will-o-wisp, giga-impact, poison-jab, swagger, sleep-talk, substitute, wild-charge]
+  tutorMoves: [body-slam, bounce, double-edge, drill-run, heat-wave, iron-tail, low-kick, megahorn, poison-jab, sleep-talk, snore, swift, tackle, quick-attack]
+  heartScaleMoves: [megahorn, poison-jab]
+  sourcePage: "412"
+
+- id: slugma
+  name: Slugma
+  types: [Fire]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 7, Special Defense: 4, Speed: 2}
+  abilities: {basic: [magma-armor, sun-blanket], advanced: [heat-mirage, thermosensitive], high: [sol-veil]}
+  evolution: [{stage: 1, species: Slugma}, {stage: 2, species: Magcargo, minLevel: 35}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 77.2 lbs. / 35kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 3, swim: 2, high-jump: 0, long-jump: 0, power: 3}
+  specialCapabilities: [amorphous, egg-warmer, firestarter, wallclimber, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 1d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [smog, yawn], 6: [ember], 8: [rock-throw], 13: [harden], 15: [incinerate], 20: [clear-smog], 22: [ancient-power], 27: [flame-burst], 29: [rock-slide], 34: [lava-plume], 36: [amnesia], 41: [body-slam], 43: [recover], 48: [flamethrower], 50: [earth-power]}
+  tmMoves: [toxic, hidden-power, sunny-day, light-screen, protect, frustration, return, double-team, reflect, flamethrower, fire-blast, rock-tomb, facade, flame-charge, rest, attract, round, overheat, incinerate, will-o-wisp, rock-slide, infestation, swagger, sleep-talk, substitute, rock-smash, nature-power]
+  eggMoves: [acid-armor, curse, earth-power, guard-swap, heat-wave, inferno, memento, rollout, smokescreen, spit-up, stockpile, swallow]
+  tutorMoves: [after-you, ancient-power, defense-curl, double-edge, earth-power, heat-wave, iron-defense, mud-slap, pain-split, rollout, sleep-talk, snore]
+  sourcePage: "413"
+
+- id: magcargo
+  name: Magcargo
+  types: [Fire, Rock]
+  baseStats: {HP: 5, Attack: 5, Defense: 12, Special Attack: 8, Special Defense: 8, Speed: 3}
+  abilities: {basic: [magma-armor, sun-blanket], advanced: [heat-mirage, thermosensitive], high: [sol-veil]}
+  evolution: [{stage: 1, species: Slugma}, {stage: 2, species: Magcargo, minLevel: 35}]
+  height: 2’ 7” / 0.8m
+  size: Medium
+  weight: 121.3 lbs. / 55kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 3, high-jump: 0, long-jump: 0, power: 4}
+  specialCapabilities: [egg-warmer, firestarter, heater, wallclimber, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 1d6, Combat: 2d6, Stealth: 3d6+2, Perception: 4d6+2, Focus: 5d6+3}
+  levelUpMoves: {6: [ember], 8: [rock-throw], 13: [harden], 15: [incinerate], 20: [clear-smog], 22: [ancient-power], 27: [flame-burst], 29: [rock-slide], 34: [lava-plume], 36: [amnesia], 38: [shell-smash], 43: [body-slam], 47: [recover], 54: [flamethrower], 58: [earth-power]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, frustration, solar-beam, smack-down, earthquake, return, double-team, reflect, flamethrower, sandstorm, fire-blast, rock-tomb, facade, flame-charge, rest, attract, round, overheat, incinerate, will-o-wisp, explosion, giga-impact, rock-polish, stone-edge, gyro-ball, bulldoze, rock-slide, infestation, swagger, sleep-talk, substitute, rock-smash, nature-power]
+  tutorMoves: [after-you, ancient-power, defense-curl, double-edge, earth-power, heat-wave, iron-defense, mud-slap, pain-split, rollout, sleep-talk, snore, stealth-rock]
+  heartScaleMoves: [earth-power]
+  sourcePage: "414"
+
+- id: numel
+  name: Numel
+  types: [Fire, Ground]
+  baseStats: {HP: 6, Attack: 6, Defense: 4, Special Attack: 7, Special Defense: 5, Speed: 4}
+  abilities: {basic: [oblivious, simple], advanced: [delayed-reaction, klutz], high: [own-tempo]}
+  evolution: [{stage: 1, species: Numel}, {stage: 2, species: Camerupt, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 52.9 lbs. / 24kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert, Mountain]}, firestarter, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [growl, tackle], 5: [ember], 8: [focus-energy], 12: [magnitude], 15: [flame-burst], 19: [amnesia], 22: [lava-plume], 26: [earth-power], 29: [curse], 31: [take-down], 36: [yawn], 40: [earthquake], 43: [flamethrower], 47: [double-edge]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, protect, frustration, earthquake, return, dig, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, facade, flame-charge, rest, attract, round, echoed-voice, overheat, incinerate, will-o-wisp, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, nature-power]
+  eggMoves: [ancient-power, body-slam, defense-curl, endure, growth, heat-wave, howl, iron-head, mud-bomb, rollout, scary-face, spit-up, stockpile, stomp, swallow, yawn]
+  tutorMoves: [after-you, earth-power, heat-wave, iron-head, mud-slap, rollout, sleep-talk, snore, stealth-rock]
+  sourcePage: "415"
+
+- id: camerupt
+  name: Camerupt
+  types: [Fire, Ground]
+  baseStats: {HP: 7, Attack: 10, Defense: 7, Special Attack: 11, Special Defense: 8, Speed: 4}
+  abilities: {basic: [white-flame, solid-rock], advanced: [anger-point, prime-fury], high: [magma-armor]}
+  evolution: [{stage: 1, species: Numel}, {stage: 2, species: Camerupt, minLevel: 30}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 485 lbs. / 220kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 10}
+  specialCapabilities: [egg-warmer, firestarter, heater, {capability: naturewalk, terrains: [Desert, Mountain]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 1d6, Combat: 3d6, Stealth: 1d6, Perception: 4d6+2, Focus: 3d6+2}
+  levelUpMoves: {5: [ember], 8: [focus-energy], 12: [magnitude], 15: [flame-burst], 19: [amnesia], 22: [lava-plume], 26: [earth-power], 29: [curse], 31: [take-down], 33: [rock-slide], 39: [yawn], 46: [earthquake], 52: [eruption], 59: [fissure]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, solar-beam, earthquake, return, dig, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, facade, flame-charge, rest, attract, round, echoed-voice, overheat, incinerate, will-o-wisp, explosion, giga-impact, rock-polish, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, nature-power]
+  tutorMoves: [after-you, body-slam, defense-curl, double-edge, earth-power, eruption, fissure, heat-wave, iron-head, mud-slap, rollout, sleep-talk, snore, stealth-rock]
+  heartScaleMoves: [eruption, fissure]
+  forms: [{name: Mega Evolution, ability: sheer-force, statChanges: {Attack: 2, Defense: 3, Special Attack: 4, Special Defense: 3, Speed: -2}}]
+  sourcePage: "416"
+
+- id: darumaka
+  name: Darumaka
+  types: [Fire]
+  baseStats: {HP: 7, Attack: 9, Defense: 5, Special Attack: 2, Special Defense: 5, Speed: 5}
+  abilities: {basic: [hustle, flame-body], advanced: [inner-focus, flash-fire], high: [celebrate]}
+  evolution: [{stage: 1, species: Darumaka}, {stage: 2, species: Darmanitan, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 82.7 lbs. / 37.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [heater, {capability: naturewalk, terrains: [Desert, Mountain]}, firestarter, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 3: [rollout], 6: [incinerate], 9: [rage], 11: [fire-fang], 14: [headbutt], 17: [uproar], 19: [facade], 22: [fire-punch], 25: [work-up], 27: [thrash], 30: [belly-drum], 33: [flare-blitz], 35: [taunt], 39: [superpower], 42: [overheat]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, protect, frustration, solar-beam, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, facade, flame-charge, rest, attract, thief, round, overheat, fling, incinerate, will-o-wisp, gyro-ball, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [encore, endure, flame-wheel, focus-energy, focus-punch, hammer-arm, sleep-talk, snatch, take-down, yawn]
+  tutorMoves: [endeavor, fire-punch, heat-wave, sleep-talk, snore, superpower, uproar, work-up, zen-headbutt]
+  sourcePage: "417"
+
+- id: darmanitan
+  name: Darmanitan
+  types: [Fire]
+  baseStats: {HP: 11, Attack: 14, Defense: 6, Special Attack: 3, Special Defense: 6, Speed: 10}
+  abilities: {basic: [sheer-force, flame-body], advanced: [inner-focus, flash-fire], high: [zen-mode]}
+  evolution: [{stage: 1, species: Darumaka}, {stage: 2, species: Darmanitan, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 204.8 lbs. / 92.9kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 7, swim: 3, high-jump: 1, long-jump: 2, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert, Mountain]}, heater, firestarter, egg-warmer, forme-change]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6+1, Combat: 4d6, Stealth: 3d6+2, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {3: [rollout], 6: [incinerate], 9: [rage], 11: [fire-fang], 14: [headbutt], 17: [swagger], 19: [facade], 22: [fire-punch], 25: [work-up], 27: [thrash], 30: [belly-drum], 33: [flare-blitz], 35: [hammer-arm], 39: [taunt], 47: [superpower], 54: [overheat]}
+  tmMoves: [strength, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, smack-down, earthquake, return, dig, psychic, brick-break, double-team, flamethrower, fire-blast, rock-tomb, torment, facade, flame-charge, rest, attract, thief, round, overheat, focus-blast, fling, incinerate, will-o-wisp, payback, giga-impact, stone-edge, gyro-ball, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [endeavor, fire-punch, heat-wave, sleep-talk, snore, superpower, uproar, work-up, zen-headbutt]
+  forms: [{name: Zen Mode, types: [Fire, Psychic], baseStats: {HP: 11, Attack: 3, Defense: 11, Special Attack: 14, Special Defense: 11, Speed: 6}, capabilities: {overland: 4, levitate: 6, swim: 2, high-jump: 1, long-jump: 1, power: 2}, specialCapabilities: [telekinetic, telepath, firestarter]}]
+  sourcePage: "418"
+
+- id: litleo
+  name: Litleo
+  types: [Fire, Normal]
+  baseStats: {HP: 6, Attack: 5, Defense: 6, Special Attack: 7, Special Defense: 5, Speed: 7}
+  abilities: {basic: [rivalry, moxie], advanced: [huge-power, unnerve], high: [pride]}
+  evolution: [{stage: 1, species: Litleo}, {stage: 2, species: Pyroar, minLevel: 25}]
+  height: 2’ 00” / 0.6m
+  size: Small
+  weight: 29.8 lbs. / 13.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Grassland]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [firestarter, tracker, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [tackle, leer], 5: [ember], 8: [work-up], 11: [headbutt], 15: [noble-roar], 20: [take-down], 23: [fire-fang], 28: [endeavor], 33: [echoed-voice], 36: [flamethrower], 39: [crunch], 43: [hyper-voice], 46: [incinerate], 50: [overheat]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, solar-beam, return, dig, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, echoed-voice, overheat, incinerate, will-o-wisp, payback, retaliate, bulldoze, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl, dark-pulse, confide]
+  eggMoves: [entrainment, fire-spin, snatch, yawn]
+  tutorMoves: [endeavor, heat-wave, helping-hand, hyper-voice, iron-tail, snatch, snore]
+  sourcePage: "419"
+
+- id: pyroar
+  name: Pyroar
+  types: [Fire, Normal]
+  baseStats: {HP: 9, Attack: 7, Defense: 7, Special Attack: 11, Special Defense: 7, Speed: 11}
+  abilities: {basic: [rivalry, moxie], advanced: [huge-power, unnerve], high: [pride]}
+  evolution: [{stage: 1, species: Litleo}, {stage: 2, species: Pyroar, minLevel: 25}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 179.7 lbs. / 81.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Grassland]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [firestarter, pack-mon, {capability: naturewalk, terrains: [Grassland]}, tracker, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 5d6+2, Stealth: 2d6, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {1: [tackle, leer], 5: [ember], 8: [work-up], 11: [headbutt], 15: [noble-roar], 20: [take-down], 23: [fire-fang], 28: [endeavor], 33: [echoed-voice], 38: [flamethrower], 42: [crunch], 48: [hyper-voice], 51: [incinerate], 57: [overheat]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, solar-beam, return, dig, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, echoed-voice, overheat, incinerate, will-o-wisp, payback, retaliate, giga-impact, bulldoze, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl, dark-pulse, confide]
+  tutorMoves: [bounce, endeavor, heat-wave, helping-hand, hyper-beam, hyper-voice, iron-tail, snatch, snore]
+  heartScaleMoves: [hyper-beam]
+  sourcePage: "420"
+
+- id: pansear
+  name: Pansear
+  types: [Fire]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 6}
+  abilities: {basic: [decoy, gluttony], advanced: [flame-body, flash-fire], high: [blaze]}
+  evolution: [{stage: 1, species: Pansear}, {stage: 2, species: Simisear, minLevel: 20, condition: Fire Stone, item: fire-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 24.3 lbs. / 11kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 4, swim: 3, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [scratch, play-nice], 4: [leer], 7: [lick], 10: [incinerate], 13: [fury-swipes], 16: [yawn], 19: [bite], 22: [flame-burst], 25: [amnesia], 28: [fling], 31: [acrobatics], 34: [fire-blast], 37: [recycle], 40: [natural-gift], 43: [crunch]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, taunt, protect, frustration, solar-beam, return, dig, double-team, flamethrower, fire-blast, rock-tomb, torment, facade, flame-charge, rest, attract, thief, low-sweep, round, overheat, fling, incinerate, will-o-wisp, acrobatics, shadow-claw, payback, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [astonish, covet, disarming-voice, fire-punch, fire-spin, heat-wave, low-kick, nasty-plot, role-play, sleep-talk, tickle]
+  tutorMoves: [covet, endeavor, fire-punch, gunk-shot, heat-wave, helping-hand, iron-tail, knock-off, low-kick, recycle, role-play, sleep-talk, snore, uproar, work-up]
+  sourcePage: "566"
+
+- id: simisear
+  name: Simisear
+  types: [Fire]
+  baseStats: {HP: 8, Attack: 10, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 10}
+  abilities: {basic: [decoy, gluttony], advanced: [flame-body, flash-fire], high: [blaze]}
+  evolution: [{stage: 1, species: Pansear}, {stage: 2, species: Simisear, minLevel: 20, condition: Fire Stone, item: fire-stone}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [firestarter, {capability: naturewalk, terrains: [Forest, Grassland]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 5d6+3, Combat: 3d6+2, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {4: [leer], 7: [lick], 10: [incinerate], 13: [fury-swipes], 16: [yawn], 19: [bite], 22: [flame-burst], 25: [amnesia], 28: [fling], 31: [acrobatics], 34: [fire-blast], 37: [recycle], 40: [natural-gift], 43: [crunch]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, torment, facade, flame-charge, rest, attract, thief, low-sweep, round, overheat, focus-blast, fling, incinerate, will-o-wisp, acrobatics, shadow-claw, payback, giga-impact, rock-slide, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [covet, endeavor, fire-punch, flame-burst, fury-swipes, gunk-shot, heat-wave, helping-hand, iron-tail, knock-off, leer, lick, low-kick, recycle, role-play, sleep-talk, snore, superpower, uproar, work-up]
+  heartScaleMoves: [flame-burst, fury-swipes, leer, lick]
+  sourcePage: "567"
+
+- id: torkoal
+  name: Torkoal
+  types: [Fire]
+  baseStats: {HP: 7, Attack: 9, Defense: 14, Special Attack: 9, Special Defense: 7, Speed: 2}
+  abilities: {basic: [white-smoke], advanced: [shell-armor, shell-shield, sturdy], high: [slow-start]}
+  evolution: [{stage: 1, species: Torkoal}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 177.3 lbs. / 80.4kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [heater]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {1: [ember], 4: [smog], 7: [withdraw], 10: [rapid-spin], 13: [fire-spin], 15: [smokescreen], 18: [flame-wheel], 22: [curse], 25: [lava-plume], 27: [body-slam], 30: [protect], 34: [flamethrower], 38: [iron-defense], 40: [amnesia], 42: [flail], 45: [heat-wave], 47: [shell-smash], 50: [inferno]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, solar-beam, earthquake, return, double-team, flamethrower, sludge-bomb, fire-blast, rock-tomb, facade, flame-charge, rest, attract, round, overheat, incinerate, will-o-wisp, explosion, giga-impact, stone-edge, gyro-ball, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, nature-power]
+  eggMoves: [clear-smog, earthquake, endure, eruption, fissure, flame-burst, skull-bash, sleep-talk, superpower, yawn]
+  tutorMoves: [after-you, double-edge, earth-power, flail, heat-wave, inferno, iron-defense, iron-tail, mud-slap, protect, shell-smash, sleep-talk, snore, stealth-rock]
+  heartScaleMoves: [flail, heat-wave, inferno, protect, shell-smash]
+  sourcePage: "593"
+
+- id: heatmor
+  name: Heatmor
+  types: [Fire]
+  baseStats: {HP: 9, Attack: 10, Defense: 7, Special Attack: 11, Special Defense: 7, Speed: 7}
+  abilities: {basic: [white-smoke, gluttony], advanced: [flame-tongue, exploit], high: [big-swallow]}
+  evolution: [{stage: 1, species: Heatmor}]
+  height: 4’ 8” / 1.4m
+  size: Medium
+  weight: 127.9 lbs. / 58kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 5, swim: 3, burrow: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [firestarter, heater, egg-warmer]
+  skills: {Athletics: 4d6+3, Acrobatics: 3d6+2, Combat: 3d6, Stealth: 3d6+1, Perception: 4d6+2, Focus: 4d6+2}
+  levelUpMoves: {1: [incinerate, tackle, lick], 6: [odor-sleuth], 11: [bind], 16: [fire-spin], 21: [fury-swipes], 26: [snatch], 31: [flame-burst], 36: [bug-bite], 41: [slash], 46: [amnesia], 51: [flamethrower], 56: [spit-up, stockpile, swallow], 61: [inferno]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, solar-beam, return, dig, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, thief, round, focus-blast, fling, incinerate, will-o-wisp, shadow-claw, giga-impact, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [belch, body-slam, curse, feint-attack, heat-wave, night-slash, pursuit, sleep-talk, sucker-punch, tickle, wrap]
+  tutorMoves: [bind, bug-bite, fire-punch, gastro-acid, giga-drain, heat-wave, hone-claws, inferno, knock-off, low-kick, recycle, sleep-talk, snatch, snore, superpower, thunder-punch]
+  heartScaleMoves: [hone-claws, inferno]
+  dataNote: “Glutony” is printed for Gluttony. “Exploitw” is printed for Exploit.
+  sourcePage: "594"
+
+- id: heatran
+  name: Heatran
+  types: [Fire, Steel]
+  baseStats: {HP: 9, Attack: 9, Defense: 11, Special Attack: 13, Special Defense: 11, Speed: 8}
+  abilities: {basic: [flash-fire], advanced: [flame-body, sun-blanket, thermosensitive], high: [magma-armor]}
+  evolution: [{stage: 1, species: Heatran}]
+  height: 5’ 7” / 1.7m
+  size: Huge
+  weight: 948 lbs. / 430kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Monster, Mineral]
+  hatchDays: 4
+  diet: [Terravore]
+  habitat: [Mountain]
+  capabilities: {overland: 8, swim: 5, burrow: 8, high-jump: 2, long-jump: 2, power: 10}
+  specialCapabilities: [firestarter, glow, heater, tremorsense, {capability: naturewalk, terrains: [Cave, Mountain]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6+2, Focus: 5d6}
+  levelUpMoves: {1: [ancient-power], 9: [leer], 17: [fire-fang], 25: [metal-sound], 33: [crunch], 41: [scary-face], 49: [lava-plume], 57: [fire-spin], 65: [iron-head], 73: [earth-power], 81: [heat-wave], 88: [stone-edge], 96: [magma-storm]}
+  signatureMoves: [lava-plume, magma-storm]
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, earthquake, return, dig, double-team, flamethrower, fire-blast, rock-tomb, torment, facade, flame-charge, rest, attract, round, overheat, incinerate, will-o-wisp, explosion, payback, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, nature-power, dark-pulse]
+  tutorMoves: [ancient-power, bug-bite, dark-pulse, dragon-pulse, earth-power, fire-spin, heat-wave, iron-defense, iron-head, magma-storm, mud-slap, sleep-talk, snore, stealth-rock, uproar]
+  heartScaleMoves: [earth-power, fire-spin, heat-wave, iron-head, magma-storm]
+  sourcePage: "686"
+
+- id: moltres
+  name: Moltres
+  types: [Fire, Flying]
+  baseStats: {HP: 9, Attack: 10, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 9}
+  abilities: {basic: [pressure, flash-fire], advanced: [drought, flame-body], high: [white-flame]}
+  evolution: [{stage: 1, species: Moltres}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 132.3 lbs. / 60kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Flying]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 5, sky: 10, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [firestarter, glow, guster, heater, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6+1, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [ember, wing-attack], 8: [fire-spin], 15: [agility], 22: [endure], 29: [ancient-power], 36: [flamethrower], 43: [safeguard], 50: [air-slash], 57: [roost], 64: [heat-wave], 71: [solar-beam], 78: [sky-attack], 85: [sunny-day], 92: [hurricane]}
+  signatureMoves: [flamethrower, sky-attack]
+  tmMoves: [fly, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, roost, safeguard, frustration, solar-beam, return, double-team, flamethrower, sandstorm, fire-blast, aerial-ace, facade, flame-charge, rest, round, overheat, steel-wing, sky-drop, incinerate, will-o-wisp, giga-impact, swagger, sleep-talk, u-turn, substitute, rock-smash]
+  tutorMoves: [air-cutter, ancient-power, double-edge, heat-wave, mud-slap, ominous-wind, pluck, roost, sky-attack, sleep-talk, snore, swift, tailwind, twister]
+  sourcePage: "689"
+
+- id: entei
+  name: Entei
+  types: [Fire]
+  baseStats: {HP: 12, Attack: 12, Defense: 9, Special Attack: 9, Special Defense: 8, Speed: 10}
+  abilities: {basic: [pressure, flash-fire], advanced: [sprint, run-away], high: [speed-boost]}
+  evolution: [{stage: 1, species: Entei}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 436.5 lbs. / 198kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: [Monster, Field]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 12, swim: 6, high-jump: 3, long-jump: 3, power: 9}
+  specialCapabilities: [firestarter, heater, tracker, {capability: naturewalk, terrains: [Grassland, Mountain]}, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 5d6+3, Acrobatics: 4d6, Combat: 4d6, Stealth: 3d6, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {1: [bite, leer], 8: [ember], 15: [roar], 22: [fire-spin], 29: [stomp], 36: [flamethrower], 43: [swagger], 50: [fire-fang], 57: [lava-plume], 64: [extrasensory], 71: [fire-blast], 78: [calm-mind], 85: [eruption]}
+  signatureMoves: [eruption]
+  tmMoves: [cut, strength, calm-mind, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, solar-beam, return, dig, shadow-ball, double-team, reflect, flamethrower, sandstorm, fire-blast, facade, flame-charge, rest, round, overheat, incinerate, quash, will-o-wisp, giga-impact, flash, stone-edge, psych-up, bulldoze, swagger, sleep-talk, substitute, rock-smash, snarl]
+  tutorMoves: [body-slam, crush-claw, double-edge, eruption, extrasensory, extreme-speed, flare-blitz, heat-wave, howl, iron-head, iron-tail, lava-plume, mud-slap, sacred-fire, sleep-talk, snore, swift]
+  heartScaleMoves: [eruption, extrasensory, lava-plume, sacred-fire]
+  dataNote: The Egg Group Field is printed “Ground”.
+  sourcePage: "691"
+
+- id: ho-oh
+  name: Ho-Oh
+  types: [Fire, Flying]
+  baseStats: {HP: 11, Attack: 13, Defense: 9, Special Attack: 11, Special Defense: 15, Speed: 9}
+  abilities: {basic: [pressure], advanced: [regenerator, sun-blanket, weird-power], high: [life-force]}
+  evolution: [{stage: 1, species: Ho-Oh}]
+  height: 12’ 6” / 3.8m
+  size: Huge
+  weight: 438.7 lbs. / 199kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 3, sky: 8, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [aura-reader, firestarter, glow, guster, heater, telepath, {capability: mountable-x, value: 3}]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+3, Combat: 4d6, Stealth: 3d6, Perception: 4d6, Focus: 6d6+6}
+  levelUpMoves: {1: [whirlwind, weather-ball], 9: [gust], 15: [brave-bird], 23: [extrasensory], 29: [sunny-day], 37: [fire-blast], 43: [sacred-fire], 50: [punishment], 57: [ancient-power], 65: [safeguard], 71: [recover], 79: [future-sight], 85: [natural-gift], 93: [calm-mind], 99: [sky-attack]}
+  signatureMoves: [sacred-fire, sky-attack]
+  tmMoves: [fly, strength, calm-mind, roar, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, solar-beam, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, double-team, reflect, flamethrower, sandstorm, fire-blast, aerial-ace, facade, flame-charge, rest, round, echoed-voice, overheat, steel-wing, charge-beam, sky-drop, incinerate, giga-impact, flash, thunder-wave, psych-up, bulldoze, dream-eater, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [air-cutter, ancient-power, double-edge, earth-power, giga-drain, heat-wave, hyper-voice, iron-head, mud-slap, ominous-wind, pluck, roost, signal-beam, sky-attack, sleep-talk, snore, swift, tailwind, telekinesis, twister, zen-headbutt]
+  sourcePage: "711"

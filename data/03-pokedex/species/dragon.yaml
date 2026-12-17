@@ -1,0 +1,602 @@
+# Species of the families whose first Stage has the first Type Dragon, in the order of the book.
+
+- id: axew
+  name: Axew
+  types: [Dragon]
+  baseStats: {HP: 5, Attack: 9, Defense: 6, Special Attack: 3, Special Defense: 4, Speed: 6}
+  abilities: {basic: [rivalry, mold-breaker], advanced: [unnerve, hyper-cutter], high: [frighten]}
+  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 2, species: Haxorus, minLevel: 40}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 39.7 lbs. / 18kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  hatchDays: 25
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [scratch], 4: [leer], 7: [assurance], 10: [dragon-rage], 13: [dual-chop], 16: [scary-face], 20: [slash], 24: [false-swipe], 28: [dragon-claw], 32: [dragon-dance], 36: [taunt], 41: [dragon-pulse], 46: [swords-dance], 51: [guillotine], 56: [outrage], 61: [giga-impact]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, fling, incinerate, payback, giga-impact, swords-dance, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [counter, dragon-pulse, endeavor, endure, focus-energy, harden, iron-tail, night-slash, razor-wind, reversal]
+  tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, outrage, sleep-talk, snore, superpower]
+  dataNote: “Double Chop” is printed for Dual Chop.
+  sourcePage: "248"
+
+- id: fraxure
+  name: Fraxure
+  types: [Dragon]
+  baseStats: {HP: 7, Attack: 12, Defense: 7, Special Attack: 4, Special Defense: 5, Speed: 7}
+  abilities: {basic: [rivalry, mold-breaker], advanced: [unnerve, hyper-cutter], high: [frighten]}
+  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 2, species: Haxorus, minLevel: 40}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 79.4 lbs. / 36kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 3d6+3, Stealth: 2d6+1, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {4: [leer], 7: [assurance], 10: [dragon-rage], 13: [dual-chop], 16: [scary-face], 20: [slash], 24: [false-swipe], 28: [dragon-claw], 32: [dragon-dance], 36: [taunt], 42: [dragon-pulse], 48: [swords-dance], 54: [guillotine], 60: [outrage], 66: [giga-impact]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, fling, incinerate, shadow-claw, payback, giga-impact, swords-dance, x-scissor, dragon-tail, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, low-kick, outrage, sleep-talk, snore, superpower]
+  dataNote: “Double Chop” is printed for Dual Chop.
+  sourcePage: "249"
+
+- id: haxorus
+  name: Haxorus
+  types: [Dragon]
+  baseStats: {HP: 8, Attack: 15, Defense: 9, Special Attack: 6, Special Defense: 7, Speed: 10}
+  abilities: {basic: [rivalry, mold-breaker], advanced: [unnerve, hyper-cutter], high: [frighten]}
+  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 2, species: Haxorus, minLevel: 40}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 232.6 lbs. / 105.5kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 5d6, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6}
+  levelUpMoves: {4: [leer], 7: [assurance], 10: [dragon-rage], 13: [dual-chop], 16: [scary-face], 20: [slash], 24: [false-swipe], 28: [dragon-claw], 32: [dragon-dance], 36: [taunt], 42: [dragon-pulse], 50: [swords-dance], 58: [guillotine], 66: [outrage], 74: [giga-impact]}
+  tmMoves: [cut, surf, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, focus-blast, false-swipe, fling, incinerate, shadow-claw, payback, giga-impact, swords-dance, bulldoze, rock-slide, x-scissor, dragon-tail, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, low-kick, outrage, sleep-talk, snore, superpower]
+  heartScaleMoves: [outrage]
+  dataNote: “Double Chop” is printed for Dual Chop.
+  sourcePage: "250"
+
+- id: druddigon
+  name: Druddigon
+  types: [Dragon]
+  baseStats: {HP: 8, Attack: 12, Defense: 9, Special Attack: 6, Special Defense: 9, Speed: 5}
+  abilities: {basic: [rough-skin, sheer-force], advanced: [mold-breaker, cave-crasher], high: [tolerance]}
+  evolution: [{stage: 1, species: Druddigon}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 306.4 lbs. / 139kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Dragon, Monster]
+  hatchDays: 16
+  diet: [Carnivore, Terravore]
+  habitat: [Cave]
+  capabilities: {overland: 6, swim: 4, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}, darkvision, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6-1, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {1: [leer, scratch], 5: [hone-claws], 9: [bite], 13: [scary-face], 18: [dragon-rage], 21: [slash], 25: [crunch], 27: [dragon-claw], 31: [chip-away], 35: [revenge], 40: [night-slash], 45: [dragon-tail], 49: [rock-climb], 55: [superpower], 62: [outrage]}
+  tmMoves: [cut, surf, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, earthquake, return, dig, double-team, flamethrower, sludge-bomb, rock-tomb, aerial-ace, torment, facade, rest, attract, round, focus-blast, fling, charge-beam, incinerate, shadow-claw, payback, retaliate, giga-impact, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, rock-smash, snarl, dark-pulse]
+  eggMoves: [crush-claw, feint-attack, fire-fang, glare, iron-tail, metal-claw, poison-tail, pursuit, snatch, sucker-punch, thunder-fang]
+  tutorMoves: [aqua-tail, dark-pulse, draco-meteor, dragon-pulse, fire-punch, gunk-shot, heat-wave, iron-head, iron-tail, outrage, sleep-talk, snatch, snore, stealth-rock, superpower, thunder-punch]
+  sourcePage: "618"
+
+- id: dratini
+  name: Dratini
+  types: [Dragon]
+  baseStats: {HP: 4, Attack: 6, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 5}
+  abilities: {basic: [shed-skin], advanced: [marvel-scale, rattled, swift-swim], high: [confidence]}
+  evolution: [{stage: 1, species: Dratini}, {stage: 2, species: Dragonair, minLevel: 30}, {stage: 3, species: Dragonite, minLevel: 50}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 7.3 lbs. / 3.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  hatchDays: 25
+  diet: [Omnivore]
+  habitat: [Cave, Freshwater]
+  capabilities: {overland: 4, swim: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, wrap], 5: [thunder-wave], 11: [twister], 15: [dragon-rage], 21: [slam], 25: [agility], 31: [dragon-tail], 35: [aqua-tail], 41: [dragon-rush], 45: [safeguard], 51: [dragon-dance], 55: [outrage], 61: [hyper-beam]}
+  tmMoves: [surf, waterfall, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, double-team, flamethrower, fire-blast, facade, rest, attract, round, incinerate, thunder-wave, dragon-tail, swagger, sleep-talk, substitute]
+  eggMoves: [aqua-jet, dragon-dance, dragon-pulse, dragon-rush, dragon-breath, extreme-speed, haze, iron-tail, light-screen, mist, supersonic, water-pulse]
+  tutorMoves: [aqua-tail, bind, body-slam, double-edge, draco-meteor, dragon-pulse, icy-wind, iron-tail, outrage, shock-wave, sleep-talk, snore, swift, twister]
+  sourcePage: "661"
+
+- id: dragonair
+  name: Dragonair
+  types: [Dragon]
+  baseStats: {HP: 6, Attack: 8, Defense: 7, Special Attack: 7, Special Defense: 7, Speed: 7}
+  abilities: {basic: [shed-skin], advanced: [marvel-scale, air-lock, gentle-vibe], high: [confidence]}
+  evolution: [{stage: 1, species: Dratini}, {stage: 2, species: Dragonair, minLevel: 30}, {stage: 3, species: Dragonite, minLevel: 50}]
+  height: 13’ 1” / 4m
+  size: Medium
+  weight: 36.4 lbs. / 16.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  diet: [Omnivore]
+  habitat: [Cave, Freshwater]
+  capabilities: {overland: 5, swim: 6, sky: 4, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {5: [thunder-wave], 11: [twister], 15: [dragon-rage], 21: [slam], 25: [agility], 33: [dragon-tail], 39: [aqua-tail], 47: [dragon-rush], 53: [safeguard], 61: [dragon-dance], 67: [outrage], 75: [hyper-beam]}
+  tmMoves: [surf, waterfall, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, double-team, flamethrower, fire-blast, facade, rest, attract, round, incinerate, thunder-wave, dragon-tail, swagger, sleep-talk, substitute]
+  tutorMoves: [aqua-tail, body-slam, double-edge, draco-meteor, dragon-pulse, icy-wind, iron-tail, outrage, shock-wave, sleep-talk, snore, swift, twister, water-pulse]
+  heartScaleMoves: [twister]
+  sourcePage: "662"
+
+- id: dragonite
+  name: Dragonite
+  types: [Dragon, Flying]
+  baseStats: {HP: 9, Attack: 13, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 8}
+  abilities: {basic: [inner-focus], advanced: [multiscale, courage, rocket], high: [confidence]}
+  evolution: [{stage: 1, species: Dratini}, {stage: 2, species: Dragonair, minLevel: 30}, {stage: 3, species: Dragonite, minLevel: 50}]
+  height: 7’ 3” / 2.2m
+  size: Large
+  weight: 463 lbs. / 210kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  diet: [Omnivore]
+  habitat: [Cave, Freshwater, Mountain]
+  capabilities: {overland: 6, swim: 6, sky: 8, high-jump: 3, long-jump: 4, power: 8}
+  specialCapabilities: [aura-reader, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+3, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 1d6, Perception: 4d6+2, Focus: 4d6+3}
+  levelUpMoves: {5: [thunder-wave], 11: [twister], 15: [dragon-rage], 21: [slam], 25: [agility], 33: [dragon-tail], 39: [aqua-tail], 47: [dragon-rush], 53: [safeguard], 55: [wing-attack], 61: [dragon-dance], 67: [outrage], 75: [hyper-beam], 81: [hurricane]}
+  tmMoves: [cut, fly, surf, strength, waterfall, dive, hone-claws, dragon-claw, roar, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, thunderbolt, thunder, earthquake, return, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, steel-wing, focus-blast, fling, sky-drop, incinerate, giga-impact, stone-edge, thunder-wave, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [air-cutter, aqua-tail, bind, body-slam, dive, double-edge, draco-meteor, dragon-pulse, dynamic-punch, fire-punch, focus-punch, fury-cutter, heat-wave, hurricane, ice-punch, icy-wind, iron-head, iron-tail, mud-slap, ominous-wind, outrage, roost, shock-wave, sleep-talk, snore, steel-wing, superpower, swift, tailwind, thunder-punch, twister, water-pulse]
+  heartScaleMoves: [fire-punch, hurricane, roost, thunder-punch, twister]
+  sourcePage: "663"
+
+- id: bagon
+  name: Bagon
+  types: [Dragon]
+  baseStats: {HP: 5, Attack: 8, Defense: 6, Special Attack: 4, Special Defense: 3, Speed: 5}
+  abilities: {basic: [steadfast], advanced: [moxie, sheer-force, sturdy], high: [rock-head]}
+  evolution: [{stage: 1, species: Bagon}, {stage: 2, species: Shelgon, minLevel: 30}, {stage: 3, species: Salamence, minLevel: 50}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 92.8 lbs. / 42.1kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Dragon]
+  hatchDays: 25
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6+1, Perception: 2d6+1, Focus: 1d6}
+  levelUpMoves: {1: [rage], 4: [ember], 7: [leer], 10: [bite], 13: [dragon-breath], 17: [headbutt], 21: [focus-energy], 25: [crunch], 29: [dragon-claw], 34: [zen-headbutt], 39: [scary-face], 44: [flamethrower], 49: [double-edge]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, return, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, incinerate, shadow-claw, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [defense-curl, dragon-dance, dragon-pulse, dragon-rage, dragon-rush, endure, fire-fang, hydro-pump, shadow-claw, thrash, twister]
+  tutorMoves: [body-slam, draco-meteor, dragon-pulse, fury-cutter, hyper-voice, mud-slap, outrage, sleep-talk, snore, twister, zen-headbutt]
+  sourcePage: "667"
+
+- id: shelgon
+  name: Shelgon
+  types: [Dragon]
+  baseStats: {HP: 7, Attack: 10, Defense: 10, Special Attack: 6, Special Defense: 5, Speed: 5}
+  abilities: {basic: [overcoat], advanced: [moxie, sheer-force, sturdy], high: [rock-head]}
+  evolution: [{stage: 1, species: Bagon}, {stage: 2, species: Shelgon, minLevel: 30}, {stage: 3, species: Salamence, minLevel: 50}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 243.6 lbs. / 110.5kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 3, swim: 1, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 2d6+2, Stealth: 3d6, Perception: 3d6+1, Focus: 3d6+3}
+  levelUpMoves: {4: [ember], 7: [leer], 10: [bite], 13: [dragon-breath], 17: [headbutt], 21: [focus-energy], 25: [crunch], 29: [dragon-claw], 30: [protect], 35: [zen-headbutt], 42: [scary-face], 49: [flamethrower], 56: [double-edge]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, return, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, incinerate, shadow-claw, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [body-slam, defense-curl, draco-meteor, dragon-pulse, fury-cutter, hyper-voice, iron-defense, mud-slap, outrage, rollout, sleep-talk, snore, twister, zen-headbutt]
+  sourcePage: "668"
+
+- id: salamence
+  name: Salamence
+  types: [Dragon, Flying]
+  baseStats: {HP: 10, Attack: 14, Defense: 8, Special Attack: 11, Special Defense: 8, Speed: 10}
+  abilities: {basic: [intimidate], advanced: [moxie, sheer-force, rocket], high: [rock-head]}
+  evolution: [{stage: 1, species: Bagon}, {stage: 2, species: Shelgon, minLevel: 30}, {stage: 3, species: Salamence, minLevel: 50}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 226.2 lbs. / 102.6kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 4, sky: 9, high-jump: 2, long-jump: 3, power: 8}
+  specialCapabilities: [{capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 1d6, Perception: 3d6+1, Focus: 4d6+3}
+  levelUpMoves: {4: [ember], 7: [leer], 10: [bite], 13: [dragon-breath], 17: [headbutt], 21: [focus-energy], 25: [crunch], 29: [dragon-claw], 30: [protect], 35: [zen-headbutt], 42: [scary-face], 49: [flamethrower], 50: [fly], 63: [double-edge]}
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, roost, frustration, earthquake, return, brick-break, double-team, flamethrower, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, steel-wing, incinerate, shadow-claw, giga-impact, stone-edge, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [air-cutter, aqua-tail, body-slam, defense-curl, defog, double-edge, draco-meteor, dragon-pulse, dragon-tail, fire-fang, fury-cutter, heat-wave, hyper-voice, iron-tail, mud-slap, ominous-wind, outrage, rollout, roost, sleep-talk, snore, steel-wing, swift, tailwind, thunder-fang, twister, zen-headbutt]
+  heartScaleMoves: [double-edge, dragon-tail, fire-fang, thunder-fang]
+  forms: [{name: Mega Evolution, ability: aerilate, statChanges: {Attack: 1, Defense: 5, Special Attack: 1, Special Defense: 1, Speed: 2}}]
+  sourcePage: "669"
+
+- id: gible
+  name: Gible
+  types: [Dragon, Ground]
+  baseStats: {HP: 6, Attack: 7, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [sand-veil], advanced: [frighten, rough-skin, vital-spirit], high: [intimidate]}
+  evolution: [{stage: 1, species: Gible}, {stage: 2, species: Gabite, minLevel: 25}, {stage: 3, species: Garchomp, minLevel: 50}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 45.2 lbs. / 20.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  hatchDays: 25
+  diet: [Carnivore]
+  habitat: [Cave, Desert]
+  capabilities: {overland: 4, swim: 2, burrow: 4, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 3: [sand-attack], 7: [dragon-rage], 13: [sandstorm], 15: [take-down], 19: [sand-tomb], 25: [slash], 27: [dragon-claw], 31: [dig], 37: [dragon-rush]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, incinerate, shadow-claw, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [body-slam, double-edge, dragon-breath, iron-head, iron-tail, metal-claw, mud-shot, outrage, rock-climb, sand-tomb, scary-face, thrash, twister]
+  tutorMoves: [draco-meteor, dragon-pulse, earth-power, fury-cutter, iron-head, iron-tail, mud-slap, outrage, sleep-talk, snore, stealth-rock, swift, twister]
+  sourcePage: "673"
+
+- id: gabite
+  name: Gabite
+  types: [Dragon, Ground]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 5, Special Defense: 6, Speed: 8}
+  abilities: {basic: [sand-veil], advanced: [frighten, rough-skin, vital-spirit], high: [intimidate]}
+  evolution: [{stage: 1, species: Gible}, {stage: 2, species: Gabite, minLevel: 25}, {stage: 3, species: Garchomp, minLevel: 50}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 123.5 lbs. / 56kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Desert]
+  capabilities: {overland: 6, swim: 3, burrow: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {3: [sand-attack], 7: [dragon-rage], 13: [sandstorm], 15: [take-down], 19: [sand-tomb], 24: [dual-chop], 28: [slash], 33: [dragon-claw], 40: [dig], 49: [dragon-rush]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, incinerate, shadow-claw, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [draco-meteor, dragon-pulse, dual-chop, earth-power, fury-cutter, iron-head, iron-tail, mud-slap, outrage, rock-climb, sleep-talk, snore, stealth-rock, swift, twister]
+  sourcePage: "674"
+
+- id: garchomp
+  name: Garchomp
+  types: [Dragon, Ground]
+  baseStats: {HP: 11, Attack: 13, Defense: 10, Special Attack: 8, Special Defense: 9, Speed: 10}
+  abilities: {basic: [sand-veil], advanced: [frighten, rough-skin, vital-spirit], high: [intimidate]}
+  evolution: [{stage: 1, species: Gible}, {stage: 2, species: Gabite, minLevel: 25}, {stage: 3, species: Garchomp, minLevel: 50}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 209.4 lbs. / 95kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 10, swim: 5, sky: 8, burrow: 8, high-jump: 3, long-jump: 3, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 5d6, Combat: 5d6, Stealth: 3d6+1, Perception: 4d6+1, Focus: 4d6+2}
+  levelUpMoves: {3: [sand-attack], 7: [dragon-rage], 13: [sandstorm], 15: [take-down], 19: [sand-tomb], 24: [dual-chop], 28: [slash], 33: [dragon-claw], 40: [dig], 50: [crunch], 55: [dragon-rush]}
+  tmMoves: [cut, surf, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, fling, incinerate, shadow-claw, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, dragon-tail, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, earth-power, fire-fang, fury-cutter, iron-head, iron-tail, mud-slap, outrage, rock-climb, sleep-talk, snore, stealth-rock, swift, twister]
+  heartScaleMoves: [fire-fang]
+  forms: [{name: Mega Evolution, ability: sand-force, statChanges: {Attack: 4, Defense: 2, Special Attack: 4, Special Defense: 1, Speed: -1}}]
+  sourcePage: "675"
+
+- id: goomy
+  name: Goomy
+  types: [Dragon]
+  baseStats: {HP: 5, Attack: 5, Defense: 4, Special Attack: 6, Special Defense: 8, Speed: 4}
+  abilities: {basic: [sap-sipper, dry-skin], advanced: [hydration, gooey], high: [absorb-force]}
+  evolution: [{stage: 1, species: Goomy}, {stage: 2, species: Sliggoo, minLevel: 40}, {stage: 3, species: Goodra, minLevel: 50, condition: in Rain}]
+  height: 1’ 00” / 0.3m
+  size: Small
+  weight: 6.2 lbs. / 2.8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Dragon]
+  hatchDays: 25
+  diet: [Herbivore]
+  habitat: [Marsh, Rainforest]
+  capabilities: {overland: 4, swim: 2, high-jump: 0, long-jump: 0, power: 1}
+  specialCapabilities: [amorphous, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, bubble], 5: [absorb], 9: [protect], 13: [bide], 18: [dragon-breath], 25: [rain-dance], 28: [flail], 32: [body-slam], 38: [muddy-water], 42: [dragon-pulse]}
+  tmMoves: [toxic, hidden-power, sunny-day, protect, rain-dance, frustration, thunderbolt, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, rock-slide, infestation, swagger, sleep-talk, substitute, confide]
+  eggMoves: [acid-armor, counter, curse, endure, iron-tail, poison-tail]
+  tutorMoves: [draco-meteor, dragon-pulse, iron-tail, outrage, shock-wave, snore, water-pulse]
+  dataNote: “Sligoo” is printed for Sliggoo.
+  sourcePage: "679"
+
+- id: sliggoo
+  name: Sliggoo
+  types: [Dragon]
+  baseStats: {HP: 7, Attack: 8, Defense: 5, Special Attack: 8, Special Defense: 11, Speed: 6}
+  abilities: {basic: [sap-sipper, dry-skin], advanced: [hydration, gooey], high: [absorb-force]}
+  evolution: [{stage: 1, species: Goomy}, {stage: 2, species: Sliggoo, minLevel: 40}, {stage: 3, species: Goodra, minLevel: 50, condition: in Rain}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 38.6 lbs. / 17.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Dragon]
+  diet: [Herbivore]
+  habitat: [Marsh, Rainforest]
+  capabilities: {overland: 5, swim: 3, high-jump: 0, long-jump: 1, power: 2}
+  specialCapabilities: [amorphous, blindsense, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 1d6, Combat: 3d6, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, bubble], 5: [absorb], 9: [protect], 13: [bide], 18: [dragon-breath], 25: [rain-dance], 28: [flail], 32: [body-slam], 38: [muddy-water], 47: [dragon-pulse]}
+  tmMoves: [toxic, hidden-power, sunny-day, protect, rain-dance, frustration, thunderbolt, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, rock-slide, infestation, swagger, sleep-talk, substitute, confide]
+  tutorMoves: [draco-meteor, dragon-pulse, iron-tail, outrage, shock-wave, snore, water-pulse]
+  dataNote: “Sligoo” is printed for Sliggoo.
+  sourcePage: "680"
+
+- id: goodra
+  name: Goodra
+  types: [Dragon]
+  baseStats: {HP: 9, Attack: 10, Defense: 7, Special Attack: 11, Special Defense: 15, Speed: 8}
+  abilities: {basic: [sap-sipper, dry-skin], advanced: [hydration, gooey], high: [absorb-force]}
+  evolution: [{stage: 1, species: Goomy}, {stage: 2, species: Sliggoo, minLevel: 40}, {stage: 3, species: Goodra, minLevel: 50, condition: in Rain}]
+  height: 6’ 07” / 2m
+  size: Large
+  weight: 331.8 lbs. / 150.5kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Dragon]
+  diet: [Herbivore]
+  habitat: [Marsh, Rainforest]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [amorphous]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6+2}
+  levelUpMoves: {1: [tackle, bubble], 5: [absorb], 9: [protect], 13: [bide], 18: [dragon-breath], 25: [rain-dance], 28: [flail], 32: [body-slam], 38: [muddy-water], 47: [dragon-pulse], 50: [aqua-tail], 55: [power-whip], 63: [outrage]}
+  tmMoves: [strength, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, earthquake, return, double-team, sludge-wave, flamethrower, sludge-bomb, fire-blast, facade, rest, attract, round, focus-blast, incinerate, giga-impact, bulldoze, rock-slide, dragon-tail, infestation, swagger, sleep-talk, substitute, rock-smash, confide]
+  tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, feint, fire-punch, focus-punch, iron-tail, outrage, shock-wave, snore, superpower, thunder-punch, water-pulse]
+  heartScaleMoves: [feint, outrage]
+  dataNote: “Sligoo” is printed for Sliggoo.
+  sourcePage: "681"
+
+- id: latias
+  name: Latias
+  types: [Dragon, Psychic]
+  baseStats: {HP: 8, Attack: 8, Defense: 9, Special Attack: 11, Special Defense: 13, Speed: 11}
+  abilities: {basic: [levitate], advanced: [rocket, keen-eye, telepathy], high: [speed-boost]}
+  evolution: [{stage: 1, species: Latias}]
+  height: 4’ 7” / 1.4m
+  size: Large
+  weight: 88.2 lbs. / 40kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Beach, Forest, Grassland, Mountain, Ocean]
+  capabilities: {overland: 6, swim: 4, sky: 8, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [aura-reader, guster, telekinetic, telepath, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 3d6, Acrobatics: 6d6+3, Combat: 3d6, Stealth: 5d6+3, Perception: 4d6, Focus: 6d6+3}
+  levelUpMoves: {1: [psywave, wish, helping-hand, safeguard], 4: [water-sport], 7: [charm], 10: [stored-power], 13: [refresh], 16: [heal-pulse], 20: [dragon-breath], 24: [mist-ball], 28: [psycho-shift], 32: [recover], 36: [reflect-type], 41: [zen-headbutt], 46: [guard-split], 51: [psychic], 56: [dragon-pulse], 61: [healing-wish]}
+  signatureMoves: [mist-ball, psycho-shift]
+  tmMoves: [cut, fly, surf, waterfall, dive, hone-claws, dragon-claw, psyshock, calm-mind, roar, toxic, hidden-power, sunny-day, ice-beam, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, solar-beam, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, double-team, reflect, sandstorm, aerial-ace, facade, rest, attract, round, steel-wing, energy-ball, charge-beam, shadow-claw, retaliate, giga-impact, flash, thunder-wave, psych-up, bulldoze, dream-eater, grass-knot, swagger, sleep-talk, substitute]
+  tutorMoves: [body-slam, charm, covet, dive, double-edge, draco-meteor, dragon-pulse, fury-cutter, guard-split, heal-pulse, healing-wish, helping-hand, icy-wind, last-resort, magic-coat, magic-room, mud-slap, outrage, reflect-type, role-play, roost, sleep-talk, snore, sucker-punch, swift, tailwind, telekinesis, trick, twister, zen-headbutt]
+  heartScaleMoves: [charm, dragon-pulse, guard-split, heal-pulse, healing-wish, reflect-type]
+  forms: [{name: Mega Evolution, ability: levitate, statChanges: {Attack: 2, Defense: 3, Special Attack: 3, Special Defense: 2}}]
+  sourcePage: "712"
+
+- id: latios
+  name: Latios
+  types: [Dragon, Psychic]
+  baseStats: {HP: 8, Attack: 9, Defense: 8, Special Attack: 13, Special Defense: 11, Speed: 11}
+  abilities: {basic: [levitate], advanced: [rocket, keen-eye, telepathy], high: [speed-boost]}
+  evolution: [{stage: 1, species: Latios}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 132.3 lbs. / 60kg
+  weightClass: 3
+  genderRatio: 100
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Beach, Forest, Grassland, Mountain, Ocean]
+  capabilities: {overland: 6, swim: 4, sky: 8, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [aura-reader, guster, telekinetic, telepath, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 3d6, Acrobatics: 6d6+3, Combat: 3d6, Stealth: 5d6+3, Perception: 4d6, Focus: 6d6+3}
+  levelUpMoves: {1: [psywave, heal-block, helping-hand, safeguard], 4: [protect], 7: [dragon-dance], 10: [stored-power], 13: [refresh], 16: [heal-pulse], 20: [dragon-breath], 24: [luster-purge], 28: [psycho-shift], 32: [recover], 36: [telekinesis], 41: [zen-headbutt], 46: [power-split], 51: [psychic], 56: [dragon-pulse], 61: [memento]}
+  signatureMoves: [luster-purge, psycho-shift]
+  tmMoves: [cut, fly, surf, waterfall, dive, hone-claws, dragon-claw, psyshock, calm-mind, roar, toxic, hidden-power, sunny-day, ice-beam, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, solar-beam, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, double-team, reflect, sandstorm, aerial-ace, facade, rest, attract, round, steel-wing, energy-ball, charge-beam, shadow-claw, retaliate, giga-impact, flash, thunder-wave, psych-up, bulldoze, dream-eater, grass-knot, swagger, sleep-talk, substitute]
+  tutorMoves: [body-slam, dive, double-edge, draco-meteor, dragon-dance, dragon-pulse, fury-cutter, heal-pulse, helping-hand, icy-wind, last-resort, magic-coat, memento, mud-slap, outrage, power-split, roost, role-play, sleep-talk, snore, sucker-punch, swift, tailwind, telekinesis, trick, twister, wonder-room, zen-headbutt]
+  heartScaleMoves: [dragon-dance, dragon-pulse, heal-pulse, memento, power-split, telekinesis]
+  forms: [{name: Mega Evolution, ability: levitate, statChanges: {Attack: 4, Defense: 2, Special Attack: 3, Special Defense: 1}}]
+  dataNote: The Type of Telekinesis is printed “Normal”. The Type of Memento is printed “Psychic”.
+  sourcePage: "713"
+
+- id: rayquaza
+  name: Rayquaza
+  types: [Dragon, Flying]
+  baseStats: {HP: 11, Attack: 15, Defense: 9, Special Attack: 15, Special Defense: 9, Speed: 10}
+  abilities: {basic: [air-lock], advanced: [marvel-scale, rocket, run-away], high: [pressure]}
+  evolution: [{stage: 1, species: Rayquaza}]
+  height: 23’ 0” / 7m
+  size: Gigantic
+  weight: 455.3 lbs. / 206.5kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 6, swim: 8, sky: 10, burrow: 6, high-jump: 6, long-jump: 6, power: 11}
+  specialCapabilities: [aura-reader, glow, guster, telepath, {capability: mountable-x, value: 3}, delta-evolution]
+  skills: {Athletics: 4d6, Acrobatics: 6d6+2, Combat: 5d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [twister], 5: [scary-face], 15: [ancient-power], 20: [crunch], 30: [air-slash], 35: [rest], 45: [extreme-speed], 50: [dragon-pulse], 60: [dragon-dance], 65: [fly], 75: [hyper-voice], 80: [outrage], 90: [hyper-beam]}
+  signatureMoves: [extreme-speed, fly, outrage]
+  tmMoves: [fly, surf, strength, waterfall, dive, hone-claws, dragon-claw, roar, toxic, bulk-up, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, solar-beam, thunderbolt, thunder, earthquake, return, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, round, echoed-voice, overheat, focus-blast, energy-ball, fling, sky-drop, incinerate, shadow-claw, giga-impact, stone-edge, thunder-wave, gyro-ball, swords-dance, psych-up, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, aqua-tail, bind, body-slam, dive, double-edge, draco-meteor, dragon-ascent, dragon-pulse, earth-power, fury-cutter, hyper-voice, icy-wind, iron-head, iron-tail, mud-slap, outrage, snore, swift, tailwind, twister, uproar]
+  forms: [{name: Mega Evolution, ability: run-away, statChanges: {Attack: 3, Defense: 1, Special Attack: 3, Special Defense: 1, Speed: 2}}]
+  dataNote: “Delta Evolver” is printed for Delta Evolution.
+  sourcePage: "732"
+
+- id: reshiram
+  name: Reshiram
+  types: [Dragon, Fire]
+  baseStats: {HP: 10, Attack: 12, Defense: 10, Special Attack: 15, Special Defense: 12, Speed: 9}
+  abilities: {basic: [turboblaze], advanced: [flash-fire, sun-blanket, discipline], high: [inner-focus]}
+  evolution: [{stage: 1, species: Reshiram}]
+  height: 10’ 6” / 3.2m
+  size: Gigantic
+  weight: 727.5 lbs. / 330kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 8, swim: 6, sky: 7, high-jump: 2, long-jump: 2, power: 10}
+  specialCapabilities: [heater, egg-warmer, firestarter, telepath, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 2d6, Perception: 3d6, Focus: 5d6+3}
+  levelUpMoves: {1: [dragon-rage, fire-fang], 8: [imprison], 15: [ancient-power], 22: [flamethrower], 29: [dragon-breath], 36: [slash], 43: [extrasensory], 50: [fusion-flare], 54: [dragon-pulse], 64: [imprison], 71: [crunch], 78: [fire-blast], 85: [outrage], 92: [hyper-voice], 100: [blue-flare]}
+  signatureMoves: [fusion-flare, fire-blast, blue-flare]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, reflect, flamethrower, fire-blast, rock-tomb, facade, flame-charge, rest, round, echoed-voice, overheat, steel-wing, focus-blast, fling, incinerate, will-o-wisp, shadow-claw, payback, giga-impact, stone-edge, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [draco-meteor, dragon-pulse, earth-power, heat-wave, hyper-voice, outrage, roost, sleep-talk, snore, tailwind, zen-headbutt]
+  sourcePage: "733"
+
+- id: zekrom
+  name: Zekrom
+  types: [Dragon, Electric]
+  baseStats: {HP: 10, Attack: 15, Defense: 12, Special Attack: 12, Special Defense: 10, Speed: 9}
+  abilities: {basic: [teravolt], advanced: [motor-drive, hydration, discipline], high: [inner-focus]}
+  evolution: [{stage: 1, species: Zekrom}]
+  height: 9’ 6” / 2.9m
+  size: Gigantic
+  weight: 760.6 lbs. / 345kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 8, swim: 6, sky: 7, high-jump: 2, long-jump: 2, power: 12}
+  specialCapabilities: [glow, zapper, telepath, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6+1, Combat: 5d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [dragon-rage, thunder-fang], 8: [imprison], 15: [ancient-power], 22: [thunderbolt], 29: [dragon-breath], 36: [slash], 43: [zen-headbutt], 50: [fusion-bolt], 54: [dragon-claw], 64: [imprison], 71: [crunch], 78: [thunder], 85: [outrage], 92: [hyper-voice], 100: [bolt-strike]}
+  signatureMoves: [fusion-bolt, thunder, bolt-strike]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, round, echoed-voice, steel-wing, focus-blast, fling, charge-beam, shadow-claw, payback, giga-impact, flash, stone-edge, volt-switch, thunder-wave, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, wild-charge, rock-smash]
+  tutorMoves: [draco-meteor, dragon-pulse, earth-power, hyper-voice, magnet-rise, outrage, roost, signal-beam, sleep-talk, snore, tailwind, thunder-punch, zen-headbutt]
+  sourcePage: "734"
+
+- id: kyurem
+  name: Kyurem
+  types: [Dragon, Ice]
+  baseStats: {HP: 13, Attack: 13, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 10}
+  abilities: {basic: [pressure], advanced: [winters-kiss, snow-cloak, trace], high: [inner-focus]}
+  evolution: [{stage: 1, species: Kyurem}]
+  height: 9’ 10” / 3m
+  size: Gigantic
+  weight: 716.5 lbs. / 325kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 6, swim: 6, sky: 6, high-jump: 2, long-jump: 2, power: 10}
+  specialCapabilities: [aura-reader, chilled, freezer, telepath, {capability: mountable-x, value: 1}, dragon-fusion, forme-change]
+  skills: {Athletics: 6d6, Acrobatics: 3d6, Combat: 4d6+4, Stealth: 3d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [dragon-rage, icy-wind], 8: [imprison], 15: [ancient-power], 22: [ice-beam], 29: [dragon-breath], 36: [slash], 43: [scary-face], 50: [glaciate], 57: [dragon-pulse], 64: [imprison], 71: [endeavor], 78: [blizzard], 85: [outrage], 92: [hyper-voice]}
+  signatureMoves: [glaciate, blizzard]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, round, echoed-voice, steel-wing, focus-blast, fling, shadow-claw, payback, giga-impact, stone-edge, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [draco-meteor, dragon-pulse, earth-power, endeavor, hyper-voice, icy-wind, iron-head, outrage, roost, signal-beam, sleep-talk, snore, zen-headbutt]
+  sourcePage: "735"
+
+- id: kyurem-zekrom-fusion-forme
+  name: Kyurem Zekrom Fusion Forme
+  species: Kyurem
+  types: [Dragon, Ice]
+  baseStats: {HP: 13, Attack: 17, Defense: 10, Special Attack: 12, Special Defense: 9, Speed: 10}
+  abilities: {basic: [teravolt], advanced: [motor-drive, hydration, discipline], high: [inner-focus]}
+  evolution: [{stage: 1, species: Kyurem}]
+  height: 9’ 10” / 3m
+  size: Gigantic
+  weight: 716.5 lbs. / 325kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 6, swim: 6, sky: 6, high-jump: 2, long-jump: 2, power: 10}
+  specialCapabilities: [aura-reader, chilled, freezer, telepath, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 6d6, Acrobatics: 3d6, Combat: 4d6+4, Stealth: 3d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [dragon-rage, icy-wind], 8: [imprison], 15: [ancient-power], 22: [ice-beam], 29: [dragon-breath], 36: [slash], 43: [fusion-bolt], 50: [freeze-shock], 57: [dragon-pulse], 64: [imprison], 71: [endeavor], 78: [blizzard], 85: [outrage], 92: [hyper-voice]}
+  signatureMoves: [fusion-bolt, freeze-shock, blizzard]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, round, echoed-voice, steel-wing, focus-blast, fling, shadow-claw, payback, giga-impact, stone-edge, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [draco-meteor, dragon-pulse, earth-power, endeavor, hyper-voice, icy-wind, iron-head, outrage, roost, signal-beam, sleep-talk, snore, zen-headbutt]
+  sourcePage: "736"
+
+- id: kyurem-reshiram-fusion-forme
+  name: Kyurem Reshiram Fusion Forme
+  species: Kyurem
+  types: [Dragon, Ice]
+  baseStats: {HP: 13, Attack: 12, Defense: 9, Special Attack: 17, Special Defense: 10, Speed: 10}
+  abilities: {basic: [turboblaze], advanced: [flash-fire, sun-blanket, discipline], high: [inner-focus]}
+  evolution: [{stage: 1, species: Kyurem}]
+  height: 9’ 10” / 3m
+  size: Gigantic
+  weight: 716.5 lbs. / 325kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 6, swim: 6, sky: 6, high-jump: 2, long-jump: 2, power: 10}
+  specialCapabilities: [aura-reader, chilled, freezer, telepath, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 6d6, Acrobatics: 3d6, Combat: 4d6+4, Stealth: 3d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [dragon-rage, icy-wind], 8: [imprison], 15: [ancient-power], 22: [ice-beam], 29: [dragon-breath], 36: [slash], 43: [fusion-flare], 50: [ice-burn], 57: [dragon-pulse], 64: [imprison], 71: [endeavor], 78: [blizzard], 85: [outrage], 92: [hyper-voice]}
+  signatureMoves: [fusion-flare, ice-burn, blizzard]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, round, echoed-voice, steel-wing, focus-blast, fling, shadow-claw, payback, giga-impact, stone-edge, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [draco-meteor, dragon-pulse, earth-power, endeavor, hyper-voice, icy-wind, iron-head, outrage, roost, signal-beam, sleep-talk, snore, zen-headbutt]
+  sourcePage: "737"
+
+- id: zygarde
+  name: Zygarde
+  types: [Dragon, Ground]
+  baseStats: {HP: 11, Attack: 10, Defense: 12, Special Attack: 8, Special Defense: 10, Speed: 10}
+  abilities: {basic: [aura-break], advanced: [interference, air-lock, filter], high: [pressure]}
+  evolution: [{stage: 1, species: Zygarde}]
+  height: 16’ 05” / 5m
+  size: Huge
+  weight: 672.4 lbs. / 305kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Cave]
+  capabilities: {overland: 7, swim: 5, burrow: 9, high-jump: 2, long-jump: 2, power: 9}
+  specialCapabilities: [darkvision, groundshaper, tremorsense, {capability: mountable-x, value: 4}]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 4d6, Stealth: 4d6+2, Perception: 6d6+2, Focus: 5d6}
+  levelUpMoves: {1: [glare, bulldoze, dragon-breath, bite], 10: [safeguard], 15: [dig], 22: [bind], 28: [lands-wrath], 36: [sandstorm], 43: [haze], 51: [crunch], 55: [earthquake], 59: [camouflage], 63: [dragon-pulse], 72: [dragon-dance], 80: [coil], 88: [extreme-speed], 93: [outrage]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, hyper-beam, protect, safeguard, frustration, earthquake, return, dig, brick-break, double-team, sludge-wave, sandstorm, facade, rest, round, focus-blast, giga-impact, stone-edge, bulldoze, rock-slide, dragon-tail, grass-knot, swagger, sleep-talk, substitute, rock-smash, confide]
+  tutorMoves: [bind, block, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, shock-wave, snore, spite, superpower, zen-headbutt]
+  dataNote: The Type of Sandstorm is printed “Ground”.
+  sourcePage: "744"

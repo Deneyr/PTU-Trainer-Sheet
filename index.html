@@ -19,7 +19,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.157</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.158</span>
     </div>
   </header>
   <main class="shell">
@@ -159,6 +159,11 @@
       </div>
 
       <section class="pokemon-party-view" id="partyManagement" data-tab-panel="partyManagement" aria-label="Pokémons & Party">
+        <form class="edge-add-control" id="pokedexSearch" novalidate>
+          <label for="pokedexName">POKÉDEX · <span id="pokedexCount"></span></label>
+          <input id="pokedexName" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"><datalist id="speciesNames"></datalist>
+          <button class="add-btn" type="submit">OPEN ENTRY</button>
+        </form>
         <div class="pokemon-party-status">
           <span>ACTIVE PARTY: <strong id="partyCount">3 / 6 POKÉMON</strong></span><i></i>
           <span>CAPTURED STORAGE: <strong id="storageCount">6 / 30 (BOX 1: WILDS)</strong></span><i></i>
@@ -199,7 +204,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.157</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.158</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -225,7 +230,7 @@
     </form>
   </dialog>
   <dialog id="featureRulesDialog" class="wallpaper-dialog feature-rules-dialog" aria-labelledby="featureRulesTitle">
-    <form method="dialog" class="wallpaper-dialog-head"><span class="eyebrow" id="featureRulesTitle">RULES</span><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
+    <form method="dialog" class="wallpaper-dialog-head"><span class="eyebrow" id="featureRulesTitle">RULES</span><button type="button" class="ghost feature-rules-back" id="featureRulesBack" hidden>‹ BACK</button><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
     <div id="featureRulesContent"></div>
   </dialog>
   <dialog id="wallpaperDialog" class="wallpaper-dialog" aria-labelledby="wallpaperTitle">

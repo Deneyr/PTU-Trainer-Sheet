@@ -1,0 +1,593 @@
+# Species of the families whose first Stage has the first Type Fighting, in the order of the book.
+
+- id: machop
+  name: Machop
+  types: [Fighting]
+  baseStats: {HP: 7, Attack: 8, Defense: 5, Special Attack: 4, Special Defense: 4, Speed: 4}
+  abilities: {basic: [guts, steadfast], advanced: [bodyguard, discipline], high: [no-guard]}
+  evolution: [{stage: 1, species: Machop}, {stage: 2, species: Machoke, minLevel: 20}, {stage: 3, species: Machamp, minLevel: 35}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 43 lbs. / 19.5kg
+  weightClass: 2
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 4, high-jump: 2, long-jump: 2, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, low-kick], 5: [focus-energy], 7: [karate-chop], 9: [foresight], 13: [low-sweep], 15: [seismic-toss], 19: [revenge], 21: [knock-off], 25: [vital-throw], 27: [wake-up-slap], 31: [dual-chop], 33: [submission], 37: [bulk-up], 39: [cross-chop], 43: [scary-face], 45: [dynamic-punch]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, light-screen, protect, rain-dance, frustration, smack-down, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, payback, retaliate, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [bullet-punch, close-combat, counter, encore, fire-punch, heavy-slam, ice-punch, knock-off, light-screen, meditate, power-trick, quick-guard, rock-slide, rolling-kick, smelling-salts, thunder-punch, tickle]
+  tutorMoves: [body-slam, double-edge, dual-chop, fire-punch, focus-punch, helping-hand, ice-punch, knock-off, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, role-play, sleep-talk, snore, superpower, thunder-punch, vacuum-wave, work-up]
+  sourcePage: "197"
+
+- id: machoke
+  name: Machoke
+  types: [Fighting]
+  baseStats: {HP: 8, Attack: 10, Defense: 7, Special Attack: 5, Special Defense: 6, Speed: 5}
+  abilities: {basic: [guts, steadfast], advanced: [bodyguard, discipline], high: [no-guard]}
+  evolution: [{stage: 1, species: Machop}, {stage: 2, species: Machoke, minLevel: 20}, {stage: 3, species: Machamp, minLevel: 40}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 155.4 lbs. / 70.5kg
+  weightClass: 4
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 6, swim: 4, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 2d6+2, Combat: 4d6+2, Stealth: 2d6, Perception: 2d6+2, Focus: 3d6}
+  levelUpMoves: {5: [focus-energy], 7: [karate-chop], 9: [foresight], 13: [low-sweep], 15: [seismic-toss], 19: [revenge], 21: [knock-off], 25: [vital-throw], 27: [wake-up-slap], 33: [dual-chop], 37: [submission], 43: [bulk-up], 47: [cross-chop], 53: [scary-face], 57: [dynamic-punch]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, light-screen, protect, rain-dance, frustration, smack-down, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, payback, retaliate, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, double-edge, dual-chop, fire-punch, focus-punch, helping-hand, ice-punch, knock-off, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, role-play, sleep-talk, snore, superpower, thunder-punch, vacuum-wave, work-up]
+  sourcePage: "198"
+
+- id: machamp
+  name: Machamp
+  types: [Fighting]
+  baseStats: {HP: 9, Attack: 13, Defense: 8, Special Attack: 7, Special Defense: 9, Speed: 6}
+  abilities: {basic: [guts, steadfast], advanced: [bodyguard, discipline], high: [no-guard]}
+  evolution: [{stage: 1, species: Machop}, {stage: 2, species: Machoke, minLevel: 20}, {stage: 3, species: Machamp, minLevel: 40}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 286.6 lbs. / 130kg
+  weightClass: 5
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 8, swim: 5, high-jump: 3, long-jump: 2, power: 10}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}]
+  skills: {Athletics: 6d6, Acrobatics: 2d6+2, Combat: 6d6, Stealth: 2d6, Perception: 2d6+2, Focus: 3d6+2}
+  levelUpMoves: {5: [focus-energy], 7: [karate-chop], 9: [foresight], 13: [low-sweep], 15: [seismic-toss], 19: [revenge], 21: [knock-off], 25: [vital-throw], 27: [wake-up-slap], 33: [dual-chop], 37: [submission], 43: [bulk-up], 47: [cross-chop], 53: [scary-face], 57: [dynamic-punch]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, smack-down, earthquake, return, dig, brick-break, double-team, flamethrower, fire-blast, rock-tomb, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, double-edge, dual-chop, fire-punch, focus-punch, helping-hand, ice-punch, knock-off, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, role-play, sleep-talk, snore, superpower, thunder-punch, vacuum-wave, wide-guard, work-up]
+  heartScaleMoves: [low-kick, wide-guard]
+  sourcePage: "199"
+
+- id: timburr
+  name: Timburr
+  types: [Fighting]
+  baseStats: {HP: 8, Attack: 8, Defense: 6, Special Attack: 3, Special Defense: 4, Speed: 4}
+  abilities: {basic: [guts, sheer-force], advanced: [huge-power, hustle], high: [iron-fist]}
+  evolution: [{stage: 1, species: Timburr}, {stage: 2, species: Gurdurr, minLevel: 20}, {stage: 3, species: Conkeldurr, minLevel: 40}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 27.6 lbs. / 12.5kg
+  weightClass: 2
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 3, swim: 2, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain, Urban]}, underdog, wielder]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, pound], 4: [focus-energy], 8: [bide], 12: [low-kick], 16: [rock-throw], 20: [wake-up-slap], 24: [chip-away], 28: [bulk-up], 31: [rock-slide], 34: [dynamic-punch], 37: [scary-face], 40: [hammer-arm], 43: [stone-edge], 46: [focus-punch], 49: [superpower]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, smack-down, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, payback, retaliate, stone-edge, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [comet-punch, counter, detect, drain-punch, endure, force-palm, foresight, mach-punch, reversal, smelling-salts, wide-guard]
+  tutorMoves: [block, drain-punch, fire-punch, helping-hand, ice-punch, knock-off, low-kick, sleep-talk, snore, superpower, thunder-punch, work-up]
+  dataNote: “Wise Guard” is printed for Wide Guard.
+  sourcePage: "200"
+
+- id: gurdurr
+  name: Gurdurr
+  types: [Fighting]
+  baseStats: {HP: 9, Attack: 11, Defense: 9, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [guts, sheer-force], advanced: [huge-power, hustle], high: [iron-fist]}
+  evolution: [{stage: 1, species: Timburr}, {stage: 2, species: Gurdurr, minLevel: 20}, {stage: 3, species: Conkeldurr, minLevel: 40}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 88.2 lbs. / 40kg
+  weightClass: 3
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 4, swim: 3, high-jump: 1, long-jump: 1, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain, Urban]}, underdog, wielder]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 4d6+1, Stealth: 1d6, Perception: 3d6+2, Focus: 3d6+3}
+  levelUpMoves: {4: [focus-energy], 8: [bide], 12: [low-kick], 16: [rock-throw], 20: [wake-up-slap], 24: [chip-away], 29: [bulk-up], 33: [rock-slide], 37: [dynamic-punch], 41: [scary-face], 45: [hammer-arm], 49: [stone-edge], 53: [focus-punch], 57: [superpower]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, smack-down, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, payback, retaliate, stone-edge, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, drain-punch, fire-punch, helping-hand, ice-punch, knock-off, low-kick, sleep-talk, snore, superpower, thunder-punch, work-up]
+  dataNote: The Evolution is printed “Minimum 250”; the pages of the rest of the family print 20.
+  sourcePage: "201"
+
+- id: conkeldurr
+  name: Conkeldurr
+  types: [Fighting]
+  baseStats: {HP: 11, Attack: 14, Defense: 10, Special Attack: 6, Special Defense: 7, Speed: 5}
+  abilities: {basic: [guts, sheer-force], advanced: [huge-power, hustle], high: [iron-fist]}
+  evolution: [{stage: 1, species: Timburr}, {stage: 2, species: Gurdurr, minLevel: 20}, {stage: 3, species: Conkeldurr, minLevel: 40}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 191.8 lbs. / 87kg
+  weightClass: 4
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 12}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain, Urban]}, wielder]
+  skills: {Athletics: 5d6+2, Acrobatics: 1d6, Combat: 5d6+1, Stealth: 1d6, Perception: 4d6+1, Focus: 4d6+3}
+  levelUpMoves: {4: [focus-energy], 8: [bide], 12: [low-kick], 16: [rock-throw], 20: [wake-up-slap], 24: [chip-away], 29: [bulk-up], 33: [rock-slide], 37: [dynamic-punch], 41: [scary-face], 45: [hammer-arm], 49: [stone-edge], 53: [focus-punch], 57: [superpower]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, earthquake, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, drain-punch, fire-punch, helping-hand, ice-punch, knock-off, low-kick, sleep-talk, snore, superpower, thunder-punch, work-up]
+  sourcePage: "202"
+
+- id: tyrogue
+  name: Tyrogue
+  types: [Fighting]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 4, Special Defense: 4, Speed: 4}
+  abilities: {basic: [guts, steadfast], advanced: [vital-spirit, discipline], high: [celebrate]}
+  evolution: [{stage: 1, species: Tyrogue}, {stage: 2, species: Hitmonchan, minLevel: 20, condition: Superior Defense}, {stage: 2, species: Hitmonlee, minLevel: 20, condition: Superior Attack}, {stage: 2, species: Hitmontop, minLevel: 20, condition: Equal Attack and Defense}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 46.3 lbs. / 21kg
+  weightClass: 2
+  genderRatio: 100
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+1, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [fake-out, helping-hand, tackle, foresight]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, brick-break, double-team, facade, rest, attract, thief, low-sweep, round, retaliate, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [bullet-punch, counter, endure, feint, helping-hand, high-jump-kick, mach-punch, mind-reader, pursuit, rapid-spin, vacuum-wave]
+  tutorMoves: [body-slam, covet, double-edge, helping-hand, low-kick, magic-coat, mega-kick, mud-slap, role-play, seismic-toss, sleep-talk, snore, swift, uproar, vacuum-wave, work-up]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "512"
+
+- id: hitmonlee
+  name: Hitmonlee
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 12, Defense: 5, Special Attack: 4, Special Defense: 11, Speed: 9}
+  abilities: {basic: [reckless, limber], advanced: [unburden, discipline], high: [lightning-kicks]}
+  evolution: [{stage: 1, species: Tyrogue}, {stage: 2, species: Hitmonlee, minLevel: 20, condition: Superior Attack}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 109.8 lbs. / 49.8kg
+  weightClass: 3
+  genderRatio: 100
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 3, long-jump: 4, power: 6}
+  specialCapabilities: [{capability: reach, value: 2}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6+4, Combat: 5d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {5: [meditate], 9: [rolling-kick], 13: [jump-kick], 17: [brick-break], 21: [focus-energy], 25: [feint], 29: [high-jump-kick], 33: [mind-reader], 37: [foresight], 41: [wide-guard], 45: [blaze-kick], 49: [endure], 53: [mega-kick], 57: [close-combat], 61: [reversal]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, brick-break, double-team, rock-tomb, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, retaliate, stone-edge, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [bounce, body-slam, close-combat, counter, covet, double-kick, double-edge, dynamic-punch, focus-punch, helping-hand, knock-off, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, revenge, reversal, role-play, seismic-toss, sleep-talk, snore, sucker-punch, superpower, swift, vacuum-wave, work-up]
+  heartScaleMoves: [close-combat, double-kick, mega-kick, revenge, reversal]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "513"
+
+- id: hitmonchan
+  name: Hitmonchan
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 11, Defense: 8, Special Attack: 4, Special Defense: 11, Speed: 8}
+  abilities: {basic: [iron-fist, keen-eye], advanced: [inner-focus, discipline], high: [bodyguard]}
+  evolution: [{stage: 1, species: Tyrogue}, {stage: 2, species: Hitmonchan, minLevel: 20, condition: Superior Defense}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 110.7 lbs. / 50.2kg
+  weightClass: 4
+  genderRatio: 100
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 7}
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6+3, Combat: 5d6, Stealth: 3d6, Perception: 3d6, Focus: 5d6+2}
+  levelUpMoves: {6: [agility], 11: [pursuit], 16: [bullet-punch, mach-punch], 21: [feint], 26: [vacuum-wave], 31: [quick-guard], 36: [fire-punch, ice-punch, thunder-punch], 41: [sky-uppercut], 46: [mega-punch], 51: [detect], 61: [counter], 66: [close-combat]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, brick-break, double-team, rock-tomb, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, retaliate, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, close-combat, comet-punch, counter, covet, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, helping-hand, ice-punch, low-kick, magic-coat, mega-kick, metronome, mud-slap, revenge, role-play, seismic-toss, sleep-talk, snore, swift, thunder-punch, vacuum-wave, work-up]
+  heartScaleMoves: [close-combat, comet-punch, counter, focus-punch, revenge]
+  sourcePage: "514"
+
+- id: hitmontop
+  name: Hitmontop
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 10, Defense: 10, Special Attack: 4, Special Defense: 11, Speed: 7}
+  abilities: {basic: [intimidate, technician], advanced: [steadfast, discipline], high: [whirlwind-kicks]}
+  evolution: [{stage: 1, species: Tyrogue}, {stage: 2, species: Hitmontop, minLevel: 20, condition: Equal Attack and Defense}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 105.8 lbs. / 48kg
+  weightClass: 3
+  genderRatio: 100
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 6}
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6+1, Combat: 5d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {6: [focus-energy], 10: [pursuit], 15: [quick-attack], 19: [triple-kick], 24: [rapid-spin], 28: [counter], 33: [feint], 37: [agility], 42: [gyro-ball], 46: [quick-guard, wide-guard], 51: [detect], 55: [close-combat], 60: [endeavor]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, sandstorm, aerial-ace, facade, rest, attract, thief, low-sweep, round, retaliate, stone-edge, gyro-ball, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [body-slam, close-combat, covet, double-edge, drill-run, endeavor, helping-hand, low-kick, magic-coat, mega-kick, mud-slap, revenge, role-play, rolling-kick, seismic-toss, sleep-talk, snore, sucker-punch, swift, twister, vacuum-wave, work-up]
+  heartScaleMoves: [close-combat, endeavor, revenge, rolling-kick]
+  sourcePage: "515"
+
+- id: mankey
+  name: Mankey
+  types: [Fighting]
+  baseStats: {HP: 4, Attack: 8, Defense: 4, Special Attack: 4, Special Defense: 5, Speed: 7}
+  abilities: {basic: [vital-spirit, defiant], advanced: [anger-point, prime-fury], high: [enduring-rage]}
+  evolution: [{stage: 1, species: Mankey}, {stage: 2, species: Primeape, minLevel: 25}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain, Rainforest]
+  capabilities: {overland: 6, swim: 2, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+2, Combat: 2d6+2, Stealth: 3d6, Perception: 2d6, Focus: 1d6}
+  levelUpMoves: {1: [focus-energy, leer, low-kick, scratch], 9: [fury-swipes], 13: [karate-chop], 17: [seismic-toss], 21: [screech], 25: [assurance], 33: [swagger], 37: [cross-chop], 41: [thrash], 45: [punishment], 49: [close-combat], 53: [final-gambit]}
+  tmMoves: [strength, hone-claws, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, earthquake, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, thief, low-sweep, round, overheat, focus-blast, fling, acrobatics, payback, retaliate, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [beat-up, close-combat, counter, encore, focus-punch, foresight, meditate, revenge, reversal, rock-slide, sleep-talk, smelling-salts]
+  tutorMoves: [body-slam, covet, defense-curl, double-edge, dual-chop, dynamic-punch, endeavor, fire-punch, gunk-shot, helping-hand, ice-punch, iron-tail, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, night-slash, outrage, psych-up, role-play, seed-bomb, sleep-talk, snore, spite, swift, thunder-punch, uproar, vacuum-wave, work-up]
+  sourcePage: "516"
+
+- id: primeape
+  name: Primeape
+  types: [Fighting]
+  baseStats: {HP: 7, Attack: 11, Defense: 6, Special Attack: 6, Special Defense: 7, Speed: 10}
+  abilities: {basic: [vital-spirit, defiant], advanced: [anger-point, prime-fury], high: [enduring-rage]}
+  evolution: [{stage: 1, species: Mankey}, {stage: 2, species: Primeape, minLevel: 25}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 70.5 lbs. / 32kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain, Rainforest]
+  capabilities: {overland: 7, swim: 3, high-jump: 3, long-jump: 4, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Mountain]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6+2, Combat: 4d6+1, Stealth: 2d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {9: [fury-swipes], 13: [karate-chop], 17: [seismic-toss], 21: [screech], 25: [assurance], 28: [rage], 35: [swagger], 41: [cross-chop], 47: [thrash], 53: [punishment], 59: [close-combat], 63: [final-gambit]}
+  tmMoves: [strength, hone-claws, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, earthquake, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, thief, low-sweep, round, overheat, focus-blast, fling, acrobatics, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, covet, defense-curl, double-edge, dual-chop, dynamic-punch, endeavor, fling, final-gambit, fire-punch, focus-punch, gunk-shot, helping-hand, ice-punch, iron-tail, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, outrage, psych-up, role-play, seed-bomb, sleep-talk, snore, spite, swift, thunder-punch, uproar, vacuum-wave, work-up]
+  heartScaleMoves: [fling, final-gambit]
+  sourcePage: "517"
+
+- id: mienfoo
+  name: Mienfoo
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 9, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 7}
+  abilities: {basic: [inner-focus, regenerator], advanced: [combo-striker, sprint], high: [reckless]}
+  evolution: [{stage: 1, species: Mienfoo}, {stage: 2, species: Mienshao, minLevel: 35}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 44.1 lbs. / 20kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field, Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [pound], 5: [meditate], 9: [detect], 13: [fake-out], 17: [double-slap], 21: [swift], 25: [calm-mind], 29: [force-palm], 33: [drain-punch], 37: [jump-kick], 41: [u-turn], 45: [quick-guard], 49: [bounce], 53: [high-jump-kick], 57: [reversal], 61: [aura-sphere]}
+  tmMoves: [strength, calm-mind, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, brick-break, double-team, reflect, rock-tomb, aerial-ace, facade, rest, attract, low-sweep, round, focus-blast, fling, acrobatics, payback, retaliate, stone-edge, swords-dance, psych-up, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [ally-switch, baton-pass, endure, feint, knock-off, low-kick, me-first, smelling-salts, vital-throw]
+  tutorMoves: [bounce, drain-punch, dual-chop, helping-hand, knock-off, low-kick, role-play, sleep-talk, snore, work-up]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick. The Type of Aura Sphere is printed “Psychic”.
+  sourcePage: "518"
+
+- id: mienshao
+  name: Mienshao
+  types: [Fighting]
+  baseStats: {HP: 7, Attack: 13, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 11}
+  abilities: {basic: [inner-focus, regenerator], advanced: [combo-striker, sprint], high: [reckless]}
+  evolution: [{stage: 1, species: Mienfoo}, {stage: 2, species: Mienshao, minLevel: 35}]
+  height: 4’ 8” / 1.4m
+  size: Medium
+  weight: 78.3 lbs. / 35.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field, Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 3, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave, Mountain]}, {capability: reach, value: 2}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+1, Combat: 4d6+2, Stealth: 4d6+1, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {5: [meditate], 9: [detect], 13: [fake-out], 17: [double-slap], 21: [swift], 25: [calm-mind], 29: [force-palm], 33: [drain-punch], 37: [jump-kick], 41: [u-turn], 45: [wide-guard], 49: [bounce], 56: [high-jump-kick], 63: [reversal], 70: [aura-sphere]}
+  tmMoves: [strength, calm-mind, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, reflect, rock-tomb, aerial-ace, facade, rest, attract, low-sweep, round, focus-blast, fling, acrobatics, payback, retaliate, giga-impact, stone-edge, swords-dance, psych-up, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [aura-sphere, bounce, drain-punch, dual-chop, helping-hand, knock-off, low-kick, reversal, role-play, sleep-talk, snore, work-up]
+  heartScaleMoves: [aura-sphere, reversal]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick. The Type of Aura Sphere is printed “Psychic”.
+  sourcePage: "519"
+
+- id: makuhita
+  name: Makuhita
+  types: [Fighting]
+  baseStats: {HP: 7, Attack: 6, Defense: 3, Special Attack: 2, Special Defense: 3, Speed: 3}
+  abilities: {basic: [sumo-stance], advanced: [guts, sheer-force, thick-fat], high: [absorb-force]}
+  evolution: [{stage: 1, species: Makuhita}, {stage: 2, species: Hariyama, minLevel: 20}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 190.5 lbs. / 86.4kg
+  weightClass: 4
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 1d6, Combat: 3d6, Stealth: 1d6, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [focus-energy, tackle], 4: [sand-attack], 7: [arm-thrust], 10: [fake-out], 13: [force-palm], 16: [whirlwind], 19: [knock-off], 22: [vital-throw], 25: [belly-drum], 28: [smelling-salts], 31: [seismic-toss], 34: [wake-up-slap], 37: [endure], 40: [close-combat], 43: [reversal], 46: [heavy-slam]}
+  tmMoves: [surf, strength, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, smack-down, earthquake, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, retaliate, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [bullet-punch, chip-away, counter, cross-chop, detect, dynamic-punch, feint-attack, feint, focus-punch, foresight, helping-hand, revenge, wake-up-slap, wide-guard]
+  tutorMoves: [body-slam, double-edge, fire-punch, helping-hand, ice-punch, knock-off, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, rock-climb, role-play, sleep-talk, snore, superpower, thunder-punch, vacuum-wave, work-up]
+  dataNote: The Type of Heavy Slam is printed “Eteel”.
+  sourcePage: "520"
+
+- id: hariyama
+  name: Hariyama
+  types: [Fighting]
+  baseStats: {HP: 14, Attack: 12, Defense: 6, Special Attack: 4, Special Defense: 6, Speed: 5}
+  abilities: {basic: [sumo-stance], advanced: [guts, sheer-force, thick-fat], high: [absorb-force]}
+  evolution: [{stage: 1, species: Makuhita}, {stage: 2, species: Hariyama, minLevel: 20}]
+  height: 7’ 7” / 2.3m
+  size: Medium
+  weight: 559.5 lbs. / 253.8kg
+  weightClass: 6
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 14}
+  skills: {Athletics: 5d6+2, Acrobatics: 1d6, Combat: 5d6, Stealth: 1d6, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {4: [sand-attack], 7: [arm-thrust], 10: [fake-out], 13: [force-palm], 16: [whirlwind], 19: [knock-off], 22: [vital-throw], 26: [belly-drum], 30: [smelling-salts], 38: [wake-up-slap], 42: [endure], 46: [close-combat], 50: [reversal], 54: [heavy-slam]}
+  tmMoves: [surf, strength, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, earthquake, smack-down, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, brine, counter, double-edge, dynamic-punch, fire-punch, focus-punch, helping-hand, ice-punch, iron-head, knock-off, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, rock-climb, role-play, sleep-talk, snore, superpower, thunder-punch, vacuum-wave, work-up]
+  heartScaleMoves: [brine]
+  sourcePage: "521"
+
+- id: meditite
+  name: Meditite
+  types: [Fighting, Psychic]
+  baseStats: {HP: 3, Attack: 4, Defense: 6, Special Attack: 4, Special Defense: 6, Speed: 6}
+  abilities: {basic: [pure-power], advanced: [inner-focus, scrappy, telepathy], high: [aura-storm]}
+  evolution: [{stage: 1, species: Meditite}, {stage: 2, species: Medicham, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 24.7 lbs. / 11.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+1, Combat: 3d6, Stealth: 2d6, Perception: 2d6+2, Focus: 4d6+3}
+  levelUpMoves: {1: [bide], 4: [meditate], 7: [confusion], 9: [detect], 12: [endure], 15: [feint], 17: [force-palm], 20: [hidden-power], 23: [calm-mind], 25: [mind-reader], 28: [high-jump-kick], 31: [psych-up], 33: [acupressure], 36: [power-trick], 39: [reversal], 41: [recover], 44: [counter]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, bulk-up, hidden-power, sunny-day, light-screen, protect, rain-dance, frustration, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, retaliate, flash, psych-up, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [baton-pass, bullet-punch, drain-punch, dynamic-punch, fake-out, fire-punch, foresight, guard-swap, ice-punch, power-swap, psycho-cut, quick-guard, secret-power, thunder-punch]
+  tutorMoves: [body-slam, counter, double-edge, drain-punch, fire-punch, focus-punch, gravity, helping-hand, ice-punch, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, pain-split, recycle, role-play, seismic-toss, signal-beam, sleep-talk, snore, swift, telekinesis, thunder-punch, trick, vacuum-wave, work-up, zen-headbutt]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "522"
+
+- id: medicham
+  name: Medicham
+  types: [Fighting, Psychic]
+  baseStats: {HP: 6, Attack: 6, Defense: 8, Special Attack: 6, Special Defense: 8, Speed: 8}
+  abilities: {basic: [pure-power], advanced: [spinning-dance, scrappy, telepathy], high: [aura-storm]}
+  evolution: [{stage: 1, species: Meditite}, {stage: 2, species: Medicham, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 69.4 lbs. / 31.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [aura-reader, underdog]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6+1, Combat: 5d6, Stealth: 3d6, Perception: 3d6+3, Focus: 6d6+4}
+  levelUpMoves: {4: [meditate], 7: [confusion], 9: [detect], 12: [endure], 15: [feint], 17: [force-palm], 20: [hidden-power], 23: [calm-mind], 25: [mind-reader], 28: [high-jump-kick], 31: [psych-up], 33: [acupressure], 36: [power-trick], 42: [reversal], 47: [recover], 53: [counter]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, energy-ball, fling, retaliate, giga-impact, flash, psych-up, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, gravity, helping-hand, ice-punch, low-kick, magic-coat, mega-kick, mega-punch, metronome, mud-slap, pain-split, recycle, role-play, secret-power, seismic-toss, signal-beam, sleep-talk, snore, swift, telekinesis, thunder-punch, trick, vacuum-wave, work-up, zen-headbutt]
+  heartScaleMoves: [fire-punch, ice-punch, thunder-punch, zen-headbutt]
+  forms: [{name: Mega Evolution, ability: pure-power, statChanges: {Attack: 4, Defense: 1, Special Attack: 2, Special Defense: 1, Speed: 2}}]
+  dataNote: “Telapathy” is printed for Telepathy. “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "523"
+
+- id: riolu
+  name: Riolu
+  types: [Fighting]
+  baseStats: {HP: 4, Attack: 7, Defense: 4, Special Attack: 4, Special Defense: 4, Speed: 6}
+  abilities: {basic: [steadfast, inner-focus], advanced: [celebrate, sprint], high: [prankster]}
+  evolution: [{stage: 1, species: Riolu}, {stage: 2, species: Lucario, condition: Loyalty 3}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 44.5 lbs. / 20.2kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field, Humanshape]
+  hatchDays: 13
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+1, Combat: 3d6, Stealth: 3d6+2, Perception: 2d6+2, Focus: 3d6+1}
+  levelUpMoves: {1: [endure, foresight, quick-attack], 6: [counter], 11: [feint], 15: [force-palm], 19: [copycat], 24: [screech], 29: [reversal], 47: [nasty-plot], 55: [final-gambit]}
+  tmMoves: [strength, roar, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, shadow-claw, payback, retaliate, swords-dance, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [agility, bite, blaze-kick, bullet-punch, circle-throw, cross-chop, crunch, detect, high-jump-kick, iron-defense, low-kick, mind-reader, sky-uppercut, vacuum-wave, follow-me]
+  tutorMoves: [drain-punch, dual-chop, focus-punch, fury-cutter, helping-hand, ice-punch, iron-defense, iron-tail, low-kick, magic-coat, magnet-rise, mud-slap, role-play, sleep-talk, snore, swift, thunder-punch, vacuum-wave, work-up, zen-headbutt]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "524"
+
+- id: lucario
+  name: Lucario
+  types: [Fighting, Steel]
+  baseStats: {HP: 7, Attack: 11, Defense: 7, Special Attack: 12, Special Defense: 7, Speed: 9}
+  abilities: {basic: [steadfast, inner-focus], advanced: [justified, parry], high: [aura-storm]}
+  evolution: [{stage: 1, species: Riolu}, {stage: 2, species: Lucario, condition: Loyalty 3}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 119 lbs. / 54kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field, Humanshape]
+  hatchDays: 13
+  diet: [Omnivore]
+  habitat: [Cave, Forest, Mountain]
+  capabilities: {overland: 8, swim: 2, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [aura-reader]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+1, Combat: 5d6, Stealth: 2d6+2, Perception: 3d6+3, Focus: 5d6+1}
+  levelUpMoves: {6: [counter], 11: [feint], 15: [force-palm], 19: [me-first], 24: [metal-sound], 29: [bone-rush], 33: [quick-guard], 37: [swords-dance], 42: [heal-pulse], 47: [calm-mind], 51: [aura-sphere], 55: [close-combat], 60: [dragon-pulse], 65: [extreme-speed]}
+  tmMoves: [strength, hone-claws, calm-mind, roar, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, psychic, shadow-ball, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, shadow-claw, payback, retaliate, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, flash-cannon, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [aura-sphere, close-combat, dark-pulse, detect, dragon-pulse, drain-punch, dual-chop, extreme-speed, focus-punch, fury-cutter, helping-hand, ice-punch, iron-defense, iron-tail, low-kick, magic-coat, magnet-rise, metal-claw, mud-slap, role-play, sleep-talk, snore, swift, thunder-punch, vacuum-wave, work-up, zen-headbutt]
+  heartScaleMoves: [aura-sphere, close-combat, dark-pulse, detect, dragon-pulse, extreme-speed, metal-claw]
+  forms: [{name: Mega Evolution, ability: adaptability, statChanges: {Attack: 4, Defense: 2, Special Attack: 2, Speed: 2}}]
+  sourcePage: "525"
+
+- id: pancham
+  name: Pancham
+  types: [Fighting]
+  baseStats: {HP: 7, Attack: 8, Defense: 6, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [iron-fist, mold-breaker], advanced: [deep-sleep, oblivious], high: [scrappy]}
+  evolution: [{stage: 1, species: Pancham}, {stage: 2, species: Pangoro, minLevel: 30, condition: exposed to Dark Type}]
+  height: 2’ 00” / 0.6m
+  size: Small
+  weight: 17.6 lbs. / 8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Humanshape]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 3d6+1, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle, leer], 7: [arm-thrust], 10: [work-up], 12: [karate-chop], 15: [comet-punch], 20: [slash], 25: [circle-throw], 27: [vital-throw], 33: [body-slam], 39: [crunch], 42: [entrainment], 45: [parting-shot], 48: [sky-uppercut]}
+  tmMoves: [cut, surf, strength, roar, toxic, bulk-up, hidden-power, sunny-day, protect, rain-dance, frustration, return, dig, brick-break, double-team, sludge-bomb, rock-tomb, aerial-ace, torment, facade, rest, attract, low-sweep, round, echoed-voice, false-swipe, fling, shadow-claw, payback, retaliate, stone-edge, swords-dance, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, rock-smash, dark-pulse, power-up-punch, confide]
+  eggMoves: [foul-play, me-first, quash, quick-guard, storm-throw]
+  tutorMoves: [block, covet, drain-punch, dual-chop, endeavor, fire-punch, focus-punch, foul-play, gunk-shot, helping-hand, hyper-voice, ice-punch, iron-head, knock-off, low-kick, outrage, snatch, snore, spite, superpower, thunder-punch, uproar, zen-headbutt]
+  dataNote: The Egg Group Humanshape is printed “Human-Like”.
+  sourcePage: "526"
+
+- id: pangoro
+  name: Pangoro
+  types: [Fighting, Dark]
+  baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 7, Special Defense: 7, Speed: 6}
+  abilities: {basic: [iron-fist, mold-breaker], advanced: [deep-sleep, oblivious], high: [scrappy]}
+  evolution: [{stage: 1, species: Pancham}, {stage: 2, species: Pangoro, minLevel: 30, condition: exposed to Dark Type}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 299.8 lbs. / 136kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Field, Humanshape]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 9}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}]
+  skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [tackle, leer], 7: [arm-thrust], 10: [work-up], 12: [karate-chop], 15: [comet-punch], 20: [slash], 25: [circle-throw], 27: [vital-throw], 35: [body-slam], 42: [crunch], 45: [entrainment], 48: [parting-shot], 52: [sky-uppercut], 57: [hammer-arm], 65: [taunt], 70: [low-sweep]}
+  tmMoves: [cut, surf, strength, hone-claws, dragon-claw, roar, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, sludge-bomb, rock-tomb, aerial-ace, torment, facade, rest, attract, low-sweep, round, echoed-voice, false-swipe, fling, shadow-claw, payback, retaliate, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, x-scissor, infestation, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  tutorMoves: [block, covet, drain-punch, dual-chop, endeavor, fire-punch, focus-punch, foul-play, gunk-shot, helping-hand, hyper-voice, ice-punch, iron-head, knock-off, low-kick, outrage, snatch, snore, spite, superpower, thunder-punch, uproar, zen-headbutt]
+  dataNote: The Egg Group Humanshape is printed “Human-Like”.
+  sourcePage: "527"
+
+- id: throh
+  name: Throh
+  types: [Fighting]
+  baseStats: {HP: 12, Attack: 10, Defense: 9, Special Attack: 3, Special Defense: 9, Speed: 5}
+  abilities: {basic: [guts, inner-focus], advanced: [mold-breaker, discipline], high: [reckless]}
+  evolution: [{stage: 1, species: Throh}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 122.4 lbs. / 55.5kg
+  weightClass: 4
+  genderRatio: 100
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 7}
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 5d6, Stealth: 2d6, Perception: 3d6+2, Focus: 5d6+3}
+  levelUpMoves: {1: [bind, leer], 5: [bide], 9: [focus-energy], 13: [seismic-toss], 17: [vital-throw], 21: [revenge], 25: [storm-throw], 29: [body-slam], 33: [bulk-up], 37: [circle-throw], 41: [endure], 45: [wide-guard], 49: [superpower], 53: [reversal]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [bind, block, fire-punch, helping-hand, ice-punch, knock-off, low-kick, pain-split, sleep-talk, snore, superpower, thunder-punch, work-up]
+  sourcePage: "626"
+
+- id: sawk
+  name: Sawk
+  types: [Fighting]
+  baseStats: {HP: 8, Attack: 13, Defense: 8, Special Attack: 3, Special Defense: 8, Speed: 9}
+  abilities: {basic: [sturdy, inner-focus], advanced: [mold-breaker, discipline], high: [bodyguard]}
+  evolution: [{stage: 1, species: Sawk}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 112.4 lbs. / 51kg
+  weightClass: 4
+  genderRatio: 100
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain, Urban]
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 2, power: 6}
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6+1, Combat: 5d6, Stealth: 3d6, Perception: 3d6+2, Focus: 5d6+3}
+  levelUpMoves: {1: [leer, rock-smash], 5: [bide], 9: [focus-energy], 13: [double-kick], 17: [low-sweep], 21: [counter], 25: [karate-chop], 29: [brick-break], 33: [bulk-up], 37: [retaliate], 41: [endure], 45: [quick-guard], 49: [close-combat], 53: [reversal]}
+  tmMoves: [strength, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, fling, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, dual-chop, fire-punch, helping-hand, ice-punch, knock-off, low-kick, pain-split, sleep-talk, snore, superpower, thunder-punch, work-up]
+  sourcePage: "627"
+
+- id: hawlucha
+  name: Hawlucha
+  types: [Fighting, Flying]
+  baseStats: {HP: 8, Attack: 9, Defense: 8, Special Attack: 7, Special Defense: 6, Speed: 12}
+  abilities: {basic: [limber, unburden], advanced: [hustle, keen-eye], high: [mold-breaker]}
+  evolution: [{stage: 1, species: Hawlucha}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 47.4 lbs. / 21.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Carnivore]
+  habitat: [Grassland, Forest]
+  capabilities: {overland: 3, swim: 2, sky: 8, high-jump: 2, long-jump: 3, power: 4}
+  specialCapabilities: [guster]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 5d6+3, Stealth: 2d6, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {1: [tackle, hone-claws, detect], 4: [karate-chop], 8: [wing-attack], 12: [roost], 16: [aerial-ace], 20: [encore], 24: [fling], 28: [flying-press], 32: [bounce], 36: [endeavor], 40: [feather-dance], 44: [high-jump-kick], 48: [sky-attack], 55: [sky-drop], 60: [swords-dance]}
+  tmMoves: [cut, fly, strength, hone-claws, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, roost, frustration, return, dig, brick-break, double-team, rock-tomb, aerial-ace, torment, facade, rest, attract, low-sweep, round, steel-wing, focus-blast, false-swipe, fling, sky-drop, acrobatics, payback, retaliate, giga-impact, stone-edge, swords-dance, rock-slide, x-scissor, poison-jab, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [agility, ally-switch, baton-pass, entrainment, me-first, mud-sport, quick-guard]
+  tutorMoves: [bounce, drain-punch, dual-chop, endeavor, fire-punch, focus-punch, helping-hand, iron-head, last-resort, low-kick, sky-attack, snore, superpower, tailwind, thunder-punch, zen-headbutt]
+  dataNote: The Egg Group Humanshape is printed “Human-Like”.
+  sourcePage: "628"

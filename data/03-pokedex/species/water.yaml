@@ -1,0 +1,2393 @@
+# Species of the families whose first Stage has the first Type Water, in the order of the book.
+
+- id: squirtle
+  name: Squirtle
+  types: [Water]
+  baseStats: {HP: 4, Attack: 5, Defense: 7, Special Attack: 5, Special Defense: 6, Speed: 4}
+  abilities: {basic: [rain-dish, torrent], advanced: [shell-armor, shell-shield], high: [overcoat]}
+  evolution: [{stage: 1, species: Squirtle}, {stage: 2, species: Wartortle, minLevel: 15}, {stage: 3, species: Blastoise, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 19.8 lbs. / 9kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater, Ocean]
+  capabilities: {overland: 6, swim: 6, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 2d6+3}
+  levelUpMoves: {1: [tackle], 4: [tail-whip], 7: [bubble], 10: [withdraw], 13: [water-gun], 16: [bite], 19: [rapid-spin], 22: [protect], 25: [water-pulse], 28: [aqua-tail], 31: [skull-bash], 34: [iron-defense], 37: [rain-dance], 40: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, round, scald, fling, gyro-ball, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [aqua-jet, aqua-ring, aura-sphere, brine, dragon-pulse, fake-out, flail, foresight, haze, mirror-coat, mist, mud-sport, muddy-water, refresh, water-spout, yawn]
+  tutorMoves: [aqua-tail, body-slam, counter, defense-curl, dive, double-edge, dynamic-punch, focus-punch, ice-punch, icy-wind, iron-defense, iron-tail, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, sleep-talk, snore, water-pledge, zen-headbutt]
+  dataNote: “Overtcoat” is printed for Overcoat.
+  sourcePage: "48"
+
+- id: wartortle
+  name: Wartortle
+  types: [Water]
+  baseStats: {HP: 6, Attack: 6, Defense: 8, Special Attack: 7, Special Defense: 8, Speed: 6}
+  abilities: {basic: [rain-dish, torrent], advanced: [shell-armor, shell-shield], high: [overcoat]}
+  evolution: [{stage: 1, species: Squirtle}, {stage: 2, species: Wartortle, minLevel: 15}, {stage: 3, species: Blastoise, minLevel: 30}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 49.6 lbs. / 22.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  diet: [Omnivore]
+  habitat: [Beach, Freshwater, Ocean]
+  capabilities: {overland: 6, swim: 6, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+2, Combat: 3d6+1, Stealth: 3d6+2, Perception: 3d6, Focus: 3d6+3}
+  levelUpMoves: {4: [tail-whip], 7: [bubble], 10: [withdraw], 13: [water-gun], 16: [bite], 20: [rapid-spin], 24: [protect], 28: [water-pulse], 32: [aqua-tail], 36: [skull-bash], 40: [iron-defense], 44: [rain-dance], 48: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, round, scald, fling, gyro-ball, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [aqua-tail, body-slam, brine, counter, defense-curl, double-edge, dive, dynamic-punch, focus-punch, ice-punch, icy-wind, iron-defense, iron-tail, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, sleep-talk, snore, water-pledge, zen-headbutt]
+  dataNote: “Overtcoat” is printed for Overcoat.
+  sourcePage: "49"
+
+- id: blastoise
+  name: Blastoise
+  types: [Water]
+  baseStats: {HP: 8, Attack: 8, Defense: 10, Special Attack: 9, Special Defense: 11, Speed: 8}
+  abilities: {basic: [rain-dish, torrent], advanced: [shell-armor, shell-cannon], high: [overcoat]}
+  evolution: [{stage: 1, species: Squirtle}, {stage: 2, species: Wartortle, minLevel: 15}, {stage: 3, species: Blastoise, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 188.5 lbs. / 85.5kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  diet: [Omnivore]
+  habitat: [Beach, Freshwater, Ocean]
+  capabilities: {overland: 6, swim: 9, high-jump: 1, long-jump: 1, power: 9}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Grassland]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 1d6+2, Combat: 4d6+2, Stealth: 1d6+2, Perception: 3d6+3, Focus: 4d6+3}
+  levelUpMoves: {4: [tail-whip], 7: [bubble], 10: [withdraw], 13: [water-gun], 16: [bite], 20: [rapid-spin], 24: [protect], 28: [water-pulse], 32: [aqua-tail], 39: [skull-bash], 46: [iron-defense], 53: [rain-dance], 60: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, earthquake, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, round, focus-blast, scald, fling, giga-impact, gyro-ball, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [aqua-tail, avalanche, body-slam, brine, counter, defense-curl, dive, double-edge, dynamic-punch, flash-cannon, focus-punch, hydro-cannon, ice-punch, icy-wind, iron-defense, iron-tail, mega-kick, mega-punch, mud-slap, outrage, rollout, seismic-toss, signal-beam, sleep-talk, snore, water-pledge, zen-headbutt]
+  heartScaleMoves: [flash-cannon]
+  forms: [{name: Mega Evolution, ability: mega-launcher, statChanges: {Attack: 2, Defense: 2, Special Attack: 5, Special Defense: 1}}]
+  dataNote: “Overtcoat” is printed for Overcoat.
+  sourcePage: "50"
+
+- id: totodile
+  name: Totodile
+  types: [Water]
+  baseStats: {HP: 5, Attack: 7, Defense: 6, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [hyper-cutter, torrent], advanced: [frisk, sheer-force], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Totodile}, {stage: 2, species: Croconaw, minLevel: 15}, {stage: 3, species: Feraligatr, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 20.9 lbs. / 9.5kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Beach, Freshwater, Marsh]
+  capabilities: {overland: 6, swim: 6, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, scratch], 6: [water-gun], 8: [rage], 13: [bite], 15: [scary-face], 20: [ice-fang], 22: [flail], 27: [crunch], 29: [chip-away], 34: [slash], 36: [screech], 41: [thrash], 43: [aqua-tail], 48: [superpower], 50: [hydro-pump]}
+  tmMoves: [cut, surf, waterfall, dive, hone-claws, dragon-claw, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, scald, fling, shadow-claw, swords-dance, rock-slide, swagger, sleep-talk, substitute, power-up-punch, confide]
+  eggMoves: [ancient-power, crunch, dragon-claw, dragon-dance, flatter, hydro-pump, ice-punch, metal-claw, mud-sport, rock-slide, thrash, water-sport]
+  tutorMoves: [ancient-power, aqua-tail, block, body-slam, counter, dive, double-edge, dynamic-punch, focus-punch, ice-punch, icy-wind, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, seismic-toss, sleep-talk, snore, spite, superpower, uproar, water-pledge]
+  dataNote: The Type of Crunch is printed “Normal”. The Type of Chip Away is printed “Dark”.
+  sourcePage: "51"
+
+- id: croconaw
+  name: Croconaw
+  types: [Water]
+  baseStats: {HP: 7, Attack: 8, Defense: 8, Special Attack: 6, Special Defense: 6, Speed: 6}
+  abilities: {basic: [hyper-cutter, torrent], advanced: [frisk, sheer-force], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Totodile}, {stage: 2, species: Croconaw, minLevel: 15}, {stage: 3, species: Feraligatr, minLevel: 30}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 55.1 lbs. / 25kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  diet: [Carnivore]
+  habitat: [Beach, Freshwater, Marsh]
+  capabilities: {overland: 7, swim: 7, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+2, Combat: 3d6, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {6: [water-gun], 8: [rage], 13: [bite], 15: [scary-face], 21: [ice-fang], 24: [flail], 30: [crunch], 33: [chip-away], 39: [slash], 42: [screech], 48: [thrash], 51: [aqua-tail], 57: [superpower], 60: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, dive, hone-claws, dragon-claw, roar, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, scald, fling, shadow-claw, swords-dance, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, block, body-slam, counter, dive, double-edge, dynamic-punch, focus-punch, fury-cutter, ice-punch, icy-wind, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, seismic-toss, sleep-talk, snore, spite, superpower, uproar, water-pledge, water-pulse]
+  sourcePage: "52"
+
+- id: feraligatr
+  name: Feraligatr
+  types: [Water]
+  baseStats: {HP: 9, Attack: 11, Defense: 10, Special Attack: 8, Special Defense: 8, Speed: 8}
+  abilities: {basic: [hyper-cutter, torrent], advanced: [frisk, sheer-force], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Totodile}, {stage: 2, species: Croconaw, minLevel: 15}, {stage: 3, species: Feraligatr, minLevel: 30}]
+  height: 7’ 7” / 2.3m
+  size: Large
+  weight: 195.8 lbs. / 88.8kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  diet: [Carnivore]
+  habitat: [Beach, Freshwater, Marsh]
+  capabilities: {overland: 7, swim: 8, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6+3, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 4d6+3, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {6: [water-gun], 8: [rage], 13: [bite], 15: [scary-face], 21: [ice-fang], 24: [flail], 30: [agility], 32: [crunch], 37: [chip-away], 45: [slash], 50: [screech], 58: [thrash], 63: [aqua-tail], 71: [superpower], 76: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, dive, hone-claws, dragon-claw, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, focus-blast, scald, fling, shadow-claw, giga-impact, swords-dance, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, avalanche, block, body-slam, counter, dive, double-edge, dragon-pulse, dynamic-punch, focus-punch, fury-cutter, hydro-cannon, ice-punch, icy-wind, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, outrage, rage, seismic-toss, sleep-talk, snore, spite, superpower, uproar, water-pledge, water-pulse]
+  sourcePage: "53"
+
+- id: mudkip
+  name: Mudkip
+  types: [Water]
+  baseStats: {HP: 5, Attack: 7, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [mud-dweller, torrent], advanced: [damp, own-tempo], high: [regenerator]}
+  evolution: [{stage: 1, species: Mudkip}, {stage: 2, species: Marshtomp, minLevel: 15}, {stage: 3, species: Swampert, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 16.8 lbs. / 7.6kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Marsh]
+  capabilities: {overland: 5, swim: 6, burrow: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [growl, tackle], 4: [water-gun], 9: [mud-slap], 12: [foresight], 17: [bide], 20: [mud-sport], 25: [rock-throw], 28: [protect], 33: [whirlpool], 36: [take-down], 41: [hydro-pump], 44: [endeavor]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, double-team, sludge-wave, rock-tomb, facade, rest, attract, round, echoed-voice, scald, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [ancient-power, avalanche, barrier, bite, counter, curse, double-edge, ice-ball, mirror-coat, mud-bomb, refresh, sludge, stomp, uproar, whirlpool, wide-guard, yawn]
+  tutorMoves: [ancient-power, aqua-tail, body-slam, defense-curl, dive, earth-power, endeavor, icy-wind, iron-tail, mud-slap, low-kick, rollout, sleep-talk, snore, superpower, water-pledge, water-pulse]
+  sourcePage: "54"
+
+- id: marshtomp
+  name: Marshtomp
+  types: [Water, Ground]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 6, Special Defense: 7, Speed: 5}
+  abilities: {basic: [mud-dweller, torrent], advanced: [damp, own-tempo], high: [{options: [regenerator, hydration]}]}
+  evolution: [{stage: 1, species: Mudkip}, {stage: 2, species: Marshtomp, minLevel: 15}, {stage: 3, species: Swampert, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Marsh]
+  capabilities: {overland: 5, swim: 6, burrow: 2, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6+2, Perception: 3d6+2, Focus: 3d6}
+  levelUpMoves: {4: [water-gun], 9: [mud-slap], 12: [foresight], 16: [mud-shot], 18: [bide], 22: [mud-bomb], 28: [rock-slide], 32: [protect], 38: [muddy-water], 42: [take-down], 48: [earthquake], 52: [endeavor]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, sludge-wave, rock-tomb, facade, rest, attract, round, echoed-voice, scald, fling, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, body-slam, counter, defense-curl, dive, double-edge, dynamic-punch, earth-power, endeavor, ice-punch, icy-wind, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, mud-sport, rollout, seismic-toss, sleep-talk, snore, stealth-rock, superpower, water-pledge, water-pulse]
+  sourcePage: "55"
+
+- id: swampert
+  name: Swampert
+  types: [Water, Ground]
+  baseStats: {HP: 10, Attack: 11, Defense: 9, Special Attack: 9, Special Defense: 9, Speed: 6}
+  abilities: {basic: [mud-dweller, torrent], advanced: [damp, own-tempo], high: [regenerator]}
+  evolution: [{stage: 1, species: Mudkip}, {stage: 2, species: Marshtomp, minLevel: 15}, {stage: 3, species: Swampert, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 180.6 lbs. / 81.9kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Marsh]
+  capabilities: {overland: 7, swim: 7, burrow: 4, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 5d6, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6}
+  levelUpMoves: {4: [water-gun], 9: [mud-slap], 12: [foresight], 16: [mud-shot], 18: [bide], 22: [mud-bomb], 28: [rock-slide], 32: [protect], 39: [muddy-water], 44: [take-down], 51: [earthquake], 56: [endeavor], 63: [hammer-arm]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, sludge-wave, rock-tomb, facade, rest, attract, round, echoed-voice, focus-blast, scald, fling, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, body-slam, counter, defense-curl, dive, double-edge, dynamic-punch, earth-power, endeavor, hydro-cannon, ice-punch, icy-wind, iron-tail, low-kick, mega-kick, mega-punch, mud-slap, mud-sport, outrage, rollout, seismic-toss, sleep-talk, snore, stealth-rock, superpower, water-pledge, water-pulse]
+  forms: [{name: Mega Evolution, ability: swift-swim, statChanges: {Attack: 4, Defense: 2, Special Attack: 1, Special Defense: 2, Speed: 1}}]
+  sourcePage: "56"
+
+- id: piplup
+  name: Piplup
+  types: [Water]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 6, Special Defense: 6, Speed: 4}
+  abilities: {basic: [klutz, torrent], advanced: [pride, defiant], high: [swift-swim]}
+  evolution: [{stage: 1, species: Piplup}, {stage: 2, species: Prinplup, minLevel: 15}, {stage: 3, species: Empoleon, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 11.5 lbs. / 5.2kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Beach, Taiga, Tundra]
+  capabilities: {overland: 4, swim: 6, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Tundra, Ocean]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [pound], 4: [growl], 8: [bubble], 11: [water-sport], 15: [peck], 19: [bubble-beam], 24: [bide], 28: [fury-attack], 33: [brine], 37: [whirlpool], 42: [mist], 46: [drill-peck], 51: [hydro-pump]}
+  tmMoves: [cut, surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, echoed-voice, scald, fling, quash, grass-knot, swagger, sleep-talk, substitute]
+  eggMoves: [agility, aqua-ring, bide, double-hit, flail, hydro-pump, mud-sport, mud-slap, snore, supersonic, yawn]
+  tutorMoves: [covet, dive, icy-wind, mud-slap, pluck, signal-beam, sleep-talk, snore, stealth-rock, water-pledge, water-pulse]
+  sourcePage: "57"
+
+- id: prinplup
+  name: Prinplup
+  types: [Water]
+  baseStats: {HP: 6, Attack: 7, Defense: 7, Special Attack: 8, Special Defense: 8, Speed: 5}
+  abilities: {basic: [klutz, torrent], advanced: [pride, defiant], high: [swift-swim]}
+  evolution: [{stage: 1, species: Piplup}, {stage: 2, species: Prinplup, minLevel: 15}, {stage: 3, species: Empoleon, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 50.7 lbs. / 23kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Water 1, Field]
+  diet: [Omnivore]
+  habitat: [Beach, Taiga, Tundra]
+  capabilities: {overland: 5, swim: 6, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Tundra, Ocean]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+2, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {4: [growl], 8: [bubble], 11: [water-sport], 15: [peck], 16: [metal-claw], 19: [bubble-beam], 24: [bide], 28: [fury-attack], 33: [brine], 37: [whirlpool], 42: [mist], 46: [drill-peck], 51: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, dive, hone-claws, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, echoed-voice, scald, fling, quash, shadow-claw, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [covet, dive, icy-wind, mud-slap, pluck, signal-beam, sleep-talk, snore, stealth-rock, water-pledge, water-pulse]
+  sourcePage: "58"
+
+- id: empoleon
+  name: Empoleon
+  types: [Water, Steel]
+  baseStats: {HP: 8, Attack: 9, Defense: 9, Special Attack: 11, Special Defense: 10, Speed: 6}
+  abilities: {basic: [confidence, torrent], advanced: [pride, defiant], high: [{options: [swift-swim, defiant]}]}
+  evolution: [{stage: 1, species: Piplup}, {stage: 2, species: Prinplup, minLevel: 15}, {stage: 3, species: Empoleon, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 186.3 lbs. / 84.5kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Water 1, Field]
+  diet: [Omnivore]
+  habitat: [Beach, Taiga, Tundra]
+  capabilities: {overland: 7, swim: 10, high-jump: 2, long-jump: 1, power: 7}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Tundra, Ocean]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {4: [growl], 8: [bubble], 11: [swords-dance], 15: [peck], 16: [metal-claw], 19: [bubble-beam], 24: [swagger], 28: [fury-attack], 33: [brine], 36: [aqua-jet], 39: [whirlpool], 46: [mist], 52: [drill-peck], 59: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, dive, hone-claws, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, echoed-voice, steel-wing, scald, fling, quash, shadow-claw, giga-impact, swords-dance, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [avalanche, covet, dive, fury-cutter, hydro-cannon, icy-wind, iron-defense, knock-off, mud-slap, pluck, rock-climb, signal-beam, sleep-talk, snore, stealth-rock, steel-wing, water-pledge, water-pulse]
+  sourcePage: "59"
+
+- id: oshawott
+  name: Oshawott
+  types: [Water]
+  baseStats: {HP: 6, Attack: 6, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 5}
+  abilities: {basic: [inner-focus, torrent], advanced: [shell-armor, water-absorb], high: [parry]}
+  evolution: [{stage: 1, species: Oshawott}, {stage: 2, species: Dewott, minLevel: 15}, {stage: 3, species: Samurott, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 13 lbs. / 5.9kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 5, swim: 5, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Ocean]}, wielder, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6+2, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle], 5: [tail-whip], 7: [water-gun], 11: [water-sport], 13: [focus-energy], 17: [razor-shell], 19: [fury-cutter], 23: [water-pulse], 25: [revenge], 29: [aqua-jet], 31: [encore], 35: [aqua-tail], 37: [retaliate], 41: [swords-dance], 43: [hydro-pump]}
+  tmMoves: [cut, surf, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, double-team, aerial-ace, facade, rest, attract, round, false-swipe, scald, fling, retaliate, swords-dance, x-scissor, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [air-slash, assurance, brine, copycat, detect, night-slash, screech, trump-card]
+  tutorMoves: [aqua-tail, covet, helping-hand, icy-wind, iron-tail, sleep-talk, snore, water-pledge]
+  sourcePage: "60"
+
+- id: dewott
+  name: Dewott
+  types: [Water]
+  baseStats: {HP: 8, Attack: 8, Defense: 6, Special Attack: 8, Special Defense: 6, Speed: 6}
+  abilities: {basic: [inner-focus, torrent], advanced: [shell-armor, water-absorb], high: [parry]}
+  evolution: [{stage: 1, species: Oshawott}, {stage: 2, species: Dewott, minLevel: 15}, {stage: 3, species: Samurott, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Medium
+  weight: 54 lbs. / 24.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 6, swim: 7, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Ocean]}, wielder, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 3d6+2, Combat: 3d6+3, Stealth: 3d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {5: [tail-whip], 7: [water-gun], 11: [water-sport], 13: [focus-energy], 17: [razor-shell], 20: [fury-cutter], 25: [water-pulse], 28: [revenge], 33: [aqua-jet], 36: [encore], 41: [aqua-tail], 44: [retaliate], 49: [swords-dance], 52: [hydro-pump]}
+  tmMoves: [cut, surf, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, double-team, aerial-ace, facade, rest, attract, round, false-swipe, scald, fling, retaliate, swords-dance, x-scissor, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, covet, helping-hand, icy-wind, iron-tail, sleep-talk, snore, water-pledge]
+  sourcePage: "61"
+
+- id: samurott
+  name: Samurott
+  types: [Water]
+  baseStats: {HP: 10, Attack: 10, Defense: 9, Special Attack: 11, Special Defense: 7, Speed: 7}
+  abilities: {basic: [inner-focus, torrent], advanced: [shell-armor, water-absorb], high: [parry]}
+  evolution: [{stage: 1, species: Oshawott}, {stage: 2, species: Dewott, minLevel: 15}, {stage: 3, species: Samurott, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 208.6 lbs. / 94.6kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 5, swim: 8, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Ocean]}, wielder]
+  skills: {Athletics: 5d6, Acrobatics: 4d6+3, Combat: 5d6, Stealth: 2d6, Perception: 3d6, Focus: 4d6+2}
+  levelUpMoves: {5: [tail-whip], 7: [water-gun], 11: [water-sport], 13: [focus-energy], 17: [razor-shell], 20: [fury-cutter], 25: [water-pulse], 28: [revenge], 33: [aqua-jet], 36: [slash], 38: [encore], 45: [aqua-tail], 50: [retaliate], 57: [swords-dance], 62: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, double-team, aerial-ace, facade, rest, attract, round, false-swipe, scald, fling, retaliate, giga-impact, swords-dance, x-scissor, dragon-tail, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, block, covet, helping-hand, icy-wind, iron-tail, knock-off, megahorn, sleep-talk, snore, superpower, water-pledge]
+  heartScaleMoves: [megahorn]
+  sourcePage: "62"
+
+- id: froakie
+  name: Froakie
+  types: [Water]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 7}
+  abilities: {basic: [mud-dweller, torrent], advanced: [protean, hydration], high: [wash-away]}
+  evolution: [{stage: 1, species: Froakie}, {stage: 2, species: Frogadier, minLevel: 15}, {stage: 3, species: Greninja, minLevel: 30}]
+  height: 1’ 00” / 0.3m
+  size: Small
+  weight: 15.4 lbs. / 7kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 5, swim: 4, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [fountain, gilled, underdog, wallclimber, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [pound, growl], 5: [bubble], 8: [quick-attack], 10: [lick], 14: [water-pulse], 18: [smokescreen], 21: [round], 25: [fling], 29: [smack-down], 35: [substitute], 39: [bounce], 43: [double-team], 48: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, toxic, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, smack-down, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, scald, fling, acrobatics, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [bestow, camouflage, mind-reader, mud-sport, water-sport, toxic-spikes]
+  tutorMoves: [bounce, icy-wind, role-play, snatch, snore, spite, water-pledge, water-pulse]
+  sourcePage: "63"
+
+- id: frogadier
+  name: Frogadier
+  types: [Water]
+  baseStats: {HP: 5, Attack: 6, Defense: 5, Special Attack: 8, Special Defense: 6, Speed: 10}
+  abilities: {basic: [mud-dweller, torrent], advanced: [protean, hydration], high: [wash-away]}
+  evolution: [{stage: 1, species: Froakie}, {stage: 2, species: Frogadier, minLevel: 15}, {stage: 3, species: Greninja, minLevel: 30}]
+  height: 2’ 00” / 0.6m
+  size: Small
+  weight: 24 lbs. / 10.9kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 7, swim: 6, high-jump: 2, long-jump: 3, power: 2}
+  specialCapabilities: [fountain, gilled, underdog, stealth, wallclimber, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 3d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 4d6+2, Perception: 3d6+1, Focus: 2d6}
+  levelUpMoves: {1: [pound, growl], 5: [bubble], 8: [quick-attack], 10: [lick], 14: [water-pulse], 20: [smokescreen], 23: [round], 28: [fling], 33: [smack-down], 38: [substitute], 44: [bounce], 48: [double-team], 55: [hydro-pump]}
+  tmMoves: [cut, surf, strength, waterfall, toxic, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, smack-down, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, scald, fling, acrobatics, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [bounce, gunk-shot, ice-punch, icy-wind, low-kick, role-play, snatch, snore, spite, water-pledge, water-pulse]
+  sourcePage: "64"
+
+- id: greninja
+  name: Greninja
+  types: [Water, Dark]
+  baseStats: {HP: 7, Attack: 10, Defense: 7, Special Attack: 10, Special Defense: 7, Speed: 12}
+  abilities: {basic: [mud-dweller, torrent], advanced: [protean, hydration], high: [wash-away]}
+  evolution: [{stage: 1, species: Froakie}, {stage: 2, species: Frogadier, minLevel: 15}, {stage: 3, species: Greninja, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 88.2 lbs. / 40kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 8, swim: 8, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [fountain, gilled, stealth, wallclimber, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6, Acrobatics: 6d6+2, Combat: 4d6, Stealth: 5d6+1, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {1: [pound, growl], 5: [bubble], 8: [quick-attack], 10: [lick], 14: [water-pulse], 20: [smokescreen], 23: [shadow-sneak], 28: [spikes], 30: [water-shuriken], 33: [feint-attack], 43: [substitute], 49: [extrasensory], 52: [double-team], 56: [haze], 60: [hydro-pump], 70: [night-slash]}
+  tmMoves: [cut, surf, strength, waterfall, toxic, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, scald, fling, acrobatics, giga-impact, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [bounce, gunk-shot, hydro-cannon, ice-punch, icy-wind, low-kick, mat-block, night-slash, role-play, snatch, snore, spite, water-pledge, water-pulse]
+  heartScaleMoves: [mat-block, night-slash, role-play]
+  sourcePage: "65"
+
+- id: lotad
+  name: Lotad
+  types: [Water, Grass]
+  baseStats: {HP: 4, Attack: 3, Defense: 3, Special Attack: 4, Special Defense: 5, Speed: 3}
+  abilities: {basic: [swift-swim, rain-dish], advanced: [own-tempo, hydration], high: [rattled]}
+  evolution: [{stage: 1, species: Lotad}, {stage: 2, species: Lombre, minLevel: 15}, {stage: 3, species: Ludicolo, minLevel: 25, condition: Water Stone, item: water-stone}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 5.7 lbs. / 2.6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Plant]
+  hatchDays: 7
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6+1, Combat: 1d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [astonish], 3: [growl], 6: [absorb], 9: [bubble], 12: [natural-gift], 15: [mist], 18: [mega-drain], 21: [bubble-beam], 24: [nature-power], 27: [rain-dance], 33: [zen-headbutt], 36: [energy-ball]}
+  tmMoves: [surf, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, solar-beam, return, double-team, facade, rest, attract, thief, round, echoed-voice, energy-ball, scald, flash, swords-dance, grass-knot, swagger, sleep-talk, substitute, nature-power, confide]
+  eggMoves: [counter, flail, giga-drain, leech-seed, razor-leaf, sweet-scent, synthesis, teeter-dance, tickle, water-gun]
+  tutorMoves: [body-slam, bullet-seed, double-edge, giga-drain, icy-wind, seed-bomb, sleep-talk, snore, synthesis, uproar, water-pulse, zen-headbutt]
+  sourcePage: "135"
+
+- id: lombre
+  name: Lombre
+  types: [Water, Grass]
+  baseStats: {HP: 6, Attack: 5, Defense: 5, Special Attack: 6, Special Defense: 7, Speed: 5}
+  abilities: {basic: [swift-swim, rain-dish], advanced: [own-tempo, hydration], high: [confidence]}
+  evolution: [{stage: 1, species: Lotad}, {stage: 2, species: Lombre, minLevel: 15}, {stage: 3, species: Ludicolo, minLevel: 25, condition: Water Stone, item: water-stone}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 71.7 lbs. / 32.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Plant]
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 4, swim: 5, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 2d6+2, Stealth: 3d6+2, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {3: [growl], 6: [absorb], 9: [bubble], 12: [fury-swipes], 16: [fake-out], 20: [water-sport], 24: [bubble-beam], 28: [nature-power], 32: [uproar], 36: [knock-off], 40: [zen-headbutt], 44: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, hone-claws, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, solar-beam, return, brick-break, double-team, facade, rest, attract, thief, round, echoed-voice, energy-ball, scald, fling, flash, swords-dance, grass-knot, swagger, sleep-talk, substitute, rock-smash, nature-power, power-up-punch, confide]
+  tutorMoves: [body-slam, bullet-seed, dive, double-edge, drain-punch, dynamic-punch, fire-punch, giga-drain, ice-punch, icy-wind, mud-slap, seed-bomb, sleep-talk, snore, synthesis, thunder-punch, uproar, water-pulse, whirlpool, zen-headbutt]
+  sourcePage: "136"
+
+- id: ludicolo
+  name: Ludicolo
+  types: [Water, Grass]
+  baseStats: {HP: 8, Attack: 7, Defense: 7, Special Attack: 9, Special Defense: 10, Speed: 7}
+  abilities: {basic: [swift-swim, rain-dish], advanced: [own-tempo, hydration], high: [confidence]}
+  evolution: [{stage: 1, species: Lotad}, {stage: 2, species: Lombre, minLevel: 15}, {stage: 3, species: Ludicolo, minLevel: 25, condition: Water Stone, item: water-stone}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 121.3 lbs. / 55kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1, Plant]
+  diet: [Herbivore]
+  habitat: [Forest, Freshwater]
+  capabilities: {overland: 5, swim: 7, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Grassland, Forest]}]
+  skills: {Athletics: 4d6, Acrobatics: 3d6+2, Combat: 3d6+1, Stealth: 2d6, Perception: 2d6, Focus: 4d6}
+  levelUpMoves: {3: [growl], 6: [absorb], 9: [bubble], 12: [fury-swipes], 16: [fake-out], 20: [water-sport], 24: [bubble-beam], 28: [nature-power], 32: [uproar], 36: [knock-off], 40: [zen-headbutt], 44: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, hone-claws, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, solar-beam, return, brick-break, double-team, facade, rest, attract, thief, round, echoed-voice, focus-blast, energy-ball, scald, fling, giga-impact, flash, swords-dance, grass-knot, swagger, sleep-talk, substitute, rock-smash, nature-power, power-up-punch, confide]
+  tutorMoves: [absorb, astonish, body-slam, bullet-seed, dive, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, giga-drain, hyper-voice, ice-punch, icy-wind, mega-drain, metronome, mud-slap, nature-power, rock-climb, seed-bomb, seismic-toss, sleep-talk, snore, synthesis, thunder-punch, uproar, water-pulse, whirlpool, zen-headbutt]
+  heartScaleMoves: [astonish, mega-drain, nature-power]
+  sourcePage: "137"
+
+- id: poliwag
+  name: Poliwag
+  types: [Water]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 4, Special Defense: 4, Speed: 9}
+  abilities: {basic: [swift-swim, water-absorb], advanced: [damp, hypnotic], high: [rain-dish]}
+  evolution: [{stage: 1, species: Poliwag}, {stage: 2, species: Poliwhirl, minLevel: 25}, {stage: 3, species: Poliwrath, minLevel: 30, condition: Water Stone, item: water-stone}, {stage: 3, species: Politoed, minLevel: 30, condition: Holding King’s Rock, item: kings-rock}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 27.3 lbs. / 12.4kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [water-sport], 5: [bubble], 8: [hypnosis], 11: [water-gun], 15: [double-slap], 18: [rain-dance], 21: [body-slam], 25: [bubble-beam], 28: [mud-shot], 31: [belly-drum], 35: [wake-up-slap], 38: [hydro-pump], 41: [mud-bomb]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, psychic, double-team, facade, rest, attract, thief, round, scald, swagger, sleep-talk, substitute]
+  eggMoves: [bubble-beam, encore, endeavor, endure, haze, ice-ball, mind-reader, mist, mud-shot, refresh, splash, water-pulse, water-sport]
+  tutorMoves: [dive, defense-curl, double-edge, endeavor, helping-hand, icy-wind, sleep-talk, snore, water-pulse]
+  sourcePage: "165"
+
+- id: poliwhirl
+  name: Poliwhirl
+  types: [Water]
+  baseStats: {HP: 7, Attack: 7, Defense: 7, Special Attack: 5, Special Defense: 5, Speed: 9}
+  abilities: {basic: [swift-swim, water-absorb], advanced: [damp, hypnotic], high: [rain-dish]}
+  evolution: [{stage: 1, species: Poliwag}, {stage: 2, species: Poliwhirl, minLevel: 25}, {stage: 3, species: Poliwrath, minLevel: 30, condition: Water Stone, item: water-stone}, {stage: 3, species: Politoed, minLevel: 30, condition: Holding King’s Rock, item: kings-rock}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 44.1 lbs. / 20kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 4, swim: 5, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6+2, Combat: 3d6, Stealth: 2d6+1, Perception: 2d6+1, Focus: 3d6+2}
+  levelUpMoves: {5: [bubble], 8: [hypnosis], 11: [water-gun], 15: [double-slap], 18: [rain-dance], 21: [body-slam], 27: [bubble-beam], 32: [mud-shot], 37: [belly-drum], 43: [wake-up-slap], 48: [hydro-pump], 53: [mud-bomb]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, dig, psychic, brick-break, double-team, facade, rest, attract, thief, round, scald, fling, bulldoze, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [counter, dive, defense-curl, double-edge, endeavor, focus-punch, helping-hand, ice-punch, icy-wind, mega-kick, mega-punch, metronome, mud-slap, seismic-toss, sleep-talk, snore, water-pulse]
+  sourcePage: "166"
+
+- id: poliwrath
+  name: Poliwrath
+  types: [Water, Fighting]
+  baseStats: {HP: 9, Attack: 10, Defense: 10, Special Attack: 7, Special Defense: 9, Speed: 7}
+  abilities: {basic: [swift-swim, water-absorb], advanced: [damp, hypnotic], high: [guts]}
+  evolution: [{stage: 1, species: Poliwag}, {stage: 2, species: Poliwhirl, minLevel: 25}, {stage: 3, species: Poliwrath, minLevel: 30, condition: Water Stone, item: water-stone}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 119 lbs. / 54kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 7, swim: 7, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6+3, Combat: 4d6+1, Stealth: 2d6+1, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {5: [bubble], 8: [hypnosis], 11: [water-gun], 15: [double-slap], 18: [rain-dance], 21: [body-slam], 23: [dynamic-punch], 27: [bubble-beam], 32: [mud-shot], 37: [belly-drum], 43: [wake-up-slap, mind-reader], 48: [hydro-pump], 53: [mud-bomb, circle-throw]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, bulk-up, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, psychic, brick-break, double-team, rock-tomb, facade, rest, attract, thief, low-sweep, round, focus-blast, scald, fling, payback, giga-impact, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, bubble-beam, counter, dive, defense-curl, double-slap, double-edge, endeavor, focus-punch, helping-hand, hypnosis, ice-punch, icy-wind, mega-kick, mega-punch, metronome, mud-slap, seismic-toss, submission, sleep-talk, snore, vacuum-wave, water-gun, water-pulse, work-up]
+  heartScaleMoves: [bubble-beam, double-slap, hypnosis, submission]
+  sourcePage: "167"
+
+- id: politoed
+  name: Politoed
+  types: [Water]
+  baseStats: {HP: 9, Attack: 8, Defense: 8, Special Attack: 9, Special Defense: 10, Speed: 7}
+  abilities: {basic: [swift-swim, water-absorb], advanced: [drizzle, hypnotic], high: [rain-dish]}
+  evolution: [{stage: 1, species: Poliwag}, {stage: 2, species: Poliwhirl, minLevel: 25}, {stage: 3, species: Politoed, minLevel: 30, condition: Holding King’s Rock, item: kings-rock}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 74.7 lbs. / 33.9kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 5, swim: 8, high-jump: 3, long-jump: 4, power: 4}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}, pack-mon]
+  skills: {Athletics: 4d6+2, Acrobatics: 5d6+3, Combat: 3d6+2, Stealth: 2d6+1, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {5: [bubble], 8: [hypnosis], 11: [water-gun], 15: [double-slap], 18: [rain-dance], 21: [body-slam], 27: [bubble-beam, swagger], 32: [mud-shot], 37: [belly-drum, bounce], 43: [wake-up-slap], 48: [hydro-pump, hyper-voice], 53: [mud-bomb]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, psychic, brick-break, double-team, facade, rest, attract, thief, round, echoed-voice, focus-blast, scald, fling, payback, giga-impact, bulldoze, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, bounce, bubble-beam, counter, dive, defense-curl, double-slap, double-edge, dynamic-punch, endeavor, focus-punch, helping-hand, hyper-voice, hypnosis, ice-punch, icy-wind, mega-kick, mega-punch, metronome, mud-slap, perish-song, seismic-toss, sleep-talk, snore, water-gun, water-pulse]
+  heartScaleMoves: [bubble-beam, double-slap, hypnosis, perish-song]
+  sourcePage: "168"
+
+- id: tympole
+  name: Tympole
+  types: [Water]
+  baseStats: {HP: 5, Attack: 5, Defense: 4, Special Attack: 5, Special Defense: 4, Speed: 6}
+  abilities: {basic: [water-absorb, mud-dweller], advanced: [swift-swim, hydration], high: [refreshing-veil]}
+  evolution: [{stage: 1, species: Tympole}, {stage: 2, species: Palpitoad, minLevel: 15}, {stage: 3, species: Seismitoad, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 9.9 lbs. / 4.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 3, swim: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 1d6, Stealth: 2d6+2, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [bubble, growl], 5: [supersonic], 9: [round], 12: [bubble-beam], 16: [mud-shot], 20: [aqua-ring], 23: [uproar], 27: [muddy-water], 31: [rain-dance], 34: [flail], 38: [echoed-voice], 42: [hydro-pump], 45: [hyper-voice]}
+  tmMoves: [surf, toxic, hail, hidden-power, protect, rain-dance, frustration, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, echoed-voice, scald, infestation, swagger, sleep-talk, substitute]
+  eggMoves: [after-you, earth-power, mist, mud-bomb, mud-sport, refresh, sleep-talk, snore, water-pulse]
+  tutorMoves: [bounce, earth-power, endeavor, hyper-voice, icy-wind, sleep-talk, snore, uproar]
+  sourcePage: "172"
+
+- id: palpitoad
+  name: Palpitoad
+  types: [Water, Ground]
+  baseStats: {HP: 8, Attack: 7, Defense: 6, Special Attack: 7, Special Defense: 6, Speed: 7}
+  abilities: {basic: [water-absorb, mud-dweller], advanced: [swift-swim, hydration], high: [refreshing-veil]}
+  evolution: [{stage: 1, species: Tympole}, {stage: 2, species: Palpitoad, minLevel: 15}, {stage: 3, species: Seismitoad, minLevel: 35}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 37.5 lbs. / 17kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 4, swim: 4, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 2d6, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {5: [supersonic], 9: [round], 12: [bubble-beam], 16: [mud-shot], 20: [aqua-ring], 23: [uproar], 28: [muddy-water], 33: [rain-dance], 37: [flail], 42: [echoed-voice], 47: [hydro-pump], 51: [hyper-voice]}
+  tmMoves: [surf, toxic, hail, hidden-power, protect, rain-dance, frustration, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, echoed-voice, scald, bulldoze, infestation, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [bounce, earth-power, endeavor, gastro-acid, hyper-voice, icy-wind, sleep-talk, snore, stealth-rock, uproar]
+  sourcePage: "173"
+
+- id: seismitoad
+  name: Seismitoad
+  types: [Water, Ground]
+  baseStats: {HP: 11, Attack: 10, Defense: 8, Special Attack: 9, Special Defense: 8, Speed: 7}
+  abilities: {basic: [water-absorb, mud-dweller], advanced: [swift-swim, poison-touch], high: [refreshing-veil]}
+  evolution: [{stage: 1, species: Tympole}, {stage: 2, species: Palpitoad, minLevel: 15}, {stage: 3, species: Seismitoad, minLevel: 35}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 136.7 lbs. / 62kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 6, swim: 5, high-jump: 2, long-jump: 3, power: 6}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, groundshaper]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6+2, Combat: 3d6+2, Stealth: 2d6, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {5: [supersonic], 9: [round], 12: [bubble-beam], 16: [mud-shot], 20: [aqua-ring], 23: [uproar], 28: [muddy-water], 33: [rain-dance], 36: [acid], 39: [flail], 44: [drain-punch], 49: [echoed-voice], 53: [hydro-pump], 59: [hyper-voice]}
+  tmMoves: [surf, strength, toxic, hail, venoshock, hidden-power, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, sludge-wave, sludge-bomb, rock-tomb, facade, rest, attract, round, echoed-voice, focus-blast, scald, fling, payback, giga-impact, bulldoze, rock-slide, infestation, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [bounce, drain-punch, earth-power, endeavor, gastro-acid, hyper-voice, ice-punch, icy-wind, knock-off, low-kick, sleep-talk, snore, stealth-rock, uproar]
+  sourcePage: "174"
+
+- id: horsea
+  name: Horsea
+  types: [Water]
+  baseStats: {HP: 3, Attack: 4, Defense: 7, Special Attack: 7, Special Defense: 3, Speed: 6}
+  abilities: {basic: [sniper], advanced: [damp, swift-swim, multiscale], high: [spray-down]}
+  evolution: [{stage: 1, species: Horsea}, {stage: 2, species: Seadra, minLevel: 25}, {stage: 3, species: Kingdra, minLevel: 40, condition: Holding Dragon Scale, item: dragon-scale}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 17.6 lbs. / 8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 1d6+1, Stealth: 2d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [bubble], 5: [smokescreen], 9: [leer], 13: [water-gun], 17: [twister], 21: [bubble-beam], 26: [focus-energy], 31: [brine], 36: [agility], 41: [dragon-pulse], 46: [dragon-dance], 52: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, swagger, sleep-talk, substitute, flash-cannon]
+  eggMoves: [aurora-beam, clear-smog, disable, dragon-rage, dragon-breath, flail, muddy-water, octazooka, outrage, razor-wind, signal-beam, splash, water-pulse]
+  tutorMoves: [bounce, dive, double-edge, dragon-pulse, icy-wind, outrage, signal-beam, sleep-talk, snore, swift, twister]
+  sourcePage: "175"
+
+- id: seadra
+  name: Seadra
+  types: [Water]
+  baseStats: {HP: 6, Attack: 7, Defense: 10, Special Attack: 10, Special Defense: 5, Speed: 9}
+  abilities: {basic: [sniper], advanced: [damp, poison-point, multiscale], high: [spray-down]}
+  evolution: [{stage: 1, species: Horsea}, {stage: 2, species: Seadra, minLevel: 25}, {stage: 3, species: Kingdra, minLevel: 40, condition: Holding Dragon Scale, item: dragon-scale}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 55.1 lbs. / 25kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 6, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Ocean]}]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6+2, Focus: 3d6+2}
+  levelUpMoves: {5: [smokescreen], 9: [leer], 13: [water-gun], 17: [twister], 21: [bubble-beam], 26: [focus-energy], 31: [brine], 38: [agility], 45: [dragon-pulse], 52: [dragon-dance], 60: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, giga-impact, swagger, sleep-talk, substitute, flash-cannon]
+  tutorMoves: [bounce, dive, double-edge, dragon-pulse, hydro-pump, icy-wind, outrage, signal-beam, sleep-talk, snore, swift, twister, water-pulse]
+  heartScaleMoves: [hydro-pump]
+  sourcePage: "176"
+
+- id: kingdra
+  name: Kingdra
+  types: [Water, Dragon]
+  baseStats: {HP: 8, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 9}
+  abilities: {basic: [sniper], advanced: [damp, poison-point, multiscale], high: [spray-down]}
+  evolution: [{stage: 1, species: Horsea}, {stage: 2, species: Seadra, minLevel: 25}, {stage: 3, species: Kingdra, minLevel: 40, condition: Holding Dragon Scale, item: dragon-scale}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 335.1 lbs. / 152kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Ocean]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {5: [smokescreen], 9: [leer], 13: [water-gun], 17: [twister], 21: [bubble-beam], 26: [focus-energy], 31: [brine], 38: [agility], 45: [dragon-pulse], 52: [dragon-dance], 60: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, quash, giga-impact, swagger, sleep-talk, substitute, flash-cannon]
+  tutorMoves: [bounce, dive, double-edge, draco-meteor, dragon-pulse, icy-wind, outrage, signal-beam, sleep-talk, snore, swift, twister, water-pulse, yawn]
+  heartScaleMoves: [dragon-pulse, yawn]
+  sourcePage: "177"
+
+- id: clamperl
+  name: Clamperl
+  types: [Water]
+  baseStats: {HP: 4, Attack: 6, Defense: 9, Special Attack: 7, Special Defense: 6, Speed: 3}
+  abilities: {basic: [shell-armor, rain-dish], advanced: [water-veil, sturdy], high: [rattled]}
+  evolution: [{stage: 1, species: Clamperl}, {stage: 2, species: Huntail, minLevel: 20, condition: Holding Deepseatooth, item: deepseatooth}, {stage: 2, species: Gorebyss, minLevel: 20, condition: Holding Deepseascale, item: deepseascale}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 115.7 lbs. / 52.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 4, high-jump: 2, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, underdog, {capability: naturewalk, terrains: [Ocean]}, pearl-creation]
+  skills: {Athletics: 1d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [clamp, iron-defense, water-gun, whirlpool], 51: [shell-smash]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, swagger, sleep-talk, substitute]
+  eggMoves: [aqua-ring, barrier, body-slam, brine, confuse-ray, endure, mud-sport, muddy-water, refresh, supersonic, water-pulse]
+  tutorMoves: [dive, double-edge, icy-wind, iron-defense, sleep-talk, snore]
+  sourcePage: "421"
+
+- id: huntail
+  name: Huntail
+  types: [Water]
+  baseStats: {HP: 6, Attack: 10, Defense: 11, Special Attack: 9, Special Defense: 8, Speed: 5}
+  abilities: {basic: [sheer-force, intimidate], advanced: [water-veil, swift-swim], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Clamperl}, {stage: 2, species: Huntail, minLevel: 20, condition: Holding Deepseatooth, item: deepseatooth}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 59.5 lbs. / 27kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+1, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [whirlpool, bite], 5: [screech], 9: [scary-face], 11: [feint-attack], 14: [water-pulse], 16: [ice-fang], 19: [brine], 23: [sucker-punch], 26: [dive], 29: [baton-pass], 34: [crunch], 39: [aqua-tail], 45: [coil], 50: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, double-team, rock-tomb, facade, rest, attract, round, scald, giga-impact, infestation, swagger, sleep-talk, substitute]
+  tutorMoves: [aqua-tail, bind, body-slam, bounce, dive, double-edge, icy-wind, mud-slap, snatch, sleep-talk, snore, sucker-punch, super-fang, swift]
+  sourcePage: "422"
+
+- id: gorebyss
+  name: Gorebyss
+  types: [Water]
+  baseStats: {HP: 6, Attack: 8, Defense: 11, Special Attack: 11, Special Defense: 8, Speed: 5}
+  abilities: {basic: [spray-down, competitive], advanced: [water-veil, swift-swim], high: [sniper]}
+  evolution: [{stage: 1, species: Clamperl}, {stage: 2, species: Gorebyss, minLevel: 20, condition: Holding Deepseascale, item: deepseascale}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 49.8 lbs. / 22.6kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [whirlpool, confusion], 5: [water-sport], 9: [agility], 11: [draining-kiss], 14: [water-pulse], 16: [amnesia], 19: [aqua-ring], 23: [captivate], 26: [dive], 29: [baton-pass], 34: [psychic], 39: [aqua-tail], 45: [coil], 50: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, facade, rest, attract, round, scald, giga-impact, psych-up, infestation, swagger, sleep-talk, substitute]
+  tutorMoves: [aqua-tail, bind, body-slam, bounce, brine, dive, double-edge, icy-wind, mud-slap, signal-beam, sleep-talk, snore, swift]
+  sourcePage: "423"
+
+- id: slowpoke
+  name: Slowpoke
+  types: [Water, Psychic]
+  baseStats: {HP: 9, Attack: 7, Defense: 7, Special Attack: 4, Special Defense: 4, Speed: 2}
+  abilities: {basic: [oblivious, own-tempo], advanced: [delayed-reaction, truant], high: [regenerator]}
+  evolution: [{stage: 1, species: Slowpoke}, {stage: 2, species: Slowbro, minLevel: 35}, {stage: 2, species: Slowking, minLevel: 35, condition: Holding King’s Rock, item: kings-rock}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 79.4 lbs. / 36kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 1, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 1d6, Perception: 1d6, Focus: 4d6}
+  levelUpMoves: {1: [curse, tackle, yawn], 5: [growl], 9: [water-gun], 14: [confusion], 19: [disable], 23: [headbutt], 28: [water-pulse], 32: [zen-headbutt], 36: [slack-off], 41: [amnesia], 45: [psychic], 49: [rain-dance], 54: [psych-up], 58: [heal-pulse]}
+  tmMoves: [surf, strength, dive, psyshock, calm-mind, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, light-screen, protect, rain-dance, safeguard, frustration, earthquake, return, dig, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, rest, attract, round, echoed-voice, scald, incinerate, flash, thunder-wave, psych-up, bulldoze, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  eggMoves: [belch, belly-drum, block, future-sight, me-first, mud-sport, safeguard, sleep-talk, snore, stomp, wonder-room, zen-headbutt]
+  tutorMoves: [after-you, aqua-tail, block, body-slam, brine, dive, double-edge, ice-punch, icy-wind, iron-tail, magic-coat, mud-slap, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, swift, telekinesis, trick, wonder-room, zen-headbutt]
+  sourcePage: "424"
+
+- id: slowbro
+  name: Slowbro
+  types: [Water, Psychic]
+  baseStats: {HP: 10, Attack: 8, Defense: 11, Special Attack: 10, Special Defense: 8, Speed: 3}
+  abilities: {basic: [oblivious, own-tempo], advanced: [delayed-reaction, truant], high: [regenerator]}
+  evolution: [{stage: 1, species: Slowpoke}, {stage: 2, species: Slowbro, minLevel: 35}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 173.1 lbs. / 78.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6+1, Acrobatics: 1d6+1, Combat: 3d6, Stealth: 1d6, Perception: 1d6, Focus: 5d6+2}
+  levelUpMoves: {5: [growl], 9: [water-gun], 14: [confusion], 19: [disable], 23: [headbutt], 28: [water-pulse], 32: [zen-headbutt], 36: [slack-off], 37: [withdraw], 43: [amnesia], 49: [psychic], 55: [rain-dance], 62: [psych-up], 68: [heal-pulse]}
+  tmMoves: [surf, strength, dive, psyshock, calm-mind, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, earthquake, return, dig, psychic, shadow-ball, brick-break, double-team, flamethrower, fire-blast, aerial-ace, facade, rest, attract, round, echoed-voice, focus-blast, scald, fling, incinerate, giga-impact, flash, thunder-wave, psych-up, bulldoze, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash]
+  tutorMoves: [after-you, aqua-tail, avalanche, block, body-slam, brine, counter, dive, double-edge, drain-punch, dynamic-punch, focus-punch, foul-play, fury-cutter, heal-pulse, ice-punch, icy-wind, iron-defense, iron-tail, magic-coat, mega-kick, mega-punch, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, snore, swift, telekinesis, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [heal-pulse]
+  forms: [{name: Mega Evolution, ability: shell-armor, statChanges: {Defense: 7, Special Attack: 3}}]
+  sourcePage: "425"
+
+- id: slowking
+  name: Slowking
+  types: [Water, Psychic]
+  baseStats: {HP: 10, Attack: 8, Defense: 8, Special Attack: 10, Special Defense: 11, Speed: 3}
+  abilities: {basic: [oblivious, own-tempo], advanced: [perception, truant], high: [regenerator]}
+  evolution: [{stage: 1, species: Slowpoke}, {stage: 2, species: Slowking, minLevel: 35, condition: Holding King’s Rock, item: kings-rock}]
+  height: 6’ 7” / 2m
+  size: Medium
+  weight: 175.3 lbs. / 79.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 4, swim: 3, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [fountain, pack-mon, telepath, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 5d6+2, Focus: 4d6}
+  levelUpMoves: {5: [growl], 9: [water-gun], 14: [confusion], 19: [disable], 23: [headbutt], 28: [water-pulse], 32: [zen-headbutt], 36: [nasty-plot], 41: [swagger], 45: [psychic], 49: [trump-card], 54: [psych-up, heal-pulse]}
+  tmMoves: [surf, strength, dive, psyshock, calm-mind, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, earthquake, return, dig, psychic, shadow-ball, brick-break, double-team, flamethrower, fire-blast, facade, rest, attract, round, echoed-voice, focus-blast, scald, fling, incinerate, quash, giga-impact, flash, thunder-wave, psych-up, bulldoze, dragon-tail, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, power-up-punch]
+  tutorMoves: [after-you, aqua-tail, avalanche, block, body-slam, brine, counter, dive, double-edge, drain-punch, dynamic-punch, focus-punch, foul-play, fury-cutter, heal-pulse, hidden-power, ice-punch, icy-wind, iron-defense, iron-tail, magic-coat, mega-kick, mega-punch, mud-slap, power-gem, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snore, swift, telekinesis, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [heal-pulse, hidden-power, power-gem]
+  sourcePage: "426"
+
+- id: goldeen
+  name: Goldeen
+  types: [Water]
+  baseStats: {HP: 5, Attack: 7, Defense: 6, Special Attack: 4, Special Defense: 5, Speed: 6}
+  abilities: {basic: [lightning-rod, water-veil], advanced: [dry-skin, swift-swim], high: [refreshing-veil]}
+  evolution: [{stage: 1, species: Goldeen}, {stage: 2, species: Seaking, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 33.1 lbs. / 15kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 1, swim: 5, high-jump: 3, long-jump: 2, power: 1}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [peck, tail-whip, water-sport], 5: [supersonic], 8: [horn-attack], 13: [flail], 16: [water-pulse], 21: [aqua-ring], 24: [fury-attack], 29: [agility], 32: [waterfall], 37: [horn-drill], 40: [soak], 45: [megahorn]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, poison-jab, swagger, sleep-talk, substitute]
+  eggMoves: [aqua-tail, body-slam, haze, hydro-pump, mud-shot, mud-sport, mud-slap, psybeam, signal-beam, skull-bash, sleep-talk]
+  tutorMoves: [aqua-tail, bounce, dive, double-edge, drill-run, fury-cutter, icy-wind, knock-off, mud-slap, signal-beam, sleep-talk, snore, swift]
+  sourcePage: "427"
+
+- id: seaking
+  name: Seaking
+  types: [Water]
+  baseStats: {HP: 8, Attack: 9, Defense: 7, Special Attack: 7, Special Defense: 8, Speed: 7}
+  abilities: {basic: [lightning-rod, water-veil], advanced: [dry-skin, swift-swim], high: [refreshing-veil]}
+  evolution: [{stage: 1, species: Goldeen}, {stage: 2, species: Seaking, minLevel: 30}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 86 lbs. / 39kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 2]
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 1, swim: 6, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}]
+  skills: {Athletics: 4d6, Acrobatics: 3d6+1, Combat: 3d6+1, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [supersonic], 8: [horn-attack], 13: [flail], 16: [water-pulse], 21: [aqua-ring], 24: [fury-attack], 29: [agility], 32: [waterfall], 40: [horn-drill], 46: [soak], 54: [megahorn]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, giga-impact, poison-jab, swagger, sleep-talk, substitute]
+  tutorMoves: [aqua-tail, bounce, dive, double-edge, drill-run, fury-cutter, icy-wind, knock-off, megahorn, mud-slap, poison-jab, signal-beam, sleep-talk, snore, swift]
+  heartScaleMoves: [megahorn, poison-jab]
+  sourcePage: "428"
+
+- id: barboach
+  name: Barboach
+  types: [Water, Ground]
+  baseStats: {HP: 5, Attack: 5, Defense: 4, Special Attack: 5, Special Defense: 4, Speed: 6}
+  abilities: {basic: [oblivious, anticipation], advanced: [rain-dish, mud-dweller], high: [hydration]}
+  evolution: [{stage: 1, species: Barboach}, {stage: 2, species: Whiscash, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 4.2 lbs. / 1.9kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 2, burrow: 2, swim: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [gilled, fountain, underdog, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [mud-slap], 6: [mud-sport, water-sport], 9: [water-gun], 13: [mud-bomb], 15: [amnesia], 17: [water-pulse], 20: [magnitude], 25: [rest, snore], 28: [aqua-tail], 32: [earthquake], 35: [muddy-water], 39: [future-sight], 44: [fissure]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, double-team, sandstorm, rock-tomb, facade, rest, attract, round, scald, bulldoze, swagger, sleep-talk, substitute]
+  eggMoves: [dragon-dance, earth-power, flail, hydro-pump, mud-shot, muddy-water, spark, take-down, thrash, whirlpool]
+  tutorMoves: [aqua-tail, bounce, dive, double-edge, earth-power, icy-wind, mud-slap, sleep-talk, snore]
+  sourcePage: "429"
+
+- id: whiscash
+  name: Whiscash
+  types: [Water, Ground]
+  baseStats: {HP: 11, Attack: 8, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 6}
+  abilities: {basic: [oblivious, anticipation], advanced: [rain-dish, mud-dweller], high: [hydration]}
+  evolution: [{stage: 1, species: Barboach}, {stage: 2, species: Whiscash, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 52 lbs. / 23.6kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 3, burrow: 2, swim: 5, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [tremorsense, gilled, fountain, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {6: [mud-sport, water-sport], 9: [water-gun], 13: [mud-bomb], 15: [amnesia], 17: [water-pulse], 20: [magnitude], 25: [rest, snore], 28: [aqua-tail], 30: [zen-headbutt], 34: [earthquake], 39: [muddy-water], 45: [future-sight], 52: [fissure]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, double-team, sandstorm, rock-tomb, facade, rest, attract, round, scald, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, bounce, dive, double-edge, earth-power, icy-wind, mud-slap, sleep-talk, snore, tickle, zen-headbutt]
+  heartScaleMoves: [tickle, zen-headbutt]
+  sourcePage: "430"
+
+- id: finneon
+  name: Finneon
+  types: [Water]
+  baseStats: {HP: 5, Attack: 5, Defense: 6, Special Attack: 5, Special Defense: 6, Speed: 7}
+  abilities: {basic: [swift-swim, storm-drain], advanced: [cute-charm, illuminate], high: [water-veil]}
+  evolution: [{stage: 1, species: Finneon}, {stage: 2, species: Lumineon, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 15.4 lbs. / 7kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, high-jump: 2, long-jump: 4, power: 1}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 1d6+2, Acrobatics: 3d6, Combat: 2d6, Stealth: 2d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [pound], 6: [water-gun], 10: [attract], 13: [rain-dance], 17: [gust], 22: [water-pulse], 26: [captivate], 29: [safeguard], 33: [aqua-ring], 38: [whirlpool], 42: [u-turn], 45: [bounce], 49: [silver-wind], 54: [soak]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, attract, round, scald, payback, flash, psych-up, swagger, sleep-talk, u-turn, substitute, nature-power]
+  eggMoves: [agility, aqua-tail, aurora-beam, brine, charm, flail, psybeam, signal-beam, splash, sweet-kiss, tickle]
+  tutorMoves: [air-cutter, aqua-tail, bounce, defog, dive, icy-wind, ominous-wind, signal-beam, sleep-talk, snore, swift, twister, tailwind]
+  sourcePage: "431"
+
+- id: lumineon
+  name: Lumineon
+  types: [Water]
+  baseStats: {HP: 7, Attack: 7, Defense: 8, Special Attack: 7, Special Defense: 9, Speed: 9}
+  abilities: {basic: [swift-swim, storm-drain], advanced: [cute-charm, illuminate], high: [water-veil]}
+  evolution: [{stage: 1, species: Finneon}, {stage: 2, species: Lumineon, minLevel: 30}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 52.9 lbs. / 24kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 7, high-jump: 2, long-jump: 4, power: 2}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {6: [water-gun], 10: [attract], 13: [rain-dance], 17: [gust], 22: [water-pulse], 26: [captivate], 29: [safeguard], 35: [aqua-ring], 42: [whirlpool], 48: [u-turn], 53: [bounce], 59: [silver-wind], 66: [soak]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, attract, round, scald, payback, giga-impact, flash, psych-up, swagger, sleep-talk, u-turn, substitute]
+  tutorMoves: [air-cutter, aqua-tail, bounce, brine, defog, dive, gust, icy-wind, ominous-wind, signal-beam, sleep-talk, snore, soak, swift, tailwind, twister]
+  heartScaleMoves: [gust, soak]
+  sourcePage: "432"
+
+- id: chinchou
+  name: Chinchou
+  types: [Water, Electric]
+  baseStats: {HP: 8, Attack: 4, Defense: 4, Special Attack: 6, Special Defense: 6, Speed: 7}
+  abilities: {basic: [volt-absorb, illuminate], advanced: [water-veil, water-absorb], high: [adaptability]}
+  evolution: [{stage: 1, species: Chinchou}, {stage: 2, species: Lanturn, minLevel: 25}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 5, high-jump: 2, long-jump: 1, power: 1}
+  specialCapabilities: [gilled, fountain, zapper, {capability: naturewalk, terrains: [Ocean]}, glow, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 1d6-1, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [bubble, supersonic], 6: [thunder-wave], 9: [electro-ball], 12: [water-gun], 17: [confuse-ray], 20: [bubble-beam], 23: [spark], 28: [signal-beam], 31: [flail], 34: [discharge], 39: [take-down], 42: [aqua-ring], 45: [hydro-pump], 47: [ion-deluge], 50: [charge]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, scald, charge-beam, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, dazzling-gleam, confide]
+  eggMoves: [agility, amnesia, brine, flail, mist, psybeam, screech, shock-wave, soak, water-pulse, whirlpool]
+  tutorMoves: [bounce, dive, double-edge, heal-bell, icy-wind, signal-beam, sleep-talk, snore, sucker-punch]
+  sourcePage: "433"
+
+- id: lanturn
+  name: Lanturn
+  types: [Water, Electric]
+  baseStats: {HP: 13, Attack: 6, Defense: 6, Special Attack: 8, Special Defense: 8, Speed: 7}
+  abilities: {basic: [volt-absorb, illuminate], advanced: [water-veil, water-absorb], high: [big-swallow]}
+  evolution: [{stage: 1, species: Chinchou}, {stage: 2, species: Lanturn, minLevel: 25}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 49.6 lbs. / 22.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 7, high-jump: 3, long-jump: 2, power: 2}
+  specialCapabilities: [gilled, fountain, zapper, {capability: naturewalk, terrains: [Ocean]}, glow]
+  skills: {Athletics: 3d6, Acrobatics: 2d6+2, Combat: 2d6, Stealth: 1d6-2, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {6: [thunder-wave], 9: [electro-ball], 12: [water-gun], 17: [confuse-ray], 20: [bubble-beam], 23: [spark], 27: [stockpile, swallow, spit-up], 29: [signal-beam], 33: [flail], 37: [discharge], 43: [take-down], 47: [aqua-ring], 51: [hydro-pump], 54: [ion-deluge], 58: [charge]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, scald, charge-beam, giga-impact, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, dazzling-gleam, confide]
+  tutorMoves: [aqua-tail, bounce, brine, dive, double-edge, eerie-impulse, electro-ball, heal-bell, icy-wind, shock-wave, signal-beam, snore, sucker-punch, water-pulse]
+  heartScaleMoves: [eerie-impulse, electro-ball]
+  sourcePage: "434"
+
+- id: carvanha
+  name: Carvanha
+  types: [Water, Dark]
+  baseStats: {HP: 5, Attack: 9, Defense: 2, Special Attack: 7, Special Defense: 2, Speed: 7}
+  abilities: {basic: [rough-skin, strong-jaw], advanced: [cruelty, pack-hunt], high: [speed-boost]}
+  evolution: [{stage: 1, species: Carvanha}, {stage: 2, species: Sharpedo, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 45.9 lbs. / 20.8kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Freshwater, Ocean]
+  capabilities: {overland: 1, swim: 6, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [darkvision, gilled, fountain, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [bite, leer], 4: [rage], 8: [focus-energy], 11: [aqua-jet], 15: [assurance], 18: [screech], 22: [swagger], 25: [ice-fang], 29: [scary-face], 32: [poison-fang], 36: [crunch], 39: [agility], 43: [take-down]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, double-team, torment, facade, rest, attract, thief, round, scald, payback, retaliate, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  eggMoves: [ancient-power, brine, destiny-bond, double-edge, hydro-pump, swift, thrash]
+  tutorMoves: [ancient-power, bounce, dark-pulse, dive, fury-cutter, icy-wind, mud-slap, sleep-talk, snore, spite, super-fang, swift, uproar, water-pulse, whirlpool, zen-headbutt]
+  sourcePage: "435"
+
+- id: sharpedo
+  name: Sharpedo
+  types: [Water, Dark]
+  baseStats: {HP: 7, Attack: 12, Defense: 4, Special Attack: 10, Special Defense: 4, Speed: 10}
+  abilities: {basic: [rough-skin, strong-jaw], advanced: [aqua-bullet, bully], high: [speed-boost]}
+  evolution: [{stage: 1, species: Carvanha}, {stage: 2, species: Sharpedo, minLevel: 30}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 195.8 lbs. / 88.8kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 2]
+  diet: [Carnivore]
+  habitat: [Freshwater, Ocean]
+  capabilities: {overland: 2, swim: 9, high-jump: 4, long-jump: 4, power: 5}
+  specialCapabilities: [darkvision, fountain, {capability: naturewalk, terrains: [Ocean]}, gilled]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6+2, Combat: 4d6+2, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {4: [rage], 8: [focus-energy], 11: [aqua-jet], 15: [assurance], 18: [screech], 22: [swagger], 25: [ice-fang], 29: [scary-face], 30: [slash], 34: [poison-fang], 40: [crunch], 45: [agility], 51: [skull-bash], 56: [taunt], 62: [night-slash]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, torment, facade, rest, attract, thief, round, scald, payback, retaliate, giga-impact, bulldoze, poison-jab, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [ancient-power, avalanche, bounce, brine, dark-pulse, dive, double-edge, feint, fury-cutter, icy-wind, mud-slap, night-slash, sleep-talk, snore, spite, super-fang, swift, uproar, water-pulse, whirlpool, zen-headbutt]
+  heartScaleMoves: [feint, night-slash]
+  forms: [{name: Mega Evolution, ability: strong-jaw, statChanges: {Attack: 2, Defense: 3, Special Attack: 1, Special Defense: 3, Speed: 1}}]
+  sourcePage: "436"
+
+- id: wingull
+  name: Wingull
+  types: [Water, Flying]
+  baseStats: {HP: 4, Attack: 3, Defense: 3, Special Attack: 6, Special Defense: 3, Speed: 9}
+  abilities: {basic: [keen-eye], advanced: [gluttony, rain-dish, lunchbox], high: [dodge]}
+  evolution: [{stage: 1, species: Wingull}, {stage: 2, species: Pelipper, minLevel: 25}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 20.9 lbs. / 9.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Flying]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Beach]
+  capabilities: {overland: 3, swim: 4, sky: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [growl, water-gun], 5: [supersonic], 8: [wing-attack], 12: [mist], 15: [water-pulse], 19: [quick-attack], 22: [air-cutter], 26: [pursuit], 29: [aerial-ace], 33: [roost], 36: [agility], 40: [air-slash], 43: [hurricane]}
+  tmMoves: [fly, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, roost, frustration, return, double-team, aerial-ace, facade, rest, attract, thief, round, echoed-voice, steel-wing, scald, swagger, sleep-talk, u-turn, substitute]
+  eggMoves: [agility, aqua-ring, brine, gust, knock-off, mist, roost, soak, twister, water-sport, wide-guard]
+  tutorMoves: [air-cutter, dark-pulse, defog, double-edge, icy-wind, iron-tail, knock-off, mud-slap, ominous-wind, pluck, roost, shock-wave, sky-attack, sleep-talk, snatch, snore, steel-wing, swift, tailwind, twister, uproar]
+  sourcePage: "437"
+
+- id: pelipper
+  name: Pelipper
+  types: [Water, Flying]
+  baseStats: {HP: 6, Attack: 5, Defense: 10, Special Attack: 9, Special Defense: 7, Speed: 7}
+  abilities: {basic: [keen-eye], advanced: [gluttony, rain-dish, lunchbox], high: [big-swallow]}
+  evolution: [{stage: 1, species: Wingull}, {stage: 2, species: Pelipper, minLevel: 25}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Flying]
+  diet: [Omnivore]
+  habitat: [Beach]
+  capabilities: {overland: 5, swim: 5, sky: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {5: [supersonic], 8: [wing-attack], 12: [mist], 15: [water-pulse], 19: [payback], 22: [roost], 25: [protect], 28: [brine], 33: [stockpile, swallow, spit-up], 39: [fling], 44: [tailwind], 50: [hydro-pump], 55: [hurricane]}
+  tmMoves: [fly, surf, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, roost, frustration, return, double-team, aerial-ace, facade, rest, attract, thief, round, echoed-voice, steel-wing, scald, fling, sky-drop, payback, giga-impact, swagger, sleep-talk, u-turn, substitute]
+  tutorMoves: [air-cutter, brine, defog, double-edge, gunk-shot, hurricane, hydro-pump, icy-wind, knock-off, mud-slap, ominous-wind, pluck, roost, seed-bomb, shock-wave, sky-attack, sleep-talk, snore, soak, steel-wing, swift, tailwind, twister, uproar, water-sport]
+  heartScaleMoves: [hurricane, hydro-pump, soak, water-sport]
+  sourcePage: "438"
+
+- id: ducklett
+  name: Ducklett
+  types: [Water, Flying]
+  baseStats: {HP: 6, Attack: 4, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 6}
+  abilities: {basic: [keen-eye, big-pecks], advanced: [adaptability, hydration], high: [serene-grace]}
+  evolution: [{stage: 1, species: Ducklett}, {stage: 2, species: Swanna, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 12.1 lbs. / 5.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Flying]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 3, swim: 4, sky: 4, high-jump: 2, long-jump: 3, power: 1}
+  specialCapabilities: [fountain, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [water-gun], 3: [water-sport], 6: [defog], 9: [wing-attack], 13: [water-pulse], 15: [aerial-ace], 19: [bubble-beam], 21: [feather-dance], 24: [aqua-ring], 27: [air-slash], 30: [roost], 34: [rain-dance], 37: [tailwind], 41: [brave-bird], 46: [hurricane]}
+  tmMoves: [fly, surf, dive, toxic, hail, hidden-power, ice-beam, protect, rain-dance, roost, frustration, return, double-team, aerial-ace, facade, rest, attract, round, steel-wing, scald, swagger, sleep-talk, substitute]
+  eggMoves: [air-cutter, brine, gust, lucky-chant, me-first, mirror-move, mud-sport, steel-wing]
+  tutorMoves: [endeavor, icy-wind, pluck, roost, sleep-talk, snore, tailwind, uproar]
+  sourcePage: "439"
+
+- id: swanna
+  name: Swanna
+  types: [Water, Flying]
+  baseStats: {HP: 8, Attack: 9, Defense: 6, Special Attack: 9, Special Defense: 6, Speed: 10}
+  abilities: {basic: [keen-eye, big-pecks], advanced: [adaptability, hydration], high: [serene-grace]}
+  evolution: [{stage: 1, species: Ducklett}, {stage: 2, species: Swanna, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 53.4 lbs. / 24.2kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Flying]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 4, swim: 5, sky: 7, high-jump: 2, long-jump: 3, power: 2}
+  specialCapabilities: [fountain, guster]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {3: [water-sport], 6: [defog], 9: [wing-attack], 13: [water-pulse], 15: [aerial-ace], 19: [bubble-beam], 21: [feather-dance], 24: [aqua-ring], 27: [air-slash], 30: [roost], 34: [rain-dance], 40: [tailwind], 47: [brave-bird], 55: [hurricane]}
+  tmMoves: [fly, surf, dive, toxic, hail, hidden-power, ice-beam, hyper-beam, protect, rain-dance, roost, frustration, return, double-team, aerial-ace, facade, rest, attract, round, steel-wing, scald, giga-impact, swagger, sleep-talk, substitute]
+  tutorMoves: [endeavor, icy-wind, pluck, roost, sky-attack, sleep-talk, snore, tailwind, uproar]
+  sourcePage: "440"
+
+- id: tentacool
+  name: Tentacool
+  types: [Water, Poison]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 5, Special Defense: 10, Speed: 7}
+  abilities: {basic: [clear-body, rain-dish], advanced: [liquid-ooze, poison-touch], high: [illuminate]}
+  evolution: [{stage: 1, species: Tentacool}, {stage: 2, species: Tentacruel, minLevel: 25}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 100.3 lbs. / 45.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 3]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [poison-sting], 4: [supersonic], 7: [constrict], 10: [acid], 13: [toxic-spikes], 16: [water-pulse], 19: [wrap], 22: [acid-spray], 25: [bubble-beam], 28: [barrier], 31: [poison-jab], 34: [brine], 37: [screech], 40: [hex], 43: [sludge-wave], 46: [hydro-pump], 49: [wring-out]}
+  tmMoves: [cut, surf, waterfall, dive, toxic, hail, venoshock, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, thief, round, scald, payback, swords-dance, infestation, poison-jab, swagger, sleep-talk, substitute, dazzling-gleam, confide]
+  eggMoves: [acupressure, aqua-ring, aurora-beam, bubble, confuse-ray, haze, knock-off, mirror-coat, muddy-water, rapid-spin, safeguard, tickle]
+  tutorMoves: [bind, brine, dive, double-edge, giga-drain, icy-wind, knock-off, magic-coat, role-play, sleep-talk, snore]
+  sourcePage: "441"
+
+- id: tentacruel
+  name: Tentacruel
+  types: [Water, Poison]
+  baseStats: {HP: 8, Attack: 7, Defense: 7, Special Attack: 8, Special Defense: 12, Speed: 10}
+  abilities: {basic: [clear-body, rain-dish], advanced: [liquid-ooze, poison-touch], high: [illuminate]}
+  evolution: [{stage: 1, species: Tentacool}, {stage: 2, species: Tentacruel, minLevel: 25}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 121.3 lbs. / 55kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 3]
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 7, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}, reach]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {4: [supersonic], 7: [constrict], 10: [acid], 13: [toxic-spikes], 16: [water-pulse], 19: [wrap], 22: [acid-spray], 25: [bubble-beam], 28: [barrier], 32: [poison-jab], 36: [brine], 40: [screech], 44: [hex], 48: [sludge-wave], 52: [hydro-pump], 56: [wring-out]}
+  tmMoves: [cut, surf, waterfall, dive, toxic, hail, venoshock, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, thief, round, scald, payback, giga-impact, swords-dance, infestation, poison-jab, swagger, sleep-talk, substitute, dazzling-gleam, confide]
+  tutorMoves: [bind, brine, dive, double-edge, giga-drain, icy-wind, knock-off, magic-coat, reflect-type, role-play, sleep-talk, snore, wring-out]
+  heartScaleMoves: [reflect-type, wring-out]
+  sourcePage: "442"
+
+- id: frillish
+  name: Frillish
+  types: [Water, Ghost]
+  baseStats: {HP: 6, Attack: 4, Defense: 5, Special Attack: 7, Special Defense: 9, Speed: 4}
+  abilities: {basic: [water-absorb, cursed-body], advanced: [damp, liquid-ooze], high: [pressure]}
+  evolution: [{stage: 1, species: Frillish}, {stage: 2, species: Jellicent, minLevel: 35}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 72.8 lbs. / 33kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [darkvision, dead-silent, fountain, {capability: naturewalk, terrains: [Ocean]}, invisibility, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [bubble, water-sport], 5: [absorb], 9: [night-shade], 13: [bubble-beam], 17: [recover], 22: [water-pulse], 27: [ominous-wind], 32: [brine], 37: [rain-dance], 43: [hex], 49: [hydro-pump], 55: [wring-out], 61: [water-spout]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, energy-ball, scald, will-o-wisp, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam]
+  eggMoves: [acid-armor, confuse-ray, constrict, mist, pain-split, recover]
+  tutorMoves: [bind, dark-pulse, giga-drain, icy-wind, magic-coat, pain-split, sleep-talk, snore, spite, trick]
+  sourcePage: "443"
+
+- id: jellicent
+  name: Jellicent
+  types: [Water, Ghost]
+  baseStats: {HP: 10, Attack: 6, Defense: 7, Special Attack: 9, Special Defense: 11, Speed: 6}
+  abilities: {basic: [water-absorb, cursed-body], advanced: [damp, liquid-ooze], high: [pressure]}
+  evolution: [{stage: 1, species: Frillish}, {stage: 2, species: Jellicent, minLevel: 35}]
+  height: 7’ 3” / 2.2m
+  size: Large
+  weight: 297.6 lbs. / 135kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [darkvision, dead-silent, fountain, {capability: naturewalk, terrains: [Ocean]}, invisibility]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [absorb], 9: [night-shade], 13: [bubble-beam], 17: [recover], 22: [water-pulse], 27: [ominous-wind], 32: [brine], 37: [rain-dance], 45: [hex], 53: [hydro-pump], 61: [wring-out], 69: [water-spout]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, energy-ball, scald, will-o-wisp, giga-impact, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam]
+  tutorMoves: [bind, dark-pulse, giga-drain, icy-wind, magic-coat, pain-split, sleep-talk, snore, spite, trick, water-spout, wring-out]
+  heartScaleMoves: [water-spout, wring-out]
+  sourcePage: "444"
+
+- id: shellder
+  name: Shellder
+  types: [Water]
+  baseStats: {HP: 3, Attack: 7, Defense: 10, Special Attack: 5, Special Defense: 3, Speed: 4}
+  abilities: {basic: [shell-armor, overcoat], advanced: [shell-shield, wonder-skin], high: [skill-link]}
+  evolution: [{stage: 1, species: Shellder}, {stage: 2, species: Cloyster, condition: Water Stone, item: water-stone}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 8.8 lbs. / 4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 3]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 3, high-jump: 0, long-jump: 0, power: 1}
+  specialCapabilities: [gilled, fountain, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 1d6+1, Acrobatics: 1d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 4: [withdraw], 8: [supersonic], 13: [icicle-spear], 16: [protect], 20: [leer], 25: [clamp], 28: [ice-shard], 32: [razor-shell], 37: [aurora-beam], 40: [whirlpool], 44: [brine], 49: [iron-defense], 52: [ice-beam], 56: [shell-smash], 61: [hydro-pump]}
+  tmMoves: [surf, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, explosion, payback, swagger, sleep-talk, substitute]
+  eggMoves: [aqua-ring, avalanche, barrier, bubble-beam, icicle-spear, mud-shot, rapid-spin, rock-blast, screech, take-down, twineedle, water-pulse]
+  tutorMoves: [dive, double-edge, icy-wind, iron-defense, sleep-talk, snore, swift]
+  sourcePage: "445"
+
+- id: cloyster
+  name: Cloyster
+  types: [Water, Ice]
+  baseStats: {HP: 5, Attack: 10, Defense: 18, Special Attack: 9, Special Defense: 5, Speed: 7}
+  abilities: {basic: [shell-armor, overcoat], advanced: [shell-shield, wonder-skin], high: [skill-link]}
+  evolution: [{stage: 1, species: Shellder}, {stage: 2, species: Cloyster, condition: Water Stone, item: water-stone}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 292.1 lbs. / 132.5kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Water 3]
+  diet: [Herbivore]
+  habitat: [Arctic, Ocean]
+  capabilities: {overland: 2, swim: 5, high-jump: 0, long-jump: 0, power: 4}
+  specialCapabilities: [fountain, freezer, {capability: naturewalk, terrains: [Ocean]}, gilled]
+  skills: {Athletics: 2d6+1, Acrobatics: 1d6, Combat: 3d6, Stealth: 1d6+1, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {13: [spike-cannon], 28: [spikes], 52: [icicle-crash]}
+  tmMoves: [surf, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, double-team, torment, facade, rest, attract, round, explosion, payback, giga-impact, frost-breath, poison-jab, swagger, sleep-talk, substitute]
+  tutorMoves: [aurora-beam, avalanche, brine, dive, double-edge, hydro-pump, icy-wind, iron-defense, protect, shell-smash, signal-beam, sleep-talk, snore, supersonic, swift, toxic-spikes, water-pulse, withdraw]
+  heartScaleMoves: [aurora-beam, hydro-pump, protect, shell-smash, supersonic, toxic-spikes, withdraw]
+  sourcePage: "446"
+
+- id: krabby
+  name: Krabby
+  types: [Water]
+  baseStats: {HP: 3, Attack: 11, Defense: 9, Special Attack: 3, Special Defense: 3, Speed: 5}
+  abilities: {basic: [hyper-cutter, shell-armor], advanced: [parry, sheer-force], high: [dodge]}
+  evolution: [{stage: 1, species: Krabby}, {stage: 2, species: Kingler, minLevel: 25}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 14.3 lbs. / 6.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 3]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Beach]
+  capabilities: {overland: 5, swim: 3, burrow: 1, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [gilled, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [bubble, mud-sport], 5: [vice-grip], 9: [leer], 11: [harden], 15: [bubble-beam], 19: [mud-shot], 21: [metal-claw], 25: [stomp], 29: [protect], 31: [guillotine], 35: [slam], 39: [brine], 41: [crabhammer], 45: [flail]}
+  tmMoves: [cut, surf, strength, dive, hone-claws, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, thief, round, false-swipe, scald, fling, swords-dance, rock-slide, x-scissor, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [agility, ally-switch, amnesia, ancient-power, bide, chip-away, dig, endure, flail, haze, knock-off, slam, swords-dance, tickle]
+  tutorMoves: [ancient-power, body-slam, dive, double-edge, fury-cutter, icy-wind, iron-defense, knock-off, mud-slap, sleep-talk, snore, superpower, water-pulse]
+  sourcePage: "447"
+
+- id: kingler
+  name: Kingler
+  types: [Water]
+  baseStats: {HP: 6, Attack: 13, Defense: 12, Special Attack: 5, Special Defense: 5, Speed: 8}
+  abilities: {basic: [hyper-cutter, shell-armor], advanced: [parry, sheer-force], high: [hustle]}
+  evolution: [{stage: 1, species: Krabby}, {stage: 2, species: Kingler, minLevel: 25}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 132.3 lbs. / 60kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 3]
+  diet: [Carnivore]
+  habitat: [Beach]
+  capabilities: {overland: 6, swim: 4, burrow: 1, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [gilled]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [vice-grip], 9: [leer], 11: [harden], 15: [bubble-beam], 19: [mud-shot], 21: [metal-claw], 25: [stomp], 32: [protect], 37: [guillotine], 44: [slam], 51: [brine], 56: [crabhammer], 63: [flail]}
+  tmMoves: [cut, surf, strength, dive, hone-claws, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, thief, round, false-swipe, scald, fling, quash, giga-impact, swords-dance, rock-slide, x-scissor, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, body-slam, dive, double-edge, fury-cutter, icy-wind, iron-defense, knock-off, mud-slap, sleep-talk, snore, superpower, water-pulse, wide-guard]
+  heartScaleMoves: [wide-guard]
+  sourcePage: "448"
+
+- id: corphish
+  name: Corphish
+  types: [Water]
+  baseStats: {HP: 4, Attack: 8, Defense: 7, Special Attack: 5, Special Defense: 4, Speed: 4}
+  abilities: {basic: [hyper-cutter, shell-armor], advanced: [parry, torrent], high: [bully]}
+  evolution: [{stage: 1, species: Corphish}, {stage: 2, species: Crawdaunt, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 25.4 lbs. / 11.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Water 3]
+  hatchDays: 7
+  diet: [Carnivore]
+  habitat: [Marsh, Ocean]
+  capabilities: {overland: 4, burrow: 1, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [bubble], 5: [harden], 7: [vice-grip], 10: [leer], 14: [bubble-beam], 17: [protect], 20: [double-hit], 23: [knock-off], 26: [night-slash], 31: [razor-shell], 34: [taunt], 37: [swords-dance], 39: [crunch], 43: [crabhammer], 48: [guillotine]}
+  tmMoves: [cut, surf, strength, waterfall, hone-claws, toxic, hail, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, sludge-bomb, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, scald, fling, payback, swords-dance, rock-slide, x-scissor, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [ancient-power, aqua-jet, body-slam, chip-away, double-edge, dragon-dance, endeavor, knock-off, metal-claw, mud-sport, superpower, switcheroo, trump-card]
+  tutorMoves: [ancient-power, counter, double-edge, endeavor, fury-cutter, icy-wind, iron-defense, knock-off, mud-slap, sleep-talk, snore, spite, superpower, water-pulse, whirlpool]
+  sourcePage: "449"
+
+- id: crawdaunt
+  name: Crawdaunt
+  types: [Water, Dark]
+  baseStats: {HP: 6, Attack: 12, Defense: 9, Special Attack: 9, Special Defense: 6, Speed: 6}
+  abilities: {basic: [hyper-cutter, shell-armor], advanced: [parry, adaptability], high: [bully]}
+  evolution: [{stage: 1, species: Corphish}, {stage: 2, species: Crawdaunt, minLevel: 30}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 72.3 lbs. / 32.8kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Water 3]
+  diet: [Carnivore]
+  habitat: [Marsh, Ocean]
+  capabilities: {overland: 6, burrow: 1, swim: 5, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [darkvision, gilled]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6+1, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [harden], 7: [vice-grip], 10: [leer], 14: [bubble-beam], 17: [protect], 20: [double-hit], 23: [knock-off], 26: [night-slash], 30: [swift], 32: [razor-shell], 36: [taunt], 40: [swords-dance], 43: [crunch], 48: [crabhammer], 54: [guillotine]}
+  tmMoves: [cut, surf, strength, waterfall, dive, hone-claws, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, sludge-wave, sludge-bomb, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, scald, fling, payback, retaliate, giga-impact, swords-dance, rock-slide, x-scissor, swagger, sleep-talk, substitute, rock-smash, snarl, nature-power, dark-pulse]
+  tutorMoves: [ancient-power, avalanche, body-slam, counter, dark-pulse, dive, double-edge, endeavor, fury-cutter, guillotine, icy-wind, iron-defense, knock-off, mud-slap, sleep-talk, snore, spite, superpower, swift, water-pulse, whirlpool]
+  heartScaleMoves: [guillotine]
+  sourcePage: "450"
+
+- id: staryu
+  name: Staryu
+  types: [Water]
+  baseStats: {HP: 3, Attack: 5, Defense: 6, Special Attack: 7, Special Defense: 6, Speed: 9}
+  abilities: {basic: [natural-cure, illuminate], advanced: [analytic, starswirl], high: [defy-death]}
+  evolution: [{stage: 1, species: Staryu}, {stage: 2, species: Starmie, minLevel: 20, condition: Water Stone, item: water-stone}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 76.1 lbs. / 34.5kg
+  weightClass: 3
+  genderRatio: Hermaphrodite
+  eggGroups: [Water 3]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 3, sky: 4, high-jump: 2, long-jump: 4, power: 2}
+  specialCapabilities: [fountain, gilled, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 4d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [harden, tackle], 4: [water-gun], 7: [rapid-spin], 10: [recover], 13: [psywave], 16: [swift], 18: [bubble-beam], 22: [camouflage], 24: [gyro-ball], 28: [brine], 31: [minimize], 35: [reflect-type], 37: [power-gem], 40: [confuse-ray], 42: [psychic], 46: [light-screen], 49: [cosmic-power], 53: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, double-team, reflect, facade, rest, round, scald, flash, thunder-wave, gyro-ball, psych-up, swagger, sleep-talk, substitute, flash-cannon, dazzling-gleam, confide]
+  tutorMoves: [brine, dive, double-edge, gravity, icy-wind, magic-coat, pain-split, recycle, role-play, signal-beam, sleep-talk, snore, swift, twister, water-pulse]
+  sourcePage: "451"
+
+- id: starmie
+  name: Starmie
+  types: [Water, Psychic]
+  baseStats: {HP: 6, Attack: 8, Defense: 9, Special Attack: 10, Special Defense: 9, Speed: 12}
+  abilities: {basic: [natural-cure, illuminate], advanced: [analytic, starswirl], high: [defy-death]}
+  evolution: [{stage: 1, species: Staryu}, {stage: 2, species: Starmie, minLevel: 20, condition: Water Stone, item: water-stone}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 176.4 lbs. / 80kg
+  weightClass: 4
+  genderRatio: Hermaphrodite
+  eggGroups: [Water 3]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 6, sky: 6, high-jump: 2, long-jump: 3, power: 3}
+  specialCapabilities: [fountain, gilled]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 4d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {4: [water-gun], 7: [rapid-spin], 10: [recover], 13: [psywave], 16: [swift], 18: [bubble-beam], 22: [camouflage], 24: [gyro-ball], 28: [brine], 31: [minimize], 35: [reflect-type], 37: [power-gem], 40: [confuse-ray], 42: [psychic], 46: [light-screen], 49: [cosmic-power], 53: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, psyshock, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, double-team, reflect, facade, rest, round, scald, giga-impact, flash, thunder-wave, gyro-ball, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, dazzling-gleam, confide]
+  tutorMoves: [avalanche, brine, dive, double-edge, gravity, hydro-pump, icy-wind, magic-coat, pain-split, rapid-spin, recover, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, swift, trick, twister, water-gun, water-pulse, wonder-room]
+  heartScaleMoves: [hydro-pump, rapid-spin, recover, swift, water-gun]
+  sourcePage: "452"
+
+- id: psyduck
+  name: Psyduck
+  types: [Water]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 6}
+  abilities: {basic: [cloud-nine, damp], advanced: [mind-mold, swift-swim], high: [migraine]}
+  evolution: [{stage: 1, species: Psyduck}, {stage: 2, species: Golduck, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 43.2 lbs. / 19.6kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 1d6, Perception: 1d6, Focus: 4d6}
+  levelUpMoves: {1: [scratch, water-sport], 4: [tail-whip], 8: [water-gun], 11: [confusion], 15: [fury-swipes], 18: [water-pulse], 22: [disable], 25: [screech], 29: [aqua-tail], 32: [zen-headbutt], 36: [soak], 39: [psych-up], 43: [amnesia], 46: [hydro-pump], 50: [wonder-room]}
+  tmMoves: [surf, strength, waterfall, dive, hone-claws, psyshock, calm-mind, toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, return, dig, psychic, brick-break, double-team, aerial-ace, facade, rest, attract, round, scald, fling, shadow-claw, flash, psych-up, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [clear-smog, confuse-ray, cross-chop, encore, foresight, future-sight, hypnosis, light-screen, mud-bomb, psybeam, psychic, refresh, secret-power, simple-beam, sleep-talk, synchronoise, yawn]
+  tutorMoves: [aqua-tail, body-slam, brine, counter, dive, double-edge, dynamic-punch, focus-punch, ice-punch, icy-wind, iron-tail, low-kick, magic-coat, mega-kick, mega-punch, mud-slap, role-play, seismic-toss, signal-beam, sleep-talk, snore, swift, telekinesis, wonder-room, worry-seed, zen-headbutt]
+  sourcePage: "453"
+
+- id: golduck
+  name: Golduck
+  types: [Water]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 9}
+  abilities: {basic: [cloud-nine, damp], advanced: [hydration, swift-swim], high: [vanguard]}
+  evolution: [{stage: 1, species: Psyduck}, {stage: 2, species: Golduck, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 168.9 lbs. / 76.6kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  diet: [Omnivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 5, swim: 6, high-jump: 2, long-jump: 2, power: 5}
+  specialCapabilities: [telepath, telekinetic, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {4: [tail-whip], 8: [water-gun], 11: [confusion], 15: [fury-swipes], 18: [water-pulse], 22: [disable], 25: [screech], 29: [aqua-tail], 32: [zen-headbutt], 38: [soak], 43: [psych-up], 49: [amnesia], 54: [hydro-pump], 60: [wonder-room]}
+  tmMoves: [surf, strength, waterfall, dive, hone-claws, psyshock, calm-mind, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, return, dig, psychic, brick-break, double-team, aerial-ace, facade, rest, attract, low-sweep, round, focus-blast, scald, fling, shadow-claw, giga-impact, flash, psych-up, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [aqua-jet, aqua-tail, body-slam, brine, counter, dive, double-edge, dynamic-punch, focus-punch, fury-cutter, ice-punch, icy-wind, iron-tail, low-kick, magic-coat, mega-kick, mega-punch, mud-slap, role-play, seismic-toss, signal-beam, sleep-talk, snore, swift, telekinesis, water-sport, wonder-room, worry-seed, zen-headbutt]
+  heartScaleMoves: [aqua-jet, water-sport]
+  sourcePage: "454"
+
+- id: wooper
+  name: Wooper
+  types: [Water, Ground]
+  baseStats: {HP: 6, Attack: 5, Defense: 5, Special Attack: 3, Special Defense: 3, Speed: 2}
+  abilities: {basic: [poison-point, water-absorb], advanced: [damp, rain-dish], high: [unaware]}
+  evolution: [{stage: 1, species: Wooper}, {stage: 2, species: Quagsire, minLevel: 20}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 18.7 lbs. / 8.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 5, swim: 4, high-jump: 3, long-jump: 3, power: 1}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tail-whip, water-gun], 5: [mud-sport], 9: [mud-shot], 15: [slam], 19: [mud-bomb], 23: [amnesia], 29: [yawn], 33: [earthquake], 37: [rain-dance], 43: [haze, mist], 47: [muddy-water]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, earthquake, return, dig, double-team, sludge-wave, sludge-bomb, sandstorm, facade, rest, attract, round, scald, flash, bulldoze, infestation, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [acid-spray, after-you, ancient-power, body-slam, counter, curse, double-kick, eerie-impulse, encore, guard-swap, mud-sport, recover, safeguard, sleep-talk, spit-up, stockpile, swallow]
+  tutorMoves: [after-you, ancient-power, aqua-tail, defense-curl, dive, double-edge, dynamic-punch, earth-power, ice-punch, icy-wind, iron-tail, mud-slap, rollout, sleep-talk, snore, water-pulse]
+  sourcePage: "455"
+
+- id: quagsire
+  name: Quagsire
+  types: [Water, Ground]
+  baseStats: {HP: 10, Attack: 9, Defense: 9, Special Attack: 7, Special Defense: 7, Speed: 4}
+  abilities: {basic: [poison-point, water-absorb], advanced: [damp, rain-dish], high: [unaware]}
+  evolution: [{stage: 1, species: Wooper}, {stage: 2, species: Quagsire, minLevel: 20}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 165.3 lbs. / 75kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 6, swim: 5, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6}
+  levelUpMoves: {1: [tail-whip, water-gun], 5: [mud-sport], 9: [mud-shot], 15: [slam], 19: [mud-bomb], 24: [amnesia], 31: [yawn], 36: [earthquake], 41: [rain-dance], 48: [haze, mist], 53: [muddy-water]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, earthquake, return, dig, brick-break, double-team, sludge-wave, sludge-bomb, sandstorm, rock-tomb, facade, rest, attract, thief, round, focus-blast, scald, fling, giga-impact, flash, stone-edge, bulldoze, rock-slide, infestation, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [after-you, ancient-power, aqua-tail, body-slam, counter, defense-curl, dive, double-edge, dynamic-punch, earth-power, focus-punch, ice-punch, icy-wind, iron-tail, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, sleep-talk, snore, water-pulse]
+  sourcePage: "456"
+
+- id: seel
+  name: Seel
+  types: [Water]
+  baseStats: {HP: 7, Attack: 5, Defense: 6, Special Attack: 5, Special Defense: 7, Speed: 5}
+  abilities: {basic: [thick-fat, winters-kiss], advanced: [ice-body, hydration], high: [frostbite]}
+  evolution: [{stage: 1, species: Seel}, {stage: 2, species: Dewgong, minLevel: 30}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 198.4 lbs. / 90kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Arctic, Ocean]
+  capabilities: {overland: 4, swim: 5, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean, Tundra]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [headbutt], 3: [growl], 7: [water-sport], 11: [icy-wind], 13: [encore], 17: [ice-shard], 21: [rest], 23: [aqua-ring], 27: [aurora-beam], 31: [aqua-jet], 33: [brine], 37: [take-down], 41: [dive], 43: [aqua-tail], 47: [ice-beam], 51: [safeguard], 53: [hail]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, attract, thief, round, echoed-voice, fling, swagger, sleep-talk, substitute]
+  eggMoves: [belch, disable, encore, entrainment, fake-out, horn-drill, icicle-spear, lick, perish-song, signal-beam, slam, sleep-talk, spit-up, stockpile, swallow, water-pulse]
+  tutorMoves: [aqua-tail, body-slam, dive, double-edge, drill-run, icy-wind, iron-tail, signal-beam, sleep-talk, snore]
+  sourcePage: "457"
+
+- id: dewgong
+  name: Dewgong
+  types: [Water, Ice]
+  baseStats: {HP: 9, Attack: 7, Defense: 8, Special Attack: 7, Special Defense: 10, Speed: 7}
+  abilities: {basic: [thick-fat, winters-kiss], advanced: [ice-body, hydration], high: [frostbite]}
+  evolution: [{stage: 1, species: Seel}, {stage: 2, species: Dewgong, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 264.6 lbs. / 120kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  diet: [Carnivore]
+  habitat: [Arctic, Ocean]
+  capabilities: {overland: 5, swim: 7, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [freezer, {capability: naturewalk, terrains: [Ocean, Tundra]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 1d6+1, Perception: 2d6+1, Focus: 3d6+2}
+  levelUpMoves: {3: [growl], 7: [signal-beam], 11: [icy-wind], 13: [encore], 17: [ice-shard], 21: [rest], 23: [aqua-ring], 27: [aurora-beam], 31: [aqua-jet], 33: [brine], 34: [sheer-cold], 39: [take-down], 45: [dive], 49: [aqua-tail], 55: [ice-beam], 61: [safeguard], 65: [hail]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, attract, thief, round, echoed-voice, fling, giga-impact, frost-breath, swagger, sleep-talk, substitute]
+  tutorMoves: [aqua-tail, avalanche, body-slam, dive, double-edge, drill-run, icy-wind, iron-tail, signal-beam, sleep-talk, snore, water-pulse]
+  heartScaleMoves: [icy-wind, signal-beam]
+  sourcePage: "458"
+
+- id: shellos
+  name: Shellos
+  types: [Water]
+  baseStats: {HP: 8, Attack: 5, Defense: 5, Special Attack: 6, Special Defense: 6, Speed: 3}
+  abilities: {basic: [sticky-hold, storm-drain], advanced: [life-force, sand-force], high: [defy-death]}
+  evolution: [{stage: 1, species: Shellos}, {stage: 2, species: Gastrodon, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 13.9 lbs. / 6.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Indeterminate]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 2, swim: 4, high-jump: 1, long-jump: 0, power: 1}
+  specialCapabilities: [amorphous, gilled, wallclimber, {capability: naturewalk, terrains: [Wetlands]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [mud-slap], 2: [mud-sport], 4: [harden], 7: [water-pulse], 11: [mud-bomb], 16: [hidden-power], 22: [rain-dance], 29: [body-slam], 37: [muddy-water], 46: [recover]}
+  tmMoves: [surf, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, infestation, swagger, sleep-talk, substitute]
+  eggMoves: [acid-armor, amnesia, brine, clear-smog, counter, curse, fissure, memento, mirror-coat, mist, sludge, spit-up, stockpile, swallow, trump-card, yawn]
+  tutorMoves: [ancient-power, dive, earth-power, icy-wind, pain-split, sleep-talk, snore, string-shot]
+  sourcePage: "459"
+
+- id: gastrodon
+  name: Gastrodon
+  types: [Water, Ground]
+  baseStats: {HP: 11, Attack: 8, Defense: 7, Special Attack: 9, Special Defense: 8, Speed: 4}
+  abilities: {basic: [sticky-hold, storm-drain], advanced: [life-force, sand-force], high: [defy-death]}
+  evolution: [{stage: 1, species: Shellos}, {stage: 2, species: Gastrodon, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 65.9 lbs. / 29.9kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Indeterminate]
+  diet: [Herbivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 3, swim: 6, high-jump: 1, long-jump: 0, power: 3}
+  specialCapabilities: [amorphous, gilled, wallclimber, {capability: naturewalk, terrains: [Wetlands]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {2: [mud-sport], 4: [harden], 7: [water-pulse], 11: [mud-bomb], 16: [hidden-power], 22: [rain-dance], 29: [body-slam], 41: [muddy-water], 54: [recover]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, double-team, sludge-wave, sludge-bomb, sandstorm, rock-tomb, facade, rest, attract, round, scald, giga-impact, flash, stone-edge, bulldoze, rock-slide, infestation, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, block, brine, dive, earth-power, icy-wind, mud-slap, pain-split, sleep-talk, snore, string-shot, whirlpool]
+  sourcePage: "460"
+
+- id: buizel
+  name: Buizel
+  types: [Water]
+  baseStats: {HP: 6, Attack: 7, Defense: 4, Special Attack: 6, Special Defense: 3, Speed: 9}
+  abilities: {basic: [vanguard, swift-swim], advanced: [speed-boost, water-veil], high: [maelstrom-pulse]}
+  evolution: [{stage: 1, species: Buizel}, {stage: 2, species: Floatzel, minLevel: 25}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 65 lbs. / 29.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Freshwater, Grassland]
+  capabilities: {overland: 6, swim: 5, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean, Wetlands]}, fountain, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [sonic-boom], 4: [growl], 7: [water-sport], 11: [quick-attack], 15: [water-gun], 18: [pursuit], 21: [swift], 24: [aqua-jet], 27: [double-hit], 31: [whirlpool], 35: [razor-wind], 38: [aqua-tail], 41: [agility], 45: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, bulk-up, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, facade, rest, attract, round, echoed-voice, scald, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [aqua-ring, aqua-tail, baton-pass, double-slap, fury-cutter, fury-swipes, headbutt, me-first, mud-slap, odor-sleuth, slash, soak, switcheroo, tail-slap]
+  tutorMoves: [aqua-tail, brine, dive, focus-punch, ice-punch, icy-wind, iron-tail, mud-slap, sleep-talk, snore, swift, water-pulse]
+  sourcePage: "461"
+
+- id: floatzel
+  name: Floatzel
+  types: [Water]
+  baseStats: {HP: 9, Attack: 11, Defense: 6, Special Attack: 9, Special Defense: 5, Speed: 12}
+  abilities: {basic: [vanguard, swift-swim], advanced: [speed-boost, water-veil], high: [maelstrom-pulse]}
+  evolution: [{stage: 1, species: Buizel}, {stage: 2, species: Floatzel, minLevel: 25}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 73.9 lbs. / 33.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  diet: [Omnivore]
+  habitat: [Freshwater, Grassland]
+  capabilities: {overland: 7, swim: 6, high-jump: 3, long-jump: 3, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean, Wetlands]}, fountain]
+  skills: {Athletics: 4d6+1, Acrobatics: 5d6, Combat: 3d6, Stealth: 2d6+2, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {4: [growl], 7: [water-sport], 11: [quick-attack], 15: [water-gun], 18: [pursuit], 21: [swift], 24: [aqua-jet], 29: [double-hit], 35: [whirlpool], 41: [razor-wind], 46: [aqua-tail], 51: [agility], 57: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, bulk-up, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, torment, facade, rest, attract, round, echoed-voice, focus-blast, scald, payback, giga-impact, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [aqua-tail, brine, crunch, dive, focus-punch, ice-fang, ice-punch, icy-wind, iron-tail, low-kick, mud-slap, sleep-talk, snore, swift, water-pulse]
+  heartScaleMoves: [ice-fang]
+  sourcePage: "462"
+
+- id: remoraid
+  name: Remoraid
+  types: [Water]
+  baseStats: {HP: 4, Attack: 7, Defense: 4, Special Attack: 7, Special Defense: 4, Speed: 7}
+  abilities: {basic: [hustle, sniper], advanced: [beam-cannon, targeting-system], high: [moody]}
+  evolution: [{stage: 1, species: Remoraid}, {stage: 2, species: Octillery, minLevel: 25}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 6, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 2d6, Perception: 3d6+2, Focus: 2d6}
+  levelUpMoves: {1: [water-gun], 6: [lock-on], 10: [psybeam], 14: [aurora-beam], 18: [bubble-beam], 22: [focus-energy], 26: [water-pulse], 30: [signal-beam], 34: [ice-beam], 38: [bullet-seed], 42: [hydro-pump], 46: [hyper-beam], 50: [soak]}
+  tmMoves: [surf, waterfall, dive, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, return, psychic, double-team, flamethrower, fire-blast, facade, rest, attract, thief, round, scald, charge-beam, incinerate, thunder-wave, swagger, sleep-talk, substitute]
+  eggMoves: [acid-spray, aurora-beam, entrainment, flail, haze, mud-shot, octazooka, rock-blast, screech, snore, supersonic, swift, water-pulse, water-spout, thunder-wave]
+  tutorMoves: [bounce, brine, defense-curl, double-edge, dive, gunk-shot, icy-wind, mud-slap, seed-bomb, signal-beam, sleep-talk, snore, string-shot, swift]
+  sourcePage: "463"
+
+- id: octillery
+  name: Octillery
+  types: [Water]
+  baseStats: {HP: 8, Attack: 11, Defense: 8, Special Attack: 11, Special Defense: 8, Speed: 5}
+  abilities: {basic: [suction-cups, sniper], advanced: [beam-cannon, targeting-system], high: [moody]}
+  evolution: [{stage: 1, species: Remoraid}, {stage: 2, species: Octillery, minLevel: 25}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 62.8 lbs. / 28.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Water 2]
+  diet: [Omnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 6, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [amorphous, {capability: naturewalk, terrains: [Ocean]}, fountain, gilled]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 2d6, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {6: [constrict], 10: [psybeam], 14: [aurora-beam], 18: [bubble-beam], 22: [focus-energy], 25: [octazooka], 28: [wring-out], 34: [signal-beam], 40: [ice-beam], 46: [bullet-seed], 52: [hydro-pump], 58: [hyper-beam], 64: [soak]}
+  tmMoves: [surf, waterfall, dive, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, return, psychic, double-team, sludge-wave, flamethrower, sludge-bomb, fire-blast, facade, rest, attract, thief, round, energy-ball, scald, charge-beam, incinerate, payback, giga-impact, thunder-wave, swagger, sleep-talk, substitute, flash-cannon]
+  tutorMoves: [aurora-beam, bind, bounce, brine, defense-curl, double-edge, dive, gunk-shot, icy-wind, mud-slap, rock-blast, seismic-toss, seed-bomb, signal-beam, sleep-talk, snore, string-shot, swift, water-pulse]
+  heartScaleMoves: [gunk-shot, rock-blast]
+  sourcePage: "464"
+
+- id: mantyke
+  name: Mantyke
+  types: [Water, Flying]
+  baseStats: {HP: 5, Attack: 2, Defense: 5, Special Attack: 6, Special Defense: 12, Speed: 5}
+  abilities: {basic: [water-absorb, wonder-skin], advanced: [serene-grace, swift-swim], high: [water-veil]}
+  evolution: [{stage: 1, species: Mantyke}, {stage: 2, species: Mantine, minLevel: 10, condition: interact with a Remoraid}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 143.3 lbs. / 65kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1]
+  hatchDays: 13
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, high-jump: 2, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 2d6, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [bubble, tackle], 3: [supersonic], 7: [bubble-beam], 11: [confuse-ray], 14: [wing-attack], 16: [headbutt], 19: [water-pulse], 23: [wide-guard], 27: [take-down], 32: [agility], 36: [air-slash], 39: [aqua-ring], 46: [bounce], 49: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, double-team, aerial-ace, facade, rest, attract, round, scald, acrobatics, bulldoze, rock-slide, swagger, sleep-talk, substitute]
+  eggMoves: [amnesia, haze, hydro-pump, mirror-coat, mud-sport, rock-slide, signal-beam, slam, splash, tailwind, twister, water-sport, wide-guard]
+  tutorMoves: [air-cutter, bounce, dive, helping-hand, icy-wind, mud-slap, signal-beam, sleep-talk, snore, swift, whirlpool]
+  sourcePage: "465"
+
+- id: mantine
+  name: Mantine
+  types: [Water, Flying]
+  baseStats: {HP: 7, Attack: 4, Defense: 7, Special Attack: 8, Special Defense: 14, Speed: 7}
+  abilities: {basic: [water-absorb, wonder-skin], advanced: [serene-grace, swift-swim], high: [water-veil]}
+  evolution: [{stage: 1, species: Mantyke}, {stage: 2, species: Mantine, minLevel: 10, condition: interact with a Remoraid}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 485 lbs. / 220kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Water 1]
+  diet: [Omnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 8, sky: 8, high-jump: 3, long-jump: 3, power: 5}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6}
+  levelUpMoves: {3: [supersonic], 7: [bubble-beam], 11: [confuse-ray], 14: [wing-attack], 16: [headbutt], 19: [water-pulse], 23: [wide-guard], 27: [take-down], 32: [agility], 36: [air-slash], 39: [aqua-ring], 46: [bounce], 49: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, scald, acrobatics, giga-impact, bulldoze, rock-slide, swagger, sleep-talk, substitute]
+  tutorMoves: [air-cutter, aqua-tail, body-slam, bounce, brine, bullet-seed, dive, double-edge, gunk-shot, helping-hand, icy-wind, iron-head, mud-slap, psybeam, seed-bomb, signal-beam, sleep-talk, snore, string-shot, swift, tailwind]
+  heartScaleMoves: [bullet-seed, psybeam, signal-beam]
+  sourcePage: "466"
+
+- id: magikarp
+  name: Magikarp
+  types: [Water]
+  baseStats: {HP: 2, Attack: 1, Defense: 6, Special Attack: 2, Special Defense: 2, Speed: 8}
+  abilities: {basic: [bulletproof, simple], advanced: [decoy, swift-swim], high: [rattled]}
+  evolution: [{stage: 1, species: Magikarp}, {stage: 2, species: Gyarados, minLevel: 20}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 22 lbs. / 10kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 2, Dragon]
+  hatchDays: 2
+  diet: [Herbivore]
+  habitat: [Freshwater, Ocean]
+  capabilities: {overland: 1, swim: 5, high-jump: 3, long-jump: 3, power: 1}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6, Perception: 1d6, Focus: 2d6}
+  levelUpMoves: {1: [splash], 15: [tackle], 30: [flail]}
+  tutorMoves: [bounce]
+  sourcePage: "467"
+
+- id: gyarados
+  name: Gyarados
+  types: [Water, Flying]
+  baseStats: {HP: 10, Attack: 13, Defense: 8, Special Attack: 6, Special Defense: 10, Speed: 8}
+  abilities: {basic: [intimidate, frighten], advanced: [steadfast, swift-swim], high: [moxie]}
+  evolution: [{stage: 1, species: Magikarp}, {stage: 2, species: Gyarados, minLevel: 20}]
+  height: 21’ 4” / 6.5m
+  size: Huge
+  weight: 518.1 lbs. / 235kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Water 2, Dragon]
+  diet: [Carnivore]
+  habitat: [Freshwater, Ocean]
+  capabilities: {overland: 5, swim: 6, high-jump: 4, long-jump: 4, power: 13}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain, reach, {capability: mountable-x, value: 4}]
+  skills: {Athletics: 6d6+1, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {20: [bite], 23: [dragon-rage], 26: [leer], 29: [twister], 32: [ice-fang], 35: [aqua-tail], 38: [rain-dance], 41: [crunch], 44: [hydro-pump], 47: [dragon-dance], 50: [hyper-beam]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, earthquake, return, double-team, flamethrower, sandstorm, fire-blast, torment, facade, rest, attract, round, scald, incinerate, payback, giga-impact, stone-edge, thunder-wave, bulldoze, dragon-tail, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  tutorMoves: [aqua-tail, avalanche, body-slam, bounce, brine, dark-pulse, dive, double-edge, dragon-pulse, icy-wind, iron-head, iron-tail, outrage, sleep-talk, snore, spite, thrash, twister, uproar, water-pulse]
+  heartScaleMoves: [thrash]
+  forms: [{name: Mega Evolution, types: [Water, Dark], ability: mold-breaker, statChanges: {Attack: 3, Defense: 3, Special Attack: 1, Special Defense: 3}}]
+  sourcePage: "468"
+
+- id: feebas
+  name: Feebas
+  types: [Water]
+  baseStats: {HP: 2, Attack: 2, Defense: 2, Special Attack: 1, Special Defense: 6, Speed: 8}
+  abilities: {basic: [ugly, swift-swim], advanced: [torrent, klutz], high: [simple]}
+  evolution: [{stage: 1, species: Feebas}, {stage: 2, species: Milotic, minLevel: 20, condition: Beauty 6 Beauty Dice or Prism Scale, item: prism-scale}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 16.3 lbs. / 7.4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 1, swim: 5, high-jump: 4, long-jump: 4, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, fountain, gilled, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6, Perception: 1d6, Focus: 2d6}
+  levelUpMoves: {1: [splash], 15: [tackle], 30: [flail]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, swagger, sleep-talk, substitute]
+  eggMoves: [brine, captivate, confuse-ray, dragon-pulse, dragon-breath, haze, hypnosis, iron-tail, light-screen, mirror-coat, mist, mud-sport, tickle]
+  tutorMoves: [dive, double-edge, dragon-pulse, icy-wind, iron-tail, sleep-talk, snore, swift, water-pulse, whirlpool]
+  sourcePage: "469"
+
+- id: milotic
+  name: Milotic
+  types: [Water]
+  baseStats: {HP: 10, Attack: 6, Defense: 8, Special Attack: 10, Special Defense: 13, Speed: 8}
+  abilities: {basic: [marvel-scale, competitive], advanced: [cute-charm, beautiful], high: [gentle-vibe]}
+  evolution: [{stage: 1, species: Feebas}, {stage: 2, species: Milotic, minLevel: 20, condition: 6 Beauty Dice or Prism Scale, item: prism-scale}]
+  height: 20’ 4” / 6.2m
+  size: Large
+  weight: 357.1 lbs. / 162kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  diet: [Omnivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 5, swim: 6, high-jump: 4, long-jump: 4, power: 8}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain, {capability: mountable-x, value: 4}]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 3d6+2, Stealth: 2d6, Perception: 4d6, Focus: 4d6+2}
+  levelUpMoves: {4: [water-sport], 7: [refresh], 11: [disarming-voice], 14: [twister], 17: [water-pulse], 21: [aqua-ring], 24: [captivate], 27: [dragon-tail], 31: [recover], 34: [aqua-tail], 37: [attract], 41: [safeguard], 44: [coil], 47: [hydro-pump], 51: [rain-dance]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, attract, round, scald, giga-impact, psych-up, bulldoze, dragon-tail, swagger, sleep-talk, substitute]
+  tutorMoves: [aqua-tail, avalanche, bind, body-slam, dive, double-edge, dragon-pulse, icy-wind, iron-head, iron-tail, magic-coat, mud-slap, role-play, sleep-talk, snore, swift, twister, water-gun, whirlpool, wrap]
+  heartScaleMoves: [water-gun, wrap]
+  sourcePage: "470"
+
+- id: wailmer
+  name: Wailmer
+  types: [Water]
+  baseStats: {HP: 13, Attack: 7, Defense: 4, Special Attack: 7, Special Defense: 4, Speed: 6}
+  abilities: {basic: [oblivious, water-veil], advanced: [thick-fat, hydration], high: [pressure]}
+  evolution: [{stage: 1, species: Wailmer}, {stage: 2, species: Wailord, minLevel: 40}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 286.6 lbs. / 130kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Field, Water 2]
+  hatchDays: 25
+  diet: [Filter Feeder]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 4, high-jump: 3, long-jump: 3, power: 5}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Ocean]}, underdog, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 1d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [splash], 4: [growl], 7: [water-gun], 10: [rollout], 13: [whirlpool], 16: [astonish], 19: [water-pulse], 22: [mist], 25: [brine], 29: [rest], 33: [dive], 37: [amnesia], 41: [water-spout], 45: [bounce], 49: [hydro-pump], 53: [heavy-slam]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, facade, rest, attract, round, echoed-voice, scald, bulldoze, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [aqua-ring, body-slam, clear-smog, curse, defense-curl, double-edge, fissure, sleep-talk, snore, soak, swagger, thrash, tickle, zen-headbutt]
+  tutorMoves: [avalanche, bounce, dive, hyper-voice, icy-wind, rollout, sleep-talk, snore, zen-headbutt]
+  sourcePage: "471"
+
+- id: wailord
+  name: Wailord
+  types: [Water]
+  baseStats: {HP: 17, Attack: 9, Defense: 5, Special Attack: 9, Special Defense: 5, Speed: 6}
+  abilities: {basic: [oblivious, water-veil], advanced: [thick-fat, hydration], high: [pressure]}
+  evolution: [{stage: 1, species: Wailmer}, {stage: 2, species: Wailord, minLevel: 40}]
+  height: 47’ 7” / 14.5m
+  size: Gigantic
+  weight: 877.4 lbs. / 398kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Field, Water 2]
+  diet: [Filter Feeder]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 7, high-jump: 3, long-jump: 3, power: 12}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, fountain, {capability: mountable-x, value: 20}]
+  skills: {Athletics: 5d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 1d6-3, Perception: 2d6, Focus: 4d6}
+  levelUpMoves: {4: [growl], 7: [water-gun], 10: [rollout], 13: [whirlpool], 16: [astonish], 19: [water-pulse], 22: [mist], 25: [brine], 29: [rest], 33: [water-spout], 37: [amnesia], 44: [dive], 51: [bounce], 58: [hydro-pump], 65: [heavy-slam]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, facade, rest, attract, round, echoed-voice, scald, giga-impact, bulldoze, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [avalanche, block, body-slam, bounce, defense-curl, double-edge, dive, hyper-voice, icy-wind, iron-head, rollout, sleep-talk, snore, zen-headbutt]
+  sourcePage: "472"
+
+- id: clauncher
+  name: Clauncher
+  types: [Water]
+  baseStats: {HP: 5, Attack: 5, Defense: 6, Special Attack: 6, Special Defense: 6, Speed: 4}
+  abilities: {basic: [shell-armor], advanced: [sniper, sheer-force, swift-swim], high: [mega-launcher]}
+  evolution: [{stage: 1, species: Clauncher}, {stage: 2, species: Clawitzer, minLevel: 35}]
+  height: 1’ 08” / 0.5m
+  size: Small
+  weight: 18.3 lbs. / 8.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Water 3]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6+3, Focus: 3d6+1}
+  levelUpMoves: {1: [splash, water-gun], 7: [water-sport], 9: [vice-grip], 12: [bubble], 16: [flail], 20: [bubble-beam], 25: [swords-dance], 30: [crabhammer], 34: [water-pulse], 39: [smack-down], 43: [aqua-jet], 48: [muddy-water]}
+  tmMoves: [cut, surf, waterfall, toxic, venoshock, hidden-power, ice-beam, protect, rain-dance, frustration, smack-down, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, scald, swords-dance, rock-slide, swagger, sleep-talk, u-turn, substitute, flash-cannon, confide]
+  eggMoves: [aqua-jet, crabhammer, endure, entrainment, helping-hand]
+  tutorMoves: [aqua-tail, bounce, dragon-pulse, helping-hand, icy-wind, iron-tail, snore, water-pulse]
+  sourcePage: "473"
+
+- id: clawitzer
+  name: Clawitzer
+  types: [Water]
+  baseStats: {HP: 7, Attack: 7, Defense: 9, Special Attack: 12, Special Defense: 9, Speed: 6}
+  abilities: {basic: [shell-armor], advanced: [sniper, sheer-force, swift-swim], high: [mega-launcher]}
+  evolution: [{stage: 1, species: Clauncher}, {stage: 2, species: Clawitzer, minLevel: 35}]
+  height: 4’ 03” / 1.3m
+  size: Medium
+  weight: 77.8 lbs. / 35.3kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Water 3]
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 6, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, fountain]
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 2d6, Perception: 5d6+3, Focus: 3d6+1}
+  levelUpMoves: {1: [splash, water-gun], 7: [water-sport], 9: [vice-grip], 12: [bubble], 16: [flail], 20: [bubble-beam], 25: [swords-dance], 30: [crabhammer], 34: [water-pulse], 42: [smack-down], 47: [aqua-jet], 53: [muddy-water], 57: [dark-pulse], 63: [dragon-pulse], 67: [aura-sphere]}
+  tmMoves: [cut, surf, waterfall, toxic, venoshock, hidden-power, ice-beam, hyper-beam, protect, rain-dance, frustration, smack-down, return, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, focus-blast, scald, giga-impact, swords-dance, rock-slide, swagger, sleep-talk, u-turn, substitute, flash-cannon, dark-pulse, confide]
+  tutorMoves: [aqua-tail, aura-sphere, bounce, dark-pulse, dragon-pulse, heal-pulse, helping-hand, icy-wind, iron-tail, snore, water-pulse]
+  heartScaleMoves: [aura-sphere, dark-pulse, dragon-pulse, heal-pulse]
+  sourcePage: "474"
+
+- id: panpour
+  name: Panpour
+  types: [Water]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 6}
+  abilities: {basic: [decoy, gluttony], advanced: [rain-dish, water-absorb], high: [torrent]}
+  evolution: [{stage: 1, species: Panpour}, {stage: 2, species: Simipour, minLevel: 20, condition: Water Stone, item: water-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 29.8 lbs. / 13.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [scratch, play-nice], 4: [leer], 7: [lick], 10: [water-gun], 13: [fury-swipes], 16: [water-sport], 19: [bite], 22: [scald], 25: [taunt], 28: [fling], 31: [acrobatics], 34: [brine], 37: [recycle], 40: [natural-gift], 43: [crunch]}
+  tmMoves: [cut, surf, waterfall, dive, hone-claws, toxic, hail, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, double-team, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, scald, fling, acrobatics, shadow-claw, payback, grass-knot, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [aqua-ring, aqua-tail, astonish, covet, disarming-voice, hydro-pump, low-kick, mud-sport, nasty-plot, role-play, tickle]
+  tutorMoves: [aqua-tail, covet, endeavor, gunk-shot, helping-hand, ice-punch, icy-wind, iron-tail, knock-off, low-kick, recycle, role-play, sleep-talk, snore, uproar, work-up]
+  sourcePage: "568"
+
+- id: simipour
+  name: Simipour
+  types: [Water]
+  baseStats: {HP: 8, Attack: 10, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 10}
+  abilities: {basic: [decoy, gluttony], advanced: [rain-dish, water-absorb], high: [torrent]}
+  evolution: [{stage: 1, species: Panpour}, {stage: 2, species: Simipour, minLevel: 20, condition: Water Stone, item: water-stone}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 63.9 lbs. / 29kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Forest, Grassland]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 5d6+3, Combat: 3d6+2, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {4: [leer], 7: [lick], 10: [water-gun], 13: [fury-swipes], 16: [water-sport], 19: [bite], 22: [scald], 25: [taunt], 28: [fling], 31: [acrobatics], 34: [brine], 37: [recycle], 40: [natural-gift], 43: [crunch]}
+  tmMoves: [cut, surf, waterfall, dive, hone-claws, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, scald, fling, acrobatics, shadow-claw, payback, giga-impact, rock-slide, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [aqua-tail, covet, endeavor, fury-swipes, gunk-shot, helping-hand, ice-punch, icy-wind, iron-tail, knock-off, leer, lick, low-kick, recycle, role-play, scald, sleep-talk, snore, superpower, uproar, work-up]
+  heartScaleMoves: [fury-swipes, leer, lick, scald]
+  sourcePage: "569"
+
+- id: qwilfish
+  name: Qwilfish
+  types: [Water, Poison]
+  baseStats: {HP: 7, Attack: 10, Defense: 8, Special Attack: 6, Special Defense: 6, Speed: 9}
+  abilities: {basic: [swift-swim, poison-point], advanced: [poison-touch, intimidate], high: [deadly-poison]}
+  evolution: [{stage: 1, species: Qwilfish}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 8.6 lbs. / 3.9kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 7, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, gilled]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+2, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [poison-sting, water-gun, tackle], 9: [harden, minimize], 13: [bubble], 17: [rollout], 21: [toxic-spikes], 25: [spit-up, stockpile], 29: [revenge], 33: [brine], 37: [pin-missile], 41: [take-down], 45: [aqua-tail], 49: [poison-jab], 53: [destiny-bond], 57: [hydro-pump], 60: [fell-stinger]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, venoshock, hidden-power, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, scald, explosion, payback, thunder-wave, gyro-ball, poison-jab, swagger, sleep-talk, substitute]
+  eggMoves: [acid-spray, aqua-jet, astonish, brine, bubble-beam, flail, haze, poison-jab, signal-beam, supersonic, water-pulse]
+  tutorMoves: [aqua-tail, bounce, counter, defense-curl, destiny-bond, double-edge, dive, fell-stinger, hydro-pump, icy-wind, mud-slap, pain-split, rollout, shock-wave, signal-beam, sleep-talk, snore, spikes, swift, swords-dance]
+  heartScaleMoves: [destiny-bond, fell-stinger, hydro-pump, spikes]
+  sourcePage: "595"
+
+- id: basculin
+  name: Basculin
+  types: [Water]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 8, Special Defense: 6, Speed: 10}
+  abilities: {basic: [torrent], advanced: [water-absorb, {options: [reckless, rock-head], note: "Reckless: Red Basculin Only; Rock Head: Blue Basculin Only"}, swift-swim], high: [mold-breaker]}
+  evolution: [{stage: 1, species: Basculin}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 39.7 lbs. / 18kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 7, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, fountain]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6+1, Combat: 3d6+2, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle, water-gun, tail-whip], 4: [uproar], 7: [headbutt], 10: [bite], 13: [aqua-jet], 16: [chip-away], 20: [take-down], 24: [crunch], 28: [aqua-tail], 32: [soak], 36: [double-edge], 41: [scary-face], 46: [flail], 51: [final-gambit], 56: [thrash]}
+  tmMoves: [cut, surf, waterfall, dive, toxic, hail, hidden-power, taunt, ice-beam, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, scald, swagger, sleep-talk, substitute]
+  eggMoves: [agility, brine, bubble-beam, mud-shot, muddy-water, rage, revenge, swift, whirlpool]
+  tutorMoves: [aqua-tail, bounce, endeavor, flail, icy-wind, sleep-talk, snore, superpower, thrash, uproar, zen-headbutt]
+  heartScaleMoves: [flail, thrash]
+  dataNote: “Zen Heabutt” is printed for Zen Headbutt.
+  sourcePage: "596"
+
+- id: relicanth
+  name: Relicanth
+  types: [Water, Rock]
+  baseStats: {HP: 10, Attack: 9, Defense: 13, Special Attack: 5, Special Defense: 7, Speed: 6}
+  abilities: {basic: [sturdy], advanced: [rock-head, swift-swim, reckless], high: [filter]}
+  evolution: [{stage: 1, species: Relicanth}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 51.6 lbs. / 23.4kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Water 1, Water 2]
+  hatchDays: 25
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Ocean]}, gilled]
+  skills: {Athletics: 2d6, Acrobatics: 1d6+2, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [harden, tackle], 6: [mud-sport], 10: [water-gun], 15: [rock-tomb], 21: [ancient-power], 26: [dive], 31: [take-down], 35: [yawn], 41: [rest], 46: [hydro-pump], 50: [double-edge], 56: [head-smash]}
+  tmMoves: [surf, waterfall, dive, calm-mind, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, smack-down, earthquake, return, double-team, sandstorm, rock-tomb, facade, rest, attract, round, scald, giga-impact, rock-polish, stone-edge, psych-up, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [amnesia, aqua-tail, brine, magnitude, mud-shot, mud-slap, muddy-water, rock-slide, skull-bash, sleep-talk, snore, water-sport, zen-headbutt]
+  tutorMoves: [ancient-power, aqua-tail, body-slam, bounce, dive, earth-power, head-smash, hydro-pump, icy-wind, mud-slap, mud-sport, sleep-talk, snore, stealth-rock, water-gun, water-pulse, whirlpool, zen-headbutt]
+  heartScaleMoves: [ancient-power, head-smash, hydro-pump, mud-sport, water-gun]
+  sourcePage: "597"
+
+- id: corsola
+  name: Corsola
+  types: [Water, Rock]
+  baseStats: {HP: 6, Attack: 6, Defense: 9, Special Attack: 7, Special Defense: 9, Speed: 4}
+  abilities: {basic: [natural-cure, regenerator], advanced: [hustle, solid-rock], high: [refreshing-veil]}
+  evolution: [{stage: 1, species: Corsola}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 11 lbs. / 5kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Water 1, Water 3]
+  hatchDays: 10
+  diet: [Phototroph]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 4d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [tackle, harden], 4: [bubble], 8: [recover], 10: [bubble-beam], 13: [refresh], 17: [ancient-power], 20: [spike-cannon], 23: [lucky-chant], 27: [brine], 29: [iron-defense], 31: [rock-blast], 35: [endure], 38: [aqua-ring], 41: [power-gem], 45: [mirror-coat], 47: [earth-power], 50: [flail]}
+  tmMoves: [surf, strength, calm-mind, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, light-screen, protect, rain-dance, safeguard, frustration, earthquake, return, dig, psychic, shadow-ball, double-team, reflect, sandstorm, rock-tomb, facade, rest, attract, round, scald, explosion, rock-polish, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, nature-power]
+  eggMoves: [amnesia, aqua-ring, barrier, camouflage, confuse-ray, curse, head-smash, icicle-spear, ingrain, mist, nature-power, rock-slide, screech, water-pulse]
+  tutorMoves: [ancient-power, body-slam, brine, defense-curl, double-edge, earth-power, endeavor, icy-wind, iron-defense, magic-coat, mud-slap, role-play, rollout, sleep-talk, snore, stealth-rock, sucker-punch]
+  sourcePage: "598"
+
+- id: luvdisc
+  name: Luvdisc
+  types: [Water]
+  baseStats: {HP: 4, Attack: 3, Defense: 6, Special Attack: 4, Special Defense: 7, Speed: 6}
+  abilities: {basic: [cute-charm, water-veil], advanced: [swift-swim, hydration], high: [wash-away]}
+  evolution: [{stage: 1, species: Luvdisc}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 19.2 lbs. / 8.7kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Ocean]}, underdog, heart-gift]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6+2, Combat: 1d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [tackle, charm], 4: [water-gun], 7: [agility], 9: [draining-kiss], 14: [lucky-chant], 17: [water-pulse], 22: [attract], 27: [flail], 31: [sweet-kiss], 37: [take-down], 40: [aqua-ring], 46: [captivate], 50: [hydro-pump], 55: [safeguard]}
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, attract, round, scald, psych-up, swagger, sleep-talk, substitute]
+  eggMoves: [aqua-jet, aqua-ring, brine, captivate, entrainment, heal-pulse, mud-sport, splash, supersonic, water-sport]
+  tutorMoves: [bounce, dive, double-edge, icy-wind, sleep-talk, snore, swift]
+  sourcePage: "599"
+
+- id: alomomola
+  name: Alomomola
+  types: [Water]
+  baseStats: {HP: 17, Attack: 8, Defense: 8, Special Attack: 4, Special Defense: 5, Speed: 7}
+  abilities: {basic: [healer, hydration], advanced: [life-force, regenerator], high: [blessed-touch]}
+  evolution: [{stage: 1, species: Alomomola}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 69.7 lbs. / 31.6kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Water 2]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 6, high-jump: 2, long-jump: 3, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, fountain]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 2d6+1, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {1: [pound, water-sport], 5: [aqua-ring], 9: [aqua-jet], 13: [double-slap], 17: [heal-pulse], 21: [protect], 25: [water-pulse], 29: [wake-up-slap], 33: [soak], 37: [wish], 41: [brine], 45: [safeguard], 49: [helping-hand], 53: [wide-guard], 57: [healing-wish], 61: [hydro-pump]}
+  tmMoves: [surf, waterfall, dive, calm-mind, toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, facade, rest, attract, round, scald, psych-up, swagger, sleep-talk, substitute]
+  eggMoves: [endure, mirror-coat, mist, pain-split, refresh, tickle]
+  tutorMoves: [bounce, healing-wish, helping-hand, hydro-pump, icy-wind, knock-off, magic-coat, pain-split, sleep-talk, snore, wide-guard]
+  heartScaleMoves: [healing-wish, hydro-pump, wide-guard]
+  sourcePage: "600"
+
+- id: lapras
+  name: Lapras
+  types: [Water, Ice]
+  baseStats: {HP: 13, Attack: 9, Defense: 8, Special Attack: 9, Special Defense: 10, Speed: 6}
+  abilities: {basic: [shell-armor, water-absorb], advanced: [wistful-melody, wash-away], high: [hydration]}
+  evolution: [{stage: 1, species: Lapras}]
+  height: 8’ 2” / 2.5m
+  size: Large
+  weight: 485 lbs. / 220kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  hatchDays: 25
+  diet: [Omnivore]
+  habitat: [Arctic, Ocean]
+  capabilities: {overland: 2, swim: 10, high-jump: 0, long-jump: 0, power: 8}
+  specialCapabilities: [fountain, gilled, {capability: naturewalk, terrains: [Ocean, Tundra]}, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6+1, Acrobatics: 1d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6}
+  levelUpMoves: {1: [growl, sing, water-gun], 4: [mist], 7: [confuse-ray], 10: [ice-shard], 14: [water-pulse], 18: [body-slam], 22: [rain-dance], 27: [perish-song], 32: [ice-beam], 37: [brine], 43: [safeguard], 49: [hydro-pump], 55: [sheer-cold]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, psychic, double-team, facade, rest, attract, round, echoed-voice, giga-impact, bulldoze, frost-breath, dream-eater, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [ancient-power, avalanche, curse, dragon-dance, dragon-pulse, fissure, foresight, freeze-dry, future-sight, horn-drill, refresh, sleep-talk, substitute, tickle, whirlpool]
+  tutorMoves: [ancient-power, aqua-tail, block, dive, double-edge, dragon-pulse, drill-run, heal-bell, hyper-voice, icy-wind, iron-head, iron-tail, outrage, shock-wave, signal-beam, sleep-talk, snore, zen-headbutt]
+  sourcePage: "601"
+
+- id: tirtouga
+  name: Tirtouga
+  types: [Water, Rock]
+  baseStats: {HP: 6, Attack: 8, Defense: 10, Special Attack: 5, Special Defense: 5, Speed: 2}
+  abilities: {basic: [solid-rock, sturdy], advanced: [shell-armor, swift-swim], high: [hydration]}
+  evolution: [{stage: 1, species: Tirtouga}, {stage: 2, species: Carracosta, minLevel: 35}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 36.4 lbs. / 16.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Water 1, Water 3]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 5, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [water-gun, withdraw], 5: [rollout], 8: [bite], 11: [protect], 15: [aqua-jet], 18: [ancient-power], 21: [crunch], 25: [wide-guard], 28: [brine], 31: [smack-down], 35: [curse], 38: [shell-smash], 41: [aqua-tail], 45: [rock-slide], 48: [rain-dance], 51: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, smack-down, earthquake, return, dig, double-team, sandstorm, rock-tomb, facade, rest, attract, round, scald, rock-polish, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [bide, body-slam, flail, guard-swap, iron-defense, knock-off, rock-throw, slam, water-pulse, whirlpool]
+  tutorMoves: [aqua-tail, block, earth-power, icy-wind, iron-defense, iron-tail, sleep-talk, snore, stealth-rock]
+  sourcePage: "652"
+
+- id: carracosta
+  name: Carracosta
+  types: [Water, Rock]
+  baseStats: {HP: 7, Attack: 11, Defense: 13, Special Attack: 8, Special Defense: 7, Speed: 3}
+  abilities: {basic: [solid-rock, sturdy], advanced: [shell-armor, swift-swim], high: [tough-claws]}
+  evolution: [{stage: 1, species: Tirtouga}, {stage: 2, species: Carracosta, minLevel: 35}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 180.8 lbs. / 82kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Water 1, Water 3]
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 5, swim: 7, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Ocean]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 3d6+2, Perception: 3d6+2, Focus: 4d6+3}
+  levelUpMoves: {5: [rollout], 8: [bite], 11: [protect], 15: [aqua-jet], 18: [ancient-power], 21: [crunch], 25: [wide-guard], 28: [brine], 31: [smack-down], 35: [curse], 40: [shell-smash], 45: [aqua-tail], 51: [rock-slide], 56: [rain-dance], 61: [hydro-pump]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, earthquake, return, dig, double-team, sandstorm, rock-tomb, facade, rest, attract, round, focus-blast, scald, giga-impact, rock-polish, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, block, earth-power, icy-wind, iron-defense, iron-head, iron-tail, low-kick, sleep-talk, snore, stealth-rock, superpower]
+  sourcePage: "653"
+
+- id: suicune
+  name: Suicune
+  types: [Water]
+  baseStats: {HP: 10, Attack: 8, Defense: 12, Special Attack: 9, Special Defense: 12, Speed: 9}
+  abilities: {basic: [pressure, water-absorb], advanced: [sprint, run-away], high: [speed-boost]}
+  evolution: [{stage: 1, species: Suicune}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 412.3 lbs. / 187kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: [Monster, Field]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Grassland]
+  capabilities: {overland: 10, swim: 10, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Wetlands]}, fountain, guster, tracker, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 4d6, Perception: 3d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [bite, leer], 8: [bubble-beam], 15: [rain-dance], 22: [gust], 29: [aurora-beam], 36: [mist], 43: [mirror-coat], 50: [ice-fang], 57: [tailwind], 64: [extrasensory], 71: [hydro-pump], 78: [calm-mind], 85: [blizzard]}
+  signatureMoves: [blizzard]
+  tmMoves: [cut, surf, waterfall, dive, calm-mind, roar, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, reflect, sandstorm, facade, rest, round, scald, quash, giga-impact, psych-up, bulldoze, swagger, sleep-talk, substitute, rock-smash, snarl]
+  tutorMoves: [air-slash, aqua-ring, body-slam, dive, double-edge, extrasensory, extreme-speed, hydro-pump, icy-wind, iron-head, iron-tail, mud-slap, ominous-wind, sheer-cold, signal-beam, sleep-talk, snore, swift, tailwind]
+  heartScaleMoves: [extrasensory, hydro-pump, tailwind]
+  dataNote: The Egg Group Field is printed “Ground”.
+  sourcePage: "692"
+
+- id: keldeo
+  name: Keldeo
+  types: [Water, Fighting]
+  baseStats: {HP: 9, Attack: 7, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 11}
+  abilities: {basic: [justified], advanced: [sprint, inner-focus, discipline], high: [courage]}
+  evolution: [{stage: 1, species: Keldeo}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 106.9 lbs. / 48.5kg
+  weightClass: 3
+  genderRatio: Genderless
+  eggGroups: [Field]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 7, high-jump: 3, long-jump: 3, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, fountain, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+3, Combat: 5d6+3, Stealth: 4d6+3, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [aqua-jet, leer], 7: [double-kick], 13: [bubble-beam], 19: [take-down], 25: [helping-hand], 31: [retaliate], 37: [aqua-tail], 43: [sacred-sword], 49: [swords-dance], 55: [quick-guard], 61: [work-up], 67: [hydro-pump], 73: [close-combat]}
+  signatureMoves: [sacred-sword, hydro-pump]
+  tmMoves: [cut, surf, strength, calm-mind, roar, toxic, hail, hidden-power, taunt, hyper-beam, protect, rain-dance, safeguard, frustration, return, double-team, reflect, aerial-ace, facade, rest, round, focus-blast, false-swipe, scald, retaliate, giga-impact, stone-edge, swords-dance, psych-up, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, bounce, covet, endeavor, helping-hand, icy-wind, last-resort, sleep-talk, snore, superpower, work-up]
+  sourcePage: "700"
+
+- id: phione
+  name: Phione
+  types: [Water]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 8}
+  abilities: {basic: [hydration, rain-dish], advanced: [swift-swim, damp], high: [absorb-force]}
+  evolution: [{stage: 1, species: Phione}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 6.8 lbs. / 3.1kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Water 1, Fairy]
+  hatchDays: 25
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 4, swim: 6, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, amorphous, fountain, gilled]
+  skills: {Athletics: 3d6+2, Acrobatics: 4d6+2, Combat: 3d6, Stealth: 4d6+3, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {1: [bubble, water-sport], 9: [charm], 16: [supersonic], 24: [bubble-beam], 31: [acid-armor], 39: [whirlpool], 46: [water-pulse], 54: [aqua-ring], 61: [dive], 69: [rain-dance]}
+  signatureMoves: [aqua-ring, rain-dance]
+  tmMoves: [surf, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, double-team, facade, rest, round, scald, fling, psych-up, grass-knot, swagger, sleep-talk, u-turn, substitute, dazzling-gleam]
+  tutorMoves: [ancient-power, bounce, covet, dive, heal-bell, helping-hand, icy-wind, knock-off, last-resort, mud-slap, signal-beam, sleep-talk, snore, swift, uproar]
+  sourcePage: "714"
+
+- id: manaphy
+  name: Manaphy
+  types: [Water]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
+  abilities: {basic: [hydration, rain-dish], advanced: [swift-swim, damp], high: [absorb-force]}
+  evolution: [{stage: 1, species: Manaphy}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 3.1 lbs. / 1.4kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Water 1, Fairy]
+  hatchDays: 4
+  diet: [Herbivore]
+  habitat: [Ocean]
+  capabilities: {overland: 5, swim: 8, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Ocean]}, amorphous, fountain, gilled, telepath]
+  skills: {Athletics: 4d6+2, Acrobatics: 5d6+2, Combat: 3d6, Stealth: 4d6+3, Perception: 4d6+2, Focus: 4d6}
+  levelUpMoves: {1: [bubble, tail-glow, water-sport], 9: [charm], 16: [supersonic], 24: [bubble-beam], 31: [acid-armor], 39: [whirlpool], 46: [water-pulse], 54: [aqua-ring], 61: [dive], 69: [rain-dance], 76: [heart-swap]}
+  signatureMoves: [aqua-ring, heart-swap]
+  tmMoves: [surf, waterfall, dive, calm-mind, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, facade, rest, round, energy-ball, scald, fling, giga-impact, flash, psych-up, grass-knot, swagger, sleep-talk, u-turn, substitute, dazzling-gleam]
+  tutorMoves: [ancient-power, bounce, covet, dive, heal-bell, helping-hand, icy-wind, knock-off, last-resort, mud-slap, signal-beam, skill-swap, sleep-talk, snore, swift, uproar]
+  sourcePage: "715"
+
+- id: kyogre
+  name: Kyogre
+  types: [Water]
+  baseStats: {HP: 10, Attack: 10, Defense: 9, Special Attack: 15, Special Defense: 14, Speed: 9}
+  abilities: {basic: [drizzle], advanced: [hydration, swift-swim, water-absorb], high: [rain-dish]}
+  evolution: [{stage: 1, species: Kyogre}]
+  height: 14’ 9” / 4.5m
+  size: Gigantic
+  weight: 776 lbs. / 352kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Arctic, Ocean]
+  capabilities: {overland: 4, swim: 12, high-jump: 1, long-jump: 1, power: 12}
+  specialCapabilities: [fountain, gilled, glow, {capability: naturewalk, terrains: [Ocean]}, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6}
+  levelUpMoves: {1: [ancient-power, water-pulse], 5: [scary-face], 15: [aqua-tail], 20: [body-slam], 30: [aqua-ring], 35: [ice-beam], 45: [origin-pulse], 50: [calm-mind], 60: [muddy-water], 65: [sheer-cold], 75: [hydro-pump], 80: [double-edge], 90: [water-spout]}
+  signatureMoves: [origin-pulse, water-spout]
+  tmMoves: [surf, strength, waterfall, dive, calm-mind, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, brick-break, double-team, rock-tomb, facade, rest, round, scald, giga-impact, thunder-wave, psych-up, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, aqua-tail, block, defense-curl, dive, icy-wind, iron-head, mud-slap, signal-beam, sleep-talk, snore, swift, uproar]
+  forms: [{name: Mega Evolution, ability: wash-away, statChanges: {Attack: 5, Special Attack: 3, Special Defense: 2}}]
+  sourcePage: "730"
+
+- id: palkia
+  name: Palkia
+  types: [Water, Dragon]
+  baseStats: {HP: 9, Attack: 12, Defense: 10, Special Attack: 15, Special Defense: 12, Speed: 10}
+  abilities: {basic: [transporter], advanced: [synchronize, telepathy, pressure], high: [hydration]}
+  evolution: [{stage: 1, species: Palkia}]
+  height: 13’ 9” / 4.2m
+  size: Gigantic
+  weight: 740.8 lbs. / 336kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 7, swim: 7, sky: 7, teleporter: 4, high-jump: 4, long-jump: 4, power: 10}
+  specialCapabilities: [aura-reader, telekinetic, telepath, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 5d6, Acrobatics: 3d6, Combat: 5d6+3, Stealth: 3d6, Perception: 4d6+4, Focus: 5d6+2}
+  levelUpMoves: {1: [dragon-breath, scary-face], 6: [water-pulse], 10: [ancient-power], 15: [slash], 19: [power-gem], 24: [aqua-tail], 28: [dragon-claw], 33: [earth-power], 37: [aura-sphere], 46: [spacial-rend], 50: [hydro-pump], 55: [heal-block]}
+  signatureMoves: [aura-sphere, spacial-rend]
+  tmMoves: [cut, surf, strength, dive, hone-claws, dragon-claw, roar, toxic, hail, bulk-up, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, round, echoed-voice, focus-blast, fling, incinerate, shadow-claw, giga-impact, stone-edge, thunder-wave, psych-up, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, trick-room, rock-smash]
+  tutorMoves: [ancient-power, aqua-tail, dive, draco-meteor, dragon-pulse, earth-power, fury-cutter, gravity, hyper-voice, mud-slap, outrage, sleep-talk, snore, swift, twister]
+  dataNote: The Type of Hydro Pump is printed “Dragon”.
+  sourcePage: "739"

@@ -33,6 +33,9 @@ coverage.yaml               What is transcribed on each page of the books, and w
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
+03-pokedex/                 Same layout, and the species
+  species/<type>.yaml       Families whose first stage has this first Type
+  changes.yaml              New items of sections that exist
 <patch>/                    Same layout, with only the files it needs, and changes.yaml
 ```
 
@@ -70,6 +73,11 @@ coverage.yaml               What is transcribed on each page of the books, and w
   A TM has the id of its `move`. `reagents` are those of an Alchemized Item.
 - **A Capability** with a figure has the name of its `value` in `capability-engine.js`. The others are in the group Special.
   An Ability, a Move or an `equipped` item lists what it gives in `capabilities`: `{capability: naturewalk, terrains: [Tundra]}`, with `temporary: true` when it depends on the situation. The build reads “Grants Threaded” in the `special` of a Move: only write what the book prints elsewhere.
+- **A species** has the printed lines of its entry. Moves, Abilities, Capabilities and items are ids, and `evolution` names the species of the family.
+  `species` is the name shared by entries that are forms or genders of one species, such as Wormadam. What an entry prints for Mega Evolution or another form on the same page goes in its `forms`.
+  An Ability slot is an id, `{ability: type-aura, choice: Fire}`, or `{options: [drought, drizzle], note: …}` when the book offers two. A Special Capability is an id, or `{capability: naturewalk, terrains: [Forest]}`, with a `value` for Reach and Mountable X.
+  `genderRatio` is the percentage of males. `signatureMoves` are marked § in the Level Up list, and `heartScaleMoves` (N) in the Tutor list. `dataNote` lists the misprints corrected.
+- **`placeholder: true`** marks an Ability, Move, Capability or item that a book names without giving its rules. It only has a name, its `type` or `group` and the page that names it. They are listed in `PENDING.md`. A later version completes it with `set` and `unset: [placeholder]`.
 - **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
@@ -154,7 +162,7 @@ A patch is a pack with a `changes.yaml`, listed in a new version of `trunk.yaml`
 ```yaml
 - id: playtest-packet
   name: Playtest Packet
-  packs: [03-playtest-packet]
+  packs: [04-playtest-packet]
   notes: Shown under the version choice. Optional.
 ```
 
@@ -171,7 +179,7 @@ items:                        # new items of a section that exists
   - section: equipment
     id: …
 changes:
-  - type: edge                # class, edge, feature, ability, move, item, itemSection, pokeEdge, capability, skill, rule,
+  - type: edge                # class, edge, feature, ability, move, item, itemSection, pokeEdge, capability, species, skill, rule,
     id: swimmer               # abilityKeyword, moveKeyword or rangeKeyword
     sourcePage: '3'           # page of the patch
     set: {effect: …, prerequisites: Novice Athletics}

@@ -1,0 +1,9 @@
+# An item named in the Evolution of Milotic, without rules.
+
+items:
+  - section: evolutionary-items
+    id: prism-scale
+    name: Prism Scale
+    group: Evolutionary Keepsakes
+    placeholder: true
+    sourcePage: "469"

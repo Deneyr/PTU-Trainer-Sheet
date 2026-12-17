@@ -1,0 +1,859 @@
+# Species of the families whose first Stage has the first Type Electric, in the order of the book.
+
+- id: pichu
+  name: Pichu
+  types: [Electric]
+  baseStats: {HP: 2, Attack: 4, Defense: 2, Special Attack: 4, Special Defense: 4, Speed: 6}
+  abilities: {basic: [static, cute-charm], advanced: [lightning-rod, sprint], high: [sequence]}
+  evolution: [{stage: 1, species: Pichu}, {stage: 2, species: Pikachu, minLevel: 10}, {stage: 3, species: Raichu, condition: Thunderstone, item: thunder-stone}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 4.4 lbs. / 2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Fairy]
+  hatchDays: 4
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 3, swim: 1, high-jump: 1, long-jump: 2, power: 1}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Forest, Urban]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [charm, thunder-shock], 5: [tail-whip], 10: [sweet-kiss], 13: [nasty-plot], 18: [thunder-wave]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, echoed-voice, fling, charge-beam, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, substitute, wild-charge]
+  eggMoves: [bestow, bide, charge, disarming-voice, double-slap, encore, endure, fake-out, flail, lucky-chant, present, reversal, thunder-punch, tickle, volt-tackle, wish]
+  tutorMoves: [body-slam, counter, covet, defense-curl, double-edge, helping-hand, hold-hands, iron-tail, magnet-rise, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, uproar]
+  sourcePage: "144"
+
+- id: pikachu
+  name: Pikachu
+  types: [Electric]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 5, Special Defense: 5, Speed: 9}
+  abilities: {basic: [static, cute-charm], advanced: [lightning-rod, sprint], high: [sequence]}
+  evolution: [{stage: 1, species: Pichu}, {stage: 2, species: Pikachu, minLevel: 10}, {stage: 3, species: Raichu, minLevel: 20, condition: Thunderstone, item: thunder-stone}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 13.2 lbs. / 6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 7, swim: 2, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Forest, Urban]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 3d6+2}
+  levelUpMoves: {5: [tail-whip], 7: [play-nice], 10: [quick-attack], 13: [electro-ball], 18: [thunder-wave], 21: [feint], 23: [double-team], 26: [spark], 29: [nuzzle], 34: [discharge], 37: [slam], 42: [thunderbolt], 45: [agility], 50: [wild-charge], 53: [light-screen], 58: [thunder]}
+  tmMoves: [strength, toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, brick-break, double-team, facade, rest, attract, round, echoed-voice, fling, charge-beam, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, substitute, wild-charge, rock-smash]
+  tutorMoves: [body-slam, counter, covet, defense-curl, double-edge, dynamic-punch, focus-punch, helping-hand, hold-hands, iron-tail, knock-off, magnet-rise, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+  sourcePage: "145"
+
+- id: raichu
+  name: Raichu
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 9, Defense: 6, Special Attack: 9, Special Defense: 8, Speed: 11}
+  abilities: {basic: [static, motor-drive], advanced: [lightning-rod, sprint], high: [sequence]}
+  evolution: [{stage: 1, species: Pichu}, {stage: 2, species: Pikachu, minLevel: 10}, {stage: 3, species: Raichu, condition: Thunderstone, item: thunder-stone}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 66.1 lbs. / 30kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field, Fairy]
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, zapper]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6+1, Combat: 4d6, Stealth: 3d6, Perception: 2d6+1, Focus: 4d6+3}
+  levelUpMoves: {5: [tail-whip], 7: [play-nice], 10: [quick-attack], 13: [electro-ball], 18: [thunder-wave], 21: [feint], 23: [double-team], 26: [spark], 29: [nuzzle], 34: [discharge], 37: [slam], 42: [thunderbolt], 45: [agility], 50: [wild-charge], 53: [light-screen], 58: [thunder]}
+  tmMoves: [strength, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, brick-break, double-team, facade, rest, attract, thief, round, echoed-voice, focus-blast, fling, charge-beam, giga-impact, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, substitute, wild-charge, rock-smash]
+  tutorMoves: [body-slam, counter, covet, defense-curl, double-edge, dynamic-punch, focus-punch, helping-hand, iron-tail, knock-off, magnet-rise, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, thunderbolt, thunder-punch, thunder-shock, uproar]
+  heartScaleMoves: [thunderbolt]
+  sourcePage: "146"
+
+- id: magnemite
+  name: Magnemite
+  types: [Electric, Steel]
+  baseStats: {HP: 3, Attack: 4, Defense: 7, Special Attack: 10, Special Defense: 6, Speed: 5}
+  abilities: {basic: [magnet-pull, sturdy], advanced: [analytic, soundproof], high: [targeting-system]}
+  evolution: [{stage: 1, species: Magnemite}, {stage: 2, species: Magneton, minLevel: 30}, {stage: 3, species: Magnezone, condition: Minimum 1.5 mi. above sea level}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 13.2 lbs. / 6kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Ergovore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 2, swim: 3, levitate: 4, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [dead-silent, magnetic, zapper, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [tackle], 5: [supersonic], 7: [thunder-shock], 11: [sonic-boom], 13: [thunder-wave], 17: [magnet-bomb], 19: [spark], 20: [electro-ball], 23: [mirror-shot], 25: [metal-sound], 31: [flash-cannon], 35: [screech], 37: [discharge], 41: [lock-on], 43: [magnet-rise], 47: [gyro-ball], 49: [zap-cannon]}
+  tmMoves: [toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, reflect, facade, rest, round, charge-beam, explosion, flash, volt-switch, thunder-wave, gyro-ball, psych-up, swagger, sleep-talk, substitute, flash-cannon, wild-charge]
+  eggMoves: [curse, endure, feather-dance, flail, foresight, steel-wing]
+  tutorMoves: [double-edge, electroweb, gravity, iron-defense, magic-coat, magnet-rise, recycle, role-play, rollout, shock-wave, signal-beam, sleep-talk, snore, swift]
+  sourcePage: "147"
+
+- id: magneton
+  name: Magneton
+  types: [Electric, Steel]
+  baseStats: {HP: 5, Attack: 6, Defense: 10, Special Attack: 12, Special Defense: 7, Speed: 7}
+  abilities: {basic: [magnet-pull, sturdy], advanced: [analytic, soundproof], high: [targeting-system]}
+  evolution: [{stage: 1, species: Magnemite}, {stage: 2, species: Magneton, minLevel: 30}, {stage: 3, species: Magnezone, condition: Minimum 1.5 mi. above sea level}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 132.3 lbs. / 60kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Ergovore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 3, swim: 4, levitate: 5, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [dead-silent, magnetic, zapper]
+  skills: {Athletics: 3d6, Acrobatics: 2d6+1, Combat: 2d6+2, Stealth: 2d6+1, Perception: 3d6+2, Focus: 3d6+2}
+  levelUpMoves: {4: [supersonic], 7: [thunder-shock], 11: [sonic-boom], 13: [thunder-wave], 17: [magnet-bomb], 19: [spark], 23: [mirror-shot], 25: [metal-sound], 29: [electro-ball], 30: [tri-attack], 33: [flash-cannon], 39: [screech], 43: [discharge], 49: [lock-on], 53: [magnet-rise], 59: [gyro-ball], 63: [zap-cannon]}
+  tmMoves: [toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, reflect, facade, rest, round, charge-beam, explosion, giga-impact, flash, volt-switch, thunder-wave, gyro-ball, psych-up, swagger, sleep-talk, substitute, flash-cannon, wild-charge]
+  tutorMoves: [double-edge, electric-terrain, electroweb, gravity, iron-defense, magic-coat, magnet-rise, metal-claw, recycle, role-play, rollout, shock-wave, signal-beam, sleep-talk, snore, sonic-boom, supersonic, swift, thunder-shock, tri-attack, zap-cannon]
+  heartScaleMoves: [electric-terrain, sonic-boom, tri-attack, zap-cannon]
+  sourcePage: "148"
+
+- id: magnezone
+  name: Magnezone
+  types: [Electric, Steel]
+  baseStats: {HP: 7, Attack: 7, Defense: 12, Special Attack: 13, Special Defense: 9, Speed: 6}
+  abilities: {basic: [magnet-pull, sturdy], advanced: [analytic, soundproof], high: [targeting-system]}
+  evolution: [{stage: 1, species: Magnemite}, {stage: 2, species: Magneton, minLevel: 30}, {stage: 3, species: Magnezone, condition: Minimum 1.5 mi. above sea level}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 396.8 lbs. / 180kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Ergovore]
+  habitat: [Mountain]
+  capabilities: {overland: 3, swim: 5, levitate: 6, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [magnetic, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+3}
+  levelUpMoves: {4: [supersonic], 7: [thunder-shock], 11: [sonic-boom], 13: [thunder-wave], 17: [magnet-bomb], 19: [spark], 23: [mirror-shot], 25: [metal-sound], 29: [electro-ball], 30: [tri-attack], 33: [flash-cannon], 39: [screech], 43: [discharge], 49: [lock-on], 53: [magnet-rise], 59: [gyro-ball], 63: [zap-cannon]}
+  tmMoves: [toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, reflect, facade, rest, round, charge-beam, explosion, giga-impact, flash, volt-switch, thunder-wave, gyro-ball, psych-up, swagger, sleep-talk, substitute, flash-cannon, wild-charge]
+  tutorMoves: [barrier, double-edge, electric-terrain, electroweb, gravity, iron-defense, iron-head, magic-coat, magnet-rise, magnetic-flux, metal-claw, metal-sound, mirror-coat, recycle, role-play, rollout, shock-wave, signal-beam, snore, sonic-boom, swift, zap-cannon]
+  heartScaleMoves: [barrier, electric-terrain, magnetic-flux, mirror-coat, sonic-boom, zap-cannon]
+  sourcePage: "149"
+
+- id: mareep
+  name: Mareep
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 4, Defense: 4, Special Attack: 7, Special Defense: 5, Speed: 4}
+  abilities: {basic: [static], advanced: [fluffy-charge, sap-sipper, sequence], high: [fur-coat]}
+  evolution: [{stage: 1, species: Mareep}, {stage: 2, species: Flaaffy, minLevel: 15}, {stage: 3, species: Ampharos, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 17.2 lbs. / 7.8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Monster, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [glow, zapper, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6+1, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle, growl], 4: [thunder-wave], 8: [thunder-shock], 11: [cotton-spore], 15: [charge], 18: [take-down], 22: [electro-ball], 25: [confuse-ray], 29: [power-gem], 32: [discharge], 36: [cotton-guard], 39: [signal-beam], 43: [light-screen], 46: [thunder]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, echoed-voice, charge-beam, flash, thunder-wave, swagger, sleep-talk, substitute, wild-charge]
+  eggMoves: [after-you, agility, body-slam, charge, eerie-impulse, electric-terrain, flatter, iron-tail, odor-sleuth, reflect, safeguard, sand-attack, screech, take-down]
+  tutorMoves: [after-you, defense-curl, double-edge, heal-bell, iron-tail, magnet-rise, shock-wave, signal-beam, sleep-talk, snore, swift]
+  sourcePage: "150"
+
+- id: flaaffy
+  name: Flaaffy
+  types: [Electric]
+  baseStats: {HP: 7, Attack: 6, Defense: 6, Special Attack: 8, Special Defense: 6, Speed: 5}
+  abilities: {basic: [static], advanced: [fluffy-charge, sap-sipper, sequence], high: [plus]}
+  evolution: [{stage: 1, species: Mareep}, {stage: 2, species: Flaaffy, minLevel: 15}, {stage: 3, species: Ampharos, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 29.3 lbs. / 13.3kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Monster, Field]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 6, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [glow, zapper, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 3d6, Perception: 2d6+1, Focus: 3d6}
+  levelUpMoves: {4: [thunder-wave], 8: [thunder-shock], 11: [cotton-spore], 16: [charge], 20: [take-down], 25: [electro-ball], 29: [confuse-ray], 34: [power-gem], 38: [discharge], 43: [cotton-guard], 47: [signal-beam], 52: [light-screen], 56: [thunder]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, echoed-voice, charge-beam, flash, thunder-wave, swagger, sleep-talk, substitute, wild-charge, power-up-punch]
+  tutorMoves: [after-you, body-slam, counter, defense-curl, double-edge, dynamic-punch, fire-punch, focus-punch, heal-bell, iron-tail, magnet-rise, mega-kick, mega-punch, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch]
+  sourcePage: "151"
+
+- id: ampharos
+  name: Ampharos
+  types: [Electric]
+  baseStats: {HP: 9, Attack: 8, Defense: 9, Special Attack: 12, Special Defense: 9, Speed: 6}
+  abilities: {basic: [static], advanced: [illuminate, sap-sipper, sequence], high: [plus]}
+  evolution: [{stage: 1, species: Mareep}, {stage: 2, species: Flaaffy, minLevel: 15}, {stage: 3, species: Ampharos, minLevel: 30}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 135.6 lbs. / 61.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Field]
+  diet: [Herbivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 7, high-jump: 2, long-jump: 3, power: 5}
+  specialCapabilities: [glow, {capability: naturewalk, terrains: [Grassland]}, zapper]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6+1, Combat: 3d6+2, Stealth: 2d6, Perception: 2d6+2, Focus: 4d6}
+  levelUpMoves: {4: [thunder-wave], 8: [thunder-shock], 11: [cotton-spore], 16: [charge], 20: [take-down], 25: [electro-ball], 29: [confuse-ray], 30: [thunder-punch], 35: [power-gem], 40: [discharge], 46: [cotton-guard], 51: [signal-beam], 57: [light-screen], 62: [thunder], 65: [dragon-pulse]}
+  tmMoves: [strength, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, brick-break, double-team, facade, rest, attract, round, echoed-voice, focus-blast, fling, charge-beam, giga-impact, flash, volt-switch, thunder-wave, bulldoze, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch]
+  tutorMoves: [after-you, body-slam, counter, defense-curl, double-edge, dragon-pulse, dynamic-punch, fire-punch, focus-punch, heal-bell, ion-deluge, iron-tail, magnet-rise, magnetic-flux, mega-kick, mega-punch, outrage, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, zap-cannon]
+  heartScaleMoves: [dragon-pulse, fire-punch, ion-deluge, magnetic-flux, zap-cannon]
+  forms: [{name: Mega Evolution, types: [Electric, Dragon], ability: mold-breaker, statChanges: {Attack: 2, Defense: 2, Special Attack: 5, Special Defense: 2, Speed: -1}}]
+  sourcePage: "152"
+
+- id: shinx
+  name: Shinx
+  types: [Electric]
+  baseStats: {HP: 5, Attack: 7, Defense: 3, Special Attack: 4, Special Defense: 3, Speed: 5}
+  abilities: {basic: [keen-eye, rivalry], advanced: [strong-jaw, intimidate], high: [guts]}
+  evolution: [{stage: 1, species: Shinx}, {stage: 2, species: Luxio, minLevel: 15}, {stage: 3, species: Luxray, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 20.9 lbs. / 9.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Cave, Grassland]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [tracker, zapper, {capability: naturewalk, terrains: [Grassland, Cave]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 5: [leer], 9: [charge], 11: [baby-doll-eyes], 13: [spark], 17: [bite], 21: [roar], 25: [swagger], 29: [thunder-fang], 33: [crunch], 37: [scary-face], 41: [discharge], 45: [wild-charge]}
+  tmMoves: [strength, roar, toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, thief, round, charge-beam, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, snarl]
+  eggMoves: [double-kick, eerie-impulse, fake-tears, fire-fang, helping-hand, howl, ice-fang, night-slash, quick-attack, shock-wave, signal-beam, swift, take-down, thunder-fang]
+  tutorMoves: [fury-cutter, iron-tail, magnet-rise, mud-slap, signal-beam, sleep-talk, snore, swift]
+  dataNote: The Type of Wild Charge is printed “Charge”.
+  sourcePage: "153"
+
+- id: luxio
+  name: Luxio
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 9, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 6}
+  abilities: {basic: [keen-eye, rivalry], advanced: [strong-jaw, intimidate], high: [guts]}
+  evolution: [{stage: 1, species: Shinx}, {stage: 2, species: Luxio, minLevel: 15}, {stage: 3, species: Luxray, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 67.2 lbs. / 30.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Cave, Grassland]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [tracker, zapper, {capability: naturewalk, terrains: [Grassland, Cave]}, underdog]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6+2, Combat: 3d6+1, Stealth: 4d6+2, Perception: 4d6+1, Focus: 3d6}
+  levelUpMoves: {5: [leer], 9: [charge], 13: [spark], 18: [bite], 23: [roar], 28: [swagger], 33: [thunder-fang], 38: [crunch], 43: [scary-face], 48: [discharge], 53: [wild-charge]}
+  tmMoves: [strength, roar, toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, thief, round, charge-beam, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, snarl]
+  tutorMoves: [fury-cutter, iron-tail, magnet-rise, mud-slap, signal-beam, shock-wave, sleep-talk, snore, swift]
+  sourcePage: "154"
+
+- id: luxray
+  name: Luxray
+  types: [Electric]
+  baseStats: {HP: 8, Attack: 12, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 7}
+  abilities: {basic: [keen-eye, rivalry], advanced: [strong-jaw, intimidate], high: [guts]}
+  evolution: [{stage: 1, species: Shinx}, {stage: 2, species: Luxio, minLevel: 15}, {stage: 3, species: Luxray, minLevel: 30}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 92.6 lbs. / 42kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 8, swim: 5, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [pack-mon, tracker, zapper, {capability: naturewalk, terrains: [Grassland, Cave]}, x-ray-vision, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6+2, Combat: 4d6+2, Stealth: 5d6+2, Perception: 6d6+3, Focus: 3d6+2}
+  levelUpMoves: {5: [leer], 9: [charge], 13: [spark], 18: [bite], 23: [roar], 28: [swagger], 35: [thunder-fang], 42: [crunch], 49: [scary-face], 56: [discharge], 63: [wild-charge], 67: [electric-terrain]}
+  tmMoves: [strength, roar, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, thief, round, charge-beam, giga-impact, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, snarl]
+  tutorMoves: [electric-terrain, fury-cutter, iron-tail, magnet-rise, mud-slap, shock-wave, signal-beam, sleep-talk, snore, superpower]
+  heartScaleMoves: [electric-terrain]
+  sourcePage: "155"
+
+- id: tynamo
+  name: Tynamo
+  types: [Electric]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 5, Special Defense: 4, Speed: 6}
+  abilities: {basic: [levitate], advanced: [electrodash, sequence, storm-drain], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Tynamo}, {stage: 2, species: Eelektrik, minLevel: 15}, {stage: 3, species: Eelektross, minLevel: 40, condition: Thunderstone, item: thunder-stone}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Ergovore]
+  habitat: [Cave, Freshwater]
+  capabilities: {overland: 2, levitate: 4, swim: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [zapper, glow, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6+1, Combat: 1d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [charge-beam, spark, tackle, thunder-wave]}
+  tutorMoves: [magnet-rise]
+  sourcePage: "156"
+
+- id: eelektrik
+  name: Eelektrik
+  types: [Electric]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 4}
+  abilities: {basic: [levitate], advanced: [electrodash, sequence, storm-drain], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Tynamo}, {stage: 2, species: Eelektrik, minLevel: 15}, {stage: 3, species: Eelektross, minLevel: 40, condition: Thunderstone, item: thunder-stone}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 48.5 lbs. / 22kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Ergovore]
+  habitat: [Cave, Freshwater]
+  capabilities: {overland: 4, levitate: 4, swim: 5, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [zapper, glow, gilled, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+2, Combat: 2d6+3, Stealth: 4d6+2, Perception: 3d6+2, Focus: 2d6+1}
+  levelUpMoves: {9: [bind], 19: [acid], 29: [discharge], 39: [crunch], 44: [thunderbolt], 49: [acid-spray], 54: [coil], 59: [wild-charge], 64: [gastro-acid], 69: [zap-cannon], 74: [thrash]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, charge-beam, acrobatics, flash, volt-switch, thunder-wave, swagger, sleep-talk, u-turn, substitute, flash-cannon, wild-charge]
+  tutorMoves: [aqua-tail, bind, bounce, charge-beam, gastro-acid, giga-drain, headbutt, iron-tail, knock-off, magnet-rise, signal-beam, sleep-talk, snore, spark, super-fang, thunder-wave]
+  heartScaleMoves: [charge-beam, headbutt, spark, thunder-wave]
+  sourcePage: "157"
+
+- id: eelektross
+  name: Eelektross
+  types: [Electric]
+  baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 11, Special Defense: 8, Speed: 5}
+  abilities: {basic: [levitate], advanced: [electrodash, sequence, storm-drain], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Tynamo}, {stage: 2, species: Eelektrik, minLevel: 30}, {stage: 3, species: Eelektross, minLevel: 40, condition: Thunderstone, item: thunder-stone}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 177.5 lbs. / 80.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Carnivore, Ergovore]
+  habitat: [Cave, Freshwater]
+  capabilities: {overland: 5, levitate: 5, swim: 5, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [zapper, glow, gilled, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6+2, Combat: 4d6+1, Stealth: 4d6+2, Perception: 3d6+2, Focus: 2d6+1}
+  levelUpMoves: {19: [acid], 29: [discharge], 39: [crunch], 44: [thunderbolt], 49: [acid-spray], 54: [coil], 59: [wild-charge], 64: [gastro-acid], 69: [zap-cannon], 74: [thrash]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, brick-break, double-team, flamethrower, rock-tomb, facade, rest, attract, round, charge-beam, acrobatics, giga-impact, flash, volt-switch, thunder-wave, rock-slide, dragon-tail, grass-knot, swagger, sleep-talk, u-turn, substitute, flash-cannon, wild-charge, rock-smash, power-up-punch, confide]
+  tutorMoves: [acid, aqua-tail, bind, bounce, charge-beam, coil, crunch, crush-claw, discharge, drain-punch, fire-punch, gastro-acid, giga-drain, headbutt, ion-deluge, iron-tail, knock-off, magnet-rise, signal-beam, sleep-talk, snore, spark, super-fang, superpower, thunder-wave, zap-cannon]
+  heartScaleMoves: [acid, charge-beam, coil, crunch, crush-claw, discharge, headbutt, ion-deluge, spark, thunder-wave, zap-cannon]
+  sourcePage: "158"
+
+- id: elekid
+  name: Elekid
+  types: [Electric]
+  baseStats: {HP: 5, Attack: 8, Defense: 4, Special Attack: 7, Special Defense: 6, Speed: 8}
+  abilities: {basic: [static, inner-focus], advanced: [vital-spirit, motor-drive], high: [{ability: type-aura, choice: Electric}]}
+  evolution: [{stage: 1, species: Elekid}, {stage: 2, species: Electabuzz, minLevel: 30}, {stage: 3, species: Electivire, minLevel: 40, condition: Holding Electrizer, item: electirizer}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 51.8 lbs. / 23.5kg
+  weightClass: 2
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Ergovore, Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Urban]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [quick-attack, leer], 5: [thunder-shock], 8: [low-kick], 12: [swift], 15: [shock-wave], 19: [thunder-wave], 22: [electro-ball], 26: [light-screen], 29: [thunder-punch], 33: [discharge], 36: [screech], 40: [thunderbolt], 43: [thunder]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, brick-break, double-team, facade, rest, attract, thief, round, fling, charge-beam, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch, confide]
+  eggMoves: [barrier, cross-chop, dynamic-punch, feint, fire-punch, focus-punch, hammer-arm, ice-punch, karate-chop, meditate, rolling-kick]
+  tutorMoves: [body-slam, counter, covet, double-edge, dual-chop, electroweb, fire-punch, helping-hand, ice-punch, low-kick, magnet-rise, mega-kick, mega-punch, mud-slap, seismic-toss, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+  sourcePage: "159"
+
+- id: electabuzz
+  name: Electabuzz
+  types: [Electric]
+  baseStats: {HP: 7, Attack: 8, Defense: 6, Special Attack: 10, Special Defense: 9, Speed: 11}
+  abilities: {basic: [static, inner-focus], advanced: [vital-spirit, motor-drive], high: [{ability: type-aura, choice: Electric}]}
+  evolution: [{stage: 1, species: Elekid}, {stage: 2, species: Electabuzz, minLevel: 30}, {stage: 3, species: Electivire, minLevel: 40, condition: Holding Electrizer, item: electirizer}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 66.1 lbs. / 30kg
+  weightClass: 3
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Ergovore, Omnivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 7, swim: 3, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Urban]}, zapper]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6+1, Combat: 3d6+2, Stealth: 2d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {5: [thunder-shock], 8: [low-kick], 12: [swift], 15: [shock-wave], 19: [thunder-wave], 22: [electro-ball], 26: [light-screen], 29: [thunder-punch], 36: [discharge], 42: [screech], 49: [thunderbolt], 55: [thunder]}
+  tmMoves: [strength, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, brick-break, double-team, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, charge-beam, giga-impact, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, covet, double-edge, dual-chop, electroweb, fire-punch, focus-punch, helping-hand, ice-punch, iron-tail, low-kick, magnet-rise, mega-kick, mega-punch, mud-slap, seismic-toss, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+  sourcePage: "160"
+
+- id: electivire
+  name: Electivire
+  types: [Electric]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 10, Special Defense: 9, Speed: 10}
+  abilities: {basic: [static, inner-focus], advanced: [vital-spirit, motor-drive], high: [{ability: type-aura, choice: Electric}]}
+  evolution: [{stage: 1, species: Elekid}, {stage: 2, species: Electabuzz, minLevel: 30}, {stage: 3, species: Electivire, minLevel: 40, condition: Holding Electrizer, item: electirizer}]
+  height: 5’ 11” / 1.8m
+  size: Large
+  weight: 305.6 lbs. / 138.6kg
+  weightClass: 5
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Ergovore, Omnivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Urban]}, zapper]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6+1, Combat: 4d6+2, Stealth: 3d6+2, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {5: [thunder-shock], 8: [low-kick], 12: [swift], 15: [shock-wave], 19: [thunder-wave], 22: [electro-ball], 26: [light-screen], 29: [thunder-punch], 36: [discharge], 42: [screech], 49: [thunderbolt], 55: [thunder], 62: [giga-impact], 65: [electric-terrain]}
+  tmMoves: [strength, toxic, hidden-power, taunt, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, earthquake, return, dig, psychic, brick-break, double-team, flamethrower, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, charge-beam, giga-impact, flash, volt-switch, thunder-wave, bulldoze, rock-slide, swagger, sleep-talk, substitute, wild-charge, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, covet, double-edge, electric-terrain, fire-punch, focus-punch, helping-hand, ice-punch, ion-deluge, iron-tail, low-kick, magnet-rise, mega-kick, mega-punch, mud-slap, rock-climb, seismic-toss, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+  heartScaleMoves: [electric-terrain, fire-punch, ion-deluge, low-kick]
+  sourcePage: "161"
+
+- id: voltorb
+  name: Voltorb
+  types: [Electric]
+  baseStats: {HP: 4, Attack: 3, Defense: 5, Special Attack: 6, Special Defense: 6, Speed: 10}
+  abilities: {basic: [static, soundproof], advanced: [speed-boost, minus], high: [aftermath]}
+  evolution: [{stage: 1, species: Voltorb}, {stage: 2, species: Electrode, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 22.9 lbs. / 10.4kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Ergovore]
+  habitat: [Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [shrinkable, volatile-bomb, underdog, zapper]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+1, Combat: 1d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [charge, tackle], 4: [sonic-boom], 6: [eerie-impulse], 9: [spark], 11: [rollout], 13: [screech], 16: [charge-beam], 20: [swift], 22: [electro-ball], 26: [self-destruct], 29: [light-screen], 34: [magnet-rise], 37: [discharge], 41: [explosion], 46: [gyro-ball], 48: [mirror-coat]}
+  tmMoves: [toxic, hidden-power, taunt, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, torment, facade, rest, thief, round, charge-beam, explosion, flash, volt-switch, thunder-wave, gyro-ball, swagger, sleep-talk, substitute, wild-charge]
+  tutorMoves: [foul-play, magic-coat, magnet-rise, role-play, rollout, shock-wave, signal-beam, sleep-talk, snore, sucker-punch, swift]
+  sourcePage: "482"
+
+- id: electrode
+  name: Electrode
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 5, Defense: 7, Special Attack: 8, Special Defense: 8, Speed: 14}
+  abilities: {basic: [static, soundproof], advanced: [speed-boost, plus], high: [aftermath]}
+  evolution: [{stage: 1, species: Voltorb}, {stage: 2, species: Electrode, minLevel: 30}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 146.8 lbs. / 66.6kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Ergovore]
+  habitat: [Urban]
+  capabilities: {overland: 8, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [shrinkable, volatile-bomb, zapper]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6+1, Combat: 1d6, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {4: [sonic-boom], 6: [eerie-impulse], 9: [spark], 11: [rollout], 13: [screech], 16: [charge-beam], 20: [swift], 22: [electro-ball], 26: [self-destruct], 29: [light-screen], 36: [magnet-rise], 41: [discharge], 47: [explosion], 54: [gyro-ball], 58: [mirror-coat]}
+  tmMoves: [toxic, hidden-power, taunt, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, torment, facade, rest, thief, round, charge-beam, explosion, giga-impact, flash, volt-switch, thunder-wave, gyro-ball, swagger, sleep-talk, substitute, wild-charge]
+  tutorMoves: [foul-play, magic-coat, magnet-rise, magnetic-flux, role-play, rollout, shock-wave, signal-beam, sleep-talk, snore, sucker-punch, swift]
+  heartScaleMoves: [magnetic-flux]
+  sourcePage: "483"
+
+- id: electrike
+  name: Electrike
+  types: [Electric]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 7, Special Defense: 4, Speed: 7}
+  abilities: {basic: [electrodash, lightning-rod], advanced: [sprint, static], high: [minus]}
+  evolution: [{stage: 1, species: Electrike}, {stage: 2, species: Manectric, minLevel: 25}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 33.5 lbs. / 15.2kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Grassland]}, underdog, zapper]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 2d6}
+  levelUpMoves: {1: [tackle, thunder-wave], 4: [leer], 7: [howl], 10: [quick-attack], 13: [spark], 16: [odor-sleuth], 19: [thunder-fang], 24: [bite], 29: [discharge], 34: [roar], 39: [wild-charge], 44: [charge], 49: [thunder]}
+  tmMoves: [strength, roar, toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, flamethrower, facade, rest, attract, thief, round, charge-beam, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, snarl]
+  eggMoves: [crunch, curse, discharge, eerie-impulse, electro-ball, fire-fang, headbutt, ice-fang, shock-wave, swift, switcheroo, thunder-fang, uproar]
+  tutorMoves: [body-slam, double-edge, iron-tail, magnet-rise, mud-slap, signal-beam, sleep-talk, snore, swift, uproar]
+  sourcePage: "484"
+
+- id: manectric
+  name: Manectric
+  types: [Electric]
+  baseStats: {HP: 7, Attack: 8, Defense: 6, Special Attack: 11, Special Defense: 6, Speed: 11}
+  abilities: {basic: [electrodash, lightning-rod], advanced: [weird-power, static], high: [minus]}
+  evolution: [{stage: 1, species: Electrike}, {stage: 2, species: Manectric, minLevel: 25}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 88.6 lbs. / 40.2kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 3, power: 4}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Grassland]}, zapper]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6+1, Combat: 3d6+2, Stealth: 4d6+1, Perception: 4d6+1, Focus: 3d6}
+  levelUpMoves: {4: [leer], 7: [howl], 10: [quick-attack], 13: [spark], 16: [odor-sleuth], 19: [thunder-fang], 24: [bite], 30: [discharge], 36: [roar], 42: [wild-charge], 48: [charge], 54: [thunder], 60: [electric-terrain]}
+  tmMoves: [strength, roar, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, flamethrower, facade, rest, attract, thief, round, overheat, charge-beam, giga-impact, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, snarl]
+  tutorMoves: [body-slam, double-edge, electric-terrain, fire-fang, iron-tail, magnet-rise, mud-slap, shock-wave, signal-beam, sleep-talk, snore, swift, uproar]
+  heartScaleMoves: [electric-terrain, fire-fang]
+  forms: [{name: Mega Evolution, ability: intimidate, statChanges: {Defense: 2, Special Attack: 3, Special Defense: 2, Speed: 3}}]
+  sourcePage: "485"
+
+- id: blitzle
+  name: Blitzle
+  types: [Electric]
+  baseStats: {HP: 5, Attack: 6, Defense: 3, Special Attack: 5, Special Defense: 3, Speed: 8}
+  abilities: {basic: [lightning-rod, motor-drive], advanced: [sprint, run-away], high: [sap-sipper]}
+  evolution: [{stage: 1, species: Blitzle}, {stage: 2, species: Zebstrika, minLevel: 25}]
+  height: 2’ 07” / 0.8m
+  size: Medium
+  weight: 65.7 lbs. / 29.8kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Grassland]}, glow, underdog]
+  skills: {Athletics: 4d6+3, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [quick-attack], 4: [tail-whip], 8: [charge], 11: [shock-wave], 15: [thunder-wave], 18: [flame-charge], 22: [pursuit], 25: [spark], 29: [stomp], 32: [discharge], 36: [agility], 39: [wild-charge], 43: [thrash]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, flame-charge, rest, attract, round, charge-beam, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge]
+  eggMoves: [double-kick, double-edge, endure, me-first, rage, sand-attack, screech, shock-wave, snatch, take-down]
+  tutorMoves: [bounce, magnet-rise, signal-beam, sleep-talk, snore]
+  sourcePage: "486"
+
+- id: zebstrika
+  name: Zebstrika
+  types: [Electric]
+  baseStats: {HP: 8, Attack: 10, Defense: 6, Special Attack: 8, Special Defense: 6, Speed: 12}
+  abilities: {basic: [lightning-rod, motor-drive], advanced: [sprint, run-away], high: [sap-sipper]}
+  evolution: [{stage: 1, species: Blitzle}, {stage: 2, species: Zebstrika, minLevel: 25}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 175.3 lbs. / 79.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 2, power: 7}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Grassland]}, glow, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 6d6+3, Acrobatics: 4d6+2, Combat: 3d6+2, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {4: [tail-whip], 8: [charge], 11: [shock-wave], 15: [thunder-wave], 18: [flame-charge], 22: [pursuit], 25: [spark], 31: [stomp], 36: [discharge], 42: [agility], 47: [wild-charge], 53: [thrash], 58: [ion-deluge]}
+  tmMoves: [toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, flame-charge, rest, attract, round, overheat, charge-beam, giga-impact, flash, volt-switch, thunder-wave, swagger, sleep-talk, substitute, wild-charge, rock-smash]
+  tutorMoves: [bounce, ion-deluge, magnet-rise, signal-beam, sleep-talk, snore]
+  heartScaleMoves: [ion-deluge]
+  sourcePage: "487"
+
+- id: helioptile
+  name: Helioptile
+  types: [Electric, Normal]
+  baseStats: {HP: 4, Attack: 4, Defense: 3, Special Attack: 6, Special Defense: 4, Speed: 7}
+  abilities: {basic: [electrodash, desert-weather], advanced: [solar-power, sun-blanket], high: [heliovolt]}
+  evolution: [{stage: 1, species: Helioptile}, {stage: 2, species: Heliolisk, minLevel: 20, condition: Sun Stone, item: sun-stone}]
+  height: 1’ 08” / 0.5m
+  size: Small
+  weight: 13.2 lbs. / 6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  hatchDays: 10
+  diet: [Phototroph]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [pound, tail-whip], 6: [thunder-shock], 11: [charge], 13: [mud-slap], 17: [quick-attack], 22: [razor-wind], 25: [parabolic-charge], 31: [thunder-wave], 35: [bulldoze], 40: [volt-switch], 45: [electrify], 49: [thunderbolt]}
+  tmMoves: [cut, surf, toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, reflect, rock-tomb, facade, rest, attract, low-sweep, round, charge-beam, flash, volt-switch, thunder-wave, psych-up, bulldoze, rock-slide, dragon-tail, grass-knot, swagger, sleep-talk, u-turn, substitute, wild-charge, dark-pulse, confide]
+  eggMoves: [agility, camouflage, electric-terrain, glare]
+  tutorMoves: [electroweb, iron-tail, magnet-rise, shock-wave, signal-beam, snore]
+  dataNote: The Type of Bulldoze is printed “Electric”. The TM list prints 37 for Reflect.
+  sourcePage: "488"
+
+- id: heliolisk
+  name: Heliolisk
+  types: [Electric, Normal]
+  baseStats: {HP: 6, Attack: 6, Defense: 5, Special Attack: 11, Special Defense: 9, Speed: 11}
+  abilities: {basic: [electrodash, desert-weather], advanced: [solar-power, sun-blanket], high: [heliovolt]}
+  evolution: [{stage: 1, species: Helioptile}, {stage: 2, species: Heliolisk, minLevel: 20, condition: Sun Stone, item: sun-stone}]
+  height: 3’ 03” / 1m
+  size: Medium
+  weight: 46.3 lbs. / 21kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Monster, Dragon]
+  diet: [Phototroph]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, zapper]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+1, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [pound, tail-whip], 6: [thunder-shock], 11: [charge], 13: [mud-slap], 17: [quick-attack], 22: [razor-wind], 25: [parabolic-charge], 31: [thunder-wave], 35: [bulldoze], 40: [volt-switch], 45: [electrify], 49: [thunderbolt]}
+  tmMoves: [cut, surf, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, reflect, rock-tomb, facade, rest, attract, low-sweep, round, focus-blast, charge-beam, giga-impact, flash, volt-switch, thunder-wave, psych-up, bulldoze, rock-slide, dragon-tail, grass-knot, swagger, sleep-talk, u-turn, substitute, wild-charge, dark-pulse, confide]
+  tutorMoves: [dragon-pulse, eerie-impulse, electroweb, fire-punch, hyper-voice, iron-tail, low-kick, magnet-rise, shock-wave, signal-beam, snore, thunder, thunder-punch]
+  heartScaleMoves: [eerie-impulse, thunder]
+  dataNote: The Type of Bulldoze is printed “Electric”. The TM list prints 37 for Reflect.
+  sourcePage: "489"
+
+- id: pachirisu
+  name: Pachirisu
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 5, Defense: 7, Special Attack: 5, Special Defense: 9, Speed: 10}
+  abilities: {basic: [run-away, pickup], advanced: [sprint, decoy], high: [volt-absorb]}
+  evolution: [{stage: 1, species: Pachirisu}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 8.6 lbs. / 3.9kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Fairy]
+  hatchDays: 4
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 1}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Forest, Urban]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6+3, Combat: 2d6+1, Stealth: 4d6+4, Perception: 2d6+1, Focus: 2d6+2}
+  levelUpMoves: {1: [bide, growl], 5: [quick-attack], 9: [charm], 13: [spark], 17: [endure], 19: [nuzzle], 21: [swift], 25: [electro-ball], 29: [sweet-kiss], 33: [thunder-wave], 37: [super-fang], 41: [discharge], 45: [last-resort], 49: [hyper-fang]}
+  tmMoves: [cut, toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, facade, rest, attract, round, echoed-voice, fling, charge-beam, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, u-turn, substitute]
+  eggMoves: [bestow, bite, charge, covet, defense-curl, fake-tears, flail, flatter, follow-me, ion-deluge, iron-tail, rollout, tail-whip]
+  tutorMoves: [covet, gunk-shot, helping-hand, iron-tail, last-resort, magnet-rise, mud-slap, rollout, seed-bomb, shock-wave, sleep-talk, snore, super-fang, swift, thunder-punch, uproar]
+  sourcePage: "604"
+
+- id: emolga
+  name: Emolga
+  types: [Electric, Flying]
+  baseStats: {HP: 6, Attack: 8, Defense: 6, Special Attack: 8, Special Defense: 6, Speed: 10}
+  abilities: {basic: [static, cute-charm], advanced: [celebrate, run-away], high: [motor-drive]}
+  evolution: [{stage: 1, species: Emolga}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 11 lbs. / 5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 4, swim: 3, sky: 4, high-jump: 3, long-jump: 4, power: 1}
+  specialCapabilities: [zapper, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 5d6+3, Combat: 2d6, Stealth: 4d6+4, Perception: 2d6+1, Focus: 2d6+2}
+  levelUpMoves: {1: [thunder-shock], 4: [quick-attack], 7: [tail-whip], 10: [charge], 13: [spark], 15: [nuzzle], 16: [pursuit], 19: [double-team], 22: [shock-wave], 26: [electro-ball], 30: [acrobatics], 34: [light-screen], 38: [encore], 42: [volt-switch], 46: [agility], 50: [discharge]}
+  tmMoves: [cut, toxic, hidden-power, light-screen, protect, rain-dance, roost, frustration, thunderbolt, thunder, return, dig, double-team, facade, rest, attract, round, echoed-voice, fling, charge-beam, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, u-turn, substitute]
+  eggMoves: [air-slash, astonish, baton-pass, charm, covet, ion-deluge, iron-tail, roost, shock-wave, tickle]
+  tutorMoves: [covet, helping-hand, iron-tail, knock-off, last-resort, roost, signal-beam, sleep-talk, snore, tailwind]
+  sourcePage: "605"
+
+- id: rotom-normal-form
+  name: Rotom Normal Form
+  species: Rotom
+  types: [Electric, Ghost]
+  baseStats: {HP: 5, Attack: 5, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 9}
+  abilities: {basic: [poltergeist], advanced: [static, motor-drive, volt-absorb], high: [sequence]}
+  evolution: [{stage: 1, species: Rotom}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Ergovore]
+  habitat: [Urban]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, dead-silent, glow, invisibility, phasing, underdog, wired, zapper, forme-change]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 4d6, Perception: 2d6+2, Focus: 2d6, Technology Education: 4d6+4}
+  levelUpMoves: {1: [astonish, confuse-ray, thunder-wave, thunder-shock], 8: [uproar], 15: [double-team], 22: [shock-wave], 29: [ominous-wind], 36: [substitute], 43: [electro-ball], 50: [hex], 57: [charge], 64: [discharge]}
+  tmMoves: [toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, shadow-ball, double-team, reflect, facade, rest, thief, round, charge-beam, will-o-wisp, flash, volt-switch, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, dark-pulse]
+  tutorMoves: [charge, dark-pulse, discharge, electroweb, mud-slap, ominous-wind, pain-split, signal-beam, sleep-talk, snatch, snore, spite, sucker-punch, swift, telekinesis, trick, uproar]
+  heartScaleMoves: [charge, discharge, trick]
+  forms: [{name: Heat Rotom, types: [Electric, Fire], baseStats: {HP: 5, Attack: 7, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}, size: Medium, weightClass: 3, capabilities: {overland: 2, levitate: 4, high-jump: 1, long-jump: 2, power: 3}, specialCapabilities: [glow, invisibility, phasing, wired, zapper, firestarter], skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6+2, Focus: 2d6, Technology Education: 4d6+4}}, {name: Wash Rotom, types: [Electric, Water], baseStats: {HP: 5, Attack: 7, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}, size: Medium, weightClass: 3, capabilities: {overland: 1, levitate: 4, swim: 6, high-jump: 1, long-jump: 1, power: 3}, specialCapabilities: [glow, invisibility, phasing, wired, zapper, fountain], skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 1d6, Perception: 2d6+2, Focus: 2d6, Technology Education: 4d6+4}}, {name: Frost Rotom, types: [Electric, Ice], baseStats: {HP: 5, Attack: 7, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}, size: Medium, weightClass: 3, capabilities: {overland: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 3}, specialCapabilities: [glow, invisibility, phasing, wired, zapper, freezer, {capability: naturewalk, terrains: [Tundra]}], skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 1d6, Perception: 2d6+2, Focus: 2d6, Technology Education: 4d6+4}}, {name: Fan Rotom, types: [Electric, Flying], baseStats: {HP: 5, Attack: 7, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}, size: Medium, weightClass: 3, capabilities: {overland: 2, levitate: 4, sky: 6, high-jump: 1, long-jump: 1, power: 2}, specialCapabilities: [glow, invisibility, phasing, wired, zapper, guster], skills: {Athletics: 2d6, Acrobatics: 5d6, Combat: 3d6, Stealth: 3d6-1, Perception: 2d6+2, Focus: 2d6, Technology Education: 4d6+4}}, {name: Mow Rotom, types: [Electric, Grass], baseStats: {HP: 5, Attack: 7, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}, size: Medium, weightClass: 3, capabilities: {overland: 7, levitate: 4, high-jump: 1, long-jump: 1, power: 2}, specialCapabilities: [glow, invisibility, phasing, wired, zapper, {capability: naturewalk, terrains: [Grassland, Forest]}], skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 1d6+2, Perception: 2d6+2, Focus: 2d6, Technology Education: 4d6+4}}]
+  note: "Rotoms in their Appliance Forms retain most of the same Basic Information as their Normal Form. However, their Types, Size Information, Capabilities, Skill List, and even Move List will change upon changing forms. We’ve provided the standard set of Appliance Forms here and what changes to apply for them, but GMs should feel free to make up new forms of their own."
+  sourcePage: 607–608
+
+- id: dedenne
+  name: Dedenne
+  types: [Electric, Fairy]
+  baseStats: {HP: 7, Attack: 6, Defense: 6, Special Attack: 8, Special Defense: 7, Speed: 10}
+  abilities: {basic: [lunchbox, pickup], advanced: [plus, sequence], high: [cute-charm]}
+  evolution: [{stage: 1, species: Dedenne}]
+  height: 0’ 08” / 0.2m
+  size: Small
+  weight: 4.9 lbs. / 2.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Fairy]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 4d6, Perception: 4d6+2, Focus: 2d6}
+  levelUpMoves: {1: [tackle, tail-whip], 7: [thunder-shock], 11: [charge], 14: [charm], 17: [parabolic-charge], 20: [nuzzle], 23: [thunder-wave], 26: [volt-switch], 30: [rest], 31: [snore], 34: [charge-beam], 39: [entrainment], 42: [play-rough], 45: [thunder], 50: [discharge]}
+  tmMoves: [cut, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, aerial-ace, facade, rest, attract, thief, round, fling, charge-beam, retaliate, giga-impact, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, u-turn, substitute, wild-charge, confide]
+  eggMoves: [covet, eerie-impulse, helping-hand, natural-gift]
+  tutorMoves: [covet, electroweb, helping-hand, iron-tail, last-resort, magnet-rise, recycle, shock-wave, signal-beam, snore, super-fang, thunder-punch]
+  sourcePage: "609"
+
+- id: plusle
+  name: Plusle
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 5, Defense: 4, Special Attack: 9, Special Defense: 8, Speed: 10}
+  abilities: {basic: [plus], advanced: [static, cute-charm, sequence], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Plusle}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 9.3 lbs. / 4.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Fairy]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 3, power: 1}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 4d6+2, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [growl, nuzzle, thunder-wave, quick-attack], 4: [helping-hand], 7: [spark], 10: [encore], 13: [bestow], 16: [swift], 19: [electro-ball], 22: [copycat], 25: [charm], 28: [charge], 31: [discharge], 34: [baton-pass], 37: [agility], 40: [last-resort], 43: [thunder], 46: [nasty-plot], 49: [entrainment]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, echoed-voice, fling, charge-beam, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, substitute, wild-charge]
+  eggMoves: [discharge, lucky-chant, sing, substitute, sweet-kiss, wish]
+  tutorMoves: [body-slam, counter, defense-curl, double-edge, dynamic-punch, entrainment, helping-hand, iron-tail, last-resort, magnet-rise, mega-kick, mega-punch, metronome, mud-slap, nasty-plot, play-nice, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+  heartScaleMoves: [entrainment, nasty-plot, play-nice]
+  sourcePage: "619"
+
+- id: minun
+  name: Minun
+  types: [Electric]
+  baseStats: {HP: 6, Attack: 4, Defense: 5, Special Attack: 8, Special Defense: 9, Speed: 10}
+  abilities: {basic: [minus], advanced: [static, cute-charm, sequence], high: [volt-absorb]}
+  evolution: [{stage: 1, species: Minun}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 9.3 lbs. / 4.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Fairy]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 3, power: 1}
+  specialCapabilities: [zapper, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 4d6+2, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [growl, nuzzle, thunder-wave, quick-attack], 4: [helping-hand], 7: [spark], 10: [encore], 13: [switcheroo], 16: [swift], 19: [electro-ball], 22: [copycat], 25: [fake-tears], 28: [charge], 31: [discharge], 34: [baton-pass], 37: [agility], 40: [trump-card], 43: [thunder], 46: [nasty-plot], 49: [entrainment]}
+  tmMoves: [toxic, hidden-power, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, double-team, facade, rest, attract, round, echoed-voice, fling, charge-beam, flash, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, substitute, wild-charge]
+  eggMoves: [discharge, lucky-chant, sing, substitute, sweet-kiss, wish]
+  tutorMoves: [body-slam, counter, defense-curl, double-edge, dynamic-punch, entrainment, helping-hand, iron-tail, last-resort, magnet-rise, mega-kick, mega-punch, metronome, mud-slap, nasty-plot, play-nice, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+  heartScaleMoves: [entrainment, nasty-plot, play-nice]
+  sourcePage: "620"
+
+- id: zapdos
+  name: Zapdos
+  types: [Electric, Flying]
+  baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 10}
+  abilities: {basic: [pressure, lightning-rod], advanced: [drizzle, keen-eye], high: [sequence]}
+  evolution: [{stage: 1, species: Zapdos}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 116 lbs. / 52.6kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Flying]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 5, swim: 5, sky: 10, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [glow, guster, zapper, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+2, Combat: 4d6+2, Stealth: 2d6+1, Perception: 5d6, Focus: 3d6}
+  levelUpMoves: {1: [peck, thunder-shock], 8: [thunder-wave], 15: [detect], 22: [pluck], 29: [ancient-power], 36: [charge], 43: [agility], 50: [discharge], 57: [roost], 64: [light-screen], 71: [drill-peck], 78: [thunder], 85: [rain-dance], 92: [zap-cannon]}
+  signatureMoves: [discharge, thunder]
+  tmMoves: [fly, roar, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, roost, frustration, thunderbolt, thunder, return, double-team, sandstorm, aerial-ace, facade, rest, round, steel-wing, charge-beam, sky-drop, giga-impact, flash, volt-switch, thunder-wave, swagger, sleep-talk, u-turn, substitute, wild-charge, rock-smash]
+  tutorMoves: [air-cutter, ancient-power, double-edge, drill-peck, heat-wave, mud-slap, ominous-wind, pluck, roost, signal-beam, sky-attack, sleep-talk, snore, swift, tailwind, twister, zap-cannon]
+  heartScaleMoves: [drill-peck, zap-cannon]
+  sourcePage: "688"
+
+- id: raikou
+  name: Raikou
+  types: [Electric]
+  baseStats: {HP: 9, Attack: 9, Defense: 8, Special Attack: 12, Special Defense: 10, Speed: 12}
+  abilities: {basic: [pressure, volt-absorb], advanced: [sprint, run-away], high: [speed-boost]}
+  evolution: [{stage: 1, species: Raikou}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 392.4 lbs. / 178kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: [Monster, Field]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 13, swim: 6, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [tracker, zapper, {capability: naturewalk, terrains: [Grassland]}, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6+3, Acrobatics: 5d6, Combat: 4d6, Stealth: 4d6, Perception: 3d6+2, Focus: 4d6}
+  levelUpMoves: {1: [bite, leer], 8: [thunder-shock], 15: [roar], 22: [quick-attack], 29: [spark], 36: [reflect], 43: [crunch], 50: [thunder-fang], 57: [discharge], 64: [extrasensory], 71: [rain-dance], 78: [calm-mind], 85: [thunder]}
+  signatureMoves: [thunder]
+  tmMoves: [cut, strength, calm-mind, roar, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, shadow-ball, double-team, reflect, sandstorm, facade, rest, round, charge-beam, quash, giga-impact, flash, volt-switch, thunder-wave, psych-up, bulldoze, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl]
+  tutorMoves: [aura-sphere, body-slam, discharge, double-edge, extrasensory, extreme-speed, iron-head, iron-tail, magnet-rise, mud-slap, signal-beam, sleep-talk, snore, swift, weather-ball, zap-cannon]
+  heartScaleMoves: [discharge, extrasensory]
+  dataNote: The Egg Group Field is printed “Ground”.
+  sourcePage: "690"
+
+- id: thundurus-incarnate-forme
+  name: Thundurus Incarnate Forme
+  species: Thundurus
+  types: [Electric, Flying]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 13, Special Defense: 8, Speed: 11}
+  abilities: {basic: [prankster], advanced: [frisk, pride, lightning-rod], high: [drizzle]}
+  evolution: [{stage: 1, species: Thundurus}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 134.5 lbs. / 61kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [guster, zapper, therian-forme]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+3, Combat: 4d6, Stealth: 6d6+3, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, thunder-shock, uproar], 7: [swagger], 13: [bite], 19: [revenge], 25: [shock-wave], 31: [heal-block], 37: [agility], 43: [discharge], 49: [crunch], 55: [charge], 61: [nasty-plot], 67: [thunder], 73: [dark-pulse], 79: [hammer-arm], 85: [thrash]}
+  signatureMoves: [charge, thunder]
+  tmMoves: [fly, strength, toxic, bulk-up, hidden-power, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, return, psychic, brick-break, double-team, sludge-wave, sludge-bomb, torment, facade, rest, attract, thief, round, focus-blast, fling, charge-beam, sky-drop, incinerate, embargo, payback, giga-impact, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, u-turn, substitute, flash-cannon, wild-charge, rock-smash, dark-pulse]
+  tutorMoves: [charge, dark-pulse, foul-play, hammer-arm, iron-tail, knock-off, nasty-plot, role-play, sleep-talk, snore, superpower, thrash, thunder-punch, uproar]
+  heartScaleMoves: [charge, hammer-arm, nasty-plot, thrash]
+  sourcePage: "706"
+
+- id: thundurus-therian-forme
+  name: Thundurus Therian Forme
+  species: Thundurus
+  types: [Electric, Flying]
+  baseStats: {HP: 8, Attack: 11, Defense: 7, Special Attack: 15, Special Defense: 8, Speed: 10}
+  abilities: {basic: [volt-absorb], advanced: [frisk, pride, lightning-rod], high: [drizzle]}
+  evolution: [{stage: 1, species: Thundurus}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 134.5 lbs. / 61kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 6, swim: 3, sky: 10, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, guster, zapper, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+3, Acrobatics: 4d6, Combat: 5d6+3, Stealth: 6d6+3, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, thunder-shock, uproar], 7: [swagger], 13: [bite], 19: [revenge], 25: [shock-wave], 31: [heal-block], 37: [agility], 43: [discharge], 49: [crunch], 55: [charge], 61: [nasty-plot], 67: [thunder], 73: [dark-pulse], 79: [hammer-arm], 85: [thrash]}
+  signatureMoves: [charge, thunder]
+  tmMoves: [fly, strength, toxic, bulk-up, hidden-power, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, return, psychic, brick-break, double-team, sludge-wave, sludge-bomb, torment, facade, rest, attract, thief, round, focus-blast, fling, charge-beam, sky-drop, incinerate, embargo, payback, giga-impact, volt-switch, thunder-wave, grass-knot, swagger, sleep-talk, u-turn, substitute, flash-cannon, wild-charge, rock-smash, dark-pulse]
+  tutorMoves: [charge, dark-pulse, foul-play, hammer-arm, iron-tail, knock-off, nasty-plot, role-play, sleep-talk, snore, superpower, thrash, thunder-punch, uproar]
+  heartScaleMoves: [charge, hammer-arm, nasty-plot, thrash]
+  sourcePage: "707"

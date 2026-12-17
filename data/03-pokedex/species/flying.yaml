@@ -1,0 +1,101 @@
+# Species of the families whose first Stage has the first Type Flying, in the order of the book.
+
+- id: noibat
+  name: Noibat
+  types: [Flying, Dragon]
+  baseStats: {HP: 4, Attack: 3, Defense: 4, Special Attack: 5, Special Defense: 4, Speed: 6}
+  abilities: {basic: [frisk, infiltrator], advanced: [perception, sound-lance], high: [ambush]}
+  evolution: [{stage: 1, species: Noibat}, {stage: 2, species: Noivern, minLevel: 25}]
+  height: 1’ 08” / 0.5m
+  size: Small
+  weight: 17.6 lbs. / 8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 20
+  diet: [Omnivore]
+  habitat: [Cave]
+  capabilities: {overland: 2, swim: 2, sky: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 3d6, Stealth: 3d6+2, Perception: 3d6+2, Focus: 2d6}
+  levelUpMoves: {1: [scratch, supersonic, tackle], 5: [leech-life], 11: [gust], 13: [bite], 16: [wing-attack], 18: [agility], 23: [air-cutter], 27: [roost], 31: [razor-wind], 35: [tailwind], 40: [whirlwind], 43: [super-fang], 48: [air-slash], 58: [hurricane]}
+  tmMoves: [cut, fly, toxic, hidden-power, sunny-day, taunt, protect, roost, frustration, solar-beam, return, psychic, shadow-ball, brick-break, double-team, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, steel-wing, acrobatics, shadow-claw, x-scissor, dream-eater, swagger, sleep-talk, u-turn, substitute, wild-charge, dark-pulse, confide]
+  eggMoves: [outrage, snatch, switcheroo, tailwind]
+  tutorMoves: [draco-meteor, dragon-pulse, heat-wave, hyper-voice, iron-tail, outrage, sky-attack, snatch, snore, super-fang, tailwind, uproar, water-pulse]
+  sourcePage: "335"
+
+- id: noivern
+  name: Noivern
+  types: [Flying, Dragon]
+  baseStats: {HP: 9, Attack: 7, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 12}
+  abilities: {basic: [frisk, infiltrator], advanced: [perception, sound-lance], high: [ambush]}
+  evolution: [{stage: 1, species: Noibat}, {stage: 2, species: Noivern, minLevel: 35}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 187.4 lbs. / 85kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 20
+  diet: [Omnivore]
+  habitat: [Cave]
+  capabilities: {overland: 4, swim: 3, sky: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [darkvision, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 6d6+2, Combat: 4d6, Stealth: 4d6+2, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {1: [scratch, supersonic, tackle], 5: [leech-life], 11: [gust], 13: [bite], 16: [wing-attack], 18: [agility], 23: [air-cutter], 27: [roost], 31: [razor-wind], 35: [tailwind], 40: [whirlwind], 43: [super-fang], 53: [air-slash], 62: [hurricane], 70: [dragon-pulse], 75: [boomburst]}
+  tmMoves: [cut, fly, hone-claws, dragon-claw, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, roost, frustration, solar-beam, return, psychic, shadow-ball, brick-break, double-team, flamethrower, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, steel-wing, focus-blast, acrobatics, shadow-claw, x-scissor, dream-eater, swagger, sleep-talk, u-turn, substitute, wild-charge, dark-pulse, confide]
+  tutorMoves: [boomburst, draco-meteor, dragon-pulse, heat-wave, hurricane, hyper-voice, iron-tail, moonlight, outrage, sky-attack, snatch, snore, super-fang, tailwind, uproar, water-pulse]
+  heartScaleMoves: [boomburst, dragon-pulse, hurricane, moonlight]
+  sourcePage: "336"
+
+- id: tornadus-incarnate-forme
+  name: Tornadus Incarnate Forme
+  species: Tornadus
+  types: [Flying]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 13, Special Defense: 8, Speed: 11}
+  abilities: {basic: [prankster], advanced: [frisk, pride, windveiled], high: [drizzle]}
+  evolution: [{stage: 1, species: Tornadus}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 138.9 lbs. / 63kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [guster, zapper, therian-forme]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+3, Combat: 4d6, Stealth: 6d6+3, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, gust, uproar], 7: [swagger], 13: [bite], 19: [revenge], 25: [air-cutter], 31: [extrasensory], 37: [agility], 43: [air-slash], 49: [crunch], 55: [tailwind], 61: [rain-dance], 67: [hurricane], 73: [dark-pulse], 79: [hammer-arm], 85: [thrash]}
+  signatureMoves: [rain-dance, hurricane]
+  tmMoves: [fly, strength, toxic, bulk-up, hidden-power, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, return, psychic, brick-break, double-team, sludge-wave, sludge-bomb, aerial-ace, torment, facade, rest, attract, thief, round, focus-blast, fling, sky-drop, incinerate, acrobatics, embargo, payback, giga-impact, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, dark-pulse]
+  tutorMoves: [dark-pulse, foul-play, hammer-arm, heat-wave, hurricane, icy-wind, iron-tail, knock-off, role-play, sleep-talk, snore, superpower, tailwind, thrash, uproar]
+  heartScaleMoves: [hammer-arm, hurricane, tailwind, thrash]
+  sourcePage: "704"
+
+- id: tornadus-therian-forme
+  name: Tornadus Therian Forme
+  species: Tornadus
+  types: [Flying]
+  baseStats: {HP: 8, Attack: 10, Defense: 8, Special Attack: 11, Special Defense: 9, Speed: 12}
+  abilities: {basic: [regenerator], advanced: [frisk, pride, windveiled], high: [drizzle]}
+  evolution: [{stage: 1, species: Tornadus}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 138.9 lbs. / 63kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 6, swim: 3, sky: 10, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, guster, zapper, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+3, Acrobatics: 4d6, Combat: 5d6+3, Stealth: 6d6+3, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, gust, uproar], 7: [swagger], 13: [bite], 19: [revenge], 25: [air-cutter], 31: [extrasensory], 37: [agility], 43: [air-slash], 49: [crunch], 55: [tailwind], 61: [rain-dance], 67: [hurricane], 73: [dark-pulse], 79: [hammer-arm], 85: [thrash]}
+  signatureMoves: [rain-dance, hurricane]
+  tmMoves: [fly, strength, toxic, bulk-up, hidden-power, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, return, psychic, brick-break, double-team, sludge-wave, sludge-bomb, aerial-ace, torment, facade, rest, attract, thief, round, focus-blast, fling, sky-drop, incinerate, acrobatics, embargo, payback, giga-impact, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, dark-pulse]
+  tutorMoves: [dark-pulse, foul-play, hammer-arm, heat-wave, hurricane, icy-wind, iron-tail, knock-off, role-play, sleep-talk, snore, superpower, tailwind, thrash, uproar]
+  heartScaleMoves: [hammer-arm, hurricane, tailwind, thrash]
+  sourcePage: "705"

@@ -15,14 +15,14 @@ const span = text => { const [from, to = from] = String(text).split('–').map(N
 
 // Pages cited by the elements of one book.
 function citedPages(source) {
-  const lists = ['classes', 'edges', 'features', 'grantedFeatures', 'abilities', 'abilityKeywords', 'moves', 'moveKeywords', 'rangeKeywords', 'skills', 'rules', 'itemSections', 'items', 'pokeEdges', 'capabilities', 'capabilityGroups'];
+  const lists = ['classes', 'edges', 'features', 'grantedFeatures', 'abilities', 'abilityKeywords', 'moves', 'moveKeywords', 'rangeKeywords', 'skills', 'rules', 'itemSections', 'items', 'pokeEdges', 'capabilities', 'capabilityGroups', 'species'];
   const fields = ['sourcePage', 'classFeaturePage', 'classFeaturePages', 'featureTreePages', 'classDirectoryPages'];
   return new Set(lists.flatMap(list => catalog[list]).filter(item => (item.source || 'core') === source)
     .flatMap(item => fields.flatMap(field => item[field] ? item[field].split(/,\s*/).flatMap(span) : [])));
 }
 
-test('every page of both books is listed once, in order', () => {
-  assert.deepEqual(books.map(({ book, pages }) => [book, pages]), [['core', 508], ['game-of-throhs', 121]]);
+test('every page of the books is listed once, in order', () => {
+  assert.deepEqual(books.map(({ book, pages }) => [book, pages]), [['core', 508], ['game-of-throhs', 121], ['pokedex-playtest', 748]]);
   for (const { book, pages, entries } of books) assert.deepEqual(entries.flatMap(entry => span(entry.pages)), span(`1–${pages}`), book);
 });
 

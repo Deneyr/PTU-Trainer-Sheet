@@ -1,0 +1,493 @@
+# Species of the families whose first Stage has the first Type Steel, in the order of the book.
+
+- id: aron
+  name: Aron
+  types: [Steel, Rock]
+  baseStats: {HP: 5, Attack: 7, Defense: 10, Special Attack: 4, Special Defense: 4, Speed: 3}
+  abilities: {basic: [bulletproof, sturdy], advanced: [rock-head, solid-rock], high: [heavy-metal]}
+  evolution: [{stage: 1, species: Aron}, {stage: 2, species: Lairon, minLevel: 30}, {stage: 3, species: Aggron, minLevel: 40}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 132.3 lbs. / 60kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster]
+  hatchDays: 20
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 3, swim: 1, high-jump: 0, long-jump: 0, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 1d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [tackle, harden], 4: [mud-slap], 7: [headbutt], 10: [metal-claw], 13: [rock-tomb], 16: [protect], 19: [roar], 22: [iron-head], 25: [rock-slide], 28: [take-down], 31: [metal-sound], 34: [iron-tail], 37: [iron-defense], 40: [double-edge], 43: [autotomize], 46: [heavy-slam], 49: [metal-burst]}
+  tmMoves: [cut, strength, hone-claws, roar, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, double-team, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, round, shadow-claw, rock-polish, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [body-slam, curse, dragon-rush, endeavor, head-smash, iron-head, reversal, screech, smelling-salts, stealth-rock, stomp, superpower]
+  tutorMoves: [ancient-power, defense-curl, earth-power, endeavor, fury-cutter, iron-defense, iron-head, iron-tail, magnet-rise, mud-slap, rollout, shock-wave, sleep-talk, snore, spite, stealth-rock, superpower, uproar, water-pulse]
+  sourcePage: "218"
+
+- id: lairon
+  name: Lairon
+  types: [Steel, Rock]
+  baseStats: {HP: 6, Attack: 9, Defense: 14, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [bulletproof, sturdy], advanced: [rock-head, solid-rock], high: [heavy-metal]}
+  evolution: [{stage: 1, species: Aron}, {stage: 2, species: Lairon, minLevel: 30}, {stage: 3, species: Aggron, minLevel: 40}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 264.6 lbs. / 120kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Monster]
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 0, long-jump: 1, power: 9}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 4d6+3, Acrobatics: 1d6+1, Combat: 3d6, Stealth: 1d6, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {4: [mud-slap], 7: [headbutt], 10: [metal-claw], 13: [rock-tomb], 16: [protect], 19: [roar], 22: [iron-head], 25: [rock-slide], 28: [take-down], 31: [metal-sound], 35: [iron-tail], 39: [iron-defense], 43: [double-edge], 47: [autotomize], 51: [heavy-slam], 55: [metal-burst]}
+  tmMoves: [cut, strength, hone-claws, roar, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, double-team, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, round, shadow-claw, rock-polish, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, defense-curl, earth-power, endeavor, fury-cutter, iron-defense, iron-head, iron-tail, magnet-rise, mud-slap, rollout, shock-wave, sleep-talk, snore, spite, stealth-rock, superpower, uproar, water-pulse]
+  sourcePage: "219"
+
+- id: aggron
+  name: Aggron
+  types: [Steel, Rock]
+  baseStats: {HP: 7, Attack: 11, Defense: 18, Special Attack: 6, Special Defense: 6, Speed: 5}
+  abilities: {basic: [bulletproof, sturdy], advanced: [rock-head, solid-rock], high: [heavy-metal]}
+  evolution: [{stage: 1, species: Aron}, {stage: 2, species: Lairon, minLevel: 30}, {stage: 3, species: Aggron, minLevel: 40}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 793.7 lbs. / 360kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Monster]
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 0, long-jump: 1, power: 13}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}]
+  skills: {Athletics: 6d6+3, Acrobatics: 1d6+1, Combat: 4d6+2, Stealth: 1d6, Perception: 4d6+1, Focus: 4d6+2}
+  levelUpMoves: {4: [mud-slap], 7: [headbutt], 10: [metal-claw], 13: [rock-tomb], 16: [protect], 19: [roar], 22: [iron-head], 25: [rock-slide], 28: [take-down], 31: [metal-sound], 35: [iron-tail], 39: [iron-defense], 45: [double-edge], 51: [autotomize], 57: [heavy-slam], 63: [metal-burst]}
+  tmMoves: [cut, surf, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, solar-beam, smack-down, thunderbolt, thunder, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, focus-blast, fling, incinerate, shadow-claw, payback, giga-impact, rock-polish, stone-edge, thunder-wave, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, avalanche, block, body-slam, counter, dark-pulse, defense-curl, dragon-pulse, dynamic-punch, earth-power, endeavor, fire-punch, focus-punch, fury-cutter, ice-punch, icy-wind, iron-defense, iron-head, iron-tail, low-kick, magnet-rise, mega-kick, mega-punch, mud-slap, outrage, rock-climb, rollout, seismic-toss, shock-wave, sleep-talk, snore, spite, stealth-rock, superpower, thunder-punch, uproar, water-pulse]
+  forms: [{name: Mega Evolution, types: [Steel], ability: filter, statChanges: {Attack: 3, Defense: 5, Special Defense: 2}}]
+  sourcePage: "220"
+
+- id: klink
+  name: Klink
+  types: [Steel]
+  baseStats: {HP: 4, Attack: 6, Defense: 7, Special Attack: 5, Special Defense: 6, Speed: 3}
+  abilities: {basic: [levitate], advanced: [clear-body, {options: [plus, minus]}, weird-power], high: [targeting-system]}
+  evolution: [{stage: 1, species: Klink}, {stage: 2, species: Klang, minLevel: 35}, {stage: 3, species: Klinklang, minLevel: 45}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 46.3 lbs. / 21kg
+  weightClass: 2
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Ergovore, Terravore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 3, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [zapper, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [vice-grip], 6: [charge], 11: [thunder-shock], 16: [gear-grind], 21: [bind], 26: [charge-beam], 31: [autotomize], 36: [mirror-shot], 39: [screech], 42: [discharge], 45: [metal-sound], 48: [shift-gear], 51: [lock-on], 54: [zap-cannon], 57: [hyper-beam]}
+  tmMoves: [toxic, hidden-power, hyper-beam, protect, frustration, thunderbolt, return, double-team, sandstorm, facade, rest, round, charge-beam, rock-polish, volt-switch, thunder-wave, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [bind, gravity, iron-defense, magic-coat, magnet-rise, recycle, signal-beam, sleep-talk, snore, uproar]
+  sourcePage: "221"
+
+- id: klang
+  name: Klang
+  types: [Steel]
+  baseStats: {HP: 6, Attack: 8, Defense: 10, Special Attack: 7, Special Defense: 9, Speed: 5}
+  abilities: {basic: [levitate], advanced: [clear-body, {options: [plus, minus]}, weird-power], high: [targeting-system]}
+  evolution: [{stage: 1, species: Klink}, {stage: 2, species: Klang, minLevel: 35}, {stage: 3, species: Klinklang, minLevel: 45}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 112.4 lbs. / 51kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Ergovore, Terravore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 3, levitate: 3, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [zapper, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 3d6-1, Stealth: 2d6, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {6: [charge], 11: [thunder-shock], 16: [gear-grind], 21: [bind], 26: [charge-beam], 31: [autotomize], 36: [mirror-shot], 40: [screech], 44: [discharge], 48: [metal-sound], 52: [shift-gear], 56: [lock-on], 60: [zap-cannon], 64: [hyper-beam]}
+  tmMoves: [toxic, hidden-power, hyper-beam, protect, frustration, thunderbolt, return, double-team, sandstorm, facade, rest, round, charge-beam, rock-polish, volt-switch, thunder-wave, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [bind, gravity, iron-defense, magic-coat, magnet-rise, recycle, signal-beam, sleep-talk, snore, uproar]
+  sourcePage: "222"
+
+- id: klinklang
+  name: Klinklang
+  types: [Steel]
+  baseStats: {HP: 6, Attack: 10, Defense: 12, Special Attack: 7, Special Defense: 9, Speed: 9}
+  abilities: {basic: [levitate], advanced: [clear-body, {options: [plus, minus]}, weird-power], high: [targeting-system]}
+  evolution: [{stage: 1, species: Klink}, {stage: 2, species: Klang, minLevel: 35}, {stage: 3, species: Klinklang, minLevel: 45}]
+  height: 2’ 0” / 0.6m
+  size: Medium
+  weight: 178.6 lbs. / 81kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Ergovore, Terravore]
+  habitat: [Cave]
+  capabilities: {overland: 1, swim: 3, levitate: 4, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [zapper]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6, Combat: 4d6-2, Stealth: 2d6, Perception: 4d6+1, Focus: 4d6+1}
+  levelUpMoves: {6: [charge], 11: [thunder-shock], 16: [gear-grind], 21: [bind], 25: [charge-beam], 31: [autotomize], 36: [mirror-shot], 40: [screech], 44: [discharge], 48: [metal-sound], 54: [shift-gear], 60: [lock-on], 66: [zap-cannon], 72: [hyper-beam]}
+  tmMoves: [toxic, hidden-power, hyper-beam, protect, frustration, thunderbolt, thunder, return, double-team, sandstorm, facade, rest, round, charge-beam, giga-impact, rock-polish, volt-switch, thunder-wave, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash]
+  tutorMoves: [bind, gravity, iron-defense, magic-coat, magnet-rise, magnetic-flux, recycle, signal-beam, sleep-talk, snore, uproar, zap-cannon]
+  heartScaleMoves: [magnetic-flux, zap-cannon]
+  sourcePage: "223"
+
+- id: honedge
+  name: Honedge
+  types: [Steel, Ghost]
+  baseStats: {HP: 5, Attack: 8, Defense: 10, Special Attack: 4, Special Defense: 4, Speed: 3}
+  abilities: {basic: [no-guard], advanced: [hyper-cutter, stall, weaponize], high: [soulstealer]}
+  evolution: [{stage: 1, species: Honedge}, {stage: 2, species: Doublade, minLevel: 35}, {stage: 3, species: Aegislash, minLevel: 40, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 4.4 lbs. / 2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 4, high-jump: 0, long-jump: 1, power: 2}
+  specialCapabilities: [phasing, invisibility, dead-silent, living-weapon, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6+1, Combat: 3d6+2, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle, swords-dance], 5: [fury-cutter], 8: [metal-sound], 13: [pursuit], 18: [autotomize], 20: [shadow-sneak], 22: [aerial-ace], 26: [retaliate], 29: [slash], 32: [iron-defense], 35: [night-slash], 39: [power-trick], 42: [iron-head], 47: [sacred-sword]}
+  tmMoves: [cut, toxic, hidden-power, protect, rain-dance, frustration, return, brick-break, double-team, reflect, aerial-ace, facade, rest, attract, false-swipe, shadow-claw, retaliate, gyro-ball, swords-dance, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, confide]
+  eggMoves: [destiny-bond, metal-sound, shadow-sneak, wide-guard]
+  tutorMoves: [after-you, iron-defense, iron-head, magnet-rise, shock-wave, snore, spite]
+  sourcePage: "224"
+
+- id: doublade
+  name: Doublade
+  types: [Steel, Ghost]
+  baseStats: {HP: 6, Attack: 11, Defense: 15, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [no-guard], advanced: [hyper-cutter, stall, weaponize], high: [soulstealer]}
+  evolution: [{stage: 1, species: Honedge}, {stage: 2, species: Doublade, minLevel: 35}, {stage: 3, species: Aegislash, minLevel: 40, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 9.9 lbs. / 4.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Nullivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 6, high-jump: 0, long-jump: 1, power: 2}
+  specialCapabilities: [phasing, invisibility, dead-silent, living-weapon]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 5d6, Stealth: 3d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, swords-dance], 5: [fury-cutter], 8: [metal-sound], 13: [pursuit], 18: [autotomize], 20: [shadow-sneak], 22: [aerial-ace], 26: [retaliate], 29: [slash], 32: [iron-defense], 36: [night-slash], 41: [power-trick], 45: [iron-head], 51: [sacred-sword]}
+  tmMoves: [cut, toxic, hidden-power, protect, rain-dance, frustration, return, brick-break, double-team, reflect, aerial-ace, facade, rest, attract, false-swipe, shadow-claw, retaliate, gyro-ball, swords-dance, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, confide]
+  tutorMoves: [after-you, iron-defense, iron-head, magnet-rise, shock-wave, snore, spite]
+  sourcePage: "225"
+
+- id: aegislash
+  name: Aegislash
+  types: [Steel, Ghost]
+  baseStats: {HP: 6, Attack: 5, Defense: 15, Special Attack: 5, Special Defense: 15, Speed: 6}
+  abilities: {basic: [stance-change], advanced: [hyper-cutter, stall, weaponize], high: [soulstealer]}
+  evolution: [{stage: 1, species: Honedge}, {stage: 2, species: Doublade, minLevel: 35}, {stage: 3, species: Aegislash, minLevel: 40, condition: Dusk Stone, item: dusk-stone}]
+  height: 5’ 07” / 1.7m
+  size: Medium
+  weight: 116.8 lbs. / 53kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Nullivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 6, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [phasing, invisibility, dead-silent, living-weapon]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+2, Combat: 6d6+2, Stealth: 3d6+2, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [tackle, swords-dance], 5: [fury-cutter], 8: [metal-sound], 13: [pursuit], 18: [autotomize], 20: [shadow-sneak], 22: [aerial-ace], 26: [retaliate], 29: [slash], 32: [iron-defense], 36: [night-slash], 41: [power-trick], 45: [iron-head], 51: [sacred-sword]}
+  tmMoves: [cut, toxic, hidden-power, hyper-beam, protect, rain-dance, frustration, return, shadow-ball, brick-break, double-team, reflect, aerial-ace, facade, rest, attract, false-swipe, shadow-claw, retaliate, giga-impact, gyro-ball, swords-dance, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, confide]
+  tutorMoves: [after-you, iron-defense, iron-head, kings-shield, magnet-rise, shock-wave, snore, spite, wide-guard]
+  heartScaleMoves: [kings-shield]
+  sourcePage: "226"
+
+- id: bronzor
+  name: Bronzor
+  types: [Steel, Psychic]
+  baseStats: {HP: 6, Attack: 2, Defense: 9, Special Attack: 2, Special Defense: 9, Speed: 2}
+  abilities: {basic: [heatproof, levitate], advanced: [heavy-metal, magic-guard], high: [bodyguard]}
+  evolution: [{stage: 1, species: Bronzor}, {stage: 2, species: Bronzong, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 133.4 lbs. / 60.5kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Mountain]
+  capabilities: {overland: 1, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [dead-silent, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [confusion, tackle], 5: [hypnosis], 9: [imprison], 11: [confuse-ray], 15: [psywave], 19: [iron-defense], 21: [feint-attack], 25: [safeguard], 29: [future-sight], 31: [metal-sound], 35: [gyro-ball], 39: [extrasensory], 41: [payback], 45: [heal-block], 49: [heavy-slam]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, earthquake, return, psychic, shadow-ball, double-team, reflect, sandstorm, rock-tomb, facade, rest, round, charge-beam, payback, rock-polish, flash, gyro-ball, psych-up, bulldoze, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room]
+  tutorMoves: [ancient-power, gravity, iron-defense, recycle, rollout, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, telekinesis, trick, wonder-room]
+  sourcePage: "381"
+
+- id: bronzong
+  name: Bronzong
+  types: [Steel, Psychic]
+  baseStats: {HP: 7, Attack: 9, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 3}
+  abilities: {basic: [heatproof, levitate], advanced: [heavy-metal, magic-guard], high: [sacred-bell]}
+  evolution: [{stage: 1, species: Bronzor}, {stage: 2, species: Bronzong, minLevel: 30}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 412.3 lbs. / 187kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Nullivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 1, swim: 3, levitate: 4, high-jump: 1, long-jump: 1, power: 8}
+  specialCapabilities: [dead-silent]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 5d6+1, Focus: 5d6+2}
+  levelUpMoves: {5: [hypnosis], 9: [imprison], 11: [confuse-ray], 15: [psywave], 19: [iron-defense], 21: [feint-attack], 25: [safeguard], 29: [future-sight], 31: [metal-sound], 33: [block], 36: [gyro-ball], 42: [extrasensory], 46: [payback], 52: [heal-block], 58: [heavy-slam]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, earthquake, return, psychic, shadow-ball, double-team, reflect, sandstorm, rock-tomb, facade, rest, round, charge-beam, explosion, payback, giga-impact, rock-polish, flash, gyro-ball, psych-up, bulldoze, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash]
+  tutorMoves: [ancient-power, block, gravity, iron-defense, iron-head, rain-dance, recycle, rollout, signal-beam, skill-swap, sleep-talk, snore, sunny-day, stealth-rock, telekinesis, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [rain-dance, sunny-day]
+  sourcePage: "382"
+
+- id: mawile
+  name: Mawile
+  types: [Steel, Fairy]
+  baseStats: {HP: 5, Attack: 9, Defense: 9, Special Attack: 6, Special Defense: 6, Speed: 5}
+  abilities: {basic: [intimidate, hyper-cutter], advanced: [sheer-force, ambush], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Mawile}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 25.4 lbs. / 11.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field, Fairy]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Cave, Forest, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 4d6+2, Perception: 2d6+2, Focus: 3d6+2}
+  levelUpMoves: {1: [astonish], 5: [fake-tears], 9: [bite], 13: [sweet-scent], 17: [vice-grip], 21: [feint-attack], 25: [baton-pass], 29: [crunch], 33: [iron-defense], 37: [sucker-punch], 41: [spit-up, stockpile, swallow], 45: [iron-head], 49: [play-rough]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, taunt, ice-beam, hyper-beam, protect, rain-dance, frustration, solar-beam, return, shadow-ball, brick-break, double-team, flamethrower, sludge-bomb, sandstorm, fire-blast, rock-tomb, torment, facade, rest, attract, round, focus-blast, false-swipe, fling, charge-beam, incinerate, embargo, payback, giga-impact, stone-edge, swords-dance, psych-up, rock-slide, grass-knot, swagger, sleep-talk, substitute, flash-cannon, rock-smash, dark-pulse, power-up-punch, confide]
+  eggMoves: [ancient-power, captivate, false-swipe, fire-fang, guard-swap, ice-fang, metal-burst, misty-terrain, poison-fang, psych-up, punishment, seismic-toss, slam, sucker-punch, swords-dance, thunder-fang, tickle]
+  tutorMoves: [ancient-power, body-slam, counter, dark-pulse, double-edge, dynamic-punch, fairy-wind, focus-punch, foul-play, ice-punch, icy-wind, iron-defense, iron-head, knock-off, last-resort, magnet-rise, mega-kick, mega-punch, mud-slap, pain-split, play-rough, seismic-toss, sleep-talk, snore, stealth-rock, sucker-punch, super-fang, thunder-punch]
+  heartScaleMoves: [fairy-wind, play-rough]
+  forms: [{name: Mega Evolution, ability: huge-power, statChanges: {Attack: 2, Defense: 4, Special Defense: 4}}]
+  sourcePage: "612"
+
+- id: skarmory
+  name: Skarmory
+  types: [Steel, Flying]
+  baseStats: {HP: 7, Attack: 8, Defense: 14, Special Attack: 4, Special Defense: 7, Speed: 7}
+  abilities: {basic: [keen-eye, sturdy], advanced: [weak-armor, intimidate], high: [light-metal]}
+  evolution: [{stage: 1, species: Skarmory}]
+  height: 5’ 7” / 1.7m
+  size: Large
+  weight: 111.3 lbs. / 50.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 13
+  diet: [Carnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 4, swim: 3, sky: 9, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [{capability: mountable-x, value: 1}]
+  skills: {Athletics: 3d6+2, Acrobatics: 5d6, Combat: 4d6+2, Stealth: 2d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, peck], 6: [sand-attack], 9: [metal-claw], 12: [air-cutter], 17: [fury-attack], 20: [feint], 23: [swift], 28: [spikes], 31: [agility], 34: [steel-wing], 39: [slash], 42: [metal-sound], 45: [air-slash], 50: [autotomize], 53: [night-slash]}
+  tmMoves: [cut, fly, roar, toxic, hidden-power, sunny-day, taunt, protect, roost, frustration, return, double-team, sandstorm, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, sky-drop, payback, flash, swords-dance, rock-slide, x-scissor, swagger, sleep-talk, substitute, flash-cannon, rock-smash, dark-pulse]
+  eggMoves: [assurance, brave-bird, curse, drill-peck, endure, guard-swap, pursuit, sky-attack, stealth-rock, whirlwind]
+  tutorMoves: [air-cutter, counter, dark-pulse, defog, double-edge, fury-cutter, icy-wind, iron-defense, iron-head, mud-slap, ominous-wind, pluck, roost, sky-attack, sleep-talk, snore, stealth-rock, swift, tailwind, twister]
+  sourcePage: "613"
+
+- id: klefki
+  name: Klefki
+  types: [Steel, Fairy]
+  baseStats: {HP: 6, Attack: 8, Defense: 9, Special Attack: 8, Special Defense: 9, Speed: 8}
+  abilities: {basic: [prankster], advanced: [magician, pickup, run-away], high: [infiltrator]}
+  evolution: [{stage: 1, species: Klefki}]
+  height: 0’ 08” / 0.2m
+  size: Small
+  weight: 6.6 lbs. / 3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Mineral]
+  hatchDays: 13
+  diet: [Nullivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 1, swim: 1, levitate: 6, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [dead-silent]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+3, Combat: 3d6, Stealth: 5d6+2, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, fairy-lock], 5: [fairy-wind], 8: [astonish], 12: [metal-sound], 15: [spikes], 18: [draining-kiss], 23: [crafty-shield], 27: [foul-play], 32: [torment], 34: [mirror-shot], 36: [imprison], 40: [recycle], 43: [play-rough], 44: [magic-room], 50: [heal-block]}
+  tmMoves: [cut, psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, double-team, reflect, torment, facade, rest, attract, thief, round, giga-impact, thunder-wave, psych-up, swagger, sleep-talk, substitute, flash-cannon, dazzling-gleam, confide]
+  eggMoves: [iron-defense, lock-on, switcheroo, thief]
+  tutorMoves: [covet, foul-play, iron-defense, last-resort, magic-coat, magic-room, magnet-rise, recycle, snore]
+  sourcePage: "614"
+
+- id: beldum
+  name: Beldum
+  types: [Steel, Psychic]
+  baseStats: {HP: 4, Attack: 6, Defense: 8, Special Attack: 4, Special Defense: 6, Speed: 3}
+  abilities: {basic: [clear-body], advanced: [light-metal, keen-eye, klutz], high: [unaware]}
+  evolution: [{stage: 1, species: Beldum}, {stage: 2, species: Metang, minLevel: 20}, {stage: 3, species: Metagross, minLevel: 45}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 209.9 lbs. / 95.2kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  hatchDays: 25
+  diet: [Omnivore]
+  habitat: [Cave]
+  capabilities: {overland: 1, swim: 1, levitate: 4, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [magnetic, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [take-down]}
+  tutorMoves: [iron-defense, iron-head, zen-headbutt]
+  sourcePage: "670"
+
+- id: metang
+  name: Metang
+  types: [Steel, Psychic]
+  baseStats: {HP: 6, Attack: 8, Defense: 10, Special Attack: 6, Special Defense: 8, Speed: 5}
+  abilities: {basic: [clear-body], advanced: [light-metal, keen-eye, perception], high: [cluster-mind]}
+  evolution: [{stage: 1, species: Beldum}, {stage: 2, species: Metang, minLevel: 20}, {stage: 3, species: Metagross, minLevel: 45}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 446.4 lbs. / 202.5kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Omnivore]
+  habitat: [Cave]
+  capabilities: {overland: 4, swim: 2, levitate: 5, high-jump: 1, long-jump: 1, power: 9}
+  specialCapabilities: [magnetic, underdog, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 4d6+1, Focus: 4d6+3}
+  levelUpMoves: {20: [confusion, metal-claw], 23: [pursuit], 26: [bullet-punch], 29: [miracle-eye], 32: [zen-headbutt], 35: [scary-face], 38: [psychic], 41: [agility], 44: [meteor-mash], 47: [iron-defense], 50: [hyper-beam]}
+  tmMoves: [cut, strength, hone-claws, psyshock, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, earthquake, return, psychic, shadow-ball, brick-break, double-team, reflect, sludge-bomb, sandstorm, rock-tomb, aerial-ace, facade, rest, round, explosion, rock-polish, flash, gyro-ball, psych-up, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, flash-cannon, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, defense-curl, double-edge, dynamic-punch, fury-cutter, gravity, ice-punch, icy-wind, iron-defense, iron-head, magnet-rise, mud-slap, rollout, signal-beam, sleep-talk, snore, stealth-rock, swift, telekinesis, thunder-punch, trick, zen-headbutt]
+  sourcePage: "671"
+
+- id: metagross
+  name: Metagross
+  types: [Steel, Psychic]
+  baseStats: {HP: 8, Attack: 14, Defense: 13, Special Attack: 10, Special Defense: 9, Speed: 7}
+  abilities: {basic: [clear-body], advanced: [light-metal, keen-eye, perception], high: [cluster-mind]}
+  evolution: [{stage: 1, species: Beldum}, {stage: 2, species: Metang, minLevel: 20}, {stage: 3, species: Metagross, minLevel: 45}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 1212.5 lbs. / 550kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, levitate: 6, high-jump: 1, long-jump: 1, power: 14}
+  specialCapabilities: [magnetic, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 5d6, Stealth: 2d6, Perception: 4d6+2, Focus: 6d6+3}
+  levelUpMoves: {20: [confusion, metal-claw], 23: [pursuit], 26: [bullet-punch], 29: [miracle-eye], 32: [zen-headbutt], 35: [scary-face], 38: [psychic], 41: [agility], 44: [meteor-mash], 45: [hammer-arm], 52: [iron-defense], 60: [hyper-beam]}
+  tmMoves: [cut, strength, hone-claws, psyshock, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, earthquake, return, psychic, shadow-ball, brick-break, double-team, reflect, sludge-bomb, sandstorm, rock-tomb, aerial-ace, facade, rest, round, explosion, giga-impact, rock-polish, flash, gyro-ball, psych-up, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, flash-cannon, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, body-slam, defense-curl, double-edge, dynamic-punch, fury-cutter, gravity, ice-punch, icy-wind, iron-defense, iron-head, magnet-rise, mud-slap, rollout, signal-beam, sleep-talk, snore, stealth-rock, swift, telekinesis, thunder-punch, trick, zen-headbutt]
+  heartScaleMoves: [magnet-rise]
+  forms: [{name: Mega Evolution, ability: tough-claws, statChanges: {Attack: 1, Defense: 2, Special Attack: 1, Special Defense: 2, Speed: 4}}]
+  sourcePage: "672"
+
+- id: registeel
+  name: Registeel
+  types: [Steel]
+  baseStats: {HP: 8, Attack: 8, Defense: 15, Special Attack: 8, Special Defense: 15, Speed: 5}
+  abilities: {basic: [clear-body], advanced: [light-metal, battle-armor, unbreakable], high: [unaware]}
+  evolution: [{stage: 1, species: Registeel}]
+  height: 6’ 3” / 1.9m
+  size: Huge
+  weight: 451.9 lbs. / 205kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Nullivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, burrow: 3, high-jump: 1, long-jump: 1, power: 11}
+  specialCapabilities: [{capability: naturewalk, terrains: [Urban]}, magnetic]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {1: [explosion, stomp], 7: [metal-claw], 13: [charge-beam], 19: [bulldoze], 25: [curse], 31: [ancient-power], 37: [iron-defense, amnesia], 43: [iron-head, flash-cannon], 49: [hammer-arm], 55: [lock-on, zap-cannon], 61: [superpower], 67: [hyper-beam]}
+  signatureMoves: [ancient-power, flash-cannon]
+  tmMoves: [strength, hone-claws, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, brick-break, double-team, sandstorm, rock-tomb, aerial-ace, facade, rest, round, focus-blast, fling, charge-beam, explosion, shadow-claw, giga-impact, rock-polish, thunder-wave, psych-up, bulldoze, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, block, body-slam, counter, defense-curl, double-edge, dynamic-punch, earth-power, fire-punch, gravity, hammer-arm, ice-punch, iron-defense, iron-head, lock-on, magnet-rise, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, sleep-talk, snore, stealth-rock, superpower, thunder-punch, zap-cannon]
+  heartScaleMoves: [hammer-arm, iron-head, lock-on]
+  sourcePage: "695"
+
+- id: cobalion
+  name: Cobalion
+  types: [Steel, Fighting]
+  baseStats: {HP: 9, Attack: 9, Defense: 13, Special Attack: 9, Special Defense: 7, Speed: 11}
+  abilities: {basic: [justified], advanced: [sprint, inner-focus, discipline], high: [courage]}
+  evolution: [{stage: 1, species: Cobalion}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 551.2 lbs. / 250kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: [Field]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 7, swim: 6, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 6d6+6, Acrobatics: 4d6+3, Combat: 5d6+3, Stealth: 4d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, quick-attack], 7: [double-kick], 13: [metal-claw], 19: [take-down], 25: [helping-hand], 31: [retaliate], 37: [iron-head], 42: [sacred-sword], 49: [swords-dance], 55: [quick-guard], 61: [work-up], 67: [metal-burst], 73: [close-combat]}
+  signatureMoves: [sacred-sword, metal-burst]
+  tmMoves: [cut, strength, hone-claws, calm-mind, roar, toxic, hidden-power, taunt, hyper-beam, protect, safeguard, frustration, return, double-team, reflect, sandstorm, aerial-ace, facade, rest, round, focus-blast, false-swipe, retaliate, giga-impact, rock-polish, stone-edge, volt-switch, thunder-wave, swords-dance, psych-up, x-scissor, poison-jab, swagger, sleep-talk, substitute, flash-cannon, rock-smash]
+  tutorMoves: [block, bounce, close-combat, helping-hand, iron-defense, iron-head, magnet-rise, metal-burst, quick-guard, sleep-talk, snore, stealth-rock, superpower, work-up, zen-headbutt]
+  heartScaleMoves: [close-combat, metal-burst, quick-guard, work-up]
+  sourcePage: "697"
+
+- id: jirachi
+  name: Jirachi
+  types: [Steel, Psychic]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
+  abilities: {basic: [serene-grace], advanced: [wishmaster, deep-sleep, life-force], high: [wonder-skin]}
+  evolution: [{stage: 1, species: Jirachi}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 2.4 lbs. / 1.1kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Mountain, Rainforest]
+  capabilities: {overland: 6, swim: 4, sky: 7, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [aura-reader, glow, telekinetic, telepath]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 4d6, Perception: 5d6, Focus: 4d6}
+  levelUpMoves: {1: [confusion, wish], 5: [rest], 10: [swift], 15: [helping-hand], 20: [psychic], 25: [refresh], 30: [rest], 35: [zen-headbutt], 40: [double-edge], 45: [gravity], 50: [healing-wish], 55: [future-sight], 60: [cosmic-power], 65: [last-resort], 70: [doom-desire]}
+  signatureMoves: [healing-wish, future-sight, doom-desire]
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, reflect, sandstorm, aerial-ace, facade, rest, round, energy-ball, fling, charge-beam, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, flash-cannon, trick-room, power-up-punch, dazzling-gleam]
+  tutorMoves: [ancient-power, body-slam, defense-curl, drain-punch, dynamic-punch, fire-punch, gravity, helping-hand, ice-punch, icy-wind, iron-defense, iron-head, last-resort, magic-coat, magic-room, metronome, mimic, moonblast, mud-slap, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, swift, telekinesis, thunder-punch, trick, uproar, zen-headbutt]
+  sourcePage: "717"
+
+- id: dialga
+  name: Dialga
+  types: [Steel, Dragon]
+  baseStats: {HP: 10, Attack: 12, Defense: 12, Special Attack: 15, Special Defense: 10, Speed: 9}
+  abilities: {basic: [probability-control], advanced: [synchronize, telepathy, pressure], high: [heavy-metal]}
+  evolution: [{stage: 1, species: Dialga}]
+  height: 17’ 9” / 5.4m
+  size: Gigantic
+  weight: 1505.8 lbs. / 683kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 8, swim: 8, sky: 9, high-jump: 3, long-jump: 3, power: 10}
+  specialCapabilities: [aura-reader, telekinetic, telepath, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 4d6+3, Stealth: 3d6, Perception: 5d6+4, Focus: 5d6+2}
+  levelUpMoves: {1: [dragon-breath, scary-face], 6: [metal-claw], 10: [ancient-power], 16: [slash], 19: [power-gem], 24: [metal-burst], 28: [dragon-claw], 33: [earth-power], 37: [aura-sphere], 42: [iron-tail], 46: [roar-of-time], 50: [flash-cannon], 55: [heal-block]}
+  signatureMoves: [aura-sphere, roar-of-time]
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, bulk-up, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, round, echoed-voice, overheat, incinerate, shadow-claw, giga-impact, flash, stone-edge, thunder-wave, psych-up, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash]
+  tutorMoves: [ancient-power, draco-meteor, dragon-pulse, earth-power, fury-cutter, gravity, hyper-voice, iron-defense, iron-head, iron-tail, magnet-rise, mud-slap, outrage, sleep-talk, snore, stealth-rock, swift, twister]
+  sourcePage: "738"

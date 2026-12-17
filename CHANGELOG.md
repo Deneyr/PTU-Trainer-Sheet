@@ -1,3 +1,9 @@
+## v0.4.158
+- Added the Pokédex Playtest 1.05+: 735 entries, with Base Stats, Abilities, Evolution, Capabilities, Skills and Move lists. Mega Evolutions and other forms are included.
+- Search a species at the top of the Pokémons & Party tab to open its entry. Its Abilities, Moves, Capabilities and relatives open their own rules, and BACK returns to the entry.
+- The Pokédex names 36 elements without giving their rules, such as the Ability Adaptation. They are marked as such, and a later rules version will complete them.
+- The RULES button also explains how to read the entry of a species.
+
 ## v0.4.157
 - Each Trainer now has a rules version, saved and exported with the sheet. Existing Trainers are on Core 1.05 + Game of Throhs, the only version so far.
 - The RULES button names the version. Once there are several, it lets you choose the one of this Trainer and the one new Trainers start with.

@@ -1,0 +1,522 @@
+# Species of the families whose first Stage has the first Type Ice, in the order of the book.
+
+- id: spheal
+  name: Spheal
+  types: [Ice, Water]
+  baseStats: {HP: 7, Attack: 4, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 3}
+  abilities: {basic: [thick-fat], advanced: [ice-body, oblivious, deep-sleep], high: [snow-cloak]}
+  evolution: [{stage: 1, species: Spheal}, {stage: 2, species: Sealeo, minLevel: 20}, {stage: 3, species: Walrein, minLevel: 35}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 87.1 lbs. / 39.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Arctic, Ocean, Tundra]
+  capabilities: {overland: 3, swim: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+2, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [defense-curl, growl, powder-snow, water-gun], 5: [rollout], 9: [encore], 13: [ice-ball], 17: [brine], 21: [aurora-beam], 26: [body-slam], 31: [rest, snore], 36: [hail], 41: [blizzard], 46: [sheer-cold]}
+  tmMoves: [surf, strength, waterfall, dive, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, facade, rest, attract, round, echoed-voice, bulldoze, frost-breath, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [aqua-ring, belly-drum, curse, fissure, rock-slide, rollout, signal-beam, sleep-talk, spit-up, stockpile, swallow, water-pulse, water-sport, yawn]
+  tutorMoves: [aqua-tail, brine, dive, double-edge, icy-wind, iron-tail, mud-slap, rollout, signal-beam, sleep-talk, snore, super-fang, water-pulse]
+  sourcePage: "178"
+
+- id: sealeo
+  name: Sealeo
+  types: [Ice, Water]
+  baseStats: {HP: 9, Attack: 6, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 5}
+  abilities: {basic: [thick-fat], advanced: [ice-body, oblivious, deep-sleep], high: [snow-cloak]}
+  evolution: [{stage: 1, species: Spheal}, {stage: 2, species: Sealeo, minLevel: 20}, {stage: 3, species: Walrein, minLevel: 35}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 193.1 lbs. / 87.6kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  diet: [Omnivore]
+  habitat: [Arctic, Ocean, Tundra]
+  capabilities: {overland: 4, swim: 6, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+2, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [rollout], 9: [encore], 13: [ice-ball], 17: [brine], 21: [aurora-beam], 26: [body-slam], 31: [rest, snore], 32: [swagger], 38: [hail], 45: [blizzard], 52: [sheer-cold]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, facade, rest, attract, round, echoed-voice, bulldoze, frost-breath, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, brine, dive, double-edge, icy-wind, iron-tail, mud-slap, rollout, signal-beam, sleep-talk, snore, super-fang, water-pulse]
+  sourcePage: "179"
+
+- id: walrein
+  name: Walrein
+  types: [Ice, Water]
+  baseStats: {HP: 11, Attack: 8, Defense: 9, Special Attack: 10, Special Defense: 9, Speed: 7}
+  abilities: {basic: [thick-fat], advanced: [ice-body, oblivious, deep-sleep], high: [snow-cloak]}
+  evolution: [{stage: 1, species: Spheal}, {stage: 2, species: Sealeo, minLevel: 30}, {stage: 3, species: Walrein, minLevel: 45}]
+  height: 4’ 7” / 1.4m
+  size: Large
+  weight: 332 lbs. / 150.6kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Arctic, Ocean, Tundra]
+  capabilities: {overland: 4, swim: 7, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [freezer, {capability: naturewalk, terrains: [Tundra]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 1d6, Combat: 4d6, Stealth: 2d6, Perception: 2d6, Focus: 4d6}
+  levelUpMoves: {5: [rollout], 9: [encore], 13: [ice-ball], 17: [brine], 21: [aurora-beam], 26: [body-slam], 31: [rest, snore], 32: [swagger], 38: [hail], 44: [ice-fang], 49: [blizzard], 60: [sheer-cold]}
+  tmMoves: [surf, strength, waterfall, dive, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, double-team, rock-tomb, facade, rest, attract, round, echoed-voice, giga-impact, bulldoze, frost-breath, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [aqua-tail, avalanche, block, brine, crunch, dive, double-edge, encore, fury-cutter, icy-wind, iron-head, iron-tail, mud-slap, rollout, signal-beam, sleep-talk, snore, super-fang, water-pulse, whirlpool]
+  heartScaleMoves: [crunch, encore]
+  sourcePage: "180"
+
+- id: vanillite
+  name: Vanillite
+  types: [Ice]
+  baseStats: {HP: 4, Attack: 5, Defense: 5, Special Attack: 7, Special Defense: 6, Speed: 5}
+  abilities: {basic: [ice-body, snow-cloak], advanced: [weak-armor, winters-kiss], high: [clear-body]}
+  evolution: [{stage: 1, species: Vanillite}, {stage: 2, species: Vanillish, minLevel: 20}, {stage: 3, species: Vanilluxe, minLevel: 35}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 12.6 lbs. / 5.7kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 3, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [chilled, freezer, {capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+2, Combat: 2d6-1, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [icicle-spear], 4: [harden], 7: [astonish], 10: [uproar], 13: [icy-wind], 16: [mist], 19: [avalanche], 22: [taunt], 26: [mirror-shot], 31: [acid-armor], 35: [ice-beam], 40: [hail], 44: [mirror-coat], 49: [blizzard], 53: [sheer-cold]}
+  tmMoves: [toxic, hail, hidden-power, taunt, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, explosion, frost-breath, swagger, sleep-talk, substitute, flash-cannon]
+  eggMoves: [autotomize, ice-shard, imprison, iron-defense, magnet-rise, natural-gift, powder-snow, water-pulse]
+  tutorMoves: [icy-wind, iron-defense, magic-coat, magnet-rise, signal-beam, sleep-talk, snore, uproar]
+  sourcePage: "181"
+
+- id: vanillish
+  name: Vanillish
+  types: [Ice]
+  baseStats: {HP: 5, Attack: 7, Defense: 7, Special Attack: 8, Special Defense: 8, Speed: 6}
+  abilities: {basic: [ice-body, snow-cloak], advanced: [weak-armor, winters-kiss], high: [clear-body]}
+  evolution: [{stage: 1, species: Vanillite}, {stage: 2, species: Vanillish, minLevel: 20}, {stage: 3, species: Vanilluxe, minLevel: 35}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 90.4 lbs. / 41kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 3, swim: 2, levitate: 5, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [chilled, freezer, {capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+2, Combat: 2d6+2, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {4: [harden], 7: [astonish], 10: [uproar], 13: [icy-wind], 16: [mist], 19: [avalanche], 22: [taunt], 26: [mirror-shot], 31: [acid-armor], 36: [ice-beam], 42: [hail], 47: [mirror-coat], 53: [blizzard], 58: [sheer-cold]}
+  tmMoves: [toxic, hail, hidden-power, taunt, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, explosion, frost-breath, swagger, sleep-talk, substitute, flash-cannon]
+  tutorMoves: [icy-wind, iron-defense, magic-coat, magnet-rise, signal-beam, sleep-talk, snore, uproar]
+  sourcePage: "182"
+
+- id: vanilluxe
+  name: Vanilluxe
+  types: [Ice]
+  baseStats: {HP: 7, Attack: 10, Defense: 9, Special Attack: 11, Special Defense: 10, Speed: 8}
+  abilities: {basic: [ice-body, snow-cloak], advanced: [weak-armor, winters-kiss], high: [clear-body]}
+  evolution: [{stage: 1, species: Vanillite}, {stage: 2, species: Vanillish, minLevel: 20}, {stage: 3, species: Vanilluxe, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 126.8 lbs. / 57.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 3, swim: 3, levitate: 6, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [chilled, freezer, {capability: naturewalk, terrains: [Tundra]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6+2, Combat: 3d6+1, Stealth: 2d6, Perception: 2d6, Focus: 4d6}
+  levelUpMoves: {4: [harden], 7: [astonish], 10: [uproar], 13: [icy-wind], 16: [mist], 19: [avalanche], 22: [taunt], 26: [mirror-shot], 31: [acid-armor], 36: [ice-beam], 42: [hail], 50: [mirror-coat], 59: [blizzard], 67: [sheer-cold]}
+  tmMoves: [toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, return, double-team, facade, rest, attract, round, explosion, giga-impact, frost-breath, swagger, sleep-talk, substitute, flash-cannon]
+  tutorMoves: [icy-wind, freeze-dry, iron-defense, magic-coat, magnet-rise, sheer-cold, signal-beam, sleep-talk, snore, uproar, weather-ball]
+  heartScaleMoves: [freeze-dry, sheer-cold, weather-ball]
+  sourcePage: "183"
+
+- id: swinub
+  name: Swinub
+  types: [Ice, Ground]
+  baseStats: {HP: 5, Attack: 5, Defense: 4, Special Attack: 3, Special Defense: 3, Speed: 5}
+  abilities: {basic: [thick-fat, pickup], advanced: [oblivious, snow-cloak], high: [winters-kiss]}
+  evolution: [{stage: 1, species: Swinub}, {stage: 2, species: Piloswine, minLevel: 30}, {stage: 3, species: Mamoswine, condition: Learn Ancient Power, move: ancient-power}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 14.3 lbs. / 6.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 3, swim: 1, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6+1, Combat: 1d6+2, Stealth: 3d6, Perception: 1d6, Focus: 2d6}
+  levelUpMoves: {1: [odor-sleuth, tackle], 5: [mud-sport], 8: [powder-snow], 11: [mud-slap], 14: [endure], 18: [mud-bomb], 21: [icy-wind], 24: [ice-shard], 28: [take-down], 35: [mist], 37: [earthquake], 40: [flail], 44: [blizzard], 48: [amnesia]}
+  tmMoves: [strength, roar, toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, earthquake, return, dig, double-team, reflect, sandstorm, rock-tomb, facade, rest, attract, round, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [ancient-power, avalanche, bite, body-slam, curse, double-edge, fissure, freeze-dry, icicle-crash, icicle-spear, mud-shot, rock-slide, stealth-rock, take-down]
+  tutorMoves: [ancient-power, body-slam, defense-curl, earth-power, endeavor, icy-wind, mud-slap, sleep-talk, snore, stealth-rock, superpower]
+  sourcePage: "212"
+
+- id: piloswine
+  name: Piloswine
+  types: [Ice, Ground]
+  baseStats: {HP: 10, Attack: 10, Defense: 8, Special Attack: 6, Special Defense: 6, Speed: 5}
+  abilities: {basic: [thick-fat, pickup], advanced: [oblivious, snow-cloak], high: [winters-kiss]}
+  evolution: [{stage: 1, species: Swinub}, {stage: 2, species: Piloswine, minLevel: 30}, {stage: 3, species: Mamoswine, condition: Learn Ancient Power, move: ancient-power}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 123 lbs. / 55.8kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 1d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [mud-sport], 8: [powder-snow], 11: [mud-slap], 14: [endure], 18: [mud-bomb], 21: [icy-wind], 24: [ice-shard], 28: [take-down], 33: [fury-attack], 37: [mist], 41: [thrash], 46: [earthquake], 52: [blizzard], 58: [amnesia]}
+  tmMoves: [strength, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, earthquake, return, dig, double-team, reflect, sandstorm, rock-tomb, facade, rest, attract, round, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, avalanche, body-slam, defense-curl, double-edge, earth-power, endeavor, horn-attack, icy-wind, mud-slap, peck, sleep-talk, snore, stealth-rock, superpower]
+  heartScaleMoves: [ancient-power, peck]
+  sourcePage: "213"
+
+- id: mamoswine
+  name: Mamoswine
+  types: [Ice, Ground]
+  baseStats: {HP: 11, Attack: 13, Defense: 8, Special Attack: 7, Special Defense: 6, Speed: 8}
+  abilities: {basic: [thick-fat, guts], advanced: [oblivious, snow-cloak], high: [winters-kiss]}
+  evolution: [{stage: 1, species: Swinub}, {stage: 2, species: Piloswine, minLevel: 30}, {stage: 3, species: Mamoswine, condition: Learn Ancient Power, move: ancient-power}]
+  height: 8’ 2” / 2.5m
+  size: Large
+  weight: 641.5 lbs. / 291kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Tundra]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 2, power: 10}
+  specialCapabilities: [chilled, freezer, {capability: naturewalk, terrains: [Tundra]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+1, Acrobatics: 2d6, Combat: 4d6+1, Stealth: 2d6, Perception: 2d6, Focus: 4d6}
+  levelUpMoves: {5: [mud-sport], 8: [powder-snow], 11: [mud-slap], 14: [endure], 18: [mud-bomb], 21: [icy-wind], 24: [ice-shard], 28: [take-down], 33: [double-hit], 37: [mist], 41: [thrash], 46: [earthquake], 52: [blizzard], 58: [scary-face]}
+  tmMoves: [strength, roar, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, earthquake, return, dig, double-team, reflect, sandstorm, rock-tomb, facade, rest, attract, round, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, avalanche, block, body-slam, defense-curl, double-edge, earth-power, endeavor, horn-attack, icy-wind, iron-head, knock-off, mud-slap, peck, rock-climb, scary-face, sleep-talk, snore, stealth-rock, superpower]
+  heartScaleMoves: [ancient-power, peck, scary-face]
+  dataNote: The Type of Scary Face is printed “Psychic”.
+  sourcePage: "214"
+
+- id: snorunt
+  name: Snorunt
+  types: [Ice]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 5}
+  abilities: {basic: [inner-focus, ice-body], advanced: [winters-kiss, moody], high: [frostbite]}
+  evolution: [{stage: 1, species: Snorunt}, {stage: 2, species: Glalie, minLevel: 30}, {stage: 2, species: Froslass, minLevel: 30, condition: Dawn Stone Female, item: dawn-stone}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 37 lbs. / 16.8kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Fairy, Mineral]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Taiga, Tundra]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [chilled, glow, {capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, powder-snow], 5: [double-team], 10: [ice-shard], 14: [icy-wind], 19: [bite], 23: [ice-fang], 28: [headbutt], 32: [protect], 37: [frost-breath], 41: [crunch], 46: [blizzard], 50: [hail]}
+  tmMoves: [toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, safeguard, frustration, return, shadow-ball, double-team, facade, rest, attract, round, flash, frost-breath, swagger, sleep-talk, substitute]
+  eggMoves: [avalanche, bide, block, disable, fake-tears, hex, rollout, spikes, switcheroo, weather-ball]
+  tutorMoves: [block, body-slam, double-edge, icy-wind, sleep-talk, snore, spite, water-pulse]
+  sourcePage: "475"
+
+- id: glalie
+  name: Glalie
+  types: [Ice]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 8}
+  abilities: {basic: [inner-focus, ice-body], advanced: [winters-kiss, moody], high: [frostbite]}
+  evolution: [{stage: 1, species: Snorunt}, {stage: 2, species: Glalie, minLevel: 40}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 565.5 lbs. / 256.5kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Fairy, Mineral]
+  diet: [Carnivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 5, swim: 2, levitate: 5, high-jump: 2, long-jump: 2, power: 5}
+  specialCapabilities: [chilled, dead-silent, freezer]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 1d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {5: [double-team], 10: [ice-shard], 14: [icy-wind], 19: [bite], 23: [ice-fang], 28: [headbutt], 32: [protect], 37: [frost-breath], 41: [crunch], 42: [freeze-dry], 48: [blizzard], 54: [hail], 61: [sheer-cold]}
+  tmMoves: [toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, earthquake, return, shadow-ball, double-team, torment, facade, rest, attract, round, explosion, payback, giga-impact, flash, gyro-ball, bulldoze, frost-breath, swagger, sleep-talk, substitute, dark-pulse]
+  tutorMoves: [avalanche, block, body-slam, dark-pulse, double-edge, icy-wind, iron-head, rollout, sheer-cold, signal-beam, sleep-talk, snore, spite, super-fang, water-pulse]
+  heartScaleMoves: [sheer-cold]
+  forms: [{name: Mega Evolution, ability: refrigerate, statChanges: {Attack: 4, Special Attack: 4, Speed: 2}}]
+  sourcePage: "476"
+
+- id: froslass
+  name: Froslass
+  types: [Ice, Ghost]
+  baseStats: {HP: 7, Attack: 8, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 11}
+  abilities: {basic: [magic-guard, snow-cloak], advanced: [cursed-body, omen], high: [frostbite]}
+  evolution: [{stage: 1, species: Snorunt}, {stage: 2, species: Froslass, minLevel: 40, condition: Dawn Stone Female, item: dawn-stone}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 58.6 lbs. / 26.6kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: [Fairy, Mineral]
+  diet: [Nullivore]
+  habitat: [Taiga, Tundra]
+  capabilities: {overland: 4, swim: 3, levitate: 6, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [chilled, darkvision, dead-silent, freezer, stealth]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 4d6+1, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {5: [double-team], 10: [ice-shard], 14: [icy-wind], 19: [astonish], 23: [draining-kiss], 28: [ominous-wind], 32: [confuse-ray], 37: [wake-up-slap], 41: [captivate], 42: [shadow-ball], 48: [blizzard], 54: [hail], 61: [destiny-bond]}
+  tmMoves: [toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, torment, facade, rest, attract, round, fling, embargo, payback, giga-impact, flash, thunder-wave, psych-up, frost-breath, dream-eater, swagger, sleep-talk, substitute]
+  tutorMoves: [avalanche, block, destiny-bond, ice-punch, icy-wind, mud-slap, ominous-wind, pain-split, rollout, shock-wave, signal-beam, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, trick, water-pulse]
+  heartScaleMoves: [destiny-bond]
+  sourcePage: "477"
+
+- id: cubchoo
+  name: Cubchoo
+  types: [Ice]
+  baseStats: {HP: 6, Attack: 7, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 4}
+  abilities: {basic: [snow-cloak, cute-tears], advanced: [refrigerate, thick-fat], high: [rattled]}
+  evolution: [{stage: 1, species: Cubchoo}, {stage: 2, species: Beartic, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 18.7 lbs. / 8.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 4, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [freezer, chilled, {capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [powder-snow], 5: [growl], 9: [bide], 13: [icy-wind], 15: [play-nice], 17: [fury-swipes], 21: [brine], 25: [endure], 29: [charm], 33: [slash], 36: [flail], 41: [rest], 45: [blizzard], 49: [hail], 53: [thrash], 57: [sheer-cold]}
+  tmMoves: [cut, surf, strength, hone-claws, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, echoed-voice, fling, shadow-claw, frost-breath, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [assurance, avalanche, encore, focus-punch, ice-punch, night-slash, play-rough, sleep-talk, yawn]
+  tutorMoves: [covet, ice-punch, icy-wind, low-kick, sleep-talk, snore, superpower]
+  sourcePage: "478"
+
+- id: beartic
+  name: Beartic
+  types: [Ice]
+  baseStats: {HP: 10, Attack: 11, Defense: 8, Special Attack: 7, Special Defense: 8, Speed: 5}
+  abilities: {basic: [snow-cloak, freezing-point], advanced: [refrigerate, thick-fat], high: [swift-swim]}
+  evolution: [{stage: 1, species: Cubchoo}, {stage: 2, species: Beartic, minLevel: 30}]
+  height: 8’ 6” / 2.6m
+  size: Large
+  weight: 573.2 lbs. / 260kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 2, power: 7}
+  specialCapabilities: [freezer, chilled, {capability: naturewalk, terrains: [Tundra]}]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [growl], 9: [play-nice], 13: [icy-wind], 17: [fury-swipes], 21: [brine], 25: [endure], 29: [swagger], 33: [slash], 36: [flail], 37: [icicle-crash], 41: [rest], 45: [blizzard], 53: [hail], 59: [thrash], 66: [sheer-cold]}
+  tmMoves: [cut, surf, strength, dive, hone-claws, roar, toxic, hail, bulk-up, hidden-power, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, echoed-voice, focus-blast, fling, shadow-claw, giga-impact, stone-edge, swords-dance, bulldoze, frost-breath, rock-slide, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [aqua-jet, covet, ice-punch, icy-wind, low-kick, sleep-talk, snore, superpower, thrash]
+  heartScaleMoves: [superpower, thrash]
+  sourcePage: "479"
+
+- id: bergmite
+  name: Bergmite
+  types: [Ice]
+  baseStats: {HP: 6, Attack: 7, Defense: 9, Special Attack: 3, Special Defense: 4, Speed: 3}
+  abilities: {basic: [refrigerate, permafrost], advanced: [ice-body, sturdy], high: [winters-kiss]}
+  evolution: [{stage: 1, species: Bergmite}, {stage: 2, species: Avalugg, minLevel: 35}]
+  height: 3’ 03” / 1.0m
+  size: Small
+  weight: 219.4 lbs. / 99.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Arctic, Mountain, Tundra]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [freezer, {capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 1d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, bite, harden], 5: [powder-snow], 10: [icy-wind], 15: [take-down], 20: [sharpen], 22: [curse], 26: [ice-fang], 30: [ice-ball], 35: [rapid-spin], 39: [avalanche], 43: [blizzard], 47: [recover], 49: [double-edge]}
+  tmMoves: [surf, strength, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, safeguard, frustration, return, double-team, rock-tomb, facade, rest, attract, round, rock-polish, flash, stone-edge, gyro-ball, frost-breath, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, confide]
+  eggMoves: [barrier, mirror-coat, mist, recover]
+  tutorMoves: [after-you, icy-wind, iron-defense, snore, water-pulse]
+  sourcePage: "480"
+
+- id: avalugg
+  name: Avalugg
+  types: [Ice]
+  baseStats: {HP: 10, Attack: 12, Defense: 18, Special Attack: 4, Special Defense: 5, Speed: 3}
+  abilities: {basic: [refrigerate, permafrost], advanced: [ice-body, sturdy], high: [winters-kiss]}
+  evolution: [{stage: 1, species: Bergmite}, {stage: 2, species: Avalugg, minLevel: 35}]
+  height: 6’ 07” / 2.0m
+  size: Huge
+  weight: 1113.3 lbs. / 505kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Monster]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Arctic, Mountain, Tundra]
+  capabilities: {overland: 6, swim: 3, high-jump: 0, long-jump: 1, power: 8}
+  specialCapabilities: [freezer, {capability: naturewalk, terrains: [Tundra]}, {capability: mountable-x, value: 3}]
+  skills: {Athletics: 6d6+2, Acrobatics: 1d6, Combat: 4d6, Stealth: 3d6+1, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [tackle, bite, harden], 5: [powder-snow], 10: [icy-wind], 15: [take-down], 20: [sharpen], 22: [curse], 26: [ice-fang], 30: [ice-ball], 35: [rapid-spin], 42: [avalanche], 46: [blizzard], 51: [recover], 56: [double-edge], 60: [skull-bash], 65: [crunch]}
+  tmMoves: [surf, strength, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, earthquake, return, double-team, rock-tomb, facade, rest, attract, round, giga-impact, rock-polish, flash, stone-edge, gyro-ball, bulldoze, frost-breath, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, confide]
+  tutorMoves: [after-you, block, crunch, icy-wind, iron-defense, iron-head, skull-bash, snore, superpower, water-pulse]
+  heartScaleMoves: [crunch, iron-defense, skull-bash]
+  sourcePage: "481"
+
+- id: smoochum
+  name: Smoochum
+  types: [Ice, Psychic]
+  baseStats: {HP: 5, Attack: 3, Defense: 2, Special Attack: 9, Special Defense: 7, Speed: 7}
+  abilities: {basic: [oblivious, forewarn], advanced: [hydration, cute-tears], high: [enfeebling-lips]}
+  evolution: [{stage: 1, species: Smoochum}, {stage: 2, species: Jynx, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 13.2 lbs. / 6kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Omnivore]
+  habitat: [Taiga, Tundra, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [pound], 5: [lick], 8: [sweet-kiss], 11: [powder-snow], 15: [confusion], 18: [sing], 21: [heart-stamp], 25: [mean-look], 28: [fake-tears], 31: [lucky-chant], 35: [avalanche], 38: [psychic], 41: [copycat], 45: [perish-song], 48: [blizzard]}
+  tmMoves: [psyshock, calm-mind, toxic, hail, hidden-power, ice-beam, blizzard, light-screen, protect, rain-dance, frustration, return, psychic, shadow-ball, double-team, reflect, facade, rest, attract, thief, round, echoed-voice, fling, payback, flash, psych-up, frost-breath, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  eggMoves: [captivate, fake-out, ice-punch, meditate, miracle-eye, nasty-plot, psych-up, wake-up-slap, wish]
+  tutorMoves: [body-slam, counter, covet, double-edge, dynamic-punch, heal-bell, helping-hand, ice-punch, icy-wind, magic-coat, magic-room, mega-kick, mega-punch, metronome, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snore, telekinesis, trick, uproar, water-pulse, zen-headbutt]
+  sourcePage: "502"
+
+- id: jynx
+  name: Jynx
+  types: [Ice, Psychic]
+  baseStats: {HP: 7, Attack: 5, Defense: 4, Special Attack: 12, Special Defense: 10, Speed: 10}
+  abilities: {basic: [oblivious, forewarn], advanced: [dry-skin, weird-power], high: [enfeebling-lips]}
+  evolution: [{stage: 1, species: Smoochum}, {stage: 2, species: Jynx, minLevel: 30}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 89.5 lbs. / 40.6kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Taiga, Tundra, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [freezer, {capability: naturewalk, terrains: [Tundra]}, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+2, Combat: 3d6, Stealth: 2d6, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {5: [lick], 8: [lovely-kiss], 11: [powder-snow], 15: [double-slap], 18: [ice-punch], 21: [heart-stamp], 25: [mean-look], 28: [fake-tears], 33: [wake-up-slap], 39: [avalanche], 44: [body-slam], 49: [wring-out], 55: [perish-song], 60: [blizzard]}
+  tmMoves: [psyshock, calm-mind, toxic, hail, hidden-power, taunt, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, return, psychic, shadow-ball, brick-break, double-team, reflect, torment, facade, rest, attract, thief, round, echoed-voice, focus-blast, energy-ball, fling, payback, giga-impact, flash, psych-up, frost-breath, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, covet, double-edge, drain-punch, draining-kiss, dynamic-punch, focus-punch, heal-bell, helping-hand, hyper-voice, ice-punch, icy-wind, magic-coat, magic-room, mega-kick, mega-punch, metronome, mud-slap, perish-song, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snore, telekinesis, trick, uproar, water-pulse, zen-headbutt]
+  heartScaleMoves: [draining-kiss, perish-song]
+  sourcePage: "503"
+
+- id: delibird
+  name: Delibird
+  types: [Ice, Flying]
+  baseStats: {HP: 5, Attack: 6, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 8}
+  abilities: {basic: [giver], advanced: [hustle, pickup, vital-spirit], high: [handyman]}
+  evolution: [{stage: 1, species: Delibird}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 35.3 lbs. / 16kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Mountain, Taiga, Tundra]
+  capabilities: {overland: 4, swim: 6, sky: 8, high-jump: 3, long-jump: 4, power: 4}
+  specialCapabilities: [chilled, {capability: naturewalk, terrains: [Tundra]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [present]}
+  tmMoves: [fly, toxic, hail, hidden-power, ice-beam, blizzard, protect, rain-dance, frustration, return, brick-break, double-team, aerial-ace, facade, rest, attract, thief, round, fling, frost-breath, swagger, sleep-talk, substitute, power-up-punch, confide]
+  eggMoves: [aurora-beam, bestow, destiny-bond, fake-out, freeze-dry, future-sight, ice-ball, ice-punch, ice-shard, icy-wind, quick-attack, rapid-spin, spikes, splash]
+  tutorMoves: [avalanche, body-slam, bounce, counter, double-edge, focus-punch, gunk-shot, ice-punch, icy-wind, mega-kick, mega-punch, mud-slap, pluck, recycle, seismic-toss, seed-bomb, signal-beam, sky-attack, sleep-talk, snore, swift, water-pulse]
+  sourcePage: "602"
+
+- id: cryogonal
+  name: Cryogonal
+  types: [Ice]
+  baseStats: {HP: 7, Attack: 5, Defense: 3, Special Attack: 10, Special Defense: 14, Speed: 11}
+  abilities: {basic: [levitate], advanced: [ice-body, snow-cloak, permafrost], high: [snow-warning]}
+  evolution: [{stage: 1, species: Cryogonal}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 326.3 lbs. / 148kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  hatchDays: 13
+  diet: [Terravore]
+  habitat: [Cave, Tundra]
+  capabilities: {overland: 1, swim: 2, sky: 5, levitate: 4, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [freezer, chilled, {capability: naturewalk, terrains: [Tundra]}]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [bind], 5: [ice-shard], 9: [sharpen], 13: [rapid-spin], 17: [icy-wind], 21: [haze, mist], 25: [aurora-beam], 29: [acid-armor], 33: [ice-beam], 37: [light-screen, reflect], 41: [slash], 45: [confuse-ray], 49: [recover], 53: [solar-beam], 57: [night-slash], 61: [sheer-cold]}
+  tmMoves: [toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, frustration, solar-beam, return, double-team, reflect, facade, rest, attract, round, acrobatics, explosion, frost-breath, poison-jab, swagger, sleep-talk, substitute, flash-cannon]
+  tutorMoves: [bind, haze, ice-shard, icy-wind, iron-defense, knock-off, magic-coat, mist, night-slash, sheer-cold, signal-beam, sleep-talk, snore]
+  heartScaleMoves: [haze, ice-shard, mist, night-slash, sheer-cold]
+  sourcePage: "603"
+
+- id: articuno
+  name: Articuno
+  types: [Ice, Flying]
+  baseStats: {HP: 9, Attack: 9, Defense: 10, Special Attack: 10, Special Defense: 13, Speed: 9}
+  abilities: {basic: [pressure, winters-kiss], advanced: [snow-warning, snow-cloak], high: [frostbite]}
+  evolution: [{stage: 1, species: Articuno}]
+  height: 5’ 7” / 1.7m
+  size: Large
+  weight: 122.1 lbs. / 55.4kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Flying]
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Taiga, Tundra]
+  capabilities: {overland: 5, swim: 5, sky: 10, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [freezer, glow, guster, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 4d6+2, Stealth: 2d6+1, Perception: 3d6, Focus: 5d6}
+  levelUpMoves: {1: [gust, powder-snow], 8: [mist], 15: [ice-shard], 22: [mind-reader], 29: [ancient-power], 36: [agility], 43: [ice-beam], 50: [reflect], 57: [roost], 64: [tailwind], 71: [blizzard], 78: [sheer-cold], 85: [hail], 92: [hurricane]}
+  signatureMoves: [ice-beam, sheer-cold]
+  tmMoves: [fly, roar, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, roost, frustration, return, double-team, reflect, sandstorm, aerial-ace, facade, rest, round, steel-wing, sky-drop, giga-impact, frost-breath, swagger, sleep-talk, u-turn, substitute, rock-smash]
+  tutorMoves: [air-cutter, ancient-power, double-edge, freeze-dry, hurricane, icy-wind, mud-slap, ominous-wind, pluck, roost, sheer-cold, signal-beam, sky-attack, sleep-talk, snore, swift, tailwind, twister]
+  heartScaleMoves: [freeze-dry, hurricane, sheer-cold, tailwind]
+  sourcePage: "687"
+
+- id: regice
+  name: Regice
+  types: [Ice]
+  baseStats: {HP: 8, Attack: 5, Defense: 10, Special Attack: 10, Special Defense: 20, Speed: 5}
+  abilities: {basic: [clear-body], advanced: [ice-body, battle-armor, freezing-point], high: [unaware]}
+  evolution: [{stage: 1, species: Regice}]
+  height: 5’ 11” / 1.8m
+  size: Huge
+  weight: 385.8 lbs. / 175kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Nullivore]
+  habitat: [Taiga, Tundra]
+  capabilities: {overland: 5, burrow: 3, high-jump: 1, long-jump: 1, power: 11}
+  specialCapabilities: [{capability: naturewalk, terrains: [Tundra]}, freezer]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {1: [explosion, stomp], 7: [icy-wind], 13: [charge-beam], 19: [bulldoze], 25: [curse], 31: [ancient-power], 37: [amnesia], 43: [ice-beam], 49: [hammer-arm], 55: [lock-on, zap-cannon], 61: [superpower], 67: [hyper-beam]}
+  signatureMoves: [ancient-power, ice-beam]
+  tmMoves: [strength, toxic, hail, hidden-power, ice-beam, blizzard, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, brick-break, double-team, rock-tomb, facade, rest, round, focus-blast, fling, charge-beam, explosion, giga-impact, rock-polish, thunder-wave, psych-up, bulldoze, frost-breath, rock-slide, swagger, sleep-talk, substitute, flash-cannon, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, block, body-slam, counter, defense-curl, double-edge, dynamic-punch, earth-power, fire-punch, gravity, hammer-arm, ice-punch, icy-wind, iron-head, lock-on, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, signal-beam, sleep-talk, snore, superpower, thunder-punch, zap-cannon]
+  heartScaleMoves: [hammer-arm, lock-on, zap-cannon]
+  sourcePage: "694"

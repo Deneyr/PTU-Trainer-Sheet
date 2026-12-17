@@ -1,0 +1,653 @@
+# Species of the families whose first Stage has the first Type Poison, in the order of the book.
+
+- id: nidoran-f
+  name: Nidoran (F)
+  types: [Poison]
+  baseStats: {HP: 6, Attack: 5, Defense: 5, Special Attack: 4, Special Defense: 4, Speed: 4}
+  abilities: {basic: [poison-point, rivalry], advanced: [hustle, celebrate], high: [bodyguard]}
+  evolution: [{stage: 1, species: Nidoran (F)}, {stage: 2, species: Nidorina, minLevel: 15}, {stage: 3, species: Nidoqueen, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 15.4 lbs. / 7kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Monster, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 5, swim: 3, burrow: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 3d6-1, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [growl, scratch], 7: [tail-whip], 9: [double-kick], 13: [poison-sting], 19: [fury-swipes], 21: [bite], 25: [helping-hand], 31: [toxic-spikes], 33: [flatter], 37: [crunch], 43: [captivate], 45: [poison-fang]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, sludge-bomb, aerial-ace, facade, rest, attract, thief, round, shadow-claw, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [beat-up, charm, chip-away, counter, disable, endure, focus-energy, iron-tail, poison-tail, pursuit, supersonic, take-down, venom-drench]
+  tutorMoves: [body-slam, defense-curl, double-edge, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, super-fang, water-pulse]
+  sourcePage: "98"
+
+- id: nidorina
+  name: Nidorina
+  types: [Poison]
+  baseStats: {HP: 7, Attack: 6, Defense: 7, Special Attack: 6, Special Defense: 6, Speed: 6}
+  abilities: {basic: [poison-point, rivalry], advanced: [hustle, celebrate], high: [bodyguard]}
+  evolution: [{stage: 1, species: Nidoran (F)}, {stage: 2, species: Nidorina, minLevel: 15}, {stage: 3, species: Nidoqueen, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 44.1 lbs. / 20kg
+  weightClass: 2
+  genderRatio: 0
+  eggGroups: [Monster, Field]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 6, swim: 4, burrow: 3, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 3d6+3, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {7: [tail-whip], 9: [double-kick], 13: [poison-sting], 20: [fury-swipes], 23: [bite], 28: [helping-hand], 35: [toxic-spikes], 38: [flatter], 43: [crunch], 50: [captivate], 58: [poison-fang]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, sludge-bomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, shadow-claw, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [body-slam, counter, defense-curl, double-edge, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, super-fang, water-pulse]
+  sourcePage: "99"
+
+- id: nidoqueen
+  name: Nidoqueen
+  types: [Poison, Ground]
+  baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 8, Special Defense: 9, Speed: 8}
+  abilities: {basic: [poison-point, rivalry], advanced: [hustle, sheer-force], high: [bodyguard]}
+  evolution: [{stage: 1, species: Nidoran (F)}, {stage: 2, species: Nidorina, minLevel: 15}, {stage: 3, species: Nidoqueen, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 132.3 lbs. / 60kg
+  weightClass: 4
+  genderRatio: 0
+  eggGroups: [Monster, Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 6, swim: 4, burrow: 2, high-jump: 1, long-jump: 2, power: 8}
+  specialCapabilities: [groundshaper, {capability: naturewalk, terrains: [Grassland]}, pack-mon, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 1d6+1, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {7: [tail-whip], 9: [double-kick], 13: [poison-sting], 20: [fury-swipes], 23: [bite], 25: [chip-away], 28: [helping-hand], 35: [toxic-spikes, body-slam], 38: [flatter], 43: [crunch, earth-power], 50: [captivate], 58: [poison-fang, superpower]}
+  tmMoves: [cut, surf, strength, hone-claws, roar, toxic, venoshock, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, earthquake, return, dig, shadow-ball, brick-break, double-team, sludge-wave, flamethrower, sludge-bomb, sandstorm, fire-blast, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, focus-blast, fling, incinerate, quash, shadow-claw, giga-impact, stone-edge, bulldoze, rock-slide, dragon-tail, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch]
+  tutorMoves: [aqua-tail, avalanche, body-slam, counter, defense-curl, double-kick, double-edge, dragon-pulse, dynamic-punch, earth-power, fire-punch, focus-punch, fury-cutter, helping-hand, ice-punch, icy-wind, iron-tail, mega-kick, mega-punch, mud-slap, outrage, poison-sting, rollout, sand-attack, seismic-toss, shock-wave, sleep-talk, snore, stealth-rock, superpower, super-fang, thunder-punch, uproar, water-pulse]
+  heartScaleMoves: [double-kick, poison-sting, superpower]
+  sourcePage: "100"
+
+- id: nidoran-m
+  name: Nidoran (M)
+  types: [Poison]
+  baseStats: {HP: 5, Attack: 6, Defense: 4, Special Attack: 4, Special Defense: 4, Speed: 5}
+  abilities: {basic: [poison-point, rivalry], advanced: [hustle, celebrate], high: [bodyguard]}
+  evolution: [{stage: 1, species: Nidoran (M)}, {stage: 2, species: Nidorino, minLevel: 15}, {stage: 3, species: Nidoking, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 19.8 lbs. / 9kg
+  weightClass: 1
+  genderRatio: 100
+  eggGroups: [Monster, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 5, swim: 3, burrow: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 3d6-1, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, peck], 7: [focus-energy], 9: [double-kick], 13: [poison-sting], 19: [fury-attack], 21: [horn-attack], 25: [helping-hand], 31: [toxic-spikes], 33: [flatter], 37: [poison-jab], 43: [captivate], 45: [horn-drill]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, sludge-bomb, facade, rest, attract, thief, round, echoed-voice, shadow-claw, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch]
+  eggMoves: [amnesia, beat-up, confusion, counter, disable, sucker-punch, supersonic, take-down, venom-drench, head-smash, chip-away, endure, iron-tail, poison-tail]
+  tutorMoves: [body-slam, defense-curl, double-edge, drill-run, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, sucker-punch, super-fang, water-pulse]
+  sourcePage: "101"
+
+- id: nidorino
+  name: Nidorino
+  types: [Poison]
+  baseStats: {HP: 6, Attack: 7, Defense: 6, Special Attack: 6, Special Defense: 6, Speed: 7}
+  abilities: {basic: [poison-point, rivalry], advanced: [hustle, celebrate], high: [bodyguard]}
+  evolution: [{stage: 1, species: Nidoran (M)}, {stage: 2, species: Nidorino, minLevel: 15}, {stage: 3, species: Nidoking, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 43 lbs. / 19.5kg
+  weightClass: 2
+  genderRatio: 100
+  eggGroups: [Monster, Field]
+  diet: [Omnivore]
+  habitat: [Grassland]
+  capabilities: {overland: 6, swim: 4, burrow: 3, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 3d6+3, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {7: [focus-energy], 9: [double-kick], 13: [poison-sting], 20: [fury-attack], 23: [horn-attack], 28: [helping-hand], 35: [toxic-spikes], 38: [flatter], 43: [poison-jab], 50: [captivate], 58: [horn-drill]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, double-team, sludge-bomb, facade, rest, attract, thief, round, echoed-voice, shadow-claw, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [body-slam, counter, defense-curl, double-edge, drill-run, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, sucker-punch, super-fang, water-pulse]
+  sourcePage: "102"
+
+- id: nidoking
+  name: Nidoking
+  types: [Poison, Ground]
+  baseStats: {HP: 8, Attack: 10, Defense: 8, Special Attack: 9, Special Defense: 8, Speed: 9}
+  abilities: {basic: [poison-point, rivalry], advanced: [hustle, sheer-force], high: [bodyguard]}
+  evolution: [{stage: 1, species: Nidoran (M)}, {stage: 2, species: Nidorino, minLevel: 15}, {stage: 3, species: Nidoking, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 136.7 lbs. / 62kg
+  weightClass: 4
+  genderRatio: 100
+  eggGroups: [Monster, Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 6, swim: 4, burrow: 2, high-jump: 1, long-jump: 2, power: 9}
+  specialCapabilities: [groundshaper, {capability: naturewalk, terrains: [Grassland]}, pack-mon, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 1d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {7: [focus-energy], 9: [double-kick], 13: [poison-sting], 20: [fury-attack], 23: [horn-attack], 25: [chip-away], 28: [helping-hand], 35: [toxic-spikes, thrash], 38: [flatter], 43: [poison-jab, earth-power], 50: [captivate], 58: [horn-drill, megahorn]}
+  tmMoves: [cut, surf, strength, hone-claws, roar, toxic, venoshock, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, earthquake, return, dig, shadow-ball, brick-break, double-team, sludge-wave, flamethrower, sludge-bomb, sandstorm, fire-blast, rock-tomb, torment, facade, rest, attract, thief, round, echoed-voice, focus-blast, fling, incinerate, quash, shadow-claw, giga-impact, stone-edge, bulldoze, rock-slide, dragon-tail, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch]
+  tutorMoves: [aqua-tail, avalanche, body-slam, counter, defense-curl, double-kick, double-edge, dragon-pulse, drill-run, dynamic-punch, earth-power, fire-punch, focus-energy, focus-punch, fury-cutter, helping-hand, ice-punch, icy-wind, iron-tail, mega-kick, mega-punch, megahorn, mud-slap, outrage, peck, poison-sting, seismic-toss, shock-wave, sleep-talk, snore, stealth-rock, sucker-punch, superpower, super-fang, thunder-punch, uproar, water-pulse]
+  heartScaleMoves: [double-kick, focus-energy, megahorn, peck, poison-sting]
+  sourcePage: "103"
+
+- id: zubat
+  name: Zubat
+  types: [Poison, Flying]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 3, Special Defense: 4, Speed: 6}
+  abilities: {basic: [inner-focus, infiltrator], advanced: [insomnia, vanguard], high: [ambush]}
+  evolution: [{stage: 1, species: Zubat}, {stage: 2, species: Golbat, minLevel: 20}, {stage: 3, species: Crobat, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 16.5 lbs. / 7.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 7
+  diet: [Carnivore]
+  habitat: [Cave]
+  capabilities: {overland: 2, swim: 1, sky: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [blindsense, tracker, underdog]
+  skills: {Athletics: 1d6+2, Acrobatics: 2d6+2, Combat: 2d6, Stealth: 3d6, Perception: 1d6+2, Focus: 2d6}
+  levelUpMoves: {1: [leech-life], 5: [supersonic], 7: [astonish], 11: [bite], 13: [wing-attack], 17: [confuse-ray], 19: [air-cutter], 23: [swift], 25: [poison-fang], 29: [mean-look], 31: [acrobatics], 35: [haze], 37: [venoshock], 41: [air-slash], 43: [quick-guard]}
+  tmMoves: [fly, toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, roost, frustration, return, shadow-ball, double-team, sludge-bomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, acrobatics, payback, swagger, sleep-talk, u-turn, substitute]
+  eggMoves: [brave-bird, curse, defog, feint-attack, giga-drain, gust, hypnosis, nasty-plot, pursuit, quick-attack, steel-wing, venom-drench, whirlwind, zen-headbutt]
+  tutorMoves: [air-cutter, double-edge, giga-drain, heat-wave, ominous-wind, pluck, roost, sky-attack, snatch, sleep-talk, snore, super-fang, swift, tailwind, twister, uproar, zen-headbutt]
+  sourcePage: "104"
+
+- id: golbat
+  name: Golbat
+  types: [Poison, Flying]
+  baseStats: {HP: 8, Attack: 8, Defense: 7, Special Attack: 7, Special Defense: 8, Speed: 9}
+  abilities: {basic: [inner-focus, infiltrator], advanced: [insomnia, vanguard], high: [ambush]}
+  evolution: [{stage: 1, species: Zubat}, {stage: 2, species: Golbat, minLevel: 20}, {stage: 3, species: Crobat, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 121.3 lbs. / 55kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Cave]
+  capabilities: {overland: 3, swim: 2, sky: 5, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [darkvision, tracker]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6+2, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {5: [supersonic], 7: [astonish], 11: [bite], 13: [wing-attack], 17: [confuse-ray], 19: [air-cutter], 24: [swift], 27: [poison-fang], 32: [mean-look], 35: [acrobatics], 40: [haze], 43: [venoshock], 48: [air-slash], 51: [quick-guard]}
+  tmMoves: [fly, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, return, shadow-ball, double-team, sludge-bomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, acrobatics, payback, giga-impact, swagger, sleep-talk, u-turn, substitute]
+  tutorMoves: [air-cutter, double-edge, giga-drain, heat-wave, ominous-wind, pluck, roost, sky-attack, sleep-talk, snatch, snore, steel-wing, super-fang, swift, tailwind, twister, uproar, zen-headbutt]
+  sourcePage: "105"
+
+- id: crobat
+  name: Crobat
+  types: [Poison, Flying]
+  baseStats: {HP: 9, Attack: 9, Defense: 8, Special Attack: 7, Special Defense: 8, Speed: 13}
+  abilities: {basic: [inner-focus, infiltrator], advanced: [insomnia, vanguard], high: [ambush]}
+  evolution: [{stage: 1, species: Zubat}, {stage: 2, species: Golbat, minLevel: 20}, {stage: 3, species: Crobat, minLevel: 30}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 165.3 lbs. / 75kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Cave]
+  capabilities: {overland: 3, swim: 2, sky: 8, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [darkvision, tracker, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 3d6+2, Acrobatics: 5d6+3, Combat: 4d6-1, Stealth: 4d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {5: [supersonic], 7: [astonish], 11: [bite], 13: [wing-attack], 17: [confuse-ray], 19: [air-cutter], 24: [swift], 27: [poison-fang], 32: [mean-look], 35: [acrobatics], 40: [haze], 43: [venoshock], 48: [air-slash], 51: [quick-guard]}
+  tmMoves: [fly, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, return, shadow-ball, double-team, sludge-bomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, acrobatics, payback, giga-impact, x-scissor, swagger, sleep-talk, u-turn, substitute, dark-pulse]
+  tutorMoves: [air-cutter, cross-poison, dark-pulse, double-edge, giga-drain, heat-wave, ominous-wind, pluck, roost, sky-attack, sleep-talk, snatch, snore, steel-wing, super-fang, swift, tailwind, twister, uproar, zen-headbutt]
+  heartScaleMoves: [cross-poison]
+  sourcePage: "106"
+
+- id: ekans
+  name: Ekans
+  types: [Poison]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 4, Special Defense: 5, Speed: 6}
+  abilities: {basic: [shed-skin, intimidate], advanced: [unnerve], high: [keen-eye]}
+  evolution: [{stage: 1, species: Ekans}, {stage: 2, species: Arbok, minLevel: 20}]
+  height: 6’ 7” / 2m
+  size: Medium
+  weight: 15.2 lbs. / 6.9kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Dragon]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Grassland, Marsh]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, stealth, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, wrap], 4: [poison-sting], 9: [bite], 12: [glare], 17: [screech], 20: [acid], 25: [spit-up, stockpile, swallow], 28: [acid-spray], 33: [mud-bomb], 36: [gastro-acid], 38: [belch], 41: [haze], 44: [coil], 49: [gunk-shot]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, protect, rain-dance, frustration, earthquake, return, dig, double-team, sludge-wave, sludge-bomb, rock-tomb, torment, facade, rest, attract, thief, round, payback, bulldoze, rock-slide, infestation, poison-jab, swagger, sleep-talk, substitute, dark-pulse]
+  eggMoves: [beat-up, disable, iron-tail, poison-fang, poison-tail, pursuit, scary-face, slam, snatch, spite, sucker-punch, switcheroo]
+  tutorMoves: [aqua-tail, bind, body-slam, dark-pulse, double-edge, gastro-acid, giga-drain, gunk-shot, iron-tail, seed-bomb, sleep-talk, snatch, snore, spite]
+  dataNote: “Unnnerve” is printed for Unnerve.
+  sourcePage: "337"
+
+- id: arbok
+  name: Arbok
+  types: [Poison]
+  baseStats: {HP: 6, Attack: 9, Defense: 7, Special Attack: 7, Special Defense: 8, Speed: 8}
+  abilities: {basic: [shed-skin, intimidate], advanced: [serpents-mark], high: [serpents-mark]}
+  evolution: [{stage: 1, species: Ekans}, {stage: 2, species: Arbok, minLevel: 20}]
+  height: 11’ 6” / 3.5m
+  size: Medium
+  weight: 143.3 lbs. / 65kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field, Dragon]
+  diet: [Carnivore]
+  habitat: [Grassland]
+  note: Serpent’s Mark must be chosen as Arbok’s Level-20 Ability.
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [darkvision, stealth, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 4d6+1, Perception: 2d6+2, Focus: 3d6}
+  levelUpMoves: {4: [poison-sting], 9: [bite], 12: [glare], 17: [screech], 20: [acid], 22: [crunch], 27: [spit-up, stockpile, swallow], 34: [acid-spray], 39: [mud-bomb], 44: [gastro-acid], 48: [belch], 51: [haze], 56: [coil], 63: [gunk-shot]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, double-team, sludge-wave, sludge-bomb, rock-tomb, torment, facade, rest, attract, thief, round, payback, giga-impact, bulldoze, rock-slide, dragon-tail, infestation, poison-jab, swagger, sleep-talk, substitute, dark-pulse]
+  tutorMoves: [aqua-tail, bind, body-slam, dark-pulse, double-edge, fire-fang, gastro-acid, giga-drain, gunk-shot, ice-fang, iron-tail, seed-bomb, sleep-talk, snatch, snore, spite, thunder-fang]
+  heartScaleMoves: [fire-fang, ice-fang, thunder-fang]
+  sourcePage: "338"
+
+- id: stunky
+  name: Stunky
+  types: [Poison, Dark]
+  baseStats: {HP: 6, Attack: 6, Defense: 5, Special Attack: 4, Special Defense: 4, Speed: 7}
+  abilities: {basic: [stench], advanced: [keen-eye, odious-spray, pickup], high: [aftermath]}
+  evolution: [{stage: 1, species: Stunky}, {stage: 2, species: Skuntank, minLevel: 35}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 42.3 lbs. / 19.2kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 2d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [focus-energy, scratch], 4: [poison-gas], 7: [screech], 10: [fury-swipes], 14: [smokescreen], 18: [feint], 22: [slash], 27: [toxic], 32: [acid-spray], 37: [night-slash], 43: [memento], 46: [belch], 49: [explosion]}
+  tmMoves: [cut, hone-claws, roar, toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, torment, facade, rest, attract, thief, round, incinerate, explosion, shadow-claw, payback, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  eggMoves: [astonish, crunch, defog, double-edge, leer, play-rough, punishment, pursuit, scary-face, smog]
+  tutorMoves: [dark-pulse, foul-play, fury-cutter, iron-tail, mud-slap, sleep-talk, snatch, snore, sucker-punch, swift]
+  sourcePage: "339"
+
+- id: skuntank
+  name: Skuntank
+  types: [Poison, Dark]
+  baseStats: {HP: 10, Attack: 9, Defense: 7, Special Attack: 7, Special Defense: 6, Speed: 8}
+  abilities: {basic: [stench], advanced: [keen-eye, odious-spray, pickup], high: [aftermath]}
+  evolution: [{stage: 1, species: Stunky}, {stage: 2, species: Skuntank, minLevel: 35}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 83.8 lbs. / 38kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 6}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Grassland, Forest]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 1d6+1, Combat: 3d6, Stealth: 2d6, Perception: 2d6+1, Focus: 3d6}
+  levelUpMoves: {4: [poison-gas], 7: [screech], 10: [fury-swipes], 14: [smokescreen], 18: [feint], 22: [slash], 27: [toxic], 32: [acid-spray], 35: [flamethrower], 41: [night-slash], 51: [memento], 56: [belch], 61: [explosion]}
+  tmMoves: [cut, strength, hone-claws, roar, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, torment, facade, rest, attract, thief, round, incinerate, explosion, shadow-claw, payback, giga-impact, poison-jab, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [dark-pulse, defog, foul-play, fury-cutter, iron-tail, mud-slap, sleep-talk, snatch, snore, sucker-punch, swift]
+  sourcePage: "340"
+
+- id: grimer
+  name: Grimer
+  types: [Poison]
+  baseStats: {HP: 8, Attack: 8, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 3}
+  abilities: {basic: [stench, weird-power], advanced: [poison-touch, defy-death], high: [absorb-force]}
+  evolution: [{stage: 1, species: Grimer}, {stage: 2, species: Muk, minLevel: 35}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 66.1 lbs. / 30kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Urban]
+  capabilities: {overland: 4, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [amorphous, dead-silent, wallclimber, underdog, sticky-hold]
+  skills: {Athletics: 2d6+1, Acrobatics: 1d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [poison-gas, pound], 4: [harden], 7: [mud-slap], 12: [disable], 15: [sludge], 18: [mud-bomb], 21: [minimize], 26: [fling], 29: [sludge-bomb], 32: [sludge-wave], 37: [screech], 40: [gunk-shot], 43: [acid-armor], 46: [belch], 48: [memento]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, shadow-ball, double-team, sludge-wave, flamethrower, sludge-bomb, fire-blast, rock-tomb, torment, facade, rest, attract, thief, round, fling, incinerate, explosion, payback, rock-slide, infestation, poison-jab, swagger, sleep-talk, substitute, power-up-punch, confide]
+  eggMoves: [acid-spray, curse, explosion, haze, imprison, lick, mean-look, scary-face, shadow-punch, shadow-sneak, spit-up, stockpile, swallow]
+  tutorMoves: [body-slam, dynamic-punch, fire-punch, giga-drain, gunk-shot, ice-punch, mud-slap, pain-split, shock-wave, sleep-talk, snore, thunder-punch]
+  sourcePage: "341"
+
+- id: muk
+  name: Muk
+  types: [Poison]
+  baseStats: {HP: 11, Attack: 11, Defense: 8, Special Attack: 7, Special Defense: 10, Speed: 5}
+  abilities: {basic: [stench, weird-power], advanced: [poison-touch, defy-death], high: [absorb-force]}
+  evolution: [{stage: 1, species: Grimer}, {stage: 2, species: Muk, minLevel: 35}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 66.1 lbs. / 30kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Terravore]
+  habitat: [Urban]
+  capabilities: {overland: 5, swim: 4, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [amorphous, dead-silent, wallclimber, sticky-hold]
+  skills: {Athletics: 4d6+1, Acrobatics: 1d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6+2}
+  levelUpMoves: {4: [harden], 7: [mud-slap], 12: [disable], 15: [sludge], 18: [mud-bomb], 21: [minimize], 26: [fling], 29: [sludge-bomb], 32: [sludge-wave], 37: [screech], 38: [venom-drench], 40: [gunk-shot], 46: [acid-armor], 52: [belch], 57: [memento]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, dig, shadow-ball, brick-break, double-team, sludge-wave, flamethrower, sludge-bomb, fire-blast, rock-tomb, torment, facade, rest, attract, thief, round, focus-blast, fling, incinerate, explosion, payback, giga-impact, rock-slide, infestation, poison-jab, swagger, sleep-talk, substitute, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [block, body-slam, dark-pulse, dynamic-punch, fire-punch, focus-punch, giga-drain, gunk-shot, ice-punch, mud-slap, pain-split, poison-gas, shock-wave, sleep-talk, snore, thunder-punch]
+  heartScaleMoves: [poison-gas]
+  sourcePage: "342"
+
+- id: koffing
+  name: Koffing
+  types: [Poison]
+  baseStats: {HP: 4, Attack: 7, Defense: 10, Special Attack: 6, Special Defense: 5, Speed: 4}
+  abilities: {basic: [levitate], advanced: [sticky-smoke, aftermath, stench], high: [white-smoke]}
+  evolution: [{stage: 1, species: Koffing}, {stage: 2, species: Weezing, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 2.2 lbs. / 1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Marsh, Mountain, Urban]
+  capabilities: {overland: 3, swim: 1, levitate: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [volatile-bomb, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [poison-gas, tackle], 4: [smog], 7: [smokescreen], 12: [assurance], 15: [clear-smog], 18: [sludge], 23: [self-destruct], 26: [haze], 29: [gyro-ball], 34: [sludge-bomb], 37: [explosion], 40: [destiny-bond], 42: [belch], 45: [memento]}
+  tmMoves: [toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, thunderbolt, thunder, return, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, torment, facade, rest, attract, thief, round, incinerate, will-o-wisp, explosion, payback, flash, gyro-ball, infestation, swagger, sleep-talk, substitute, dark-pulse]
+  eggMoves: [curse, destiny-bond, grudge, pain-split, psybeam, psywave, screech, spit-up, spite, stockpile, swallow, toxic-spikes, will-o-wisp]
+  tutorMoves: [dark-pulse, pain-split, rollout, sleep-talk, snore, spite, uproar, shock-wave]
+  sourcePage: "343"
+
+- id: weezing
+  name: Weezing
+  types: [Poison]
+  baseStats: {HP: 7, Attack: 9, Defense: 12, Special Attack: 9, Special Defense: 7, Speed: 6}
+  abilities: {basic: [levitate], advanced: [sticky-smoke, aftermath, stench], high: [white-smoke]}
+  evolution: [{stage: 1, species: Koffing}, {stage: 2, species: Weezing, minLevel: 35}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 20.9 lbs. / 9.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Marsh, Mountain, Urban]
+  capabilities: {overland: 2, swim: 1, levitate: 4, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [volatile-bomb]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 1d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {4: [smog], 7: [smokescreen], 12: [assurance], 15: [clear-smog], 18: [sludge], 23: [self-destruct], 26: [haze], 29: [double-hit], 34: [sludge-bomb], 40: [explosion], 46: [destiny-bond], 51: [belch], 57: [memento]}
+  tmMoves: [toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, torment, facade, rest, attract, thief, round, incinerate, will-o-wisp, explosion, payback, giga-impact, flash, gyro-ball, infestation, swagger, sleep-talk, substitute, dark-pulse]
+  tutorMoves: [dark-pulse, pain-split, rollout, snore, spite, uproar, shock-wave]
+  sourcePage: "344"
+
+- id: gulpin
+  name: Gulpin
+  types: [Poison]
+  baseStats: {HP: 7, Attack: 4, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [lunchbox, liquid-ooze], advanced: [gluttony, limber], high: [big-swallow]}
+  evolution: [{stage: 1, species: Gulpin}, {stage: 2, species: Swalot, minLevel: 25}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 22.7 lbs. / 10.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Grassland, Marsh, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [amorphous, inflatable, wallclimber, underdog, sticky-hold]
+  skills: {Athletics: 2d6, Acrobatics: 1d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [pound], 5: [yawn], 8: [poison-gas], 10: [sludge], 12: [amnesia], 17: [acid-spray], 20: [encore], 25: [toxic], 28: [stockpile, swallow, spit-up], 33: [sludge-bomb], 36: [gastro-acid], 41: [belch], 44: [wring-out], 49: [gunk-shot]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, ice-beam, protect, rain-dance, frustration, solar-beam, return, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, explosion, infestation, dream-eater, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [acid-armor, curse, destiny-bond, dream-eater, gunk-shot, mud-slap, pain-split, smog, venom-drench]
+  tutorMoves: [body-slam, bullet-seed, counter, defense-curl, double-edge, dynamic-punch, fire-punch, gastro-acid, giga-drain, gunk-shot, ice-punch, mud-slap, pain-split, rollout, seed-bomb, shock-wave, sleep-talk, snatch, snore, thunder-punch, water-pulse]
+  sourcePage: "345"
+
+- id: swalot
+  name: Swalot
+  types: [Poison]
+  baseStats: {HP: 10, Attack: 7, Defense: 8, Special Attack: 7, Special Defense: 8, Speed: 6}
+  abilities: {basic: [lunchbox, liquid-ooze], advanced: [gluttony, limber], high: [big-swallow]}
+  evolution: [{stage: 1, species: Gulpin}, {stage: 2, species: Swalot, minLevel: 25}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 176.4 lbs. / 80kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Omnivore]
+  habitat: [Grassland, Marsh, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [amorphous, inflatable, wallclimber, sticky-hold]
+  skills: {Athletics: 3d6, Acrobatics: 1d6+1, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [pound], 5: [yawn], 8: [poison-gas], 10: [sludge], 12: [amnesia], 17: [acid-spray], 20: [encore], 25: [toxic], 26: [body-slam], 30: [stockpile, swallow, spit-up], 37: [sludge-bomb], 42: [gastro-acid], 49: [belch], 54: [wring-out], 61: [gunk-shot]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, ice-beam, hyper-beam, protect, rain-dance, frustration, solar-beam, earthquake, return, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, explosion, giga-impact, bulldoze, infestation, dream-eater, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, body-slam, bullet-seed, counter, defense-curl, double-edge, dynamic-punch, fire-punch, gastro-acid, giga-drain, gunk-shot, ice-punch, mud-slap, pain-split, rollout, seed-bomb, shock-wave, sleep-talk, snatch, snore, thunder-punch, water-pulse, wring-out]
+  heartScaleMoves: [gunk-shot, wring-out]
+  sourcePage: "346"
+
+- id: trubbish
+  name: Trubbish
+  types: [Poison]
+  baseStats: {HP: 5, Attack: 5, Defense: 6, Special Attack: 4, Special Defense: 6, Speed: 7}
+  abilities: {basic: [absorb-force, stench], advanced: [flare-boost, weird-power], high: [aftermath]}
+  evolution: [{stage: 1, species: Trubbish}, {stage: 2, species: Garbodor, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 68.3 lbs. / 31kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [inflatable, {capability: naturewalk, terrains: [Urban]}, underdog, sticky-hold]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [poison-gas, pound], 3: [recycle], 7: [toxic-spikes], 12: [acid-spray], 14: [double-slap], 18: [sludge], 23: [stockpile, swallow], 25: [take-down], 29: [sludge-bomb], 34: [clear-smog], 36: [toxic], 40: [amnesia], 42: [belch], 45: [gunk-shot], 47: [explosion]}
+  tmMoves: [toxic, venoshock, hidden-power, sunny-day, protect, rain-dance, frustration, return, double-team, sludge-wave, sludge-bomb, facade, rest, attract, thief, round, explosion, payback, infestation, swagger, sleep-talk, substitute, dark-pulse]
+  eggMoves: [curse, haze, mud-sport, rock-blast, rollout, sand-attack, self-destruct, spikes]
+  tutorMoves: [dark-pulse, drain-punch, giga-drain, gunk-shot, pain-split, recycle, seed-bomb, sleep-talk, snore, spite]
+  sourcePage: "347"
+
+- id: garbodor
+  name: Garbodor
+  types: [Poison]
+  baseStats: {HP: 8, Attack: 10, Defense: 8, Special Attack: 6, Special Defense: 8, Speed: 8}
+  abilities: {basic: [absorb-force, stench], advanced: [flare-boost, weird-power], high: [aftermath]}
+  evolution: [{stage: 1, species: Trubbish}, {stage: 2, species: Garbodor, minLevel: 35}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 236.6 lbs. / 107.3kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Mineral]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Grassland, Marsh, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [inflatable, {capability: naturewalk, terrains: [Urban]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {3: [recycle], 7: [toxic-spikes], 12: [acid-spray], 14: [double-slap], 18: [sludge], 23: [stockpile, swallow], 25: [body-slam], 29: [sludge-bomb], 34: [clear-smog], 39: [toxic], 46: [amnesia], 49: [belch], 54: [gunk-shot], 59: [explosion]}
+  tmMoves: [toxic, venoshock, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, solar-beam, smack-down, thunderbolt, return, psychic, double-team, sludge-wave, sludge-bomb, facade, rest, attract, thief, round, focus-blast, fling, explosion, payback, giga-impact, rock-polish, infestation, swagger, sleep-talk, substitute, dark-pulse]
+  tutorMoves: [dark-pulse, drain-punch, giga-drain, gunk-shot, pain-split, recycle, seed-bomb, sleep-talk, snore, spite]
+  sourcePage: "348"
+
+- id: skorupi
+  name: Skorupi
+  types: [Poison, Bug]
+  baseStats: {HP: 4, Attack: 5, Defense: 9, Special Attack: 3, Special Defense: 6, Speed: 7}
+  abilities: {basic: [battle-armor, sniper], advanced: [keen-eye, strong-jaw], high: [vicious]}
+  evolution: [{stage: 1, species: Skorupi}, {stage: 2, species: Drapion, minLevel: 40}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Bug, Water 3]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Forest, Marsh, Rainforest]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 1d6+1, Combat: 2d6+1, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [bite, poison-sting, leer], 5: [knock-off], 9: [pin-missile], 13: [acupressure], 16: [pursuit], 20: [bug-bite], 23: [poison-fang], 27: [venoshock], 30: [hone-claws], 34: [toxic-spikes], 38: [night-slash], 41: [scary-face], 45: [crunch], 47: [fell-stinger], 49: [cross-poison]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, shadow-ball, brick-break, double-team, sludge-bomb, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, false-swipe, fling, payback, flash, swords-dance, struggle-bug, x-scissor, infestation, poison-jab, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  eggMoves: [agility, confuse-ray, feint-attack, iron-tail, night-slash, poison-tail, pursuit, sand-attack, screech, slash, twineedle, whirlwind]
+  tutorMoves: [aqua-tail, bug-bite, dark-pulse, fury-cutter, iron-tail, knock-off, mud-slap, sleep-talk, snore]
+  sourcePage: "349"
+
+- id: drapion
+  name: Drapion
+  types: [Poison, Dark]
+  baseStats: {HP: 7, Attack: 9, Defense: 11, Special Attack: 6, Special Defense: 8, Speed: 10}
+  abilities: {basic: [battle-armor, sniper], advanced: [keen-eye, strong-jaw], high: [vicious]}
+  evolution: [{stage: 1, species: Skorupi}, {stage: 2, species: Drapion, minLevel: 40}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 135.6 lbs. / 61.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Bug, Water 3]
+  diet: [Carnivore]
+  habitat: [Forest, Marsh, Rainforest]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, darkvision]
+  skills: {Athletics: 4d6+2, Acrobatics: 1d6+1, Combat: 4d6+1, Stealth: 2d6, Perception: 2d6+1, Focus: 3d6}
+  levelUpMoves: {5: [knock-off], 9: [pin-missile], 13: [acupressure], 16: [pursuit], 20: [bug-bite], 23: [poison-fang], 27: [venoshock], 30: [hone-claws], 34: [toxic-spikes], 38: [night-slash], 43: [scary-face], 49: [crunch], 53: [fell-stinger], 57: [cross-poison]}
+  tmMoves: [cut, strength, hone-claws, roar, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, shadow-ball, brick-break, double-team, sludge-bomb, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, false-swipe, fling, payback, retaliate, giga-impact, flash, swords-dance, struggle-bug, bulldoze, rock-slide, x-scissor, infestation, poison-jab, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [aqua-tail, bite, bug-bite, dark-pulse, fire-fang, fury-cutter, ice-fang, iron-tail, knock-off, mud-slap, pin-missile, rock-climb, sleep-talk, snore, thunder-fang]
+  heartScaleMoves: [fire-fang, ice-fang, thunder-fang]
+  sourcePage: "350"
+
+- id: croagunk
+  name: Croagunk
+  types: [Poison, Fighting]
+  baseStats: {HP: 5, Attack: 6, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 5}
+  abilities: {basic: [dry-skin, poison-touch], advanced: [anticipation, dodge], high: [deadly-poison]}
+  evolution: [{stage: 1, species: Croagunk}, {stage: 2, species: Toxicroak, minLevel: 35}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 50.7 lbs. / 23kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 4
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 5, swim: 5, high-jump: 2, long-jump: 3, power: 3}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [astonish], 3: [mud-slap], 8: [poison-sting], 10: [taunt], 15: [pursuit], 17: [feint-attack], 22: [revenge], 24: [swagger], 29: [mud-bomb], 31: [sucker-punch], 36: [venoshock], 38: [nasty-plot], 43: [poison-jab], 45: [sludge-bomb], 47: [belch], 50: [flatter]}
+  tmMoves: [strength, toxic, bulk-up, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, earthquake, return, dig, shadow-ball, brick-break, double-team, sludge-wave, sludge-bomb, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, embargo, payback, retaliate, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash, dark-pulse, power-up-punch, confide]
+  eggMoves: [acupressure, bullet-punch, counter, cross-chop, drain-punch, dynamic-punch, fake-out, feint, headbutt, me-first, meditate, quick-guard, smelling-salts, vacuum-wave, wake-up-slap]
+  tutorMoves: [bounce, dark-pulse, drain-punch, dual-chop, fury-cutter, focus-punch, foul-play, gunk-shot, helping-hand, ice-punch, icy-wind, knock-off, low-kick, magic-coat, mud-slap, rock-climb, role-play, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, thunder-punch, vacuum-wave, work-up]
+  sourcePage: "351"
+
+- id: toxicroak
+  name: Toxicroak
+  types: [Poison, Fighting]
+  baseStats: {HP: 8, Attack: 11, Defense: 7, Special Attack: 9, Special Defense: 7, Speed: 9}
+  abilities: {basic: [dry-skin, poison-touch], advanced: [anticipation, dodge], high: [deadly-poison]}
+  evolution: [{stage: 1, species: Croagunk}, {stage: 2, species: Toxicroak, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 97.9 lbs. / 44.4kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 6, swim: 6, high-jump: 3, long-jump: 4, power: 8}
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6+1, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {3: [mud-slap], 8: [poison-sting], 10: [taunt], 15: [pursuit], 17: [feint-attack], 22: [revenge], 24: [swagger], 29: [mud-bomb], 31: [sucker-punch], 36: [venoshock], 41: [nasty-plot], 49: [poison-jab], 54: [sludge-bomb], 58: [belch], 62: [flatter]}
+  tmMoves: [cut, strength, toxic, bulk-up, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, shadow-ball, brick-break, double-team, sludge-wave, sludge-bomb, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, embargo, payback, retaliate, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [bounce, dark-pulse, drain-punch, dual-chop, focus-punch, foul-play, fury-cutter, gunk-shot, helping-hand, ice-punch, icy-wind, knock-off, low-kick, magic-coat, mud-slap, rock-climb, role-play, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, thunder-punch, vacuum-wave, work-up]
+  sourcePage: "352"
+
+- id: skrelp
+  name: Skrelp
+  types: [Poison, Water]
+  baseStats: {HP: 5, Attack: 6, Defense: 6, Special Attack: 6, Special Defense: 6, Speed: 3}
+  abilities: {basic: [poison-point, poison-touch], advanced: [adaptability, analytic], high: [corrosive-toxins]}
+  evolution: [{stage: 1, species: Skrelp}, {stage: 2, species: Dragalge, minLevel: 35}]
+  height: 1’ 08” / 0.5m
+  size: Small
+  weight: 16.1 lbs. / 7.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 2, swim: 5, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [fountain, gilled, stealth, {capability: naturewalk, terrains: [Ocean]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, smokescreen, bubble], 5: [feint-attack], 9: [tail-whip], 12: [water-gun], 15: [acid], 19: [camouflage], 23: [poison-tail], 25: [water-pulse], 28: [double-team], 32: [toxic], 35: [aqua-tail], 38: [sludge-bomb], 42: [hydro-pump], 49: [dragon-pulse]}
+  tmMoves: [surf, waterfall, toxic, hail, venoshock, hidden-power, protect, rain-dance, frustration, thunderbolt, return, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, scald, swagger, sleep-talk, substitute, confide]
+  eggMoves: [acid-armor, haze, play-rough, toxic-spikes, venom-drench]
+  tutorMoves: [aqua-tail, bounce, dragon-pulse, gunk-shot, icy-wind, iron-tail, outrage, snore, water-pulse]
+  sourcePage: "353"
+
+- id: dragalge
+  name: Dragalge
+  types: [Poison, Dragon]
+  baseStats: {HP: 7, Attack: 8, Defense: 9, Special Attack: 10, Special Defense: 12, Speed: 4}
+  abilities: {basic: [poison-point, poison-touch], advanced: [adaptability, analytic], high: [corrosive-toxins]}
+  evolution: [{stage: 1, species: Skrelp}, {stage: 2, species: Dragalge, minLevel: 35}]
+  height: 5’ 11” / 1.8m
+  size: Large
+  weight: 179.7 lbs. / 81.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Water 1, Dragon]
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 3, swim: 6, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [fountain, gilled, stealth, {capability: naturewalk, terrains: [Ocean]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 4d6, Stealth: 5d6+2, Perception: 4d6, Focus: 3d6+2}
+  levelUpMoves: {1: [tackle, smokescreen, bubble], 5: [feint-attack], 9: [tail-whip], 12: [water-gun], 15: [acid], 19: [camouflage], 23: [poison-tail], 25: [water-pulse], 28: [double-team], 32: [toxic], 35: [aqua-tail], 40: [sludge-bomb], 45: [hydro-pump], 53: [dragon-pulse], 59: [dragon-tail], 67: [twister]}
+  tmMoves: [surf, waterfall, toxic, hail, venoshock, hidden-power, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, shadow-ball, double-team, sludge-wave, sludge-bomb, facade, rest, attract, round, focus-blast, scald, giga-impact, dragon-tail, swagger, sleep-talk, substitute, confide]
+  tutorMoves: [aqua-tail, bounce, draco-meteor, dragon-pulse, dragon-tail, gunk-shot, icy-wind, iron-tail, outrage, shock-wave, snore, twister, water-pulse]
+  heartScaleMoves: [dragon-tail, twister]
+  sourcePage: "354"
+
+- id: seviper
+  name: Seviper
+  types: [Poison]
+  baseStats: {HP: 7, Attack: 10, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 7}
+  abilities: {basic: [shed-skin, infiltrator], advanced: [razor-edge, sniper], high: [deadly-poison]}
+  evolution: [{stage: 1, species: Seviper}]
+  height: 8’ 10” / 2.7m
+  size: Large
+  weight: 115.7 lbs. / 52.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field, Dragon]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Desert, Forest, Mountain]
+  capabilities: {overland: 5, swim: 4, high-jump: 1, long-jump: 0, power: 4}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Desert, Forest]}]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 4d6, Stealth: 4d6+1, Perception: 4d6+2, Focus: 2d6+3}
+  levelUpMoves: {1: [wrap, swagger], 4: [bite], 7: [lick], 10: [poison-tail], 13: [screech], 16: [venoshock], 19: [glare], 22: [poison-fang], 25: [venom-drench], 28: [night-slash], 31: [gastro-acid], 34: [poison-jab], 37: [haze], 40: [crunch], 43: [belch], 46: [coil], 49: [wring-out]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, earthquake, return, dig, double-team, sludge-wave, flamethrower, sludge-bomb, facade, rest, attract, thief, round, payback, retaliate, bulldoze, x-scissor, dragon-tail, infestation, poison-jab, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  eggMoves: [assurance, body-slam, final-gambit, iron-tail, night-slash, punishment, scary-face, spit-up, stockpile, swallow, switcheroo, wring-out]
+  tutorMoves: [aqua-tail, bind, dark-pulse, double-edge, fury-cutter, gastro-acid, giga-drain, iron-tail, knock-off, mud-slap, sleep-talk, snatch, snore, sucker-punch, swift]
+  sourcePage: "585"

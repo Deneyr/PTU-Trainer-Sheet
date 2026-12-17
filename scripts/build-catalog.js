@@ -57,17 +57,17 @@ const FIELDS = {
     specialization: 'string', dataNote: 'string', choice: 'object'
   },
   ability: {
-    id: 'string!', name: 'string!', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
+    id: 'string!', name: 'string!', placeholder: 'boolean', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
     effect: 'string!', evasionBonus: 'number', capabilityBonuses: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   move: {
-    id: 'string!', name: 'string!', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
+    id: 'string!', name: 'string!', placeholder: 'boolean', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
     keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', capabilities: 'array', note: 'string',
     contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {
-    id: 'string!', name: 'string!', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
+    id: 'string!', name: 'string!', placeholder: 'boolean', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   pokeEdgeFile: { effect: 'string!', sourcePage: 'string!', categories: 'array!', pokeEdges: 'array!' },
   pokeEdge: {
@@ -82,11 +82,24 @@ const FIELDS = {
   rangeKeyword: { id: 'string!', name: 'string!', pattern: 'string!', effect: 'string!', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
-    id: 'string!', name: 'string!', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
+    id: 'string!', name: 'string!', placeholder: 'boolean', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
     note: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
+  },
+  // species: the name shared by the entries of its other forms or genders, when it isn't its own.
+  species: {
+    id: 'string!', name: 'string!', species: 'string', types: 'array!', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string!', size: 'string!', weight: 'string!',
+    weightClass: 'number|string!', genderRatio: 'number|string!', eggGroups: 'array!', hatchDays: 'number', diet: 'array!', habitat: 'array!', capabilities: 'object!', capabilityNotes: 'object',
+    specialCapabilities: 'array', skills: 'object!', levelUpMoves: 'object', signatureMoves: 'array', tmMoves: 'array', eggMoves: 'array', tutorMoves: 'array', heartScaleMoves: 'array', forms: 'array',
+    note: 'string', dataNote: 'string', sourcePage: 'string!'
+  },
+  speciesForm: {
+    name: 'string!', types: 'array', ability: 'string', baseStats: 'object', statChanges: 'object', size: 'string', weightClass: 'number', capabilities: 'object', capabilityNotes: 'object',
+    specialCapabilities: 'array', skills: 'object'
   }
 };
+// What a placeholder must still have. Its rules come with a later version.
+const PLACEHOLDER_FIELDS = ['id', 'name', 'group', 'placeholder', 'type', 'sourcePage'];
 
 const SKILLS = [
   'Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education',
@@ -117,6 +130,7 @@ const CONDITION_FIELDS = {
   classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
 };
 
+const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
 const typeOf = value => Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
 
 // Parsing is most of the work, and the tests load nearly the same data dozens of times: each text is parsed once.
@@ -151,8 +165,9 @@ function loadVersion(dataDir, count) {
       else if (!expected.includes(typeOf(value))) report(where, `"${field}" must be ${expected.join(' or ')}, found ${typeOf(value)}`);
     }
     for (const [field, type] of Object.entries(FIELDS[kind])) {
-      if (type.endsWith('!') && record[field] === undefined) report(where, `missing field "${field}"`);
+      if (type.endsWith('!') && record[field] === undefined && !(record.placeholder && !PLACEHOLDER_FIELDS.includes(field))) report(where, `missing field "${field}"`);
     }
+    if (record.placeholder !== undefined && (record.placeholder !== true || Object.keys(record).some(field => !PLACEHOLDER_FIELDS.includes(field)))) report(where, 'a placeholder has no rules: remove "placeholder" when they are added');
     if (typeof record.id === 'string' && !ID.test(record.id)) report(where, 'id must be lowercase words joined by hyphens');
     for (const tag of Array.isArray(record.tags) ? record.tags : []) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
     if (typeof record.activation === 'string' && !ACTIVATION.test(record.activation)) report(where, `unreadable activation "${record.activation}"`);
@@ -172,7 +187,7 @@ function loadVersion(dataDir, count) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.slice(0, count).flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {};
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {}, species = [];
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -225,6 +240,10 @@ function loadVersion(dataDir, count) {
       const { pokeEdges: own, ...rules } = pokeEdgeData;
       Object.assign(pokeEdgeRules, rules);
       for (const record of own) if (checkRecord('pokeEdge', record, pokeEdgeFile)) pokeEdges.push({ file: pokeEdgeFile, record: { ...record, source } });
+    }
+    const speciesDir = path.join(dataDir, dir, 'species');
+    for (const name of fs.existsSync(speciesDir) ? fs.readdirSync(speciesDir).sort() : []) {
+      for (const { record, file } of readList('species', `${dir}/species/${name}`)) species.push({ file, record: { ...record, source } });
     }
     if (fs.existsSync(path.join(dataDir, dir, 'damage-chart.yaml'))) Object.assign(damageChart, read(`${dir}/damage-chart.yaml`));
     const classDir = path.join(dataDir, dir, 'classes'), listed = pack.classes || [];
@@ -280,7 +299,7 @@ function loadVersion(dataDir, count) {
     }
     const lists = {
       class: [classes], edge: [edges], feature: [features, grantedFeatures], ability: [abilities], move: [moves], item: [items], itemSection: [itemSections], pokeEdge: [pokeEdges],
-      capability: [capabilities], skill: [skills], rule: [rules], abilityKeyword: [abilityKeywords], moveKeyword: [moveKeywords], rangeKeyword: [rangeKeywords]
+      capability: [capabilities], species: [species], skill: [skills], rule: [rules], abilityKeyword: [abilityKeywords], moveKeyword: [moveKeywords], rangeKeyword: [rangeKeywords]
     };
     for (const change of data.changes || []) {
       if (!checkRecord('change', change, file)) continue;
@@ -338,7 +357,7 @@ function loadVersion(dataDir, count) {
 
   // Links are only checked once every pack is loaded, so they may cross files.
   const everything = [...classes, ...edges, ...features, ...grantedFeatures, ...pokeEdges];
-  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, skills, rules, itemSections, items, capabilities, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, skills, itemSections, items, pokeEdges, capabilities]]]) {
+  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, skills, rules, itemSections, items, capabilities, species, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, skills, itemSections, items, pokeEdges, capabilities, species]]]) {
     for (const list of lists) {
       const seen = new Map();
       for (const { record, file } of list) {
@@ -404,6 +423,7 @@ function loadVersion(dataDir, count) {
   checkMoves();
   checkReference();
   checkItems();
+  checkSpecies();
   function checkItems() {
     const sections = ids(itemSections), knownMove = linkTo(ids(moves), 'move');
     for (const { record, file } of itemSections) {
@@ -415,7 +435,7 @@ function loadVersion(dataDir, count) {
       const checks = [[ITEM_CATEGORIES.includes(category), 'category'], [slots.every(slot => SLOTS.includes(slot)), 'slots'], [!twoHanded || slots.join() === 'Main Hand', 'twoHanded'],
         [weaponType === undefined || WEAPON_TYPES.includes(weaponType), 'weaponType'], [Object.keys(weaponMoves).every(rank => weaponType && RANKS.includes(rank)), 'weaponMoves'],
         [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
-        [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote].some(value => value !== undefined), 'effect']];
+        [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote, record.placeholder].some(value => value !== undefined), 'effect']];
       for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
       for (const move of [...Object.values(weaponMoves), ...(record.move === undefined ? [] : [record.move])]) { const problem = knownMove(move); if (problem) report(where, problem); }
     }
@@ -440,7 +460,7 @@ function loadVersion(dataDir, count) {
   function checkCapabilities() {
     for (const { record, file } of capabilities) {
       const where = `${file} › ${record.id}`, group = capabilityGroups.find(({ name }) => name === record.group);
-      if (!group || !(record.effect || group.effect)) report(where, `unknown group "${record.group}", or no effect`);
+      if (!group || !(record.effect || group.effect || record.placeholder)) report(where, `unknown group "${record.group}", or no effect`);
       if ((record.value === undefined) !== (record.group === 'Special') || (record.value !== undefined && !CAPABILITIES.includes(record.value))) report(where, `invalid "value" ${JSON.stringify(record.value)}`);
       checkDetails(record.details, where);
     }
@@ -470,6 +490,53 @@ function loadVersion(dataDir, count) {
       if ((record.items || []).some(item => typeof item?.name !== 'string' || typeof item.text !== 'string')) report(`${file} › ${record.id}`, 'invalid items');
     }
   }
+  // Every element a species names must be in the catalogue, if only as a placeholder.
+  function checkSpecies() {
+    const lists = { ability: ids(abilities), move: ids(moves), item: ids(items), capability: ids(capabilities) }, names = new Set(species.map(({ record }) => record.species || record.name));
+    const figures = new Map(capabilities.filter(({ record }) => record.value).map(({ record }) => [record.id, record])), dice = /^\d+d6(?:[+-]\d+)?(?: \(.+\))?$/;
+    const whole = value => Number.isInteger(value), strings = list => list === undefined || list.every(value => typeof value === 'string');
+    for (const { record, file } of species) {
+      const where = `${file} › ${record.id}`;
+      const check = (valid, field, value) => { if (!valid) report(where, `invalid "${field}" ${JSON.stringify(value)}`); };
+      const known = (kind, id) => { const problem = linkTo(lists[kind], kind)(id); if (problem) report(where, problem); };
+      const only = (value, field, ...fields) => check(value && typeof value === 'object' && Object.keys(value).every(name => fields.includes(name)), field, value);
+      const checkAbility = slot => {
+        if (typeof slot === 'string') { known('ability', slot); return; }
+        only(slot, 'abilities', 'ability', 'choice', 'options', 'note');
+        if (slot?.options) slot.options.forEach(checkAbility); else known('ability', slot?.ability);
+      };
+      const checkBody = ({ types, baseStats, statChanges = {}, capabilities: own = {}, capabilityNotes = {}, specialCapabilities = [], skills: dicePools = {} }) => {
+        if (types) check(types.length > 0 && types.length < 3 && types.every(type => TYPES.includes(type)), 'types', types);
+        if (baseStats) check(sameList(Object.keys(baseStats), STATS) && Object.values(baseStats).every(whole), 'baseStats', baseStats);
+        check(Object.entries(statChanges).every(([stat, value]) => STATS.includes(stat) && whole(value)), 'statChanges', statChanges);
+        check(Object.entries(own).every(([id, value]) => figures.has(id) && whole(value)) && Object.keys(capabilityNotes).every(id => own[id] !== undefined), 'capabilities', own);
+        check(Object.entries(dicePools).every(([skill, value]) => SKILLS.includes(skill) && dice.test(value)), 'skills', dicePools);
+        for (const link of specialCapabilities) {
+          const { capability = link, terrains, value, ...rest } = typeof link === 'object' ? link : {};
+          only(rest, 'specialCapabilities', 'note');
+          known('capability', capability);
+          check(!figures.has(capability) && terrainsAreValid(capability, terrains) && (value === undefined || whole(value)), 'specialCapabilities', link);
+        }
+      };
+      checkBody(record);
+      check(sameList(Object.keys(record.abilities), ['basic', 'advanced', 'high']), 'abilities', record.abilities);
+      Object.values(record.abilities).flat().forEach(checkAbility);
+      for (const step of record.evolution) {
+        only(step, 'evolution', 'stage', 'species', 'minLevel', 'condition', 'item', 'move');
+        check(whole(step.stage) && (step.minLevel === undefined || whole(step.minLevel)) && names.has(step.species), 'evolution', step);
+        for (const kind of ['item', 'move']) if (step[kind] !== undefined) known(kind, step[kind]);
+      }
+      check(record.evolution.some(step => step.species === (record.species || record.name)), 'evolution', record.evolution);
+      const { genderRatio, levelUpMoves = {} } = record;
+      check(typeof genderRatio === 'number' ? genderRatio >= 0 && genderRatio <= 100 : ['Genderless', 'Hermaphrodite'].includes(genderRatio), 'genderRatio', genderRatio);
+      for (const field of ['eggGroups', 'diet', 'habitat']) check(strings(record[field]), field, record[field]);
+      check(Object.keys(levelUpMoves).every(level => /^\d+$/.test(level)), 'levelUpMoves', levelUpMoves);
+      const learned = new Set([...Object.values(levelUpMoves), record.tmMoves, record.eggMoves, record.tutorMoves].flatMap(list => list || []));
+      for (const id of learned) known('move', id);
+      for (const field of ['signatureMoves', 'heartScaleMoves']) for (const id of record[field] || []) if (!learned.has(id)) report(where, `"${id}" of "${field}" isn't in its Move List`);
+      for (const form of record.forms || []) { if (checkRecord('speciesForm', form, `${file} › ${record.id}`)) { checkBody(form); if (form.ability) known('ability', form.ability); } }
+    }
+  }
   function checkReference() {
     const unknown = skills.filter(({ record }) => !SKILLS.includes(record.name)).concat(skills.length && skills.length !== SKILLS.length ? skills[0] : []);
     for (const { record, file } of unknown) report(`${file} › ${record.id}`, 'the file must list the 17 Skills');
@@ -495,6 +562,7 @@ function loadVersion(dataDir, count) {
     });
     for (const { record, file } of moves) {
       const where = `${file} › ${record.id}`, { keywords = [], damageBase, capabilityBonuses = {} } = record;
+      if (record.placeholder) { if (!TYPES.includes(record.type)) report(where, 'invalid "type"'); continue; }
       const checks = [[FREQUENCY.test(record.frequency), 'frequency'], [TYPES.includes(record.type), 'type'], [[undefined, ...DAMAGE_CLASSES].includes(record.damageClass), 'damageClass'],
         [[undefined, ...CONTEST_TYPES].includes(record.contestType), 'contestType'], [typeof damageBase !== 'number' || damageChart[damageBase], 'damageBase'],
         [Object.keys(capabilityBonuses).every(name => CAPABILITIES.includes(name)), 'capabilityBonuses'], [keywords.every(name => names.includes(name)), 'keywords'],
@@ -514,7 +582,6 @@ function loadVersion(dataDir, count) {
   // instead, and `temporary: true` only for a time. {pokeEdge: id} gives a Poké Edge to a Pokémon.
   const grantedIds = ids(grantedFeatures), choices = new Map(classes.map(({ record }) => [record.id, (record.choice?.options || []).map(option => option.name)]));
   const grantable = linkTo(new Set([...featureIds, ...grantedIds]), 'feature');
-  const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
   const elementIds = { ability: ids(abilities), move: ids(moves), capability: ids(capabilities) }, elementNames = { ability: new Set(abilities.map(({ record }) => record.name)), move: moveNames };
   function checkElementGrant(kind, { [kind]: id, choice, rank = 1, terrains, pokemon, temporary, ...unknown }, where, options, ranks) {
     const problem = linkTo(elementIds[kind], kind)(id) || (!Number.isInteger(rank) || rank < 1 || rank > ranks ? `has no Rank ${rank}` : null) || (choice !== undefined && linkTo(new Set(options), 'choice')(choice));
@@ -665,7 +732,7 @@ function loadVersion(dataDir, count) {
   return { versions: records(versions), catalog: {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), skills: records(skills), rules: records(rules), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), skills: records(skills), rules: records(rules), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, species: records(species), relations, classFeatureTrees
   } };
 }
 
@@ -710,7 +777,7 @@ function main() {
       throw new Error(`${file} is out of date. Run "npm run build:data".`);
     }
   }
-  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves, ${catalog.items.length} items, ${catalog.pokeEdges.length} Poké Edges, ${catalog.capabilities.length} Capabilities.`);
+  console.log(`Catalogue ${check ? 'is up to date' : 'written'}: ${catalog.classes.length} classes, ${catalog.edges.length} edges, ${catalog.features.length} features, ${catalog.grantedFeatures.length} granted features, ${catalog.abilities.length} abilities, ${catalog.moves.length} moves, ${catalog.items.length} items, ${catalog.pokeEdges.length} Poké Edges, ${catalog.capabilities.length} Capabilities, ${catalog.species.length} species.`);
 }
 
 if (require.main === module) {

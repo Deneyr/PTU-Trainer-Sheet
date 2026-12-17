@@ -1,0 +1,1206 @@
+# Species of the families whose first Stage has the first Type Psychic, in the order of the book.
+
+- id: ralts
+  name: Ralts
+  types: [Psychic, Fairy]
+  baseStats: {HP: 3, Attack: 3, Defense: 3, Special Attack: 5, Special Defense: 4, Speed: 4}
+  abilities: {basic: [synchronize, steadfast], advanced: [telepathy, forewarn], high: [trace]}
+  evolution: [{stage: 1, species: Ralts}, {stage: 2, species: Kirlia, minLevel: 20}, {stage: 3, species: Gardevoir, minLevel: 30}, {stage: 3, species: Gallade, minLevel: 30, condition: Dawn Stone Male, item: dawn-stone}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 14.6 lbs. / 6.6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 4, swim: 1, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telekinetic, telepath, {capability: naturewalk, terrains: [Forest, Urban]}, underdog]
+  skills: {Athletics: 1d6+2, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [growl], 4: [confusion], 6: [double-team], 9: [teleport], 11: [disarming-voice], 14: [lucky-chant], 17: [magical-leaf], 19: [heal-pulse], 22: [draining-kiss], 24: [calm-mind], 27: [psychic], 29: [imprison], 32: [future-sight], 34: [charm], 37: [hypnosis], 39: [dream-eater], 42: [stored-power]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, echoed-voice, fling, charge-beam, will-o-wisp, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam, confide]
+  eggMoves: [ally-switch, confuse-ray, destiny-bond, disable, encore, grudge, mean-look, memento, misty-terrain, shadow-sneak, skill-swap, synchronoise, will-o-wisp]
+  tutorMoves: [ally-switch, body-slam, defense-curl, double-edge, fire-punch, helping-hand, hyper-voice, ice-punch, icy-wind, magic-coat, magic-room, mud-slap, pain-split, recycle, role-play, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, swift, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  sourcePage: "184"
+
+- id: kirlia
+  name: Kirlia
+  types: [Psychic, Fairy]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 7, Special Defense: 6, Speed: 5}
+  abilities: {basic: [synchronize, steadfast], advanced: [telepathy, forewarn], high: [trace]}
+  evolution: [{stage: 1, species: Ralts}, {stage: 2, species: Kirlia, minLevel: 20}, {stage: 3, species: Gardevoir, minLevel: 30}, {stage: 3, species: Gallade, minLevel: 30, condition: Dawn Stone Male, item: dawn-stone}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 44.5 lbs. / 20.2kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Omnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [telekinetic, telepath, {capability: naturewalk, terrains: [Forest, Urban]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 2d6+2, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {4: [confusion], 6: [double-team], 9: [teleport], 11: [disarming-voice], 14: [lucky-chant], 17: [magical-leaf], 19: [heal-pulse], 23: [draining-kiss], 26: [calm-mind], 30: [psychic], 33: [imprison], 37: [future-sight], 40: [charm], 44: [hypnosis], 47: [dream-eater], 51: [stored-power]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, echoed-voice, fling, charge-beam, will-o-wisp, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam, confide]
+  tutorMoves: [ally-switch, body-slam, brine, defense-curl, defog, double-edge, fire-punch, helping-hand, hyper-voice, ice-punch, icy-wind, magic-coat, magic-room, mud-slap, pain-split, recycle, role-play, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, steel-wing, swift, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  sourcePage: "185"
+
+- id: gardevoir
+  name: Gardevoir
+  types: [Psychic, Fairy]
+  baseStats: {HP: 7, Attack: 7, Defense: 7, Special Attack: 13, Special Defense: 12, Speed: 8}
+  abilities: {basic: [synchronize, steadfast], advanced: [telepathy, forewarn], high: [trace]}
+  evolution: [{stage: 1, species: Ralts}, {stage: 2, species: Kirlia, minLevel: 20}, {stage: 3, species: Gardevoir, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 106.7 lbs. / 48.4kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Omnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 6, swim: 4, high-jump: 2, long-jump: 1, power: 4}
+  specialCapabilities: [aura-reader, {capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 3d6, Stealth: 2d6, Perception: 4d6, Focus: 6d6}
+  levelUpMoves: {4: [confusion], 6: [double-team], 9: [teleport], 11: [disarming-voice], 14: [wish], 17: [magical-leaf], 19: [heal-pulse], 23: [draining-kiss], 26: [calm-mind], 31: [psychic], 35: [imprison], 40: [future-sight], 44: [captivate], 49: [hypnosis], 53: [dream-eater], 58: [stored-power], 62: [moonblast]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, echoed-voice, focus-blast, energy-ball, fling, charge-beam, will-o-wisp, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam, confide]
+  tutorMoves: [ally-switch, body-slam, defense-curl, double-edge, fire-punch, heal-bell, healing-wish, helping-hand, hyper-voice, ice-punch, icy-wind, magic-coat, magic-room, misty-terrain, moonblast, mud-slap, pain-split, recycle, role-play, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, stored-power, swift, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [healing-wish, misty-terrain, moonblast, stored-power]
+  forms: [{name: Mega Evolution, ability: pixilate, statChanges: {Attack: 2, Special Attack: 4, Special Defense: 2, Speed: 2}}]
+  sourcePage: "186"
+
+- id: gallade
+  name: Gallade
+  types: [Psychic, Fighting]
+  baseStats: {HP: 7, Attack: 13, Defense: 7, Special Attack: 7, Special Defense: 12, Speed: 8}
+  abilities: {basic: [synchronize, steadfast], advanced: [telepathy, justified], high: [vanguard]}
+  evolution: [{stage: 1, species: Ralts}, {stage: 2, species: Kirlia, minLevel: 20}, {stage: 3, species: Gallade, minLevel: 30, condition: Dawn Stone Male, item: dawn-stone}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 114.6 lbs. / 52kg
+  weightClass: 4
+  genderRatio: 100
+  eggGroups: [Indeterminate]
+  diet: [Omnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath]
+  skills: {Athletics: 4d6, Acrobatics: 2d6+2, Combat: 5d6, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+3}
+  levelUpMoves: {4: [confusion], 6: [double-team], 9: [teleport], 11: [quick-guard], 14: [fury-cutter], 17: [slash], 19: [heal-pulse], 23: [wide-guard], 26: [swords-dance], 31: [psycho-cut], 35: [helping-hand], 40: [feint], 44: [false-swipe], 49: [protect], 53: [close-combat], 58: [stored-power]}
+  tmMoves: [cut, strength, psyshock, calm-mind, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, earthquake, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, echoed-voice, focus-blast, false-swipe, fling, charge-beam, will-o-wisp, retaliate, giga-impact, flash, stone-edge, thunder-wave, swords-dance, psych-up, bulldoze, rock-slide, x-scissor, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [ally-switch, body-slam, close-combat, defense-curl, double-edge, drain-punch, dual-chop, fire-punch, focus-punch, fury-cutter, helping-hand, hyper-voice, ice-punch, knock-off, leaf-blade, low-kick, magic-coat, magic-room, mud-slap, night-slash, pain-split, recycle, role-play, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, stored-power, swift, thunder-punch, trick, vacuum-wave, wonder-room, work-up, zen-headbutt]
+  heartScaleMoves: [close-combat, leaf-blade, night-slash, stored-power]
+  forms: [{name: Mega Evolution, ability: inner-focus, statChanges: {Attack: 4, Defense: 3, Speed: 3}}]
+  sourcePage: "187"
+
+- id: abra
+  name: Abra
+  types: [Psychic]
+  baseStats: {HP: 3, Attack: 2, Defense: 2, Special Attack: 11, Special Defense: 6, Speed: 9}
+  abilities: {basic: [synchronize, inner-focus], advanced: [transporter, magic-guard], high: [life-force]}
+  evolution: [{stage: 1, species: Abra}, {stage: 2, species: Kadabra, minLevel: 15}, {stage: 3, species: Alakazam, minLevel: 35}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 43 lbs. / 19.5kg
+  weightClass: 2
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 3, swim: 1, teleporter: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6+1, Perception: 4d6, Focus: 3d6+2}
+  levelUpMoves: {1: [teleport]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, energy-ball, fling, charge-beam, embargo, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam, confide]
+  eggMoves: [ally-switch, barrier, encore, fire-punch, guard-split, guard-swap, ice-punch, knock-off, power-trick, psycho-shift, skill-swap, thunder-punch]
+  tutorMoves: [ally-switch, body-slam, counter, double-edge, drain-punch, dynamic-punch, iron-tail, fire-punch, focus-punch, foul-play, gravity, ice-punch, knock-off, magic-coat, magic-room, recycle, role-play, mega-kick, mega-punch, metronome, seismic-toss, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  sourcePage: "188"
+
+- id: kadabra
+  name: Kadabra
+  types: [Psychic]
+  baseStats: {HP: 4, Attack: 4, Defense: 3, Special Attack: 12, Special Defense: 7, Speed: 11}
+  abilities: {basic: [synchronize, inner-focus], advanced: [transporter, magic-guard], high: [life-force]}
+  evolution: [{stage: 1, species: Abra}, {stage: 2, species: Kadabra, minLevel: 15}, {stage: 3, species: Alakazam, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 124.6 lbs. / 56.5kg
+  weightClass: 4
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 5, swim: 2, teleporter: 2, high-jump: 2, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6+4}
+  levelUpMoves: {16: [confusion], 18: [disable], 21: [psybeam], 23: [miracle-eye], 26: [reflect], 28: [psycho-cut], 31: [recover], 33: [telekinesis], 36: [ally-switch], 38: [psychic], 41: [role-play], 43: [future-sight], 46: [trick]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, energy-ball, fling, charge-beam, embargo, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam, confide]
+  tutorMoves: [ally-switch, body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, foul-play, gravity, ice-punch, iron-tail, kinesis, knock-off, magic-coat, magic-room, recycle, role-play, mega-kick, mega-punch, metronome, seismic-toss, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [kinesis]
+  sourcePage: "189"
+
+- id: alakazam
+  name: Alakazam
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 5, Defense: 5, Special Attack: 14, Special Defense: 10, Speed: 12}
+  abilities: {basic: [synchronize, inner-focus], advanced: [transporter, magic-guard], high: [life-force]}
+  evolution: [{stage: 1, species: Abra}, {stage: 2, species: Kadabra, minLevel: 15}, {stage: 3, species: Alakazam, minLevel: 35}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 105.8 lbs. / 48kg
+  weightClass: 3
+  genderRatio: 75
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Urban]
+  capabilities: {overland: 6, swim: 3, teleporter: 3, high-jump: 2, long-jump: 1, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 4d6+2, Focus: 6d6}
+  levelUpMoves: {16: [confusion], 18: [disable], 21: [psybeam], 23: [miracle-eye], 26: [reflect], 28: [psycho-cut], 31: [recover], 33: [telekinesis], 36: [ally-switch], 38: [psychic], 41: [role-play], 43: [future-sight], 46: [trick]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, focus-blast, energy-ball, fling, charge-beam, embargo, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam, confide]
+  tutorMoves: [ally-switch, body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, foul-play, gravity, ice-punch, iron-tail, kinesis, knock-off, magic-coat, magic-room, recycle, role-play, mega-kick, mega-punch, metronome, seismic-toss, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [kinesis]
+  forms: [{name: Mega Evolution, ability: trace, statChanges: {Defense: 2, Special Attack: 4, Speed: 3}}]
+  sourcePage: "190"
+
+- id: gothita
+  name: Gothita
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 3, Defense: 5, Special Attack: 6, Special Defense: 7, Speed: 5}
+  abilities: {basic: [frisk, competitive], advanced: [cute-tears, perception], high: [shadow-tag]}
+  evolution: [{stage: 1, species: Gothita}, {stage: 2, species: Gothorita, minLevel: 15}, {stage: 3, species: Gothitelle, minLevel: 35}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 12.8 lbs. / 5.8kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6+2, Focus: 3d6}
+  levelUpMoves: {1: [pound], 3: [confusion], 7: [tickle], 8: [play-nice], 10: [fake-tears], 14: [double-slap], 16: [psybeam], 19: [embargo], 24: [feint-attack], 25: [psyshock], 28: [flatter], 31: [future-sight], 33: [heal-block], 37: [psychic], 40: [telekinesis], 46: [charm], 48: [magic-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, taunt, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, rock-tomb, torment, facade, rest, attract, thief, round, energy-ball, fling, charge-beam, embargo, payback, flash, thunder-wave, psych-up, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  eggMoves: [captivate, dark-pulse, heal-pulse, mean-look, miracle-eye, mirror-coat, uproar]
+  tutorMoves: [covet, foul-play, gravity, heal-bell, helping-hand, magic-coat, magic-room, recycle, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, uproar, zen-headbutt]
+  sourcePage: "191"
+
+- id: gothorita
+  name: Gothorita
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 5, Defense: 7, Special Attack: 8, Special Defense: 9, Speed: 6}
+  abilities: {basic: [frisk, competitive], advanced: [cute-tears, perception], high: [shadow-tag]}
+  evolution: [{stage: 1, species: Gothita}, {stage: 2, species: Gothorita, minLevel: 15}, {stage: 3, species: Gothitelle, minLevel: 35}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 39.7 lbs. / 18kg
+  weightClass: 2
+  genderRatio: 25
+  eggGroups: [Humanshape]
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6+2, Combat: 2d6, Stealth: 2d6+2, Perception: 4d6+1, Focus: 3d6+2}
+  levelUpMoves: {3: [confusion], 7: [tickle], 10: [fake-tears], 14: [double-slap], 16: [psybeam], 19: [embargo], 24: [feint-attack], 25: [psyshock], 28: [flatter], 31: [future-sight], 34: [heal-block], 39: [psychic], 43: [telekinesis], 50: [charm], 53: [magic-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, taunt, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, rock-tomb, torment, facade, rest, attract, thief, round, energy-ball, fling, charge-beam, embargo, payback, flash, thunder-wave, psych-up, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  tutorMoves: [covet, foul-play, gravity, heal-bell, helping-hand, magic-coat, magic-room, play-nice, recycle, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, uproar, zen-headbutt]
+  heartScaleMoves: [play-nice]
+  sourcePage: "192"
+
+- id: gothitelle
+  name: Gothitelle
+  types: [Psychic]
+  baseStats: {HP: 7, Attack: 6, Defense: 10, Special Attack: 10, Special Defense: 11, Speed: 7}
+  abilities: {basic: [frisk, competitive], advanced: [cute-tears, perception], high: [shadow-tag]}
+  evolution: [{stage: 1, species: Gothita}, {stage: 2, species: Gothorita, minLevel: 15}, {stage: 3, species: Gothitelle, minLevel: 35}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 97 lbs. / 44kg
+  weightClass: 3
+  genderRatio: 25
+  eggGroups: [Humanshape]
+  diet: [Herbivore]
+  habitat: [Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 1, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Urban]}, telekinetic, telepath]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6+4, Combat: 3d6, Stealth: 2d6+2, Perception: 5d6+1, Focus: 4d6}
+  levelUpMoves: {3: [confusion], 7: [tickle], 10: [fake-tears], 14: [double-slap], 16: [psybeam], 19: [embargo], 24: [feint-attack], 25: [psyshock], 28: [flatter], 31: [future-sight], 34: [heal-block], 39: [psychic], 45: [telekinesis], 54: [charm], 59: [magic-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, energy-ball, fling, charge-beam, embargo, payback, giga-impact, flash, thunder-wave, psych-up, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, confide]
+  tutorMoves: [covet, foul-play, gravity, heal-bell, helping-hand, magic-coat, magic-room, play-nice, recycle, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, uproar, zen-headbutt]
+  heartScaleMoves: [play-nice]
+  sourcePage: "193"
+
+- id: solosis
+  name: Solosis
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 3, Defense: 4, Special Attack: 11, Special Defense: 5, Speed: 2}
+  abilities: {basic: [overcoat], advanced: [defy-death, levitate, regenerator], high: [cluster-mind]}
+  evolution: [{stage: 1, species: Solosis}, {stage: 2, species: Duosion, minLevel: 15}, {stage: 3, species: Reuniclus, minLevel: 35}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 2.2 lbs. / 1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Forest]
+  capabilities: {overland: 2, swim: 1, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telekinetic, underdog]
+  skills: {Athletics: 1d6+2, Acrobatics: 1d6, Combat: 1d6, Stealth: 2d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [psywave], 3: [reflect], 7: [rollout], 10: [snatch], 14: [hidden-power], 16: [light-screen], 19: [charm], 24: [recover], 25: [psyshock], 28: [endeavor], 31: [future-sight], 33: [pain-split], 37: [psychic], 40: [skill-swap], 46: [heal-block], 48: [wonder-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, light-screen, protect, rain-dance, safeguard, frustration, thunder, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, attract, round, energy-ball, embargo, explosion, flash, thunder-wave, gyro-ball, psych-up, rock-slide, infestation, dream-eater, swagger, sleep-talk, substitute, flash-cannon, trick-room]
+  eggMoves: [acid-armor, astonish, confuse-ray, helping-hand, imprison, night-shade, secret-power, trick]
+  tutorMoves: [after-you, endeavor, gravity, magic-coat, pain-split, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, wonder-room, zen-headbutt]
+  sourcePage: "194"
+
+- id: duosion
+  name: Duosion
+  types: [Psychic]
+  baseStats: {HP: 7, Attack: 4, Defense: 5, Special Attack: 13, Special Defense: 6, Speed: 3}
+  abilities: {basic: [overcoat], advanced: [defy-death, levitate, regenerator], high: [cluster-mind]}
+  evolution: [{stage: 1, species: Solosis}, {stage: 2, species: Duosion, minLevel: 15}, {stage: 3, species: Reuniclus, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 17.6 lbs. / 8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Omnivore]
+  habitat: [Cave, Forest]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 2d6, Stealth: 2d6+2, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {3: [reflect], 7: [rollout], 10: [snatch], 14: [hidden-power], 16: [light-screen], 19: [charm], 24: [recover], 25: [psyshock], 28: [endeavor], 31: [future-sight], 34: [pain-split], 39: [psychic], 43: [skill-swap], 50: [heal-block], 53: [wonder-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, light-screen, protect, rain-dance, safeguard, frustration, thunder, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, attract, round, energy-ball, embargo, explosion, flash, thunder-wave, gyro-ball, psych-up, rock-slide, infestation, dream-eater, swagger, sleep-talk, substitute, flash-cannon, trick-room]
+  tutorMoves: [after-you, endeavor, gravity, magic-coat, pain-split, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, wonder-room, zen-headbutt]
+  sourcePage: "195"
+
+- id: reuniclus
+  name: Reuniclus
+  types: [Psychic]
+  baseStats: {HP: 11, Attack: 7, Defense: 8, Special Attack: 13, Special Defense: 9, Speed: 3}
+  abilities: {basic: [magic-guard], advanced: [defy-death, levitate, regenerator], high: [cluster-mind]}
+  evolution: [{stage: 1, species: Solosis}, {stage: 2, species: Duosion, minLevel: 15}, {stage: 3, species: Reuniclus, minLevel: 35}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 44.3 lbs. / 20.1kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Omnivore]
+  habitat: [Cave, Forest]
+  capabilities: {overland: 3, swim: 2, levitate: 4, high-jump: 2, long-jump: 1, power: 7}
+  specialCapabilities: [telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 4d6, Focus: 6d6+2}
+  levelUpMoves: {3: [reflect], 7: [rollout], 10: [snatch], 14: [hidden-power], 16: [light-screen], 19: [charm], 24: [recover], 25: [psyshock], 28: [endeavor], 31: [future-sight], 34: [pain-split], 39: [psychic], 41: [dizzy-punch], 45: [skill-swap], 54: [heal-block], 59: [wonder-room]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunder, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, attract, round, focus-blast, energy-ball, fling, embargo, explosion, giga-impact, flash, thunder-wave, gyro-ball, psych-up, rock-slide, infestation, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash, power-up-punch, confide]
+  tutorMoves: [after-you, drain-punch, endeavor, fire-punch, gravity, helping-hand, ice-punch, knock-off, magic-coat, pain-split, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, superpower, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  sourcePage: "196"
+
+- id: natu
+  name: Natu
+  types: [Psychic, Flying]
+  baseStats: {HP: 4, Attack: 5, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 7}
+  abilities: {basic: [synchronize, early-bird], advanced: [probability-control, transporter], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Natu}, {stage: 2, species: Xatu, minLevel: 25}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 4.4 lbs. / 2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Forest]
+  capabilities: {overland: 3, swim: 1, sky: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 1d6, Stealth: 3d6, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [leer, peck], 6: [night-shade], 9: [teleport], 12: [lucky-chant], 17: [stored-power], 20: [ominous-wind], 23: [confuse-ray], 28: [wish], 33: [psychic], 36: [miracle-eye], 39: [psycho-shift], 44: [future-sight], 47: [guard-swap, power-swap], 50: [me-first]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, roost, frustration, solar-beam, return, psychic, shadow-ball, double-team, reflect, aerial-ace, facade, rest, attract, thief, round, steel-wing, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, dazzling-gleam, confide]
+  eggMoves: [ally-switch, drill-peck, feint-attack, feather-dance, haze, psych-up, quick-attack, refresh, roost, simple-beam, skill-swap, steel-wing, sucker-punch, synchronoise, zen-headbutt]
+  tutorMoves: [ally-switch, air-cutter, double-edge, giga-drain, heat-wave, magic-coat, magic-room, pain-split, ominous-wind, pluck, role-play, roost, signal-beam, skill-swap, sky-attack, silver-wind, sleep-talk, snore, sucker-punch, swift, tailwind, telekinesis, trick, twister, zen-headbutt]
+  sourcePage: "490"
+
+- id: xatu
+  name: Xatu
+  types: [Psychic, Flying]
+  baseStats: {HP: 7, Attack: 8, Defense: 7, Special Attack: 10, Special Defense: 7, Speed: 10}
+  abilities: {basic: [synchronize, early-bird], advanced: [probability-control, transporter], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Natu}, {stage: 2, species: Xatu, minLevel: 25}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 33.1 lbs. / 15kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Herbivore]
+  habitat: [Cave, Desert, Forest]
+  capabilities: {overland: 6, swim: 2, sky: 8, high-jump: 4, long-jump: 4, power: 2}
+  specialCapabilities: [telepath, premonition]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 5d6+5, Focus: 5d6+5}
+  levelUpMoves: {6: [night-shade], 9: [teleport], 12: [lucky-chant], 17: [stored-power], 20: [ominous-wind], 23: [confuse-ray], 25: [air-slash], 29: [wish], 35: [psychic], 39: [miracle-eye], 43: [psycho-shift], 49: [future-sight], 53: [guard-swap, power-swap], 57: [me-first]}
+  tmMoves: [fly, psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, roost, frustration, solar-beam, return, psychic, shadow-ball, double-team, reflect, aerial-ace, facade, rest, attract, thief, round, steel-wing, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, dazzling-gleam, confide]
+  tutorMoves: [ally-switch, air-cutter, double-edge, foul-play, giga-drain, heat-wave, magic-coat, magic-room, night-shade, pain-split, ominous-wind, pluck, role-play, roost, signal-beam, silver-wind, skill-swap, sky-attack, sleep-talk, snore, steel-wing, sucker-punch, swift, tailwind, telekinesis, teleport, trick, twister, zen-headbutt]
+  heartScaleMoves: [night-shade, tailwind, teleport]
+  sourcePage: "491"
+
+- id: woobat
+  name: Woobat
+  types: [Psychic, Flying]
+  baseStats: {HP: 6, Attack: 5, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 7}
+  abilities: {basic: [weird-power, snuggle], advanced: [simple, klutz], high: [sonic-courtship]}
+  evolution: [{stage: 1, species: Woobat}, {stage: 2, species: Swoobat, minLevel: 20}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 4.6 lbs. / 2.1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Flying]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave]
+  capabilities: {overland: 1, swim: 2, sky: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [darkvision, tracker, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6+1, Combat: 1d6, Stealth: 3d6+2, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [confusion], 4: [odor-sleuth], 8: [gust], 12: [assurance], 15: [heart-stamp], 19: [imprison], 21: [air-cutter], 25: [attract], 29: [amnesia, calm-mind], 32: [air-slash], 36: [future-sight], 41: [psychic], 47: [endeavor]}
+  tmMoves: [fly, psyshock, calm-mind, toxic, hidden-power, taunt, light-screen, protect, rain-dance, roost, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, energy-ball, charge-beam, acrobatics, embargo, flash, thunder-wave, gyro-ball, psych-up, dream-eater, swagger, sleep-talk, u-turn, substitute, trick-room]
+  eggMoves: [captivate, charm, fake-tears, flatter, helping-hand, knock-off, psycho-shift, roost, stored-power, supersonic, synchronoise, venom-drench]
+  tutorMoves: [after-you, endeavor, giga-drain, heat-wave, helping-hand, knock-off, magic-coat, pluck, roost, signal-beam, skill-swap, sleep-talk, snore, super-fang, tailwind, telekinesis, trick, uproar, zen-headbutt]
+  sourcePage: "492"
+
+- id: swoobat
+  name: Swoobat
+  types: [Psychic, Flying]
+  baseStats: {HP: 7, Attack: 6, Defense: 6, Special Attack: 8, Special Defense: 6, Speed: 11}
+  abilities: {basic: [weird-power, snuggle], advanced: [simple, klutz], high: [sonic-courtship]}
+  evolution: [{stage: 1, species: Woobat}, {stage: 2, species: Swoobat, minLevel: 20}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 23.1 lbs. / 10.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field, Flying]
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 1, swim: 3, sky: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [darkvision, tracker, telekinetic, underdog]
+  skills: {Athletics: 4d6+1, Acrobatics: 4d6+2, Combat: 3d6, Stealth: 4d6+2, Perception: 4d6+2, Focus: 4d6+2}
+  levelUpMoves: {4: [odor-sleuth], 8: [gust], 12: [assurance], 15: [heart-stamp], 19: [imprison], 21: [air-cutter], 25: [attract], 29: [amnesia, calm-mind], 32: [air-slash], 36: [future-sight], 41: [psychic], 47: [endeavor]}
+  tmMoves: [fly, psyshock, calm-mind, toxic, hidden-power, taunt, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, energy-ball, charge-beam, acrobatics, embargo, giga-impact, flash, thunder-wave, gyro-ball, psych-up, dream-eater, swagger, sleep-talk, u-turn, substitute, trick-room]
+  tutorMoves: [after-you, endeavor, giga-drain, heat-wave, helping-hand, knock-off, magic-coat, pluck, roost, signal-beam, skill-swap, sky-attack, sleep-talk, snore, super-fang, tailwind, telekinesis, trick, uproar, zen-headbutt]
+  sourcePage: "493"
+
+- id: spoink
+  name: Spoink
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 3, Defense: 4, Special Attack: 7, Special Defense: 8, Speed: 6}
+  abilities: {basic: [own-tempo, thick-fat], advanced: [gluttony, run-away], high: [perception]}
+  evolution: [{stage: 1, species: Spoink}, {stage: 2, species: Grumpig, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 67.5 lbs. / 30.6kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Taiga]
+  capabilities: {overland: 4, swim: 1, high-jump: 3, long-jump: 3, power: 1}
+  specialCapabilities: [telepath, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 2d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [splash], 7: [psywave], 10: [odor-sleuth], 14: [psybeam], 15: [psych-up], 18: [confuse-ray], 21: [magic-coat], 26: [zen-headbutt], 29: [power-gem, rest], 33: [snore], 38: [psyshock], 40: [payback], 44: [psychic], 50: [bounce]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, frustration, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, thief, round, charge-beam, payback, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  eggMoves: [amnesia, endure, extrasensory, future-sight, lucky-chant, mirror-coat, simple-beam, skill-swap, substitute, trick, whirlwind, zen-headbutt]
+  tutorMoves: [body-slam, bounce, covet, double-edge, heal-bell, icy-wind, iron-tail, magic-coat, recycle, role-play, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, swift, telekinesis, trick, zen-headbutt]
+  sourcePage: "494"
+
+- id: grumpig
+  name: Grumpig
+  types: [Psychic]
+  baseStats: {HP: 8, Attack: 5, Defense: 7, Special Attack: 9, Special Defense: 11, Speed: 8}
+  abilities: {basic: [own-tempo, thick-fat], advanced: [gluttony, synchronize], high: [perception]}
+  evolution: [{stage: 1, species: Spoink}, {stage: 2, species: Grumpig, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 157.6 lbs. / 71.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Taiga]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, telepath]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 2d6, Perception: 4d6+2, Focus: 4d6+2}
+  levelUpMoves: {7: [psywave], 10: [odor-sleuth], 14: [psybeam], 15: [psych-up], 18: [confuse-ray], 21: [magic-coat], 26: [zen-headbutt], 29: [power-gem, rest], 35: [snore], 42: [psyshock], 46: [payback], 52: [psychic], 60: [bounce]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, frustration, return, psychic, shadow-ball, brick-break, double-team, reflect, torment, facade, rest, attract, thief, round, focus-blast, energy-ball, fling, charge-beam, payback, giga-impact, flash, thunder-wave, psych-up, bulldoze, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, confide]
+  tutorMoves: [body-slam, bounce, counter, covet, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, heal-bell, ice-punch, icy-wind, iron-tail, magic-coat, mega-kick, mega-punch, mud-slap, recycle, role-play, seismic-toss, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, swift, telekinesis, thunder-punch, trick, zen-headbutt]
+  sourcePage: "495"
+
+- id: munna
+  name: Munna
+  types: [Psychic]
+  baseStats: {HP: 8, Attack: 3, Defense: 5, Special Attack: 7, Special Defense: 6, Speed: 2}
+  abilities: {basic: [dream-smoke], advanced: [forewarn, hypnotic, telepathy], high: [synchronize]}
+  evolution: [{stage: 1, species: Munna}, {stage: 2, species: Musharna, minLevel: 20, condition: Moon Stone, item: moon-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 51.4 lbs. / 23.3kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 3, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [dream-mist, dream-reader, telekinetic, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [defense-curl, psywave], 5: [lucky-chant], 7: [yawn], 11: [psybeam], 13: [imprison], 17: [moonlight], 19: [hypnosis], 23: [zen-headbutt], 25: [synchronoise], 29: [nightmare], 31: [future-sight], 35: [calm-mind], 37: [psychic], 41: [dream-eater], 43: [telekinesis], 47: [stored-power]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, rock-tomb, torment, facade, rest, attract, round, energy-ball, charge-beam, flash, thunder-wave, gyro-ball, psych-up, rock-slide, dream-eater, swagger, sleep-talk, substitute, trick-room, dazzling-gleam]
+  eggMoves: [barrier, baton-pass, curse, healing-wish, helping-hand, magic-coat, secret-power, sleep-talk, sonic-boom, swift]
+  tutorMoves: [after-you, gravity, heal-bell, helping-hand, magic-coat, pain-split, signal-beam, skill-swap, sleep-talk, snore, telekinesis, trick, wonder-room, worry-seed, zen-headbutt]
+  sourcePage: "496"
+
+- id: musharna
+  name: Musharna
+  types: [Psychic]
+  baseStats: {HP: 12, Attack: 6, Defense: 9, Special Attack: 11, Special Defense: 10, Speed: 3}
+  abilities: {basic: [dream-smoke], advanced: [forewarn, hypnotic, telepathy], high: [synchronize]}
+  evolution: [{stage: 1, species: Munna}, {stage: 2, species: Musharna, minLevel: 20, condition: Moon Stone, item: moon-stone}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 133.4 lbs. / 60.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 3, levitate: 6, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [dream-mist, dream-reader, telekinetic]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 4d6+2, Perception: 4d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [defense-curl, psywave], 5: [lucky-chant], 7: [yawn], 11: [psybeam], 13: [imprison], 17: [moonlight], 19: [hypnosis], 23: [zen-headbutt], 25: [synchronoise], 29: [nightmare], 31: [future-sight], 35: [calm-mind], 37: [psychic], 41: [dream-eater], 43: [telekinesis], 47: [stored-power]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, rock-tomb, torment, facade, rest, attract, round, energy-ball, charge-beam, giga-impact, flash, thunder-wave, gyro-ball, psych-up, rock-slide, dream-eater, swagger, sleep-talk, substitute, trick-room, dazzling-gleam]
+  tutorMoves: [after-you, defense-curl, gravity, heal-bell, helping-hand, hypnosis, lucky-chant, magic-coat, pain-split, psybeam, signal-beam, skill-swap, sleep-talk, snore, telekinesis, trick, wonder-room, worry-seed, zen-headbutt]
+  heartScaleMoves: [defense-curl, hypnosis, lucky-chant, psybeam]
+  sourcePage: "497"
+
+- id: elgyem
+  name: Elgyem
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 9, Special Defense: 6, Speed: 3}
+  abilities: {basic: [telepathy, synchronize], advanced: [analytic, memory-wipe], high: [probability-control]}
+  evolution: [{stage: 1, species: Elgyem}, {stage: 2, species: Beheeyem, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 19.8 lbs. / 9kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6+1, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [confusion], 4: [growl], 8: [heal-block], 11: [miracle-eye], 15: [psybeam], 18: [headbutt], 22: [hidden-power], 25: [imprison], 29: [simple-beam], 32: [zen-headbutt], 36: [psych-up], 39: [psychic], 43: [calm-mind], 46: [recover], 50: [guard-split, power-split], 53: [synchronoise], 56: [wonder-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, attract, thief, round, echoed-voice, steel-wing, energy-ball, charge-beam, embargo, flash, thunder-wave, psych-up, rock-slide, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  eggMoves: [ally-switch, astonish, barrier, cosmic-power, disable, guard-swap, nasty-plot, power-swap, skill-swap, teleport]
+  tutorMoves: [ally-switch, after-you, dark-pulse, gravity, magic-coat, pain-split, recycle, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, uproar, wonder-room, zen-headbutt]
+  sourcePage: "498"
+
+- id: beheeyem
+  name: Beheeyem
+  types: [Psychic]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 13, Special Defense: 10, Speed: 4}
+  abilities: {basic: [telepathy, synchronize], advanced: [analytic, memory-wipe], high: [probability-control]}
+  evolution: [{stage: 1, species: Elgyem}, {stage: 2, species: Beheeyem, minLevel: 35}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 76.1 lbs. / 34.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Nullivore]
+  habitat: [Mountain]
+  capabilities: {overland: 3, swim: 3, levitate: 6, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6+1, Perception: 4d6+2, Focus: 5d6+4}
+  levelUpMoves: {4: [growl], 8: [heal-block], 11: [miracle-eye], 15: [psybeam], 18: [headbutt], 22: [hidden-power], 25: [imprison], 29: [simple-beam], 32: [zen-headbutt], 36: [psych-up], 39: [psychic], 45: [calm-mind], 50: [recover], 56: [guard-split], 58: [power-split], 63: [synchronoise], 68: [wonder-room]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, double-team, reflect, rock-tomb, facade, rest, attract, thief, round, echoed-voice, steel-wing, energy-ball, charge-beam, embargo, giga-impact, flash, thunder-wave, psych-up, rock-slide, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  tutorMoves: [ally-switch, after-you, dark-pulse, gravity, magic-coat, pain-split, recycle, role-play, signal-beam, skill-swap, sleep-talk, snatch, snore, synchronoise, telekinesis, trick, uproar, wonder-room, zen-headbutt]
+  heartScaleMoves: [synchronoise, wonder-room]
+  sourcePage: "499"
+
+- id: drowzee
+  name: Drowzee
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 5, Defense: 5, Special Attack: 4, Special Defense: 9, Speed: 4}
+  abilities: {basic: [insomnia, hypnotic], advanced: [dreamspinner, inner-focus], high: [forewarn]}
+  evolution: [{stage: 1, species: Drowzee}, {stage: 2, species: Hypno, minLevel: 25}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 71.4 lbs. / 32.4kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland, Marsh]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [mindlock, dream-reader, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [hypnosis, pound], 5: [disable], 9: [confusion], 13: [headbutt], 17: [poison-gas], 21: [meditate], 25: [psybeam], 29: [headbutt], 33: [psych-up], 37: [synchronoise], 41: [zen-headbutt], 45: [swagger], 49: [psychic], 53: [nasty-plot], 57: [psyshock], 61: [future-sight]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, brick-break, double-team, reflect, torment, facade, rest, attract, thief, low-sweep, round, fling, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, dazzling-gleam, confide]
+  eggMoves: [assist, barrier, fire-punch, flatter, guard-swap, ice-punch, nasty-plot, psycho-cut, role-play, secret-power, skill-swap, thunder-punch]
+  tutorMoves: [body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, foul-play, ice-punch, low-kick, magic-coat, magic-room, mega-kick, mega-punch, metronome, mimic, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, thunder-punch, trick, zen-headbutt]
+  sourcePage: "500"
+
+- id: hypno
+  name: Hypno
+  types: [Psychic]
+  baseStats: {HP: 9, Attack: 7, Defense: 7, Special Attack: 7, Special Defense: 12, Speed: 7}
+  abilities: {basic: [insomnia, hypnotic], advanced: [dreamspinner, inner-focus], high: [forewarn]}
+  evolution: [{stage: 1, species: Drowzee}, {stage: 2, species: Hypno, minLevel: 25}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 166.7 lbs. / 75.6kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Herbivore]
+  habitat: [Grassland, Marsh]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [mindlock, dream-reader, {capability: naturewalk, terrains: [Grassland]}]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 4d6+3, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {5: [disable], 9: [confusion], 13: [headbutt], 17: [poison-gas], 21: [meditate], 25: [psybeam], 29: [headbutt], 33: [psych-up], 37: [synchronoise], 41: [zen-headbutt], 45: [swagger], 49: [psychic], 53: [nasty-plot], 57: [psyshock], 61: [future-sight]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, brick-break, double-team, reflect, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, focus-punch, foul-play, ice-punch, low-kick, magic-coat, magic-room, mega-kick, mega-punch, metronome, mimic, nightmare, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snatch, snore, switcheroo, telekinesis, thunder-punch, trick, zen-headbutt]
+  heartScaleMoves: [nightmare, switcheroo]
+  sourcePage: "501"
+
+- id: mime-jr
+  name: Mime Jr.
+  types: [Psychic, Fairy]
+  baseStats: {HP: 2, Attack: 3, Defense: 5, Special Attack: 7, Special Defense: 9, Speed: 6}
+  abilities: {basic: [soundproof, filter], advanced: [technician, copy-master], high: [wallmaster]}
+  evolution: [{stage: 1, species: Mime Jr.}, {stage: 2, species: Mr. Mime, condition: Learn Mimic, move: mimic}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 28.7 lbs. / 13kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Omnivore]
+  habitat: [Urban]
+  capabilities: {overland: 3, swim: 1, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6+1, Combat: 1d6, Stealth: 2d6+1, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [tickle, barrier, confusion], 4: [copycat], 8: [meditate], 11: [double-slap], 15: [mimic], 18: [encore], 22: [light-screen, reflect], 25: [psybeam], 29: [substitute], 32: [recycle], 36: [trick], 39: [psychic], 43: [role-play], 46: [baton-pass], 50: [safeguard]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, reflect, torment, facade, rest, attract, thief, round, fling, charge-beam, flash, thunder-wave, psych-up, infestation, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  eggMoves: [charm, confuse-ray, fake-out, future-sight, healing-wish, hypnosis, icy-wind, magic-room, mimic, nasty-plot, power-split, psych-up, teeter-dance, trick, wake-up-slap]
+  tutorMoves: [covet, drain-punch, focus-punch, helping-hand, magic-coat, magic-room, mud-slap, recycle, role-play, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, trick, uproar, wonder-room]
+  sourcePage: "504"
+
+- id: mr-mime
+  name: Mr. Mime
+  types: [Psychic, Fairy]
+  baseStats: {HP: 4, Attack: 5, Defense: 7, Special Attack: 10, Special Defense: 12, Speed: 9}
+  abilities: {basic: [soundproof, filter], advanced: [technician, copy-master], high: [wallmaster]}
+  evolution: [{stage: 1, species: Mime Jr.}, {stage: 2, species: Mr. Mime, condition: Learn Mimic, move: mimic}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 120.2 lbs. / 54.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [telekinetic, telepath]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 3d6+2, Perception: 4d6+2, Focus: 5d6+3}
+  levelUpMoves: {4: [copycat], 8: [meditate], 11: [double-slap], 15: [mimic, psywave], 18: [encore], 22: [light-screen, reflect], 25: [psybeam], 29: [substitute], 32: [recycle], 36: [trick], 39: [psychic], 43: [role-play], 46: [baton-pass], 50: [safeguard]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, reflect, aerial-ace, torment, facade, rest, attract, thief, round, focus-blast, energy-ball, fling, charge-beam, payback, giga-impact, flash, thunder-wave, psych-up, infestation, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, covet, double-edge, drain-punch, fire-punch, focus-punch, foul-play, guard-swap, helping-hand, ice-punch, icy-wind, iron-defense, magic-coat, magic-room, magical-leaf, mega-kick, mega-punch, metronome, misty-terrain, mud-slap, power-swap, quick-guard, recycle, role-play, seismic-toss, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, telekinesis, thunder-punch, trick, uproar, wide-guard, wonder-room, zen-headbutt]
+  heartScaleMoves: [guard-swap, magical-leaf, misty-terrain, power-swap, quick-guard, wide-guard]
+  sourcePage: "505"
+
+- id: chingling
+  name: Chingling
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 3, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 5}
+  abilities: {basic: [levitate], advanced: [serene-grace, magic-guard, probability-control], high: [cute-charm]}
+  evolution: [{stage: 1, species: Chingling}, {stage: 2, species: Chimecho, minLevel: 15, condition: Night}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 1.3 lbs. / 0.6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 13
+  diet: [Herbivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telepath, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [wrap], 4: [growl], 7: [astonish], 10: [confusion], 13: [yawn], 16: [last-resort], 19: [entrainment], 32: [uproar]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, charge-beam, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam]
+  eggMoves: [cosmic-power, curse, disable, dream-eater, future-sight, hypnosis, recover, skill-swap, stored-power, wish]
+  tutorMoves: [bind, gravity, heal-bell, helping-hand, icy-wind, knock-off, last-resort, magic-coat, recycle, role-play, rollout, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, swift, telekinesis, trick, uproar, zen-headbutt]
+  dataNote: “Probablity Control” is printed for Probability Control.
+  sourcePage: "506"
+
+- id: chimecho
+  name: Chimecho
+  types: [Psychic]
+  baseStats: {HP: 7, Attack: 5, Defense: 7, Special Attack: 10, Special Defense: 8, Speed: 7}
+  abilities: {basic: [levitate], advanced: [serene-grace, magic-guard, probability-control], high: [soothing-tone]}
+  evolution: [{stage: 1, species: Chingling}, {stage: 2, species: Chimecho, minLevel: 15, condition: Night}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 2.2 lbs. / 1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Herbivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 3, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telepath, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+2, Combat: 2d6, Stealth: 2d6, Perception: 4d6+1, Focus: 5d6+3}
+  levelUpMoves: {4: [growl], 7: [astonish], 10: [confusion], 13: [yawn], 16: [psywave], 19: [take-down], 22: [extrasensory], 27: [heal-bell], 32: [uproar], 37: [safeguard], 42: [double-edge], 47: [heal-pulse], 52: [synchronoise], 57: [healing-wish]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, energy-ball, charge-beam, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam]
+  tutorMoves: [bind, defense-curl, gravity, heal-bell, healing-wish, helping-hand, icy-wind, knock-off, last-resort, magic-coat, recycle, role-play, rollout, shock-wave, signal-beam, skill-swap, sleep-talk, snatch, snore, synchronoise, telekinesis, trick, uproar, zen-headbutt]
+  heartScaleMoves: [healing-wish, synchronoise]
+  sourcePage: "507"
+
+- id: wynaut
+  name: Wynaut
+  types: [Psychic]
+  baseStats: {HP: 10, Attack: 2, Defense: 5, Special Attack: 2, Special Defense: 5, Speed: 2}
+  abilities: {basic: [weeble], advanced: [telepathy, oblivious, shadow-tag], high: [wobble]}
+  evolution: [{stage: 1, species: Wynaut}, {stage: 2, species: Wobbuffet, minLevel: 15}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 30.9 lbs. / 14kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 3, swim: 1, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 1d6, Stealth: 2d6+1, Perception: 2d6, Focus: 4d6+1}
+  levelUpMoves: {1: [charm, encore, splash], 15: [counter, destiny-bond, mirror-coat, safeguard]}
+  sourcePage: "508"
+
+- id: wobbuffet
+  name: Wobbuffet
+  types: [Psychic]
+  baseStats: {HP: 19, Attack: 3, Defense: 6, Special Attack: 3, Special Defense: 6, Speed: 3}
+  abilities: {basic: [weeble], advanced: [telepathy, oblivious, shadow-tag], high: [wobble]}
+  evolution: [{stage: 1, species: Wynaut}, {stage: 2, species: Wobbuffet, minLevel: 15}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 62.8 lbs. / 28.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Herbivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6+2, Combat: 1d6, Stealth: 3d6+2, Perception: 4d6+2, Focus: 5d6+2}
+  levelUpMoves: {15: [counter, destiny-bond, mirror-coat, safeguard]}
+  sourcePage: "509"
+
+- id: espurr
+  name: Espurr
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 5, Defense: 5, Special Attack: 6, Special Defense: 6, Speed: 7}
+  abilities: {basic: [keen-eye, infiltrator], advanced: [oblivious, own-tempo], high: [unaware]}
+  evolution: [{stage: 1, species: Espurr}, {stage: 2, species: Meowstic, minLevel: 25}]
+  height: 1’ 00” / 0.3m
+  size: Small
+  weight: 7.7 lbs. / 3.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telekinetic, telepath, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [scratch, leer], 5: [covet], 9: [confusion], 13: [light-screen], 17: [psybeam], 19: [fake-out], 22: [disarming-voice], 25: [psyshock]}
+  tmMoves: [cut, psyshock, calm-mind, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, energy-ball, charge-beam, payback, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, confide]
+  eggMoves: [assist, barrier, trick, yawn]
+  tutorMoves: [covet, gravity, heal-bell, helping-hand, iron-tail, magic-coat, magic-room, recycle, role-play, shock-wave, signal-beam, snatch, snore, trick, wonder-room, zen-headbutt]
+  dataNote: “Telekinesis” is printed for Telekinetic.
+  sourcePage: "510"
+
+- id: meowstic-f
+  name: Meowstic (F)
+  species: Meowstic
+  types: [Psychic]
+  baseStats: {HP: 7, Attack: 5, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 10}
+  abilities: {basic: [keen-eye, infiltrator], advanced: [sorcery, own-tempo], high: [competitive]}
+  evolution: [{stage: 1, species: Espurr}, {stage: 2, species: Meowstic, minLevel: 25}]
+  height: 2’ 00” / 0.6m
+  size: Small
+  weight: 18.7 lbs. / 8.5kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [telekinetic, telepath, {capability: naturewalk, terrains: [Grassland]}]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 4d6, Perception: 5d6, Focus: 4d6+2}
+  levelUpMoves: {1: [scratch, leer], 5: [covet], 9: [confusion], 13: [light-screen], 17: [psybeam], 19: [fake-out], 25: [psyshock], 28: [charge-beam], 31: [shadow-ball], 35: [extrasensory], 40: [psychic], 43: [role-play], 45: [signal-beam], 48: [sucker-punch], 50: [future-sight], 55: [stored-power]}
+  tmMoves: [cut, psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, energy-ball, charge-beam, payback, giga-impact, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, confide]
+  tutorMoves: [covet, gravity, heal-bell, helping-hand, iron-tail, magic-coat, magic-room, recycle, role-play, shock-wave, signal-beam, snatch, snore, trick, wonder-room, zen-headbutt, magical-leaf, me-first, stored-power]
+  heartScaleMoves: [magical-leaf, me-first, stored-power]
+  dataNote: "The book has one entry for both genders, 50% M / 50% F, with the Abilities and Moves of each. “Telekinesis” is printed for Telekinetic."
+  sourcePage: "511"
+
+- id: meowstic-m
+  name: Meowstic (M)
+  species: Meowstic
+  types: [Psychic]
+  baseStats: {HP: 7, Attack: 5, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 10}
+  abilities: {basic: [keen-eye, infiltrator], advanced: [prankster, own-tempo], high: [magic-guard]}
+  evolution: [{stage: 1, species: Espurr}, {stage: 2, species: Meowstic, minLevel: 25}]
+  height: 2’ 00” / 0.6m
+  size: Small
+  weight: 18.7 lbs. / 8.5kg
+  weightClass: 1
+  genderRatio: 100
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [telekinetic, telepath, {capability: naturewalk, terrains: [Grassland]}]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 4d6, Perception: 5d6, Focus: 4d6+2}
+  levelUpMoves: {1: [scratch, leer], 5: [covet], 9: [confusion], 13: [light-screen], 17: [psybeam], 19: [fake-out], 25: [psyshock], 28: [charm], 31: [miracle-eye], 35: [reflect], 40: [psychic], 43: [role-play], 45: [imprison], 48: [sucker-punch], 50: [misty-terrain], 55: [quick-guard]}
+  tmMoves: [cut, psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, energy-ball, charge-beam, payback, giga-impact, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, confide]
+  tutorMoves: [covet, gravity, heal-bell, helping-hand, iron-tail, magic-coat, magic-room, recycle, role-play, shock-wave, signal-beam, snatch, snore, trick, wonder-room, zen-headbutt, mean-look, quick-guard]
+  heartScaleMoves: [helping-hand, mean-look, quick-guard]
+  dataNote: "The book has one entry for both genders, 50% M / 50% F, with the Abilities and Moves of each. “Telekinesis” is printed for Telekinetic. The Type of Reflect is printed “Fairy”."
+  sourcePage: "511"
+
+- id: sigilyph
+  name: Sigilyph
+  types: [Psychic, Flying]
+  baseStats: {HP: 7, Attack: 6, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 10}
+  abilities: {basic: [wonder-skin, magic-guard], advanced: [tinted-lens, perception], high: [probability-control]}
+  evolution: [{stage: 1, species: Sigilyph}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 30.9 lbs. / 14kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Desert]
+  capabilities: {overland: 1, swim: 1, sky: 7, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [telekinetic, invisibility, guster]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 2d6, Perception: 4d6+3, Focus: 5d6}
+  levelUpMoves: {1: [gust, miracle-eye], 4: [hypnosis], 8: [psywave], 11: [tailwind], 14: [whirlwind], 18: [psybeam], 21: [air-cutter], 24: [light-screen], 28: [reflect], 31: [synchronoise], 34: [mirror-move], 38: [gravity], 41: [air-slash], 44: [psychic], 48: [cosmic-power], 50: [sky-attack]}
+  tmMoves: [fly, psyshock, calm-mind, toxic, hidden-power, ice-beam, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, solar-beam, smack-down, return, psychic, shadow-ball, double-team, reflect, aerial-ace, facade, rest, attract, thief, round, steel-wing, energy-ball, charge-beam, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, flash-cannon, trick-room, dark-pulse, dazzling-gleam]
+  eggMoves: [ancient-power, future-sight, psycho-shift, roost, skill-swap, steel-wing, stored-power]
+  tutorMoves: [dark-pulse, gravity, heat-wave, icy-wind, magic-coat, magic-room, pluck, roost, signal-beam, skill-swap, sky-attack, sleep-talk, snore, tailwind, telekinesis, trick, zen-headbutt]
+  sourcePage: "611"
+
+- id: unown
+  name: Unown
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 7, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 5}
+  abilities: {basic: [levitate], advanced: [forewarn, perception, anticipation], high: [keen-eye]}
+  evolution: [{stage: 1, species: Unown}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 11 lbs. / 5kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Indeterminate]
+  hatchDays: 25
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {levitate: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [invisibility, telekinetic, underdog, gather-unown]
+  skills: {Athletics: 1d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 5d6, Focus: 3d6}
+  levelUpMoves: {1: [hidden-power]}
+  sourcePage: "630"
+
+- id: mew
+  name: Mew
+  types: [Psychic]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
+  abilities: {basic: [synchronize, serene-grace], advanced: [trace, magic-guard], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Mew}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 8.8 lbs. / 4kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Ditto]
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Forest, Mountain, Rainforest]
+  capabilities: {overland: 7, swim: 4, sky: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [aura-reader, glow, invisibility, telekinetic, telepath, shapeshifter]
+  skills: {Athletics: 3d6, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 5d6+2, Perception: 4d6, Focus: 6d6}
+  levelUpMoves: {1: [pound, reflect-type, transform], 10: [mega-punch], 20: [metronome], 30: [psychic], 40: [barrier], 50: [ancient-power], 60: [amnesia], 70: [me-first], 80: [baton-pass], 90: [nasty-plot], 100: [aura-sphere]}
+  signatureMoves: [transform, psychic, barrier, aura-sphere]
+  note: Mew can learn any TM/HM. Mew can be Tutored to learn any Move.
+  sourcePage: "683"
+
+- id: mewtwo
+  name: Mewtwo
+  types: [Psychic]
+  baseStats: {HP: 11, Attack: 11, Defense: 9, Special Attack: 15, Special Defense: 9, Speed: 13}
+  abilities: {basic: [pressure, unnerve], advanced: [frighten, perception], high: [memory-wipe]}
+  evolution: [{stage: 1, species: Mewtwo}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 269 lbs. / 122kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Cave]
+  capabilities: {overland: 8, swim: 6, sky: 8, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [aura-reader, glow, invisibility, telekinetic, telepath]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 4d6, Stealth: 3d6, Perception: 5d6+6, Focus: 6d6+6}
+  levelUpMoves: {1: [confusion, disable, barrier], 8: [swift], 15: [future-sight], 22: [psych-up], 29: [miracle-eye], 36: [mist], 43: [psycho-cut], 50: [amnesia], 57: [guard-swap, power-swap], 64: [psychic], 71: [me-first], 79: [recover], 86: [safeguard], 93: [aura-sphere], 100: [psystrike]}
+  signatureMoves: [psycho-cut, psychic, psystrike]
+  tmMoves: [strength, psyshock, calm-mind, toxic, hail, bulk-up, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, brick-break, double-team, reflect, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, torment, facade, rest, low-sweep, round, focus-blast, energy-ball, fling, charge-beam, incinerate, will-o-wisp, embargo, giga-impact, flash, stone-edge, thunder-wave, psych-up, bulldoze, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, power-up-punch, confide]
+  tutorMoves: [aqua-tail, body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, foul-play, gravity, ice-punch, icy-wind, iron-tail, low-kick, magic-coat, magic-room, mega-punch, metronome, mimic, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snore, swift, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  forms: [{name: Mega Evolution X, types: [Psychic, Fighting], ability: steadfast, statChanges: {Attack: 8, Defense: 1}}, {name: Mega Evolution Y, ability: insomnia, statChanges: {Attack: 4, Defense: -2, Special Attack: 4, Special Defense: 3, Speed: 1}}]
+  sourcePage: "684"
+
+- id: uxie
+  name: Uxie
+  types: [Psychic]
+  baseStats: {HP: 8, Attack: 8, Defense: 13, Special Attack: 8, Special Defense: 13, Speed: 10}
+  abilities: {basic: [levitate], advanced: [forewarn, telepathy, frisk], high: [anticipation]}
+  evolution: [{stage: 1, species: Uxie}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Herbivore]
+  habitat: [Cave]
+  capabilities: {overland: 5, swim: 4, sky: 7, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [aura-reader, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+2, Combat: 4d6, Stealth: 5d6+2, Perception: 4d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [rest, confusion], 6: [imprison], 16: [endure], 21: [swift], 31: [yawn], 36: [future-sight], 46: [amnesia], 51: [extrasensory], 61: [flail], 66: [natural-gift], 76: [memento]}
+  signatureMoves: [future-sight, extrasensory, memento]
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, double-team, reflect, sandstorm, facade, rest, round, energy-ball, fling, charge-beam, acrobatics, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [fire-punch, flail, foul-play, giga-drain, heal-bell, helping-hand, ice-punch, iron-tail, knock-off, magic-coat, magic-room, memento, mud-slap, natural-gift, role-play, recycle, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [flail, memento, natural-gift]
+  sourcePage: "701"
+
+- id: mesprit
+  name: Mesprit
+  types: [Psychic]
+  baseStats: {HP: 8, Attack: 11, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 8}
+  abilities: {basic: [levitate], advanced: [gentle-vibe, healer, confidence], high: [prime-fury]}
+  evolution: [{stage: 1, species: Mesprit}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Herbivore]
+  habitat: [Cave]
+  capabilities: {overland: 5, swim: 4, sky: 7, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [aura-reader, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+2, Combat: 4d6, Stealth: 4d6+2, Perception: 5d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [rest, confusion], 6: [imprison], 16: [protect], 21: [swift], 31: [lucky-chant], 36: [future-sight], 46: [charm], 51: [extrasensory], 61: [copycat], 66: [natural-gift], 76: [healing-wish]}
+  signatureMoves: [future-sight, extrasensory, healing-wish]
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, reflect, sandstorm, facade, rest, round, energy-ball, fling, charge-beam, acrobatics, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [copycat, fire-punch, heal-bell, healing-wish, helping-hand, ice-punch, iron-tail, knock-off, magic-coat, magic-room, mud-slap, natural-gift, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [copycat, healing-wish, natural-gift]
+  sourcePage: "702"
+
+- id: azelf
+  name: Azelf
+  types: [Psychic]
+  baseStats: {HP: 8, Attack: 13, Defense: 7, Special Attack: 13, Special Defense: 7, Speed: 12}
+  abilities: {basic: [levitate], advanced: [inner-focus, own-tempo, sorcery], high: [download]}
+  evolution: [{stage: 1, species: Azelf}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Herbivore]
+  habitat: [Cave]
+  capabilities: {overland: 5, swim: 4, sky: 7, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [aura-reader, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+2, Combat: 4d6, Stealth: 4d6+2, Perception: 4d6+2, Focus: 6d6+2}
+  levelUpMoves: {1: [rest, confusion], 6: [imprison], 16: [detect], 21: [swift], 31: [uproar], 36: [future-sight], 46: [nasty-plot], 51: [extrasensory], 61: [last-resort], 66: [natural-gift], 76: [explosion]}
+  signatureMoves: [future-sight, extrasensory, explosion]
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, reflect, flamethrower, sandstorm, fire-blast, torment, facade, rest, round, energy-ball, fling, charge-beam, incinerate, acrobatics, explosion, payback, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [fire-punch, heal-bell, helping-hand, ice-punch, iron-tail, knock-off, last-resort, magic-coat, magic-room, mud-slap, natural-gift, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, telekinesis, thunder-punch, trick, uproar, wonder-room, zen-headbutt]
+  heartScaleMoves: [last-resort, natural-gift]
+  sourcePage: "703"
+
+- id: lugia
+  name: Lugia
+  types: [Psychic, Flying]
+  baseStats: {HP: 11, Attack: 9, Defense: 13, Special Attack: 9, Special Defense: 15, Speed: 11}
+  abilities: {basic: [pressure], advanced: [multiscale, swift-swim, natural-cure], high: [full-guard]}
+  evolution: [{stage: 1, species: Lugia}]
+  height: 17’ 1” / 5.2m
+  size: Huge
+  weight: 476.2 lbs. / 216kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Arctic, Ocean]
+  capabilities: {overland: 5, swim: 8, sky: 8, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [aura-reader, fountain, gilled, glow, guster, {capability: naturewalk, terrains: [Ocean]}, telekinetic, telepath, {capability: mountable-x, value: 3}]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 4d6, Stealth: 3d6, Perception: 5d6+6, Focus: 6d6+6}
+  levelUpMoves: {1: [whirlwind, weather-ball], 9: [gust], 15: [dragon-rush], 23: [extrasensory], 29: [rain-dance], 37: [hydro-pump], 43: [aeroblast], 50: [punishment], 57: [ancient-power], 65: [safeguard], 71: [recover], 79: [future-sight], 85: [natural-gift], 93: [calm-mind], 99: [sky-attack]}
+  signatureMoves: [aeroblast, sky-attack]
+  tmMoves: [fly, surf, strength, waterfall, dive, psyshock, calm-mind, roar, toxic, hail, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, double-team, reflect, sandstorm, aerial-ace, facade, rest, round, echoed-voice, steel-wing, charge-beam, sky-drop, giga-impact, flash, thunder-wave, psych-up, bulldoze, dragon-tail, dream-eater, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [air-cutter, ancient-power, aqua-tail, body-slam, dive, double-edge, dragon-pulse, earth-power, giga-drain, hyper-voice, icy-wind, iron-head, iron-tail, mud-slap, ominous-wind, roost, signal-beam, skill-swap, sky-attack, sleep-talk, snore, swift, tailwind, telekinesis, trick, twister, wonder-room, zen-headbutt]
+  sourcePage: "710"
+
+- id: celebi
+  name: Celebi
+  types: [Psychic, Grass]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
+  abilities: {basic: [natural-cure], advanced: [magic-guard, probability-control, full-guard], high: [healer]}
+  evolution: [{stage: 1, species: Celebi}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 11 lbs. / 5kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 7, swim: 4, sky: 6, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [aura-reader, glow, {capability: naturewalk, terrains: [Grassland, Forest]}, sprouter, telekinetic, telepath]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6+2, Perception: 6d6+2, Focus: 4d6}
+  levelUpMoves: {1: [confusion, heal-bell, leech-seed, recover], 10: [safeguard], 19: [magical-leaf], 28: [ancient-power], 37: [baton-pass], 46: [natural-gift], 55: [heal-block], 64: [future-sight], 73: [healing-wish], 82: [leaf-storm], 91: [perish-song]}
+  signatureMoves: [magical-leaf, future-sight, leaf-storm]
+  tmMoves: [cut, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, reflect, sandstorm, aerial-ace, facade, rest, round, echoed-voice, energy-ball, fling, charge-beam, giga-impact, flash, thunder-wave, swords-dance, psych-up, dream-eater, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, nature-power, dazzling-gleam, confide]
+  tutorMoves: [ancient-power, defense-curl, double-edge, earth-power, false-swipe, giga-drain, heal-bell, helping-hand, last-resort, magic-coat, magic-room, metronome, mimic, mud-slap, role-play, seed-bomb, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, swift, synthesis, telekinesis, trick, uproar, wonder-room, worry-seed, zen-headbutt]
+  sourcePage: "716"
+
+- id: victini
+  name: Victini
+  types: [Psychic, Fire]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
+  abilities: {basic: [victory-star], advanced: [gluttony, defiant, competitive], high: [flash-fire]}
+  evolution: [{stage: 1, species: Victini}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 8.8 lbs. / 4kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 7, swim: 4, sky: 6, high-jump: 2, long-jump: 3, power: 3}
+  specialCapabilities: [aura-reader, glow, heater, telekinetic, telepath]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 3d6+1}
+  levelUpMoves: {1: [confusion, focus-energy, incinerate, quick-attack], 9: [endure], 17: [headbutt], 25: [flame-charge], 33: [reversal], 41: [flame-burst], 49: [zen-headbutt], 57: [inferno], 65: [double-edge], 73: [flare-blitz], 81: [final-gambit], 89: [stored-power], 97: [overheat]}
+  tmMoves: [psyshock, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, flamethrower, fire-blast, facade, flame-charge, rest, round, overheat, focus-blast, energy-ball, fling, charge-beam, incinerate, will-o-wisp, embargo, giga-impact, flash, thunder-wave, psych-up, grass-knot, swagger, sleep-talk, u-turn, substitute, trick-room, wild-charge, rock-smash, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [bounce, fire-punch, heat-wave, helping-hand, last-resort, magic-coat, role-play, searing-shot, signal-beam, skill-swap, sleep-talk, snore, telekinesis, thunder-punch, trick, uproar, v-create, work-up, zen-headbutt]
+  sourcePage: "718"
+
+- id: deoxys-normal-forme
+  name: Deoxys Normal Forme
+  species: Deoxys
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 15, Defense: 5, Special Attack: 15, Special Defense: 5, Speed: 15}
+  abilities: {basic: [pressure], advanced: [download, perception, symbiosis], high: [transporter]}
+  evolution: [{stage: 1, species: Deoxys}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 134 lbs. / 60.8kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 8, swim: 5, sky: 7, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [multiform, telekinetic, telepath, forme-change]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 4d6, Stealth: 3d6, Perception: 5d6+2, Focus: 5d6}
+  levelUpMoves: {1: [leer, wrap], 7: [night-shade], 13: [teleport], 19: [knock-off], 25: [pursuit], 31: [psychic], 37: [snatch], 43: [psycho-shift], 49: [zen-headbutt], 55: [cosmic-power], 61: [recover], 67: [psycho-boost], 73: [hyper-beam]}
+  signatureMoves: [recover, psycho-boost, hyper-beam]
+  tmMoves: [cut, strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, aerial-ace, torment, facade, rest, low-sweep, round, focus-blast, energy-ball, fling, charge-beam, giga-impact, flash, thunder-wave, psych-up, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash, dark-pulse, power-up-punch]
+  tutorMoves: [ally-switch, bind, body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, gravity, ice-punch, icy-wind, knock-off, low-kick, mega-kick, magic-coat, mega-punch, mimic, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snatch, snore, stealth-rock, swift, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  sourcePage: "724"
+
+- id: deoxys-attack-forme
+  name: Deoxys Attack Forme
+  species: Deoxys
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 18, Defense: 2, Special Attack: 18, Special Defense: 2, Speed: 15}
+  abilities: {basic: [weird-power], advanced: [download, perception, symbiosis], high: [transporter]}
+  evolution: [{stage: 1, species: Deoxys}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 134 lbs. / 60.8kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 8, swim: 5, sky: 7, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [multiform, telekinetic, telepath]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 6d6+2, Stealth: 3d6, Perception: 3d6, Focus: 5d6}
+  levelUpMoves: {1: [leer, wrap], 7: [night-shade], 13: [teleport], 19: [taunt], 25: [pursuit], 31: [psychic], 37: [superpower], 43: [psycho-shift], 49: [zen-headbutt], 55: [cosmic-power], 61: [zap-cannon], 67: [psycho-boost], 73: [hyper-beam]}
+  signatureMoves: [superpower, psycho-boost, hyper-beam]
+  tmMoves: [cut, strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, aerial-ace, torment, facade, rest, low-sweep, round, focus-blast, energy-ball, fling, charge-beam, giga-impact, flash, thunder-wave, psych-up, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash, dark-pulse, power-up-punch]
+  tutorMoves: [ally-switch, bind, body-slam, counter, double-edge, drain-punch, dynamic-punch, gravity, low-kick, magic-coat, mega-kick, mega-punch, mimic, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snatch, snore, superpower, stealth-rock, swift, telekinesis, trick, wonder-room, zen-headbutt]
+  sourcePage: "725"
+
+- id: deoxys-defense-forme
+  name: Deoxys Defense Forme
+  species: Deoxys
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 7, Defense: 16, Special Attack: 7, Special Defense: 16, Speed: 9}
+  abilities: {basic: [sturdy], advanced: [download, perception, symbiosis], high: [transporter]}
+  evolution: [{stage: 1, species: Deoxys}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 134 lbs. / 60.8kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 7, swim: 4, sky: 6, high-jump: 2, long-jump: 2, power: 9}
+  specialCapabilities: [multiform, telekinetic, telepath]
+  skills: {Athletics: 6d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 3d6, Perception: 5d6, Focus: 5d6}
+  levelUpMoves: {1: [leer, wrap], 7: [night-shade], 13: [teleport], 19: [knock-off], 25: [spikes], 31: [psychic], 37: [snatch], 43: [psycho-shift], 49: [zen-headbutt], 55: [amnesia, iron-defense], 61: [recover], 67: [psycho-boost], 73: [counter, mirror-coat]}
+  signatureMoves: [recover, psycho-boost, counter, mirror-coat]
+  tmMoves: [cut, strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, aerial-ace, torment, facade, rest, low-sweep, round, focus-blast, energy-ball, fling, charge-beam, giga-impact, flash, thunder-wave, psych-up, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash, dark-pulse, power-up-punch]
+  tutorMoves: [ally-switch, bind, body-slam, counter, double-edge, drain-punch, dynamic-punch, gravity, iron-defense, knock-off, low-kick, magic-coat, mega-kick, mega-punch, mimic, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snatch, snore, stealth-rock, swift, telekinesis, trick, wonder-room, zen-headbutt]
+  sourcePage: "726"
+
+- id: deoxys-speed-forme
+  name: Deoxys Speed Forme
+  species: Deoxys
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 10, Defense: 9, Special Attack: 10, Special Defense: 9, Speed: 18}
+  abilities: {basic: [speed-boost], advanced: [download, perception, symbiosis], high: [transporter]}
+  evolution: [{stage: 1, species: Deoxys}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 134 lbs. / 60.8kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 11, swim: 6, sky: 9, high-jump: 3, long-jump: 3, power: 6}
+  specialCapabilities: [multiform, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 6d6+2, Combat: 4d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [leer, wrap], 7: [night-shade], 13: [double-team], 19: [knock-off], 25: [pursuit], 31: [psychic], 37: [swift], 43: [psycho-shift], 49: [zen-headbutt], 55: [agility], 61: [recover], 67: [psycho-boost], 73: [extreme-speed]}
+  signatureMoves: [recover, psycho-boost, extreme-speed]
+  tmMoves: [cut, strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, reflect, rock-tomb, aerial-ace, torment, facade, rest, low-sweep, round, focus-blast, energy-ball, fling, charge-beam, giga-impact, flash, thunder-wave, psych-up, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, flash-cannon, trick-room, rock-smash, dark-pulse, power-up-punch]
+  tutorMoves: [ally-switch, bind, body-slam, counter, double-edge, drain-punch, dynamic-punch, fire-punch, gravity, ice-punch, knock-off, low-kick, magic-coat, mega-kick, mega-punch, mimic, mud-slap, recycle, role-play, seismic-toss, signal-beam, skill-swap, sleep-talk, snatch, snore, stealth-rock, swift, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+  sourcePage: "727"
+
+- id: cresselia
+  name: Cresselia
+  types: [Psychic]
+  baseStats: {HP: 12, Attack: 7, Defense: 12, Special Attack: 8, Special Defense: 13, Speed: 9}
+  abilities: {basic: [levitate], advanced: [serene-grace, perception, mind-mold], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Cresselia}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 188.7 lbs. / 85.6kg
+  weightClass: 4
+  genderRatio: 0
+  eggGroups: []
+  hatchDays: 75
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 4, sky: 7, high-jump: 1, long-jump: 2, power: 8}
+  specialCapabilities: [aura-reader, dream-reader, glow, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 4d6, Perception: 5d6+2, Focus: 5d6}
+  levelUpMoves: {1: [confusion, double-team], 11: [safeguard], 20: [mist], 29: [aurora-beam], 38: [future-sight], 47: [slash], 57: [moonlight], 66: [psycho-cut], 75: [psycho-shift], 84: [lunar-dance], 93: [psychic], 99: [moonblast]}
+  signatureMoves: [moonlight, psycho-cut, lunar-dance]
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, ice-beam, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, reflect, facade, rest, attract, round, energy-ball, charge-beam, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room]
+  tutorMoves: [fury-cutter, gravity, helping-hand, icy-wind, lunar-dance, magic-coat, magic-room, moonlight, mud-slap, psycho-cut, psycho-shift, recycle, role-play, signal-beam, snore, swift, telekinesis, trick, zen-headbutt]
+  heartScaleMoves: [lunar-dance, moonlight, psycho-cut, psycho-shift]
+  sourcePage: "729"
+
+- id: hoopa-confined
+  name: Hoopa Confined
+  species: Hoopa
+  types: [Psychic, Ghost]
+  baseStats: {HP: 8, Attack: 11, Defense: 6, Special Attack: 15, Special Defense: 13, Speed: 7}
+  abilities: {basic: [magician], advanced: [prankster, run-away, bully], high: [handyman]}
+  evolution: [{stage: 1, species: Hoopa}]
+  height: 1’ 8” / 0.051m
+  size: Small
+  weight: 19.8 lbs. / 9kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: []
+  note: The Habitat is printed “???”.
+  capabilities: {overland: 3, levitate: 5, teleporter: 10, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [darkvision, confined, forme-change]
+  skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 4d6+2, Perception: 6d6+2, Focus: 3d6}
+  levelUpMoves: {1: [ally-switch, destiny-bond, trick, confusion], 6: [astonish], 10: [magic-coat], 15: [light-screen], 19: [psybeam], 25: [skill-swap], 29: [guard-split, power-split], 35: [phantom-force], 46: [zen-headbutt], 50: [trick-room, wonder-room], 55: [shadow-ball], 68: [nasty-plot], 75: [psychic], 85: [hyperspace-hole]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, shadow-ball, brick-break, double-team, reflect, torment, facade, rest, thief, round, focus-blast, energy-ball, fling, charge-beam, quash, embargo, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, power-up-punch, confide]
+  tutorMoves: [hyperspace-hole, block, covet, drain-punch, dual-chop, fire-punch, focus-punch, foul-play, gravity, gunk-shot, ice-punch, knock-off, last-resort, magic-coat, magic-room, recycle, role-play, shock-wave, signal-beam, snatch, snore, thunder-punch, trick, uproar, wonder-room, zen-headbutt]
+  heartScaleMoves: [hyperspace-hole, zen-headbutt]
+  sourcePage: "746"
+
+- id: hoopa-unbound
+  name: Hoopa Unbound
+  species: Hoopa
+  types: [Psychic, Dark]
+  baseStats: {HP: 8, Attack: 16, Defense: 6, Special Attack: 17, Special Defense: 13, Speed: 8}
+  abilities: {basic: [magician], advanced: [enduring-rage, cruelty, bully], high: [weird-power]}
+  evolution: [{stage: 1, species: Hoopa}]
+  height: 21’ 05” / 5m
+  size: Gigantic
+  weight: 1080.3 lbs. / 490kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: []
+  note: "Confined: If Hoopa’s Confined Form is exposed to the Prison Bottle and the bottle is uncorked, the dark spirit within the bottle will change Hoopa to its Unbound Forme for three full days. After that, the Prison Bottle cannot be activated again for three days. If the Prison Bottle is destroyed, Hoopa becomes permanently Unbound until a new Prison Bottle is created and used to seal the dark power controlling Hoopa. While Unbound, Hoopa is always Enraged and cannot be cured of this condition. Additionally some of its Ghost-Typed Moves are changed to different Dark Type Moves.\nHyperspace Hole becomes Hyperspace Fury.\nShadow Ball becomes Dark Pulse\nPhantom Force becomes Knock Off\nThe Habitat is printed “???”."
+  capabilities: {overland: 10, swim: 5, teleporter: 8, high-jump: 4, long-jump: 4, power: 9}
+  specialCapabilities: [darkvision]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 1d6, Perception: 2d6, Focus: 2d6}
+  sourcePage: "747"

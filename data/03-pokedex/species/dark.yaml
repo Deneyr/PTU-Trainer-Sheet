@@ -1,0 +1,644 @@
+# Species of the families whose first Stage has the first Type Dark, in the order of the book.
+
+- id: murkrow
+  name: Murkrow
+  types: [Dark, Flying]
+  baseStats: {HP: 6, Attack: 9, Defense: 4, Special Attack: 9, Special Defense: 4, Speed: 9}
+  abilities: {basic: [insomnia, super-luck], advanced: [omen, weird-power], high: [prankster]}
+  evolution: [{stage: 1, species: Murkrow}, {stage: 2, species: Honchkrow, minLevel: 20, condition: Dusk Stone, item: dusk-stone}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 4.6 lbs. / 2.1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Flying]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Forest, Marsh, Urban]
+  capabilities: {overland: 3, swim: 1, sky: 6, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [darkvision, stealth, underdog, fortune]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6, Combat: 2d6+1, Stealth: 4d6+1, Perception: 3d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [astonish, peck], 5: [pursuit], 11: [haze], 15: [wing-attack], 21: [night-shade], 25: [assurance], 31: [taunt], 35: [feint-attack], 41: [mean-look], 45: [foul-play], 51: [tailwind], 55: [sucker-punch], 61: [torment], 65: [quash]}
+  tmMoves: [fly, calm-mind, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, roost, frustration, return, psychic, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, quash, embargo, payback, retaliate, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  eggMoves: [confuse-ray, drill-peck, feint-attack, feather-dance, flatter, mirror-move, perish-song, psycho-shift, screech, sky-attack, whirlwind, wing-attack]
+  tutorMoves: [air-cutter, dark-pulse, double-edge, foul-play, heat-wave, icy-wind, mud-slap, ominous-wind, pluck, roost, sky-attack, sleep-talk, snatch, snore, spite, steel-wing, sucker-punch, swift, tailwind, telekinesis, twister, uproar]
+  sourcePage: "528"
+
+- id: honchkrow
+  name: Honchkrow
+  types: [Dark, Flying]
+  baseStats: {HP: 10, Attack: 13, Defense: 5, Special Attack: 11, Special Defense: 5, Speed: 7}
+  abilities: {basic: [insomnia, super-luck], advanced: [confidence, rally], high: [moxie]}
+  evolution: [{stage: 1, species: Murkrow}, {stage: 2, species: Honchkrow, minLevel: 20, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 60.2 lbs. / 27.3kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Omnivore]
+  habitat: [Forest, Marsh]
+  capabilities: {overland: 4, swim: 2, sky: 8, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [darkvision, guster, pack-mon]
+  skills: {Athletics: 3d6+2, Acrobatics: 3d6+1, Combat: 4d6, Stealth: 3d6, Perception: 4d6+1, Focus: 3d6+2}
+  levelUpMoves: {5: [pursuit], 11: [haze], 15: [wing-attack], 21: [night-shade], 25: [assurance, swagger], 31: [taunt], 35: [feint-attack, nasty-plot], 41: [mean-look], 45: [foul-play], 51: [tailwind], 55: [sucker-punch, night-slash], 61: [torment], 65: [quash], 75: [dark-pulse]}
+  tmMoves: [fly, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, return, psychic, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, incinerate, quash, embargo, payback, retaliate, giga-impact, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  tutorMoves: [air-cutter, astonish, dark-pulse, defog, double-edge, foul-play, haze, heat-wave, icy-wind, mud-slap, night-slash, ominous-wind, pursuit, roost, sky-attack, sleep-talk, snatch, snore, spite, steel-wing, sucker-punch, superpower, swift, tailwind, telekinesis, twister, uproar, wing-attack]
+  heartScaleMoves: [astonish, haze, night-slash, pursuit, sucker-punch, wing-attack]
+  sourcePage: "529"
+
+- id: vullaby
+  name: Vullaby
+  types: [Dark, Flying]
+  baseStats: {HP: 7, Attack: 6, Defense: 8, Special Attack: 5, Special Defense: 7, Speed: 6}
+  abilities: {basic: [lunchbox, overcoat], advanced: [weak-armor, big-pecks], high: [frighten]}
+  evolution: [{stage: 1, species: Vullaby}, {stage: 2, species: Mandibuzz, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 19.8 lbs. / 9kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Flying]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 3, swim: 1, sky: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, guster, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 1d6+1, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [gust, leer], 5: [fury-attack], 10: [pluck], 14: [nasty-plot], 19: [flatter], 23: [feint-attack], 28: [punishment], 32: [defog], 34: [tailwind], 41: [air-slash], 46: [dark-pulse], 50: [embargo], 55: [whirlwind], 59: [brave-bird], 64: [mirror-move]}
+  tmMoves: [cut, fly, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, roost, frustration, return, shadow-ball, double-team, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, incinerate, embargo, payback, retaliate, psych-up, swagger, sleep-talk, u-turn, substitute, rock-smash, snarl, dark-pulse]
+  eggMoves: [fake-tears, foul-play, knock-off, mean-look, roost, scary-face, steel-wing]
+  tutorMoves: [block, dark-pulse, foul-play, heat-wave, iron-defense, knock-off, pluck, roost, sleep-talk, snatch, snore, tailwind]
+  sourcePage: "530"
+
+- id: mandibuzz
+  name: Mandibuzz
+  types: [Dark, Flying]
+  baseStats: {HP: 11, Attack: 7, Defense: 11, Special Attack: 6, Special Defense: 10, Speed: 8}
+  abilities: {basic: [cruelty, overcoat], advanced: [weak-armor, big-pecks], high: [bully]}
+  evolution: [{stage: 1, species: Vullaby}, {stage: 2, species: Mandibuzz, minLevel: 35}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 87.1 lbs. / 39.5kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 4, swim: 2, sky: 7, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [darkvision, guster]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6+1, Combat: 3d6+2, Stealth: 3d6, Perception: 5d6, Focus: 3d6}
+  levelUpMoves: {5: [fury-attack], 10: [pluck], 14: [nasty-plot], 19: [flatter], 23: [feint-attack], 28: [punishment], 32: [defog], 37: [tailwind], 41: [air-slash], 46: [dark-pulse], 50: [embargo], 51: [bone-rush], 57: [whirlwind], 63: [brave-bird], 70: [mirror-move]}
+  tmMoves: [cut, fly, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, return, shadow-ball, double-team, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, incinerate, embargo, payback, retaliate, giga-impact, psych-up, swagger, sleep-talk, u-turn, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [block, bone-rush, brave-bird, dark-pulse, foul-play, heat-wave, iron-defense, knock-off, mirror-move, pluck, roost, sky-attack, sleep-talk, snatch, snore, tailwind, whirlwind]
+  heartScaleMoves: [bone-rush, brave-bird, mirror-move, whirlwind]
+  sourcePage: "531"
+
+- id: purrloin
+  name: Purrloin
+  types: [Dark]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 5, Special Defense: 4, Speed: 7}
+  abilities: {basic: [limber, unburden], advanced: [cruelty, prankster], high: [vicious]}
+  evolution: [{stage: 1, species: Purrloin}, {stage: 2, species: Liepard, minLevel: 20}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 22.3 lbs. / 10.1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Forest, Grassland, Rainforest, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, stealth, {capability: naturewalk, terrains: [Grassland, Urban]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [scratch], 3: [growl], 6: [assist], 10: [sand-attack], 12: [fury-swipes], 15: [pursuit], 19: [torment], 21: [fake-out], 24: [hone-claws], 28: [assurance], 30: [slash], 33: [captivate], 37: [night-slash], 39: [snatch], 42: [nasty-plot], 46: [sucker-punch], 49: [play-rough]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, embargo, shadow-claw, payback, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  eggMoves: [charm, copycat, covet, encore, feint-attack, fake-tears, pay-day, foul-play, yawn]
+  tutorMoves: [covet, dark-pulse, foul-play, gunk-shot, hyper-voice, iron-tail, knock-off, role-play, seed-bomb, sleep-talk, snatch, snore, spite, trick]
+  sourcePage: "532"
+
+- id: liepard
+  name: Liepard
+  types: [Dark]
+  baseStats: {HP: 6, Attack: 9, Defense: 5, Special Attack: 9, Special Defense: 5, Speed: 11}
+  abilities: {basic: [limber, unburden], advanced: [cruelty, prankster], high: [vicious]}
+  evolution: [{stage: 1, species: Purrloin}, {stage: 2, species: Liepard, minLevel: 20}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 82.7 lbs. / 37.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Forest, Grassland, Rainforest]
+  capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [darkvision, stealth, {capability: naturewalk, terrains: [Grassland, Urban]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 4d6+2, Combat: 3d6+2, Stealth: 4d6+2, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {3: [growl], 6: [assist], 10: [sand-attack], 12: [fury-swipes], 15: [pursuit], 19: [torment], 22: [fake-out], 26: [hone-claws], 31: [assurance], 34: [slash], 38: [taunt], 43: [night-slash], 47: [snatch], 50: [nasty-plot], 55: [sucker-punch], 58: [play-rough]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, embargo, shadow-claw, payback, giga-impact, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [covet, dark-pulse, foul-play, gunk-shot, hyper-voice, iron-tail, knock-off, role-play, seed-bomb, sleep-talk, snatch, snore, spite, trick]
+  sourcePage: "533"
+
+- id: houndour
+  name: Houndour
+  types: [Dark, Fire]
+  baseStats: {HP: 5, Attack: 6, Defense: 3, Special Attack: 8, Special Defense: 5, Speed: 7}
+  abilities: {basic: [flash-fire, early-bird], advanced: [intimidate, unnerve], high: [teamwork]}
+  evolution: [{stage: 1, species: Houndour}, {stage: 2, species: Houndoom, minLevel: 25}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 23.8 lbs. / 10.8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [darkvision, tracker, {capability: naturewalk, terrains: [Mountain]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 2d6+2, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [ember, leer], 4: [howl], 8: [smog], 13: [roar], 16: [bite], 20: [odor-sleuth], 25: [beat-up], 28: [fire-fang], 32: [feint-attack], 37: [embargo], 40: [foul-play], 44: [flamethrower], 49: [crunch], 52: [nasty-plot], 54: [inferno]}
+  tmMoves: [roar, toxic, hidden-power, sunny-day, taunt, protect, frustration, solar-beam, return, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, torment, facade, flame-charge, rest, attract, thief, round, overheat, incinerate, will-o-wisp, embargo, payback, retaliate, dream-eater, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  eggMoves: [beat-up, counter, destiny-bond, feint, fire-fang, fire-spin, nasty-plot, punishment, pursuit, rage, reversal, spite, thunder-fang, will-o-wisp]
+  tutorMoves: [body-slam, dark-pulse, double-edge, foul-play, heat-wave, iron-tail, magic-coat, mud-slap, role-play, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, swift, uproar]
+  sourcePage: "534"
+
+- id: houndoom
+  name: Houndoom
+  types: [Dark, Fire]
+  baseStats: {HP: 8, Attack: 9, Defense: 5, Special Attack: 11, Special Defense: 8, Speed: 10}
+  abilities: {basic: [flash-fire, early-bird], advanced: [brimstone, unnerve], high: [pack-hunt]}
+  evolution: [{stage: 1, species: Houndour}, {stage: 2, species: Houndoom, minLevel: 25}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 77.2 lbs. / 35kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [darkvision, tracker, {capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6+1, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {4: [howl], 8: [smog], 13: [roar], 16: [bite], 20: [odor-sleuth], 26: [beat-up], 30: [fire-fang], 35: [feint-attack], 41: [embargo], 45: [foul-play], 50: [flamethrower], 56: [crunch], 60: [nasty-plot], 65: [inferno]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, frustration, solar-beam, return, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, torment, facade, flame-charge, rest, attract, thief, round, overheat, incinerate, will-o-wisp, embargo, payback, retaliate, giga-impact, dream-eater, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [body-slam, counter, dark-pulse, double-edge, foul-play, heat-wave, hyper-voice, inferno, iron-tail, magic-coat, mud-slap, nasty-plot, role-play, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, swift, thunder-fang, uproar]
+  heartScaleMoves: [inferno, nasty-plot, thunder-fang]
+  forms: [{name: Mega Evolution, ability: solar-power, statChanges: {Defense: 4, Special Attack: 3, Special Defense: 1, Speed: 2}}]
+  sourcePage: "535"
+
+- id: poochyena
+  name: Poochyena
+  types: [Dark]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 3, Special Defense: 3, Speed: 4}
+  abilities: {basic: [run-away, teamwork], advanced: [rattled, quick-feet], high: [pack-hunt]}
+  evolution: [{stage: 1, species: Poochyena}, {stage: 2, species: Mightyena, minLevel: 15}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 30 lbs. / 13.6kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 7
+  diet: [Carnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [darkvision, tracker, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+1, Combat: 2d6+1, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 4: [howl], 7: [sand-attack], 10: [bite], 13: [odor-sleuth], 16: [roar], 19: [swagger], 22: [assurance], 25: [scary-face], 28: [embargo], 31: [taunt], 34: [take-down], 37: [crunch], 40: [sucker-punch]}
+  tmMoves: [roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, torment, facade, rest, attract, thief, round, incinerate, embargo, payback, retaliate, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  eggMoves: [astonish, covet, fire-fang, ice-fang, leer, me-first, play-rough, poison-fang, sleep-talk, snatch, sucker-punch, thunder-fang, yawn]
+  tutorMoves: [body-slam, counter, covet, dark-pulse, double-edge, foul-play, hyper-voice, iron-tail, mud-slap, psych-up, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, uproar]
+  sourcePage: "536"
+
+- id: mightyena
+  name: Mightyena
+  types: [Dark]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 6, Special Defense: 6, Speed: 7}
+  abilities: {basic: [intimidate, teamwork], advanced: [moxie, quick-feet], high: [pack-hunt]}
+  evolution: [{stage: 1, species: Poochyena}, {stage: 2, species: Mightyena, minLevel: 15}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 81.6 lbs. / 37kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 2, power: 6}
+  specialCapabilities: [darkvision, pack-mon, tracker, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6+3, Stealth: 2d6+1, Perception: 2d6+1, Focus: 3d6}
+  levelUpMoves: {4: [howl], 7: [sand-attack], 10: [bite], 13: [odor-sleuth], 16: [roar], 18: [snarl], 20: [swagger], 24: [assurance], 28: [scary-face], 32: [embargo], 36: [taunt], 40: [take-down], 44: [crunch], 48: [sucker-punch]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, torment, facade, rest, attract, thief, round, incinerate, embargo, payback, retaliate, giga-impact, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [body-slam, counter, covet, crunch, dark-pulse, double-edge, foul-play, hyper-voice, iron-tail, mud-slap, psych-up, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, thief, uproar]
+  heartScaleMoves: [crunch, thief]
+  sourcePage: "537"
+
+- id: scraggy
+  name: Scraggy
+  types: [Dark, Fighting]
+  baseStats: {HP: 5, Attack: 8, Defense: 7, Special Attack: 4, Special Defense: 7, Speed: 5}
+  abilities: {basic: [shed-skin, moxie], advanced: [intimidate, reckless], high: [bully]}
+  evolution: [{stage: 1, species: Scraggy}, {stage: 2, species: Scrafty, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 26 lbs. / 11.8kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field, Dragon]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [darkvision, stealth, pack-mon, {capability: naturewalk, terrains: [Desert, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6+2, Perception: 2d6+2, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, low-kick], 5: [sand-attack], 9: [feint-attack], 12: [headbutt], 16: [swagger], 20: [brick-break], 23: [payback], 27: [chip-away], 31: [high-jump-kick], 34: [scary-face], 38: [crunch], 42: [facade], 45: [rock-climb], 49: [focus-punch], 53: [head-smash]}
+  tmMoves: [strength, dragon-claw, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, return, dig, brick-break, double-team, sludge-bomb, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, payback, retaliate, giga-impact, stone-edge, rock-slide, dragon-tail, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  eggMoves: [amnesia, counter, detect, dragon-dance, drain-punch, feint-attack, fake-out, fire-punch, ice-punch, quick-guard, thunder-punch, zen-headbutt]
+  tutorMoves: [dark-pulse, dragon-pulse, drain-punch, dual-chop, fire-punch, foul-play, ice-punch, iron-defense, iron-head, iron-tail, knock-off, low-kick, sleep-talk, snatch, snore, spite, super-fang, thunder-punch, work-up, zen-headbutt]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "538"
+
+- id: scrafty
+  name: Scrafty
+  types: [Dark, Fighting]
+  baseStats: {HP: 7, Attack: 9, Defense: 12, Special Attack: 5, Special Defense: 12, Speed: 6}
+  abilities: {basic: [shed-skin, moxie], advanced: [intimidate, reckless], high: [bully]}
+  evolution: [{stage: 1, species: Scraggy}, {stage: 2, species: Scrafty, minLevel: 35}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 66.1 lbs. / 30kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field, Dragon]
+  diet: [Herbivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [darkvision, stealth, {capability: naturewalk, terrains: [Desert, Mountain]}, pack-mon]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 4d6+2, Perception: 3d6+2, Focus: 3d6+1}
+  levelUpMoves: {5: [sand-attack], 9: [feint-attack], 12: [headbutt], 16: [swagger], 20: [brick-break], 23: [payback], 27: [chip-away], 31: [high-jump-kick], 34: [scary-face], 38: [crunch], 45: [facade], 51: [rock-climb], 58: [focus-punch], 65: [head-smash]}
+  tmMoves: [strength, dragon-claw, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, smack-down, return, dig, brick-break, double-team, sludge-bomb, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, payback, retaliate, giga-impact, stone-edge, rock-slide, dragon-tail, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  tutorMoves: [dark-pulse, dragon-pulse, drain-punch, dual-chop, fire-punch, foul-play, ice-punch, iron-defense, iron-head, iron-tail, knock-off, low-kick, outrage, sleep-talk, snatch, snore, spite, super-fang, thunder-punch, work-up, zen-headbutt]
+  dataNote: “Hi Jump Kick” is printed for High Jump Kick.
+  sourcePage: "539"
+
+- id: sneasel
+  name: Sneasel
+  types: [Dark, Ice]
+  baseStats: {HP: 6, Attack: 10, Defense: 6, Special Attack: 4, Special Defense: 8, Speed: 12}
+  abilities: {basic: [inner-focus, keen-eye], advanced: [teamwork, pickpocket], high: [vicious]}
+  evolution: [{stage: 1, species: Sneasel}, {stage: 2, species: Weavile, minLevel: 30, condition: Holding Razor Claw at Night, item: razor-claw}]
+  height: 2’ 11” / 0.9m
+  size: Medium
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Cave, Tundra]}, stealth]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6+2, Combat: 3d6+2, Stealth: 4d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, scratch, taunt], 8: [quick-attack], 10: [feint-attack], 14: [icy-wind], 16: [fury-swipes], 20: [agility], 22: [metal-claw], 25: [hone-claws], 28: [beat-up], 32: [screech], 35: [slash], 40: [snatch], 44: [punishment], 47: [ice-shard]}
+  tmMoves: [cut, surf, strength, hone-claws, calm-mind, toxic, hail, hidden-power, sunny-day, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, dig, shadow-ball, brick-break, double-team, reflect, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, false-swipe, fling, embargo, shadow-claw, payback, retaliate, swords-dance, psych-up, x-scissor, poison-jab, dream-eater, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  eggMoves: [assist, avalanche, bite, counter, crush-claw, double-hit, fake-out, feint, foresight, ice-punch, ice-shard, icicle-crash, punishment, pursuit, reflect, spite]
+  tutorMoves: [dark-pulse, defense-curl, double-edge, dynamic-punch, focus-punch, foul-play, fury-cutter, ice-punch, icy-wind, iron-tail, knock-off, low-kick, mud-slap, sleep-talk, snatch, snore, spite, swift]
+  dataNote: The Type of Punishment is printed “Steel”.
+  sourcePage: "540"
+
+- id: weavile
+  name: Weavile
+  types: [Dark, Ice]
+  baseStats: {HP: 7, Attack: 12, Defense: 7, Special Attack: 5, Special Defense: 9, Speed: 13}
+  abilities: {basic: [pressure, keen-eye], advanced: [teamwork, pickpocket], high: [vicious]}
+  evolution: [{stage: 1, species: Sneasel}, {stage: 2, species: Weavile, minLevel: 30, condition: Holding Razor Claw at Night, item: razor-claw}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 75 lbs. / 34kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 3, power: 3}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Cave, Tundra]}, stealth]
+  skills: {Athletics: 3d6+2, Acrobatics: 5d6+1, Combat: 4d6+2, Stealth: 5d6+1, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {8: [quick-attack], 10: [feint-attack], 14: [icy-wind], 16: [fury-swipes], 20: [nasty-plot], 22: [metal-claw], 25: [hone-claws], 30: [fling], 32: [screech], 35: [night-slash], 40: [snatch], 44: [punishment], 47: [dark-pulse]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, taunt, ice-beam, hyper-beam, protect, rain-dance, frustration, solar-beam, return, shadow-ball, brick-break, double-team, sludge-bomb, sandstorm, fire-blast, rock-tomb, torment, facade, rest, attract, round, focus-blast, false-swipe, fling, charge-beam, incinerate, embargo, payback, giga-impact, stone-edge, swords-dance, psych-up, rock-slide, x-scissor, grass-knot, swagger, sleep-talk, substitute, flash-cannon, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [assurance, avalanche, dark-pulse, defense-curl, double-edge, dynamic-punch, embargo, focus-punch, foul-play, fury-cutter, ice-punch, icy-wind, iron-tail, knock-off, low-kick, mud-slap, revenge, sleep-talk, snatch, snore, spite, swift, taunt]
+  heartScaleMoves: [assurance, embargo, revenge, taunt]
+  dataNote: The Type of Punishment is printed “Steel”.
+  sourcePage: "541"
+
+- id: pawniard
+  name: Pawniard
+  types: [Dark, Steel]
+  baseStats: {HP: 5, Attack: 9, Defense: 7, Special Attack: 4, Special Defense: 4, Speed: 6}
+  abilities: {basic: [defiant, inner-focus], advanced: [pressure, teamwork], high: [parry]}
+  evolution: [{stage: 1, species: Pawniard}, {stage: 2, species: Bisharp, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 22.5 lbs. / 10.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 10
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [darkvision, tracker, stealth, pack-mon, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [scratch], 6: [leer], 9: [fury-cutter], 14: [torment], 17: [feint-attack], 22: [scary-face], 25: [metal-claw], 30: [slash], 33: [assurance], 38: [metal-sound], 41: [embargo], 46: [iron-defense], 49: [night-slash], 54: [iron-head], 57: [swords-dance], 62: [guillotine]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, taunt, protect, rain-dance, frustration, return, dig, brick-break, double-team, sandstorm, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, false-swipe, fling, embargo, shadow-claw, payback, retaliate, rock-polish, thunder-wave, swords-dance, x-scissor, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  eggMoves: [headbutt, mean-look, psycho-cut, pursuit, quick-guard, revenge, stealth-rock, sucker-punch]
+  tutorMoves: [dark-pulse, dual-chop, foul-play, iron-defense, iron-head, knock-off, low-kick, magnet-rise, role-play, sleep-talk, snatch, snore, spite, stealth-rock]
+  sourcePage: "542"
+
+- id: bisharp
+  name: Bisharp
+  types: [Dark, Steel]
+  baseStats: {HP: 7, Attack: 13, Defense: 10, Special Attack: 6, Special Defense: 7, Speed: 7}
+  abilities: {basic: [defiant, inner-focus], advanced: [pressure, rally], high: [parry]}
+  evolution: [{stage: 1, species: Pawniard}, {stage: 2, species: Bisharp, minLevel: 35}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 154.3 lbs. / 70kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 2, power: 7}
+  specialCapabilities: [darkvision, tracker, stealth, pack-mon]
+  skills: {Athletics: 4d6+1, Acrobatics: 4d6+1, Combat: 5d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {6: [leer], 9: [fury-cutter], 14: [torment], 17: [feint-attack], 22: [scary-face], 25: [metal-claw], 30: [slash], 33: [assurance], 38: [metal-sound], 41: [embargo], 46: [iron-defense], 49: [night-slash], 57: [iron-head], 63: [swords-dance], 71: [guillotine]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, taunt, hyper-beam, protect, rain-dance, frustration, return, dig, brick-break, double-team, sandstorm, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, false-swipe, fling, embargo, shadow-claw, payback, retaliate, giga-impact, rock-polish, stone-edge, thunder-wave, swords-dance, x-scissor, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  tutorMoves: [dark-pulse, dual-chop, foul-play, iron-defense, guillotine, iron-head, knock-off, low-kick, magnet-rise, metal-burst, role-play, sleep-talk, snatch, snore, spite, stealth-rock]
+  heartScaleMoves: [guillotine, iron-head]
+  sourcePage: "543"
+
+- id: zorua
+  name: Zorua
+  types: [Dark]
+  baseStats: {HP: 4, Attack: 7, Defense: 4, Special Attack: 8, Special Defense: 4, Speed: 7}
+  abilities: {basic: [illusion], advanced: [weird-power, cute-tears, pickpocket], high: [courage]}
+  evolution: [{stage: 1, species: Zorua}, {stage: 2, species: Zoroark, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 27.6 lbs. / 12.5kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, stealth, tracker, pack-mon, illusionist, illusory-disguise, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 4d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, scratch], 5: [pursuit], 9: [fake-tears], 13: [fury-swipes], 17: [feint-attack], 21: [scary-face], 25: [taunt], 29: [foul-play], 33: [torment], 37: [agility], 41: [embargo], 45: [punishment], 49: [nasty-plot], 53: [imprison], 57: [night-daze]}
+  tmMoves: [cut, hone-claws, calm-mind, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, fling, incinerate, embargo, payback, retaliate, swords-dance, psych-up, grass-knot, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  eggMoves: [captivate, copycat, counter, dark-pulse, detect, extrasensory, memento, snatch, sucker-punch]
+  tutorMoves: [bounce, covet, dark-pulse, foul-play, hyper-voice, knock-off, sleep-talk, snatch, snore, spite, trick, uproar]
+  sourcePage: "544"
+
+- id: zoroark
+  name: Zoroark
+  types: [Dark]
+  baseStats: {HP: 6, Attack: 11, Defense: 6, Special Attack: 12, Special Defense: 6, Speed: 11}
+  abilities: {basic: [illusion], advanced: [weird-power, pride, pickpocket], high: [vicious]}
+  evolution: [{stage: 1, species: Zorua}, {stage: 2, species: Zoroark, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 178.8 lbs. / 81.1kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Forest]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [darkvision, stealth, tracker, pack-mon, illusionist, illusory-disguise, {capability: naturewalk, terrains: [Forest, Grassland]}]
+  skills: {Athletics: 3d6+1, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 5d6+4, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {5: [pursuit], 9: [hone-claws], 13: [fury-swipes], 17: [feint-attack], 21: [scary-face], 25: [taunt], 29: [foul-play], 30: [night-slash], 34: [torment], 39: [agility], 44: [embargo], 49: [punishment], 54: [nasty-plot], 59: [imprison], 64: [night-daze]}
+  tmMoves: [cut, hone-claws, calm-mind, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, dig, shadow-ball, double-team, flamethrower, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, embargo, shadow-claw, payback, retaliate, giga-impact, swords-dance, psych-up, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash, snarl, dark-pulse]
+  tutorMoves: [bounce, covet, dark-pulse, foul-play, hyper-voice, imprison, knock-off, low-kick, night-daze, sleep-talk, snatch, snore, spite, trick, uproar, u-turn]
+  heartScaleMoves: [imprison, night-daze, u-turn]
+  sourcePage: "545"
+
+- id: inkay
+  name: Inkay
+  types: [Dark, Psychic]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 5}
+  abilities: {basic: [infiltrator, suction-cups], advanced: [hypnotic, memory-wipe], high: [contrary]}
+  evolution: [{stage: 1, species: Inkay}, {stage: 2, species: Malamar, minLevel: 30}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 7.7 lbs. / 3.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Water 2]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, levitate: 4, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [gilled, glow, mindlock, telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6+1, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [tackle, peck, constrict], 4: [reflect], 7: [foul-play], 12: [swagger], 13: [psywave], 15: [topsy-turvy], 18: [hypnosis], 21: [psybeam], 23: [switcheroo], 27: [payback], 31: [light-screen], 35: [pluck], 39: [psycho-cut], 43: [slash], 46: [night-slash], 48: [superpower]}
+  tmMoves: [cut, calm-mind, toxic, hidden-power, sunny-day, taunt, light-screen, protect, rain-dance, frustration, thunderbolt, return, psychic, double-team, reflect, flamethrower, aerial-ace, torment, facade, rest, attract, thief, round, fling, embargo, payback, retaliate, flash, psych-up, rock-slide, swagger, sleep-talk, substitute, trick-room, dark-pulse, confide]
+  eggMoves: [camouflage, destiny-bond, flatter, power-split, simple-beam]
+  tutorMoves: [bind, foul-play, knock-off, role-play, snatch, snore, spite, superpower]
+  sourcePage: "546"
+
+- id: malamar
+  name: Malamar
+  types: [Dark, Psychic]
+  baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 7, Special Defense: 8, Speed: 7}
+  abilities: {basic: [infiltrator, suction-cups], advanced: [hypnotic, memory-wipe], high: [contrary]}
+  evolution: [{stage: 1, species: Inkay}, {stage: 2, species: Malamar, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 103.6 lbs. / 47kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Water 2]
+  diet: [Carnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 1, swim: 5, levitate: 6, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [gilled, glow, mindlock, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 3d6+1, Perception: 4d6, Focus: 6d6+2}
+  levelUpMoves: {1: [tackle, peck, constrict], 4: [reflect], 7: [foul-play], 12: [swagger], 13: [psywave], 15: [topsy-turvy], 18: [hypnosis], 21: [psybeam], 23: [switcheroo], 27: [payback], 31: [light-screen], 35: [pluck], 40: [psycho-cut], 43: [slash], 46: [night-slash], 48: [superpower]}
+  tmMoves: [cut, psyshock, calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, return, psychic, double-team, reflect, flamethrower, aerial-ace, torment, facade, rest, attract, thief, round, fling, embargo, payback, retaliate, giga-impact, flash, psych-up, rock-slide, swagger, sleep-talk, substitute, trick-room, dark-pulse, confide]
+  tutorMoves: [bind, block, foul-play, knock-off, reversal, role-play, signal-beam, snatch, snore, spite, superpower]
+  heartScaleMoves: [reversal, superpower]
+  sourcePage: "547"
+
+- id: absol
+  name: Absol
+  types: [Dark]
+  baseStats: {HP: 7, Attack: 13, Defense: 6, Special Attack: 8, Special Defense: 6, Speed: 8}
+  abilities: {basic: [pressure, super-luck], advanced: [justified, forewarn], high: [omen]}
+  evolution: [{stage: 1, species: Absol}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 103.6 lbs. / 47kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 13
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [darkvision, stealth, tracker, {capability: naturewalk, terrains: [Grassland, Forest]}, premonition]
+  skills: {Athletics: 3d6+2, Acrobatics: 4d6, Combat: 4d6, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [scratch, feint], 4: [leer], 7: [quick-attack], 10: [pursuit], 13: [taunt], 16: [bite], 19: [double-team], 22: [slash], 25: [swords-dance], 29: [night-slash], 33: [detect], 37: [psycho-cut], 41: [me-first], 45: [sucker-punch], 49: [razor-wind], 53: [future-sight], 57: [perish-song]}
+  tmMoves: [cut, strength, hone-claws, calm-mind, toxic, hail, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, shadow-ball, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, false-swipe, charge-beam, incinerate, will-o-wisp, shadow-claw, payback, retaliate, giga-impact, flash, stone-edge, thunder-wave, swords-dance, psych-up, rock-slide, x-scissor, dream-eater, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse]
+  eggMoves: [assurance, baton-pass, curse, double-edge, feint-attack, hex, magic-coat, me-first, mean-look, megahorn, play-rough, punishment, substitute, sucker-punch, zen-headbutt]
+  tutorMoves: [body-slam, bounce, counter, dark-pulse, detect, foul-play, fury-cutter, icy-wind, iron-tail, knock-off, feint, magic-coat, me-first, mud-slap, perish-song, razor-wind, role-play, shock-wave, sleep-talk, snatch, snore, spite, sucker-punch, superpower, swift, taunt, water-pulse, zen-headbutt]
+  heartScaleMoves: [detect, feint, me-first, perish-song, razor-wind, taunt]
+  forms: [{name: Mega Evolution, ability: magic-bounce, statChanges: {Attack: 2, Special Attack: 4, Speed: 4}}]
+  sourcePage: "615"
+
+- id: sableye
+  name: Sableye
+  types: [Dark, Ghost]
+  baseStats: {HP: 5, Attack: 8, Defense: 8, Special Attack: 7, Special Defense: 7, Speed: 5}
+  abilities: {basic: [keen-eye, stall], advanced: [frighten, frisk], high: [prankster]}
+  evolution: [{stage: 1, species: Sableye}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 24.3 lbs. / 11kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  hatchDays: 13
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [amorphous, darkvision, dead-silent, invisibility, stealth, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6, Perception: 4d6+2, Focus: 2d6}
+  levelUpMoves: {1: [leer, scratch], 4: [foresight], 6: [night-shade], 9: [astonish], 11: [fury-swipes], 14: [detect], 16: [shadow-sneak], 19: [feint-attack], 21: [fake-out], 24: [punishment], 26: [knock-off], 29: [shadow-claw], 31: [confuse-ray], 34: [zen-headbutt], 36: [power-gem], 39: [shadow-ball], 41: [foul-play], 44: [quash], 46: [mean-look]}
+  tmMoves: [cut, hone-claws, calm-mind, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, psychic, shadow-ball, brick-break, double-team, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, fling, incinerate, will-o-wisp, embargo, shadow-claw, payback, retaliate, flash, psych-up, poison-jab, dream-eater, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, dazzling-gleam]
+  eggMoves: [captivate, feint, flatter, imprison, mean-look, metal-burst, moonlight, nasty-plot, psych-up, recover, sucker-punch, trick]
+  tutorMoves: [body-slam, counter, dark-pulse, double-edge, dynamic-punch, fire-punch, focus-punch, foul-play, fury-cutter, gravity, ice-punch, icy-wind, knock-off, low-kick, magic-coat, mean-look, mega-kick, mega-punch, metronome, mud-slap, ominous-wind, pain-split, role-play, seismic-toss, shock-wave, signal-beam, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, water-pulse, wonder-room, zen-headbutt]
+  heartScaleMoves: [mean-look, zen-headbutt]
+  forms: [{name: Mega Evolution, ability: magic-bounce, statChanges: {Attack: 1, Defense: 5, Special Attack: 2, Special Defense: 5, Speed: -3}}]
+  sourcePage: "616"
+
+- id: deino
+  name: Deino
+  types: [Dark, Dragon]
+  baseStats: {HP: 5, Attack: 7, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [hustle], advanced: [bully, guts, strong-jaw], high: [unaware]}
+  evolution: [{stage: 1, species: Deino}, {stage: 2, species: Zweilous, minLevel: 30}, {stage: 3, species: Hydreigon, minLevel: 50}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 38.1 lbs. / 17.3kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Dragon]
+  hatchDays: 25
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [blindsense, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6+1, Perception: 1d6-1, Focus: 2d6}
+  levelUpMoves: {1: [dragon-rage, tackle], 4: [focus-energy], 9: [bite], 12: [headbutt], 17: [dragon-breath], 20: [roar], 25: [crunch], 28: [slam], 32: [dragon-pulse], 38: [work-up], 42: [dragon-rush], 48: [body-slam], 52: [scary-face], 58: [hyper-voice], 62: [outrage]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, double-team, torment, facade, rest, attract, thief, round, incinerate, thunder-wave, psych-up, dragon-tail, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  eggMoves: [assurance, astonish, dark-pulse, double-hit, earth-power, fire-fang, head-smash, ice-fang, screech, thunder-fang]
+  tutorMoves: [aqua-tail, dark-pulse, draco-meteor, dragon-pulse, earth-power, hyper-voice, outrage, sleep-talk, snore, spite, superpower, uproar, work-up, zen-headbutt]
+  sourcePage: "676"
+
+- id: zweilous
+  name: Zweilous
+  types: [Dark, Dragon]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 7, Special Defense: 7, Speed: 6}
+  abilities: {basic: [hustle], advanced: [bully, guts, polycephaly], high: [unaware]}
+  evolution: [{stage: 1, species: Deino}, {stage: 2, species: Zweilous, minLevel: 30}, {stage: 3, species: Hydreigon, minLevel: 50}]
+  height: 4’ 8” / 1.4m
+  size: Medium
+  weight: 110.2 lbs. / 50kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [blindsense, mindlock, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6+1, Perception: 3d6+2, Focus: 2d6}
+  levelUpMoves: {4: [focus-energy], 9: [bite], 12: [headbutt], 17: [dragon-breath], 20: [roar], 25: [crunch], 28: [slam], 32: [dragon-pulse], 38: [work-up], 42: [dragon-rush], 48: [body-slam], 55: [scary-face], 64: [hyper-voice], 71: [outrage]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, double-team, torment, facade, rest, attract, thief, round, incinerate, thunder-wave, psych-up, dragon-tail, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  tutorMoves: [aqua-tail, dark-pulse, double-hit, draco-meteor, dragon-pulse, earth-power, hyper-voice, outrage, sleep-talk, snore, spite, superpower, uproar, work-up, zen-headbutt]
+  heartScaleMoves: [double-hit]
+  sourcePage: "677"
+
+- id: hydreigon
+  name: Hydreigon
+  types: [Dark, Dragon]
+  baseStats: {HP: 9, Attack: 11, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 10}
+  abilities: {basic: [levitate], advanced: [bully, pride, polycephaly], high: [unaware]}
+  evolution: [{stage: 1, species: Deino}, {stage: 2, species: Zweilous, minLevel: 30}, {stage: 3, species: Hydreigon, minLevel: 50}]
+  height: 5’ 11” / 1.8m
+  size: Large
+  weight: 352.7 lbs. / 160kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Dragon]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 1, swim: 4, sky: 7, levitate: 5, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [blindsense, mindlock, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 5d6, Stealth: 2d6, Perception: 5d6+2, Focus: 4d6+1}
+  levelUpMoves: {4: [focus-energy], 9: [bite], 12: [headbutt], 17: [dragon-breath], 20: [roar], 25: [crunch], 28: [slam], 32: [dragon-pulse], 38: [work-up], 42: [dragon-rush], 48: [body-slam], 55: [scary-face], 68: [hyper-voice], 79: [outrage]}
+  tmMoves: [fly, surf, strength, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, earthquake, return, double-team, reflect, flamethrower, fire-blast, rock-tomb, torment, facade, rest, attract, thief, round, echoed-voice, steel-wing, focus-blast, charge-beam, incinerate, acrobatics, payback, giga-impact, stone-edge, thunder-wave, psych-up, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, u-turn, substitute, flash-cannon, rock-smash, dark-pulse]
+  tutorMoves: [aqua-tail, dark-pulse, draco-meteor, dragon-pulse, earth-power, heat-wave, hyper-voice, iron-tail, outrage, roost, signal-beam, sleep-talk, snore, superpower, tailwind, tri-attack, uproar, work-up, zen-headbutt]
+  heartScaleMoves: [hyper-voice, outrage, tri-attack]
+  sourcePage: "678"
+
+- id: darkrai
+  name: Darkrai
+  types: [Dark]
+  baseStats: {HP: 7, Attack: 9, Defense: 9, Special Attack: 14, Special Defense: 9, Speed: 13}
+  abilities: {basic: [bad-dreams], advanced: [insomnia, soulstealer, dark-art], high: [fade-away]}
+  evolution: [{stage: 1, species: Darkrai}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 111.3 lbs. / 50.5kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Nullivore]
+  habitat: [Forest, Non Space]
+  capabilities: {overland: 5, swim: 4, sky: 8, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [aura-reader, darkvision, dream-mist, dream-reader, invisibility, phasing, telepath]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6, Combat: 3d6+2, Stealth: 6d6+1, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [disable, ominous-wind, night-shade], 11: [quick-attack], 20: [hypnosis], 29: [feint-attack, pursuit], 38: [nightmare], 47: [double-team], 57: [haze], 66: [dark-void], 75: [nasty-plot, embargo], 84: [dream-eater], 93: [dark-pulse]}
+  signatureMoves: [nightmare, dark-void, dream-eater]
+  tmMoves: [cut, strength, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, sludge-bomb, rock-tomb, aerial-ace, torment, facade, rest, thief, round, focus-blast, fling, charge-beam, incinerate, will-o-wisp, embargo, shadow-claw, payback, retaliate, giga-impact, flash, thunder-wave, swords-dance, psych-up, rock-slide, x-scissor, poison-jab, dream-eater, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  tutorMoves: [dark-pulse, dark-void, drain-punch, foul-play, icy-wind, knock-off, last-resort, mud-slap, ominous-wind, phantom-force, sleep-talk, snatch, snore, spite, sucker-punch, swift, trick, wonder-room]
+  heartScaleMoves: [dark-void]
+  sourcePage: "728"
+
+- id: yveltal
+  name: Yveltal
+  types: [Dark, Flying]
+  baseStats: {HP: 13, Attack: 13, Defense: 10, Special Attack: 13, Special Defense: 10, Speed: 10}
+  abilities: {basic: [{ability: type-aura, choice: Dark}], advanced: [mold-breaker, pressure, cruelty], high: [soulstealer]}
+  evolution: [{stage: 1, species: Yveltal}]
+  height: 19’ 00” / 5.8m
+  size: Huge
+  weight: 447.5 lbs. / 203kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Carnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [guster, darkvision, mindlock, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6, Acrobatics: 6d6+2, Combat: 5d6+2, Stealth: 3d6, Perception: 4d6+2, Focus: 4d6}
+  levelUpMoves: {1: [hurricane, razor-wind, taunt, roost], 10: [double-team], 15: [air-slash], 22: [snarl], 28: [oblivion-wing], 36: [disable], 43: [dark-pulse], 51: [foul-play], 55: [phantom-force], 59: [psychic], 63: [dragon-rush], 72: [focus-blast], 80: [sucker-punch], 88: [hyper-beam], 93: [sky-attack]}
+  tmMoves: [cut, fly, hone-claws, dragon-claw, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, return, psychic, shadow-ball, double-team, aerial-ace, torment, facade, rest, thief, round, steel-wing, sky-drop, acrobatics, embargo, shadow-claw, giga-impact, rock-slide, dream-eater, swagger, sleep-talk, u-turn, substitute, snarl, dark-pulse, confide]
+  tutorMoves: [block, foul-play, heat-wave, hyper-voice, knock-off, sky-attack, snore, tailwind, zen-headbutt]
+  sourcePage: "743"

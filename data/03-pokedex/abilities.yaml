@@ -1,0 +1,156 @@
+# Named in the Pokédex, which doesn’t print their rules: `placeholder: true` until a later rules version gives them.
+
+- id: adaptation
+  name: Adaptation
+  placeholder: true
+  sourcePage: "286"
+
+- id: aqua-bullet
+  name: Aqua Bullet
+  placeholder: true
+  sourcePage: "436"
+
+- id: combo-striker
+  name: Combo Striker
+  placeholder: true
+  sourcePage: "518"
+
+- id: designer
+  name: Designer
+  placeholder: true
+  sourcePage: "72"
+
+- id: dream-smoke
+  name: Dream Smoke
+  placeholder: true
+  sourcePage: "496"
+
+- id: eggscellence
+  name: Eggscellence
+  placeholder: true
+  sourcePage: "401"
+
+- id: empower
+  name: Empower
+  placeholder: true
+  sourcePage: "12"
+
+- id: full-guard
+  name: Full Guard
+  placeholder: true
+  sourcePage: "72"
+
+- id: giver
+  name: Giver
+  placeholder: true
+  sourcePage: "602"
+
+- id: handyman
+  name: Handyman
+  placeholder: true
+  sourcePage: "602"
+
+- id: heliovolt
+  name: Heliovolt
+  placeholder: true
+  sourcePage: "488"
+
+- id: juicy-energy
+  name: Juicy Energy
+  placeholder: true
+  sourcePage: "586"
+
+- id: lancer
+  name: Lancer
+  placeholder: true
+  sourcePage: "314"
+
+- id: leaf-rush
+  name: Leaf Rush
+  placeholder: true
+  sourcePage: "24"
+
+- id: leafy-cloak
+  name: Leafy Cloak
+  placeholder: true
+  sourcePage: "72"
+
+- id: line-charge
+  name: Line Charge
+  placeholder: true
+  sourcePage: "256"
+
+- id: maelstrom-pulse
+  name: Maelstrom Pulse
+  placeholder: true
+  sourcePage: "305"
+
+- id: needles
+  name: Needles
+  placeholder: true
+  sourcePage: "399"
+
+- id: nimble-strikes
+  name: Nimble Strikes
+  placeholder: true
+  sourcePage: "251"
+
+- id: ragelope
+  name: Ragelope
+  placeholder: true
+  sourcePage: "277"
+
+- id: sacred-bell
+  name: Sacred Bell
+  placeholder: true
+  sourcePage: "382"
+
+- id: seasonal
+  name: Seasonal
+  placeholder: true
+  sourcePage: "277"
+
+- id: snuggle
+  name: Snuggle
+  placeholder: true
+  sourcePage: "492"
+
+- id: sol-veil
+  name: Sol Veil
+  placeholder: true
+  sourcePage: "24"
+
+- id: sorcery
+  name: Sorcery
+  placeholder: true
+  sourcePage: "45"
+
+- id: spike-shot
+  name: Spike Shot
+  placeholder: true
+  sourcePage: "397"
+
+- id: tingle
+  name: Tingle
+  placeholder: true
+  sourcePage: "281"
+
+- id: tonguelash
+  name: Tonguelash
+  placeholder: true
+  sourcePage: "281"
+
+- id: trinity
+  name: Trinity
+  placeholder: true
+  sourcePage: "326"
+
+- id: type-aura
+  name: Type Aura
+  placeholder: true
+  sourcePage: "159"
+
+- id: weird-power
+  name: Weird Power
+  placeholder: true
+  sourcePage: "221"

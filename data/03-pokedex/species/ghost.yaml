@@ -1,0 +1,574 @@
+# Species of the families whose first Stage has the first Type Ghost, in the order of the book.
+
+- id: gastly
+  name: Gastly
+  types: [Ghost, Poison]
+  baseStats: {HP: 3, Attack: 4, Defense: 3, Special Attack: 10, Special Defense: 4, Speed: 8}
+  abilities: {basic: [levitate], advanced: [frighten, intimidate, spiteful-intervention], high: [prankster]}
+  evolution: [{stage: 1, species: Gastly}, {stage: 2, species: Haunter, minLevel: 20}, {stage: 3, species: Gengar, minLevel: 35}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 0.2 lbs. / 0.1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6+3, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [hypnosis, lick], 5: [spite], 8: [mean-look], 12: [curse], 15: [night-shade], 19: [confuse-ray], 22: [sucker-punch], 26: [payback], 29: [shadow-ball], 33: [dream-eater], 36: [dark-pulse], 40: [destiny-bond], 43: [hex], 47: [nightmare]}
+  tmMoves: [toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, thunderbolt, return, psychic, shadow-ball, double-team, sludge-bomb, torment, facade, rest, attract, thief, round, energy-ball, will-o-wisp, embargo, explosion, payback, psych-up, infestation, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam, confide]
+  eggMoves: [astonish, clear-smog, disable, explosion, fire-punch, grudge, haze, ice-punch, perish-song, psywave, reflect-type, scary-face, thunder-punch, will-o-wisp]
+  tutorMoves: [dark-pulse, fire-punch, foul-play, giga-drain, ice-punch, icy-wind, knock-off, ominous-wind, pain-split, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, uproar, wonder-room]
+  heartScaleMoves: [spite]
+  sourcePage: "227"
+
+- id: haunter
+  name: Haunter
+  types: [Ghost, Poison]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 12, Special Defense: 6, Speed: 10}
+  abilities: {basic: [levitate], advanced: [frighten, intimidate, spiteful-intervention], high: [prankster]}
+  evolution: [{stage: 1, species: Gastly}, {stage: 2, species: Haunter, minLevel: 20}, {stage: 3, species: Gengar, minLevel: 35}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 0.2 lbs. / 0.1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 4d6+3, Combat: 3d6, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {5: [spite], 8: [mean-look], 12: [curse], 15: [night-shade], 19: [confuse-ray], 22: [sucker-punch], 25: [shadow-punch], 28: [payback], 33: [shadow-ball], 39: [dream-eater], 44: [dark-pulse], 50: [destiny-bond], 55: [hex], 61: [nightmare]}
+  tmMoves: [toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, thunderbolt, return, psychic, shadow-ball, double-team, sludge-bomb, torment, facade, rest, attract, thief, round, energy-ball, fling, will-o-wisp, embargo, explosion, shadow-claw, payback, psych-up, infestation, poison-jab, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam, confide]
+  tutorMoves: [dark-pulse, fire-punch, foul-play, giga-drain, ice-punch, icy-wind, knock-off, ominous-wind, pain-split, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, uproar, wonder-room]
+  sourcePage: "228"
+
+- id: gengar
+  name: Gengar
+  types: [Ghost, Poison]
+  baseStats: {HP: 6, Attack: 7, Defense: 6, Special Attack: 13, Special Defense: 8, Speed: 11}
+  abilities: {basic: [levitate], advanced: [frighten, intimidate, spiteful-intervention], high: [soulstealer]}
+  evolution: [{stage: 1, species: Gastly}, {stage: 2, species: Haunter, minLevel: 20}, {stage: 3, species: Gengar, minLevel: 35}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 89.3 lbs. / 40.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Urban]
+  capabilities: {overland: 5, swim: 3, levitate: 5, high-jump: 2, long-jump: 3, power: 4}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, shadow-meld]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+3, Combat: 4d6+2, Stealth: 5d6+2, Perception: 3d6, Focus: 4d6+2}
+  levelUpMoves: {5: [spite], 8: [mean-look], 12: [curse], 15: [night-shade], 19: [confuse-ray], 22: [sucker-punch], 25: [shadow-punch], 28: [payback], 33: [shadow-ball], 39: [dream-eater], 44: [dark-pulse], 50: [destiny-bond], 55: [hex], 61: [nightmare]}
+  tmMoves: [strength, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, brick-break, double-team, sludge-bomb, torment, facade, rest, attract, thief, round, focus-blast, energy-ball, fling, will-o-wisp, embargo, explosion, shadow-claw, payback, giga-impact, psych-up, infestation, poison-jab, dream-eater, swagger, sleep-talk, substitute, trick-room, rock-smash, dark-pulse, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [body-slam, counter, dark-pulse, drain-punch, dynamic-punch, fire-punch, focus-punch, foul-play, giga-drain, ice-punch, icy-wind, knock-off, magic-coat, mega-kick, mega-punch, metronome, ominous-wind, pain-split, role-play, seismic-toss, skill-swap, sleep-talk, sludge-wave, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, uproar, wonder-room]
+  heartScaleMoves: [spite]
+  forms: [{name: Mega Evolution, ability: shadow-tag, statChanges: {Defense: 2, Special Attack: 4, Special Defense: 2, Speed: 2}}]
+  sourcePage: "229"
+
+- id: duskull
+  name: Duskull
+  types: [Ghost]
+  baseStats: {HP: 2, Attack: 4, Defense: 9, Special Attack: 3, Special Defense: 9, Speed: 3}
+  abilities: {basic: [levitate], advanced: [frighten, interference, frisk], high: [pressure]}
+  evolution: [{stage: 1, species: Duskull}, {stage: 2, species: Dusclops, minLevel: 25}, {stage: 3, species: Dusknoir, minLevel: 40, condition: Holding Reaper Cloth, item: reaper-cloth}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 33.1 lbs. / 15kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 13
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Mountain]
+  capabilities: {levitate: 3, swim: 1, high-jump: 1, long-jump: 2, power: 1}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6+2, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, night-shade], 6: [disable], 9: [astonish], 14: [foresight], 17: [shadow-sneak], 22: [pursuit], 25: [will-o-wisp], 30: [confuse-ray], 33: [curse], 38: [hex], 41: [shadow-ball], 46: [mean-look], 49: [payback], 54: [future-sight]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, blizzard, protect, rain-dance, frustration, return, psychic, shadow-ball, double-team, torment, facade, rest, attract, thief, round, fling, charge-beam, will-o-wisp, embargo, payback, flash, psych-up, infestation, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  eggMoves: [destiny-bond, feint-attack, grudge, haze, imprison, memento, ominous-wind, pain-split]
+  tutorMoves: [body-slam, dark-pulse, double-edge, gravity, icy-wind, ominous-wind, pain-split, skill-swap, sleep-talk, snatch, snore, spite, telekinesis, trick, wonder-room]
+  sourcePage: "230"
+
+- id: dusclops
+  name: Dusclops
+  types: [Ghost]
+  baseStats: {HP: 4, Attack: 7, Defense: 13, Special Attack: 6, Special Defense: 13, Speed: 3}
+  abilities: {basic: [shackle], advanced: [frighten, interference, frisk], high: [pressure]}
+  evolution: [{stage: 1, species: Duskull}, {stage: 2, species: Dusclops, minLevel: 25}, {stage: 3, species: Dusknoir, minLevel: 40, condition: Holding Reaper Cloth, item: reaper-cloth}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 67.5 lbs. / 30.6kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Mountain]
+  capabilities: {overland: 6, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6+2, Perception: 4d6, Focus: 3d6+2}
+  levelUpMoves: {6: [disable], 9: [astonish], 14: [foresight], 17: [shadow-sneak], 22: [pursuit], 25: [will-o-wisp], 30: [confuse-ray], 33: [curse], 37: [shadow-punch], 40: [hex], 45: [shadow-ball], 52: [mean-look], 57: [payback], 64: [future-sight]}
+  tmMoves: [strength, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, psychic, shadow-ball, brick-break, double-team, rock-tomb, torment, facade, rest, attract, thief, round, fling, charge-beam, will-o-wisp, embargo, payback, giga-impact, flash, psych-up, bulldoze, rock-slide, infestation, dream-eater, swagger, sleep-talk, substitute, trick-room, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [astonish, bind, body-slam, counter, dark-pulse, double-edge, dynamic-punch, fire-punch, focus-punch, future-sight, gravity, ice-punch, icy-wind, mega-kick, mega-punch, metronome, mud-slap, ominous-wind, pain-split, seismic-toss, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, wonder-room]
+  heartScaleMoves: [astonish, future-sight]
+  sourcePage: "231"
+
+- id: dusknoir
+  name: Dusknoir
+  types: [Ghost]
+  baseStats: {HP: 5, Attack: 10, Defense: 14, Special Attack: 7, Special Defense: 14, Speed: 5}
+  abilities: {basic: [shackle], advanced: [frighten, interference, frisk], high: [pressure]}
+  evolution: [{stage: 1, species: Duskull}, {stage: 2, species: Dusclops, minLevel: 25}, {stage: 3, species: Dusknoir, minLevel: 40, condition: Holding Reaper Cloth, item: reaper-cloth}]
+  height: 7’ 3” / 2.2m
+  size: Medium
+  weight: 235 lbs. / 106.6kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Mountain]
+  capabilities: {overland: 4, swim: 3, levitate: 6, high-jump: 1, long-jump: 2, power: 5}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6+2, Combat: 4d6, Stealth: 3d6+2, Perception: 5d6, Focus: 4d6+2}
+  levelUpMoves: {6: [disable], 9: [astonish], 14: [foresight], 17: [shadow-sneak], 22: [pursuit], 25: [will-o-wisp], 30: [confuse-ray], 33: [curse], 37: [shadow-punch], 40: [hex], 45: [shadow-ball], 52: [mean-look], 57: [payback], 64: [future-sight]}
+  tmMoves: [strength, calm-mind, toxic, hidden-power, sunny-day, taunt, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, earthquake, return, psychic, shadow-ball, brick-break, double-team, rock-tomb, torment, facade, rest, attract, thief, round, focus-blast, fling, charge-beam, will-o-wisp, embargo, payback, giga-impact, flash, psych-up, bulldoze, rock-slide, infestation, dream-eater, swagger, sleep-talk, substitute, trick-room, rock-smash, dark-pulse, power-up-punch, confide]
+  tutorMoves: [astonish, bind, body-slam, counter, dark-pulse, double-edge, dynamic-punch, fire-punch, focus-punch, future-sight, gravity, ice-punch, icy-wind, mega-kick, mega-punch, metronome, mud-slap, ominous-wind, pain-split, seismic-toss, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, wonder-room]
+  heartScaleMoves: [astonish, bind, fire-punch, future-sight, gravity, ice-punch, thunder-punch]
+  sourcePage: "232"
+
+- id: litwick
+  name: Litwick
+  types: [Ghost, Fire]
+  baseStats: {HP: 5, Attack: 3, Defense: 6, Special Attack: 7, Special Defense: 6, Speed: 2}
+  abilities: {basic: [flash-fire, flame-body], advanced: [illuminate, soulstealer], high: [infiltrator]}
+  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 2, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 6.8 lbs. / 3.1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 2, levitate: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, dead-silent, phasing, glow, invisibility, firestarter, heater, shrinkable, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6+2, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [astonish, ember], 3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [will-o-wisp], 20: [flame-burst], 24: [imprison], 28: [hex], 33: [memento], 38: [inferno], 43: [curse], 49: [shadow-ball], 55: [pain-split], 61: [overheat]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, energy-ball, incinerate, will-o-wisp, embargo, payback, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  eggMoves: [acid, acid-armor, captivate, clear-smog, endure, haze, heat-wave, power-split]
+  tutorMoves: [dark-pulse, heat-wave, pain-split, sleep-talk, snore, spite, telekinesis, trick]
+  sourcePage: "233"
+
+- id: lampent
+  name: Lampent
+  types: [Ghost, Fire]
+  baseStats: {HP: 6, Attack: 4, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 6}
+  abilities: {basic: [flash-fire, flame-body], advanced: [illuminate, soulstealer], high: [infiltrator]}
+  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 2, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 28.7 lbs. / 13kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 10
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 3, high-jump: 1, long-jump: 1, levitate: 6, power: 2}
+  specialCapabilities: [darkvision, dead-silent, phasing, glow, invisibility, firestarter, heater, shrinkable]
+  skills: {Athletics: 1d6, Acrobatics: 3d6+1, Combat: 2d6+2, Stealth: 3d6, Perception: 3d6+2, Focus: 3d6+1}
+  levelUpMoves: {3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [will-o-wisp], 20: [flame-burst], 24: [imprison], 28: [hex], 33: [memento], 38: [inferno], 45: [curse], 53: [shadow-ball], 61: [pain-split], 69: [overheat]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, energy-ball, incinerate, will-o-wisp, embargo, payback, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  tutorMoves: [dark-pulse, heat-wave, pain-split, sleep-talk, snore, spite, telekinesis, trick]
+  sourcePage: "234"
+
+- id: chandelure
+  name: Chandelure
+  types: [Ghost, Fire]
+  baseStats: {HP: 6, Attack: 6, Defense: 9, Special Attack: 15, Special Defense: 9, Speed: 8}
+  abilities: {basic: [flash-fire, flame-body], advanced: [illuminate, soulstealer], high: [infiltrator]}
+  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 2, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 75.6 lbs. / 34.3kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, swim: 4, high-jump: 1, long-jump: 1, levitate: 7, power: 3}
+  specialCapabilities: [darkvision, dead-silent, phasing, glow, invisibility, firestarter, heater, shrinkable]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6+3, Stealth: 4d6, Perception: 4d6+2, Focus: 4d6+3}
+  levelUpMoves: {3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [will-o-wisp], 20: [flame-burst], 24: [imprison], 28: [hex], 33: [memento], 38: [inferno], 45: [curse], 53: [shadow-ball], 61: [pain-split], 69: [overheat]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, energy-ball, incinerate, will-o-wisp, embargo, payback, giga-impact, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  tutorMoves: [confuse-ray, dark-pulse, hex, flame-burst, heat-wave, pain-split, sleep-talk, smog, snore, spite, telekinesis, trick]
+  heartScaleMoves: [confuse-ray, hex, flame-burst, pain-split, smog]
+  sourcePage: "235"
+
+- id: misdreavus
+  name: Misdreavus
+  types: [Ghost]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 9, Special Defense: 9, Speed: 9}
+  abilities: {basic: [levitate], advanced: [frighten, magician, omen], high: [fade-away]}
+  evolution: [{stage: 1, species: Misdreavus}, {stage: 2, species: Mismagius, minLevel: 20, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 2.2 lbs. / 1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 13
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Urban]
+  capabilities: {overland: 1, swim: 2, high-jump: 1, long-jump: 1, levitate: 3, power: 2}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, underdog]
+  skills: {Athletics: 1d6+2, Acrobatics: 1d6+2, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [growl, psywave], 5: [spite], 10: [astonish], 14: [confuse-ray], 19: [mean-look], 23: [hex], 28: [psybeam], 32: [pain-split], 37: [payback], 41: [shadow-ball], 46: [perish-song], 50: [grudge], 55: [power-gem]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, charge-beam, will-o-wisp, embargo, payback, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  eggMoves: [curse, destiny-bond, imprison, me-first, memento, nasty-plot, ominous-wind, psych-up, screech, shadow-sneak, skill-swap, spite, sucker-punch, wonder-room]
+  tutorMoves: [dark-pulse, defense-curl, double-edge, foul-play, heal-bell, hyper-voice, icy-wind, magic-coat, magic-room, ominous-wind, pain-split, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, swift, telekinesis, trick, uproar, wonder-room]
+  sourcePage: "548"
+
+- id: mismagius
+  name: Mismagius
+  types: [Ghost]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 11, Special Defense: 11, Speed: 11}
+  abilities: {basic: [levitate], advanced: [sorcery, magician, omen], high: [fade-away]}
+  evolution: [{stage: 1, species: Misdreavus}, {stage: 2, species: Mismagius, minLevel: 20, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 9.7 lbs. / 4.4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Cave, Forest]
+  capabilities: {overland: 1, swim: 3, high-jump: 1, long-jump: 1, levitate: 4, power: 3}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 4d6, Perception: 2d6+3, Focus: 3d6}
+  levelUpMoves: {1: [growl, psywave], 5: [spite], 10: [astonish], 14: [confuse-ray], 19: [mean-look], 23: [hex], 28: [psybeam], 32: [pain-split], 37: [payback], 41: [shadow-ball], 46: [perish-song], 50: [grudge], 55: [power-gem]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, aerial-ace, torment, facade, rest, attract, thief, round, echoed-voice, energy-ball, charge-beam, will-o-wisp, embargo, payback, giga-impact, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam]
+  tutorMoves: [astonish, dark-pulse, defense-curl, double-edge, foul-play, heal-bell, hyper-voice, icy-wind, ominous-wind, lucky-chant, magic-coat, magical-leaf, mystical-fire, pain-split, phantom-force, power-gem, psywave, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, swift, telekinesis, trick, uproar, wonder-room]
+  heartScaleMoves: [astonish, lucky-chant, magical-leaf, mystical-fire, phantom-force, power-gem, psywave, spite]
+  dataNote: “Invisbility” is printed for Invisibility.
+  sourcePage: "549"
+
+- id: shuppet
+  name: Shuppet
+  types: [Ghost]
+  baseStats: {HP: 4, Attack: 8, Defense: 4, Special Attack: 6, Special Defense: 3, Speed: 5}
+  abilities: {basic: [frisk, insomnia], advanced: [cursed-body, mojo], high: [voodoo-doll]}
+  evolution: [{stage: 1, species: Shuppet}, {stage: 2, species: Banette, minLevel: 35}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 5.1 lbs. / 2.3kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 13
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 1, levitate: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, stealth, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {1: [knock-off], 4: [screech], 7: [night-shade], 10: [spite], 13: [shadow-sneak], 16: [will-o-wisp], 19: [feint-attack], 22: [hex], 26: [curse], 30: [shadow-ball], 34: [embargo], 38: [sucker-punch], 42: [snatch], 46: [grudge], 50: [trick], 54: [phantom-force]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, torment, facade, rest, attract, thief, round, charge-beam, will-o-wisp, embargo, payback, flash, thunder-wave, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam]
+  eggMoves: [astonish, confuse-ray, destiny-bond, disable, foresight, gunk-shot, imprison, ominous-wind, payback, phantom-force, pursuit, shadow-sneak]
+  tutorMoves: [body-slam, dark-pulse, double-edge, foul-play, icy-wind, knock-off, magic-coat, magic-room, ominous-wind, pain-split, role-play, shock-wave, skill-swap, sleep-talk, snore, spite, sucker-punch, telekinesis, trick]
+  sourcePage: "550"
+
+- id: banette
+  name: Banette
+  types: [Ghost]
+  baseStats: {HP: 6, Attack: 12, Defense: 7, Special Attack: 8, Special Defense: 6, Speed: 7}
+  abilities: {basic: [frisk, insomnia], advanced: [cursed-body, mojo], high: [voodoo-doll]}
+  evolution: [{stage: 1, species: Shuppet}, {stage: 2, species: Banette, minLevel: 35}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 27.6 lbs. / 12.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Cave, Urban]
+  capabilities: {overland: 5, levitate: 6, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, stealth]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+2, Combat: 4d6, Stealth: 5d6+3, Perception: 4d6+1, Focus: 4d6+2}
+  levelUpMoves: {1: [knock-off], 4: [screech], 7: [night-shade], 10: [spite], 13: [shadow-sneak], 16: [will-o-wisp], 19: [feint-attack], 22: [hex], 26: [curse], 30: [shadow-ball], 34: [embargo], 40: [sucker-punch], 46: [snatch], 52: [grudge], 58: [trick], 64: [phantom-force]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, torment, facade, rest, attract, thief, round, fling, charge-beam, will-o-wisp, embargo, shadow-claw, payback, giga-impact, flash, thunder-wave, psych-up, infestation, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse, dazzling-gleam]
+  tutorMoves: [body-slam, dark-pulse, double-edge, foul-play, icy-wind, knock-off, magic-coat, magic-room, metronome, mud-slap, ominous-wind, pain-split, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, trick]
+  forms: [{name: Mega Evolution, ability: prankster, statChanges: {Attack: 5, Defense: 1, Special Attack: 1, Special Defense: 2, Speed: 1}}]
+  sourcePage: "551"
+
+- id: drifloon
+  name: Drifloon
+  types: [Ghost, Flying]
+  baseStats: {HP: 9, Attack: 5, Defense: 3, Special Attack: 6, Special Defense: 4, Speed: 7}
+  abilities: {basic: [unburden, aftermath], advanced: [absorb-force, flare-boost], high: [decoy]}
+  evolution: [{stage: 1, species: Drifloon}, {stage: 2, species: Drifblim, minLevel: 25}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 2.6 lbs. / 1.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 16
+  diet: [Nullivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 1, swim: 1, sky: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [darkvision, dead-silent, inflatable, shrinkable, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [constrict, minimize], 4: [astonish], 8: [gust], 13: [focus-energy], 16: [payback], 20: [ominous-wind], 25: [stockpile], 27: [hex], 32: [spit-up, swallow], 36: [shadow-ball], 40: [amnesia], 44: [baton-pass], 50: [explosion]}
+  tmMoves: [cut, calm-mind, toxic, hidden-power, sunny-day, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, charge-beam, will-o-wisp, acrobatics, embargo, explosion, payback, flash, thunder-wave, gyro-ball, psych-up, dream-eater, swagger, sleep-talk, substitute]
+  eggMoves: [body-slam, clear-smog, defog, destiny-bond, disable, haze, hypnosis, memento, tailwind, weather-ball]
+  tutorMoves: [air-cutter, bind, icy-wind, knock-off, magic-coat, mud-slap, ominous-wind, pain-split, recycle, role-play, rollout, shock-wave, silver-wind, skill-swap, sleep-talk, snore, spite, sucker-punch, swift, tailwind, telekinesis, trick]
+  sourcePage: "552"
+
+- id: drifblim
+  name: Drifblim
+  types: [Ghost, Flying]
+  baseStats: {HP: 15, Attack: 8, Defense: 4, Special Attack: 9, Special Defense: 5, Speed: 8}
+  abilities: {basic: [unburden, aftermath], advanced: [absorb-force, flare-boost], high: [decoy]}
+  evolution: [{stage: 1, species: Drifloon}, {stage: 2, species: Drifblim, minLevel: 25}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 33.1 lbs. / 15kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 1, swim: 1, sky: 6, high-jump: 3, long-jump: 3, power: 5}
+  specialCapabilities: [darkvision, dead-silent, inflatable, shrinkable]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6+2, Combat: 3d6, Stealth: 2d6+2, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {4: [astonish], 8: [gust], 13: [focus-energy], 16: [payback], 20: [ominous-wind], 25: [stockpile], 27: [hex], 34: [spit-up, swallow], 40: [shadow-ball], 46: [amnesia], 52: [baton-pass], 60: [explosion], 65: [phantom-force]}
+  tmMoves: [cut, fly, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, charge-beam, will-o-wisp, acrobatics, embargo, explosion, payback, giga-impact, flash, thunder-wave, gyro-ball, psych-up, dream-eater, swagger, sleep-talk, substitute]
+  tutorMoves: [air-cutter, bind, defog, icy-wind, knock-off, magic-coat, mud-slap, ominous-wind, pain-split, phantom-force, recycle, role-play, rollout, shock-wave, silver-wind, skill-swap, sleep-talk, snore, spite, sucker-punch, swift, tailwind, telekinesis, trick]
+  heartScaleMoves: [phantom-force]
+  sourcePage: "553"
+
+- id: yamask
+  name: Yamask
+  types: [Ghost]
+  baseStats: {HP: 4, Attack: 3, Defense: 9, Special Attack: 6, Special Defense: 7, Speed: 3}
+  abilities: {basic: [mummy], advanced: [sand-veil, shackle, stall], high: [cursed-body]}
+  evolution: [{stage: 1, species: Yamask}, {stage: 2, species: Cofagrigus, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 3.3 lbs. / 1.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Mineral, Indeterminate]
+  hatchDays: 10
+  diet: [Terravore]
+  habitat: [Desert]
+  capabilities: {overland: 5, swim: 2, levitate: 5, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [phasing, invisibility, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6+2, Focus: 3d6}
+  levelUpMoves: {1: [astonish, protect], 5: [disable], 9: [haze], 13: [night-shade], 17: [hex], 21: [will-o-wisp], 25: [ominous-wind], 29: [curse], 33: [guard-split, power-split], 37: [shadow-ball], 41: [grudge], 45: [mean-look], 49: [destiny-bond]}
+  tmMoves: [calm-mind, toxic, hidden-power, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, energy-ball, will-o-wisp, embargo, payback, flash, psych-up, infestation, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  eggMoves: [ally-switch, disable, endure, fake-tears, heal-block, imprison, memento, nasty-plot, nightmare, toxic-spikes]
+  tutorMoves: [after-you, block, dark-pulse, iron-defense, knock-off, magic-coat, pain-split, role-play, skill-swap, sleep-talk, snatch, snore, spite, telekinesis, trick, wonder-room]
+  sourcePage: "554"
+
+- id: cofagrigus
+  name: Cofagrigus
+  types: [Ghost]
+  baseStats: {HP: 6, Attack: 5, Defense: 15, Special Attack: 10, Special Defense: 11, Speed: 3}
+  abilities: {basic: [mummy], advanced: [sand-veil, shackle, stall], high: [cursed-body]}
+  evolution: [{stage: 1, species: Yamask}, {stage: 2, species: Cofagrigus, minLevel: 35}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 168.7 lbs. / 76.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Mineral, Indeterminate]
+  diet: [Terravore]
+  habitat: [Desert]
+  capabilities: {overland: 3, swim: 2, levitate: 5, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [darkvision, dead-silent, phasing, invisibility]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6+2, Combat: 3d6+3, Stealth: 4d6+2, Perception: 4d6+1, Focus: 5d6+2}
+  levelUpMoves: {5: [disable], 9: [haze], 13: [night-shade], 17: [hex], 21: [will-o-wisp], 25: [ominous-wind], 29: [curse], 33: [guard-split, power-split], 35: [scary-face], 39: [shadow-ball], 45: [grudge], 51: [mean-look], 57: [destiny-bond]}
+  tmMoves: [calm-mind, toxic, hidden-power, hyper-beam, protect, rain-dance, safeguard, frustration, return, psychic, shadow-ball, double-team, facade, rest, attract, thief, round, energy-ball, will-o-wisp, embargo, payback, giga-impact, flash, psych-up, infestation, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dark-pulse]
+  tutorMoves: [after-you, block, dark-pulse, iron-defense, knock-off, magic-coat, pain-split, role-play, skill-swap, sleep-talk, snatch, snore, spite, telekinesis, trick, wonder-room]
+  sourcePage: "555"
+
+- id: phantump
+  name: Phantump
+  types: [Ghost, Grass]
+  baseStats: {HP: 4, Attack: 7, Defense: 5, Special Attack: 5, Special Defense: 6, Speed: 4}
+  abilities: {basic: [natural-cure, frisk], advanced: [harvest, life-force], high: [leaf-guard]}
+  evolution: [{stage: 1, species: Phantump}, {stage: 2, species: Trevenant, minLevel: 25}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 15.4 lbs. / 7kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant, Indeterminate]
+  hatchDays: 13
+  diet: [Nullivore]
+  habitat: [Forest]
+  capabilities: {overland: 2, swim: 2, levitate: 5, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, phasing, invisibility, dead-silent, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [tackle, confuse-ray], 5: [astonish], 8: [growth], 13: [ingrain], 19: [feint-attack], 23: [leech-seed], 28: [curse], 31: [will-o-wisp], 35: [forests-curse], 39: [destiny-bond], 45: [phantom-force], 49: [wood-hammer], 54: [horn-leech]}
+  tmMoves: [cut, strength, toxic, hidden-power, sunny-day, protect, safeguard, frustration, solar-beam, return, dig, psychic, shadow-ball, double-team, reflect, facade, rest, attract, thief, round, energy-ball, will-o-wisp, shadow-claw, bulldoze, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, nature-power, dark-pulse, confide]
+  eggMoves: [bestow, grudge, imprison, venom-drench]
+  tutorMoves: [foul-play, giga-drain, magic-coat, pain-split, role-play, seed-bomb, skill-swap, snore, spite, trick, worry-seed]
+  dataNote: The Egg Group Plant is printed “Grass”. The Egg Group Indeterminate is printed “Amorphous”.
+  sourcePage: "556"
+
+- id: trevenant
+  name: Trevenant
+  types: [Ghost, Grass]
+  baseStats: {HP: 9, Attack: 11, Defense: 8, Special Attack: 7, Special Defense: 8, Speed: 6}
+  abilities: {basic: [natural-cure, frisk], advanced: [harvest, forest-lord], high: [leaf-guard]}
+  evolution: [{stage: 1, species: Phantump}, {stage: 2, species: Trevenant, minLevel: 25}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 156.5 lbs. / 71kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Plant, Indeterminate]
+  diet: [Nullivore]
+  habitat: [Forest]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, phasing, invisibility]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6, Combat: 4d6, Stealth: 4d6+3, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {1: [tackle, confuse-ray], 5: [astonish], 8: [growth], 13: [ingrain], 19: [feint-attack], 23: [leech-seed], 28: [curse], 31: [will-o-wisp], 35: [forests-curse], 39: [destiny-bond], 45: [phantom-force], 49: [wood-hammer], 55: [shadow-claw], 62: [horn-leech]}
+  tmMoves: [cut, strength, toxic, hidden-power, sunny-day, hyper-beam, protect, safeguard, frustration, solar-beam, return, dig, psychic, shadow-ball, double-team, reflect, facade, rest, attract, thief, round, energy-ball, will-o-wisp, shadow-claw, giga-impact, bulldoze, rock-slide, poison-jab, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, nature-power, dark-pulse, confide]
+  tutorMoves: [block, drain-punch, foul-play, giga-drain, horn-leech, magic-coat, pain-split, role-play, seed-bomb, skill-swap, snore, spite, trick, worry-seed]
+  heartScaleMoves: [horn-leech]
+  dataNote: The Egg Group Plant is printed “Grass”. The Egg Group Indeterminate is printed “Amorphous”.
+  sourcePage: "557"
+
+- id: pumpkaboo
+  name: Pumpkaboo
+  types: [Ghost, Grass]
+  baseStats: {HP: 5, Attack: 7, Defense: 7, Special Attack: 4, Special Defense: 5, Speed: 5}
+  abilities: {basic: [pickup, frisk], advanced: [insomnia, life-force], high: [flash-fire]}
+  evolution: [{stage: 1, species: Pumpkaboo}, {stage: 2, species: Gourgeist, minLevel: 25}]
+  height: 1’ 00” to 2’ 07” / 0.3m to 0.8m
+  size: Small
+  weight: 7.7 lbs. to 33.1 lbs. / 3.5kg to 15kg
+  weightClass: 1–2
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 13
+  diet: [Nullivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 2, swim: 2, levitate: 5, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, phasing, invisibility, dead-silent, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+2, Focus: 3d6}
+  levelUpMoves: {1: [astonish, trick, confuse-ray], 4: [scary-face], 6: [trick-or-treat], 11: [worry-seed], 16: [razor-leaf], 20: [leech-seed], 23: [trick-or-treat], 26: [bullet-seed], 30: [shadow-sneak], 36: [shadow-ball], 40: [trick-or-treat], 42: [pain-split], 48: [seed-bomb]}
+  tmMoves: [toxic, hidden-power, sunny-day, light-screen, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, facade, flame-charge, rest, attract, thief, round, energy-ball, charge-beam, incinerate, will-o-wisp, explosion, flash, gyro-ball, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, nature-power, dark-pulse, confide]
+  eggMoves: [bestow, destiny-bond, disable]
+  tutorMoves: [foul-play, giga-drain, magic-coat, pain-split, role-play, seed-bomb, skill-swap, spite, synthesis, trick, worry-seed]
+  forms: [{name: Small Size, baseStats: {HP: 4, Attack: 7, Defense: 7, Special Attack: 4, Special Defense: 6, Speed: 6}}, {name: Large Size, baseStats: {HP: 5, Attack: 7, Defense: 7, Special Attack: 4, Special Defense: 6, Speed: 5}}, {name: Super Size, baseStats: {HP: 6, Attack: 7, Defense: 7, Special Attack: 4, Special Defense: 6, Speed: 4}}]
+  dataNote: The Base Stats are those of the Average size. The Egg Group Indeterminate is printed “Amorphous”.
+  sourcePage: "558"
+
+- id: gourgeist
+  name: Gourgeist
+  types: [Ghost, Grass]
+  baseStats: {HP: 7, Attack: 9, Defense: 12, Special Attack: 6, Special Defense: 8, Speed: 8}
+  abilities: {basic: [regenerator, frisk], advanced: [insomnia, pumpkingrab], high: [flash-fire]}
+  evolution: [{stage: 1, species: Pumpkaboo}, {stage: 2, species: Gourgeist, minLevel: 25}]
+  height: 2’ 04” to 5’ 07” / 0.7m to 1.7m
+  size: Small to Large
+  weight: 20.9 lbs. to 86 lbs. / 9.5kg to 39kg
+  weightClass: 1–3
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  diet: [Nullivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 3, swim: 3, levitate: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, phasing, invisibility, dead-silent]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 5d6+2, Focus: 3d6}
+  levelUpMoves: {1: [astonish, trick, confuse-ray], 4: [scary-face], 6: [trick-or-treat], 11: [worry-seed], 16: [razor-leaf], 20: [leech-seed], 23: [trick-or-treat], 26: [bullet-seed], 30: [shadow-sneak], 36: [shadow-ball], 40: [trick-or-treat], 42: [pain-split], 48: [seed-bomb], 57: [phantom-force], 63: [trick-or-treat], 70: [shadow-ball], 75: [explosion]}
+  tmMoves: [toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, sludge-bomb, fire-blast, facade, flame-charge, rest, attract, thief, round, energy-ball, charge-beam, incinerate, will-o-wisp, explosion, giga-impact, flash, gyro-ball, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, nature-power, dark-pulse, confide]
+  tutorMoves: [explosion, foul-play, giga-drain, magic-coat, pain-split, phantom-force, role-play, seed-bomb, skill-swap, spite, synthesis, trick, worry-seed]
+  heartScaleMoves: [explosion, phantom-force]
+  forms: [{name: Small Size, baseStats: {HP: 6, Attack: 9, Defense: 12, Special Attack: 6, Special Defense: 8, Speed: 10}}, {name: Large Size, baseStats: {HP: 8, Attack: 10, Defense: 12, Special Attack: 6, Special Defense: 8, Speed: 7}}, {name: Super Size, baseStats: {HP: 9, Attack: 10, Defense: 12, Special Attack: 6, Special Defense: 8, Speed: 5}}]
+  dataNote: The Base Stats are those of the Average size. The Egg Group Indeterminate is printed “Amorphous”.
+  sourcePage: "559"
+
+- id: spiritomb
+  name: Spiritomb
+  types: [Ghost, Dark]
+  baseStats: {HP: 5, Attack: 9, Defense: 11, Special Attack: 9, Special Defense: 11, Speed: 4}
+  abilities: {basic: [pressure], advanced: [infiltrator, interference, shackle], high: [cluster-mind]}
+  evolution: [{stage: 1, species: Spiritomb}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 238.1 lbs. / 108kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Indeterminate]
+  hatchDays: 16
+  diet: [Nullivore]
+  habitat: [Cave, Forest, Urban]
+  capabilities: {overland: 2, swim: 3, levitate: 5, high-jump: 0, long-jump: 0, power: 2}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, keystone-warp]
+  skills: {Athletics: 1d6+2, Acrobatics: 1d6+2, Combat: 3d6, Stealth: 4d6, Perception: 4d6, Focus: 5d6+3}
+  levelUpMoves: {1: [confuse-ray, curse, pursuit, shadow-sneak], 7: [feint-attack], 13: [hypnosis], 19: [dream-eater], 25: [ominous-wind], 31: [sucker-punch], 37: [nasty-plot], 43: [memento], 49: [dark-pulse]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, return, psychic, shadow-ball, double-team, rock-tomb, torment, facade, rest, attract, thief, round, quash, will-o-wisp, embargo, retaliate, giga-impact, flash, psych-up, infestation, dream-eater, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  eggMoves: [captivate, destiny-bond, foul-play, grudge, imprison, nightmare, pain-split, shadow-sneak, smokescreen]
+  tutorMoves: [dark-pulse, foul-play, icy-wind, ominous-wind, pain-split, shock-wave, silver-wind, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, trick, uproar, water-pulse, wonder-room]
+  sourcePage: "617"
+
+- id: giratina-origin-forme
+  name: Giratina Origin Forme
+  species: Giratina
+  types: [Ghost, Dragon]
+  baseStats: {HP: 15, Attack: 12, Defense: 10, Special Attack: 12, Special Defense: 10, Speed: 9}
+  abilities: {basic: [levitate], advanced: [bully, telepathy, prime-fury], high: [soulstealer]}
+  evolution: [{stage: 1, species: Giratina}]
+  height: 22’ 8” / 6.9m
+  size: Gigantic
+  weight: 1433 lbs. / 650kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 7, swim: 7, sky: 10, burrow: 3, high-jump: 2, long-jump: 2, power: 14}
+  specialCapabilities: [aura-reader, darkvision, forme-change, origin-forme, telekinetic, telepath, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 6d6, Acrobatics: 5d6, Combat: 5d6, Stealth: 4d6, Perception: 3d6+1, Focus: 5d6+2}
+  levelUpMoves: {1: [dragon-breath, scary-face], 6: [ominous-wind], 10: [ancient-power], 15: [slash], 19: [shadow-sneak], 24: [destiny-bond], 28: [dragon-claw], 33: [earth-power], 37: [aura-sphere], 42: [shadow-claw], 46: [shadow-force], 50: [hex], 55: [heal-block]}
+  signatureMoves: [aura-sphere, shadow-force]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, calm-mind, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, double-team, aerial-ace, facade, rest, round, echoed-voice, steel-wing, energy-ball, charge-beam, will-o-wisp, shadow-claw, payback, giga-impact, stone-edge, thunder-wave, psych-up, bulldoze, dragon-tail, dream-eater, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  tutorMoves: [air-cutter, ancient-power, aqua-tail, dark-pulse, draco-meteor, dragon-pulse, earth-power, fury-cutter, gravity, hyper-voice, icy-wind, iron-head, iron-tail, magic-coat, mud-slap, ominous-wind, outrage, role-play, sleep-talk, snore, spite, swift, tailwind, telekinesis, twister]
+  sourcePage: "740"
+
+- id: giratina-altered-forme
+  name: Giratina Altered Forme
+  species: Giratina
+  types: [Ghost, Dragon]
+  baseStats: {HP: 15, Attack: 10, Defense: 12, Special Attack: 10, Special Defense: 12, Speed: 9}
+  abilities: {basic: [pressure], advanced: [bully, telepathy, prime-fury], high: [soulstealer]}
+  evolution: [{stage: 1, species: Giratina}]
+  height: 14’ 9” / 4.5m
+  size: Gigantic
+  weight: 1653.5 lbs. / 750kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Non Space]
+  capabilities: {overland: 7, swim: 7, sky: 10, burrow: 3, high-jump: 2, long-jump: 2, power: 14}
+  specialCapabilities: [aura-reader, darkvision, telekinetic, telepath, origin-forme, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 6d6, Acrobatics: 4d6, Combat: 5d6, Stealth: 3d6+1, Perception: 5d6, Focus: 5d6+2}
+  levelUpMoves: {1: [dragon-breath, scary-face], 6: [ominous-wind], 10: [ancient-power], 15: [slash], 19: [shadow-sneak], 24: [destiny-bond], 28: [dragon-claw], 33: [earth-power], 37: [aura-sphere], 42: [shadow-claw], 46: [shadow-force], 50: [hex], 55: [heal-block]}
+  signatureMoves: [aura-sphere, shadow-force]
+  tmMoves: [cut, fly, strength, hone-claws, dragon-claw, calm-mind, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, thunderbolt, thunder, earthquake, return, psychic, shadow-ball, double-team, aerial-ace, facade, rest, round, echoed-voice, steel-wing, energy-ball, charge-beam, will-o-wisp, shadow-claw, payback, giga-impact, stone-edge, thunder-wave, psych-up, bulldoze, dragon-tail, dream-eater, swagger, sleep-talk, substitute, rock-smash, dark-pulse]
+  tutorMoves: [air-cutter, ancient-power, aqua-tail, dark-pulse, draco-meteor, dragon-pulse, earth-power, fury-cutter, gravity, hyper-voice, icy-wind, iron-head, iron-tail, magic-coat, mud-slap, ominous-wind, outrage, pain-split, role-play, sleep-talk, snore, spite, swift, tailwind, telekinesis, twister]
+  sourcePage: "741"

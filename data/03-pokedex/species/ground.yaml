@@ -1,0 +1,727 @@
+# Species of the families whose first Stage has the first Type Ground, in the order of the book.
+
+- id: rhyhorn
+  name: Rhyhorn
+  types: [Ground, Rock]
+  baseStats: {HP: 8, Attack: 9, Defense: 10, Special Attack: 3, Special Defense: 3, Speed: 3}
+  abilities: {basic: [rock-head, solid-rock], advanced: [sturdy, reckless], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Rhyhorn}, {stage: 2, species: Rhydon, minLevel: 40}, {stage: 3, species: Rhyperior, minLevel: 50, condition: Holding Protector, item: protector}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 253.5 lbs. / 115kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Monster, Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 6, swim: 2, high-jump: 0, long-jump: 1, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, tracker, underdog, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 3d6+3, Acrobatics: 1d6, Combat: 2d6+1, Stealth: 2d6, Perception: 2d6, Focus: 1d6}
+  levelUpMoves: {1: [horn-attack, tail-whip], 5: [fury-attack], 9: [scary-face], 13: [smack-down], 17: [stomp], 21: [bulldoze], 25: [chip-away], 29: [rock-blast], 33: [drill-run], 37: [take-down], 41: [stone-edge], 45: [earthquake], 49: [megahorn], 53: [horn-drill]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, ice-beam, blizzard, protect, rain-dance, frustration, thunderbolt, thunder, earthquake, return, dig, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, facade, rest, attract, thief, round, incinerate, payback, rock-polish, stone-edge, swords-dance, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [counter, crunch, crush-claw, curse, dragon-rush, fire-fang, guard-split, ice-fang, iron-tail, magnitude, metal-burst, reversal, rock-climb, rock-slide, rototiller, skull-bash, swords-dance, thunder-fang]
+  tutorMoves: [ancient-power, aqua-tail, body-slam, double-edge, dragon-pulse, drill-run, earth-power, endeavor, icy-wind, iron-tail, mud-slap, rollout, shock-wave, sleep-talk, snore, spite, stealth-rock, superpower, uproar]
+  sourcePage: "209"
+
+- id: rhydon
+  name: Rhydon
+  types: [Ground, Rock]
+  baseStats: {HP: 11, Attack: 13, Defense: 12, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [rock-head, solid-rock], advanced: [sturdy, reckless], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Rhyhorn}, {stage: 2, species: Rhydon, minLevel: 25}, {stage: 3, species: Rhyperior, minLevel: 45, condition: Holding Protector, item: protector}]
+  height: 6’ 3” / 1.9m
+  size: Medium
+  weight: 264.6 lbs. / 120kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Monster, Field]
+  diet: [Herbivore]
+  habitat: [Cave, Grassland, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 2, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, tracker, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+3, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {5: [fury-attack], 9: [scary-face], 13: [smack-down], 17: [stomp], 21: [bulldoze], 25: [chip-away], 29: [rock-blast], 33: [drill-run], 37: [take-down], 41: [stone-edge], 42: [hammer-arm], 48: [earthquake], 55: [megahorn], 62: [horn-drill]}
+  tmMoves: [cut, surf, strength, roar, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, facade, rest, attract, thief, round, focus-blast, fling, incinerate, shadow-claw, payback, giga-impact, rock-polish, stone-edge, swords-dance, bulldoze, rock-slide, dragon-tail, poison-jab, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, avalanche, block, body-slam, counter, double-edge, dragon-pulse, drill-run, dynamic-punch, earth-power, endeavor, fire-punch, focus-punch, fury-cutter, horn-drill, ice-punch, icy-wind, iron-tail, mega-kick, mega-punch, megahorn, mud-slap, outrage, rollout, shock-wave, seismic-toss, sleep-talk, snore, spite, stealth-rock, superpower, thunder-punch, uproar]
+  heartScaleMoves: [horn-drill, megahorn]
+  sourcePage: "210"
+
+- id: rhyperior
+  name: Rhyperior
+  types: [Ground, Rock]
+  baseStats: {HP: 12, Attack: 14, Defense: 13, Special Attack: 6, Special Defense: 6, Speed: 4}
+  abilities: {basic: [rock-head, solid-rock], advanced: [sturdy, reckless], high: [lightning-rod]}
+  evolution: [{stage: 1, species: Rhyhorn}, {stage: 2, species: Rhydon, minLevel: 25}, {stage: 3, species: Rhyperior, minLevel: 45, condition: Holding Protector, item: protector}]
+  height: 7’ 10” / 2.4m
+  size: Large
+  weight: 623.5 lbs. / 282.8kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Monster, Field]
+  diet: [Herbivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 2, power: 11}
+  specialCapabilities: [groundshaper, {capability: naturewalk, terrains: [Mountain]}, tracker, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 5d6, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+1}
+  levelUpMoves: {5: [fury-attack], 9: [scary-face], 13: [smack-down], 17: [stomp], 21: [bulldoze], 25: [chip-away], 29: [rock-blast], 33: [drill-run], 37: [take-down], 41: [stone-edge], 42: [hammer-arm], 48: [earthquake], 55: [megahorn], 62: [horn-drill], 69: [rock-wrecker]}
+  tmMoves: [cut, surf, strength, roar, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, rain-dance, frustration, smack-down, thunderbolt, thunder, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, facade, rest, attract, thief, round, focus-blast, fling, incinerate, shadow-claw, payback, giga-impact, rock-polish, stone-edge, swords-dance, bulldoze, rock-slide, dragon-tail, poison-jab, swagger, sleep-talk, substitute, flash-cannon, rock-smash, power-up-punch, confide]
+  tutorMoves: [ancient-power, aqua-tail, avalanche, block, body-slam, counter, double-edge, dragon-pulse, drill-run, dynamic-punch, earth-power, endeavor, fire-punch, focus-punch, fury-cutter, horn-drill, ice-punch, icy-wind, iron-head, iron-tail, mega-kick, mega-punch, megahorn, mud-slap, outrage, poison-jab, rock-climb, rock-wrecker, rollout, seismic-toss, shock-wave, sleep-talk, snore, spite, stealth-rock, superpower, thunder-punch, uproar]
+  heartScaleMoves: [horn-drill, megahorn, poison-jab, rock-wrecker]
+  sourcePage: "211"
+
+- id: sandile
+  name: Sandile
+  types: [Ground, Dark]
+  baseStats: {HP: 5, Attack: 7, Defense: 4, Special Attack: 4, Special Defense: 4, Speed: 7}
+  abilities: {basic: [intimidate, moxie], advanced: [anger-point, deep-sleep], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Sandile}, {stage: 2, species: Krokorok, minLevel: 25}, {stage: 3, species: Krookodile, minLevel: 40}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 33.5 lbs. / 15.2kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Beach, Desert]
+  capabilities: {overland: 4, swim: 3, burrow: 2, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, darkvision, stealth, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [leer, rage], 4: [bite], 7: [sand-attack], 10: [torment], 13: [sand-tomb], 16: [assurance], 19: [mud-slap], 22: [embargo], 25: [swagger], 28: [crunch], 31: [dig], 34: [scary-face], 37: [foul-play], 40: [sandstorm], 43: [earthquake], 46: [thrash]}
+  tmMoves: [cut, hone-claws, roar, toxic, hidden-power, taunt, protect, frustration, earthquake, return, dig, double-team, sludge-bomb, sandstorm, rock-tomb, torment, facade, rest, attract, thief, round, incinerate, embargo, payback, retaliate, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, snarl, dark-pulse]
+  eggMoves: [beat-up, counter, double-edge, fire-fang, focus-energy, me-first, mean-look, pursuit, rock-climb, thunder-fang, uproar]
+  tutorMoves: [aqua-tail, dark-pulse, earth-power, foul-play, iron-tail, sleep-talk, snatch, snore, spite, stealth-rock, uproar]
+  sourcePage: "215"
+
+- id: krokorok
+  name: Krokorok
+  types: [Ground, Dark]
+  baseStats: {HP: 6, Attack: 8, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 7}
+  abilities: {basic: [intimidate, moxie], advanced: [anger-point, deep-sleep], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Sandile}, {stage: 2, species: Krokorok, minLevel: 25}, {stage: 3, species: Krookodile, minLevel: 40}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 73.6 lbs. / 33.4kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Beach, Desert]
+  capabilities: {overland: 5, swim: 4, burrow: 2, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, darkvision, stealth, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6+2, Perception: 3d6+1, Focus: 4d6+1}
+  levelUpMoves: {4: [bite], 7: [sand-attack], 10: [torment], 13: [sand-tomb], 16: [assurance], 19: [mud-slap], 22: [embargo], 25: [swagger], 28: [crunch], 32: [dig], 36: [scary-face], 40: [foul-play], 44: [sandstorm], 48: [earthquake], 52: [thrash]}
+  tmMoves: [cut, strength, hone-claws, roar, toxic, hidden-power, taunt, protect, frustration, earthquake, return, dig, brick-break, double-team, sludge-bomb, sandstorm, rock-tomb, torment, facade, rest, attract, thief, low-sweep, round, fling, incinerate, embargo, shadow-claw, payback, retaliate, stone-edge, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  tutorMoves: [aqua-tail, dark-pulse, earth-power, foul-play, iron-tail, knock-off, low-kick, sleep-talk, snatch, snore, spite, stealth-rock, uproar]
+  sourcePage: "216"
+
+- id: krookodile
+  name: Krookodile
+  types: [Ground, Dark]
+  baseStats: {HP: 10, Attack: 12, Defense: 8, Special Attack: 7, Special Defense: 7, Speed: 9}
+  abilities: {basic: [intimidate, moxie], advanced: [anger-point, deep-sleep], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Sandile}, {stage: 2, species: Krokorok, minLevel: 25}, {stage: 3, species: Krookodile, minLevel: 40}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 212.3 lbs. / 96.3kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Beach, Desert]
+  capabilities: {overland: 6, swim: 5, burrow: 2, high-jump: 1, long-jump: 2, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, darkvision, stealth, groundshaper]
+  skills: {Athletics: 4d6+3, Acrobatics: 2d6, Combat: 4d6+1, Stealth: 4d6+2, Perception: 3d6+2, Focus: 4d6+3}
+  levelUpMoves: {4: [bite], 7: [sand-attack], 10: [torment], 13: [sand-tomb], 16: [assurance], 19: [mud-slap], 22: [embargo], 25: [swagger], 28: [crunch], 32: [dig], 36: [scary-face], 42: [foul-play], 48: [sandstorm], 54: [earthquake], 60: [outrage]}
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, bulk-up, hidden-power, taunt, hyper-beam, protect, frustration, smack-down, earthquake, return, dig, brick-break, double-team, sludge-bomb, sandstorm, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, low-sweep, round, focus-blast, fling, incinerate, embargo, shadow-claw, payback, retaliate, giga-impact, stone-edge, bulldoze, rock-slide, dragon-tail, grass-knot, swagger, sleep-talk, substitute, rock-smash, snarl, dark-pulse, power-up-punch, confide]
+  tutorMoves: [aqua-tail, block, dark-pulse, dragon-pulse, earth-power, foul-play, iron-tail, knock-off, low-kick, outrage, rage, sleep-talk, snatch, snore, spite, stealth-rock, superpower, uproar]
+  heartScaleMoves: [outrage, rage]
+  sourcePage: "217"
+
+- id: trapinch
+  name: Trapinch
+  types: [Ground]
+  baseStats: {HP: 5, Attack: 10, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 1}
+  abilities: {basic: [arena-trap], advanced: [hyper-cutter, strong-jaw, sheer-force], high: [no-guard]}
+  evolution: [{stage: 1, species: Trapinch}, {stage: 2, species: Vibrava, minLevel: 25}, {stage: 3, species: Flygon, minLevel: 45}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 33.1 lbs. / 15kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Bug]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Desert]
+  capabilities: {overland: 4, swim: 3, burrow: 4, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 3d6+2, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [bite, sand-attack, feint-attack, bide], 5: [mud-slap], 8: [bulldoze], 12: [sand-tomb], 15: [rock-slide], 19: [dig], 22: [crunch], 26: [earth-power], 29: [feint], 33: [earthquake], 36: [sandstorm], 40: [superpower], 43: [hyper-beam], 47: [fissure]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, solar-beam, earthquake, return, dig, double-team, sandstorm, rock-tomb, facade, rest, attract, round, struggle-bug, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [bug-bite, earth-power, endure, flail, focus-energy, fury-cutter, gust, mud-shot, quick-attack, signal-beam]
+  tutorMoves: [body-slam, bug-bite, double-edge, feint, giga-drain, earth-power, fissure, fury-cutter, mud-slap, signal-beam, sleep-talk, snore, superpower]
+  heartScaleMoves: [feint, fissure, superpower]
+  dataNote: The Type of Earth Power is printed “Rock”.
+  sourcePage: "245"
+
+- id: vibrava
+  name: Vibrava
+  types: [Ground, Dragon]
+  baseStats: {HP: 5, Attack: 7, Defense: 5, Special Attack: 5, Special Defense: 5, Speed: 7}
+  abilities: {basic: [levitate], advanced: [sand-veil, sand-rush, flutter], high: [tinted-lens]}
+  evolution: [{stage: 1, species: Trapinch}, {stage: 2, species: Vibrava, minLevel: 25}, {stage: 3, species: Flygon, minLevel: 45}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 33.7 lbs. / 15.3kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Carnivore]
+  habitat: [Desert]
+  capabilities: {overland: 5, swim: 3, burrow: 2, sky: 6, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6+2, Combat: 3d6+2, Stealth: 3d6+3, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [sonic-boom, sand-attack, feint-attack, bide], 5: [mud-slap], 8: [bulldoze], 12: [sand-tomb], 15: [rock-slide], 19: [supersonic], 22: [screech], 26: [earth-power], 29: [bug-buzz], 33: [earthquake], 35: [dragon-breath], 36: [sandstorm], 40: [uproar], 43: [hyper-beam], 47: [boomburst]}
+  tmMoves: [fly, strength, toxic, hidden-power, sunny-day, hyper-beam, protect, roost, frustration, solar-beam, earthquake, return, dig, double-team, sandstorm, rock-tomb, facade, rest, attract, round, steel-wing, struggle-bug, bulldoze, rock-slide, swagger, sleep-talk, u-turn, substitute, rock-smash]
+  tutorMoves: [air-cutter, bite, body-slam, bug-bite, crunch, defog, double-edge, draco-meteor, dragon-pulse, earth-power, fury-cutter, giga-drain, heat-wave, mud-slap, ominous-wind, outrage, roost, signal-beam, silver-wind, sleep-talk, snore, steel-wing, superpower, swift, tailwind, twister]
+  sourcePage: "246"
+
+- id: flygon
+  name: Flygon
+  types: [Ground, Dragon]
+  baseStats: {HP: 8, Attack: 10, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 10}
+  abilities: {basic: [levitate], advanced: [sand-veil, sand-rush, flutter], high: [tinted-lens]}
+  evolution: [{stage: 1, species: Trapinch}, {stage: 2, species: Vibrava, minLevel: 25}, {stage: 3, species: Flygon, minLevel: 45}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 180.8 lbs. / 82kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Carnivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 6, swim: 4, sky: 7, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6+1, Acrobatics: 4d6+2, Combat: 4d6+2, Stealth: 2d6, Perception: 4d6+1, Focus: 5d6+1}
+  levelUpMoves: {1: [sonic-boom, sand-attack, feint-attack, bide], 5: [mud-slap], 8: [bulldoze], 12: [sand-tomb], 15: [rock-slide], 19: [supersonic], 22: [screech], 26: [earth-power], 29: [dragon-tail], 33: [earthquake], 35: [dragon-breath], 36: [sandstorm], 40: [uproar], 43: [hyper-beam], 45: [dragon-claw], 47: [dragon-rush]}
+  tmMoves: [fly, strength, hone-claws, dragon-claw, toxic, hidden-power, sunny-day, hyper-beam, protect, roost, frustration, solar-beam, earthquake, return, dig, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, round, steel-wing, incinerate, giga-impact, stone-edge, struggle-bug, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, u-turn, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [air-cutter, bite, body-slam, bug-bite, crunch, double-edge, draco-meteor, dragon-pulse, earth-power, fire-punch, fury-cutter, giga-drain, heat-wave, iron-tail, mud-slap, ominous-wind, outrage, roost, signal-beam, silver-wind, sleep-talk, snore, steel-wing, superpower, swift, tailwind, thunder-punch, twister]
+  sourcePage: "247"
+
+- id: sandshrew
+  name: Sandshrew
+  types: [Ground]
+  baseStats: {HP: 5, Attack: 8, Defense: 9, Special Attack: 2, Special Defense: 3, Speed: 4}
+  abilities: {basic: [pickup, quick-curl], advanced: [sand-rush, sand-veil], high: [dig-away]}
+  evolution: [{stage: 1, species: Sandshrew}, {stage: 2, species: Sandslash, minLevel: 20}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Desert, Grassland]
+  capabilities: {overland: 5, swim: 2, burrow: 5, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [tremorsense, {capability: naturewalk, terrains: [Grassland, Desert]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [scratch, defense-curl], 3: [sand-attack], 5: [poison-sting], 7: [rollout], 9: [rapid-spin], 11: [fury-cutter], 14: [magnitude], 17: [swift], 20: [fury-swipes], 23: [sand-tomb], 26: [slash], 30: [dig], 34: [gyro-ball], 38: [swords-dance], 42: [sandstorm], 46: [earthquake]}
+  tmMoves: [cut, strength, hone-claws, toxic, hidden-power, sunny-day, protect, safeguard, frustration, earthquake, return, dig, brick-break, double-team, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, thief, round, fling, shadow-claw, gyro-ball, swords-dance, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [chip-away, counter, crush-claw, endure, flail, metal-claw, mud-shot, night-slash, rapid-spin, rock-climb, rock-slide, rototiller, safeguard, swords-dance]
+  tutorMoves: [body-slam, covet, double-edge, dynamic-punch, earth-power, focus-punch, fury-cutter, iron-tail, knock-off, mud-slap, rollout, seismic-toss, sleep-talk, snore, stealth-rock, super-fang, swift]
+  sourcePage: "355"
+
+- id: sandslash
+  name: Sandslash
+  types: [Ground]
+  baseStats: {HP: 8, Attack: 10, Defense: 11, Special Attack: 5, Special Defense: 6, Speed: 7}
+  abilities: {basic: [rough-skin, quick-curl], advanced: [sand-rush, sand-veil], high: [{options: [dig-away, sand-rush]}]}
+  evolution: [{stage: 1, species: Sandshrew}, {stage: 2, species: Sandslash, minLevel: 20}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 65 lbs. / 29.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Cave, Desert, Grassland]
+  capabilities: {overland: 6, swim: 3, burrow: 6, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [groundshaper, {capability: naturewalk, terrains: [Grassland, Desert]}, tremorsense]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6+1, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {3: [sand-attack], 5: [poison-sting], 7: [rollout], 9: [rapid-spin], 11: [fury-cutter], 14: [magnitude], 17: [swift], 20: [fury-swipes], 22: [crush-claw], 24: [sand-tomb], 28: [slash], 33: [dig], 38: [gyro-ball], 43: [swords-dance], 48: [sandstorm], 53: [earthquake]}
+  tmMoves: [cut, strength, hone-claws, toxic, hidden-power, sunny-day, hyper-beam, protect, safeguard, frustration, earthquake, return, dig, brick-break, double-team, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, thief, round, focus-blast, fling, shadow-claw, giga-impact, stone-edge, gyro-ball, swords-dance, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [body-slam, counter, covet, double-edge, dynamic-punch, earth-power, focus-punch, fury-cutter, iron-tail, knock-off, mud-slap, rollout, seismic-toss, sleep-talk, snore, stealth-rock, super-fang, swift]
+  sourcePage: "356"
+
+- id: diglett
+  name: Diglett
+  types: [Ground]
+  baseStats: {HP: 1, Attack: 6, Defense: 3, Special Attack: 4, Special Defense: 5, Speed: 10}
+  abilities: {basic: [sand-veil, arena-trap], advanced: [sand-force, celebrate], high: [dig-away]}
+  evolution: [{stage: 1, species: Diglett}, {stage: 2, species: Dugtrio, minLevel: 25}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 1.8 lbs. / 0.8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Grassland]
+  capabilities: {overland: 1, burrow: 7, high-jump: 0, long-jump: 0, power: 1}
+  specialCapabilities: [tremorsense, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [sand-attack, scratch], 4: [growl], 7: [astonish], 12: [mud-slap], 15: [magnitude], 18: [bulldoze], 23: [sucker-punch], 26: [mud-bomb], 29: [earth-power], 34: [dig], 37: [slash], 40: [earthquake], 45: [fissure]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, protect, frustration, earthquake, return, dig, double-team, sludge-bomb, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, shadow-claw, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [ancient-power, astonish, beat-up, endure, feint-attack, final-gambit, headbutt, memento, mud-bomb, pursuit, reversal, rock-slide, screech, uproar]
+  tutorMoves: [body-slam, double-edge, earth-power, fury-swipes, mud-slap, sleep-talk, snore, stealth-rock, sucker-punch, uproar]
+  sourcePage: "357"
+
+- id: dugtrio
+  name: Dugtrio
+  types: [Ground]
+  baseStats: {HP: 4, Attack: 8, Defense: 5, Special Attack: 5, Special Defense: 7, Speed: 12}
+  abilities: {basic: [sand-veil, arena-trap], advanced: [sand-force, polycephaly], high: [dig-away]}
+  evolution: [{stage: 1, species: Diglett}, {stage: 2, species: Dugtrio, minLevel: 25}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 73.4 lbs. / 33.3kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Cave, Grassland, Forest]
+  capabilities: {overland: 2, burrow: 9, high-jump: 0, long-jump: 0, power: 4}
+  specialCapabilities: [groundshaper, tremorsense, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 5d6+2, Perception: 4d6+1, Focus: 4d6+1}
+  levelUpMoves: {4: [growl], 7: [astonish], 12: [mud-slap], 15: [magnitude], 18: [bulldoze], 23: [sucker-punch], 26: [sand-tomb], 28: [mud-bomb], 33: [earth-power], 40: [dig], 45: [slash], 50: [earthquake], 57: [fissure]}
+  tmMoves: [cut, hone-claws, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, earthquake, return, dig, double-team, sludge-wave, sludge-bomb, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, shadow-claw, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [body-slam, double-edge, earth-power, fury-swipes, mud-slap, night-slash, rototiller, sleep-talk, snore, stealth-rock, sucker-punch, tri-attack, uproar]
+  heartScaleMoves: [night-slash, rototiller, tri-attack]
+  sourcePage: "358"
+
+- id: cubone
+  name: Cubone
+  types: [Ground]
+  baseStats: {HP: 5, Attack: 5, Defense: 10, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [bone-wielder], advanced: [battle-armor, lightning-rod, rock-head], high: [bone-lord]}
+  evolution: [{stage: 1, species: Cubone}, {stage: 2, species: Marowak, minLevel: 25}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 14.3 lbs. / 6.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Monster]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Mountain, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [darkvision, underdog, {capability: naturewalk, terrains: [Cave, Mountain]}, wielder]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6+1, Perception: 2d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [growl], 3: [tail-whip], 7: [bone-club], 11: [headbutt], 13: [leer], 17: [focus-energy], 21: [bonemerang], 23: [rage], 27: [false-swipe], 31: [thrash], 33: [fling], 37: [bone-rush], 41: [endeavor], 43: [double-edge], 47: [retaliate]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, ice-beam, blizzard, protect, frustration, smack-down, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, false-swipe, fling, incinerate, retaliate, swords-dance, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  eggMoves: [ancient-power, belly-drum, chip-away, detect, double-kick, endure, iron-head, perish-song, rock-slide, screech, skull-bash, swords-dance]
+  tutorMoves: [body-slam, counter, dynamic-punch, earth-power, endeavor, fire-punch, focus-punch, fury-cutter, icy-wind, iron-defense, iron-tail, knock-off, low-kick, mega-kick, mega-punch, mud-slap, seismic-toss, sleep-talk, snore, stealth-rock, thunder-punch, uproar]
+  sourcePage: "359"
+
+- id: marowak
+  name: Marowak
+  types: [Ground]
+  baseStats: {HP: 6, Attack: 8, Defense: 11, Special Attack: 5, Special Defense: 8, Speed: 5}
+  abilities: {basic: [bone-wielder], advanced: [battle-armor, lightning-rod, rock-head], high: [bone-lord]}
+  evolution: [{stage: 1, species: Cubone}, {stage: 2, species: Marowak, minLevel: 25}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 99.2 lbs. / 45kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Monster]
+  diet: [Herbivore]
+  habitat: [Cave, Mountain, Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [darkvision, wielder, {capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 4d6+1, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {3: [tail-whip], 7: [bone-club], 11: [headbutt], 13: [leer], 17: [focus-energy], 21: [bonemerang], 23: [rage], 27: [false-swipe], 33: [thrash], 37: [fling], 43: [bone-rush], 49: [endeavor], 53: [double-edge], 59: [retaliate]}
+  tmMoves: [strength, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, protect, frustration, smack-down, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, attract, thief, round, echoed-voice, focus-blast, false-swipe, fling, incinerate, retaliate, giga-impact, stone-edge, swords-dance, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [body-slam, counter, dynamic-punch, earth-power, endeavor, fire-punch, focus-punch, fury-cutter, icy-wind, iron-defense, iron-tail, knock-off, low-kick, mega-kick, mega-punch, mud-slap, outrage, seismic-toss, sleep-talk, snore, stealth-rock, thunder-punch, uproar]
+  sourcePage: "360"
+
+- id: gligar
+  name: Gligar
+  types: [Ground, Flying]
+  baseStats: {HP: 7, Attack: 8, Defense: 11, Special Attack: 4, Special Defense: 7, Speed: 9}
+  abilities: {basic: [hyper-cutter, sand-veil], advanced: [immunity, poison-touch], high: [ambush]}
+  evolution: [{stage: 1, species: Gligar}, {stage: 2, species: Gliscor, minLevel: 25, condition: Holding Razor Fang at Night, item: razor-fang}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 142.9 lbs. / 64.8kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Bug]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Cave, Desert, Forest, Mountain]
+  capabilities: {overland: 4, swim: 2, sky: 4, burrow: 3, high-jump: 2, long-jump: 2, power: 3}
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [poison-sting], 4: [sand-attack], 7: [harden], 10: [knock-off], 13: [quick-attack], 16: [fury-cutter], 19: [feint-attack], 22: [acrobatics], 27: [slash], 30: [u-turn], 35: [screech], 40: [x-scissor], 45: [sky-uppercut], 50: [swords-dance], 55: [guillotine]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, taunt, protect, rain-dance, roost, frustration, earthquake, return, dig, brick-break, double-team, sludge-bomb, sandstorm, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, false-swipe, fling, acrobatics, payback, rock-polish, stone-edge, swords-dance, struggle-bug, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, u-turn, substitute, rock-smash, dark-pulse]
+  eggMoves: [agility, baton-pass, counter, cross-poison, double-edge, feint, metal-claw, night-slash, poison-tail, power-trick, razor-wind, rock-climb, sand-tomb, wing-attack]
+  tutorMoves: [aqua-tail, bug-bite, dark-pulse, dream-eater, earth-power, fury-cutter, iron-tail, knock-off, roost, sleep-talk, snore, stealth-rock, steel-wing, swift, tailwind]
+  sourcePage: "361"
+
+- id: gliscor
+  name: Gliscor
+  types: [Ground, Flying]
+  baseStats: {HP: 8, Attack: 10, Defense: 13, Special Attack: 5, Special Defense: 8, Speed: 10}
+  abilities: {basic: [hyper-cutter, sand-veil], advanced: [poison-heal, poison-touch], high: [ambush]}
+  evolution: [{stage: 1, species: Gligar}, {stage: 2, species: Gliscor, minLevel: 25, condition: Holding Razor Fang at Night, item: razor-fang}]
+  height: 6’ 7” / 2m
+  size: Medium
+  weight: 93.7 lbs. / 42.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Carnivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, sky: 6, burrow: 4, high-jump: 2, long-jump: 3, power: 5}
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 4d6, Stealth: 4d6+1, Perception: 4d6+1, Focus: 3d6+1}
+  levelUpMoves: {4: [sand-attack], 7: [harden], 10: [knock-off], 13: [quick-attack], 16: [fury-cutter], 19: [feint-attack], 22: [acrobatics], 27: [slash], 30: [u-turn], 35: [screech], 40: [x-scissor], 45: [sky-uppercut], 50: [swords-dance], 55: [guillotine]}
+  tmMoves: [cut, strength, hone-claws, toxic, venoshock, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, roost, frustration, earthquake, return, dig, brick-break, double-team, sludge-bomb, sandstorm, rock-tomb, aerial-ace, torment, facade, rest, attract, thief, round, steel-wing, false-swipe, fling, acrobatics, payback, giga-impact, rock-polish, stone-edge, swords-dance, struggle-bug, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, u-turn, substitute, rock-smash, dark-pulse]
+  tutorMoves: [aqua-tail, bug-bite, dark-pulse, defog, dream-eater, earth-power, fire-fang, fury-cutter, guillotine, ice-fang, iron-tail, knock-off, mud-slap, poison-jab, roost, sky-attack, sleep-talk, snore, stealth-rock, steel-wing, swift, tailwind, thunder-fang]
+  heartScaleMoves: [fire-fang, guillotine, ice-fang, poison-jab, thunder-fang]
+  sourcePage: "362"
+
+- id: phanpy
+  name: Phanpy
+  types: [Ground]
+  baseStats: {HP: 9, Attack: 6, Defense: 6, Special Attack: 4, Special Defense: 4, Speed: 4}
+  abilities: {basic: [pickup, frisk], advanced: [sand-veil, sand-rush], high: [sand-force]}
+  evolution: [{stage: 1, species: Phanpy}, {stage: 2, species: Donphan, minLevel: 25}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 73.9 lbs. / 33.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Forest, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6+1, Perception: 2d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [defense-curl, growl, odor-sleuth, tackle], 6: [flail], 10: [rollout], 15: [natural-gift], 19: [endure], 24: [slam], 28: [take-down], 33: [charm], 37: [last-resort], 42: [double-edge]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, protect, frustration, earthquake, return, double-team, sandstorm, rock-tomb, facade, rest, attract, round, echoed-voice, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [ancient-power, body-slam, counter, endeavor, fissure, focus-energy, head-smash, heavy-slam, ice-shard, mud-slap, play-rough, snore]
+  tutorMoves: [ancient-power, earth-power, endeavor, gunk-shot, iron-tail, knock-off, last-resort, mud-slap, rollout, seed-bomb, snore, stealth-rock, superpower]
+  sourcePage: "363"
+
+- id: donphan
+  name: Donphan
+  types: [Ground]
+  baseStats: {HP: 9, Attack: 12, Defense: 12, Special Attack: 6, Special Defense: 6, Speed: 5}
+  abilities: {basic: [sturdy, frisk], advanced: [sand-veil, sand-rush], high: [sand-force]}
+  evolution: [{stage: 1, species: Phanpy}, {stage: 2, species: Donphan, minLevel: 25}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 264.6 lbs. / 120kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Forest, Mountain]}, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6+1}
+  levelUpMoves: {6: [rapid-spin], 10: [rollout], 15: [assurance], 19: [knock-off], 24: [slam], 25: [fury-attack], 30: [magnitude], 37: [scary-face], 43: [earthquake], 50: [giga-impact]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, earthquake, return, double-team, sandstorm, rock-tomb, facade, rest, attract, round, echoed-voice, giga-impact, rock-polish, stone-edge, gyro-ball, bulldoze, rock-slide, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [ancient-power, block, body-slam, bounce, bulldoze, counter, double-edge, earth-power, endeavor, fire-fang, flail, gunk-shot, horn-attack, hyper-voice, iron-defense, iron-tail, knock-off, last-resort, mud-slap, odor-sleuth, rollout, seed-bomb, sleep-talk, snore, stealth-rock, superpower, thunder-fang]
+  heartScaleMoves: [bulldoze, fire-fang, thunder-fang]
+  sourcePage: "364"
+
+- id: baltoy
+  name: Baltoy
+  types: [Ground, Psychic]
+  baseStats: {HP: 4, Attack: 4, Defense: 6, Special Attack: 4, Special Defense: 7, Speed: 6}
+  abilities: {basic: [levitate], advanced: [own-tempo, sand-veil, perception], high: [inner-focus]}
+  evolution: [{stage: 1, species: Baltoy}, {stage: 2, species: Claydol, minLevel: 35}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 47.4 lbs. / 21.5kg
+  weightClass: 2
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Cave]
+  capabilities: {overland: 1, swim: 3, levitate: 1, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [dead-silent, underdog, volatile-bomb]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6+1, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [confusion, harden], 4: [rapid-spin], 7: [mud-slap], 10: [heal-block], 13: [rock-tomb], 16: [psybeam], 19: [ancient-power], 22: [cosmic-power], 25: [power-trick], 28: [self-destruct], 31: [extrasensory], 34: [guard-split, power-split], 37: [earth-power], 40: [sandstorm], 43: [imprison], 46: [explosion]}
+  tmMoves: [psyshock, calm-mind, toxic, hidden-power, sunny-day, ice-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, smack-down, earthquake, return, dig, psychic, shadow-ball, double-team, reflect, sandstorm, rock-tomb, facade, rest, round, charge-beam, explosion, rock-polish, flash, gyro-ball, psych-up, bulldoze, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, dazzling-gleam]
+  tutorMoves: [ally-switch, ancient-power, double-edge, drill-run, earth-power, gravity, magic-coat, mud-slap, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, telekinesis, trick, wonder-room, zen-headbutt]
+  sourcePage: "365"
+
+- id: claydol
+  name: Claydol
+  types: [Ground, Psychic]
+  baseStats: {HP: 6, Attack: 7, Defense: 11, Special Attack: 7, Special Defense: 12, Speed: 8}
+  abilities: {basic: [levitate], advanced: [own-tempo, sand-veil, perception], high: [clay-cannons]}
+  evolution: [{stage: 1, species: Baltoy}, {stage: 2, species: Claydol, minLevel: 35}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 238.1 lbs. / 108kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Cave]
+  capabilities: {overland: 1, swim: 4, levitate: 3, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [dead-silent, volatile-bomb]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6+2, Combat: 2d6, Stealth: 2d6+1, Perception: 5d6+1, Focus: 5d6+1}
+  levelUpMoves: {4: [rapid-spin], 7: [mud-slap], 10: [heal-block], 13: [rock-tomb], 16: [psybeam], 19: [ancient-power], 22: [cosmic-power], 25: [power-trick], 28: [self-destruct], 31: [extrasensory], 34: [guard-split, power-split], 36: [hyper-beam], 40: [earth-power], 46: [sandstorm], 52: [imprison], 58: [explosion]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, ice-beam, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, smack-down, earthquake, return, dig, psychic, shadow-ball, double-team, reflect, sandstorm, rock-tomb, facade, rest, round, charge-beam, explosion, giga-impact, rock-polish, flash, stone-edge, gyro-ball, psych-up, bulldoze, rock-slide, dream-eater, grass-knot, swagger, sleep-talk, substitute, trick-room, rock-smash, dazzling-gleam]
+  tutorMoves: [ally-switch, ancient-power, double-edge, drill-run, earth-power, gravity, magic-coat, mud-slap, recycle, role-play, signal-beam, skill-swap, sleep-talk, snore, stealth-rock, telekinesis, teleport, trick, wonder-room, zen-headbutt]
+  heartScaleMoves: [teleport]
+  sourcePage: "366"
+
+- id: hippopotas
+  name: Hippopotas
+  types: [Ground]
+  baseStats: {HP: 7, Attack: 7, Defense: 8, Special Attack: 4, Special Defense: 4, Speed: 3}
+  abilities: {basic: [sand-stream, oblivious], advanced: [sand-force, deep-sleep], high: [sand-rush]}
+  evolution: [{stage: 1, species: Hippopotas}, {stage: 2, species: Hippowdon, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 109.1 lbs. / 49.5kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 16
+  diet: [Herbivore]
+  habitat: [Cave, Desert]
+  capabilities: {overland: 4, swim: 2, burrow: 2, high-jump: 0, long-jump: 1, power: 5}
+  specialCapabilities: [tremorsense, {capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 1d6, Combat: 2d6, Stealth: 2d6+1, Perception: 2d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [sand-attack, tackle], 7: [bite], 13: [yawn], 19: [take-down], 25: [sand-tomb], 31: [crunch], 37: [earthquake], 44: [double-edge], 50: [fissure]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, protect, frustration, earthquake, return, dig, double-team, sandstorm, rock-tomb, facade, rest, attract, round, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [body-slam, curse, revenge, sand-tomb, slack-off, sleep-talk, spit-up, stockpile, swallow, whirlwind]
+  tutorMoves: [earth-power, iron-tail, mud-slap, sleep-talk, snore, stealth-rock, superpower, water-pulse]
+  sourcePage: "367"
+
+- id: hippowdon
+  name: Hippowdon
+  types: [Ground]
+  baseStats: {HP: 10, Attack: 11, Defense: 12, Special Attack: 7, Special Defense: 7, Speed: 5}
+  abilities: {basic: [sand-stream, arena-trap], advanced: [sand-force, enduring-rage], high: [sand-rush]}
+  evolution: [{stage: 1, species: Hippopotas}, {stage: 2, species: Hippowdon, minLevel: 30}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 661.4 lbs. / 300kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Cave, Desert]
+  capabilities: {overland: 5, swim: 3, burrow: 3, high-jump: 0, long-jump: 1, power: 9}
+  specialCapabilities: [groundshaper, {capability: naturewalk, terrains: [Desert]}, tremorsense]
+  skills: {Athletics: 3d6+2, Acrobatics: 1d6, Combat: 4d6+1, Stealth: 2d6+2, Perception: 3d6+1, Focus: 4d6+1}
+  levelUpMoves: {7: [bite], 13: [yawn], 19: [dig, take-down], 25: [sand-tomb], 31: [crunch], 40: [earthquake], 50: [double-edge], 60: [fissure]}
+  tmMoves: [strength, roar, toxic, hidden-power, sunny-day, hyper-beam, protect, frustration, earthquake, return, dig, double-team, sandstorm, rock-tomb, facade, rest, attract, round, giga-impact, stone-edge, bulldoze, rock-slide, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [earth-power, fire-fang, ice-fang, iron-head, iron-tail, mud-slap, sleep-talk, snore, stealth-rock, superpower, thunder-fang, water-pulse]
+  heartScaleMoves: [fire-fang, ice-fang, thunder-fang]
+  sourcePage: "368"
+
+- id: drilbur
+  name: Drilbur
+  types: [Ground]
+  baseStats: {HP: 6, Attack: 9, Defense: 4, Special Attack: 3, Special Defense: 5, Speed: 7}
+  abilities: {basic: [sand-rush, sand-force], advanced: [mold-breaker, sand-veil], high: [parry]}
+  evolution: [{stage: 1, species: Drilbur}, {stage: 2, species: Excadrill, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 18.7 lbs. / 8.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 2, burrow: 6, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [tremorsense, {capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6+1, Stealth: 3d6+1, Perception: 2d6+1, Focus: 2d6+1}
+  levelUpMoves: {1: [mud-sport, scratch], 5: [rapid-spin], 8: [mud-slap], 12: [fury-swipes], 15: [metal-claw], 19: [dig], 22: [hone-claws], 26: [slash], 29: [rock-slide], 33: [earthquake], 36: [swords-dance], 40: [sandstorm], 43: [drill-run], 47: [fissure]}
+  tmMoves: [cut, strength, hone-claws, toxic, hidden-power, protect, frustration, earthquake, return, dig, brick-break, double-team, sludge-bomb, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, round, fling, shadow-claw, swords-dance, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  eggMoves: [crush-claw, earth-power, iron-defense, metal-sound, rapid-spin, rock-climb, skull-bash, submission]
+  tutorMoves: [drill-run, earth-power, iron-defense, sleep-talk, snore, stealth-rock]
+  dataNote: The Combat Skill is printed “2d6+!”.
+  sourcePage: "369"
+
+- id: excadrill
+  name: Excadrill
+  types: [Ground, Steel]
+  baseStats: {HP: 11, Attack: 14, Defense: 6, Special Attack: 5, Special Defense: 7, Speed: 9}
+  abilities: {basic: [sand-rush, sand-force], advanced: [mold-breaker, sand-veil], high: [parry]}
+  evolution: [{stage: 1, species: Drilbur}, {stage: 2, species: Excadrill, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 89.1 lbs. / 40.4kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 4, burrow: 8, high-jump: 1, long-jump: 2, power: 6}
+  specialCapabilities: [groundshaper, {capability: naturewalk, terrains: [Cave, Mountain]}, tremorsense]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6+1, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {5: [rapid-spin], 8: [mud-slap], 12: [fury-swipes], 15: [metal-claw], 19: [dig], 22: [hone-claws], 26: [slash], 29: [rock-slide], 31: [horn-drill], 36: [earthquake], 42: [swords-dance], 49: [sandstorm], 55: [drill-run], 62: [fissure]}
+  tmMoves: [cut, strength, hone-claws, toxic, hidden-power, hyper-beam, protect, frustration, earthquake, return, dig, brick-break, double-team, sludge-bomb, sandstorm, rock-tomb, aerial-ace, facade, rest, attract, round, focus-blast, fling, shadow-claw, giga-impact, swords-dance, bulldoze, rock-slide, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
+  tutorMoves: [drill-run, earth-power, iron-defense, iron-head, magnet-rise, sleep-talk, snore, stealth-rock]
+  sourcePage: "370"
+
+- id: golett
+  name: Golett
+  types: [Ground, Ghost]
+  baseStats: {HP: 6, Attack: 7, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [iron-fist, klutz], advanced: [bodyguard, hustle], high: [no-guard]}
+  evolution: [{stage: 1, species: Golett}, {stage: 2, species: Golurk, minLevel: 40}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 202.8 lbs. / 92kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [darkvision, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 2d6+2, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6+2}
+  levelUpMoves: {1: [astonish, defense-curl, pound], 5: [mud-slap], 9: [rollout], 13: [shadow-punch], 17: [iron-defense], 21: [mega-punch], 25: [magnitude], 30: [dynamic-punch], 35: [night-shade], 40: [curse], 45: [earthquake], 50: [hammer-arm], 55: [focus-punch]}
+  tmMoves: [strength, toxic, hidden-power, ice-beam, protect, rain-dance, safeguard, frustration, earthquake, return, psychic, shadow-ball, brick-break, double-team, rock-tomb, facade, rest, thief, low-sweep, round, focus-blast, fling, rock-polish, flash, gyro-ball, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, drain-punch, earth-power, fire-punch, gravity, ice-punch, icy-wind, iron-defense, low-kick, magic-coat, signal-beam, sleep-talk, snore, stealth-rock, superpower, telekinesis, thunder-punch]
+  sourcePage: "371"
+
+- id: golurk
+  name: Golurk
+  types: [Ground, Ghost]
+  baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 6, Special Defense: 8, Speed: 6}
+  abilities: {basic: [iron-fist, klutz], advanced: [bodyguard, prime-fury], high: [no-guard]}
+  evolution: [{stage: 1, species: Golett}, {stage: 2, species: Golurk, minLevel: 40}]
+  height: 9’ 0” / 2.8m
+  size: Large
+  weight: 727.5 lbs. / 330kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 6, swim: 3, sky: 5, high-jump: 2, long-jump: 2, power: 14}
+  specialCapabilities: [darkvision, groundshaper]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 2d6, Perception: 4d6+1, Focus: 5d6+2}
+  levelUpMoves: {5: [mud-slap], 9: [rollout], 13: [shadow-punch], 17: [iron-defense], 21: [mega-punch], 25: [magnitude], 30: [dynamic-punch], 35: [night-shade], 40: [curse], 43: [heavy-slam], 50: [earthquake], 60: [hammer-arm], 70: [focus-punch], 75: [phantom-force]}
+  tmMoves: [fly, strength, toxic, hidden-power, ice-beam, hyper-beam, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, earthquake, return, psychic, shadow-ball, brick-break, double-team, rock-tomb, facade, rest, thief, low-sweep, round, focus-blast, fling, charge-beam, giga-impact, rock-polish, flash, stone-edge, gyro-ball, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, substitute, flash-cannon, rock-smash, power-up-punch, confide]
+  tutorMoves: [block, drain-punch, earth-power, fire-punch, focus-punch, gravity, ice-punch, icy-wind, iron-defense, low-kick, magic-coat, phantom-force, signal-beam, sleep-talk, snore, stealth-rock, superpower, telekinesis, thunder-punch, zen-headbutt]
+  heartScaleMoves: [focus-punch, phantom-force]
+  sourcePage: "372"
+
+- id: stunfisk
+  name: Stunfisk
+  types: [Ground, Electric]
+  baseStats: {HP: 11, Attack: 7, Defense: 8, Special Attack: 8, Special Defense: 10, Speed: 3}
+  abilities: {basic: [static, mud-dweller], advanced: [oblivious, own-tempo], high: [volt-absorb]}
+  evolution: [{stage: 1, species: Stunfisk}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 24.3 lbs. / 11kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Indeterminate]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Freshwater, Marsh]
+  capabilities: {overland: 4, burrow: 3, swim: 3, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [tremorsense, zapper]
+  skills: {Athletics: 2d6+2, Acrobatics: 2d6, Combat: 1d6, Stealth: 4d6+2, Perception: 3d6+1, Focus: 4d6+1}
+  levelUpMoves: {1: [mud-sport, mud-slap, water-gun, tackle], 5: [bide], 9: [thunder-shock], 13: [mud-shot], 17: [camouflage], 21: [mud-bomb], 25: [discharge], 30: [endure], 35: [bounce], 40: [muddy-water], 45: [thunderbolt], 50: [revenge], 55: [flail], 61: [fissure]}
+  tmMoves: [surf, toxic, hidden-power, protect, rain-dance, frustration, thunderbolt, thunder, earthquake, return, dig, double-team, sludge-wave, sludge-bomb, sandstorm, rock-tomb, facade, rest, attract, round, scald, payback, flash, stone-edge, thunder-wave, bulldoze, rock-slide, infestation, swagger, sleep-talk, substitute]
+  eggMoves: [astonish, curse, earth-power, eerie-impulse, me-first, pain-split, reflect-type, shock-wave, sleep-talk, spark, spite, yawn]
+  tutorMoves: [aqua-tail, bounce, earth-power, electroweb, endeavor, fissure, flail, foul-play, magnet-rise, pain-split, sleep-talk, snore, spite, stealth-rock, uproar]
+  heartScaleMoves: [fissure, flail]
+  sourcePage: "606"
+
+- id: landorus-incarnate-forme
+  name: Landorus Incarnate Forme
+  species: Landorus
+  types: [Ground, Flying]
+  baseStats: {HP: 9, Attack: 13, Defense: 9, Special Attack: 12, Special Defense: 8, Speed: 10}
+  abilities: {basic: [intimidate], advanced: [frisk, defiant, run-away], high: [healer]}
+  evolution: [{stage: 1, species: Landorus}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 149.9 lbs. / 68kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [guster, groundshaper, therian-forme]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+3, Combat: 4d6, Stealth: 6d6+3, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [block, mud-shot, rock-tomb], 7: [imprison], 13: [punishment], 19: [bulldoze], 25: [rock-throw], 31: [extrasensory], 37: [swords-dance], 43: [earth-power], 49: [rock-slide], 55: [earthquake], 61: [sandstorm], 67: [fissure], 73: [stone-edge], 79: [hammer-arm], 85: [outrage]}
+  signatureMoves: [earthquake, fissure]
+  tmMoves: [fly, strength, calm-mind, toxic, bulk-up, hidden-power, hyper-beam, protect, frustration, smack-down, earthquake, return, dig, psychic, brick-break, double-team, sludge-wave, sludge-bomb, sandstorm, rock-tomb, facade, rest, attract, round, focus-blast, fling, explosion, payback, giga-impact, rock-polish, stone-edge, swords-dance, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash]
+  tutorMoves: [block, earth-power, fissure, gravity, hammer-arm, iron-tail, knock-off, mud-shot, outrage, role-play, sleep-talk, snore, stealth-rock, superpower]
+  heartScaleMoves: [fissure, hammer-arm, mud-shot, outrage]
+  sourcePage: "708"
+
+- id: landorus-therian-forme
+  name: Landorus Therian Forme
+  species: Landorus
+  types: [Ground, Flying]
+  baseStats: {HP: 9, Attack: 15, Defense: 9, Special Attack: 11, Special Defense: 8, Speed: 9}
+  abilities: {basic: [sand-force], advanced: [frisk, defiant, run-away], high: [healer]}
+  evolution: [{stage: 1, species: Landorus}]
+  height: 4’ 11” / 1.5m
+  size: Large
+  weight: 149.9 lbs. / 68kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 40
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 8, swim: 6, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [groundshaper, {capability: mountable-x, value: 1}, tremorsense]
+  skills: {Athletics: 6d6+3, Acrobatics: 3d6, Combat: 5d6+3, Stealth: 4d6+3, Perception: 5d6, Focus: 3d6}
+  levelUpMoves: {1: [block, mud-shot, rock-tomb], 7: [imprison], 13: [punishment], 19: [bulldoze], 25: [rock-throw], 31: [extrasensory], 37: [swords-dance], 43: [earth-power], 49: [rock-slide], 55: [earthquake], 61: [sandstorm], 67: [fissure], 73: [stone-edge], 79: [hammer-arm], 85: [outrage]}
+  signatureMoves: [earthquake, fissure]
+  tmMoves: [fly, strength, calm-mind, toxic, bulk-up, hidden-power, hyper-beam, protect, frustration, smack-down, earthquake, return, dig, psychic, brick-break, double-team, sludge-wave, sludge-bomb, sandstorm, rock-tomb, facade, rest, attract, round, focus-blast, fling, explosion, payback, giga-impact, rock-polish, stone-edge, swords-dance, bulldoze, rock-slide, grass-knot, swagger, sleep-talk, u-turn, substitute, rock-smash]
+  tutorMoves: [block, earth-power, fissure, gravity, hammer-arm, iron-tail, knock-off, mud-shot, outrage, role-play, sleep-talk, snore, stealth-rock, superpower]
+  heartScaleMoves: [fissure, hammer-arm, mud-shot, outrage]
+  sourcePage: "709"
+
+- id: groudon
+  name: Groudon
+  types: [Ground]
+  baseStats: {HP: 10, Attack: 15, Defense: 14, Special Attack: 10, Special Defense: 9, Speed: 9}
+  abilities: {basic: [drought], advanced: [solar-power, sun-blanket, mold-breaker], high: [sand-force]}
+  evolution: [{stage: 1, species: Groudon}]
+  height: 11’ 6” / 3.5m
+  size: Gigantic
+  weight: 2094.4 lbs. / 950kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Omnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 8, swim: 6, burrow: 8, high-jump: 2, long-jump: 2, power: 14}
+  specialCapabilities: [firestarter, groundshaper, glow, heater, materializer, {capability: mountable-x, value: 1}, {capability: naturewalk, terrains: [Mountain, Cave]}, tremorsense]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 5d6, Stealth: 2d6, Perception: 4d6, Focus: 3d6+2}
+  levelUpMoves: {1: [ancient-power, mud-shot], 5: [scary-face], 15: [earth-power], 20: [lava-plume], 30: [rest], 35: [earthquake], 45: [precipice-blades], 50: [bulk-up], 60: [solar-beam], 65: [fissure], 75: [fire-blast], 80: [hammer-arm], 90: [eruption]}
+  signatureMoves: [precipice-blades, eruption]
+  tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, bulk-up, hidden-power, sunny-day, hyper-beam, protect, safeguard, frustration, solar-beam, smack-down, thunderbolt, thunder, earthquake, return, dig, brick-break, double-team, flamethrower, sandstorm, fire-blast, rock-tomb, aerial-ace, facade, rest, round, overheat, focus-blast, fling, incinerate, shadow-claw, giga-impact, rock-polish, stone-edge, thunder-wave, swords-dance, psych-up, bulldoze, rock-slide, dragon-tail, swagger, sleep-talk, substitute, rock-smash, power-up-punch]
+  tutorMoves: [ancient-power, block, body-slam, counter, defense-curl, double-edge, dragon-pulse, dynamic-punch, earth-power, fire-punch, fury-cutter, iron-head, iron-tail, mega-kick, mega-punch, mud-slap, rollout, seismic-toss, sleep-talk, snore, stealth-rock, swift, thunder-punch, uproar]
+  forms: [{name: Mega Evolution, types: [Ground, Fire], ability: heat-mirage, statChanges: {Attack: 3, Defense: 2, Special Attack: 5}}]
+  sourcePage: "731"

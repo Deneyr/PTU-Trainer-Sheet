@@ -32,9 +32,9 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | File | Role |
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
-| `data/coverage.yaml` | Inventory of every page of both books: transcribed, applied, missing (and what it waits for) or no rule. `tests/coverage.test.js` checks it |
+| `data/coverage.yaml` | Inventory of every page of the books: transcribed, applied, missing (and what it waits for) or no rule. `tests/coverage.test.js` checks it |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 366 `abilities`, 5 `abilityKeywords`, 646 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 36 `rules` (reference rules), 21 `itemSections`, 429 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 78 `capabilities`, `capabilityGroups`, `damageChart`, `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 397 `abilities`, 5 `abilityKeywords`, 647 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 41 `rules` (reference rules), 21 `itemSections`, 430 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 88 `capabilities`, `capabilityGroups`, `damageChart`, 735 `species`, `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
@@ -72,6 +72,8 @@ Values that must not be confused:
 - **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition. A source with a `scope` is made in one entry of a `[Branch]` Class (Researcher's Field Feature).
 - **Abilities and Moves of the Trainer** are derived by `trainerAbilities()` and `trainerMoves()`, never stored: the options chosen in a `choice` with `of: ability` or `of: move`, the `ability` of a chosen option (Embrace, Oath), and the `ability` and `move` links in `grants`. `state.trainerMoves` only holds what is entered by hand, such as weapon Moves. `elementsOf(kind, item)` also returns the ones meant for a Pokémon (`pokemon`) or for a time (`temporary`), which only appear in the rules.
 - **Capabilities** are derived too. Those with a figure (`value` in the catalogue) come from `trainerCapabilities()`; the Special ones from `trainerSpecialCapabilities()`, with their sources and the terrains of Naturewalk. Abilities, Moves and items list theirs in a `capabilities` field, because their ids are only unique in their own list; Features and Edges use `grants`.
+- **Species** are only read for now, from the Pokédex search of the party tab. Their entry links to the rules of what it names: rules opened from other rules get a BACK button (`rulesTrail`).
+- **Placeholders** (`placeholder: true`) are elements a book names without their rules. They keep links valid until a later version completes them; `sourceLine()` says so on the sheet.
 - **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate.
 - **Gear cards** are the player's own design: name, description, socket and Stat bonuses. `itemId`, `itemVariant` and `weapon` (`{type, arcane, moves}`) are optional, and a name alone never links a card. `equipmentEffects()` sums the `equipped` effects of the linked items worn, and `weaponMoves()` derives the Moves of equipped Weapons.
 - **Free Training Feature:** derived by `freeTrainingEntry()`, never stored. It is the first Training Feature whose prerequisites are unmet, or else the first one.
@@ -113,7 +115,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
 3. In progress: every Class, Feature, Edge, Ability, Move, item, Poké Edge and Capability of both books is in full text (`effect`). Equipped gear applies its permanent effects. Coverage is proved page by page in `data/coverage.yaml`: update it with each transcription. What is still missing there waits for an unfinished part of the sheet. Use the books' full text instead of summaries.
-4. In progress: rules versions. The engine, the patch format (`data/README.md`) and the choice on the sheet are done; no official patch is transcribed yet. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
+4. In progress: rules versions. The engine, the patch format (`data/README.md`) and the choice on the sheet are done; the next version, `homebrew`, isn't written yet: it starts by completing the placeholders listed in `PENDING.md`. `data/trunk.yaml` is a linear trunk: Core + GoT + Pokédex Playtest, then later versions, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 
 The remaining technical debt comes after the site complies with the database and the books (steps above and "Known gaps"): it is listed in `TECHNICAL_DEBT.md`. Add to that list any display defect you notice. Until then, only fix debt that blocks the current work.
@@ -122,7 +124,7 @@ Each character stores its rules version; the site setting is only the default fo
 
 ## PTU rules reference
 
-Printed page numbers equal PDF page numbers in both books. "GoT" is *Game of Throhs*, an optional supplement. The Pokédex PDFs are out of scope for now.
+Printed page numbers equal PDF page numbers in both books. "GoT" is *Game of Throhs*, an optional supplement. The Pokédex Playtest 1.05+ (generations 1–6) is in the base version. The Alola and Galar ones are left out, as they depend on later patches (decided by the user).
 
 **General (Core p. 219):** always round down. Percentages add. Specific rules beat general ones.
 

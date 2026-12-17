@@ -1,0 +1,64 @@
+# The Capabilities of the species that change form, and those whose rules the Pokédex doesn’t print (`placeholder: true`).
+
+groups: []
+capabilities:
+  - id: therian-forme
+    name: Therian Forme
+    group: Special
+    effect: "The User changes to its Therian Forme if holding a Reveal Glass, and uses its Incarnate Form otherwise."
+    sourcePage: "704"
+
+  - id: sky-forme
+    name: Sky Forme
+    group: Special
+    effect: "Shaymin can transform into its Sky Forme in sunlight when it has Gracidea, a rare type of flower, nearby. Shaymin will be forced to revert into its normal form if it is hit by an Ice Type Move, if it touches ice or if the sun is no longer shining"
+    sourcePage: "719"
+
+  - id: multiform
+    name: Multiform
+    group: Special
+    effect: Deoxys may change into its different forms at-will as an Extended Action outside of battle. Prepare stats for its four forms if you intend to use a Deoxys.
+    sourcePage: "725"
+
+  - id: dragon-fusion
+    name: Dragon Fusion
+    group: Special
+    effect: "The user can merge with a willing Zekrom as an Extended Action to turn into the Zekrom Fusion Forme, and with a willing Reshiram to turn into its Reshiram Fusion Forme. The respective Zekrom and Reshiram are absorbed and disappear while Fused. The user may unmerge as an Extended Action, and its partner then reappears. All XP earned while Fused is split evenly between Kyurem and its partner."
+    sourcePage: "735"
+
+  - id: origin-forme
+    name: Origin Forme
+    group: Special
+    effect: "Giratina is in its Origin Forme when in the Reverse World or when it holds part of Reverse World with in, outside of the Reverse World. Otherwise, Giratina changes into its Altered Forme."
+    sourcePage: "740"
+
+  - id: confined
+    name: Confined
+    group: Special
+    effect: "If Hoopa’s Confined Form is exposed to the Prison Bottle and the bottle is uncorked, the dark spirit within the bottle will change Hoopa to its Unbound Forme for three full days. After that, the Prison Bottle cannot be activated again for three days. If the Prison Bottle is destroyed, Hoopa becomes permanently Unbound until a new Prison Bottle is created and used to seal the dark power controlling Hoopa. While Unbound, Hoopa is always Enraged and cannot be cured of this condition. Additionally some of its Ghost-Typed Moves are changed to different Dark Type Moves.\nHyperspace Hole becomes Hyperspace Fury.\nShadow Ball becomes Dark Pulse\nPhantom Force becomes Knock Off"
+    sourcePage: "747"
+
+  - id: forme-change
+    name: Forme Change
+    group: Special
+    placeholder: true
+    sourcePage: "418"
+
+  - id: illusory-disguise
+    name: Illusory Disguise
+    group: Special
+    placeholder: true
+    sourcePage: "544"
+
+  - id: leaf-crafter
+    name: Leaf Crafter
+    group: Special
+    placeholder: true
+    sourcePage: "72"
+
+  - id: sticky-hold
+    name: Sticky Hold
+    group: Special
+    effect: The Pokémon’s held items cannot be stolen, switched, destroyed or dropped.
+    dataNote: The Pokédex lists it among the Capabilities without its rules. They are those of the Ability Sticky Hold (Core p. 331).
+    sourcePage: "341"

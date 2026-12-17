@@ -1,0 +1,376 @@
+# Species of the families whose first Stage has the first Type Fairy, in the order of the book.
+
+- id: cleffa
+  name: Cleffa
+  types: [Fairy]
+  baseStats: {HP: 5, Attack: 3, Defense: 3, Special Attack: 5, Special Defense: 6, Speed: 2}
+  abilities: {basic: [cute-charm, magic-guard], advanced: [friend-guard, frisk], high: [unaware]}
+  evolution: [{stage: 1, species: Cleffa}, {stage: 2, species: Clefairy, minLevel: 10}, {stage: 3, species: Clefable, minLevel: 20, condition: Moon Stone, item: moon-stone}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 6.6 lbs. / 3kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Fairy]
+  hatchDays: 4
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 3, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 1d6+1, Acrobatics: 2d6+2, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [charm, pound], 4: [encore], 7: [sing], 10: [sweet-kiss], 13: [copycat], 16: [magical-leaf]}
+  tmMoves: [psyshock, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, return, dig, psychic, shadow-ball, double-team, reflect, flamethrower, fire-blast, facade, rest, attract, round, echoed-voice, fling, incinerate, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute]
+  eggMoves: [amnesia, aromatherapy, belly-drum, covet, fake-tears, heal-pulse, metronome, mimic, misty-terrain, present, splash, stored-power, substitute, tickle, wish]
+  tutorMoves: [after-you, body-slam, counter, covet, defense-curl, double-edge, endeavor, gravity, helping-hand, hyper-voice, icy-wind, iron-tail, last-resort, magic-coat, mega-kick, mega-punch, mud-slap, recycle, role-play, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, soft-boiled, telekinesis, trick, uproar, water-pulse, wonder-room, work-up, zen-headbutt]
+  sourcePage: "236"
+
+- id: clefairy
+  name: Clefairy
+  types: [Fairy]
+  baseStats: {HP: 7, Attack: 5, Defense: 5, Special Attack: 6, Special Defense: 7, Speed: 4}
+  abilities: {basic: [cute-charm, magic-guard], advanced: [friend-guard, frisk], high: [unaware]}
+  evolution: [{stage: 1, species: Cleffa}, {stage: 2, species: Clefairy, minLevel: 10}, {stage: 3, species: Clefable, minLevel: 20, condition: Moon Stone, item: moon-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 16.5 lbs. / 7.5kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6+1, Focus: 3d6+2}
+  levelUpMoves: {4: [encore], 7: [sing], 10: [double-slap], 13: [defense-curl], 16: [follow-me], 19: [bestow], 22: [wake-up-slap], 25: [minimize], 28: [stored-power], 31: [metronome], 34: [cosmic-power], 37: [lucky-chant], 40: [body-slam], 43: [moonlight], 46: [moonblast], 49: [gravity], 52: [meteor-mash], 55: [healing-wish], 58: [after-you]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, ice-beam, blizzard, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, dig, psychic, shadow-ball, brick-break, double-team, reflect, flamethrower, fire-blast, facade, rest, attract, round, echoed-voice, fling, charge-beam, incinerate, retaliate, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [after-you, body-slam, bounce, counter, covet, defense-curl, disarming-voice, double-edge, drain-punch, dynamic-punch, endeavor, fire-punch, focus-punch, gravity, heal-bell, healing-wish, helping-hand, hyper-voice, ice-punch, icy-wind, iron-tail, knock-off, last-resort, magic-coat, mega-kick, mega-punch, mimic, mud-slap, natural-gift, recycle, role-play, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snatch, snore, soft-boiled, stealth-rock, telekinesis, thunder-punch, trick, uproar, water-pulse, work-up, wonder-room, zen-headbutt]
+  heartScaleMoves: [after-you, disarming-voice, healing-wish]
+  dataNote: The Type of Lucky Chant is printed “Psychic”.
+  sourcePage: "237"
+
+- id: clefable
+  name: Clefable
+  types: [Fairy]
+  baseStats: {HP: 10, Attack: 7, Defense: 7, Special Attack: 10, Special Defense: 9, Speed: 6}
+  abilities: {basic: [cute-charm, magic-guard], advanced: [friend-guard, frisk], high: [unaware]}
+  evolution: [{stage: 1, species: Cleffa}, {stage: 2, species: Clefairy, minLevel: 10}, {stage: 3, species: Clefable, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 4’ 3” / 1.3m
+  size: Medium
+  weight: 88.2 lbs. / 40kg
+  weightClass: 3
+  genderRatio: 25
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Cave]}]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+2, Combat: 2d6+2, Stealth: 3d6, Perception: 4d6+1, Focus: 4d6+3}
+  levelUpMoves: {4: [encore], 7: [sing], 10: [double-slap], 13: [defense-curl], 16: [follow-me], 19: [bestow], 22: [wake-up-slap], 25: [minimize], 28: [stored-power], 31: [metronome], 34: [cosmic-power], 37: [lucky-chant], 40: [body-slam], 43: [moonlight], 46: [moonblast], 49: [gravity], 52: [meteor-mash], 55: [healing-wish], 58: [after-you]}
+  tmMoves: [strength, psyshock, calm-mind, toxic, hidden-power, sunny-day, ice-beam, blizzard, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, thunderbolt, thunder, return, dig, psychic, shadow-ball, brick-break, double-team, reflect, flamethrower, fire-blast, facade, rest, attract, round, echoed-voice, focus-blast, fling, charge-beam, incinerate, retaliate, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [after-you, body-slam, bounce, counter, covet, defense-curl, disarming-voice, double-slap, double-edge, drain-punch, dynamic-punch, endeavor, fire-punch, focus-punch, gravity, heal-bell, helping-hand, hyper-voice, ice-punch, icy-wind, iron-tail, knock-off, last-resort, magic-coat, mega-kick, mega-punch, metronome, mimic, minimize, mud-slap, natural-gift, recycle, role-play, rollout, seismic-toss, shock-wave, signal-beam, sing, sleep-talk, snatch, snore, soft-boiled, stealth-rock, telekinesis, thunder-punch, trick, uproar, water-pulse, work-up, wonder-room, zen-headbutt]
+  heartScaleMoves: [disarming-voice, double-slap, metronome, minimize, sing]
+  dataNote: The Type of Lucky Chant is printed “Psychic”.
+  sourcePage: "238"
+
+- id: togepi
+  name: Togepi
+  types: [Fairy]
+  baseStats: {HP: 4, Attack: 2, Defense: 7, Special Attack: 4, Special Defense: 7, Speed: 2}
+  abilities: {basic: [hustle, serene-grace], advanced: [cute-charm, gentle-vibe], high: [super-luck]}
+  evolution: [{stage: 1, species: Togepi}, {stage: 2, species: Togetic, minLevel: 10}, {stage: 3, species: Togekiss, minLevel: 30, condition: Shiny Stone, item: shiny-stone}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 3.3 lbs. / 1.5kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Fairy]
+  hatchDays: 4
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 3, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [charm, growl], 5: [metronome], 9: [sweet-kiss], 13: [yawn], 17: [encore], 21: [follow-me], 25: [bestow], 29: [wish], 33: [ancient-power], 37: [safeguard], 41: [baton-pass], 45: [double-edge], 49: [last-resort], 53: [after-you]}
+  tmMoves: [psyshock, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, reflect, fire-blast, facade, rest, attract, round, echoed-voice, fling, incinerate, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, dazzling-gleam, confide]
+  eggMoves: [extrasensory, foresight, future-sight, lucky-chant, mirror-move, morning-sun, nasty-plot, peck, present, psych-up, psycho-shift, secret-power, stored-power, substitute]
+  tutorMoves: [after-you, body-slam, counter, covet, defense-curl, endeavor, heal-bell, hyper-voice, last-resort, magic-coat, mega-kick, mega-punch, mimic, mud-slap, role-play, rollout, seismic-toss, shock-wave, signal-beam, sleep-talk, snore, soft-boiled, swift, telekinesis, trick, uproar, water-pulse, work-up, zen-headbutt]
+  sourcePage: "239"
+
+- id: togetic
+  name: Togetic
+  types: [Fairy, Flying]
+  baseStats: {HP: 6, Attack: 4, Defense: 9, Special Attack: 8, Special Defense: 11, Speed: 4}
+  abilities: {basic: [hustle, serene-grace], advanced: [cute-charm, gentle-vibe], high: [super-luck]}
+  evolution: [{stage: 1, species: Togepi}, {stage: 2, species: Togetic, minLevel: 10}, {stage: 3, species: Togekiss, minLevel: 30, condition: Shiny Stone, item: shiny-stone}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 7.1 lbs. / 3.2kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Flying, Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 3, sky: 5, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+1, Combat: 2d6-1, Stealth: 3d6, Perception: 3d6+1, Focus: 3d6+2}
+  levelUpMoves: {5: [metronome], 9: [sweet-kiss], 13: [yawn], 14: [fairy-wind], 17: [encore], 21: [follow-me], 29: [wish], 33: [ancient-power], 37: [safeguard], 41: [baton-pass], 45: [double-edge], 49: [last-resort], 53: [after-you]}
+  tmMoves: [fly, psyshock, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, solar-beam, return, psychic, shadow-ball, brick-break, double-team, reflect, fire-blast, aerial-ace, facade, rest, attract, round, echoed-voice, steel-wing, fling, incinerate, retaliate, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, dazzling-gleam, confide]
+  tutorMoves: [after-you, air-cutter, ancient-power, body-slam, counter, covet, defense-curl, drain-punch, endeavor, focus-punch, heal-bell, heat-wave, hyper-voice, last-resort, magic-coat, magical-leaf, mega-kick, mega-punch, mimic, mud-slap, natural-gift, ominous-wind, roost, role-play, rollout, seismic-toss, shock-wave, secret-power, signal-beam, silver-wind, sleep-talk, snore, soft-boiled, sky-attack, steel-wing, sweet-kiss, swift, tailwind, telekinesis, trick, uproar, water-pulse, work-up, zen-headbutt]
+  heartScaleMoves: [magical-leaf, sweet-kiss]
+  sourcePage: "240"
+
+- id: togekiss
+  name: Togekiss
+  types: [Fairy, Flying]
+  baseStats: {HP: 9, Attack: 5, Defense: 10, Special Attack: 12, Special Defense: 12, Speed: 8}
+  abilities: {basic: [hustle, serene-grace], advanced: [cute-charm, gentle-vibe], high: [super-luck]}
+  evolution: [{stage: 1, species: Togepi}, {stage: 2, species: Togetic, minLevel: 10}, {stage: 3, species: Togekiss, minLevel: 30, condition: Shiny Stone, item: shiny-stone}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 83.8 lbs. / 38kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Flying, Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 3, swim: 3, sky: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [guster]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 2d6, Perception: 4d6+1, Focus: 4d6+3}
+  levelUpMoves: {5: [metronome], 9: [sweet-kiss], 13: [yawn], 14: [fairy-wind], 17: [encore], 21: [follow-me], 29: [wish], 33: [ancient-power], 37: [safeguard], 41: [baton-pass], 45: [double-edge], 49: [last-resort], 53: [after-you]}
+  tmMoves: [fly, psyshock, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, roost, safeguard, frustration, solar-beam, return, psychic, shadow-ball, brick-break, double-team, reflect, flamethrower, fire-blast, aerial-ace, facade, rest, attract, round, echoed-voice, steel-wing, fling, incinerate, retaliate, giga-impact, flash, thunder-wave, psych-up, dream-eater, grass-knot, swagger, sleep-talk, substitute, rock-smash, dazzling-gleam, confide]
+  tutorMoves: [air-cutter, after-you, air-slash, ancient-power, aura-sphere, body-slam, counter, covet, defense-curl, defog, drain-punch, endeavor, extreme-speed, focus-punch, heal-bell, heat-wave, hyper-voice, last-resort, magic-coat, mega-kick, mega-punch, mimic, mud-slap, natural-gift, ominous-wind, pluck, roost, role-play, rollout, secret-power, seismic-toss, signal-beam, silver-wind, sleep-talk, snore, soft-boiled, sky-attack, steel-wing, swift, tailwind, telekinesis, trick, twister, uproar, water-pulse, work-up, zen-headbutt]
+  heartScaleMoves: [after-you, air-slash, aura-sphere, extreme-speed, sky-attack]
+  sourcePage: "241"
+
+- id: flabebe
+  name: Flabébé
+  types: [Fairy]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 6, Special Defense: 8, Speed: 4}
+  abilities: {basic: [flower-power], advanced: [flower-veil, overgrow, perception], high: [symbiosis]}
+  evolution: [{stage: 1, species: Flabébé}, {stage: 2, species: Floette, minLevel: 15}, {stage: 3, species: Florges, minLevel: 30, condition: Shiny Stone, item: shiny-stone}]
+  height: 0’ 04” / 0.1m
+  size: Small
+  weight: 0.2 lbs. / 0.1kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6+2, Perception: 3d6, Focus: 2d6+2}
+  levelUpMoves: {1: [tackle, vine-whip], 6: [fairy-wind], 10: [lucky-chant], 15: [razor-leaf], 20: [wish], 22: [magical-leaf], 24: [grassy-terrain], 28: [petal-blizzard], 33: [aromatherapy], 37: [misty-terrain], 41: [moonblast], 45: [petal-dance], 48: [solar-beam]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, double-team, facade, rest, attract, round, echoed-voice, energy-ball, flash, grass-knot, swagger, sleep-talk, substitute, nature-power, dazzling-gleam, confide]
+  eggMoves: [camouflage, captivate, copycat]
+  tutorMoves: [after-you, covet, endeavor, giga-drain, heal-bell, helping-hand, magic-coat, seed-bomb, snore, synthesis, worry-seed]
+  sourcePage: "242"
+
+- id: floette
+  name: Floette
+  types: [Fairy]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 8, Special Defense: 10, Speed: 5}
+  abilities: {basic: [flower-power], advanced: [flower-veil, overgrow, perception], high: [symbiosis]}
+  evolution: [{stage: 1, species: Flabébé}, {stage: 2, species: Floette, minLevel: 15}, {stage: 3, species: Florges, minLevel: 30, condition: Shiny Stone, item: shiny-stone}]
+  height: 0’ 08” / 0.2m
+  size: Small
+  weight: 2 lbs. / 0.9kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 2, swim: 2, levitate: 6, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+1, Combat: 1d6, Stealth: 3d6+2, Perception: 3d6, Focus: 4d6+2}
+  levelUpMoves: {1: [tackle, vine-whip], 6: [fairy-wind], 10: [lucky-chant], 15: [razor-leaf], 20: [wish], 25: [magical-leaf], 27: [grassy-terrain], 33: [petal-blizzard], 38: [aromatherapy], 43: [misty-terrain], 46: [moonblast], 51: [petal-dance], 58: [solar-beam]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, double-team, facade, rest, attract, round, echoed-voice, energy-ball, flash, grass-knot, swagger, sleep-talk, substitute, nature-power, dazzling-gleam, confide]
+  tutorMoves: [after-you, covet, endeavor, giga-drain, heal-bell, helping-hand, light-of-ruin, magic-coat, seed-bomb, snore, synthesis, worry-seed]
+  sourcePage: "243"
+
+- id: florges
+  name: Florges
+  types: [Fairy]
+  baseStats: {HP: 8, Attack: 7, Defense: 7, Special Attack: 11, Special Defense: 15, Speed: 8}
+  abilities: {basic: [flower-power], advanced: [flower-veil, overgrow, perception], high: [symbiosis]}
+  evolution: [{stage: 1, species: Flabébé}, {stage: 2, species: Floette, minLevel: 15}, {stage: 3, species: Florges, minLevel: 30, condition: Shiny Stone, item: shiny-stone}]
+  height: 3’ 07” / 1.1m
+  size: Medium
+  weight: 22 lbs. / 10kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 2, levitate: 6, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Grassland, Forest]}]
+  skills: {Athletics: 3d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6+2}
+  levelUpMoves: {1: [tackle, vine-whip], 6: [fairy-wind], 10: [lucky-chant], 15: [razor-leaf], 20: [wish], 25: [magical-leaf], 27: [grassy-terrain], 33: [petal-blizzard], 38: [aromatherapy], 43: [misty-terrain], 46: [moonblast], 51: [petal-dance], 58: [solar-beam]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, hyper-beam, protect, rain-dance, safeguard, frustration, solar-beam, return, psychic, double-team, facade, rest, attract, round, echoed-voice, energy-ball, giga-impact, flash, grass-knot, swagger, sleep-talk, substitute, nature-power, dazzling-gleam, confide]
+  tutorMoves: [after-you, covet, disarming-voice, endeavor, flower-shield, giga-drain, grass-knot, heal-bell, helping-hand, light-of-ruin, magic-coat, seed-bomb, snore, synthesis, worry-seed]
+  heartScaleMoves: [disarming-voice, flower-shield, grass-knot]
+  sourcePage: "244"
+
+- id: snubbull
+  name: Snubbull
+  types: [Fairy]
+  baseStats: {HP: 6, Attack: 8, Defense: 5, Special Attack: 4, Special Defense: 4, Speed: 3}
+  abilities: {basic: [intimidate, run-away], advanced: [rattled, quick-feet], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Snubbull}, {stage: 2, species: Granbull, minLevel: 20}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 17.2 lbs. / 7.8kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Field, Fairy]
+  hatchDays: 10
+  diet: [Carnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [tracker, {capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6-1, Stealth: 2d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, tail-whip], 7: [bite], 13: [lick], 19: [headbutt], 25: [roar], 31: [rage], 37: [play-rough], 43: [payback], 49: [crunch]}
+  tmMoves: [strength, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, solar-beam, thunderbolt, thunder, earthquake, return, dig, shadow-ball, brick-break, double-team, reflect, flamethrower, sludge-bomb, fire-blast, torment, facade, rest, attract, thief, round, overheat, fling, incinerate, payback, retaliate, thunder-wave, bulldoze, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl, power-up-punch, dazzling-gleam, confide]
+  eggMoves: [close-combat, crunch, double-edge, fake-tears, feint-attack, fire-fang, focus-punch, heal-bell, ice-fang, metronome, mimic, present, reflect, smelling-salts, snore, thunder-fang]
+  tutorMoves: [body-slam, charm, counter, covet, defense-curl, double-edge, dynamic-punch, fire-punch, fire-fang, heal-bell, hyper-voice, ice-punch, ice-fang, last-resort, low-kick, mega-kick, mega-punch, mud-slap, scary-face, seismic-toss, shock-wave, sleep-talk, snore, super-fang, superpower, thunder-punch, thunder-fang, water-pulse, work-up]
+  heartScaleMoves: [fire-fang, ice-fang, thunder-fang]
+  sourcePage: "273"
+
+- id: granbull
+  name: Granbull
+  types: [Fairy]
+  baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 6, Special Defense: 6, Speed: 5}
+  abilities: {basic: [intimidate, run-away], advanced: [rattled, defeatist], high: [strong-jaw]}
+  evolution: [{stage: 1, species: Snubbull}, {stage: 2, species: Granbull, minLevel: 20}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 107.4 lbs. / 48.7kg
+  weightClass: 3
+  genderRatio: 25
+  eggGroups: [Field, Fairy]
+  diet: [Carnivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 2, power: 5}
+  specialCapabilities: [tracker]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {7: [bite], 13: [lick], 19: [headbutt], 27: [roar], 35: [rage], 43: [play-rough], 51: [payback], 59: [crunch], 67: [outrage]}
+  tmMoves: [strength, roar, toxic, bulk-up, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, solar-beam, thunderbolt, thunder, earthquake, return, dig, shadow-ball, brick-break, double-team, reflect, flamethrower, sludge-bomb, fire-blast, rock-tomb, torment, facade, rest, attract, thief, round, overheat, focus-blast, fling, incinerate, payback, retaliate, giga-impact, stone-edge, thunder-wave, bulldoze, rock-slide, swagger, sleep-talk, substitute, wild-charge, rock-smash, snarl, power-up-punch, dazzling-gleam, confide]
+  tutorMoves: [body-slam, charm, counter, covet, defense-curl, double-edge, dynamic-punch, fire-punch, fire-fang, focus-punch, heal-bell, hyper-voice, ice-punch, ice-fang, iron-tail, last-resort, low-kick, mega-kick, mega-punch, mud-slap, outrage, scary-face, seismic-toss, shock-wave, sleep-talk, snore, super-fang, superpower, thunder-punch, thunder-fang, water-pulse, work-up]
+  heartScaleMoves: [charm, fire-fang, ice-fang, outrage, scary-face, thunder-fang]
+  sourcePage: "274"
+
+- id: spritzee
+  name: Spritzee
+  types: [Fairy]
+  baseStats: {HP: 8, Attack: 5, Defense: 6, Special Attack: 6, Special Defense: 7, Speed: 2}
+  abilities: {basic: [aroma-veil], advanced: [healer, blessed-touch, interference], high: [confidence]}
+  evolution: [{stage: 1, species: Spritzee}, {stage: 2, species: Aromatisse, minLevel: 20, condition: Holding Sachet, item: sachet}]
+  height: 0’ 08” / 0.2m
+  size: Small
+  weight: 1.1 lbs. / 0.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Fairy]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland, Forest]
+  capabilities: {overland: 2, swim: 2, sky: 4, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [sweet-scent, fairy-wind], 6: [sweet-kiss], 8: [odor-sleuth], 13: [echoed-voice], 17: [calm-mind], 21: [draining-kiss], 25: [aromatherapy], 29: [attract], 31: [moonblast], 35: [charm], 38: [flail], 42: [misty-terrain], 44: [skill-swap], 48: [psychic], 50: [disarming-voice]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, frustration, thunderbolt, return, psychic, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, energy-ball, charge-beam, flash, gyro-ball, psych-up, dream-eater, swagger, sleep-talk, substitute, flash-cannon, trick-room, dazzling-gleam, confide]
+  eggMoves: [captivate, disable, refresh, wish]
+  tutorMoves: [after-you, covet, endeavor, heal-bell, helping-hand, magic-coat, skill-swap, snore]
+  sourcePage: "560"
+
+- id: aromatisse
+  name: Aromatisse
+  types: [Fairy]
+  baseStats: {HP: 10, Attack: 7, Defense: 7, Special Attack: 10, Special Defense: 9, Speed: 3}
+  abilities: {basic: [aroma-veil], advanced: [healer, blessed-touch, interference], high: [confidence]}
+  evolution: [{stage: 1, species: Spritzee}, {stage: 2, species: Aromatisse, minLevel: 20, condition: Holding Sachet, item: sachet}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 34.2 lbs. / 15.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Grassland, Forest]
+  capabilities: {overland: 4, swim: 2, sky: 6, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [alluring]
+  skills: {Athletics: 4d6, Acrobatics: 4d6+2, Combat: 3d6, Stealth: 3d6, Perception: 4d6+2, Focus: 4d6+1}
+  levelUpMoves: {1: [sweet-scent, fairy-wind], 6: [sweet-kiss], 8: [odor-sleuth], 13: [echoed-voice], 17: [calm-mind], 21: [draining-kiss], 25: [aromatherapy], 29: [attract], 31: [moonblast], 35: [charm], 38: [flail], 42: [misty-terrain], 44: [skill-swap], 48: [psychic], 50: [disarming-voice], 57: [reflect], 64: [psych-up]}
+  tmMoves: [calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, return, psychic, double-team, reflect, torment, facade, rest, attract, round, echoed-voice, energy-ball, charge-beam, giga-impact, flash, gyro-ball, psych-up, dream-eater, swagger, sleep-talk, substitute, flash-cannon, trick-room, dazzling-gleam, confide]
+  tutorMoves: [after-you, aromatic-mist, covet, drain-punch, endeavor, heal-bell, heal-pulse, helping-hand, magic-coat, skill-swap, snore]
+  heartScaleMoves: [aromatic-mist, heal-pulse]
+  sourcePage: "561"
+
+- id: swirlix
+  name: Swirlix
+  types: [Fairy]
+  baseStats: {HP: 6, Attack: 5, Defense: 7, Special Attack: 6, Special Defense: 6, Speed: 5}
+  abilities: {basic: [sweet-veil], advanced: [frisk, lunchbox, unburden], high: [gluttony]}
+  evolution: [{stage: 1, species: Swirlix}, {stage: 2, species: Slurpuff, minLevel: 20, condition: Holding Whipped Dream, item: whipped-dream}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 7.7 lbs. / 3.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Fairy]
+  hatchDays: 10
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6+2, Focus: 3d6+1}
+  levelUpMoves: {1: [sweet-scent, tackle], 5: [fairy-wind], 8: [play-nice], 10: [fake-tears], 13: [round], 17: [cotton-spore], 21: [endeavor], 26: [aromatherapy], 31: [draining-kiss], 36: [energy-ball], 41: [cotton-guard], 45: [wish], 49: [play-rough], 58: [light-screen], 67: [safeguard]}
+  tmMoves: [surf, calm-mind, toxic, hidden-power, sunny-day, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, double-team, flamethrower, facade, rest, attract, thief, round, energy-ball, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, dazzling-gleam, confide]
+  eggMoves: [after-you, belly-drum, copycat, yawn]
+  tutorMoves: [after-you, covet, endeavor, gastro-acid, heal-bell, helping-hand, magic-coat, snore]
+  sourcePage: "562"
+
+- id: slurpuff
+  name: Slurpuff
+  types: [Fairy]
+  baseStats: {HP: 8, Attack: 8, Defense: 9, Special Attack: 9, Special Defense: 8, Speed: 7}
+  abilities: {basic: [sweet-veil], advanced: [frisk, lunchbox, unburden], high: [gluttony]}
+  evolution: [{stage: 1, species: Swirlix}, {stage: 2, species: Slurpuff, minLevel: 20, condition: Holding Whipped Dream, item: whipped-dream}]
+  height: 2’ 07” / 0.8m
+  size: Small
+  weight: 11 lbs. / 5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 7, swim: 3, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [alluring]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6, Perception: 5d6+2, Focus: 5d6}
+  levelUpMoves: {1: [sweet-scent, tackle], 5: [fairy-wind], 8: [play-nice], 10: [fake-tears], 13: [round], 17: [cotton-spore], 21: [endeavor], 26: [aromatherapy], 31: [draining-kiss], 36: [energy-ball], 41: [cotton-guard], 45: [wish], 49: [play-rough], 58: [light-screen], 67: [safeguard]}
+  tmMoves: [surf, calm-mind, toxic, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, safeguard, frustration, thunderbolt, return, psychic, double-team, flamethrower, facade, rest, attract, thief, round, energy-ball, giga-impact, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, dazzling-gleam, confide]
+  tutorMoves: [after-you, covet, drain-punch, endeavor, gastro-acid, heal-bell, helping-hand, magic-coat, snore]
+  sourcePage: "563"
+
+- id: xerneas
+  name: Xerneas
+  types: [Fairy]
+  baseStats: {HP: 13, Attack: 13, Defense: 10, Special Attack: 13, Special Defense: 10, Speed: 10}
+  abilities: {basic: [{ability: type-aura, choice: Fairy}], advanced: [magic-guard, pressure, wonder-skin], high: [life-force]}
+  evolution: [{stage: 1, species: Xerneas}]
+  height: 9’ 10” / 3m
+  size: Huge
+  weight: 474 lbs. / 215kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  hatchDays: 75
+  diet: [Phototroph]
+  habitat: [Grassland, Forest]
+  capabilities: {overland: 8, swim: 5, high-jump: 3, long-jump: 4, power: 9}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, sprouter, telepath, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 4d6+2, Stealth: 3d6, Perception: 4d6, Focus: 6d6+2}
+  levelUpMoves: {1: [heal-pulse, aromatherapy, ingrain, take-down], 10: [light-screen], 15: [aurora-beam], 22: [gravity], 28: [geomancy], 36: [moonblast], 43: [megahorn], 51: [night-slash], 55: [horn-leech], 59: [psych-up], 63: [misty-terrain], 72: [nature-power], 80: [close-combat], 88: [giga-impact], 93: [outrage]}
+  tmMoves: [cut, psyshock, calm-mind, roar, toxic, hail, hidden-power, sunny-day, hyper-beam, light-screen, protect, rain-dance, frustration, thunderbolt, thunder, return, psychic, double-team, reflect, facade, rest, round, echoed-voice, focus-blast, giga-impact, flash, thunder-wave, psych-up, rock-slide, grass-knot, swagger, sleep-talk, substitute, flash-cannon, nature-power, dazzling-gleam, confide]
+  tutorMoves: [block, endeavor, gravity, hyper-voice, outrage, snore, wonder-room, zen-headbutt]
+  sourcePage: "742"

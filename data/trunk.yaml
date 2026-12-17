@@ -2,4 +2,4 @@
 
 - id: base
   name: Core 1.05 + Game of Throhs
-  packs: [01-core, 02-game-of-throhs]
+  packs: [01-core, 02-game-of-throhs, 03-pokedex]

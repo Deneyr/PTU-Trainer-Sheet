@@ -10,7 +10,7 @@ const owned = sheet => Object.fromEntries([...sheet.trainerSpecialCapabilities()
 const movement = sheet => { const { sky, levitate, burrow, teleporter } = sheet.trainerCapabilities(); return plain({ sky, levitate, burrow, teleporter }); };
 
 test('every Capability is there, by group and page', () => {
-  const count = key => catalog.capabilities.reduce((sum, item) => ({ ...sum, [item[key]]: (sum[item[key]] || 0) + 1 }), {});
+  const count = key => catalog.capabilities.filter(item => item.source === 'core').reduce((sum, item) => ({ ...sum, [item[key]]: (sum[item[key]] || 0) + 1 }), {});
   assert.deepEqual(count('group'), { Basic: 2, Jumping: 2, Movement: 6, Special: 68 });
   assert.deepEqual(count('sourcePage'), { 222: 1, 223: 9, 303: 6, 304: 17, 305: 11, 306: 9, 307: 11, 308: 8, 309: 6 });
   assert.equal(catalog.capabilities[0].details[0].items.length, 16, 'Power values 1 to 16');

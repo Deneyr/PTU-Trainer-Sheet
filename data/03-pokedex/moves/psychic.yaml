@@ -1,0 +1,6 @@
+# Named in the Pokédex, which doesn’t print their rules: `placeholder: true` until a later rules version gives them.
+
+- id: hyperspace-hole
+  name: Hyperspace Hole
+  placeholder: true
+  sourcePage: "746"
