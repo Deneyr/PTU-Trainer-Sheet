@@ -1,0 +1,96 @@
+# Page-by-page inventory of both books. tests/coverage.test.js checks that every page is listed once, and that the pages
+# marked transcribed are the ones the catalogue cites.
+#
+# status
+#   transcribed  in full text in the catalogue
+#   applied      a rule the code applies (where: the file), without its text
+#   missing      rules not transcribed yet. until: what they wait for (see "Rules not transcribed" in PENDING.md)
+#   none         no rule to transcribe: presentation, example, advice or setting
+# also: what the page has besides its status
+
+- book: core
+  pages: 508
+  entries:
+    - { pages: 1–9, topic: "Cover, credits, contents, introduction", status: none }
+    - { pages: 10–11, topic: What is Pokémon?, status: none }
+    - { pages: 12–15, topic: "Trainer creation: Background, Edges, Features, Combat Stats", status: applied, where: "skill-creation-engine.js, progression-engine.js" }
+    - { pages: 16, topic: Derived Stats and Weight Class, status: applied, where: "capability-engine.js, app.js" }
+    - { pages: 17–18, topic: "Description, starting Pokémon and money, quick-start steps", status: applied, where: app.js }
+    - { pages: 19–21, topic: Character Advancement, status: applied, where: progression-engine.js }
+    - { pages: 22, topic: Retraining, status: missing, until: retraining }
+    - { pages: 23–32, topic: "Tips for new players, Trainer archetypes", status: none }
+    - { pages: 33–34, topic: "Skills: Ranks, dice and Difficulty Checks", status: missing, until: reference, also: Ranks are applied by skill-edge-engine.js }
+    - { pages: 35–51, topic: "The 17 Skills: their uses and example Difficulty Checks", status: missing, until: reference, also: their Edges are transcribed from pp. 52–56 }
+    - { pages: 52–56, topic: Edges, status: transcribed }
+    - { pages: 57–58, topic: "How to read Features, Feature Tags", status: missing, until: reference, also: Class and Ranked rules are applied }
+    - { pages: 59–64, topic: General Features, status: transcribed, also: "the shared rules of Orders, Training and Stratagems (pp. 60–61) repeat p. 58" }
+    - { pages: 65–66, topic: "Introduction to Trainer Classes, how to read them", status: none, also: the limit of four Classes is applied }
+    - { pages: 67–72, topic: Class list, status: transcribed, also: the points of each role are printed as symbols and are missing }
+    - { pages: 73, topic: Introductory Classes, status: none }
+    - { pages: 74–89, topic: "Ace Trainer, Capture Specialist, Commander, Coordinator, Hobbyist, Mentor", status: transcribed }
+    - { pages: 90–91, topic: Battling Style Classes, status: none }
+    - { pages: 92–109, topic: "Cheerleader, Duelist, Enduring Soul, Juggler, Rider, Taskmaster, Trickster", status: transcribed }
+    - { pages: 110, topic: Specialist Team Classes, status: none }
+    - { pages: 111–128, topic: "Stat Ace, Style Expert, Type Ace", status: transcribed }
+    - { pages: 129, topic: Professional Classes, status: transcribed }
+    - { pages: 130–151, topic: "Chef, Chronicler, Fashionista, Researcher, Survivalist", status: transcribed }
+    - { pages: 152–153, topic: Fighter Classes, status: transcribed }
+    - { pages: 154–173, topic: "Athlete, Dancer, Hunter, Martial Artist, Musician, Provocateur, Rogue, Roughneck, Tumbler", status: transcribed }
+    - { pages: 174–175, topic: Supernatural Classes, status: transcribed }
+    - { pages: 176–195, topic: "Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath, Warper", status: transcribed }
+    - { pages: 196–197, topic: "Pokémon introduction, reading a Pokédex entry", status: none }
+    - { pages: 198–203, topic: "Managing Pokémon: Stats, Natures, Abilities, Moves, Skills, levels, evolution, training, Experience Chart", status: missing, until: pokemon }
+    - { pages: 204–205, topic: Poké Edges, status: transcribed }
+    - { pages: 206, topic: Mega Evolution, status: missing, until: pokemon }
+    - { pages: 207–209, topic: Sample Pokémon builds, status: none }
+    - { pages: 210–215, topic: "Loyalty, breeding, captures, Pokémon Disposition", status: missing, until: pokemon }
+    - { pages: 216, topic: Pokémon Fossils, status: missing, until: pokemon, also: the item table is transcribed }
+    - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: missing, until: pokemon }
+    - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: missing, until: reference, also: the number of Action Points is applied by app.js }
+    - { pages: 222–223, topic: Basic Capabilities, status: transcribed }
+    - { pages: 224–225, topic: "Playing with Pokémon, tips for players", status: none }
+    - { pages: 226–239, topic: "Combat: initiative, actions, movement, Combat Stages, attacks, damage, Type Effectiveness", status: missing, until: combat, also: "the Damage Charts (p. 237) are transcribed, and the Evasion limits (p. 234) applied by app.js" }
+    - { pages: 240, topic: Struggle Attacks, status: applied, where: equipment-engine.js, also: the Capabilities that change them are in their own text }
+    - { pages: 241–248, topic: "Combat Maneuvers, improvised attacks, Take a Breather, Status Afflictions", status: missing, until: combat }
+    - { pages: 249, topic: "Suffocating, falling damage", status: missing, until: combat }
+    - { pages: 250–252, topic: "Injuries, death, resting", status: missing, until: combat, also: the cut in maximum Hit Points is applied by app.js }
+    - { pages: 253–260, topic: Combat demo, status: none }
+    - { pages: 261–265, topic: "Contests: Stats, stages, Voltage, Experience", status: missing, until: contests }
+    - { pages: 266, topic: Contest Effects, status: missing, until: contests, also: each Move names its own }
+    - { pages: 267–268, topic: Contest demo, status: none }
+    - { pages: 269–270, topic: Contest variants, status: missing, until: contests }
+    - { pages: 271–302, topic: "Gear and items, Weapon Moves", status: transcribed }
+    - { pages: 303–309, topic: Special Capabilities, status: transcribed }
+    - { pages: 310–336, topic: Abilities and their keywords, status: transcribed }
+    - { pages: 337, topic: "How to read Moves: Frequencies, Accuracy Checks", status: missing, until: reference }
+    - { pages: 338–344, topic: Move and Range Keywords, status: transcribed, also: "Effect Ranges (p. 338) and the diagrams (pp. 343–344) are missing" }
+    - { pages: 345, topic: Range and blocking terrain, status: missing, until: combat }
+    - { pages: 346–435, topic: Moves, status: transcribed }
+    - { pages: 436, topic: Glossary, status: missing, until: reference }
+    - { pages: 437–459, topic: "Running the game: campaigns, leagues, Pokémon habitats, sessions, starters", status: none }
+    - { pages: 460, topic: Pokémon Experience for an encounter, status: missing, until: pokemon }
+    - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app.js }
+    - { pages: 462–463, topic: "Money, shops", status: none }
+    - { pages: 464, topic: "Tutors, Chefs, Fashionistas and Breeders for hire", status: transcribed, also: only the prices of items made by Classes }
+    - { pages: 465–466, topic: Setting Skill Check Difficulties, status: missing, until: reference }
+    - { pages: 467, topic: Shiny Pokémon, status: none }
+    - { pages: 468–469, topic: "Type changes: Move Sync and Type Sync", status: missing, until: pokemon }
+    - { pages: 470–495, topic: "End-game Pokémon, NPCs, encounters, gyms, boss templates, common pitfalls", status: none, also: tools for the Game Master }
+    - { pages: 496, topic: Optional rules, status: missing, until: pokemon }
+    - { pages: 497–504, topic: "Charts repeated from pp. 203, 214, 222, 237–248, 266 and 342", status: none }
+    - { pages: 505–508, topic: "Blank sheets, back cover", status: none }
+
+- book: game-of-throhs
+  pages: 121
+  entries:
+    - { pages: 1–4, topic: "Cover, credits, contents, introduction", status: none }
+    - { pages: 5–30, topic: "Fantasy campaigns: genres, settings, the supernatural", status: none }
+    - { pages: 31–33, topic: Fantasy Pokémon variants, status: missing, until: pokemon, also: "with a Capability of their own, Machine Spirit (p. 32)" }
+    - { pages: 34–35, topic: "Variants of Honedge, Samurott, Kabutops and Rapidash", status: transcribed, also: only their new Moves and Ability; the variants wait for the Pokédex }
+    - { pages: 36, topic: Variants of Cofagrigus, status: missing, until: pokemon }
+    - { pages: 37–43, topic: Alchemy and Alchemized Items, status: transcribed }
+    - { pages: 44–45, topic: Arcane Weapons and their Moves, status: transcribed }
+    - { pages: 46, topic: Introduction to the Classes, status: none }
+    - { pages: 47, topic: General Edges and Features, status: transcribed }
+    - { pages: 48–93, topic: The 22 Classes, status: transcribed }
+    - { pages: 94–121, topic: "Campaign settings: Six Duchies, Visiwa", status: none }

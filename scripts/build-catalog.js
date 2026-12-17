@@ -66,6 +66,8 @@ const FIELDS = {
     dataNote: 'string', sourcePage: 'string!', prerequisites: 'string!', relations: 'object'
   },
   keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' },
+  // pattern: the regular expression that finds it in the Range of a Move.
+  rangeKeyword: { id: 'string!', name: 'string!', pattern: 'string!', effect: 'string!', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
     id: 'string!', name: 'string!', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
@@ -155,7 +157,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {};
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {};
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -170,7 +172,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     for (const { record, file } of readList('generalFeature', `${dir}/general-features.yaml`)) {
       features.push({ file, record: { ...record, source } });
     }
-    for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['keyword', 'ability-keywords', abilityKeywords], ['keyword', 'move-keywords', moveKeywords]]) {
+    for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['keyword', 'ability-keywords', abilityKeywords], ['keyword', 'move-keywords', moveKeywords], ['rangeKeyword', 'range-keywords', rangeKeywords]]) {
       for (const { record, file } of readOptional(kind, `${dir}/${name}.yaml`)) list.push({ file, record: { ...record, source } });
     }
     // One file per Type; in another file, such as the weapon Moves, each Move gives its own.
@@ -242,7 +244,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   // Links are only checked once every pack is loaded, so they may cross files.
   const everything = [...classes, ...edges, ...features, ...grantedFeatures, ...pokeEdges];
-  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, itemSections, items, capabilities, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, itemSections, items, pokeEdges, capabilities]]]) {
+  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, itemSections, items, capabilities, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, itemSections, items, pokeEdges, capabilities]]]) {
     for (const list of lists) {
       const seen = new Map();
       for (const { record, file } of list) {
@@ -375,6 +377,9 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   }
   function checkMoves() {
     const names = moveKeywords.map(({ record }) => record.name), inRange = new RegExp(`(?<![\\w-])(?:${names.join('|')})(?![\\w-])`, 'g');
+    const ranges = rangeKeywords.map(({ record: { pattern, ...keyword }, file }) => {
+      try { return { name: keyword.name, found: new RegExp(pattern) }; } catch { report(`${file} › ${keyword.id}`, 'invalid pattern'); return { found: /$^/ }; }
+    });
     for (const { record, file } of moves) {
       const where = `${file} › ${record.id}`, { keywords = [], damageBase, capabilityBonuses = {} } = record;
       const checks = [[FREQUENCY.test(record.frequency), 'frequency'], [TYPES.includes(record.type), 'type'], [[undefined, ...DAMAGE_CLASSES].includes(record.damageClass), 'damageClass'],
@@ -385,6 +390,8 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
       // Most keywords are printed in the Range.
       const all = [...new Set([...(names.length ? (record.range || '').match(inRange) || [] : []), ...keywords])];
       if (all.length) record.keywords = all;
+      const areas = ranges.filter(({ found }) => found.test(record.range || '')).map(({ name }) => name);
+      if (areas.length) record.rangeKeywords = areas;
     }
   }
 
@@ -545,7 +552,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   return {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, relations, classFeatureTrees
   };
 }
 

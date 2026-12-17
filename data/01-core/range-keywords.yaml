@@ -1,0 +1,77 @@
+# Pokémon Tabletop United 1.05 Core: Range Keywords (pp. 338, 343–344)
+# pattern finds the keyword in the Range of a Move.
+
+- id: self
+  name: Self
+  pattern: '\bSelf\b'
+  effect: Self moves simply target the user.
+  sourcePage: "338"
+
+- id: field
+  name: Field
+  pattern: '\bField\b'
+  effect: The Field Range drops an effect on the entire area where the battle is taking place.
+  sourcePage: "338"
+
+- id: burst
+  name: Burst X
+  pattern: '\bBurst \d'
+  effect: >-
+    The Move hits all legal targets surrounding the user in a radius of X. When using area-of-effect Moves, make a
+    single Accuracy Roll for the entire attack.
+  sourcePage: "338, 343"
+
+- id: cardinally-adjacent-targets
+  name: Cardinally Adjacent Targets
+  pattern: 'Cardinally Adjacent Targets'
+  effect: The Move hits all cardinally adjacent targets.
+  sourcePage: "343"
+
+- id: close-blast
+  name: Close Blast X
+  pattern: '\bClose Blast \d'
+  effect: >-
+    The Move creates an X by X square adjacent to the user and hits all legal targets within. When using area-of-effect
+    Moves, make a single Accuracy Roll for the entire attack.
+  sourcePage: "338, 343"
+
+- id: cone
+  name: Cone X
+  pattern: '\bCone \d'
+  effect: >-
+    The Move hits all legal targets in the square immediately in front of the user and in 3m wide rows extending from
+    that square up to X meters away. When using area-of-effect Moves, make a single Accuracy Roll for the entire attack.
+  sourcePage: "338, 343"
+
+- id: line
+  name: Line X
+  pattern: '\bLine \d'
+  effect: >-
+    The Move creates a line X meters long starting from the user and hits all legal targets in that line. When used
+    diagonally, apply the same rules as for diagonal movement. When using area-of-effect Moves, make a single Accuracy
+    Roll for the entire attack.
+  sourcePage: "338, 344"
+
+- id: melee-target
+  name: Melee 1 Target
+  pattern: '\bMelee\b'
+  effect: >-
+    The Move hits one target adjacent to the user. Sometimes, such Moves can hit multiple targets and are labeled as
+    such, in which case each target must be within the requisite number of meters of the user.
+  sourcePage: "344"
+
+- id: ranged-target
+  name: Ranged X – 1 Target
+  pattern: '^(?:\d+|WR), (?:\d+|Single) Targets?\b'
+  effect: >-
+    The Move hits one target within X meters of the user. Sometimes, such Moves can hit multiple targets and are labeled
+    as such, in which case each target must be within the requisite number of meters of the user.
+  sourcePage: "344"
+
+- id: ranged-blast
+  name: Ranged X – Blast Y
+  pattern: '(?<!Close )\bBlast \d'
+  effect: >-
+    The Move creates a Y by Y square up to X meters away and hits all legal targets within. When using area-of-effect
+    Moves, make a single Accuracy Roll for the entire attack.
+  sourcePage: "338, 344"

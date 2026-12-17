@@ -6,6 +6,13 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - Each line gives the element, the page, what the sheet does meanwhile and what to do later.
 - Every `manual` prerequisite in `data/` must be quoted here word for word, in backquotes. `tests/pending.test.js` checks it, in both directions.
 
+## Rules not transcribed
+
+`data/coverage.yaml` lists them page by page, with what each one waits for:
+
+- **reference**: rules a player reads, which can be transcribed now. The 17 Skills and Skill Checks, Feature Tags, Move Frequencies, system fundamentals, the glossary. Also the points of each Class role, printed as symbols (Core pp. 67–72).
+- **retraining**, **pokemon**, **combat**, **contests**: to transcribe with that part of the sheet.
+
 ## Once Trainers record their own Moves
 
 - **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count as Moves to review in `knownMoves`.

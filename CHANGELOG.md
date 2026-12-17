@@ -1,3 +1,7 @@
+## v0.4.155
+- The rules of a Move explain its range: Burst, Close Blast, Cone, Line, Melee, Ranged Blast, Self, Field and the others (Core pp. 338, 343–344).
+- Added an inventory of every page of both books, with what is transcribed and what isn't yet (`data/coverage.yaml`).
+
 ## v0.4.154
 - Stat points given by a milestone must go to Attack or Special Attack (Core p. 19), including the 2 points for Levels 2 and 4. The sheet shows how many remain for them, and reports an allocation that spends them elsewhere.
 - The bonus Edges of Levels 2, 6 and 12 must be Skill Edges that don't reach the Rank opened at that Level (Core p. 19). The sheet reports Edges that can't fit.

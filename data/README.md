@@ -13,6 +13,7 @@ The build stops on a YAML error, an unknown or missing field, a duplicate, or a 
 
 ```text
 trunk.yaml                  Official rules versions, oldest first
+coverage.yaml               What is transcribed on each page of the books, and what isn't
 01-core/
   pack.yaml                 Source book, and the display order of its Classes
   edges.yaml
@@ -23,6 +24,7 @@ trunk.yaml                  Official rules versions, oldest first
   moves/<type>.yaml         Moves of one Type, which comes from the file name (optional)
   moves/<other>.yaml        Other Moves, such as the weapon ones. Each one gives its `type`
   move-keywords.yaml        Keywords of the Moves, with their rules (optional)
+  range-keywords.yaml       Range Keywords, such as Burst, with the pattern that finds each one in a Range (optional)
   items/<section>.yaml      One section of the book with its shared rules, and its items (optional)
   poke-edges.yaml           Poké Edges, with the rules they share and their categories (optional)
   capabilities.yaml         Basic and Special Capabilities, by group (optional)

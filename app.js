@@ -850,7 +850,8 @@ function abilityRulesMarkup(ability){
 // Figures of a Move in one line, as on its card.
 function moveLine(move){return [move.type,move.frequency,move.ac&&`AC ${move.ac}`,typeof move.damageBase==='number'&&`DB ${move.damageBase}`,move.damageClass,move.range].filter(Boolean).join(' · ');}
 function moveRulesMarkup(move){
- const chart=window.PTU_CATALOG.damageChart?.[move.damageBase],keywords=(move.keywords||[]).map(name=>catalogFor('moveKeywords').find(keyword=>keyword.name===name)).filter(Boolean);
+ const named=(type,names=[])=>names.map(name=>catalogFor(type).find(keyword=>keyword.name===name)).filter(Boolean);
+ const chart=window.PTU_CATALOG.damageChart?.[move.damageBase],keywords=[...named('rangeKeywords',move.rangeKeywords),...named('moveKeywords',move.keywords)];
  const lines=[['TYPE',move.type],['FREQUENCY',move.frequency],['AC',move.ac],['DAMAGE BASE',move.damageBase&&(chart?`${move.damageBase}: ${chart.dice}, or ${chart.set[1]}`:move.damageBase)],['CLASS',move.damageClass],['RANGE',move.range],['TRIGGER',move.trigger],['SET-UP EFFECT',move.setUpEffect],['RESOLUTION EFFECT',move.resolutionEffect],['EFFECT',move.effect],['SPECIAL',move.special],['NOTE',move.note],['CONTEST',[move.contestType,move.contestEffect].filter(Boolean).join(' · ')],['WEAPON MOVE',move.weaponRank],['LIMITATION',move.limitation],['WEAPON SUGGESTIONS',move.weaponSuggestions],['SOURCE NOTE',move.dataNote]];
  return `<dl>${lines.map(([label,text])=>rulesLine(label,text)).join('')}</dl>${keywords.map(({name,effect,items=[]})=>`<details class="rules-entry"><summary>${esc(name)} <small>keyword</small></summary><p class="feature-rules-text">${esc(effect)}</p>${items.length?`<dl>${items.map(item=>rulesLine(item.name,item.text)).join('')}</dl>`:''}</details>`).join('')}${sourceLine(move)}`;
 }
