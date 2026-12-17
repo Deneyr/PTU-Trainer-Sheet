@@ -15,6 +15,7 @@ const files = [
   'skill-creation-engine.js',
   'equipment-engine.js',
   'capability-engine.js',
+  'progression-engine.js',
   'specialization-engine.js',
   'feature-engine.js', 'item-engine.js'
 ];

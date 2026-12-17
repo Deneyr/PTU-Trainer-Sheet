@@ -1,4 +1,4 @@
-/* PTU Trainer Capabilities derived from Skill Ranks (Core p. 16).
+/* PTU Trainer Capabilities derived from Skill Ranks, and Weight Class (Core p. 16).
  * Catalogue entries passed as sources can declare:
  *   capabilityBonuses: {power, highJump, longJump, overland, swim, throwing, sky, levitate, burrow, teleporter}
  *   capabilityTotals: {levitate: {base, halfRank: [Skill…]}}: the Speed is the base plus half of the highest of these Ranks
@@ -43,5 +43,14 @@
       ...Object.fromEntries(EXTRA.map(name=>[name,total(name)]).filter(([,value])=>value>0))
     };
   }
-  root.PTUCapabilityEngine={calculate,CAPABILITIES};
+  /* Weight Class of a Trainer from the weight typed in the profile, or null without a number and a unit. Core p. 16 gives
+   * Classes 3 to 5, the highest for a Trainer, and the chart of p. 342 the lighter ones and the limits in kilograms. */
+  const WEIGHT_LIMITS={lb:{from:[25,55],above:[110,220]},kg:{from:[11,25],above:[50,100]}};
+  function weightClass(text){
+    const [,amount,unit]=String(text??'').match(/(\d+(?:[.,]\d+)?)\s*(kg|kilo|lb|pound)/i)||[];
+    if(!unit)return null;
+    const weight=Number(amount.replace(',','.')),{from,above}=WEIGHT_LIMITS[/^k/i.test(unit)?'kg':'lb'];
+    return 1+from.filter(limit=>weight>=limit).length+above.filter(limit=>weight>limit).length;
+  }
+  root.PTUCapabilityEngine={calculate,weightClass,CAPABILITIES};
 })(typeof window!=='undefined'?window:globalThis);

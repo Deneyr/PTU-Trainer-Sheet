@@ -38,6 +38,8 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 - **Poké Edges** (Core pp. 204–205): they are in the catalogue, and only shown in the rules of the Features that give them. Record those of each Pokémon with their Tutor Points and choices (a different Skill, Move or Capability each time, the same Final Evolution for Underdog’s Lessons). Evaluate their prerequisites: their condition kinds always answer “unknown” for now. Remove and refund one whose prerequisites are lost. Pusher gives nine of them for free (Core p. 147), and Empowered Development three for 1 Tutor Point, once per Pokémon, without prerequisites (Core p. 89).
 
+- **Virtuoso** gives +15 Experience in Experience Training (Core p. 202), and Heavy Metal, Light Metal and Sumo Stance change the Weight Class (Core pp. 320, 322, 332): a Trainer can't have those Abilities.
+
 ## Equipped gear: what remains
 
 Gear cards apply the permanent effects of their item (`equipped` in `data/`). These effects are only shown.
@@ -81,4 +83,5 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 - **Glyphs** (Rune Master, GoT p. 51): up to the Occult Education Rank, with Hit Points equal to the Level.
 - **Cheered, Excited, Motivated** (Cheerleader, Core p. 93).
 - **Type-Linked Skill Rank** (Type Ace, Core pp. 120–128): many Features scale with it. Unless stated otherwise, use the higher of the two Skills linked to the Type (confirmed by the user), from `effectRanks()`.
+- **Weight Class** (Core p. 16) is shown on the profile. It matters for falls (p. 249), grapples (p. 243) and Moves such as Low Kick (p. 366). Autotomize lowers it for an Encounter (p. 429).
 - **Usage limits** by Scene or day, and by target.

@@ -18,7 +18,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.153</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.154</span>
     </div>
   </header>
   <main class="shell">
@@ -74,6 +74,8 @@
         <div class="card-title">CAPABILITIES</div>
         <div class="capabilities-content">
           <div class="capability-metric" title="Base 4; +1 at Novice Athletics and +1 at Adept Combat."><span><button type="button" class="feature-rules-link" data-capability-rules="power" aria-label="Read the rules of Power">Power</button></span><b id="capabilityPower">4</b></div>
+          <div class="capability-metric" title="3 from 55 to 110 lb (25 to 50 kg), 4 up to 220 lb (100 kg), 5 above."><span>Weight Class</span><b id="weightClass">—</b></div>
+          <small id="weightClassHint">Enter your weight in kg or lb in the profile.</small>
         </div>
       </section>
       </div>
@@ -196,7 +198,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.153</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.154</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -244,6 +246,7 @@
   <script src="skill-creation-engine.js"></script>
   <script src="equipment-engine.js"></script>
   <script src="capability-engine.js"></script>
+  <script src="progression-engine.js"></script>
   <script src="specialization-engine.js"></script>
   <script src="feature-engine.js"></script>
   <script src="item-engine.js"></script>

@@ -49,7 +49,7 @@ test('Hex Maniac Studies opens Hex at Rank 3 only (Core p. 182)', () => {
 
 test('lowering a Rank drops the options chosen with it', () => {
   const context = { state: { features: [{ featureId: 'hex-maniac-hex-maniac-studies', rank: 2, ...choices('Curse', 'Spite', 'Hypnosis', 'Confuse Ray') }] }, featureOf: entry => item(entry.featureId), prunePicks() {} };
-  const start = app.indexOf('function stepFeatureRank('), source = app.slice(start, app.indexOf('function statBudget(', start));
+  const start = app.indexOf('function stepFeatureRank('), source = app.slice(start, app.indexOf('function statAllocation(', start));
   require('node:vm').runInNewContext(`${source};stepFeatureRank(0,-1)`, { ...context, window: { PTUFeatureEngine: globalThis.PTUFeatureEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine } });
   assert.deepEqual(plain(context.state.features), [{ featureId: 'hex-maniac-hex-maniac-studies', rank: 1, choice: 'Curse', choice2: 'Spite' }]);
 });

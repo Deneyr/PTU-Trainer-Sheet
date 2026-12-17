@@ -1,0 +1,85 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const test = require('node:test');
+require('../progression-engine.js');
+require('../capability-engine.js');
+const { trainer, catalog, app } = require('./helpers/prerequisites.js');
+
+const { milestones, statPoints, allocation, slots, bonusEdgeProblem } = globalThis.PTUProgressionEngine;
+const { weightClass } = globalThis.PTUCapabilityEngine;
+const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
+const spend = values => Object.fromEntries(STATS.map(name => [name, values[name] || 0]));
+const all = bonus => ({ 5: bonus, 10: bonus, 20: bonus, 30: bonus, 40: bonus });
+
+test('Totals follow the Trainer Progression Chart (Core pp. 20-21)', () => {
+  // [level, Edges, regular Features, Stat points]; the chart also counts the free Training Feature.
+  for (const [level, edges, features, stats] of [[1, 4, 4, 10], [2, 6, 4, 11], [5, 7, 6, 14], [6, 9, 6, 15], [12, 13, 9, 21], [25, 19, 16, 34], [50, 32, 28, 59]]) {
+    assert.deepEqual(slots(level), { edges, features, trainingFeatures: 1 }, `slots at Level ${level}`);
+    assert.deepEqual(statPoints(level), { total: stats, attack: 0 }, `Stat points at Level ${level}`);
+  }
+});
+
+test('Milestone bonuses only count when the book offers them (Core p. 19)', () => {
+  assert.deepEqual(milestones(20).map(({ level }) => level), [5, 10, 20]);
+  assert.equal(slots(50, all('edges')).edges, 32 + 4 * 2, 'Level 5 offers no Edge');
+  assert.equal(slots(50, all('feature')).features, 28 + 3, 'Levels 10 and 20 offer no Feature');
+  // Level 5: +2 for Levels 2 and 4, then Levels 6, 8 and 10.
+  for (const [level, attack] of [[4, 0], [5, 2], [6, 3], [10, 5], [11, 5], [12, 6], [20, 10], [50, 25]]) assert.equal(statPoints(level, all('stats')).attack, attack, `Level ${level}`);
+  assert.equal(statPoints(20, { 5: 'stats', 10: 'edges' }).attack, 5);
+});
+
+test('Milestone Stat points must go to Attack or Special Attack (Core p. 19)', () => {
+  const chosen = { 5: 'stats' };
+  const wrong = allocation(spend({ HP: 9, Speed: 7 }), 5, chosen);
+  assert.deepEqual([wrong.used, wrong.total, wrong.freeExcess], [16, 16, 2]);
+  const right = allocation(spend({ HP: 9, Speed: 5, Attack: 1, 'Special Attack': 1 }), 5, chosen);
+  assert.deepEqual([right.freeExcess, right.attackLeft], [0, 0]);
+  const partial = allocation(spend({ HP: 9, Speed: 5 }), 5, chosen);
+  assert.equal(partial.attackLeft, 2);
+  assert.deepEqual(STATS.filter(partial.canRaise), ['Attack', 'Special Attack']);
+  assert.equal(allocation(spend({ HP: 5, Speed: 5 }), 5, chosen).attackLeft, 2, 'Four free points and two for the Attacks remain');
+});
+
+test('A Stat holds at most the 5 points of creation and those gained since (Core pp. 15, 19)', () => {
+  const start = allocation(spend({ HP: 5 }), 1);
+  assert.deepEqual([start.limits.HP, start.canRaise('HP'), start.canRaise('Speed')], [5, false, true]);
+  const later = allocation(spend({}), 5, { 5: 'stats' });
+  assert.deepEqual([later.limits.HP, later.limits.Attack], [9, 11]);
+});
+
+test('Bonus Edges are Skill Edges that do not reach the Rank just opened (Core p. 19)', () => {
+  const edge = name => { const item = catalog.edges.find(entry => entry.name === name); return { skill: item.category === 'Skill', requiredLevel: { 'Adept Skills': 2, 'Expert Skills': 6, 'Master Skills': 12, Virtuoso: 20 }[name] || 1 }; };
+  const list = counts => Object.entries(counts).flatMap(([name, count]) => Array.from({ length: count }, () => edge(name)));
+  const problem = (level, counts, chosen) => { const { open, excess } = bonusEdgeProblem(list(counts), level, chosen); return [open.map(bonus => bonus.level), excess]; };
+  assert.deepEqual(problem(1, { Scholar: 4 }), [[], 0], 'No bonus Edge at Level 1');
+  assert.deepEqual(problem(2, { 'Basic Skills': 4, 'Adept Skills': 2 }), [[], 0]);
+  assert.deepEqual(problem(2, { Scholar: 5 }), [[2], 0], 'The bonus Edge is still to take');
+  assert.deepEqual(problem(2, { Scholar: 4, 'Adept Skills': 2 }), [[2], 1], 'Adept Skills is refused at Level 2');
+  assert.deepEqual(problem(6, { 'Basic Skills': 1, 'Adept Skills': 1, Scholar: 7 }), [[], 0], 'Adept Skills is accepted at Level 6');
+  assert.deepEqual(problem(6, { 'Basic Skills': 1, 'Expert Skills': 1, Scholar: 7 }), [[6], 1]);
+  assert.deepEqual(problem(12, { 'Skill Stunt': 1, 'Adept Skills': 1, 'Expert Skills': 1, Scholar: 10 }), [[], 0]);
+  assert.deepEqual(problem(12, { 'Skill Stunt': 1, 'Adept Skills': 1, 'Master Skills': 1, Scholar: 10 }), [[12], 1]);
+  assert.deepEqual(problem(10, { 'Basic Skills': 2, Scholar: 11 }, { 10: 'edges' }), [[], 0], 'Milestone Edges are free');
+});
+
+test('Weight Class follows Core pp. 16 and 342', () => {
+  const classes = { '54 lb': 2, '55 lb': 3, '110 lbs': 3, '111 lb': 4, '120 pounds': 4, '220lb': 4, '221 lb': 5, '900 lb': 5, '24 lb': 1, '10 kg': 1, '20 kg': 2, '25 kg': 3, '50 kg': 3, '68 kg': 4, '68,5 KG': 4, '100 kg': 4, '101 kg': 5 };
+  for (const [text, expected] of Object.entries(classes)) assert.equal(weightClass(text), expected, text);
+  for (const text of ['', undefined, '68', 'heavy', 'kg']) assert.equal(weightClass(text), null, `${text}: never guessed`);
+});
+
+test('No Feature or Edge gives a Trainer an Ability that changes the Weight Class', () => {
+  const changing = catalog.abilities.filter(ability => /Weight Class/i.test(ability.effect)).map(({ id, name }) => ({ id, name }));
+  assert.equal(changing.length, 3);
+  const given = JSON.stringify([catalog.relations.grants, catalog.classes.map(item => item.choice), catalog.features.map(item => item.choice)]);
+  changing.forEach(({ id, name }) => assert.ok(!given.includes(`"${id}"`) && !given.includes(`"${name}"`), `${name} would change it: apply it`));
+  assert.ok(trainer());
+});
+
+test('The sheet applies these rules', () => {
+  assert.match(app, /if\(delta>0&&!statAllocation\(\)\.canRaise\(n\)\)return;/);
+  assert.match(app, /issues\.push\(\.\.\.bonusEdgeIssues\(using\)\)/);
+  assert.match(app, /virtuoso=counted>effectiveCount\?/, 'A Virtuoso Skill shows the Rank it counts as');
+  assert.match(app, /if\(e\.target\.id==='weight'\)renderWeightClass\(\)/);
+});

@@ -119,6 +119,7 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── skill-creation-engine.js     # Level 1 Background Skills
 ├── equipment-engine.js          # Custom equipment normalization and Stat bonuses
 ├── capability-engine.js         # Trainer Capabilities from Skill Ranks and Edges
+├── progression-engine.js        # Milestones, Stat points, Edge and Feature slots
 ├── specialization-engine.js     # Class choices and [Branch] Classes
 ├── feature-engine.js            # Feature Ranks, granted Features and picks
 ├── index.html

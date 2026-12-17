@@ -1,3 +1,9 @@
+## v0.4.154
+- Stat points given by a milestone must go to Attack or Special Attack (Core p. 19), including the 2 points for Levels 2 and 4. The sheet shows how many remain for them, and reports an allocation that spends them elsewhere.
+- The bonus Edges of Levels 2, 6 and 12 must be Skill Edges that don't reach the Rank opened at that Level (Core p. 19). The sheet reports Edges that can't fit.
+- A Skill with Virtuoso shows “Master · 8” in the Skill Matrix, as it counts as Rank 8 for Features and effects (Core p. 52).
+- Added the Trainer's Weight Class, from the weight entered in the profile in kg or lb (Core pp. 16, 342).
+
 ## v0.4.153
 - Added the 78 Capabilities, Basic and Special (Core pp. 222–223, 303–309), with their full text.
 - The profile lists the Trainer's Special Capabilities, given by Features, Edges, Abilities, Moves and equipped gear. Naturewalk gathers its terrains. Those that last for a time are shown in the rules of what gives them.

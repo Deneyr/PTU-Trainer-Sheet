@@ -27,7 +27,7 @@ Node 20+. On this Windows machine, `git` and `python` are not on PATH.
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the eight engines → inline `#pokemonPartyData` JSON → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the nine engines → inline `#pokemonPartyData` JSON → `app.js`
 
 | File | Role |
 |---|---|
@@ -39,7 +39,8 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
 | `skill-creation-engine.js` | `PTUSkillCreationEngine`: level 1 Background allocation |
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses, applies the effects of linked items, and gives the attacks of Weapons |
-| `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement and Throwing Range. Edges declare `capabilityBonuses` / `capabilitySkillSubstitute` in the catalogue |
+| `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement, Throwing Range and Weight Class. Edges declare `capabilityBonuses` / `capabilitySkillSubstitute` in the catalogue |
+| `progression-engine.js` | `PTUProgressionEngine`: milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
@@ -108,7 +109,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: every Class, Feature, Edge, Ability, Move, item, Poké Edge and Capability of both books is in full text (`effect`). Equipped gear applies its permanent effects. Next, prove coverage of the books, then fix the remaining "Known gaps". Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
+3. In progress: every Class, Feature, Edge, Ability, Move, item, Poké Edge and Capability of both books is in full text (`effect`). Equipped gear applies its permanent effects. Next, prove coverage of the books. Use the books' full text instead of summaries. Prove coverage with a page-by-page inventory of the PDFs.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 
@@ -131,7 +132,7 @@ Printed page numbers equal PDF page numbers in both books. "GoT" is *Game of Thr
 - Every level: +1 Stat point. Odd levels: +1 Feature. Even levels: +1 Edge.
 - Levels 2 / 6 / 12 unlock Adept / Expert / Master and give a bonus *Skill Edge* that can't be used to reach the newly unlocked rank.
 - Milestones, choose one. Level 5: Stat points or 1 General Feature. Levels 10 and 20: Stat points or 2 Edges. Levels 30 and 40: Stat points, 2 Edges or 1 General Feature.
-- Milestone Stat points come on even levels up to the next milestone and must go to Attack or Special Attack. Level 5 also gives +2 retroactively.
+- Milestone Stat points come on even levels up to the next milestone and must go to Attack or Special Attack. Level 5 also gives +2 retroactively, for levels 2 and 4, under the same restriction.
 - Retraining costs XP: Feature 2, Edge 1, Stat point 1. Anything serving as a prerequisite can't be retrained.
 
 **Skills (pp. 33–34):** 17 Skills in Body, Mind and Spirit. Ranks 1–6 are Pathetic, Untrained, Novice, Adept, Expert, Master; roll that many d6.
@@ -176,7 +177,5 @@ Verified against the code. None is deliberate: all are to be fixed, following th
 
 Rules that wait for an unfinished part of the sheet (Abilities, Moves, Pokémon, combat) are in `PENDING.md`, sorted by what unblocks them. Add to it whenever you transcribe a rule the sheet can't apply yet, and go through the matching section when that part is finished.
 
-- Virtuoso only affects Capabilities.
-- Not enforced: milestone Stat points restricted to Attack / Special Attack, and the level 2 / 6 / 12 bonus Edge restrictions.
-- After level 1, the per-Stat cap (5 + points gained since) is the app's own rule, not the book's.
-- Weight Class isn't modelled. Equipment effects that depend on the situation are only shown (`PENDING.md`).
+- The level of each Stat point and Edge isn't recorded. The sheet judges the final totals: it reports what no order of choices could give, not every mistake of order.
+- Effects that depend on the situation, or on a Skill Rank other than for Capabilities, are only shown (`PENDING.md`). A Virtuoso Skill shows "MASTER · 8" in the Skill Matrix for those.

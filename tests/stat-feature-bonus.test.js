@@ -7,7 +7,7 @@ const end=app.indexOf('\nfunction progressionSlots',start);
 assert(start>=0&&end>start,'Stat bonus model helpers are present');
 const lookup=app.slice(app.indexOf('function sameName('),app.indexOf('function acquiredFeatureIds('));
 const source=`${app.slice(start,end)}\n${lookup}`;
-const engine={window:{}};for(const file of ['specialization-engine.js','feature-engine.js'])vm.runInNewContext(fs.readFileSync(file,'utf8'),engine);
+const engine={window:{}};for(const file of ['specialization-engine.js','feature-engine.js','progression-engine.js'])vm.runInNewContext(fs.readFileSync(file,'utf8'),engine);
 const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
 const classes=[
  {id:'capture-specialist',name:'Capture Specialist',tags:['Class','+Speed']},
@@ -47,7 +47,7 @@ const state={level:3,stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special
 ]};
 const equipmentBonuses=Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]));
 const ctx={prunePicks(){},rank:()=>6,STAT_NAMES,EQUIPMENT_SLOTS:[{id:'head'}],state,catalogFor:kind=>kind==='classes'?classes:features,listFeature:id=>features.find(x=>x.id===id),window:{...engine.window,PTU_CATALOG:{classFeatureTrees:{'capture-specialist':['capture-specialist-root'],'aura-guardian':['aura-guardian-root'],'type-ace':['type-ace-root'],'druid':['druid-root']}},PTUEquipmentEngine:{calculateBonuses:()=>equipmentBonuses,equipmentEffects:()=>({stats:Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]))})}},esc:String,prereqStatus:(item,{rank})=>({ok:rank<3,missing:[],reason:'Rank '+rank+' refused'}),milestoneChoices:()=>[]};
-const helpers=vm.runInNewContext(`${source}\n({statTagOptions,statTagBonuses,statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,allocatedStatPoints,statBudget,statChoiceMissing,statChoiceControl,classChoiceIssue,rankControl,stepFeatureRank})`,ctx);
+const helpers=vm.runInNewContext(`${source}\n({statTagOptions,statTagBonuses,statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,statAllocation,statChoiceMissing,statChoiceControl,classChoiceIssue,rankControl,stepFeatureRank})`,ctx);
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Any Stat'])),STAT_NAMES,'+Any Stat exposes all six Trainer Combat Stats');
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Attack or Special Attack'])),['Attack','Special Attack'],'alternative Stat tags expose only the two allowed Stats');
 const bonuses=helpers.statFeatureBonuses();
@@ -62,11 +62,11 @@ equipmentBonuses.HP=2;
 assert.strictEqual(helpers.effectiveStats().HP,13,'Effective Stats add equipped gear separately from Feature bonuses');
 equipmentBonuses.HP=0;
 assert.strictEqual(state.stats.HP,10,'Feature bonus calculation leaves manually allocated Stats unchanged');
-assert.strictEqual(helpers.statBudget(),12,'Feature Stat tags do not inflate the Trainer progression allocation budget');
+assert.strictEqual(helpers.statAllocation().total,12,'Feature Stat tags do not inflate the Trainer progression allocation budget');
 state.stats.Attack=10;
 assert.strictEqual(helpers.effectiveStats().Attack,14,'A high effective Attack includes the four acquired Feature bonuses');
 assert.strictEqual(helpers.allocatedStatExtra('Attack'),5,'The manual per-Stat allocation limit reads the five manually assigned points, not the effective total');
-assert.strictEqual(helpers.allocatedStatPoints(),5,'The progression budget counts manual allocation only, never Feature bonuses');
+assert.strictEqual(helpers.statAllocation().used,5,'The progression budget counts manual allocation only, never Feature bonuses');
 assert.strictEqual(helpers.statTagBonuses(['+Attack or Special Attack'],'Attack').Attack,1,'Choosing Attack remains valid even when Feature bonuses make effective Attack exceed its manually allocated value');
 assert.strictEqual(helpers.statTagBonuses(['+Special'],'Attack').Attack,0,'An unknown +Special tag is not guessed as a Combat Stat');
 assert.strictEqual(bonuses.Attack,4,'Wood Oath gives its tag to every acquired Druid Feature');
