@@ -4,7 +4,7 @@ id: arcanist
 name: Arcanist
 group: Game of Throhs
 tags: [Class, +Special Attack, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   When it comes to supernatural combat, some are simply dabblers. They might have been born with a knack for telekinesis,
   Aura manipulation or an elemental connection, but whatever talent they have with it was simply what they were born with.

@@ -4,7 +4,7 @@ id: taskmaster
 name: Taskmaster
 group: Battling Style
 tags: [Class]
-roles: [Active Pokémon Support, Passive Pokémon Support]
+roles: {Active Pokémon Support: 3, Passive Pokémon Support: 2}
 description: One of four Classes based on the four Training Features, Taskmaster embraces the cruel battling style of the
   Brutal Training Feature. It is a high-risk, high-reward Class that gains an offensive edge at the expense of giving their
   own Pokémon Injuries through a grueling training regime.

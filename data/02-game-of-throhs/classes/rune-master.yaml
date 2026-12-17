@@ -4,7 +4,7 @@ id: rune-master
 name: Rune Master
 group: Game of Throhs
 tags: [Class, +Attack or Special Attack]
-roles: [Travel and Investigation, Passive Pokémon Support, Trainer Combat]
+roles: {Travel and Investigation: 2, Passive Pokémon Support: 2, Trainer Combat: 1}
 introduction: >-
   Rune Masters study the mysterious Unown and have gleaned an insight into their powers. They have an affinity for the odd
   creatures, able to call them forth from thin air. Whether they are summoning them from some far off location or alternate

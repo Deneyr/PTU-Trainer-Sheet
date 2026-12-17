@@ -4,7 +4,7 @@ id: trickster
 name: Trickster
 group: Battling Style
 tags: [Class]
-roles: [Active Pokémon Support, Passive Pokémon Support]
+roles: {Active Pokémon Support: 4, Passive Pokémon Support: 1}
 description: Tricksters are specialists in commanding their Pokémon to use Status-Class Moves, whether they are inflicting
   their foes with Poison and Burn, flooding the battlefield with Hazards, or weakening their opponents with Combat Stage
   reducing Moves.

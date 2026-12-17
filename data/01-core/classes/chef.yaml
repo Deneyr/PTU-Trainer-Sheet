@@ -4,7 +4,7 @@ id: chef
 name: Chef
 group: Professional
 tags: [Class]
-roles: [Crafting]
+roles: {Crafting: 5}
 description: >-
   A crafting Class that creates food for them and their allies, which can provide an instant buff in battle and turn the
   tide.

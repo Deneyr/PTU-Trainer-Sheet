@@ -4,7 +4,7 @@ id: fire-bringer
 name: Fire Bringer
 group: Game of Throhs
 tags: [Class, +Attack or Special Attack]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   One legend holds that fire was once the sole dominion of the gods, until one of their own stole it to give its power to
   man. Whatever truth may lay in this tale, fire has been one of the most important elements used by humans - providing

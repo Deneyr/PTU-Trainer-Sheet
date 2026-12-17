@@ -4,7 +4,7 @@ id: stat-ace
 name: Stat Ace
 group: Specialist Team
 tags: [Class, Branch]
-roles: [Passive Pokémon Support, Active Pokémon Support]
+roles: {Passive Pokémon Support: 4, Active Pokémon Support: 1}
 description: "A specialist in one of the five Combat Stats: Attack, Defense, Special Attack, Special Defense, and Speed."
 introduction: >-
   Stat Aces hold loyalties only to ability. They find Pokémon who are the fastest, or the strongest, or the smartest and

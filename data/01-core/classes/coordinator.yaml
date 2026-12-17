@@ -4,7 +4,7 @@ id: coordinator
 name: Coordinator
 group: Introductory
 tags: [Class]
-roles: [Active Pokémon Support, Passive Pokémon Support]
+roles: {Active Pokémon Support: 3, Passive Pokémon Support: 2}
 description: Pokémon’s not just about battles. Coordinators take to the stage in Pokémon Contests to show off their
   companions in exciting and fabulous ways, but they can hold their own in a battle as well.
 introduction: >-

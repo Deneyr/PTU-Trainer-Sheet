@@ -4,7 +4,7 @@ id: hobbyist
 name: Hobbyist
 group: Introductory
 tags: [Class]
-roles: [Active Pokémon Support, Passive Pokémon Support, Crafting, Trainer Combat, Travel and Investigation]
+roles: {Active Pokémon Support: 1, Passive Pokémon Support: 1, Crafting: 1, Trainer Combat: 1, Travel and Investigation: 1}
 description: A jack of all trades, perfect for characters who aren’t committed to a certain path yet. Hobbyists dabble in a
   variety of fields and can gain talents representing many different roles.
 introduction: >-

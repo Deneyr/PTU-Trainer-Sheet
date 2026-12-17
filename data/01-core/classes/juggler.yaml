@@ -4,7 +4,7 @@ id: juggler
 name: Juggler
 group: Battling Style
 tags: [Class, +Speed]
-roles: [Active Pokémon Support]
+roles: {Active Pokémon Support: 5}
 description: Jugglers swiftly swap through their entire Pokémon teams in a fight, forcing opponents to keep on their toes.
   They can make the most of a versatile team by ensuring that they always have the Pokémon they want out facing their foes
   and catching them off guard.

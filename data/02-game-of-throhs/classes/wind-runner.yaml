@@ -4,7 +4,7 @@ id: wind-runner
 name: Wind Runner
 group: Game of Throhs
 tags: [Class, +Speed]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 3, Travel and Investigation: 2}
 introduction: >-
   Of all the limits the world places on its denizens, gravity is the force that struggles to keep a three dimensional world
   flatly in the second. Breaking free of these chains and soaring high above the world - that is what Wind Runners yearn to

@@ -4,7 +4,7 @@ id: berserker
 name: Berserker
 group: Game of Throhs
 tags: [Class, +HP, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Stories of Berserkers have been passed down through the ages telling of savage warriors who channel their anger into a
   trance-like frenzy. In reality, the way of the Berserker is more controlled than barbaric; they are warriors who have

@@ -4,7 +4,7 @@ id: miasmic
 name: Miasmic
 group: Game of Throhs
 tags: [Class, +Defense]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Illness. Disease. Death. Decay. Where Grass represents flourishing life, and Ghosts display life after death, Poison is
   that in-between. A slow, steady decline towards the end. Even in its most nonlethal doses, poison causes living creatures

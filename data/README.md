@@ -25,6 +25,8 @@ coverage.yaml               What is transcribed on each page of the books, and w
   moves/<other>.yaml        Other Moves, such as the weapon ones. Each one gives its `type`
   move-keywords.yaml        Keywords of the Moves, with their rules (optional)
   range-keywords.yaml       Range Keywords, such as Burst, with the pattern that finds each one in a Range (optional)
+  skills.yaml               The 17 Skills, with the Edges printed on the page of each one (optional)
+  rules.yaml                Reference rules: fundamentals, Skill Checks, tags, frequencies, glossary (optional)
   items/<section>.yaml      One section of the book with its shared rules, and its items (optional)
   poke-edges.yaml           Poké Edges, with the rules they share and their categories (optional)
   capabilities.yaml         Basic and Special Capabilities, by group (optional)
@@ -41,7 +43,8 @@ coverage.yaml               What is transcribed on each page of the books, and w
 - **`activation`** is written `<frequency> – <action>`, for example `Scene x2 – Free Action`. It can be left out for an Edge, which is Static unless the book says otherwise.
 - **`tags`** are the printed ones, without brackets: `[Class, +Speed, Ranked 3]`.
 - **`effect`** is the full text of the book, with its printed `trigger`, `target` and `note`. Entries not transcribed yet have a short `summary` instead. An element has one or the other.
-- **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page.
+- **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page. The book prints the five points of the Roles as Poké Ball symbols: `{Crafting: 4, Trainer Combat: 1}`.
+- **A reference rule** belongs to a `group` of the rules dialog. `explains: {tag: '^Ranked'}` also shows it in the rules of every Feature with such a tag; `frequency` does the same for Features and Edges, and `moveFrequency` for Moves.
 - **`choice`** (Class) is the option picked with the Class, such as a Martial Artist Ability. The `tags` of the option apply to every Feature of the Class.
   Add `count` when the book asks for several, and `skillRank` when the options are Skills that need a minimum Rank. `plural` is only needed when the label doesn't just take an s.
   Add `countByFeatures: {2: 2, 4: 3}` when more options open with the Features of the Class: two from 2 Features, three from 4.

@@ -4,7 +4,7 @@ id: skirmisher
 name: Skirmisher
 group: Game of Throhs
 tags: [Class, +Speed, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Some weapon specialists are more quick than they are mighty, favoring to outmaneuver their opponent and strike where they
   are weakest. Utilizing smaller, more nimble weapons, they dance around the battlefield and their enemies alike. These

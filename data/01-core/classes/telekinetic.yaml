@@ -4,7 +4,7 @@ id: telekinetic
 name: Telekinetic
 group: Supernatural
 tags: [Class, +Special Attack]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 description: >-
   Telekinetics are Psychics who can move objects from afar, letting them wield weapons from across the battlefield, or toss
   foes up in the fair to flail helplessly.

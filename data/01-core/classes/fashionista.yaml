@@ -4,7 +4,7 @@ id: fashionista
 name: Fashionista
 group: Professional
 tags: [Class]
-roles: [Crafting, Passive Pokémon Support, Active Pokémon Support]
+roles: {Crafting: 3, Passive Pokémon Support: 1, Active Pokémon Support: 1}
 description: >-
   A crafting Class that makes Held Items for all sorts of different occasions and can teach their Pokémon to make better use
   of Held Items.

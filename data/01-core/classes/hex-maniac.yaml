@@ -4,7 +4,7 @@ id: hex-maniac
 name: Hex Maniac
 group: Supernatural
 tags: [Class, +HP]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: Hex Maniacs fight their foes using curses and hexes that debilitate and disable them.
 introduction: >-
   Hex Maniacs are masters of occult practices associated with Ghost-Type Pokémon, and they are capable of replicating many

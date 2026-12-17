@@ -4,7 +4,7 @@ id: apparition
 name: Apparition
 group: Game of Throhs
 tags: [Class, +Attack, Weapon]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   Spooky, scary skeletons don’t send shivers down their spines - the Apparitions are trainers with an intense connection to
   the spiritual Ghost type and an inclination to a knife in the dark. As ephemeral as the mischievous souls that still walk

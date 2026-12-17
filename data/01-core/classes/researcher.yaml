@@ -4,7 +4,7 @@ id: researcher
 name: Researcher
 group: Professional
 tags: [Class, Branch]
-roles: [Crafting, Passive Pokémon Support, Travel and Investigation, Trainer Combat]
+roles: {Crafting: 2, Passive Pokémon Support: 1, Travel and Investigation: 1, Trainer Combat: 1}
 description: >-
   Researchers study various academic fields and apply them to Pokémon: General Knowledge, Apothecary, Botany, Chemistry,
   Climatology, Crystal Artifice, Occultism, Paleontology, and Pokémon Caretaking.

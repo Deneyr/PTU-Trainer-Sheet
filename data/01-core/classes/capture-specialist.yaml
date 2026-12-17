@@ -4,7 +4,7 @@ id: capture-specialist
 name: Capture Specialist
 group: Introductory
 tags: [Class, +Speed]
-roles: [Travel and Investigation, Trainer Combat]
+roles: {Travel and Investigation: 4, Trainer Combat: 1}
 description: Gotta catch ‘em all! An expert at using Poké Balls and other capture tools to their maximum potential.
 introduction: >-
   Unafraid to brave the dangers of the wilderness in their quest, Capture Specialists are unparalleled in skill when

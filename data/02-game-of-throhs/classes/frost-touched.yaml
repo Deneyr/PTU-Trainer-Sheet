@@ -4,7 +4,7 @@ id: frost-touched
 name: Frost Touched
 group: Game of Throhs
 tags: [Class, +Attack or Special Attack]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   Eons ago, the world flourished in life, only to fall in a relatively brief but lethal global freeze. Those who emerged
   from the ice age were tempered by it, fit for survival. But many have forgotten to fear the frost… and those who would

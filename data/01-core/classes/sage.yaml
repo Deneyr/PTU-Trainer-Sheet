@@ -4,7 +4,7 @@ id: sage
 name: Sage
 group: Supernatural
 tags: [Class, +HP]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: Sages defend and protect their allies with Blessing Moves.
 introduction: >-
   If one side of a coin had a Hex Maniac on it, the other side would have a Sage. These occultists are experts on the

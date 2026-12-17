@@ -4,7 +4,7 @@ id: aura-guardian
 name: Aura Guardian
 group: Supernatural
 tags: [Class, +Attack or Special Attack]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 description: Mystics who specialize in reading the Auras of others. High in Fighting-Type offense.
 introduction: >-
   Aura Guardians have the rare ability to perceive and manipulate Aura, or the spiritual essence of all living things. At

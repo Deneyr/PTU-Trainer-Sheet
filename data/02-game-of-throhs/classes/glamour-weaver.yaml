@@ -4,7 +4,7 @@ id: glamour-weaver
 name: Glamour Weaver
 group: Game of Throhs
 tags: [Class, +Special Attack]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Fairies are one of the most mysterious groups among Pokémon. Shimmering, dancing lights leading to dancing Pokémon within
   circles of stones or mushrooms… Who are these creatures? Why do they frolic so cutely? Why can these creatures of fable

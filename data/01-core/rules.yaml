@@ -1,0 +1,771 @@
+# Pokémon Tabletop United 1.05 Core: reference rules, grouped as in the rules dialog.
+# `explains` is a pattern that finds the Feature Tags or the frequencies an entry is about.
+
+- id: system-fundamentals
+  name: Reading the Rules
+  group: System Fundamentals
+  effect: First of all, we’re going to establish a few basic guidelines that will help you read PTU’s rules.
+  items:
+    - name: Rounding
+      text: When working with decimals in the system, round down to the nearest whole number, even if the decimal is .5 or
+        higher. 3.9999 would still round down to 3.
+    - name: Percentages
+      text: Percentages are additive, not multiplicative. For example, this means if you gain a 20% boost somewhere and a 30%
+        somewhere else, you gain a 50% boost in total rather than gaining a 20% boost and then 30% more off of that
+        total, which would result in a total 56% boost.
+    - name: Specific and general rules
+      text: Specific rules trump more general ones. Basically, there are a lot of general rules in the system, and then there
+        are a lot of specific uses or exceptions to those rules within certain parameters.
+  sourcePage: "219"
+
+- id: taking-action
+  name: Taking Action
+  group: System Fundamentals
+  effect: >-
+    Now, it’s time to learn how to have your character act in the game. As you play the game, you simply narrate your
+    chracter’s actions, and your GM will narrate the way the world around them reacts.
+
+    Your character can do most basic actions without a problem. However, when there’s a good chance of failure with
+    interesting consequences, the dice will come into play to decide success or failure. When this happens, most actions
+    will be resolved through Skill Checks.
+
+    Don’t roll the dice if the action is trivial or putting a chance of failure on it isn’t interesting. If you’re
+    roleplaying a scene about simply chatting in a park, and you want to climb a tree while talking, then you climb the
+    tree! Now if you’re running from a pack of Mightyenas and scrambling for a hiding spot, then that would be a time to
+    roll for climbing the tree!
+
+    Making a Skill Check is easy. Simply roll a number of d6s equal to your Rank in the appropriate Skill and then add
+    your modifiers from equipment and other bonuses. If you meet or exceed the GM’s set Difficulty Check, or DC, for the
+    task, then you succeed. If not, then you fail, and the GM narrates the results of your failure.
+
+    Your GM will usually tell you which Skill to roll for a Skill Check. For example, you might tell your GM you’re
+    searching the room for traces of fur, feather, or scales that a Pokémon’s left behind, and your GM would tell you to
+    make a Perception Check.
+
+    Don’t be afraid to suggest a Skill as you declare your action, especially if there’s a bit of nuance to your action.
+    For example, if you simply tell your GM you’re trying to sneakily tail someone through town, it’s likely you’ll be
+    thrown a Stealth Check. This may not fit if your intention was not to remain unseen but to blend in with the crowd
+    and act like a passerby, which would be a Guile Check. Don’t get too crazy with this. Remember that your GM has the
+    last word on this, and any disagreements should be settled after the game session and not during it.
+
+    Finally, your GM may also decide to impose Circumstantial Penalties on your Skill Check. GMs, see page 465 for
+    details on setting DCs and using penalties.
+  sourcePage: 219–220
+
+- id: action-duration
+  name: How Long Do Actions Take?
+  group: System Fundamentals
+  effect: >-
+    In most cases, it’ll be up to your GM to determine how long an action takes, and your result on your Skill Check may
+    affect that as well. A higher Stealth Check would allow you to pick a lock faster or more quickly sneak through a
+    guarded facility, for example.
+
+    However, the types of actions listed in Features do give rough guidelines. Standard Actions take no more than a few
+    seconds to execute. Swift Actions and Free Actions are usually even quicker. Extended Actions take at least enough
+    time to be impossible in the middle of combat, though the specific amount of time is up to the GM. A Chronicler
+    putting away a record may only take a minute or two, but attempting to repair a Poké Ball may take much longer, up
+    to 15 minutes or half an hour.
+
+    Many Features also refer to Scenes. Scenes do not have a fixed duration but are defined by the narrative. Think
+    about how scenes work in television. If you cut to a transition, have a time skip, or everyone is leaving the
+    location after a dramatic event, it’s probably a change in Scene. Battles are often a Scene, though a Scene can
+    sometimes contain multiple battles.
+
+    Examples of Scene transitions include: when the party splits up to do shopping in town or visits a Pokémon Center,
+    when wrapping up a wild Pokémon battle and speeding through some mundane travel time, when finishing up an
+    investigation of a crime scene and leaving for another location, and when entering a new city after a journey
+    through the wilds.
+  sourcePage: "221"
+
+- id: action-points
+  name: Action Points
+  group: System Fundamentals
+  effect: >-
+    Action Points, or AP for short, are a special resource used to fuel many special actions through Features. Without
+    Action Points, these Features cannot be used.
+
+    Trainers have a maximum Action Point pool equal to 5, plus 1 more for every 5 Trainer Levels they have achieved; a
+    Level 15 Trainer would have a maximum of 8 Action Points, for example.
+
+    Action Points are completely regained at the end of each Scene. However, some effects may Bind or Drain Action
+    Points. Bound Action Points remain off-limits until the effect that Bound them ends, as specified by the Feature or
+    effect. If no means of ending the effect is specified, then the effect may be ended and AP Unbound during your turn
+    as a Free Action. Drained AP becomes unavailable for use until after an Extended Rest is taken.
+
+    Action Points are best used through Features; it does not cost any special action to use Action Points except the
+    Action required by the Feature. In a pinch, any Trainer may spend 1 Action Point as a free action before making an
+    Accuracy Roll or Skill Check to add +1 to the result. This cannot be done more than once per roll. This can be used
+    to modify your Pokémon’s Accuracy or Skill Checks as well as your own!
+  sourcePage: "221"
+
+- id: skill-ranks
+  name: Skills and their Ranks
+  group: Skill Checks
+  effect: >-
+    Skills represent a character’s conscious interests and training. They’re used when taking most basic actions in
+    Pokémon Tabletop United as well as acting as the main prerequisites for Features in the system.
+
+    Skills are organized into three Categories: Body, Mind, or Spirit. While there isn’t much of a mechanical impact
+    here outside of the Categoric Inclination Edge, it’s an easy way to think about the Skills as groups when making
+    your character.
+
+    The Body Skills are Acrobatics, Athletics, Combat, Intimidate, Stealth, and Survival.
+
+    The Mind Skills are General Education, Medicine Education, Occult Education, Pokémon Education, Technology Eduction,
+    Guile, and Perception.
+
+    The Spirit Skills are Charm, Command, Focus, and Intuition.
+
+    Look to the following pages for a more detailed write-up of each Skill, including their various uses, common
+    situations where each Skill is tested, and the Edges that are associated with each Skill.
+
+    There are 6 Ranks of Skills. Each Rank causes you to roll a different number of dice when using Skills. When you
+    “Rank Up” a Skill, it simply increases from one rank to the next. Skills begin at Untrained unless modified by a
+    Background.
+  items:
+    - name: Pathetic
+      text: "Rank 1: rolls 1d6"
+    - name: Untrained
+      text: "Rank 2: rolls 2d6"
+    - name: Novice
+      text: "Rank 3: rolls 3d6"
+    - name: Adept
+      text: "Rank 4: rolls 4d6"
+    - name: Expert
+      text: "Rank 5: rolls 5d6"
+    - name: Master
+      text: "Rank 6: rolls 6d6"
+  sourcePage: 33–34
+
+- id: difficulty-checks
+  name: Rank Levels and Difficulty Checks
+  group: Skill Checks
+  effect: >-
+    There are Level prerequisites for progressing Skill Ranks beyond Novice. Adept Rank requires Level 2. Expert Rank
+    requires Level 6, and Master Rank requires Level 12.
+
+    Both the Rank number and the Dice Roll are important when it comes to Skills. The Skill Rank is often referred to by
+    Edges and Features which use its numerical value. For example, Group Trainer allows a Trainer to train a number of
+    Pokémon equal to their Command Rank. A Trainer with Adept Command could train four Pokémon at once with the Edge.
+
+    The Dice Roll is used in making Skill Checks. Simply roll the the appropriate Dice Roll value for your Skill Rank
+    and add any modifiers associated with that Skill coming from Equipment, Edges, and other effects. For example, a
+    Trainer with an Expert Athletics Skill would roll 5d6. That same Trainer with a Skill Enhancement Edge applied to
+    Athletics would roll 5d6+2.
+
+    When making general Skill Checks (that is, Skill Checks caused by a situation rather than directly called for by a
+    Feature), your GM is the one who determines the Difficulty Check (or DC for short) for the check. A Skill Check must
+    match or exceed its Difficulty Check to succeed the challenge.
+
+    An easy DC for most Untrained or better Trainers would be 5. 10 is a challenging DC. 15 is a hard DC that requires
+    some Skill investment to pass. A DC of 25 would be nigh-impossible for all but masters of their craft. See the
+    Running the Game chapter for more details on setting Skill DCs (page 465).
+  sourcePage: "34"
+
+- id: opposed-checks
+  name: Opposed Checks
+  group: Skill Checks
+  effect: Not all Skill Checks are rolled against a static difficulty. Much of the time, you will attempt an action that
+    is directly opposed by someone else’s, such as sneaking by a watchful guard or lying to someone. In that case, both
+    you and your opponent make Skill Rolls and compare the results. In the above examples, Stealth vs Perception and
+    Guile vs Intuition would be tested. Whoever rolls higher wins the Opposed Check. On a tie, the defender wins. The
+    defender is whoever maintains the status quo, so in the examples above, the guard keeping watch and the person
+    trying to detect a lie count as the defenders.
+  sourcePage: "220"
+
+- id: cooperative-actions
+  name: Cooperative Actions
+  group: Skill Checks
+  effect: >-
+    Trainers and Pokémon can and often should cooperate on Skill Checks. There are two ways this is done.
+
+    The first way is through Team Skill Checks, which are used for activities where multiple participants can contribute
+    equally to one task without a primary actor. Often, these Skill Checks are too difficult for one person or Pokémon
+    to handle alone. A good example of this woud be having multiple Trainers and Pokémon hold back a boulder about to
+    roll down a hill.
+
+    The GMs set a DC as they would for a normal Skill Check, and then multiplies it by the number of people they would
+    normally expect to be necessary for the task. This becomes the Team DC for the Skill Check. Each Trainer or Pokémon
+    participating rolls their Skill, and the total sum of all the Skill Checks is compared to the Team DC to determine
+    success or failure. In some cases, you will need to make adjustments to this process. For example, a very large and
+    strong Pokémon with a Power Capability much higher than the other participants may count their Athletics Check twice
+    when summing up the Skill Checks to hold back a boulder.
+
+    The second way cooperative Skill Checks are conducted is through Assisted Skill Checks. There is one primary actor
+    in the task, and someone else may assist them in minor ways. The DC for the Skill Check is set as normal, and the
+    primary actor rolls their Skill Check, adding half the Skill Rank of their helper as a bonus to the Check. The
+    helper must have at least a Novice Rank in the Skill being tested to assist in this way.
+  sourcePage: "220"
+
+- id: margin-of-success
+  name: Margin of Success
+  group: Skill Checks
+  effect: >-
+    Not all successes (and failures!) are created equal. The amount by which you exceed or fail to meet the DC for a
+    Skill Check should factor into the outcome of your action. If your GM sets a DC 12 Acrobatics check to cross a
+    rickety bridge without falling, then a result of 12 to 14 on your Skill Check probably represents you barely making
+    it across, nearly falling one or two times. A result of 16 to 18 might represent confidently striding across the
+    bridge, and on 20+ you might even do cartwheels to the other side. The same applies for failure. A result of 11
+    would represent barely falling off near the end of your trek, while a 2 might correspond to tripping over the edge
+    as soon as you step on.
+
+    Your GM may decide that succeeding by a large margin of success nets you additional gains, though this isn’t a
+    guarantee. While succeeding particularly well on a Perception Check to find a hidden switch in a wall might also
+    reveal signs that someone else has used it recently, it’s difficult to succeed more in the rickety bridge example
+    above. At most, you succeed while looking cooler, but you don’t gain anything more concrete from it.
+
+    In general, succeeding by a margin of at least 4 or 5 is probably worth a little extra oomph, if the situation
+    allows for it.
+
+    On the other hand, if you fail by a very small margin, your GM may decide that rather than fail the task entirely,
+    you succeed – but at a cost. You may cross the rickety bridge, but a slip near the end causes you to drop one of the
+    ancient relics you had just found in the Unown ruins on the other side.
+  sourcePage: "220"
+
+- id: extended-skill-checks
+  name: Extended Skill Checks
+  group: Skill Checks
+  effect: >-
+    Skill Checks can take place over a longer period of time, such as a complex repair job on a car. In this case,
+    Extended Skill Checks are used. The DC for the task is set as usual and then given a multiplier from 2 to 5 based on
+    how long and complex the task is. A multiplier of 2 represents a simple but tedious task, such as carefully
+    harvesting parts of a plant. A multiplier of 3 or 4 represents more complex and difficult tasks, such as repairing
+    broken machines and carefully canvassing a large crime scene. A multiplier of 5 is reserved for the most complex and
+    elaborate Skill Checks, such as disassembling a criminal Team’s experimental superweapon. The normal DC multiplied
+    by this multiplier creates the Extended DC for the Check.
+
+    Next, the GM decides how long each Skill Check to work on this task will take. This may be anything from a few
+    minutes per Skill Check to limiting a character to rolling once a day to spend their evening downtime hours working
+    on a project. It could be even longer for more advanced tasks. This is the Time Interval for the Extended Skill
+    Check.
+
+    Finally, the GM decides whether this task is one that will be eventually completed as long as the time is put in, or
+    whether it is possible for a character to hit a wall in their progress. In the former case, a character working on
+    this Extended Skill Check simply rolls a Skill Check every Time Interval and adds together their results until they
+    meet the Extended DC. However, in the latter case, they must reach the Extended DC within a number of Skill Checks
+    equal to half their Rank in the Skill being tested. Failing to meet the Extended DC within this number of rolls
+    represents reaching the limit of one’s knowledge or expertise, such as an engineer realizing the manufacture of a
+    weapon is beyond their current understanding no matter how long they spend repairing it.
+  sourcePage: "221"
+
+- id: setting-difficulties
+  name: Setting Skill Check Difficulties
+  group: Skill Checks
+  effect: >-
+    Some basic ideas for setting difficulties for Skill Checks were touched upon earlier in the book, but here’s a more
+    thorough and mathematically rigorous treatment of the subject, if that’s your thing.
+
+    First of all, here’s a mathematical breakdown of percentage chance of success for a given DC a +0 modifer applied to
+    the raw Skill Check. Trainers will often have Equipment, Edges that give them bonus modifiers to their Skills, and
+    other effects which will give them higher probabilities for success than these baseline values might indicate. Be
+    sure to account for that when setting DCs.
+
+    If you need to see the chances of success/failure for a specific Trainer, then simply adjust the DC to account for
+    the difference in their modifier. For every point above +0, subtract 1 from the DC. For example, a Trainer making a
+    DC 14 Athletics check with a +4 modifier to their Athletics from equipment and other effects would have the chances
+    associated with DC 10 on the chart. So 84.1% at Adept, 50% at Novice, and 16.67% at Untrained.
+
+    That said, here’s an easy breakdown – the following DCs represent the average roll for a Skill Check at these DCs.
+    Use them when you want the PCs to succeed most of the time but still want a chance for failure. You should also
+    frequently increase them by a couple points for more difficult situations, especially because most characters will
+    have bonus modifers to their specialty Skills.
+
+    Untrained check – DC 7
+
+    Novice check – DC 10
+
+    Adept check – DC 13
+
+    Expert check – DC 17
+
+    Master check – DC 21
+
+    Armed with these percentages, or simply the easy breakdown if you wish, you can decide how difficult to make the
+    Skill Checks in your campaign! First of all, what kind of tone are you going for in your campaign? If you’re
+    emulating the Pokémon anime, then DCs may tend toward the easy side. Leaps of faith from building tops to passing
+    airships and hot-air balloons may be difficult but doable even for relatively inexperienced (Novice) acrobats, say,
+    a DC of 12 or 14. Essentially, “anime physics” are in play, and Trainers can expect for acts of heroism to have
+    moderately high chances of success.
+
+    Now, if you were running a gritty noir campaign, or a downtrodden post-apocalyptic campaign, you may decide the
+    overall tone is grimmer, making Skill Checks more difficult. That same jump could easily be a DC 20 Acrobatics
+    Check, representing the difficulty of accurately leaping from a building to a quickly moving airship. With more
+    realistic physics in play, Trainers will have to be careful what risks they take.
+
+    Second, think about what each level of Skill Rank represents in your campaign. For example, generally, Adept Rank is
+    enough for someone to make a living by their Skill.
+
+    So when considering whether or not one of your PCs with an Adept Education: Technology Skill can successfully repair
+    a car engine in a shop, think about whether or not the problem is one they’d be able to routinely handle at any
+    given car mechanic you’d visit.
+
+    Simply replacing a part? At DC 10, even someone without bonuses from equipment and other modifiers would succeed an
+    overwhelming amount of the time with an Adept Skill. If it’s a more esoteric problem involving a rarer model of car?
+    At DC 17, even someone with a +3 total modifier from Categoric Inclination and Skill Enhancement and an Adept Skill
+    in Technology is only going to be able to solve the problem a little over half the time – and that might be
+    accurate.
+
+    It could be the kind of problem that gets the chief mechanic called in at the shop or requires further research and
+    special equipment that might give a bonus to the Skill Check on a later reattempt.
+
+    We don’t really believe in handing out tables of set DCs for particular tasks, but hopefully, having these numbers
+    on hand and this guide will allow you to properly set DCs for Skill Checks in a variety of campaign types!
+  items:
+    - name: DC 4
+      text: 90%+ success rate at Untrained or higher, 50% success rate at Pathetic
+    - name: DC 6
+      text: 90%+ success rate at Novice or higher, 72.22% at Untrained, 16.67% success rate at Pathetic
+    - name: DC 8
+      text: 83.8% success rate at Novice, 41.67% at Untrained, impossible at Pathetic
+    - name: DC 10
+      text: 84.1% success rate at Adept, 50% at Novice, 16.67% at Untrained
+    - name: DC 12
+      text: 90%+ success rate at Expert or higher, 76.08% at Adept, 37.5% at Novice, 2.78% at Untrained
+    - name: DC 14
+      text: 84.8% success rate at Expert, 55.63% at Adept, 16.2% at Novice, impossible at Untrained
+    - name: DC 16
+      text: 90%+ success rate at Master, 69.48% at Expert, 33.56% at Adept, 4.63% at Novice
+    - name: DC 18
+      text: 79.42% at Master, 50% at Expert, 15.9% at Adept, less than 1% at Novice
+    - name: DC 20
+      text: 63.69% at Master, 30.52% at Expert, 5.4% at Adept, impossible at Novice
+    - name: DC 22
+      text: 45.43% at Master, 15.2% at Expert, 1.16% at Adept
+    - name: DC 24
+      text: 27.94% at Master, 5.88% at Expert, less than 1% at Adept
+    - name: DC 26
+      text: 14.46% at Master, 3.24% at Expert, impossible at Adept
+    - name: DC 28
+      text: 6.08% at Master, less than 1% at Expert
+    - name: DC 30
+      text: 1.97% at Master
+  sourcePage: 465–466
+
+- id: circumstantial-difficulties
+  name: Circumstantial Difficulties
+  group: Skill Checks
+  effect: >-
+    When deciding the difficulty for a Skill Check, the target number depends on the difficulty of the task itself, but
+    Skill Checks aren’t done in a vacuum. The environment and other external circumstances will affect the difficulty of
+    a task. However, trying to map different activities to a scale of DCs that range from the single digits up to 30+ is
+    a daunting task, and it can be hard to conceptualize that wide a range. It can seem like once players rank up their
+    skills to a certain point, they can’t fail at anything anymore.
+
+    The recommended solution here is to apply penalty dice to checks in severe circumstances. For each mitigating
+    circumstance that makes a task more difficult, roll 1d6 and subtract that amount from the character’s Skill Check.
+    For example, you might set the difficulty for a Perception Check to spy a hidden scroll in the nook of a tree at 12.
+    A character with Adept Perception and a +2 bonus from Skill Enhancement would easily make this check most of the
+    time as they’d average a roll of 16. However, if they’re making this check while in the dark and during a violent
+    rainstorm with high speed winds blowing, you may decide to roll two penalty dice against their check in addition to
+    the DC you set for the task. This makes it easier to create difficult tasks for highly skilled characters without
+    needing to conceptualize an enormous range of DCs.
+
+    The reason penalty dice are rolled instead of merely subtracting d6s from the player’s roll is that we wanted to
+    avoid situations where a player literally could not roll a check because all of their dice have been subtracted due
+    to circumstantial modifiers. While it is exceedingly unlikely that a player might succeed in a roll where the
+    penalty dice equal or exceed the dice they would roll for a check, it’s still possible, and they should have a
+    chance to attempt that roll.
+  sourcePage: "466"
+
+- id: reading-classes
+  name: How to Read Classes
+  group: Classes
+  effect: Trainer Classes are presented similarly to a “Skill Tree” format. They begin with a Class Feature which acts as
+    the gateway into the rest of the Class and provide a basic function that is emblematic of the Class. Remember that
+    these Class Features do count for the purposes of prerequisites that require a certain number of Features within a
+    Class. Trainers may only ever have a maximum of four Class Features.
+  items:
+    - name: Description
+      text: Each Trainer Class is presented with a description of the type of Trainer who embodies that Class. Of course, this
+        isn’t meant as an absolute constraint on how to play your character, but it’s there to provide an easy guide for
+        someone who isn’t sure how they should characterize and develop their Trainer.
+    - name: Associated Skills
+      text: In addition, each Trainer Class has a list of Associated Skills. These aren’t necessarily all required for the
+        Class, but they are Skills that show up somewhere in the prerequisites for the Features in the Class (or as
+        prerequisites to its prerequisites), sometimes as the only option and sometimes as part of a large set of
+        options.
+  sourcePage: "66"
+
+- id: class-roles
+  name: Roles
+  group: Classes
+  effect: >-
+    Finally, each Trainer Class has a rating assigned to its Roles. A total of five points, denoted by Poké Ball
+    symbols, are distributed among five different categories to rate how much the Class is dedicated towards each Role.
+    Note that these don’t rate a Class’s effectiveness at the role! They just show how much the Class focuses on each
+    role, usually as a rough translation of how many Features contribute toward each role. Use these to help you pick
+    Classes that suit what you want your character to accomplish, but be sure to pick classes which suit the flavor of
+    your character first and foremost.
+
+    Note that these Roles don’t say anything about the flavor of a Class. Cheerleader, Taskmaster, and Commander are all
+    primarily Active Pokémon Support Classes, but they each approach that Role in a very different way.
+
+    When building a Trainer, you neither want to spread yourself too thin nor specialize too narrowly. Some roles
+    synergize better with others. Mixing Active Pokémon Support and Trainer Combat is sometimes difficult, for example,
+    because you have a finite number of Standard Actions to use in battle and AP per scene, and your Classes will
+    compete for those. Static or non-combat Roles such as Passive Pokémon Support or Travel and Investigation pair well
+    with those active Roles, but if you only dedicate yourself to passive effects, you’ll have nothing to do in battle
+    yourself or ways to spend AP. Crafting is always useful. However, you risk spreading your money thin with too many
+    Crafting Classes.
+  items:
+    - name: Active Pokémon Support
+      text: Active Pokémon Support means the Trainer Class is built to use its actions to support and buff their Pokémon. This
+        can range from motivating a Pokémon to fight better to directing the movement of allies around the battlefield.
+        Usually, Classes marked with this role spend AP on their Features, use Standard Actions to activate them, or a
+        combination of both. Their resources and actions are limited and must be carefully budgeted.
+    - name: Passive Pokémon Support
+      text: Passive Pokémon Support means the Trainer Class is made to support their Pokémon but doesn’t require actions in
+        combat to do so. Often, this means the benefits are acquired outside of combat, such as through Tutoring or
+        enhanced training bonuses. Some Classes focusing heavily on this role may have activated effects in battle, but
+        they tend to be Swift or Free Actions. Classes dedicated to this role are less concerned about budgeting actions
+        or resources in the middle of battle.
+    - name: Crafting
+      text: Crafting means the Trainer Class focuses on creating items that can help both themselves and their allies. These
+        Classes often require dedicating resources or time to acquiring materials for their craft and usually do not
+        have many Features using a Standard Action in battle.
+    - name: Trainer Combat
+      text: Trainer Combat means the Trainer Class is designed to get into the heat of battle themselves and will likely use
+        their Standard Actions in battle to fight. Classes dedicated to this role tend to have Stat Tags in their
+        Features to help Trainers keep up with Pokémon in combat. Most of them will grant the Trainer Abilities and
+        Moves as well.
+    - name: Travel and Investigation
+      text: Travel and Investigation means the Trainer Class is designed to ease the burdens of travel or aid in out of combat
+        situations. This is the most varied role, with Classes dedicated to it specializing in activities that range
+        from clearing out Wild Pokémon to social maneuvering and research to pathfinding in the wilderness.
+  sourcePage: "66"
+
+- id: reading-features
+  name: How to Read Features
+  group: Features
+  effect: >-
+    The Feature Name is simply the name of the Feature, of course.
+
+    The [TAGS] under each Feature convey important information. The “Ace Trainer” Feature only has one tag: [CLASS]
+    which indicates it is a Class Feature. More information about tags in the next section.
+
+    The Prerequisites list the minimum requirements needed to take that feature. Often these requirements are other
+    Features, or Skill Ranks. For example, your Command Skill must be at Novice or higher, and you must have a
+    [Training] Feature to take Ace Trainer. Some Features require “X [Class Name] Features”. This means you need at
+    least X Features from that Class. The “Base” Feature counts towards this total.
+
+    Frequency and Action determines how often a Feature may be performed and what kind of action is required to perform
+    them. The “Ace Trainer” Feature is “Drain 1 AP – Extended Action” which means it can be performed At-Will as long as
+    you Drain 1 AP and are out of combat and have enough time. See page 227 for more information on types of actions.
+
+    However, it also has a Trigger which specifies when you may activate the feature. Some features instead list a
+    Target which means it can be used any time on the specified targets. Others have a Condition that must be met in
+    order t use the Feature
+
+    The Effect Line simply details the effect of the feature.
+
+    Crafting Features may be formatted a bit differently than other Features. They generally include a Cost or
+    Ingredient line instead of Frequency. Crafting Features, unless stated otherwise, have a Frequency of At-Will, and
+    are an Extended Action. These Features may indicate equipment necessary to use the Feature.
+
+    Finally, Features often have clarifying Notes. A Single Feature cannot be taken multiple times, unless otherwise
+    stated by its effect, or unless it has the [Ranked X] tag.
+  sourcePage: "57"
+
+- id: frequency-at-will
+  name: At-Will
+  group: Feature Frequencies
+  effect: At-Will – which simply means you may use the Feature as much as you’re able!
+  explains:
+    frequency: ^At-Will
+  sourcePage: "57"
+
+- id: frequency-static
+  name: Static
+  group: Feature Frequencies
+  effect: Static which means the Feature is passive and always in effect.
+  explains:
+    frequency: ^Static
+  sourcePage: "57"
+
+- id: frequency-time-x
+  name: "Time X: Scene, Daily, One Time Use"
+  group: Feature Frequencies
+  effect: Time X, which simply means you can perform that Feature X times per mentioned amount of Time. Times include
+    “Scene”, “Daily”, or even “One Time Use”. For example Daily is once a day, and Scene x2 is twice a Scene.
+  explains:
+    frequency: ^(Scene|Daily|X Daily|One-Time|x\d Uses)
+  sourcePage: "57"
+
+- id: frequency-x-ap
+  name: X AP
+  group: Feature Frequencies
+  effect: X AP – These Features may be performed At-Will, but you must pay X Action Points to do so.
+  explains:
+    frequency: ^(\d|X) AP
+  sourcePage: "57"
+
+- id: frequency-bind-x-ap
+  name: Bind X AP
+  group: Feature Frequencies
+  effect: Bind X AP – These Features have an effect as long as X AP are “Bound” and unable to be used. They can be Unbound
+    and the AP freed on your turn as a Free Action.
+  explains:
+    frequency: ^Bind
+  sourcePage: "57"
+
+- id: frequency-drain-x-ap
+  name: Drain X AP
+  group: Feature Frequencies
+  effect: Drain X AP – like X AP, except AP spent on these Features is “Drained” and does not recover until you take an
+    Extended Rest.
+  explains:
+    frequency: ^Drain
+  sourcePage: "57"
+
+- id: tag-class
+  name: "[Class]"
+  group: Feature Tags
+  effect: Unlike in many other game systems, such as Dungeons and Dragons, your “Classes” are simply special Features that
+    you can take as you are able to qualify for them. These Features are the beginnings of a chain of many other
+    Features. A Trainer may only have a maximum of 4 Class Features.
+  explains:
+    tag: ^Class$
+  sourcePage: "58"
+
+- id: tag-stat
+  name: "[+Stat]"
+  group: Feature Tags
+  effect: Features with this tag increase a Stat by one point; for example, a Feature might read as [+Attack]. This Tag is
+    usually found on Features related to Combat or in Combat-related Classes.
+  explains:
+    tag: ^\+
+  sourcePage: "58"
+
+- id: tag-ranked-x
+  name: "[Ranked X]"
+  group: Feature Tags
+  effect: A Feature with the Ranked Tag can be taken up to X Times. Each time you take a new rank, follow the directions
+    in the listed effect. Latter Ranks by default always require any previous ranks. Each time you Rank Up a ranked
+    feature, this counts as gaining a new Feature; thus you apply any [Tags], and may count each Rank for the purposes
+    of prerequisites that require a certain number of class Features.
+  explains:
+    tag: ^Ranked
+  sourcePage: "58"
+
+- id: tag-branch
+  name: "[Branch]"
+  group: Feature Tags
+  effect: If on a [Class] Feature, this tag means that Feature may be taken multiple times using a Class slot and choosing
+    a different specialization each time. All other Features under this class with the [Branch] tag may be taken again
+    with other instances of the Class, and function under their new Specialization.
+  explains:
+    tag: ^Branch$
+  sourcePage: "58"
+
+- id: tag-orders
+  name: "[Orders]"
+  group: Feature Tags
+  effect: This tag signifies these Features as Orders. Orders can only be given when the user is capable of communication
+    with their Pokémon; usually this requires verbal communication unless other means of communication have been
+    previously established (such as training your Pokémon to respond to visual cues). [Order] Features are almost always
+    League Legal, and the user usually cannot target themselves with [Orders]. Exceptions to both of these rules will be
+    noted. [Orders] are always Priority (Limited) actions.
+  explains:
+    tag: ^Orders$
+  sourcePage: "58"
+
+- id: tag-training
+  name: "[Training]"
+  group: Feature Tags
+  effect: >-
+    You may choose to use Training Features as either a [Training] or an [Orders] Feature; it never has both tags at
+    once when used.
+
+    You may use it as a [Training] Feature as an Extended Action after you spend at least half an hour training your
+    Pokémon. If you do, the effect applies to any of the Pokémon Trained, and lasts until the end of your next Extended
+    Rest. A Pokémon can be under the effect of only one Training Regime at a time this way.
+
+    However, these Features may also be used as [Orders] as a Standard Action. When used as [Orders], this applies only
+    to one of your Pokémon, and lasts only until the beginning of your next turn. When used as [Orders], they may stack
+    with the effects of any active [Training] (whether the [Orders] be for Training of the same Feature, or a different
+    Feature).
+  explains:
+    tag: ^Training$
+  sourcePage: "58"
+
+- id: tag-stratagem
+  name: "[Stratagem]"
+  group: Feature Tags
+  effect: >-
+    These Features are special Orders which are activated once and then have a persistent effect while AP is bound.
+    [Stratagem] Features may only be bound during combat and automatically unbind when combat ends. Only one [Stratagem]
+    may be bound by a Pokémon at a given time.
+
+    When using a [Stratagem] on multiple targets, each AP Bind is paid separately and may be released separately as
+    well.
+  explains:
+    tag: ^Stratagem$
+  sourcePage: "58"
+
+- id: tag-weapon
+  name: "[Weapon]"
+  group: Feature Tags
+  effect: Features with this tag make use of Weapons in some way, often allowing the user to gain extra effects when
+    wielding a Weapon.
+  explains:
+    tag: ^Weapon$
+  sourcePage: "58"
+
+- id: reading-moves
+  name: How to Read Moves
+  group: Moves
+  effect: >-
+    Moves are the main forms of Pokémon Attacks in Pokémon Tabletop United. Pokémon may know a maximum of 6 Moves;
+    Trainers may know as many Moves as their Features allow. Moves are, unless stated otherwise, performed as a Standard
+    Action.
+
+    Of particular note, look at how the Scene and Daily frequencies work for Moves. They aren’t quite the same as how
+    they might work for Features or other effects that have a Frequency.
+  items:
+    - name: Move
+      text: The first line contains the Name of the Move. This is of course, what you use to keep track of the Move, and write
+        down in your Pokémon’s Move List.
+    - name: Type
+      text: Next is the Elemental Type of the Move. There are Bug, Dark, Dragon, Electric, Fairy, Fighting, Fire, Flying,
+        Ghost, Grass, Ground, Ice, Normal, Poison, Psychic, Rock, Steel and Water Moves! This will determine Type
+        Effectiveness since Moves are broken up by their respective Type.
+    - name: Frequency
+      text: The Frequency is the rate of use. There are five levels of Frequency for Moves.
+    - name: Accuracy Check
+      text: The Accuracy Check is used when a Pokémon uses a Move as an Attack. The Accuracy Check is the number you need to
+        match or exceed on your Accuracy Roll in order for the Attack to connect to your target. See the Combat chapter
+        for details.
+    - name: Damage Base
+      text: This indicates the base amount of damage dealt. See the ‘Damage’ section in the Combat Chapter for more details
+        (page 236). Many Abilities and other effects can modify Damage Bases.
+    - name: Class
+      text: Class will denote whether the attack is Physical, Special or Status. Physical Attacks are resisted by Defense;
+        Special Attacks are resisted by Special Defense. Some attacks may be Physical or Special but not have Damage
+        Dice Rolls; that means the damage these attacks do still interact with other effects such as Counter or Mirror
+        Coat that specify a damage class. Status Moves are simply moves that are neither Physical nor Special.
+    - name: Range
+      text: Range specifies the distance in meters from which the Move can hit. Keywords are also inserted in this line; see
+        the following section for a detail of keywords. Besides the standard numerical distances, other common distances
+        include Melee, Self, and Field. Self moves simply target the user; Melee Moves have a range of 1, and thus must
+        target an adjacent target. The Field Range drops an effect on the entire area where the battle is taking place.
+        When using area-of-effect Moves, such as ones with the Burst or Cone keywords, make a single Accuracy Roll for
+        the entire attack.
+    - name: Effect
+      text: The Effect lists what the attack does in addition to the Move’s damage. Certain effects will only occur if, during
+        Accuracy Roll, a certain number or higher is rolled. Effects do not activate unless the Move hits. Effect Ranges
+        can be extended by other effects. For example, an effect that triggers on 18+ that has its Effect Range extended
+        by +2 now triggers on 16+. Effects such as Features and Abilities that extend the Critical Hit or Effect Ranges
+        of a Move cannot extend them by more than a total of +6 from their natural ranges.
+    - name: Contest Type/Effect
+      text: "These two Contest Fields indicate what Contest Type the Move is tied to. There are only 5 different Contest
+        Types: Beauty, Cool, Cute, Smart, and Tough. The Contest Effect determines what effect the move has in Contests.
+        See the Contest chapter for more."
+    - name: Special
+      text: Some Moves grant Capabilities to Pokémon and Trainers learning the Move. When a Move is forgotten, all
+        Capabilities granted by the Move are also lost.
+  sourcePage: 337–338
+
+- id: move-frequency-at-will
+  name: At-Will
+  group: Move Frequencies
+  effect: At-Will means your Pokémon can perform the attack as often as it’d like, with no rest needed to perform the
+    attack again.
+  explains:
+    moveFrequency: ^At-Will$
+  sourcePage: "337"
+
+- id: move-frequency-eot
+  name: EOT
+  group: Move Frequencies
+  effect: EOT is an abbreviation for Every Other Turn, and it means your Pokémon can perform the move once every other
+    turn. If your Pokémon uses an EOT frequency Move outside of battle, it would need ten seconds of rest before
+    performing the move again.
+  explains:
+    moveFrequency: ^EOT$
+  sourcePage: "337"
+
+- id: move-frequency-scene
+  name: Scene X
+  group: Move Frequencies
+  effect: "Scene X: This Frequency means this Move can be performed X times per Scene. Moves that simply have the Scene
+    Frequency without a number can be performed once a Scene. Moves that can be used multiple times a Scene can still
+    only be used Every Other Turn within a Scene and not on consecutive turns."
+  explains:
+    moveFrequency: ^Scene
+  sourcePage: "337"
+
+- id: move-frequency-daily
+  name: Daily
+  group: Move Frequencies
+  effect: Daily is the lowest Frequency. This Move’s Frequency is only refreshed by an Extended Rest, or by a visit to the
+    Pokémon Center. Moves that can be used multiple times Daily can still only be used once a Scene and not multiple
+    times within the same Scene.
+  explains:
+    moveFrequency: ^Daily
+  sourcePage: "337"
+
+- id: move-frequency-static
+  name: Static
+  group: Move Frequencies
+  effect: Static, like with Features, means this Move has some effect that is always granted to the user, as long as they
+    know this Move.
+  explains:
+    moveFrequency: ^Static$
+  sourcePage: "337"
+
+- id: glossary
+  name: Glossary of Terms
+  group: Glossary
+  items:
+    - name: Accuracy Check
+      text: This is the base value that must be rolled on a d20 to hit with a Move. Evasion is added to this value to
+        determine the value that needs to be rolled to hit a foe.
+    - name: Accuracy Roll
+      text: A d20 roll made to use an attack or Move against a foe.
+    - name: Adjacent
+      text: Two users that are next to each other, or within 1 meter in game terms, are said to be adjacent to each other. If
+        the effect specifies Cardinally Adjacent this excludes targets that are next to the user diagonally.
+    - name: Ally
+      text: Pokémon and Trainers that are on your side, of course. Notably “Allies” does not include yourself.
+    - name: Area of Effect
+      text: Area of Effect refers to all squares affected by a particular Move or Feature; often refers to Bursts, Blasts,
+        Lines, or Cones. Area of Effect attacks always use one accuracy and damage roll that is applied to all targets.
+    - name: Capability
+      text: Capabilities merely represent what characters “can do” in various fields. Ranges from very “Basic Capabilities”
+        which include lifting strength and Movement, to Special Capabilities.
+    - name: Combat Stages
+      text: Combat Stages are incremental adjustments to a Pokémon or Trainer’s Stats ranging from -6 to +6 Stages. Each Stage
+        applies a different multiplier to the affected stat. Accuracy and Evasion have changes like Combat Stages but
+        are flat bonuses and penalties ranging from -6 to +6 rather than being associated with multipliers. Often
+        abbreviated as CS in many Moves and Abilities. See page 235 for more information.
+    - name: Direct Damage
+      text: Damage dealt by Physical or Special Moves, as opposed to loss of life caused by effects such as poison or hail.
+    - name: Effect Range
+      text: Refers to the likelihood of activation of effects that occur dependent on accuracy roll. For example, Ember has an
+        Effect Range of 18-20. If an Effect increases this Effect Range by +2, it would then be 16-20.
+    - name: EOT
+      text: A Frequency stands for “Every Other Turn”. So if you did it last round, you can’t do it this round!
+    - name: Hit Points
+      text: A value derrived from Hit Points that represents a character’s health and stamina. Damage and Hit Point Loss
+        detracts from Hit Points.
+    - name: HP
+      text: A Combat Stat from which your Hit Points are derived.
+    - name: Initiative
+      text: Initiative refers to both the general order in which characters act in combat, and the actual number which a
+        Pokémon or Trainer uses to act. Usually, a character’s “Initiative” is simply equal to their Speed Stat, and
+        characters then act from highest initiative to lowest. Certain effects, such as the Move Tailwind, may alter
+        Initiative for a character without altering the Speed Stat itself.
+    - name: Opposed Skill Check
+      text: An Opposed Skill Check is a Type of Skill Check in which two participants roll; first the participant that started
+        the check, or the “Initiator”, and then the participant being acted upon – or the “Defender”. Most often, the
+        Defender’s Skill Roll serves as the DC for the Initiator’s Skill Check. An example of an Opposed Skill Check is
+        the Grappling Mechanic.
+    - name: Scene
+      text: A unit of narrative time that is used as a Frequency. Any time there’s a timeskip for traveling, the PCs enter or
+        leave a major location such as a town, or the characters catch a breather after a big event like a major battle,
+        it’s a change in Scene.
+    - name: Tick of Hit Points
+      text: 1/10th of your Maximum Hit Points. Tick Value refers to this value.
+    - name: One Full Round
+      text: From the current Initiative Count to the end of the same Initiative Count during the next round.
+  sourcePage: "436"

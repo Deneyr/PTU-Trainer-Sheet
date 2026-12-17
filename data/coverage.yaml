@@ -19,13 +19,14 @@
     - { pages: 19–21, topic: Character Advancement, status: applied, where: progression-engine.js }
     - { pages: 22, topic: Retraining, status: missing, until: retraining }
     - { pages: 23–32, topic: "Tips for new players, Trainer archetypes", status: none }
-    - { pages: 33–34, topic: "Skills: Ranks, dice and Difficulty Checks", status: missing, until: reference, also: Ranks are applied by skill-edge-engine.js }
-    - { pages: 35–51, topic: "The 17 Skills: their uses and example Difficulty Checks", status: missing, until: reference, also: their Edges are transcribed from pp. 52–56 }
+    - { pages: 33–34, topic: "Skills: Ranks, dice and Difficulty Checks", status: transcribed, also: Ranks are applied by skill-edge-engine.js }
+    - { pages: 35–51, topic: "The 17 Skills: their uses and Edges", status: transcribed }
     - { pages: 52–56, topic: Edges, status: transcribed }
-    - { pages: 57–58, topic: "How to read Features, Feature Tags", status: missing, until: reference, also: Class and Ranked rules are applied }
+    - { pages: 57–58, topic: "How to read Features, Feature Tags", status: transcribed, also: Class and Ranked rules are applied }
     - { pages: 59–64, topic: General Features, status: transcribed, also: "the shared rules of Orders, Training and Stratagems (pp. 60–61) repeat p. 58" }
-    - { pages: 65–66, topic: "Introduction to Trainer Classes, how to read them", status: none, also: the limit of four Classes is applied }
-    - { pages: 67–72, topic: Class list, status: transcribed, also: the points of each role are printed as symbols and are missing }
+    - { pages: 65, topic: Introduction to Trainer Classes, status: none }
+    - { pages: 66, topic: "How to read Classes, Roles", status: transcribed, also: the limit of four Classes is applied }
+    - { pages: 67–72, topic: Class list, status: transcribed }
     - { pages: 73, topic: Introductory Classes, status: none }
     - { pages: 74–89, topic: "Ace Trainer, Capture Specialist, Commander, Coordinator, Hobbyist, Mentor", status: transcribed }
     - { pages: 90–91, topic: Battling Style Classes, status: none }
@@ -46,7 +47,7 @@
     - { pages: 210–215, topic: "Loyalty, breeding, captures, Pokémon Disposition", status: missing, until: pokemon }
     - { pages: 216, topic: Pokémon Fossils, status: missing, until: pokemon, also: the item table is transcribed }
     - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: missing, until: pokemon }
-    - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: missing, until: reference, also: the number of Action Points is applied by app.js }
+    - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: transcribed, also: the number of Action Points is applied by app.js }
     - { pages: 222–223, topic: Basic Capabilities, status: transcribed }
     - { pages: 224–225, topic: "Playing with Pokémon, tips for players", status: none }
     - { pages: 226–239, topic: "Combat: initiative, actions, movement, Combat Stages, attacks, damage, Type Effectiveness", status: missing, until: combat, also: "the Damage Charts (p. 237) are transcribed, and the Evasion limits (p. 234) applied by app.js" }
@@ -62,17 +63,17 @@
     - { pages: 271–302, topic: "Gear and items, Weapon Moves", status: transcribed }
     - { pages: 303–309, topic: Special Capabilities, status: transcribed }
     - { pages: 310–336, topic: Abilities and their keywords, status: transcribed }
-    - { pages: 337, topic: "How to read Moves: Frequencies, Accuracy Checks", status: missing, until: reference }
-    - { pages: 338–344, topic: Move and Range Keywords, status: transcribed, also: "Effect Ranges (p. 338) and the diagrams (pp. 343–344) are missing" }
+    - { pages: 337, topic: "How to read Moves: Frequencies, Accuracy Checks", status: transcribed }
+    - { pages: 338–344, topic: Move and Range Keywords, status: transcribed, also: the diagrams (pp. 343–344) are only images }
     - { pages: 345, topic: Range and blocking terrain, status: missing, until: combat }
     - { pages: 346–435, topic: Moves, status: transcribed }
-    - { pages: 436, topic: Glossary, status: missing, until: reference }
+    - { pages: 436, topic: Glossary, status: transcribed }
     - { pages: 437–459, topic: "Running the game: campaigns, leagues, Pokémon habitats, sessions, starters", status: none }
     - { pages: 460, topic: Pokémon Experience for an encounter, status: missing, until: pokemon }
     - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app.js }
     - { pages: 462–463, topic: "Money, shops", status: none }
     - { pages: 464, topic: "Tutors, Chefs, Fashionistas and Breeders for hire", status: transcribed, also: only the prices of items made by Classes }
-    - { pages: 465–466, topic: Setting Skill Check Difficulties, status: missing, until: reference }
+    - { pages: 465–466, topic: Setting Skill Check Difficulties, status: transcribed }
     - { pages: 467, topic: Shiny Pokémon, status: none }
     - { pages: 468–469, topic: "Type changes: Move Sync and Type Sync", status: missing, until: pokemon }
     - { pages: 470–495, topic: "End-game Pokémon, NPCs, encounters, gyms, boss templates, common pitfalls", status: none, also: tools for the Game Master }

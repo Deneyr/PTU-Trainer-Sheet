@@ -4,7 +4,7 @@ id: hunter
 name: Hunter
 group: Fighter
 tags: [Class, +Speed]
-roles: [Trainer Combat, Active Pokémon Support, Passive Pokémon Support]
+roles: {Trainer Combat: 3, Active Pokémon Support: 1, Passive Pokémon Support: 1}
 description: >-
   A unique fighter who works best when cooperating with their Pokémon to corner foes and assault them with Attacks of
   Opportunity.

@@ -4,7 +4,7 @@ id: druid
 name: Druid
 group: Game of Throhs
 tags: [Class, Special]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Druids are trainers in-tune with that which grows in the earth. Some may herald themselves as protectors of nature, others
   as mere observers. Yet others still might only be interested in the power that the untamed wilderness can offer them. But

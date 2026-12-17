@@ -4,7 +4,7 @@ id: commander
 name: Commander
 group: Introductory
 tags: [Class]
-roles: [Active Pokémon Support]
+roles: {Active Pokémon Support: 5}
 description: A leader and expert at using Orders with efficiency to coordinate their allies on the battlefield. They
   may stand in the back of a fight, but they definitely take an active role in ensuring their party’s victory.
 introduction: >-

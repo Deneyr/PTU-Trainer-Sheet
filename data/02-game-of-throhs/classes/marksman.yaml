@@ -4,7 +4,7 @@ id: marksman
 name: Marksman
 group: Game of Throhs
 tags: [Class, +Attack, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Since ancient times, men has hunted and protected itself with projectiles. From throwing weapons, to bow and arrow, to
   crossbow and firearm, the art of combat has always respected the ability to down a foe from a safe distance. Marksmen are

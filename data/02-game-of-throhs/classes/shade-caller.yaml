@@ -4,7 +4,7 @@ id: shade-caller
 name: Shade Caller
 group: Game of Throhs
 tags: [Class, +Attack or Special Attack]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   Mankind has long been afraid of the dark. Without the light, once familiar spaces can become difficult to navigate.
   Creatures of the night emerge from their dens and begin to go on the prowl for their next meal. And those poor souls who

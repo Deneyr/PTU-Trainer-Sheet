@@ -4,7 +4,7 @@ id: maelstrom
 name: Maelstrom
 group: Game of Throhs
 tags: [Class, +Speed]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   The ocean is the vast body of water that covers seventy percent of the Earth’s surface area. Being over twice as vast as
   the land we live on, it positively teems with life-forms majestic and mysterious. But the sea isn’t only a place of beauty

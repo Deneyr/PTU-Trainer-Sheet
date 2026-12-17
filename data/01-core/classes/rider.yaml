@@ -4,7 +4,7 @@ id: rider
 name: Rider
 group: Battling Style
 tags: [Class, +Speed]
-roles: [Passive Pokémon Support, Active Pokémon Support, Trainer Combat]
+roles: {Passive Pokémon Support: 2, Active Pokémon Support: 2, Trainer Combat: 1}
 description: One of four Classes based on the four Training Features, Rider makes the most of Agility Training by applying
   it to the art of mounted combat. From the back of their Pokémon, they can bark Orders or swat away would-be attackers
   that get too close. Trainer and Pokémon work in concert to create a devastating combination.

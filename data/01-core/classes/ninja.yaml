@@ -4,7 +4,7 @@ id: ninja
 name: Ninja
 group: Supernatural
 tags: [Class, +Speed]
-roles: [Trainer Combat, Crafting]
+roles: {Trainer Combat: 4, Crafting: 1}
 description: A stealthy fighter with many tricks up its sleeve, such as Hazards, Illusions, and Poisoned Weapons.
 introduction: >-
   Practitioners of the ancient art of ninjutsu, Ninjas are deadly and feared warriors that excel at using eadly poisons and

@@ -4,7 +4,7 @@ id: ace-trainer
 name: Ace Trainer
 group: Introductory
 tags: [Class]
-roles: [Passive Pokémon Support, Active Pokémon Support]
+roles: {Passive Pokémon Support: 4, Active Pokémon Support: 1}
 description: A generalist battler that makes the most of Training Features and downtime training to ensure their Pokémon
   are always in peak condition.
 introduction: >-

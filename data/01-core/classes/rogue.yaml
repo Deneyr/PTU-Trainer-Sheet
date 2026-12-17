@@ -4,7 +4,7 @@ id: rogue
 name: Rogue
 group: Fighter
 tags: [Class, +Attack]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: A tricky fighter that excels in Dark-Type offense and using the Dirty Fighting Combat Maneuver.
 introduction: >-
   The streets are a dangerous and eclectic place, where shady lurkers like the Rogue look to make a living off of others.

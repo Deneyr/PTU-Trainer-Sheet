@@ -4,7 +4,7 @@ id: spark-master
 name: Spark Master
 group: Game of Throhs
 tags: [Class, +Speed]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   Bzzzap! Electricity is the element of motion. Leap here, crackle there, sizzle and spark… and when the time is right -
   leap out and strike in a flash! The so-called Spark Masters take this to heart themselves, overcharging the electricity in

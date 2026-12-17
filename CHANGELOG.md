@@ -1,3 +1,10 @@
+## v0.4.156
+- Click the name of a Skill to read its rules (Core pp. 35–51).
+- A new RULES button opens the reference rules: fundamentals, Skill Checks, how to read Classes, Features and Moves, and the glossary (Core pp. 33–34, 57–58, 66, 219–221, 337–338, 436, 465–466).
+- The rules of a Feature, Edge or Move explain its tags and frequency.
+- The roles of each Class show their points, as in the books.
+- The top bar no longer overflows the page between 800 and 1100 px.
+
 ## v0.4.155
 - The rules of a Move explain its range: Burst, Close Blast, Cone, Line, Melee, Ranged Blast, Self, Field and the others (Core pp. 338, 343–344).
 - Added an inventory of every page of both books, with what is transcribed and what isn't yet (`data/coverage.yaml`).

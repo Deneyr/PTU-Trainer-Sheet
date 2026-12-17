@@ -34,7 +34,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `data/coverage.yaml` | Inventory of every page of both books: transcribed, applied, missing (and what it waits for) or no rule. `tests/coverage.test.js` checks it |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 366 `abilities`, 5 `abilityKeywords`, 646 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 21 `itemSections`, 429 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 78 `capabilities`, `capabilityGroups`, `damageChart`, `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 366 `abilities`, 5 `abilityKeywords`, 646 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 36 `rules` (reference rules), 21 `itemSections`, 429 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 78 `capabilities`, `capabilityGroups`, `damageChart`, `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
@@ -110,7 +110,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
-3. In progress: every Class, Feature, Edge, Ability, Move, item, Poké Edge and Capability of both books is in full text (`effect`). Equipped gear applies its permanent effects. Coverage is proved page by page in `data/coverage.yaml`: update it with each transcription. Next, transcribe its pages marked `until: reference`. Use the books' full text instead of summaries.
+3. In progress: every Class, Feature, Edge, Ability, Move, item, Poké Edge and Capability of both books is in full text (`effect`). Equipped gear applies its permanent effects. Coverage is proved page by page in `data/coverage.yaml`: update it with each transcription. What is still missing there waits for an unfinished part of the sheet. Use the books' full text instead of summaries.
 4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 

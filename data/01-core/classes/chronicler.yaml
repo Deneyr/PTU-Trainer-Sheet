@@ -4,7 +4,7 @@ id: chronicler
 name: Chronicler
 group: Professional
 tags: [Class]
-roles: [Passive Pokémon Support, Travel and Investigation, Active Pokémon Support]
+roles: {Passive Pokémon Support: 2, Travel and Investigation: 2, Active Pokémon Support: 1}
 description: >-
   A perceptive type of Trainer who records everything they run across for posterity. Analyzing their records not only gives
   them insight into people and places, but also an edge in battle and the ability to Tutor Moves to their Pokémon.

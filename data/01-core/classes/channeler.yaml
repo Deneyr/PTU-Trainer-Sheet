@@ -4,7 +4,7 @@ id: channeler
 name: Channeler
 group: Supernatural
 tags: [Class]
-roles: [Active Pokémon Support, Travel and Investigation]
+roles: {Active Pokémon Support: 3, Travel and Investigation: 2}
 description: >-
   A Class with the ability to bond closely with Pokémon and link them together with a mystical power for potent synergy in
   battle.

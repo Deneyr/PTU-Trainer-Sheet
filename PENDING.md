@@ -10,7 +10,6 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 `data/coverage.yaml` lists them page by page, with what each one waits for:
 
-- **reference**: rules a player reads, which can be transcribed now. The 17 Skills and Skill Checks, Feature Tags, Move Frequencies, system fundamentals, the glossary. Also the points of each Class role, printed as symbols (Core pp. 67–72).
 - **retraining**, **pokemon**, **combat**, **contests**: to transcribe with that part of the sheet.
 
 ## Once Trainers record their own Moves

@@ -4,7 +4,7 @@ id: herald-of-pride
 name: Herald of Pride
 group: Game of Throhs
 tags: [Class, +Attack, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Pride. A defining trait of the dragons, and for good reason - their strength is unparalleled, their heritage ancient, and
   their weaknesses few. Why shouldn’t they be proud? Dragons are the mightiest creatures on Earth, and they know it.

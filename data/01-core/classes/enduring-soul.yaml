@@ -4,7 +4,7 @@ id: enduring-soul
 name: Enduring Soul
 group: Battling Style
 tags: [Class]
-roles: [Passive Pokémon Support]
+roles: {Passive Pokémon Support: 5}
 description: A defensive Class that seeks to outlast its opponents, the Enduring Soul can give even the most frail Pokémon
   immense staying power. They may not aim to hit the hardest, but they will be sure to remain standing at the end of the
   day.

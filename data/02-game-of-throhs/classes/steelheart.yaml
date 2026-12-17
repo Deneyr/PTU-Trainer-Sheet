@@ -4,7 +4,7 @@ id: steelheart
 name: Steelheart
 group: Game of Throhs
 tags: [Class, +Defense, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   What was once a curiosity buried in the ground was tempered by mankind into the foundation of society. Weapons and armor
   to defend themselves, beams to support their houses, circuitry housed within complex devices… Metal has come a long way

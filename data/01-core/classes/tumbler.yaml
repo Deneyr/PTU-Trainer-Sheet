@@ -4,7 +4,7 @@ id: tumbler
 name: Tumbler
 group: Fighter
 tags: [Class, +Speed]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: A quick fighter based on mobility and Flying-Type offense.
 introduction: >-
   Tumblers, much like Athletes, put great emphasis on keeping their bodies in shape and pushing their limits. Where the two

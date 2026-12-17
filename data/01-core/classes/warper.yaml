@@ -4,7 +4,7 @@ id: warper
 name: Warper
 group: Supernatural
 tags: [Class, +Speed]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 3, Travel and Investigation: 2}
 description: >-
   Warpers are teleporting Psychics that aren’t great in combat on their own but pair very well with other fighting Classes.
 introduction: >-

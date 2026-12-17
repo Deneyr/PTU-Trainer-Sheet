@@ -4,7 +4,7 @@ id: provocateur
 name: Provocateur
 group: Fighter
 tags: [Class, +Speed]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: >-
   Mislead, frighten, and seduce. The Provocateur specializes in disorienting Social Moves and the Manipulate Maneuver.
 introduction: >-

@@ -4,7 +4,7 @@ id: roughneck
 name: Roughneck
 group: Fighter
 tags: [Class, +Defense]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: >-
   A fighter specializing in using fear to overwhelm their foes. They can not only debuff their opponents but also come with
   a suite of Features and Moves to improve their survivability in battle.

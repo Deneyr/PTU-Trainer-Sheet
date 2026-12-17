@@ -38,7 +38,7 @@ const FIELDS = {
     ...RULE_FIELDS, category: 'string', tags: 'array!', prerequisites: 'string', dataNote: 'string', maxTimes: 'number', choice: 'object'
   },
   class: {
-    id: 'string!', name: 'string!', group: 'string!', tags: 'array!', roles: 'array', description: 'string', introduction: 'string', skills: 'array!',
+    id: 'string!', name: 'string!', group: 'string!', tags: 'array!', roles: 'object!', description: 'string', introduction: 'string', skills: 'array!',
     skillsLabel: 'string!', prerequisites: 'string!', prerequisiteNotes: 'string', relations: 'object',
     featureTreeStatus: 'string!', classDirectoryPages: 'string', classFeaturePage: 'string!',
     classFeaturePages: 'string', featureTreePages: 'string', linkedType: 'string', choice: 'object', features: 'array!', grantedFeatures: 'array'
@@ -66,6 +66,9 @@ const FIELDS = {
     dataNote: 'string', sourcePage: 'string!', prerequisites: 'string!', relations: 'object'
   },
   keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' },
+  skill: { id: 'string!', name: 'string!', category: 'string!', effect: 'string!', edges: 'array', sourcePage: 'string!' },
+  // explains: {tag, frequency or moveFrequency: the regular expression of the values the rule is about}
+  rule: { id: 'string!', name: 'string!', group: 'string!', effect: 'string', items: 'array', explains: 'object', sourcePage: 'string!' },
   // pattern: the regular expression that finds it in the Range of a Move.
   rangeKeyword: { id: 'string!', name: 'string!', pattern: 'string!', effect: 'string!', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
@@ -80,6 +83,8 @@ const SKILLS = [
   'Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education',
   'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'
 ];
+const ROLES = ['Active Pokémon Support', 'Passive Pokémon Support', 'Crafting', 'Trainer Combat', 'Travel and Investigation'];
+const EXPLAINED = ['tag', 'frequency', 'moveFrequency'];
 const TYPES = [
   'Bug', 'Dark', 'Dragon', 'Electric', 'Fairy', 'Fighting', 'Fire', 'Flying', 'Ghost', 'Grass', 'Ground', 'Ice',
   'Normal', 'Poison', 'Psychic', 'Rock', 'Steel', 'Water'
@@ -157,7 +162,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {};
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {};
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -172,7 +177,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     for (const { record, file } of readList('generalFeature', `${dir}/general-features.yaml`)) {
       features.push({ file, record: { ...record, source } });
     }
-    for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['keyword', 'ability-keywords', abilityKeywords], ['keyword', 'move-keywords', moveKeywords], ['rangeKeyword', 'range-keywords', rangeKeywords]]) {
+    for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['keyword', 'ability-keywords', abilityKeywords], ['keyword', 'move-keywords', moveKeywords], ['rangeKeyword', 'range-keywords', rangeKeywords], ['skill', 'skills', skills], ['rule', 'rules', rules]]) {
       for (const { record, file } of readOptional(kind, `${dir}/${name}.yaml`)) list.push({ file, record: { ...record, source } });
     }
     // One file per Type; in another file, such as the weapon Moves, each Move gives its own.
@@ -244,7 +249,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   // Links are only checked once every pack is loaded, so they may cross files.
   const everything = [...classes, ...edges, ...features, ...grantedFeatures, ...pokeEdges];
-  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, itemSections, items, capabilities, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, itemSections, items, pokeEdges, capabilities]]]) {
+  for (const [key, lists] of [['id', [everything, abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, skills, rules, itemSections, items, capabilities, sources.map(record => ({ record, file: 'pack.yaml' }))]], ['name', [classes, edges, [...features, ...grantedFeatures], abilities, abilityKeywords, moves, moveKeywords, rangeKeywords, skills, itemSections, items, pokeEdges, capabilities]]]) {
     for (const list of lists) {
       const seen = new Map();
       for (const { record, file } of list) {
@@ -308,6 +313,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   checkCapabilities();
   checkAbilities();
   checkMoves();
+  checkReference();
   checkItems();
   function checkItems() {
     const sections = ids(itemSections), knownMove = linkTo(ids(moves), 'move');
@@ -373,6 +379,24 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
     }
     for (const { record, file } of [...abilityKeywords, ...moveKeywords]) {
       if ((record.items || []).some(item => typeof item?.name !== 'string' || typeof item.text !== 'string')) report(`${file} › ${record.id}`, 'invalid items');
+    }
+  }
+  function checkReference() {
+    const unknown = skills.filter(({ record }) => !SKILLS.includes(record.name)).concat(skills.length && skills.length !== SKILLS.length ? skills[0] : []);
+    for (const { record, file } of unknown) report(`${file} › ${record.id}`, 'the file must list the 17 Skills');
+    for (const { record, file } of skills) for (const id of record.edges || []) if (!edgeIds.has(id)) report(`${file} › ${record.id}`, `unknown edge "${id}"`);
+    for (const { record, file } of rules) {
+      const where = `${file} › ${record.id}`;
+      if (record.effect === undefined && !record.items) report(where, 'needs an "effect" or "items"');
+      for (const [field, pattern] of Object.entries(record.explains || {})) {
+        if (!EXPLAINED.includes(field)) report(where, `unknown field "${field}" in "explains"`);
+        try { new RegExp(pattern); } catch { report(where, 'invalid pattern'); }
+      }
+    }
+    // Five points are distributed among the Roles of a Class (Core p. 66).
+    for (const { record, file } of classes) {
+      const roles = Object.entries(record.roles || {});
+      if (roles.some(([name]) => !ROLES.includes(name)) || roles.reduce((total, [, value]) => total + value, 0) !== 5) report(file, '"roles" must share five points among the Roles');
     }
   }
   function checkMoves() {
@@ -552,7 +576,7 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   return {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), skills: records(skills), rules: records(rules), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, relations, classFeatureTrees
   };
 }
 

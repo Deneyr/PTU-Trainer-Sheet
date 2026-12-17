@@ -4,7 +4,7 @@ id: earth-shaker
 name: Earth Shaker
 group: Game of Throhs
 tags: [Class, +Defense]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   The earth is the very foundation that the world’s life lives on. Little by little, it moves, unceasingly changing itself
   bit by bit. Continents drift. Volcanoes rise. The earth quakes, shakes and cracks open. Those with the steady, unyielding

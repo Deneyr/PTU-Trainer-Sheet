@@ -4,7 +4,7 @@ id: type-ace
 name: Type Ace
 group: Specialist Team
 tags: [Class, Branch]
-roles: [Passive Pokémon Support, Active Pokémon Support]
+roles: {Passive Pokémon Support: 3, Active Pokémon Support: 2}
 description: A battler that primarily uses Pokémon of a certain elemental Type.
 introduction: >-
   In a world where most Gyms are based on a particular Type of Pokémon, Type Aces are by far the most common of these

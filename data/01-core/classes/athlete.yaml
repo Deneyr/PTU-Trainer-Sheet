@@ -4,7 +4,7 @@ id: athlete
 name: Athlete
 group: Fighter
 tags: [Class, +HP]
-roles: [Trainer Combat, Passive Pokémon Support]
+roles: {Trainer Combat: 4, Passive Pokémon Support: 1}
 description: A front-line fighter who specializes in training themselves and boosting their Stats.
 introduction: >-
   Athletes understand that the body is a tool that will go to rust if not taken care of. They endeavor to push the limits

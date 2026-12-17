@@ -4,7 +4,7 @@ id: swarmlord
 name: Swarmlord
 group: Game of Throhs
 tags: [Class]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   Some trainers like to collect Bug Pokémon, and support them in battle. Others instead seek to emulate and command them.
   Swarmlords are trainers who have undergone a manifestation of Bug-type elemental power, taking on either the aspects of

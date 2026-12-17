@@ -4,7 +4,7 @@ id: mentor
 name: Mentor
 group: Introductory
 tags: [Class]
-roles: [Passive Pokémon Support]
+roles: {Passive Pokémon Support: 5}
 description: Preparation is half the battle. Mentors are skilled caretakers of Pokémon that know how to draw out their
   potential, whether by changing the Nature of a Pokémon or teaching it new Moves to give them an edge in battle.
 introduction: >-

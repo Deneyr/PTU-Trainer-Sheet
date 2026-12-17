@@ -4,7 +4,7 @@ id: musician
 name: Musician
 group: Fighter
 tags: [Class, +Special Attack]
-roles: [Trainer Combat, Active Pokémon Support]
+roles: {Trainer Combat: 3, Active Pokémon Support: 2}
 description: >-
   A versatile supporter and Special Attacker that can swap between debuffing foes, buffing allies, and attacking with
   sound-based Moves on a whim.

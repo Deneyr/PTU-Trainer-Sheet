@@ -4,7 +4,7 @@ id: martial-artist
 name: Martial Artist
 group: Fighter
 tags: [Class]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 description: A front-line fighter that can specialize in a variety of fighting styles and excels at Fighting-Type offense.
 introduction: >-
   Martial Artists strive to learn the arts of physical combat, admiring the power of Fighting-Type Pokémon. Some may

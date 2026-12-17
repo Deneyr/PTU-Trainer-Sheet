@@ -4,7 +4,7 @@ id: survivalist
 name: Survivalist
 group: Professional
 tags: [Class, +HP]
-roles: [Travel and Investigation, Active Pokémon Support, Trainer Combat]
+roles: {Travel and Investigation: 2, Active Pokémon Support: 2, Trainer Combat: 1}
 description: >-
   A wilderness-oriented Class that can specialize in a variety of terrains, gaining the ability to create impromptu traps,
   fight using the environment, and help their allies cope with their surroundings.

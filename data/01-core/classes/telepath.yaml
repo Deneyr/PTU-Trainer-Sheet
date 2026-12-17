@@ -4,7 +4,7 @@ id: telepath
 name: Telepath
 group: Supernatural
 tags: [Class, +Special Defense]
-roles: [Travel and Investigation, Trainer Combat]
+roles: {Travel and Investigation: 3, Trainer Combat: 2}
 description: >-
   Mind readers who have a focus on out-of-battle investigation with their powers but can mentally assault their foes as
   well.

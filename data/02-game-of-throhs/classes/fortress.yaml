@@ -4,7 +4,7 @@ id: fortress
 name: Fortress
 group: Game of Throhs
 tags: [Class, +Defense, Weapon]
-roles: [Trainer Combat]
+roles: {Trainer Combat: 5}
 introduction: >-
   Knights, Myrmidons, Landsknechts, Braves, Samurai, Warriors. They’ve been known by many names throughout the centuries and
   various cultures of the world, so we’ve given them a singular one. Fortresses are heavily armored weapon specialists who

@@ -4,7 +4,7 @@ id: prism
 name: Prism
 group: Game of Throhs
 tags: [Class, +Special Attack]
-roles: [Trainer Combat, Travel and Investigation]
+roles: {Trainer Combat: 4, Travel and Investigation: 1}
 introduction: >-
   In a realm of eighteen different flavors of ice cream, the Normal type is certainly vanilla. But whoever said that vanilla
   had to be plain? Though lacking in the raw, elemental aspects of the other types, Normal nevertheless tends to focus a

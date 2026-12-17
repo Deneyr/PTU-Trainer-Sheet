@@ -4,7 +4,7 @@ id: dancer
 name: Dancer
 group: Fighter
 tags: [Class, +Speed]
-roles: [Trainer Combat, Active Pokémon Support, Passive Pokémon Support]
+roles: {Trainer Combat: 3, Active Pokémon Support: 1, Passive Pokémon Support: 1}
 description: >-
   A supportive Class which can boost its own Combat Stages as well as those of its allies. Best as a supplementary Class,
   paired with other Fighter Classes.
