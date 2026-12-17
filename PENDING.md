@@ -19,7 +19,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
 - **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
-- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45), so the Edge doesn’t say which ones qualify. Add the Move to those of the Trainer when they wield a Weapon of its type.
+- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45), but the homebrew Soul Investment calls them Adept and Master: to settle with the homebrew Features. Add the Move to those of the Trainer when they wield a Weapon of its type.
 - **Moves for a time**, marked `temporary` in `grants`: Seed Bag, for the day (Core p. 143), and Natural Fighter, by terrain (Core p. 149). They are only shown in the rules.
 
 ## Once Pokémon are tracked
@@ -48,13 +48,22 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Virtuoso** gives +15 Experience in Experience Training (Core p. 202), and Heavy Metal, Light Metal and Sumo Stance change the Weight Class (Core pp. 320, 322, 332): a Trainer can't have those Abilities.
 
 - **Mixed Power** (homebrew Poké Edge) gives Twisted Power to the Pokémon, marked `pokemon` in `grants`.
+- **Homebrew Features that change Pokémon**: Enduring Soul (+1 HP Base Stat, and +1 more every 10 Levels), Shrug Off (Walk It Off, as an Ability), Flexible Preparations (10 Stat Points and a Move for the day), Innovation (no Move Slot), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All counts Collector Stacks. Primordial Power gives Solid Rock or Mountain Peak for 2 Tutor Points, once per Pokémon. Pusher gives +25% Experience, This One’s Special changes a hatching Pokémon, and Re-Balancing costs no Tutor Point. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
 - **Intoxicator** (homebrew Capability): a Pokémon that learns one of the Moves it lists gains it.
 
 ## Homebrew prerequisites left to the Game Master
 
-- **Defensive Hacking** (Edge): `Datajack Augmentation`. Link it once the Augmentations are transcribed with the homebrew Features.
+- **Defensive Hacking** (Edge): `Datajack Augmentation`. The Datajack is a placeholder item that anyone can have installed, and the sheet doesn’t track Augmentations: list those of the Trainer first.
 - **Glitched Existence** (Edge): `Exposure to Glitch Phenomena` and `GM Permission`. Nothing on the sheet can tell.
 - **Gravity Training** and **Psychic Navigator** (Edges) give Capabilities that the reference names without their rules: Gravitic Tolerance, with a range to choose (1-3 or 2-4), and Psychic Navigator.
+
+## Homebrew rules without their source
+
+The reference names them, but gives no rules for them. Each is a placeholder in `data/04-homebrew`, or has a `dataNote`.
+
+- **Pokébots** and their Parts (Engineer Research Field), **Augmentations** (Upgrader Research Field), **Cap Cannon** and its ammunition (Capsule Science).
+- **Poké Ball Modifications** (Poké Ball Mods): not even their names.
+- **Study Points** (Bookworm, Researcher): 2, plus 1 for each other General Research Feature. They replace Action Points to study Books: add them with the Books of the Items lot.
 
 ## Equipped gear: what remains
 
@@ -75,7 +84,7 @@ Gear cards apply the permanent effects of their item (`equipped` in `data/`). Th
 
 The sheet lists the Capabilities that the Trainer has for good. These are only shown in the rules.
 
-- **Capabilities active for a time**, marked `temporary`: Aura Reader and Aura Pulse (Core p. 177), Blindsense (Ambient Aura, Core p. 177), Telepath (Core p. 193), Stealth (Wilderness Guide, Core p. 150), Telekinetic under half Hit Points (Migraine, Core p. 323), Phasing or Mindlock (Phase Shift, GoT p. 35). While a Feature is Bound: Dead Silent and Phasing (GoT p. 77). Ambient Aura, Thought Detection, Telepathic Warning and Suggestion need theirs to be active.
+- **Capabilities active for a time**, marked `temporary`: Aura Reader and Aura Pulse (Core p. 177), Blindsense (Ambient Aura, Core p. 177), Telepath (Core p. 193), Stealth (Wilderness Guide, Core p. 150), Magnetic, Zapper and Threaded (Improvised Gadgets, homebrew, while the item exists), X-Ray Vision (Experimental Designs, homebrew, with the Augmentation), Telekinetic under half Hit Points (Migraine, Core p. 323), Phasing or Mindlock (Phase Shift, GoT p. 35). While a Feature is Bound: Dead Silent and Phasing (GoT p. 77). Ambient Aura, Thought Detection, Telepathic Warning and Suggestion need theirs to be active.
 - **Flight** (Wind Runner, GoT p. 75): a Sky Speed for a time, equal to the Levitate Speed plus the Acrobatics or Perception Rank.
 - **Naturewalk** (Survivalist, Core p. 149): +2 to five Skills in each Mastered Terrain.
 - **Gather Unown** (Rune Master, GoT p. 51): used as a level 20 Pokémon.
@@ -87,6 +96,7 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 
 - **Homebrew Abilities** that change Stats or Evasion all the time, such as Abominable (+5 Base HP): only `evasionBonus` is applied.
 - **Homebrew Edges** that depend on the situation: Arcane Weapon Focus, Basic Runes, Fast Hands, Hawkeye, Opportunist, Saw That Coming, Shock Resistance, Through The Pain, You Can Do Better, and the bonus of Grace.
+- **Homebrew Features** that depend on the situation: Combat Medic, Speed Demon (Speed Tokens), Strike There!, and the conditions Cheered and Excited, which change (Cheers, Bring it On!), Crystal Resonance (a Shard held in hand), Profile Archive and the Basic Fashion Items. Natural Selection uses the Damage Class chosen. Enduring Soul gives Temporary Hit Points at the start of each Scene. The cost of Coordinator goes up by 1 AP at each use of the day.
 - **Homebrew Status Afflictions**: Confusion and Suppressed change. Add both changes to the patch when the Afflictions of the base are transcribed.
 
 - **Evasion from Moves and effects** (Core p. 234): it goes from -6 to +6, applies to every type of Evasion and is cleared with Combat Stages. Add it in `trainerEvasion()`, which already applies the +9 limit on all sources together.

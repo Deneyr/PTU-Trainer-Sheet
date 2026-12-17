@@ -463,9 +463,9 @@ function prerequisiteContext(cls,scope,knownIds){
   className:id=>item('classes',id)?.name||id,
   classFeatureCount:id=>classFeatureCount(id,scope),
   // A Feature taken in two specializations is two Features.
-  taggedFeatureCount:tag=>{
-   const repeated=state.features.filter(entry=>entry.specialization&&featureOf(entry)?.tags?.includes(tag)),ids=knownIds||ownedFeatureIds();
-   return [...ids].filter(id=>listFeature(id)?.tags?.includes(tag)).length+repeated.length-new Set(repeated.map(entry=>featureOf(entry).id)).size;
+  taggedFeatureCount:(tag,except=[])=>{
+   const repeated=state.features.filter(entry=>entry.specialization&&featureOf(entry)?.tags?.includes(tag)&&!except.includes(featureOf(entry).id)),ids=[...(knownIds||ownedFeatureIds())].filter(id=>!except.includes(id));
+   return ids.filter(id=>listFeature(id)?.tags?.includes(tag)).length+repeated.length-new Set(repeated.map(entry=>featureOf(entry).id)).size;
   },
   statValue:name=>allocatedStatValue(name)+statFeatureBonuses()[name],
   knownMoves,

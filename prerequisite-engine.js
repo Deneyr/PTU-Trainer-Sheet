@@ -84,8 +84,8 @@
       const owned=context.classFeatureCount(classFeatures);
       return owned>=count?met():unmet(`${count} ${context.className(classFeatures)} Features (${owned}/${count})`);
     },
-    taggedFeatures:({taggedFeatures,count},context)=>{
-      const owned=context.taggedFeatureCount(taggedFeatures);
+    taggedFeatures:({taggedFeatures,count,except},context)=>{
+      const owned=context.taggedFeatureCount(taggedFeatures,except);
       return owned>=count?met():unmet(`${count} [${taggedFeatures}] ${count>1?'Features':'Feature'} (${owned}/${count})`);
     },
     // Options chosen with a Class: Mentor Skills, Mastered Terrains… With a rank, the options are Skills.

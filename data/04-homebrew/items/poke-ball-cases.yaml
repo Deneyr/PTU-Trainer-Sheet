@@ -1,0 +1,51 @@
+# Homebrew: Poké Ball Cases
+
+id: poke-ball-cases
+name: Poké Ball Cases
+category: pokeballs
+effect: Cases are additions to a Poké Ball that wrap around its outside. A Poké Ball can only have one case at a time. Cases can be removed as a Shift Action, and applied as a Standard Action. Poké Ball cases come in several varieties. The Jailbreaker class can create Cases. The following six Poké Ball Case types are relatively common and can be purchased in most stores that specialize in selling a variety of Poké Balls.
+items:
+  - id: bounce-case
+    name: Bounce Case
+    cost: 800
+    effect: A Poké Ball in a Bounce Case may bounce once when thrown or launched, up to a distance of 3 meters. This can be used to extend the effective range of a Poké Ball, hit around obstacles, or trigger effects such as the Capture Specialist’s Curve Ball on an additional target.
+
+  - id: contest-case
+    name: Contest Case
+    cost: 400
+    effect: Whenever a Pokémon is released from a Contest Case into a Contest, they gain 1 Appeal Point during the introduction stage.
+
+  - id: flash-case
+    name: Flash Case
+    cost: 800
+    effect: When a Poké Ball with a Flash Case is thrown, it uses the Move Flash originating from the spot where it landed.
+
+  - id: lock-case
+    name: Lock Case
+    cost: 400
+    effect: A Lock Case grants a -10 Capture modifier to any Poké Ball. It also stops Pokémon from exiting Poké Balls unless explicitly released by their owners.
+
+  - id: medicine-case
+    name: Medicine Case
+    cost: 400
+    effect: A Medicine Case may be filled with an Antidote, Paralyze Heal, Burn Heal, Ice Heal, Awakening or Full Heal. This consumes the used item. When a Pokémon is recalled into a Poké Ball with a filled Medicine Case, the item is automatically used on the Pokémon. Filling a Medicine Case is a Standard Action. Medicine Cases may be refilled multiple times but may only have one sort of consumable in them at a time.
+
+  - id: spray-case
+    name: Spray Case
+    cost: 800
+    effect: A Spray Case may be filled with a Pester Ball or Repel of any variety. This consumes the used item. Upon hitting a target, the Spray Case is emptied, spraying the item it was filled with onto its target, automatically hitting. This can occur when attempting to catch Pokémon (the effect is resolved before the capture roll), or when releasing a Pokémon from its Poké Ball (the effect is resolved before the Pokémon within is released). Spray Cases may be refilled numerous times, but may only have one sort of consumable in them at a time.
+
+  - id: devil-case
+    name: Devil Case
+    cost: 3000
+    effect: These dangerous and often illegal cases remove the failsafe on Poké Balls that prevents them from catching Pokémon that are at 0 Hit Points or less. It allows Poké Balls to catch Fainted Pokémon as normal, but automatically inflicts 2 Injuries when hitting a Pokémon - whether the Capture is successful or not.
+
+  - id: storage-case
+    name: Storage Case
+    cost: 15000
+    effect: These extremely useful cases are capable of “Capturing” non-living matter. Once applied to a Poké Ball, Storage Cases cannot be removed. The object or objects in question must be smaller than 2 meters in any dimension. A single Storage Case can capture several discrete objects, but they must all be supported by a single surface; a 2x2 meter rug or mat is often used for this purpose. Capture Rolls against inanimate objects automatically succeed. Poké Balls with Storage Cases count towards the total number of Pokémon that the trainer can carry. Storage Cases are often illegal due to their uses in smuggling and theft.
+
+  - id: zap-case
+    name: Zap Case
+    cost: 1500
+    effect: Whenever a Poké Ball with a Zap Case hits a target it deals damage as if using a Struggle Attack. This Damage is Electric-Typed. If the Ball is already used as a Struggle Attack (such as with Curve Ball), then the Zap Case changes the damage to Electric-Type and adds bonus damage equal to twice the user’s Technology Education skill. When attempting to catch Pokémon, damage is resolved before the capture roll. This can also be used when releasing a Pokémon (damage is resolved before the Pokémon is released).

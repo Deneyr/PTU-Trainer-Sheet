@@ -1,0 +1,950 @@
+# Professional Classes that the homebrew changes.
+
+classFeatures:
+  - class: fashionista
+    after: dress-to-impress-fashionista
+    id: design-time-fashionista
+    name: Design Time
+    tags: [+Any Stat]
+    activation: Static
+    effect: You gain the Designer Ability. You may create the clothes out of suitable material you like, and you may design the outfit for any Trainer or Pokémon instead of yourself. Using the Designer Ability costs $2000 each time, and you may only have one outfit active at a time; if another is created, any previous outfit loses its potency.
+    prerequisites: 4 Fashionista Features, Two Fashionista Skills at Master
+    relations:
+      requires:
+        - {classFeatures: fashionista, count: 4}
+        - chosenOption: fashionista
+          count: 2
+          rank: Master
+      grants:
+        - ability: designer
+
+  - class: researcher
+    after: researcher-breadth-of-knowledge
+    id: researcher-bookworm
+    name: Bookworm
+    tags: []
+    activation: Static
+    effect: You gain X Study Points, where X is equal to 2 plus one more for every other General Research Feature you have. You may Drain Study Points to benefit from studying Books, instead of Draining your Action Points. Study Points are restored to your maximum after an Extended Rest, just like Action Points.
+    prerequisites: Breadth of Knowledge
+    relations:
+      requires:
+        - feature: researcher-breadth-of-knowledge
+    specialization: General Research Field
+
+  - class: researcher
+    after: researcher-bookworm
+    id: researcher-well-read
+    name: Well Read
+    tags: []
+    activation: Static
+    effect: You may use your General Education Rank to qualify for Books, instead of the Book’s usual Skill Prerequisites, provided you have the normal Prerequisite at least at Novice Rank.
+    prerequisites: Bookworm, Expert General Education
+    relations:
+      requires:
+        - feature: researcher-bookworm
+        - {skill: General Education, rank: Expert}
+    specialization: General Research Field
+
+  - class: researcher
+    after: researcher-patch-cure
+    id: researcher-affliction-techniques
+    name: Affliction Techniques
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: You use an Antidote, Burn Heal, Ice Heal, or Paralyze Heal
+    effect: |-
+      If the item successfully cures the target of its linked Status Affliction, the item has additional effects.
+      » Antidote: The target gains +1 Special Defense Combat Stage.
+      » Burn Heal: The target gains +1 Defense Combat Stage.
+      » Ice Heal: The target gains +1 Attack or Special Attack Combat Stage.
+      » Paralyze Heal: The target gains +1 Speed Combat Stage.
+    prerequisites: Patch Cure, Expert Medicine Education
+    relations:
+      requires:
+        - feature: researcher-patch-cure
+        - {skill: Medicine Education, rank: Expert}
+    specialization: Apothecary Research Field
+
+  - class: researcher
+    after: researcher-ancient-heritage
+    id: researcher-primordial-power
+    name: Primordial Power
+    tags: []
+    activation: At-Will – Extended Action
+    target: Your Fossil Pokémon with at least 2 Tutor Points remaining
+    effect: The target loses 2 Tutor Points and gains your choice of the Solid Rock or Mountain Peak Ability. You may only target a Pokémon once with Primordial Power.
+    prerequisites: Ancient Heritage, Expert Pokémon Education
+    relations:
+      requires:
+        - feature: researcher-ancient-heritage
+        - {skill: Pokémon Education, rank: Expert}
+      grants:
+        - {ability: solid-rock, pokemon: true}
+        - {ability: mountain-peak, pokemon: true}
+    specialization: Paleontology Research Field
+
+  - class: researcher
+    after: researcher-re-balancing
+    id: researcher-improvised-gadgets
+    name: Improvised Gadgets
+    tags: []
+    activation: Bind 2 AP – Extended Action
+    target: A willing Pokémon with the Magnetic, Zapper, or Threaded Capability
+    effect: Choose one of the Capabilities listed in the Target line that the target Pokémon has. You create a Main or Off-Hand Equipment Item usable by Trainers that grants the user the chosen Capability. Whenever a Trainer makes Struggle Attacks using Zapper through this Item, they may choose to use your Technology Education Rank tripled in place of an offensive Stat. When this Feature is Unbound, the Equipment Item breaks and cannot be repaired. You may only have X instances of this Feature Bound at once, where X is equal to half your Technology Education Rank.
+    prerequisites: Novice Technology Education
+    relations:
+      requires:
+        - {skill: Technology Education, rank: Novice}
+      grants:
+        - {capability: magnetic, temporary: true}
+        - {capability: zapper, temporary: true}
+        - {capability: threaded, temporary: true}
+    specialization: Gadgeteer Research Field
+
+  - class: researcher
+    after: researcher-improvised-gadgets
+    id: researcher-i-meant-to-do-that
+    name: I Meant to Do That
+    tags: []
+    activation: At-Will – Special
+    effect: |-
+      Choose one of your equipped items you created with Improvised Gadgets. It is destroyed and cannot be repaired, and that instance of Improvised Gadgets is immediately Unbound. Use the effect below corresponding to the Capability granted by the chosen item.
+      » Magnetic: You may activate this effect as a Standard Action Interrupt whenever a Steel or Electric-Type attack or an attack with a metal Weapon would hit a target within 5 meters. The attack instead misses all targets within 5 meters.
+      » Threaded: Choose up to 3 targets within 4 meters and perform an AC 4 Status Attack against them as a Standard Action. All hit targets become Stuck and Trapped for one full round.
+      » Zapper: You may activate this effect as a Swift Action upon hitting a foe with a Zapper-modified Struggle Attack. The foe is Paralyzed.
+    condition: You must have at least one Equipment Item you created with Improvised Gadgets equipped to use this Feature.
+    prerequisites: Improvised Gadgets, Adept Technology Education
+    relations:
+      requires:
+        - feature: researcher-improvised-gadgets
+        - {skill: Technology Education, rank: Adept}
+    specialization: Gadgeteer Research Field
+
+  - class: researcher
+    after: researcher-i-meant-to-do-that
+    id: researcher-capsule-science
+    name: Capsule Science
+    tags: []
+    activation: Static
+    effect: |-
+      You learn the Cap Cannon, Cap Ammo, and Wonder Launcher recipes, and you gain the following additional effects when using those items.
+      » Bean Caps: You gain a +10 Damage Bonus when using Bean Caps.
+      » Glue Caps: Your Effect Range when using Glue Caps is increased by +3.
+      » Net Caps: Targets affected by your Net Caps gain a -X penalty to all Damage Rolls, where X is your Technology Education Rank.
+      » Wonder Launcher: Whenever you apply an item to a target using the Wonder Launcher, they gain Temporary Hit Points equal to your Technology Education Rank.
+    prerequisites: Improvised Gadgets, Expert Technology Education
+    relations:
+      requires:
+        - feature: researcher-improvised-gadgets
+        - {skill: Technology Education, rank: Expert}
+      crafts:
+        - item: cap-cannon
+        - item: bean-cap
+        - item: glue-cap
+        - item: net-cap
+        - item: wonder-launcher
+    specialization: Gadgeteer Research Field
+
+  - class: researcher
+    after: researcher-capsule-science
+    id: researcher-enhanced-capsules
+    name: Enhanced Capsules
+    tags: []
+    activation: Daily x3 – Extended Action
+    target: A willing Pokémon with one of the Capabilities listed below
+    effect: |-
+      Choose one of the Capabilities below which the target Pokémon has. You create a consumable item with the effect below, depending on the chosen Capability. All unused items created with Enhanced Capsules are rendered inert after an Extended Rest (including modifications to other items).
+      » Glow: This item may be attached to a Wonder Launcher as a Standard Action to give the following effect for the rest of the Scene: Whenever you apply an Item to a target using this Wonder Launcher, that target gains the Illuminate Ability for one full round.
+      » Magnetic: This item may be loaded into a Cap Cannon to provide two Bean Cap Ammo. When fired, these Bean Caps cannot miss.
+      » Threaded: This item may be loaded into a Cap Cannon to provide two Glue Cap Ammo. When fired, they affect a Blast 2 instead of a single target.
+      » Zapper: This item may be loaded into a Cap Cannon as a single Net Cap Ammo. Targets trapped by this Net Cap are Suppressed while trapped. Targets immune to Electric-Type attacks are immune to this effect.
+    prerequisites: Capsule Science, Master Technology Education
+    relations:
+      requires:
+        - feature: researcher-capsule-science
+        - {skill: Technology Education, rank: Master}
+      grants:
+        - {ability: illuminate, pokemon: true, temporary: true}
+    specialization: Gadgeteer Research Field
+
+  - class: researcher
+    after: researcher-enhanced-capsules
+    id: researcher-engineer
+    name: Engineer
+    tags: []
+    activation: At-Will – Extended Action
+    effect: You may craft any Engineer Recipe for which you qualify.
+    prerequisites: Pokébot Training
+    relations:
+      requires:
+        - edge: pokebot-training
+      grants:
+        - {feature: robotics-101-researcher, ifQualified: true}
+        - {feature: firmware-update-researcher, ifQualified: true}
+        - {feature: kitbash-king-researcher, ifQualified: true}
+        - {feature: futuretech-researcher, ifQualified: true}
+    specialization: Engineer Research Field
+
+  - class: researcher
+    after: researcher-engineer
+    id: researcher-robofighter
+    name: Robofighter
+    tags: []
+    activation: Bind 2 AP – Standard Action
+    effect: As long as this Feature is Bound, you can command your Pokébot using a Standard Action rather than a Pokémon turn. Your Pokébots may still only act once a round.
+    prerequisites: Engineer, Adept Technology Education
+    relations:
+      requires:
+        - feature: researcher-engineer
+        - {skill: Technology Education, rank: Adept}
+    specialization: Engineer Research Field
+
+  - class: researcher
+    after: researcher-robofighter
+    id: researcher-overclock
+    name: Overclock
+    tags: []
+    activation: Scene – Swift Action
+    target: Your Pokébot
+    effect: The target is cured of all Persistent Statuses, resets all negative Combat Stages to default, and gains two Ticks of Temporary Hit Points. For the rest of the Scene, it deals and takes additional damage with all attacks equal to your Technology Education Rank.
+    prerequisites: Engineer, Expert Technology Education
+    relations:
+      requires:
+        - feature: researcher-engineer
+        - {skill: Technology Education, rank: Expert}
+    specialization: Engineer Research Field
+
+  - class: researcher
+    after: researcher-overclock
+    id: researcher-experimental-ai
+    name: Experimental AI
+    tags: []
+    activation: Static
+    effect: Increase the maximum complexity of all Pokébots you create by 2, and increase the maximum complexity of Pokébots you can control by 2.
+    prerequisites: Engineer, Master Technology Education
+    relations:
+      requires:
+        - feature: researcher-engineer
+        - {skill: Technology Education, rank: Master}
+    specialization: Engineer Research Field
+
+  - class: researcher
+    after: researcher-experimental-ai
+    id: researcher-jailbreaker
+    name: Jailbreaker
+    tags: []
+    activation: At-Will – Extended Action
+    effect: You may craft any Poké Ball Case Recipe for which you qualify.
+    prerequisites: Basic Balls
+    relations:
+      requires:
+        - edge: basic-balls
+      grants:
+        - {feature: basic-cases-researcher, ifQualified: true}
+        - {feature: trick-cases-researcher, ifQualified: true}
+        - {feature: advanced-cases-researcher, ifQualified: true}
+    specialization: Jailbreaker Research Field
+
+  - class: researcher
+    after: researcher-jailbreaker
+    id: researcher-poke-ball-mods
+    name: Poké Ball Mods
+    tags: []
+    activation: Static
+    effect: You may craft any of the Poké Ball Modifications.
+    dataNote: "The reference sends to a page that it doesn’t have: the Poké Ball Modifications are missing."
+    prerequisites: Jailbreaker
+    relations:
+      requires:
+        - feature: researcher-jailbreaker
+    specialization: Jailbreaker Research Field
+
+  - class: researcher
+    after: researcher-poke-ball-mods
+    id: researcher-case-specialist
+    name: Case Specialist
+    tags: []
+    activation: 1 AP – Swift Action
+    trigger: You hit a target with a Poké Ball with a Spray, Flash, Bounce, or Zap Case applied to it.
+    effect: |-
+      The Case has additional effects according to its type(s).
+      » Spray Case: After resolving the effects of the Case, the target loses a Tick of Hit Points for each Persistent or Volatile Status Affliction they have. This may only affect a target once per Scene.
+      » Flash Case: The Case uses the Move Flash as a Burst 2 instead of a Cone 2.
+      » Bounce Case: The Poké Ball bounces an additional time. This may not cause it to hit a target more than once.
+      » Zap Case: The target can only use At-Will actions until the end of their next turn. This may only affect a target once per Scene.
+    prerequisites: Jailbreaker, Adept Technology Education
+    relations:
+      requires:
+        - feature: researcher-jailbreaker
+        - {skill: Technology Education, rank: Adept}
+    specialization: Jailbreaker Research Field
+
+  - class: researcher
+    after: researcher-case-specialist
+    id: researcher-fusion-cases
+    name: Fusion Cases
+    tags: []
+    activation: At-Will – Extended Action
+    effect: You combine two different Poké Ball Cases into a single Fusion Case with both effects and types. Fusion Cases may not be used as Ingredients for this Feature.
+    prerequisites: Jailbreaker, Master Technology Education
+    relations:
+      requires:
+        - feature: researcher-jailbreaker
+        - {skill: Technology Education, rank: Master}
+    specialization: Jailbreaker Research Field
+
+  - class: researcher
+    after: researcher-fusion-cases
+    id: researcher-upgrader
+    name: Upgrader
+    tags: []
+    activation: At-Will – Extended Action
+    effect: You may craft any Augmentation Recipe for which you qualify and install them on yourself and willing Pokémon and Trainers.
+    prerequisites: Novice Medicine Education, Novice Technology Education
+    relations:
+      requires:
+        - {skill: Medicine Education, rank: Novice}
+        - {skill: Technology Education, rank: Novice}
+      grants:
+        - {feature: datajack-researcher, ifQualified: true}
+        - {feature: eye-augments-researcher, ifQualified: true}
+        - {feature: limb-augments-researcher, ifQualified: true}
+        - {feature: body-augments-researcher, ifQualified: true}
+        - {feature: dermal-augments-researcher, ifQualified: true}
+    specialization: Upgrader Research Field
+
+  - class: researcher
+    after: researcher-upgrader
+    id: researcher-emergency-reactivation
+    name: Emergency Reactivation
+    tags: []
+    activation: 1 AP – Free Action
+    trigger: You or your Pokémon suffer Augmentation Shock
+    effect: The triggering user does not suffer Augmentation Shock and their Augmentations are not disabled. This Feature may affect a target only once per Scene.
+    prerequisites: Upgrader, Adept Technology Education
+    relations:
+      requires:
+        - feature: researcher-upgrader
+        - {skill: Technology Education, rank: Adept}
+    specialization: Upgrader Research Field
+
+  - class: researcher
+    after: researcher-emergency-reactivation
+    id: researcher-efficient-installation
+    name: Efficient Installation
+    tags: []
+    activation: Static
+    effect: You and your Pokémon gain a +2 boost to your maximum Augmentation Capacity and count your used Capacity as 2 lower for the purposes of Augmentation Shock. You and your Pokémon can install multiple Augmentations in the same Slot.
+    prerequisites: Upgrader, Expert Technology Education
+    relations:
+      requires:
+        - feature: researcher-upgrader
+        - {skill: Technology Education, rank: Expert}
+    specialization: Upgrader Research Field
+
+  - class: researcher
+    after: researcher-efficient-installation
+    id: researcher-experimental-designs
+    name: Experimental Designs
+    tags: []
+    activation: At-Will – Extended Action
+    target: You or your Pokémon with Augmentations
+    effect: |-
+      Choose an Augmentation the target has and apply the upgrade below. Experimental Designs may affect a target twice.
+      » Enhanced Sight: The user gains the X-Ray Vision Capability.
+      » Smart Vision: The user learns the Move Feint without taking a Move Slot.
+      » Synthetic Muscle: The user recovers from Injuries twice as fast and heals one more Injury per day.
+      » Embedded Weaponry: The weapon is Fine and gains Deadly Strike as a Master Move.
+      » Wired Reflexes: The user gains one more Reflex Point per Scene and may also spend Reflex Points to gain +2 Critical Hit Range for one full round.
+      » Medical Nanobots: Once a Scene, the user may cure themselves of all Persistent Status Afflictions as a Standard Action.
+      » Dermal Plating: The user may also activate Dermal Plating to resist Special Damage.
+      » Thermal-Optic Camo: While active, the user is invisible to Aura Reading and Thought Detection.
+    prerequisites: Upgrader, Master Technology Education
+    relations:
+      requires:
+        - feature: researcher-upgrader
+        - {skill: Technology Education, rank: Master}
+      grants:
+        - {capability: x-ray-vision, temporary: true}
+        - {move: feint, temporary: true}
+    specialization: Upgrader Research Field
+
+grantedFeatures:
+  - class: researcher
+    id: robotics-101-researcher
+    name: Robotics 101
+    category: Recipe
+    tags: []
+    effect: You can create a Small Pokébot for $1000, a Medium Pokébot for $2000, or a Large Pokébot for $3000. Pokébots you create begin at Level 5. You can create and install Basic Combat and Basic Utility Parts for Pokébots.
+    prerequisites: Engineer
+    relations:
+      requires:
+        - feature: researcher-engineer
+      crafts:
+        - item: small-pokebot
+          cost: 1000
+        - item: medium-pokebot
+          cost: 2000
+        - item: large-pokebot
+          cost: 3000
+        - item: basic-combat-parts
+        - item: basic-utility-parts
+
+  - class: researcher
+    id: firmware-update-researcher
+    name: Firmware Update
+    category: Recipe
+    tags: []
+    effect: You can create and install Advanced Combat and Advanced Utility Parts for Pokébots.
+    prerequisites: Robofighter
+    relations:
+      requires:
+        - feature: researcher-robofighter
+      crafts:
+        - item: advanced-combat-parts
+        - item: advanced-utility-parts
+
+  - class: researcher
+    id: kitbash-king-researcher
+    name: Kitbash King
+    category: Recipe
+    tags: []
+    effect: You can create and install Sympathetic Drives and Repair Nanites for Pokébots.
+    prerequisites: Overclock
+    relations:
+      requires:
+        - feature: researcher-overclock
+      crafts:
+        - item: sympathetic-drive
+        - item: repair-nanites
+
+  - class: researcher
+    id: futuretech-researcher
+    name: Futuretech
+    category: Recipe
+    tags: []
+    effect: You can create and install Wired Compatibility Cores for Pokébots.
+    prerequisites: Experimental AI
+    relations:
+      requires:
+        - feature: researcher-experimental-ai
+      crafts:
+        - item: wired-compatibility-core
+
+  - class: researcher
+    id: basic-cases-researcher
+    name: Basic Cases
+    category: Recipe
+    tags: []
+    effect: You may create a Contest Case, Lock Case, or Medicine Case for $200.
+    prerequisites: Jailbreaker
+    relations:
+      requires:
+        - feature: researcher-jailbreaker
+      crafts:
+        - item: contest-case
+          cost: 200
+        - item: lock-case
+          cost: 200
+        - item: medicine-case
+          cost: 200
+
+  - class: researcher
+    id: trick-cases-researcher
+    name: Trick Cases
+    category: Recipe
+    tags: []
+    effect: You may create a Spray Case, Flash Case, or Bounce Case for $400.
+    prerequisites: Case Specialist
+    relations:
+      requires:
+        - feature: researcher-case-specialist
+      crafts:
+        - item: spray-case
+          cost: 400
+        - item: flash-case
+          cost: 400
+        - item: bounce-case
+          cost: 400
+
+  - class: researcher
+    id: advanced-cases-researcher
+    name: Advanced Cases
+    category: Recipe
+    tags: []
+    effect: You may create a Zap Case for $500, a Devil Case for $1000, or a Storage Case for $5000.
+    prerequisites: Fusion Cases
+    relations:
+      requires:
+        - feature: researcher-fusion-cases
+      crafts:
+        - item: zap-case
+          cost: 500
+        - item: devil-case
+          cost: 1000
+        - item: storage-case
+          cost: 5000
+
+  - class: researcher
+    id: datajack-researcher
+    name: Datajack
+    category: Recipe
+    tags: []
+    effect: You may build and install the Datajack Augmentation for $250.
+    prerequisites: Upgrader
+    relations:
+      requires:
+        - feature: researcher-upgrader
+      crafts:
+        - item: datajack
+          cost: 250
+
+  - class: researcher
+    id: eye-augments-researcher
+    name: Eye Augments
+    category: Recipe
+    tags: []
+    effect: You may build and install the Enhanced Sight Augmentation for $1000 and Smart Vision Augmentation for $1500.
+    prerequisites: Upgrader
+    relations:
+      requires:
+        - feature: researcher-upgrader
+      crafts:
+        - item: enhanced-sight
+          cost: 1000
+        - item: smart-vision
+          cost: 1500
+
+  - class: researcher
+    id: limb-augments-researcher
+    name: Limb Augments
+    category: Recipe
+    tags: []
+    effect: You may build and install the Synthetic Muscle Augmentation for $1000 and the Embedded Weaponry Augmentation for $2000.
+    prerequisites: Emergency Reactivation
+    relations:
+      requires:
+        - feature: researcher-emergency-reactivation
+      crafts:
+        - item: synthetic-muscle
+          cost: 1000
+        - item: embedded-weaponry
+          cost: 2000
+
+  - class: researcher
+    id: body-augments-researcher
+    name: Body Augments
+    category: Recipe
+    tags: []
+    effect: You may build and install the Medical Nanobots Augmentation for $1000 and the Wired Reflexes Augmentation for $1500.
+    prerequisites: Efficient Installation
+    relations:
+      requires:
+        - feature: researcher-efficient-installation
+      crafts:
+        - item: medical-nanobots
+          cost: 1000
+        - item: wired-reflexes
+          cost: 1500
+
+  - class: researcher
+    id: dermal-augments-researcher
+    name: Dermal Augments
+    category: Recipe
+    tags: []
+    effect: You may build and install the Dermal Plating Augmentation for $2000 and the Thermal-Optic Camo Augmentation for $4000.
+    prerequisites: Experimental Designs
+    relations:
+      requires:
+        - feature: researcher-experimental-designs
+      crafts:
+        - item: dermal-plating
+          cost: 2000
+        - item: thermal-optic-camo
+          cost: 4000
+
+items:
+  - section: equipment
+    after: glue-cannon-charge
+    id: net-cap
+    name: Net Cap
+    placeholder: true
+
+  - section: equipment
+    after: glue-cannon-charge
+    id: glue-cap
+    name: Glue Cap
+    placeholder: true
+
+  - section: equipment
+    after: glue-cannon-charge
+    id: bean-cap
+    name: Bean Cap
+    placeholder: true
+
+  - section: equipment
+    after: glue-cannon-charge
+    id: cap-cannon
+    name: Cap Cannon
+    placeholder: true
+
+changes:
+  - type: feature
+    id: targeted-profiling-chronicler
+    set:
+      activation: 1 AP – Standard Action
+      effect: On the target’s next turn, it acts as if it had the Mold Breaker Ability against all Pokémon and Trainers in your Profile Archive and gains a +1 bonus to Accuracy Rolls, Critical Hit Range, and Effect Range against these targets.
+
+  - type: feature
+    id: observation-party-chronicler
+    set:
+      effect: |-
+        While they are in a Location in your Travel Archive, your Pokémon gain the Keen Eye Ability and gain a +2 bonus to Perception Checks to notice the environment.
+        Bonus: While in a Location in your Travel Archive, you and your Pokémon are immune to being Flanked.
+    grants:
+      remove:
+        - ability: perception
+
+  - type: feature
+    id: cinematic-analysis-chronicler
+    set:
+      effect: |-
+        You analyze a Record in one of your Archives. Cinematic Analysis’s effect depends on the Archive the Record is in. Each of these effects may only be used once per Scene.
+        Character Study – Profile Archive: You may trigger Character Study when you or an ally makes an Opposed Check against the subject of your Record. Make a Perception Check and substitute the triggering Skill Check with the result. This Perception Check is still an Opposed Check.
+        Recreation – Technique Archive: Recreation may be triggered as your Pokémon gains Initiative. Select a Record of a Move in your Technique Archive that your Pokémon can learn by Level Up, TM, or Move Tutor. Your Pokémon may perform that Move as if it was on its Move List. You may select a specific Move only once per day.
+        Situational Awareness – Travel Archive: You may only use Situational Awareness if you analyze a Record of your current Location. When used this way, you may activate it as an Interrupt. Choose an ally; that ally may take their next action as Priority (Advanced).
+
+  - type: feature
+    id: profile-archive-chronicler
+    set:
+      effect: You may place Records of specific Pokémon and Trainers in your Profile Archive. You and your Pokémon gain a +1 bonus to Accuracy and a +2 bonus on all Opposed Checks against Pokémon and Trainers in your Profile Archive.
+
+  - type: feature
+    id: travel-archive-chronicler
+    set:
+      effect: You may place Records of Locations in your Travel Archive. While you are in a Location in your Travel Archive, you gain the Keen Eye Ability and a +2 bonus to Perception Checks to notice the environment.
+    unset: [choice]
+    grants:
+      add:
+        - ability: keen-eye
+
+  - type: class
+    id: fashionista
+    set:
+      tags: [Class, +Any Stat]
+
+  - type: feature
+    id: fashionista-fashionista
+    set:
+      tags: [Class, +Any Stat]
+
+  - type: feature
+    id: dashing-makeover-fashionista
+    set:
+      tags: [+Any Stat]
+
+  - type: feature
+    id: style-is-eternal-fashionista
+    set:
+      tags: [+Any Stat]
+      activation: Scene – Free Action
+      effect: The Held Item is instead retained.
+
+  - type: feature
+    id: accessorize-fashionista
+    set:
+      tags: [+Any Stat]
+
+  - type: feature
+    id: versatile-wardrobe-fashionista
+    set:
+      tags: [+Any Stat]
+      effect: The target loses 2 Tutor Points and then becomes Chic. Chic Pokémon gain two extra Slots with which they can carry Accessories or Off-Hand items. However, the items in these slots have no effect and are not treated as equipped. As a Swift Action on their turn, Chic Pokémon may swap a currently active Accessory or Off-Hand item with an item stored in these slots. Chic Pokémon may not carry multiple items of the same type or with repeated effects.
+      note: A Chic Pokémon does not become Suppressed until they switch a Choice Item into their active Held Item slot, but even if they then switch the Choice Item out, they remain Suppressed for the remainder of combat.
+
+  - type: feature
+    id: parfumier-fashionista
+    set:
+      tags: [+Any Stat]
+      effect: Whenever you create an Incense Held Item, choose Sweet Scent or Aromatic Mist. While holding that Incense Item in an active Held Item slot, the user adds the chosen Move to their Move List.
+
+  - type: feature
+    id: dress-to-impress-fashionista
+    set:
+      effect: Your Pokémon gains the effects of all items in extra slots granted by Versatile Wardrobe for one full round.
+
+  - type: feature
+    id: basic-fashion-fashionista
+    set:
+      effect: You create one of the Basic Fashion Items below for which you have the chosen Fashionista Skill. These are Accessory Slot Items.
+
+  - type: item
+    id: adorable-fashion
+    set:
+      effect: The holder may activate this item once a Scene as a Free Action to gain +3 Evasion for one full round.
+
+  - type: item
+    id: elegant-fashion
+    set:
+      effect: The holder may activate this item once a Scene as a Free Action when losing Combat Stages from a foe’s effect to instead gain a Combat Stage in the Stat that would have been lowered.
+
+  - type: item
+    id: rad-fashion
+    set:
+      effect: The holder gains a +1 bonus to Save Checks against Volatile Status Conditions. The holder may activate this item once a Scene as a Free Action to gain a +4 bonus to a single Save Check.
+
+  - type: item
+    id: rough-fashion
+    set:
+      effect: The holder may activate this item once a Scene as a Free Action to cause all foes within 5 meters to take a -2 penalty to all rolls for one full round.
+
+  - type: item
+    id: slick-fashion
+    set:
+      effect: The holder gains +1 Evasion against Attacks of Opportunity. The holder may activate this item once a Scene as a Free Action to not provoke Attacks of Opportunity for one full round.
+
+  - type: class
+    id: researcher
+    set:
+      description: "Researchers study various academic fields and apply them to Pokémon: General Knowledge, Apothecary, Botany, Chemistry, Climatology, Crystal Artifice, Occultism, Paleontology, Pokémon Caretaking, Gadgetry, Robotics, Poké Ball Modification, and Cybernetics."
+      choice:
+        label: Field of Study
+        plural: Fields of Study
+        count: 2
+        options:
+          - name: General Research Field
+          - name: Apothecary Research Field
+          - name: Artificer Research Field
+          - name: Botany Research Field
+          - name: Chemistry Research Field
+          - name: Climatology Research Field
+          - name: Occultism Research Field
+          - name: Paleontology Research Field
+          - name: Pokémon Caretaking Research Field
+          - name: Gadgeteer Research Field
+          - name: Engineer Research Field
+          - name: Jailbreaker Research Field
+          - name: Upgrader Research Field
+
+  - type: feature
+    id: researcher-echoes-of-the-future
+    set:
+      prerequisites: Breadth of Knowledge, Master General Education
+    requires:
+      - feature: researcher-breadth-of-knowledge
+      - {skill: General Education, rank: Master}
+
+  - type: feature
+    id: researcher-instant-analysis
+    remove: true
+
+  - type: feature
+    id: researcher-live-and-learn
+    remove: true
+
+  - type: feature
+    id: researcher-medical-techniques
+    remove: true
+
+  - type: feature
+    id: researcher-genetic-memory
+    remove: true
+
+  - type: feature
+    id: hyper-cures-researcher
+    set:
+      prerequisites: Affliction Techniques
+    requires:
+      - feature: researcher-affliction-techniques
+
+  - type: feature
+    id: researcher-crystal-resonance
+    set:
+      effect: |-
+        You roll an additional 3d6 when determining how many Shards you find when Dowsing. Additionally, while you have a Shard in your Main Hand and/or Off-Hand, you gain one of the following benefits, depending on the color of the Shard(s):
+        » Red: You gain a +5 damage bonus with Special Attacks.
+        » Orange: You gain a +5 damage bonus with Physical Attacks.
+        » Yellow: You gain 5 DR against Physical Attacks.
+        » Green: Your Initiative is increased by +5.
+        » Blue: You gain 5 DR against Special Attacks.
+        » Violet: You gain +2 Evasion against Status-Class Attacks.
+      prerequisites: Crystal Artificer, Adept Occult Education
+    requires:
+      - feature: researcher-crystal-artificer
+      - {skill: Occult Education, rank: Adept}
+
+  - type: feature
+    id: researcher-rainbow-light
+    set:
+      activation: 2 AP – Swift Action
+
+  - type: feature
+    id: rainbow-gem-researcher
+    set:
+      effect: You create a Rainbow Gem that may crafted to be worn as your choice of an Accessory Item, Head Slot Item, or Hand or Off-Hand Item. This item has the same effect as a Focus, except that as a Standard Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to.
+
+  - type: item
+    id: rainbow-gem
+    set:
+      effect: This item has the same effect as a Focus, except that as a Standard Action, any Trainer with Expert Occult Education Rank or higher may change which Stat the Rainbow Amulet is attuned to.
+
+  - type: feature
+    id: researcher-witch-hunter
+    set:
+      tags: [+Special Defense, Gift]
+      effect: You gain the Psionic Sight Feature, even if you do not meet the prerequisites. Additionally, you gain the Mindlock Capability, and you and your Pokémon’s attacks gain a +2 bonus to Accuracy against Psychic-, Ghost-, and Dark-Types.
+    unset: [picks]
+    grants:
+      add:
+        - feature: psionic-sight
+        - capability: mindlock
+
+  - type: feature
+    id: researcher-psionic-analysis
+    set:
+      tags: [+Special Defense, Gift]
+      effect: |-
+        You are able to analyze Psychic Residue and can determine the following information about the Trainer or Pokémon that left the residue:
+        » Whether they are a Human or a Pokémon
+        » Which Psychic-Type Moves they know
+        » If they’re Human, which of the following Class Features they have: Telepath, Telekinetic, Warper
+        Bonus: You gain the Forewarn Ability.
+    grants:
+      add:
+        - ability: forewarn
+
+  - type: feature
+    id: researcher-mental-resistance
+    set:
+      tags: [+Special Defense]
+      effect: You gain 10 Damage Reduction against Special Psychic, Ghost, and Dark-Type damage; and a +3 bonus on checks made to cure Volatile Status Conditions.
+    grants:
+      remove:
+        - capability: mindlock
+
+  - type: feature
+    id: researcher-immutable-mind
+    set:
+      tags: [+Special Defense]
+      effect: |-
+        If the triggering Move was a Status-Class Move, the Move fails. If the triggering Move was a Damaging Move, you resist the Damage one step further.
+        Bonus: You are immune to any secondary effects that trigger on accuracy rolls from Psychic, Ghost, and Dark-Type Moves.
+
+  - type: feature
+    id: researcher-prehistoric-bond
+    set:
+      effect: |-
+        You also produce a Held Item from the remnants of the Fossil. The effect of this Held Item is based on the highest Base Stat of the individual Pokémon being Revived, counting the effects of Nature but no other effects that alter Base Stats. If there is a tie, the GM decides which Base Stat is used. If the user is a Fossil Pokémon, they may hold a single Item made with Prehistoric Bond without taking up their Held Item slot. (They still may not hold two Items with the same effect, and holding a second one of these Items will take up their Item Slot as normal.)
+        » HP – Relic Crown: The holder gains a +2 Bonus to all Save Checks.
+        » Attack – Primal Frame: The holder’s damaging attacks have their Critical Hit Range extended by +1.
+        » Defense – Prehistoric Razors: When a foe hits the holder with a damaging Melee Attack, the holder may cause them to lose a Tick of Hit Points as a Reaction.
+        » Special Attack – Primal Cloak: The holder’s damaging attacks have their Effect Range extended by +1.
+        » Special Defense – Prehistoric Aegis: The holder gains 5 Damage Reduction against Ranged Attacks.
+        » Speed – Relic Sash: The holder gains +2 Evasion against Status Moves.
+
+  - type: feature
+    id: researcher-pusher
+    set:
+      effect: |-
+        Your Pokémon gain the Basic Ranged Attacks, Aura Pulse, Enticing Bait, Extended Invisibility, Far Reading, Precise Threadings, Seismometer, TK Mastery, and Trail Sniffer Poke Edges automatically if they qualify for them, without having to invest any Tutor Points.
+        Bonus: If you own a Pokémon above Level 25, your Pokémon under Level 25 gain +25% Experience.
+
+  - type: feature
+    id: researcher-this-one-s-special-i-know-it
+    set:
+      effect: |-
+        Choose two of the traits from the list below. The Pokémon is born with these special qualities. This Feature may be activated one time per Pokémon Education Rank above Untrained.
+        » Altered Type: Replace one of the Pokémon’s Types with a Type of your choice that one of its parents possesses. Ask the GM to help you adjust the Pokémon’s Move List and Abilities to properly fit the new Type.
+        » Altered Ability: The Pokémon’s starting Ability is one not normally native to its Species; ask the GM to help you with this.
+        » Unique Move: The Pokémon knows a Move that matches one of its Types, but that is not normally available to its Species; ask the GM for help determining this Move.
+        » Exceptionally Powerful: Increase two of the Pokémon’s Base Stats by +2 each, and the Pokémon hatches at a Level equal to 5 + your Pokémon Education Rank doubled.
+        » Savant: The Pokémon gains a Skill Template. You are not limited to the examples in the book, but must follow the same rules as them. Ask your GM for help assigning the Skills. Additionally, the Pokémon may use any Manipulate Maneuver for which it has Ranks in the necessary Skill, and may attempt to improve a wild Pokémon’s Disposition if it possesses Ranks in Charm.
+      note: "If the Skill Templates optional rule is already in effect, Savant’s effect is as follows: The Pokémon is born with +1d6 in two Skills it has access to, or with Novice Ranks and a +2 bonus in two Skills it would not normally have access to. When the Pokémon reaches Levels 25 and 40, it may increase one of these Skills by 1d6 or by +2, and the other Skill by the other value. Additionally, the Pokémon may use any Manipulate Maneuver for which it has Ranks in the necessary Skill, and may attempt to improve a wild Pokémon’s Disposition if it possesses Ranks in Charm."
+
+  - type: feature
+    id: researcher-re-balancing
+    set:
+      activation: Daily x2 – Extended Action
+      target: A Pokémon
+      effect: "The target gains one of the following: +1 to all Base Stats, +2 to two different Base Stats, or +3 to a single Base Stat. The target then redistributes their Stat Points. A Pokémon may be targeted by Re-Balancing only once."
+
+  - type: feature
+    id: survivalist-natural-fighter
+    set:
+      effect: |-
+        You and your Pokémon become adept at using the environment to your advantage in battle. You or your Pokémon may activate Natural Fighter as a Standard Action to use one of the Moves below corresponding to the current terrain. Whenever you or your Pokémon use a damaging Move this way, it may be either Physical or Special, adding the appropriate Attack stat. You and your Pokémon must still follow all Frequency limitations for the Move.
+        » Grassland: Grass Whistle or Cotton Spore
+        » Forest: Aromatherapy or Grass Knot
+        » Wetlands: Mud-Slap or Mud Sport
+        » Ocean: Aqua Ring or Water Sport
+        » Tundra: Haze or Icy Wind
+        » Mountain: Smack Down or Stealth Rock
+        » Cave: Astonish or Covet
+        » Urban: Spikes or Pay Day
+        » Desert: Sand Attack or Sand Tomb
+    grants:
+      add:
+        - {move: aromatherapy, temporary: true}
+        - {move: grass-knot, temporary: true}
+        - {move: mud-sport, temporary: true}
+        - {move: water-sport, temporary: true}
+        - {move: icy-wind, temporary: true}
+        - {move: stealth-rock, temporary: true}
+        - {move: covet, temporary: true}
+        - {move: spikes, temporary: true}
+        - {move: pay-day, temporary: true}
+        - {move: sand-tomb, temporary: true}
+      remove:
+        - move: fling
+
+  - type: feature
+    id: survivalist-trapper
+    set:
+      effect: |-
+        You create a consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at least one other space of the Hazard. These Hazards cause foes that run into them to become Slowed until the end of their next turn and have an additional effect based on the terrain in which the item was made. When foes run into these Hazards, they are destroyed after their effects resolve. You may create and hold a number of these items equal to half your Survival Rank. If you create any more, one of the older items loses all effect.
+        » Dust Trap – Grassland or Desert: A foe that runs into this Hazard is Blinded until the end of their next turn.
+        » Tangle Trap – Forest or Wetlands: A foe that runs into this Hazard must immediately stop Shifting, and they are Stuck instead of Slowed until the end of their next turn.
+        » Slick Trap – Ocean or Tundra: A foe that runs into this Hazard becomes Vulnerable until the end of their next Turn.
+        » Abrasion Trap – Mountain, Cave, or Urban: A foe that runs into this Hazard lowers their Defense and Special Defense by 1 Combat Stage.
+
+  - type: item
+    id: dust-trap
+    set:
+      note: A consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at least one other space of the Hazard. These Hazards cause foes that run into them to become Slowed until the end of their next turn and have an additional effect based on the terrain in which the item was made. When foes run into these Hazards, they are destroyed after their effects resolve. You may create and hold a number of these items equal to half your Survival Rank. If you create any more, one of the older items loses all effect.
+
+  - type: item
+    id: tangle-trap
+    set:
+      note: A consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at least one other space of the Hazard. These Hazards cause foes that run into them to become Slowed until the end of their next turn and have an additional effect based on the terrain in which the item was made. When foes run into these Hazards, they are destroyed after their effects resolve. You may create and hold a number of these items equal to half your Survival Rank. If you create any more, one of the older items loses all effect.
+
+  - type: item
+    id: slick-trap
+    set:
+      note: A consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at least one other space of the Hazard. These Hazards cause foes that run into them to become Slowed until the end of their next turn and have an additional effect based on the terrain in which the item was made. When foes run into these Hazards, they are destroyed after their effects resolve. You may create and hold a number of these items equal to half your Survival Rank. If you create any more, one of the older items loses all effect.
+
+  - type: item
+    id: abrasion-trap
+    set:
+      note: A consumable item that creates 8 meters of Hazard within 6 meters. All 8 meters must be adjacent with at least one other space of the Hazard. These Hazards cause foes that run into them to become Slowed until the end of their next turn and have an additional effect based on the terrain in which the item was made. When foes run into these Hazards, they are destroyed after their effects resolve. You may create and hold a number of these items equal to half your Survival Rank. If you create any more, one of the older items loses all effect.
+
+  - type: feature
+    id: survivalist-wilderness-guide
+    set:
+      activation: Scene x2 – Shift Action
+      effect: |-
+        Wilderness Guide’s effect depends on your current terrain.
+        » Grassland or Forest: All allies gain the Stealth Capability and a +2 bonus to their Overland Speed for one full round.
+        » Ocean or Wetlands: All allies gain 5 Damage Reduction and a +2 bonus to their Swim Speed for one full round.
+        » Desert or Tundra: All allies do not lose Hit Points from Weather and ignore any Evasion increases from foes’ Abilities for one full round.
+        » Mountain or Cave: All allies do not trigger Hazards or Attacks of Opportunity and cannot be Blinded for one full round.
+        » Urban: All allies gain +1 Evasion and a +2 bonus on Accuracy Rolls and Skill Checks to perform the Dirty Trick and Manipulate Combat Maneuvers for one full round.
+
+  - type: feature
+    id: survivalist-adaptive-geography
+    set:
+      trigger: You or an ally gains Initiative
+
+  - type: feature
+    id: cave-dweller-survivalist
+    set:
+      effect: Your eyes are used to very low levels of light. You are immune to the Blinded condition. If you would be Totally Blinded by complete darkness, you instead suffer the penalties of Blindness, and may make Survival Checks instead of Acrobatics to avoid becoming Tripped. You are immune to Stealth Rock Hazards.

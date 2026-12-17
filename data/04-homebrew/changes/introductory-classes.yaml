@@ -1,0 +1,320 @@
+# Introductory Classes that the homebrew changes.
+
+classFeatures:
+  - class: coordinator
+    after: reliable-performance-coordinator
+    id: peerless-elegance-coordinator
+    name: Peerless Elegance
+    tags: [+Any Stat, Gift]
+    activation: Static
+    effect: |-
+      You gain the Trickster Orders Feature and the Leader Edge, even if you do not meet the prerequisites.
+      Bonus: You may roll an additional 2d6 during the Introduction Stage of a Contest
+    picks:
+      - id: leader
+        label: Edge
+        waive: all
+        fallback: true
+        edges:
+          - leader
+    dataNote: "The reference also has a Trigger, left over from another Feature: this one is Static."
+    prerequisites: Decisive Director, one Coordinator Skill at Expert
+    relations:
+      requires:
+        - feature: decisive-director-coordinator
+        - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Expert}
+      grants:
+        - feature: trickster-orders
+
+changes:
+  - type: feature
+    id: gotta-catch-em-all-capture-specialist
+    set:
+      activation: Static
+      effect: Every time you Capture a Wild Pokémon that is a member of an evolutionary family of which you own no other Pokémon, you gain 1 Collector Stack. Whenever you make a Capture Roll, you may spend up to three Collector Stacks to gain an equal bonus to your Capture Roll, or you may spend three Collector Stacks to re-roll entirely.
+    unset: [trigger]
+    note: Erratum of September 2015.
+
+  - type: feature
+    id: tools-of-the-trade-capture-specialist
+    set:
+      effect: Add +2 to all Accuracy Rolls made with Poké Balls, Hand Nets, Lassos, Weighted Nets, Glue Cannons, and Cap Cannons. Add +2 to Athletics Checks made when reeling in a Pokémon with a Fishing Rod, and add +4 to 1d20 rolls made to see if a Pokémon is attracted by Bait or a Fishing Lure.
+    note: Erratum of September 2015.
+
+  - type: feature
+    id: commander-commander
+    set:
+      effect: You may use [Orders] that have targets to target any Ally, even if normally those [Orders] would only let you apply the effect to your own Pokémon. Any other conditions still apply.
+    unset: [picks]
+
+  - type: feature
+    id: mobilize-commander
+    set:
+      target: Any Number of Allies
+      effect: Use of Mobilize must be declared at the beginning of the Round. The targets cannot provoke Attacks of Opportunity this Round. Mobilize may target the same Ally only once per encounter.
+
+  - type: feature
+    id: leadership-commander
+    set:
+      picks:
+        - id: order-feature
+          label: Order Feature
+          waive: all
+          features:
+            - ravager-orders
+            - marksman-orders
+            - trickster-orders
+            - guardian-orders
+            - precision-orders
+        - id: leader
+          label: Edge
+          waive: all
+          fallback: true
+          edges:
+            - leader
+      tags: [Gift]
+      effect: Choose one of Ravager Orders, Marksman Orders, Trickster Orders, Guardian Orders, or Precision Orders. You gain the chosen Feature and the Leader Edge, even if you do not meet their prerequisites.
+      prerequisites: Complex Orders, Expert Command
+    requires:
+      - feature: complex-orders-commander
+      - {skill: Command, rank: Expert}
+
+  - type: feature
+    id: battle-conductor-commander
+    set:
+      activation: Special – Free Action
+      effect: You may target up to two additional Allies with the [Orders]. If you have 5 or more Commander Features, you may use this Feature with any [Orders]. This Feature may be used At-Will for Orders with an At-Will Frequency, but only once per Scene for Orders with any other Frequency.
+      note: This may be used with [Orders] that have AP costs, but the AP Cost must be paid separately for each target if so.
+      prerequisites: Commander, Expert Command
+    requires:
+      - feature: commander-commander
+      - {skill: Command, rank: Expert}
+
+  - type: feature
+    id: complex-orders-commander
+    set:
+      prerequisites: Commander, at least two Features with the [Orders] Tag that have targets
+    requires:
+      - feature: commander-commander
+      - {taggedFeatures: Orders, count: 2, except: [focused-command, cheerleader-go-fight-win, survivalist-wilderness-guide, channeler-battle-synchronization]}
+
+  - type: feature
+    id: tip-the-scales-commander
+    set:
+      effect: All targets of the [Orders] gain +1 Combat Stage in their choice of Attack, Special Attack, or Speed, and +1 Combat Stage in Defense or Special Defense. Different targets may choose different stats.
+      prerequisites: Commander, Master Command
+    requires:
+      - feature: commander-commander
+      - {skill: Command, rank: Master}
+
+  - type: feature
+    id: scheme-twist-commander
+    set:
+      activation: Static
+      effect: You gain the Rally Ability. When you give [Orders], you may pay 1 AP to activate Rally, ignoring Frequency, targeting only the targets of the [Orders]. A target may only be affected by Rally in this way once per Scene.
+      prerequisites: Mobilize, Adept Command
+    unset: [trigger]
+    requires:
+      - feature: mobilize-commander
+      - {skill: Command, rank: Adept}
+    grants:
+      add:
+        - ability: rally
+
+  - type: class
+    id: coordinator
+    set:
+      tags: [Class, +Any Stat]
+
+  - type: feature
+    id: coordinator-coordinator
+    set:
+      tags: [Class, +Any Stat]
+      activation: X AP – Free Action
+      effect: Your Pokémon may re-roll a single Appeal Roll or Damage Roll, and must use the new result. The first time per day you use this Feature, it costs 0 AP. Each time thereafter, the cost increases by 1 AP. The cost of this Feature resets when you take an Extended Rest.
+
+  - type: feature
+    id: decisive-director-coordinator
+    set:
+      tags: [Orders, +Any Stat]
+      effect: |-
+        Add or subtract X from the target’s Initiative until the end of your next turn. X is equal to your highest Coordinator Skill Rank doubled.
+        Bonus: Whenever you issue [Orders] to your Pokémon, they may Disengage 1 as a Free Action immediately after the effects of the [Orders] have been resolved.
+
+  - type: feature
+    id: adaptable-performance-coordinator
+    remove: true
+
+  - type: feature
+    id: flexible-preparations-coordinator
+    set:
+      tags: [+Any Stat]
+      target: You spend at least half an hour training your Pokémon
+      effect: All Pokémon you Train during this time may reallocate up to 2d6 of Poffin-Derived Contest Stats from one Contest Stat to another. They may also reallocate up to 10 Stat Points between their Stats and trade one Naturally Learned Move in their movepool for any other move on their Level-Up list that they could learn at their current level or lower. The Pokémon must still adhere to Base Stat Relation. These effects last until the end of the day.
+      prerequisites: Coordinator, one Coordinator Skill at Adept
+    requires:
+      - feature: coordinator-coordinator
+      - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Adept}
+
+  - type: feature
+    id: innovation-coordinator
+    set:
+      details:
+        - title: Innovation Moves
+          text: |-
+            The Coordinator’s “Innovation” Feature lets the Coordinator create new Moves for their Pokémon. These Moves can serve to fill voids in Move Lists for both Battles and Contests and provide utility.
+            To create a Move, first choose a Contest Type. This affects the Move’s effects and of course its role in Contests.
+            Next choose a Contest Effect. Look at the “Contest Effects” section (page 266) under “Contests” for the full list. Pick one. That’s right, any of them. This determines what the Move does during a Contest, of course.
+            Third, choose one of the four templates below. This determines the Move’s effects in Battle. These are modified by the Contest Type of the Move. Remember, Cool is associated with Attack, Tough with Defense, Beauty with Special Attack, Smart with Special Defense, and Cute with Speed.
+            And finally, name your Move! This is the best part!
+        - title: "Template #1"
+          text: |-
+            Type: Normal
+            Frequency: Scene
+            AC: None
+            Class: Status
+            Range: Self, Swift Action
+            Effect: The user generates 3 Contest Boons. These may be used as a Swift Action on their turn to gain one of the effects below, based on this Move’s Contest Type.
+          items:
+            - name: Beauty
+              text: Use when declaring an attack (before Accuracy Roll) to gain a +3 bonus to Effect Range for that attack.
+            - name: Cool
+              text: Use when declaring an attack (before Accuracy Roll) to gain a +3 bonus to Critical Hit Range for that attack.
+            - name: Cute
+              text: Use during your turn to gain +3 Evasion for one full round.
+            - name: Smart
+              text: Use when declaring an attack (before Accuracy Roll) to gain a +3 bonus to Accuracy for that attack.
+            - name: Tough
+              text: Use at the start of a turn to avoid all loss of Hit Points from Status Afflictions, Weather, and Recoil for that turn.
+        - title: "Template #2"
+          text: |-
+            Type: Normal
+            Frequency: Scene x2
+            AC: None
+            Class: Status
+            Range: 6, 1 Target
+            Effect: The target loses a Tick of Hit Points and has the Stat associated with this Move’s Contest Type lowered by -2 Combat Stages. This Move cannot miss.
+        - title: "Template #3"
+          text: |-
+            Type: Varies
+            Frequency: EOT
+            AC: Varies
+            Class: Varies
+            Range: Varies, Spirit Surge
+            Effect: Make a Versatile Struggle Attack, increasing the damage roll by +5. Follow all other normal rules for making Struggle attacks, including any modifications from capabilities, weapons, features, or special effects. On 18+, the user’s Stat associated with the Contest Type of this Move is raised by +1 Combat Stage. This Move’s Effect Range is extended by +1 for every two Contest Dice the user has that matches this Move’s Contest Type.
+            Note: Versatile means that the attack can be the user’s choice of Physical or Special.
+        - title: "Template #4"
+          text: |-
+            Type: Normal
+            Frequency: Scene
+            AC: None
+            Class: Status
+            Range: Burst 2
+            Effect: The user and all allies in the Burst gain a Tick of Temporary Hit Points and +1 Combat Stage in the Stat associated with the Contest Type of this Move.
+      tags: [+Any Stat]
+      effect: The target loses 1 Tutor Point, and then learns a Move created with Innovation. See the next section for details on creating Moves for this Feature. A Pokémon may only have one Move created by Innovation at a time. If you target your own Pokémon, the Move does not take up a Move Slot.
+      prerequisites: Coordinator
+    requires:
+      - feature: coordinator-coordinator
+
+  - type: feature
+    id: nuanced-performance-coordinator
+    set:
+      tags: [+Any Stat]
+      trigger: Your Pokémon misses all targets with a Move
+      effect: That Move’s Frequency is not expended. This does not work with Moves that may fail to activate, such as Moves with the Execute keyword.
+      note: You may activate Nuanced Performance even if your Pokémon’s Move missed due to a Move with the Shield Keyword or an effect such as Dodge or Parry.
+      prerequisites: Coordinator, one Coordinator Skill at Adept
+    requires:
+      - feature: coordinator-coordinator
+      - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Adept}
+
+  - type: feature
+    id: reliable-performance-coordinator
+    set:
+      tags: [+Any Stat]
+      activation: Scene x2 – Swift Action, Interrupt
+      trigger: You or your Pokémon make an Appeal Roll, Accuracy Check, or Skill Check
+      effect: For appeal rolls, instead of making the Appeal Roll, you gain 1 Appeal Point for each Die you would have rolled. For Accuracy Checks, act as if you had rolled an 11. For Skill Checks, multiply 3.5 by the Skill Rank in question, and use the resulting number as the result of the roll, rounded down. For all rolls, add or subtract any modifiers as normal.
+      prerequisites: Nuanced Performance, one Coordinator Skill at Expert
+    requires:
+      - feature: nuanced-performance-coordinator
+      - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Expert}
+
+  - type: feature
+    id: hobbyist-hobbyist
+    set:
+      effect: You gain three Skill Edges that Rank Up a Skill for which you qualify.
+      picks:
+        - id: skill-edge
+          label: Skill Edge
+          count: 3
+          edges:
+            - basic-skills
+            - adept-skills
+            - expert-skills
+            - master-skills
+
+  - type: feature
+    id: dilettante-hobbyist
+    set:
+      effect: |-
+        Each Rank of Dilettante, you gain both an Edge and a General Feature from the lists below. You may gain the chosen Edge and Feature even if you do not meet the Skill prerequisites. You must meet any other Prerequisites.
+        » Edges: Acrobat, Apricorn Balls, Basic Balls, Basic Cooking, Basic Martial Arts, Beast Master, Breeder, Dynamism, Gem Lore, Grace, Green Thumb, Groomer, Instinctive Aptitude, Instruction, Intimidating Presence, Iron Mind, Medic Training, Mounted Prowess, Repel Crafter, Slippery, Swimmer, Train the Reserves, Bare Necessities, Hawkeye, Opportunist, You Can Do Better, Through The Pain.
+        » Features: Command Versatility, Commander’s Voice, Defender, Dive, First Aid Expertise, Let Me Help You With That, Poké Ball Crafter, PokéManiac, Press, Quick Switch, Skill Monkey, Species Savant, any [Training] Feature, Tutoring, Walk It Off, Combat Medic, Mixed Power, Ow The Edge, All-Seeing Eyes.
+        Whenever you gain a Feature or Edge this way, change any Skill Rank applications or Skill Checks mandated directly by the Edge or Feature into your choice of General Education or Perception Skill Checks or Rank applications instead.
+      picks:
+        - id: edge
+          label: Edge
+          waive: skills
+          edges:
+            - acrobat
+            - apricorn-balls
+            - basic-balls
+            - basic-cooking
+            - basic-martial-arts
+            - beast-master
+            - breeder
+            - dynamism
+            - gem-lore
+            - grace
+            - green-thumb
+            - groomer
+            - instinctive-aptitude
+            - instruction
+            - intimidating-presence
+            - iron-mind
+            - medic-training
+            - mounted-prowess
+            - repel-crafter
+            - slippery
+            - swimmer
+            - train-the-reserves
+            - bare-necessities
+            - hawkeye
+            - opportunist
+            - you-can-do-better
+            - through-the-pain
+        - id: feature
+          label: General Feature
+          waive: skills
+          features:
+            - command-versatility
+            - commander-s-voice
+            - defender
+            - dive
+            - first-aid-expertise
+            - let-me-help-you-with-that
+            - pok-ball-crafter
+            - pok-maniac
+            - press
+            - quick-switch
+            - skill-monkey
+            - species-savant
+            - category: Training
+            - tutoring
+            - walk-it-off
+            - combat-medic
+            - mixed-power
+            - ow-the-edge
+            - all-seeing-eyes

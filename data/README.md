@@ -48,6 +48,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
 - **`sourcePage` is the printed page** of the book, in quotes.
 - **`activation`** is written `<frequency> – <action>`, for example `Scene x2 – Free Action`. It can be left out for an Edge, which is Static unless the book says otherwise.
 - **`tags`** are the printed ones, without brackets: `[Class, +Speed, Ranked 3]`.
+  `Gift` is a tag of the homebrew, for a Feature that gives others.
 - **`effect`** is the full text of the book, with its printed `trigger`, `target` and `note`. Entries not transcribed yet have a short `summary` instead. An element has one or the other.
 - **A Class** has the short `description` of the Class list, and the `introduction` and `roles` of its own page. The book prints the five points of the Roles as Poké Ball symbols: `{Crafting: 4, Trainer Combat: 1}`.
 - **A reference rule** belongs to a `group` of the rules dialog. `explains: {tag: '^Ranked'}` also shows it in the rules of every Feature with such a tag; `frequency` does the same for Features and Edges, and `moveFrequency` for Moves.
@@ -123,7 +124,7 @@ relations:
 | `typeLinkedClass: elemental-connection` | Owns a Class whose `linkedType` is the Type chosen with that Edge |
 | `level: 20` | Trainer Level |
 | `classFeatures: class-id`, `count: 4` | Owns that many Features of the Class |
-| `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant |
+| `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant. `except: [ids]` leaves some out |
 | `chosenOption: mentor` | One of the options chosen with the Class. Add `is: Charm` for a given one, `count: 2` for several, or `rank: Expert` for a minimum Rank when they are Skills |
 | `knownMoves: 2` | Has learned that many Moves. Add `frequency: [Scene, Daily]`, or `type: chosen` for Moves of the Type chosen with the element |
 | `stat: Speed`, `min: 20` | Has the Stat total |
@@ -176,13 +177,16 @@ A draft can only be followed by other drafts. `loadCatalog(undefined, { drafts: 
 
 `sourcePage` is required, except when `pack.yaml` has no `pages`: its source has none. Correct the typing errors of a source, never its rules, and use `dataNote` when a correction is a choice.
 
-New elements go in the usual files. `changes.yaml` has the rest, in up to three lists:
+New elements go in the usual files. `changes.yaml` has the rest, in up to four lists:
 
 ```yaml
 classFeatures:                # new Features of a Class that exists
   - class: martial-artist
     after: martial-artist-second-strike   # optional, last by default
     id: …                     # then the same fields as in a Class file
+grantedFeatures:              # new granted Features of that Class, such as Recipes, with the same two keys
+  - class: researcher
+    id: …
 items:                        # new items of a section that exists
   - section: equipment
     id: …

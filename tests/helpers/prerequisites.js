@@ -32,8 +32,8 @@ const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'S
 const GEAR_SLOTS = ['head', 'body', 'mainHand', 'offHand', 'accessory', 'feet'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 
-// Ranks and names are the ones shown in the app; features are catalogue ids.
-function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {} } = {}) {
+// Ranks and names are the ones shown in the app; features are catalogue ids. rules: the catalogue of another rules version.
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {}, rules = catalog } = {}) {
   // gear: slot id → card, as saved by the sheet.
   const cards = Object.entries(gear).map(([slotId, card]) => ({ id: slotId, name: slotId, categoryId: slotId, ...card }));
   const state = {
@@ -49,18 +49,18 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     EQUIPMENT_SLOTS: GEAR_SLOTS.map(id => ({ id })), STAT_NAMES: ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'],
     effectRanks: () => Object.fromEntries(SKILLS.map(name => [name, rank(name)])), moveLine: move => `${move.type}|${move.damageClass}|AC ${move.ac}|DB ${move.damageBase}|${move.range}`,
     confirm, esc: String,
-    window, state, SKILLS: SKILLS.map(name => [name]),
+    window: { ...window, PTU_CATALOG: rules }, state, SKILLS: SKILLS.map(name => [name]),
     rank,
     RANK_SKILL_EDGES: ['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'],
     milestoneChoices: () => [5, 10, 20, 30, 40].filter(value => value <= level).map(value => ({ level: value })),
-    catalogFor: type => catalog[type] || [],
-    listFeature: id => [...catalog.features, ...catalog.grantedFeatures].find(item => item.id === id),
+    catalogFor: type => rules[type] || [],
+    listFeature: id => [...rules.features, ...rules.grantedFeatures].find(item => item.id === id),
     allocatedStatValue: name => name === 'Speed' ? speed : 5,
     effectiveStats: () => ({ HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }),
     statFeatureBonuses: () => ({ Speed: 0 })
   });
   const item = id => {
-    const found = [...catalog.classes, ...catalog.edges, ...catalog.features].find(entry => entry.id === id);
+    const found = [...rules.classes, ...rules.edges, ...rules.features].find(entry => entry.id === id);
     assert.ok(found, `unknown catalogue id: ${id}`);
     return found;
   };

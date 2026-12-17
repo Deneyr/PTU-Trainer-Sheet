@@ -1,0 +1,55 @@
+# Homebrew: Pokébots
+
+id: pokebots
+name: Pokébots
+category: keyItems
+items:
+  - id: small-pokebot
+    name: Small Pokébot
+    group: Pokébots
+    placeholder: true
+
+  - id: medium-pokebot
+    name: Medium Pokébot
+    group: Pokébots
+    placeholder: true
+
+  - id: large-pokebot
+    name: Large Pokébot
+    group: Pokébots
+    placeholder: true
+
+  - id: basic-combat-parts
+    name: Basic Combat Parts
+    group: Parts
+    placeholder: true
+
+  - id: basic-utility-parts
+    name: Basic Utility Parts
+    group: Parts
+    placeholder: true
+
+  - id: advanced-combat-parts
+    name: Advanced Combat Parts
+    group: Parts
+    placeholder: true
+
+  - id: advanced-utility-parts
+    name: Advanced Utility Parts
+    group: Parts
+    placeholder: true
+
+  - id: sympathetic-drive
+    name: Sympathetic Drive
+    group: Parts
+    placeholder: true
+
+  - id: repair-nanites
+    name: Repair Nanites
+    group: Parts
+    placeholder: true
+
+  - id: wired-compatibility-core
+    name: Wired Compatibility Core
+    group: Parts
+    placeholder: true

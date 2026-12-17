@@ -33,7 +33,7 @@ const FIELDS = {
   version: { id: 'string!', name: 'string!', packs: 'array!', notes: 'string', draft: 'boolean' },
   pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string', classes: 'array' },
   // What a patch does to the elements of the versions before it.
-  changeFile: { classFeatures: 'array', items: 'array', changes: 'array' },
+  changeFile: { classFeatures: 'array', grantedFeatures: 'array', items: 'array', changes: 'array' },
   change: {
     type: 'string!', id: 'string!', remove: 'boolean', set: 'object', unset: 'array', requires: 'array', requiresByRank: 'object',
     grants: 'object', crafts: 'object', note: 'string', sourcePage: 'string!'
@@ -121,14 +121,14 @@ const ITEM_CATEGORIES = ['pokeballs', 'medicine', 'food', 'battle', 'tms', 'reso
 const SLOTS = ['Head', 'Main Hand', 'Off-Hand', 'Body', 'Feet', 'Accessory'];
 const WEAPON_TYPES = ['Small Melee', 'Large Melee', 'Short Range', 'Long Range'];
 const STAT = '(?:HP|Attack|Defense|Special Attack|Special Defense|Speed)';
-const TAG = new RegExp(`^(?:Class|Branch|Orders|Stratagem|Training|Weapon|Special|Ranked [2-9]|\\+(?:Any Stat|${STAT}(?: or ${STAT})?))$`);
+const TAG = new RegExp(`^(?:Class|Branch|Gift|Orders|Stratagem|Training|Weapon|Special|Ranked [2-9]|\\+(?:Any Stat|${STAT}(?: or ${STAT})?))$`);
 // "<frequency> – <action>[, modifier]", as printed in the books.
 const ACTION = '(?:(?:Free|Swift|Shift|Standard|Full|Extended) Action|Special)';
 const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Daily x\\d|X Daily|(?:Bind |Drain )?(?:\\d|X) AP|One-Time Use(?: x\\d)?|x\\d Uses|Special)(?: – ${ACTION}(?: \\+ ${ACTION})?(?:, (?:Interrupt|Reaction|Special|Priority(?: \\((?:Advanced|Limited)\\))?))?)?)$`);
 // Extra fields of each condition kind. `!` marks a required field.
 const CONDITION_FIELDS = {
   feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
-  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
+  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!', except: 'array' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
 };
 
 const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
@@ -302,6 +302,12 @@ function loadVersion(dataDir, count) {
       if (record.prerequisites === undefined) report(`${file} › ${record.id}`, 'missing field "prerequisites"');
       insert(features, { file, record: { ...record, source, category: 'Class Feature', classId, className: cls.name } }, after, entry => entry.record.classId === classId);
     }
+    for (const { class: classId, after, ...record } of data.grantedFeatures || []) {
+      if (!checkRecord('grantedFeature', record, file)) continue;
+      const cls = classes.find(entry => entry.record.id === classId)?.record;
+      if (!cls) { report(`${file} › ${record.id}`, `unknown class "${classId}"`); continue; }
+      insert(grantedFeatures, { file, record: { ...record, source, classId, className: cls.name } }, after, entry => entry.record.classId === classId);
+    }
     for (const { section: sectionId, after, ...record } of data.items || []) {
       if (!checkRecord('item', record, file)) continue;
       const section = itemSections.find(entry => entry.record.id === sectionId)?.record;
@@ -410,6 +416,7 @@ function loadVersion(dataDir, count) {
     }
     if (['skill', 'chosenOption'].includes(kind) && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
     if (kind === 'chosenOption') checkChosenOption(condition, where);
+    if (kind === 'taggedFeatures' && [].concat(condition.except || []).some(id => VALUES.feature(id))) report(where, 'unknown Feature in "except"');
     if (kind === 'knownMoves' && ((condition.frequency || []).some(value => !['Scene', 'Daily'].includes(value)) || ![undefined, 'chosen'].includes(condition.type))) report(where, 'invalid knownMoves');
   }
   function checkChosenOption({ chosenOption: classId, is, rank, count = 1 }, where) {

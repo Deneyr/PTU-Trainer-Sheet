@@ -1,0 +1,110 @@
+# General Features that the base version doesn’t have.
+
+- id: nurse
+  name: Nurse
+  category: Other
+  tags: []
+  activation: Drain 2 AP – Free Action
+  trigger: You take an Extended Rest
+  effect: |-
+    During this Extended Rest, Pokémon and Trainers in your care gain the benefits listed below. The AP Drain cost from triggering this Feature is applied after the Extended Rest is completed and AP Drain has otherwise been restored.
+    » They heal 1/8th of their Max Hit Points per half hour of rest instead of 1/16th (does not stack with Bandages).
+    » If the Extended Rest lasts at least 6 hours, they may remove 1 Injury.
+  prerequisites: Expert Medicine Education
+  relations:
+    requires:
+      - {skill: Medicine Education, rank: Expert}
+
+- id: combat-medic
+  name: Combat Medic
+  category: Combat
+  tags: [+Defense or Special Defense]
+  activation: 1 AP – Free Action
+  trigger: You apply a Restorative Item
+  effect: You may make a Struggle Attack against an adjacent foe as a Free Action. This Struggle Attack counts as an Attack of Opportunity for any Features or Edges you may have, but does not count against the number of Attacks of Opportunity you may make per round.
+  prerequisites: Adept Medicine Education, Novice Combat
+  relations:
+    requires:
+      - {skill: Medicine Education, rank: Adept}
+      - {skill: Combat, rank: Novice}
+
+- id: mixed-power
+  name: Mixed Power
+  category: Combat
+  tags: [+Attack or Special Attack]
+  activation: Static
+  effect: You gain the Twisted Power Ability.
+  prerequisites: Level 5, at least 10 Attack and Special Attack
+  relations:
+    requires:
+      - level: 5
+      - {stat: Attack, min: 10}
+      - {stat: Special Attack, min: 10}
+    grants:
+      - ability: twisted-power
+
+- id: speed-demon
+  name: Speed Demon
+  category: Combat
+  tags: [+Speed]
+  activation: Scene – Swift Action
+  effect: |-
+    You gain 3 Speed Tokens. If not spent, these tokens disappear at the end of the Scene. You can spend a Speed Token as a Free Action whenever:
+    » You are hit by an attack, to gain DR against that attack equal to your Speed Evasion;
+    » You make an Accuracy Check, to add half your Speed Evasion to the result;
+    » You hit with a damaging melee attack, to gain a bonus to damage equal to 2 + your Speed Evasion.
+  prerequisites: Up To Speed, Expert Acrobatics or Athletics; 20 Speed
+  relations:
+    requires:
+      - edge: up-to-speed
+      - {skill: [Acrobatics, Athletics], rank: Expert}
+      - {stat: Speed, min: 20}
+
+- id: ow-the-edge
+  name: Ow The Edge
+  category: Other
+  tags: [+Any Stat]
+  activation: Static
+  effect: You gain two Edges for which you qualify.
+  picks:
+    - id: edge
+      label: Edge
+      count: 2
+      edges:
+        - category: any
+  prerequisites: None
+
+- id: natural-selection
+  name: Natural Selection
+  category: Combat
+  tags: [+HP]
+  activation: Static
+  effect: You learn the Moves Secret Power and Nature Power. When you take this Feature, choose Physical or Special. Whenever you use these Moves, they are treated as the chosen Damage Class, adding the appropriate Attack Stat.
+  choice:
+    label: Damage Class
+    options:
+      - name: Physical
+      - name: Special
+  prerequisites: Expert Survival; Traveler or Survival Drive
+  relations:
+    requires:
+      - {skill: Survival, rank: Expert}
+      - any:
+          - edge: traveler
+          - edge: survival-drive
+    grants:
+      - move: secret-power
+      - move: nature-power
+
+- id: all-seeing-eyes
+  name: All-Seeing Eyes
+  category: Combat
+  tags: [+Special Defense]
+  activation: Static
+  effect: You gain the Perception Ability.
+  prerequisites: Adept Perception
+  relations:
+    requires:
+      - {skill: Perception, rank: Adept}
+    grants:
+      - ability: perception

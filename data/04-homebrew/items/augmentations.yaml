@@ -1,0 +1,50 @@
+# Homebrew: Augmentations
+
+id: augmentations
+name: Augmentations
+category: keyItems
+items:
+  - id: datajack
+    name: Datajack
+    group: Augmentations
+    placeholder: true
+
+  - id: enhanced-sight
+    name: Enhanced Sight
+    group: Augmentations
+    placeholder: true
+
+  - id: smart-vision
+    name: Smart Vision
+    group: Augmentations
+    placeholder: true
+
+  - id: synthetic-muscle
+    name: Synthetic Muscle
+    group: Augmentations
+    placeholder: true
+
+  - id: embedded-weaponry
+    name: Embedded Weaponry
+    group: Augmentations
+    placeholder: true
+
+  - id: medical-nanobots
+    name: Medical Nanobots
+    group: Augmentations
+    placeholder: true
+
+  - id: wired-reflexes
+    name: Wired Reflexes
+    group: Augmentations
+    placeholder: true
+
+  - id: dermal-plating
+    name: Dermal Plating
+    group: Augmentations
+    placeholder: true
+
+  - id: thermal-optic-camo
+    name: Thermal-Optic Camo
+    group: Augmentations
+    placeholder: true

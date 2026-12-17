@@ -1,0 +1,8 @@
+# Features that can only be gained through another one.
+
+- id: strike-there
+  name: Strike There!
+  tags: [Orders]
+  activation: Scene – Standard Action
+  target: Your Pokémon
+  effect: The target’s next damaging attack leaves all Legal Targets Vulnerable for one Round, and deals damage as if it were one step less Resisted, to a maximum of Neutral damage. If the attack deals Super-Effective Damage to all Legal Targets, one Legal Target of the attack is Flinched.

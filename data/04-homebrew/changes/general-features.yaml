@@ -1,0 +1,16 @@
+# General Features that the homebrew changes.
+
+changes:
+  - type: feature
+    id: ravager-orders
+    set:
+      effect: You gain the Reckless Advance and Strike There! Orders.
+    grants:
+      add:
+        - feature: strike-there
+      remove:
+        - feature: strike-again
+
+  - type: feature
+    id: strike-again
+    remove: true

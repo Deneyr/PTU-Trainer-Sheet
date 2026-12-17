@@ -1,7 +1,7 @@
 # Erratum of September 2015.
 
 pokeEdges:
-  - id: mixed-power
+  - id: mixed-power-poke-edge
     name: Mixed Power
     category: Stat and Skill
     tutorPoints: 2

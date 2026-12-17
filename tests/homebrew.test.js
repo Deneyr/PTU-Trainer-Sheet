@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const { trainer } = require('./helpers/prerequisites.js');
 const { loadCatalog } = require('../scripts/build-catalog.js');
 const { catalogAt } = globalThis.PTUVersionEngine;
 
@@ -130,7 +131,7 @@ test('Bare Necessities crafts at half of the price of the book', () => {
 test('Mixed Power replaces Mixed Sweeper, and Basic Ranged Attacks has no Level', () => {
   assert.equal(find('pokeEdges', 'mixed-sweeper'), undefined);
   assert.ok(find('pokeEdges', 'mixed-sweeper', published));
-  assert.deepEqual(homebrew.relations.grants['mixed-power'], [{ ability: 'twisted-power', pokemon: true }]);
+  assert.deepEqual(homebrew.relations.grants['mixed-power-poke-edge'], [{ ability: 'twisted-power', pokemon: true }]);
   assert.deepEqual(homebrew.relations.requires['basic-ranged-attacks'].flatMap(Object.keys), ['capability']);
   assert.deepEqual(homebrew.pokeEdgeRules, published.pokeEdgeRules);
 });
@@ -144,4 +145,128 @@ test('the homebrew adds Capabilities, and says which ones have no rules', () => 
 
 test('Set-Up and Double Strike are the Move keywords that change', () => {
   assert.deepEqual(homebrew.moveKeywords.filter(item => item.changedBy).map(item => item.id).sort(), ['double-strike', 'set-up']);
+});
+
+// A Trainer who follows the homebrew.
+const brewer = options => trainer({ ...options, rules: homebrew });
+
+test('the homebrew replaces Strike Again! and adds seven General Features', () => {
+  const added = homebrew.features.filter(item => item.source === 'homebrew' && !item.classId).map(item => item.name);
+  assert.deepEqual(added, ['Nurse', 'Combat Medic', 'Mixed Power', 'Speed Demon', 'Ow The Edge', 'Natural Selection', 'All-Seeing Eyes']);
+  const sheet = brewer({ features: ['ravager-orders'] });
+  assert.ok(sheet.owns('strike-there') && sheet.owns('reckless-advance') && !sheet.owns('strike-again'));
+  assert.ok(trainer({ features: ['ravager-orders'] }).owns('strike-again'), 'the base version is unchanged');
+});
+
+test('a General Feature of the homebrew gives its Edges, Abilities and Moves', () => {
+  const sheet = brewer({ features: ['ow-the-edge', 'natural-selection', 'all-seeing-eyes'] });
+  assert.deepEqual([...sheet.pickSources()].map(({ feature, allowed }) => [feature.id, allowed]), [['ow-the-edge', 2]]);
+  assert.deepEqual([...sheet.trainerMoves().keys()].map(move => move.name).sort(), ['Nature Power', 'Secret Power']);
+  assert.deepEqual([...sheet.trainerAbilities().keys()].map(ability => ability.name), ['Perception']);
+});
+
+test('Juggler gives Quick Switch instead of asking for it', () => {
+  const skills = { Acrobatics: 'Novice', Guile: 'Novice' };
+  assert.equal(brewer({ skills }).check('juggler').ok, true);
+  assert.equal(trainer({ skills }).check('juggler').ok, false);
+  assert.ok(brewer({ skills, classes: ['Juggler'] }).owns('quick-switch'));
+});
+
+test('Complex Orders only counts Orders that have targets', () => {
+  const check = features => brewer({ classes: ['Commander'], features }).check('complex-orders-commander').ok;
+  assert.equal(check(['mobilize-commander', 'focused-command']), false);
+  assert.equal(check(['mobilize-commander', 'agility-training']), true);
+});
+
+test('a Feature that gives an Edge opens it as a pick, whatever its prerequisites', () => {
+  for (const [id, cls] of [['leadership-commander', 'Commander'], ['peerless-elegance-coordinator', 'Coordinator']]) {
+    const source = [...brewer({ classes: [cls], features: [id] }).pickSources()].find(({ pick }) => pick.id === 'leader');
+    assert.deepEqual([...source.pick.edges], ['leader'], id);
+    assert.equal(source.pick.waive, 'all', id);
+  }
+});
+
+test('the tags of a Class and of its Class Feature agree', () => {
+  for (const cls of homebrew.classes) assert.deepEqual(homebrew.features.find(item => item.classId === cls.id && item.name === cls.name).tags, cls.tags, cls.id);
+  for (const id of ['coordinator', 'enduring-soul', 'juggler']) {
+    const tag = find('classes', id).tags[1];
+    for (const feature of homebrew.features.filter(item => item.classId === id)) assert.ok(feature.tags.includes(tag), `${feature.id}: ${tag}`);
+  }
+});
+
+test('the text of a homebrew Feature has no leftover of its source', () => {
+  for (const { id, effect = '', trigger = '', target = '', note = '', prerequisites = '' } of [...homebrew.features, ...homebrew.grantedFeatures, ...homebrew.items].filter(item => item.source === 'homebrew' || item.changedBy)) {
+    assert.doesNotMatch([effect, trigger, target, note, prerequisites].join('\n'), /\[\[|\]\]|undefined|Pokemon\b|[ﬀﬁﬂ]|\w'\w| {2}/, id);
+  }
+});
+
+// The options a Researcher can pick for the Feature given by the Class.
+const fieldFeatures = (choice, options) => {
+  const sheet = brewer({ classes: [{ name: 'Researcher', choice }], ...options }), from = [...sheet.pickSources()].find(({ feature }) => feature.id === 'researcher-researcher');
+  return [...sheet.pickChoices(from)].filter(({ blocked }) => !blocked).map(({ item }) => item.id);
+};
+
+test('the homebrew adds four Fields of Study to Researcher, with four Features each', () => {
+  const fields = find('classes', 'researcher').choice.options.map(option => option.name), before = find('classes', 'researcher', published).choice.options.map(option => option.name);
+  assert.deepEqual(fields.filter(name => !before.includes(name)), ['Gadgeteer', 'Engineer', 'Jailbreaker', 'Upgrader'].map(name => `${name} Research Field`));
+  for (const field of fields.slice(before.length)) assert.equal(homebrew.features.filter(item => item.classId === 'researcher' && item.specialization === field).length, 4, field);
+  assert.deepEqual(fieldFeatures('Gadgeteer Research Field', { skills: { 'Technology Education': 'Novice' } }), ['researcher-improvised-gadgets']);
+  assert.deepEqual(fieldFeatures('Upgrader Research Field', { skills: { 'Technology Education': 'Novice' } }), [], 'it also needs Medicine Education');
+  assert.deepEqual(fieldFeatures('Engineer Research Field', { edges: ['Pokébot Training'] }), ['researcher-engineer']);
+});
+
+test('the Recipes of a homebrew Field open with the Feature they need', () => {
+  const recipes = (...features) => { const sheet = brewer({ classes: [{ name: 'Researcher', choice: 'Jailbreaker Research Field' }], features }); return homebrew.grantedFeatures.filter(item => item.className === 'Researcher' && item.category === 'Recipe' && sheet.owns(item.id)).map(item => item.name); };
+  assert.deepEqual(recipes('researcher-jailbreaker'), ['Basic Cases']);
+  assert.deepEqual(recipes('researcher-jailbreaker', 'researcher-case-specialist'), ['Basic Cases', 'Trick Cases']);
+  const added = homebrew.grantedFeatures.filter(item => item.source === 'homebrew' && item.classId === 'researcher');
+  assert.equal(added.length, 12);
+  for (const { id, category } of added) {
+    assert.equal(category, 'Recipe', id);
+    assert.ok(homebrew.features.some(item => homebrew.relations.grants[item.id]?.some(link => link.feature === id && link.ifQualified)), `${id} is opened by a Feature`);
+    for (const { item, cost } of homebrew.relations.crafts[id]) assert.ok(cost === undefined || !(find('items', item).cost <= cost), `${item} costs less to make than to buy`);
+  }
+});
+
+test('the items that a homebrew Field makes exist, and say when their rules are missing', () => {
+  const added = homebrew.items.filter(item => item.source === 'homebrew'), named = added.filter(item => item.placeholder);
+  assert.deepEqual([...new Set(named.map(item => item.section))].sort(), ['augmentations', 'equipment', 'pokebots']);
+  assert.deepEqual(added.filter(item => item.section === 'poke-ball-cases' && !item.effect), []);
+  const crafted = new Set(Object.values(homebrew.relations.crafts).flat().map(link => link.item));
+  for (const { id } of added) assert.ok(crafted.has(id), id);
+});
+
+test('the Features that the homebrew replaces in Researcher leave no link behind', () => {
+  for (const id of ['researcher-instant-analysis', 'researcher-live-and-learn', 'researcher-medical-techniques', 'researcher-genetic-memory']) {
+    assert.ok(find('features', id, published) && !find('features', id), id);
+    assert.ok(!JSON.stringify(homebrew.relations).includes(id), id);
+  }
+});
+
+test('Witch Hunter gives Psionic Sight and Mindlock, instead of Mental Resistance', () => {
+  const sheet = features => brewer({ classes: [{ name: 'Researcher', choice: 'Occultism Research Field' }], features });
+  const hunter = sheet(['researcher-witch-hunter']);
+  assert.ok(hunter.owns('psionic-sight'));
+  assert.deepEqual([...hunter.trainerSpecialCapabilities().keys()].map(capability => capability.id), ['mindlock']);
+  assert.ok(![...hunter.pickSources()].some(({ pick }) => pick.id === 'psionic-sight'));
+  assert.deepEqual([...sheet(['researcher-psionic-analysis']).trainerAbilities().keys()].map(ability => ability.name), ['Forewarn']);
+});
+
+test('Travel Archive gives Keen Eye without a choice', () => {
+  const archive = { featureId: 'travel-archive-chronicler', grantedBy: 'chronicler-chronicler', pick: 'archive' }, abilities = sheet => [...sheet.trainerAbilities().keys()].map(ability => ability.name);
+  assert.deepEqual(abilities(brewer({ classes: ['Chronicler'], features: [archive] })), ['Keen Eye']);
+  assert.deepEqual(abilities(brewer({ classes: ['Chronicler'], features: [{ ...archive, choice: 'Perception' }] })), ['Keen Eye'], 'a choice made under other rules has no effect');
+});
+
+test('Design Time needs two Fashionista Skills at Master, and gives Designer', () => {
+  const fashionista = rank => brewer({ classes: [{ name: 'Fashionista', choice: 'Charm', choice2: 'Guile' }], skills: { Charm: 'Master', Guile: rank }, features: ['dashing-makeover-fashionista', 'style-is-eternal-fashionista', 'accessorize-fashionista'] });
+  assert.equal(fashionista('Master').check('design-time-fashionista').ok, true);
+  assert.equal(fashionista('Expert').check('design-time-fashionista').ok, false);
+  assert.deepEqual(homebrew.relations.grants['design-time-fashionista'], [{ ability: 'designer' }]);
+});
+
+test('Natural Fighter links the two Moves it lists for each terrain', () => {
+  const printed = [...find('features', 'survivalist-natural-fighter').effect.matchAll(/^» \w+: (.+) or (.+)$/gm)].flatMap(([, first, second]) => [first, second]);
+  assert.equal(printed.length, 18);
+  assert.deepEqual(homebrew.relations.grants['survivalist-natural-fighter'].map(link => find('moves', link.move).name).sort(), printed.sort());
 });
