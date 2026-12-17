@@ -1,0 +1,303 @@
+# Game of Throhs Classes that the homebrew changes.
+
+classFeatures:
+  - class: earth-shaker
+    after: earth-shaker-earth-mother-s-blessing
+    id: earth-shaker-wall-of-earth
+    name: Wall of Earth
+    tags: [+Defense]
+    activation: X AP – Special
+    effect: You create up to 4 meters of wall within 8 Meters. All 4 meters must be adjacent with at least one other space of the wall. You may have up to 8 Meters of wall active at any time. You may use this Feature on your own turn as a Standard Action for no AP cost, or, once per Scene, you may activate this Feature as a Standard Action Interrupt for 2 AP. You may only use this Feature in areas with sufficient sources of soil or mud nearby.
+    prerequisites: Earth Shaker
+    relations:
+      requires:
+        - feature: earth-shaker-earth-shaker
+
+  - class: rune-master
+    id: rune-master-unlocked-potential
+    name: Unlocked Potential
+    tags: [+Attack or Special Attack]
+    activation: Scene x2 – Swift Action
+    trigger: You or your Pokémon use Hidden Power
+    effect: For this use, Hidden Power gains a bonus to damage equal to your Occult Education Rank, and its Range (including any Area of Effect Ranges) is increased by +1. If you used it as a 1 Target 6m Move, it becomes a Ranged Blast 2. If this Feature is used in combination with Ley Lines, the range is not increased, but all Legal Targets are Vulnerable against the attack and for one Full Round afterward if the attack hits. Unlocked Potential may be used only once per target per Scene.
+    prerequisites: Words of Power, Expert Occult Education
+    relations:
+      requires:
+        - feature: rune-master-words-of-power
+        - {skill: Occult Education, rank: Expert}
+
+  - class: rune-master
+    id: rune-master-ley-lines
+    name: Ley Lines
+    tags: []
+    activation: Scene x2 – Standard Action
+    trigger: 2 or more squares that contain Glyphs within X meters of you
+    effect: Create a closed polygon by drawing straight lines connecting yourself and the targeted squares, then use the Move Hidden Power. For this use, Hidden Power gains the Friendly Keyword, and affects all Legal Targets within the area of the created polygon. X is equal to your Occult Education Rank doubled.
+    prerequisites: 4 Rune Master Features including Glyph, Master Occult Education
+    relations:
+      requires:
+        - {classFeatures: rune-master, count: 4}
+        - feature: rune-master-glyph
+        - {skill: Occult Education, rank: Master}
+
+changes:
+  - type: feature
+    id: apparition-too-spooky
+    set:
+      choice:
+        label: Ability
+        of: ability
+        plural: Abilities
+        options:
+          - name: Pressure
+          - name: Omen
+          - name: Frighten
+      effect: Choose Pressure, Omen, or Frighten. You gain the chosen Ability.
+
+  - type: feature
+    id: apparition-silent-assassin
+    set:
+      effect: |-
+        While this Feature is Bound, your Struggle Attacks and Weapon Attacks Flinch targets on 18+, and may deal Ghost-Type Damage if you wish.
+        Bonus: You gain the Dead Silent Capability, and a bonus to Stealth checks equal to half your Intimidate or Occult Education Rank.
+    grants:
+      remove:
+        - capability: dead-silent
+      add:
+        - capability: dead-silent
+
+  - type: class
+    id: arcanist
+    set:
+      prerequisites: Adept Occult Education
+    requires:
+      - {skill: Occult Education, rank: Adept}
+
+  - type: feature
+    id: arcanist-arcanist
+    set:
+      effect: |-
+        You create a Soul Bond with the target Weapon. You may make a Soul Bond with only one weapon at a time. If you create a new Soul Bond, previously Soul Bound weapons lose the Bond. Soul Bound Weapons gain the following benefits:
+        • Increase the Effect Range of Struggle Attacks and Arcane Weapon Moves made with your Soul Bonded Weapon by +1 for each Occult Education Rank you have above Novice, up to a maximum of +3 at Master Rank. Additionally, you gain a bonus to Damage with these Moves equal to half your Occult Education Rank.
+        • As a Shift Action, you may beckon your Soul Bonded Weapon to your hands if it is within 10 meters. If it is being held by someone else who does not want to let go of the weapon, make an Occult vs Athletics Opposed Check. If you win, they their lose grip on your Weapon and it flies to your hand as normal.
+
+  - type: feature
+    id: arcanist-soul-investment
+    set:
+      effect: Choose one Adept and one Master Arcane Weapon Move. Your Soul Bonded Weapon adds those Moves to your Move List as long as this Feature is Bound. You may only Bind one instance of this Feature at a time, and you may not have multiple instances of the same Move in your Move List.
+
+  - type: class
+    id: earth-shaker
+    set:
+      choice:
+        label: Move
+        of: move
+        count: 2
+        options:
+          - name: Bulldoze
+          - name: Mud Shot
+          - name: Mud-Slap
+          - name: Sand Attack
+
+  - type: feature
+    id: earth-shaker-earth-shaker
+    set:
+      effect: Choose two of Bulldoze, Mud Shot, Mud-Slap, or Sand-Attack. You learn the chosen Moves.
+
+  - type: feature
+    id: earth-shaker-earthen-bond
+    set:
+      effect: You gain the Tremorsense and Groundshaper Capabilities, and you gain Naturewalk for Cave, Mountain and Desert.
+    grants:
+      add:
+        - capability: groundshaper
+
+  - type: feature
+    id: earth-shaker-earth-mother-s-blessing
+    set:
+      choice:
+        label: Ability
+        of: ability
+        plural: Abilities
+        options:
+          - name: Mud Dweller
+          - name: Arena Trap
+          - name: Lightning Rod
+      effect: Each Rank, choose Mud Dweller, Arena Trap, or Lightning Rod. You gain the chosen Ability.
+
+  - type: feature
+    id: earth-shaker-ground-out
+    set:
+      choice:
+        label: Move
+        of: move
+        count: 2
+        options:
+          - name: Drill Run
+          - name: Spikes
+          - name: Magnitude
+          - name: Mud Bomb
+      effect: Choose two of Drill Run, Spikes, Magnitude, or Mud Bomb. You learn the chosen Moves.
+
+  - type: feature
+    id: earth-shaker-earthshifter
+    set:
+      activation: Scene x2 – Swift Action
+      effect: You initiate a Trip Maneuver against all targets of the Move. The Maneuver automatically hits, and you may use your Focus or Intuition for the opposed check.
+
+  - type: feature
+    id: earth-shaker-tectonic-shift
+    set:
+      choice:
+        label: Move
+        of: move
+        count: 2
+        options:
+          - name: Earthquake
+          - name: Shore Up
+          - name: Earth Power
+          - name: Sand Tomb
+      effect: Pick two of Earthquake, Shore Up, Earth Power, or Sand Tomb. You learn the chosen Moves.
+
+  - type: feature
+    id: marksman-double-shot
+    set:
+      effect: You may make two Struggle Attacks, each targeting the same foe. If the first attack gains the benefit of Aiming Down the Sights or Clear Shot, the second attack also gains the same benefits for free.
+
+  - type: feature
+    id: marksman-crippling-shot
+    set:
+      activation: 2 AP – Standard Action
+      effect: Make a Ranged Weapon Attack with a Damage Base of 8 or lower. If you hit, the target is Slowed for 1 Full Round, loses 1 Speed Combat Stage, and you initiate a Trip Maneuver against the target. You must still hit with the Trip Maneuver, and you may use your Perception Skill to resolve the Opposed Check if you wish.
+
+  - type: class
+    id: rune-master
+    set:
+      prerequisites: Basic Runes
+    requires:
+      - edge: basic-runes
+    grants:
+      add:
+        - move: hidden-power
+      remove:
+        - capability: gather-unown
+        - capability: letter-press
+
+  - type: feature
+    id: rune-master-rune-master
+    set:
+      effect: You learn the Move Hidden Power. You gain an additional instance of Hidden Power when you have 3 Rune Master Features, and another when you have 5, to a total of 3 instances. Whenever you use Hidden Power, it may be either Physical or Special, adding the appropriate Attack Stat.
+
+  - type: feature
+    id: rune-master-hidden-power
+    remove: true
+
+  - type: feature
+    id: rune-master-words-of-power
+    set:
+      activation: At-Will – Free Action
+      effect: |-
+        Instead of a Burst, you may choose to have Hidden Power be a 1 Target Melee, 1 Target 6m, Line 3, or Cone 2.
+        Bonus: You and your Prime Unown always have STAB on Hidden Power as if you were of the same Type.
+      prerequisites: Rune Master, Adept Occult Education
+    requires:
+      - feature: rune-master-rune-master
+      - {skill: Occult Education, rank: Adept}
+
+  - type: feature
+    id: rune-master-rewrite
+    set:
+      activation: Daily – Extended Action
+      effect: Reroll the Type for an instance of Hidden Power that the target knows. If you target an Unown, you may transform it into a different letter.
+      prerequisites: Rune Master
+    requires:
+      - feature: rune-master-rune-master
+
+  - type: feature
+    id: rune-master-glyph
+    set:
+      activation: At-Will – Special
+      effect: |-
+        As an Extended Action, you may set a Cleanse Tag against any flat surface, turning it into a Glyph. Glyphs have HP equal to your Level, and no other stats. Glyphs last until they are destroyed or intentionally deactivated. You may have a number of active Glyphs equal to your Occult Education Rank. When setting a Glyph, you may have the Glyphs be either visible or invisible, as you prefer. At any time, as a Standard Action, you may Channel any Glyph you have set down. This causes the Glyph to become visible if it was not. While you are channeling a Glyph, you are able to see through the Glyph, listen through it, and project your voice through it. Alternatively, you may pay 1 AP to set a Glyph as a Swift Action.
+        Bonus: Your Unown gain the Letter Press Capability.
+      prerequisites: Rune Master, Tag Scribe
+    unset: [target]
+    requires:
+      - feature: rune-master-rune-master
+      - edge: tag-scribe
+    grants:
+      add:
+        - {capability: letter-press, pokemon: true}
+
+  - type: feature
+    id: rune-master-alarm-runes
+    set:
+      effect: You give the Glyph a Trigger, which may be as vague or as precise as you like. If the trigger is met within 30 meters of the Rune, the Rune will become visible and begin screeching loudly, alerting anyone nearby. You are capable of hearing this screeching noise in your head, regardless of your current distance, and you may deactivate it as a Free Action. Glyphs will remember their Triggers as long as the AP spent on the Feature is Bound. If you have the Explosive Runes Feature, you may instruct this Glyph to automatically use Hidden Power as a Free Action when it is triggered for 1 AP. You may have only one Glyph use Explosive Runes per round, even if multiple Runes are triggered at the same time. Each Alarm Rune may only be triggered once per Scene.
+
+  - type: feature
+    id: rune-master-explosive-runes
+    set:
+      activation: 2 AP – Shift Action
+      effect: You may use Hidden Power, originating from the location of the targeted Glyph. Use your own Stats and Hidden Power values to calculate damage. Using this Feature causes the Glyph to become visible and glow for a minute afterwards. Additionally, whenever you use Hidden Power, you may have it originate from any Glyph within X meters of you. X is your Occult Education Rank.
+      prerequisites: Glyph, Adept Occult Education
+    requires:
+      - feature: rune-master-glyph
+      - {skill: Occult Education, rank: Adept}
+
+  - type: feature
+    id: rune-master-sentry-runes
+    remove: true
+
+  - type: feature
+    id: shade-caller-twisted-soul
+    set:
+      effect: You gain the Conqueror Ability.
+    grants:
+      add:
+        - ability: conqueror
+      remove:
+        - ability: twisted-power
+
+  - type: class
+    id: stone-warrior
+    set:
+      choice:
+        label: Move
+        of: move
+        count: 2
+        options:
+          - name: Accelerock
+          - name: Rock Tomb
+          - name: Wide Guard
+    grants:
+      remove:
+        - move: rock-tomb
+        - move: wide-guard
+
+  - type: feature
+    id: stone-warrior-stone-warrior
+    set:
+      effect: Choose two of Accelerock, Rock Tomb, and Wide Guard. You gain the chosen Moves.
+
+  - type: feature
+    id: stone-warrior-stone-stance
+    set:
+      effect: |-
+        You adopt one of the stances below, gaining the effects of the stance while this Feature remains bound. You may switch your active Stance as a Standard Action without rebinding your AP. The benefits from this Feature do not apply if you are not standing on a solid surface, such as deep mud or snow, or if you are outright swimming or even flying.
+        • Falling Boulder Stance: You gain a +1 bonus to Accuracy with Rock-type attacks and a +5 bonus to all Damage Rolls, but lose 5 HP from Recoil whenever you hit with an attack.
+        • Moon Mountain Stance: Your initiative is lowered by -5, but you gain 5 Damage Reduction and are immune to Push or Pull effects.
+        • Roiling Earth Stance: After a successful Intercept action, you may make a Struggle Attack or use Accelerock against a foe within range as a Free Action. You must know Accelerock in order to use it.
+
+  - type: feature
+    id: stone-warrior-rock-power
+    set:
+      choice:
+        label: Ability
+        of: ability
+        plural: Abilities
+        options:
+          - name: Cave Crasher
+          - name: Sturdy
+          - name: Rock Head
+          - name: Sand Veil
+      effect: Each Rank, choose one of Cave Crasher, Sturdy, Rock Head, or Sand Veil. You gain the chosen Ability. If you choose Sand Veil, you may consider sand a “solid surface” for the purposes of Stone Stance.

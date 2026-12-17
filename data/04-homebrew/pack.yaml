@@ -4,3 +4,7 @@ id: homebrew
 name: Homebrew
 label: Homebrew
 scope: Community rules on top of the base version
+classes:
+  - backpacker
+  - medic
+  - glitch-bender

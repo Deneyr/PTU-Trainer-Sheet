@@ -167,7 +167,7 @@ function loadVersion(dataDir, count) {
       else if (!expected.includes(typeOf(value))) report(where, `"${field}" must be ${expected.join(' or ')}, found ${typeOf(value)}`);
     }
     for (const [field, type] of Object.entries(FIELDS[kind])) {
-      if (type.endsWith('!') && record[field] === undefined && !(field === 'sourcePage' && !hasPages) && !(record.placeholder && !PLACEHOLDER_FIELDS.includes(field))) report(where, `missing field "${field}"`);
+      if (type.endsWith('!') && record[field] === undefined && !(['sourcePage', 'classFeaturePage'].includes(field) && !hasPages) && !(record.placeholder && !PLACEHOLDER_FIELDS.includes(field))) report(where, `missing field "${field}"`);
     }
     if (record.rulesSource !== undefined && (record.rulesSource !== 'community' || record.placeholder)) report(where, '"rulesSource" is "community", or left out, and replaces "placeholder"');
     if (record.placeholder !== undefined && (record.placeholder !== true || Object.keys(record).some(field => !PLACEHOLDER_FIELDS.includes(field)))) report(where, 'a placeholder has no rules: remove "placeholder" when they are added');
@@ -692,8 +692,8 @@ function loadVersion(dataDir, count) {
     }
   }
   function checkPick(pick, where, branchRoot) {
-    const { id, label, count = 1, per, waive, fallback = false, skills = [], edges: edgeOptions, features: featureOptions, ...unknown } = pick || {};
-    if (!ID.test(id) || typeof label !== 'string' || !Number.isInteger(count) || count < 1 || typeof fallback !== 'boolean' || Object.keys(unknown).length
+    const { id, label, count = 1, per, waive, fallback = false, lasting = false, skills = [], edges: edgeOptions, features: featureOptions, ...unknown } = pick || {};
+    if (!ID.test(id) || typeof label !== 'string' || !Number.isInteger(count) || count < 1 || typeof fallback !== 'boolean' || typeof lasting !== 'boolean' || (lasting && !waive) || Object.keys(unknown).length
       || ![undefined, 'statMilestone'].includes(per) || ![undefined, 'all', 'skills'].includes(waive)) report(where, `invalid pick ${JSON.stringify(id)}`);
     for (const skill of skills) { const problem = VALUES.skill(skill); if (problem) report(where, problem); }
     const options = edgeOptions || featureOptions, type = edgeOptions ? 'edges' : 'features';

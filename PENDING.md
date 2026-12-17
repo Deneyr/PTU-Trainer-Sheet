@@ -15,11 +15,12 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 ## Once Trainers record their own Moves
 
 - **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count as Moves to review in `knownMoves`.
-- **Soul Investment** (GoT p. 54) adds one Novice and one Expert Arcane Weapon Move to the weapon while it is Bound.
+- **Soul Investment** (GoT p. 54) adds one Novice and one Expert Arcane Weapon Move to the weapon while it is Bound. One Adept and one Master in the homebrew.
+- **Rune Master** (homebrew): a second instance of Hidden Power with 3 Rune Master Features, and a third with 5.
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
 - **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
-- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45), but the homebrew Soul Investment calls them Adept and Master: to settle with the homebrew Features. Add the Move to those of the Trainer when they wield a Weapon of its type.
+- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45). The homebrew makes them Adept and Master (decided by the user): change their `weaponRank`, and `weaponRanks()` in `equipment-engine.js`, with the Arcane Weapons of the Items lot. Add the Move to those of the Trainer when they wield a Weapon of its type.
 - **Ninja’s Arsenal** (homebrew): the Trainer counts as knowing Smokescreen, Spikes and Toxic Spikes for Features and prerequisites, without learning them.
 - **Moves for a time**, marked `temporary` in `grants`: Seed Bag, for the day (Core p. 143), and Natural Fighter, by terrain (Core p. 149). They are only shown in the rules.
 
@@ -64,6 +65,8 @@ The reference names them, but gives no rules for them. Each is a placeholder in 
 
 - **Pokébots** and their Parts (Engineer Research Field), **Augmentations** (Upgrader Research Field), **Cap Cannon** and its ammunition (Capsule Science).
 - **Poké Ball Modifications** (Poké Ball Mods): not even their names.
+- **I Am Error** (Glitch Bender): its chart of Status Afflictions.
+- **First Aid Manual** and **Combat Medic’s Primer**, which Medic and Front Line Healer use: the core of the reference has them. Add them with the Books of the Items lot, then apply Medic.
 - **Study Points** (Bookworm, Researcher): 2, plus 1 for each other General Research Feature. They replace Action Points to study Books: add them with the Books of the Items lot.
 
 ## Equipped gear: what remains
@@ -77,6 +80,7 @@ Gear cards apply the permanent effects of their item (`equipped` in `data/`). Th
 - **Weapon of Choice** (Core p. 55): the weapon type is free text on the sheet: list the types instead.
 - **Smith** (GoT p. 47): its links list the example weapons of each quality. The Moves of another weapon are decided with the Game Master.
 - **Arcane Weapons** (GoT pp. 44–47): wielding one requires Arcane Training, which the sheet doesn't check. Soul Bond (Arcanist, GoT p. 54) isn't applied.
+- **Backpacker Talents** (homebrew): Hat Trick, Sole Power and Wear it Better need Head, Feet or Body Equipment worth at least $1000. Gear cards have no price.
 - **Accessorize** (Core p. 137): a second Accessory Slot Item, of another type.
 - **Hearty Meal** (Core p. 132): +2 maximum Action Points until the end of the next Extended Rest.
 - **Crafting costs**: the cost is shown, but crafting doesn't change the cash or the inventory. Scrap pays for one category of items (Core p. 285).
@@ -97,7 +101,7 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 
 - **Homebrew Abilities** that change Stats or Evasion all the time, such as Abominable (+5 Base HP): only `evasionBonus` is applied.
 - **Homebrew Edges** that depend on the situation: Arcane Weapon Focus, Basic Runes, Fast Hands, Hawkeye, Opportunist, Saw That Coming, Shock Resistance, Through The Pain, You Can Do Better, and the bonus of Grace.
-- **Homebrew Features** that depend on the situation: Combat Medic, Speed Demon (Speed Tokens), Strike There!, and the conditions Cheered and Excited, which change (Cheers, Bring it On!), Crystal Resonance (a Shard held in hand), Profile Archive and the Basic Fashion Items. Sage costs 0 to 2 AP depending on how it is used. Natural Selection uses the Damage Class chosen. Enduring Soul gives Temporary Hit Points at the start of each Scene. The cost of Coordinator goes up by 1 AP at each use of the day.
+- **Homebrew Features** that depend on the situation: Combat Medic, Speed Demon (Speed Tokens), Strike There!, and the conditions Cheered and Excited, which change (Cheers, Bring it On!), Crystal Resonance (a Shard held in hand), Profile Archive and the Basic Fashion Items. Sage costs 0 to 2 AP depending on how it is used. Natural Selection uses the Damage Class chosen. Enduring Soul gives Temporary Hit Points at the start of each Scene. The cost of Coordinator goes up by 1 AP at each use of the day. Silent Assassin adds half the Intimidate or Occult Education Rank to Stealth Checks. Call to Adventure (+1d6 for AP spent on a Skill Check) and Handyman (Survival for items) depend on the roll.
 - **Homebrew Status Afflictions**: Confusion and Suppressed change. Add both changes to the patch when the Afflictions of the base are transcribed.
 
 - **Evasion from Moves and effects** (Core p. 234): it goes from -6 to +6, applies to every type of Evasion and is cleared with Combat Stages. Add it in `trainerEvasion()`, which already applies the +9 limit on all sources together.
@@ -110,7 +114,7 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 - **Hardened** (Taskmaster, Core p. 105): bonuses by number of Injuries. Press On! changes when the Pokémon faints and can double them.
 - **Channeled Pokémon** (Channeler, Core p. 179): up to the Intuition Rank, with those Imprinted or under Spirit Boost. Also the Marks of Vision, up to half the Perception Rank (Oracle, Core p. 186).
 - **Injuries of a Berserker** (GoT p. 49): with Lessons In Rage & Pain, those beyond the 5th don't lower maximum Hit Points, and each one adds to Damage.
-- **Skills used instead of Combat** with Melee Weapons: Herald of Pride (Command or Intimidate, GoT p. 67), Apparition (Occult Education or Intimidate, GoT p. 77), Steelheart (Athletics or Focus, metal weapons only, GoT p. 91). Weapons must be modelled.
+- **Skills used instead of Combat** with Melee Weapons: Herald of Pride (Command or Intimidate, GoT p. 67), Apparition (Occult Education or Intimidate, GoT p. 77), Steelheart (Athletics or Focus, metal weapons only, GoT p. 91), and Wayfarer (Survival, any Weapon, homebrew Backpacker Talent). Weapons must be modelled.
 - **Glyphs** (Rune Master, GoT p. 51): up to the Occult Education Rank, with Hit Points equal to the Level.
 - **Cheered, Excited, Motivated** (Cheerleader, Core p. 93).
 - **Type-Linked Skill Rank** (Type Ace, Core pp. 120–128): many Features scale with it. Unless stated otherwise, use the higher of the two Skills linked to the Type (confirmed by the user), from `effectRanks()`.

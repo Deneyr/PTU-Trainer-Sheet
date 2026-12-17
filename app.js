@@ -327,11 +327,17 @@ function freeTrainingEntry(){
  return taken.find(entry=>!prereqStatus(featureOf(entry),{waive:undefined}).ok)||taken[0];
 }
 // How the prerequisites of an acquisition are judged: the free Training Feature ignores them, a pick may waive or replace them.
-function acquisitionContext(entry){
+// item: what is judged, when it has no entry yet or is an Edge.
+function acquisitionContext(entry,item){
  if(featureOf(entry)?.category==='Training'&&entry===freeTrainingEntry())return {waive:'all'};
- const pick=entry?.grantedBy?pickById(entry.grantedBy,entry.pick):null;if(!pick)return {};
+ const pick=entry?.grantedBy?pickById(entry.grantedBy,entry.pick):null;if(!pick)return lastingWaiver(item||featureOf(entry));
  const id=pickedItem(window.PTUFeatureEngine.pickType(pick),entry)?.id,option=pickOptions(pick).find(item=>item.id===id);
  return option?{waive:pick.waive,requires:option.requires}:{};
+}
+// A lasting pick also waives the prerequisites of its options when the Trainer takes one later in the usual way (Movement Mastery).
+function lastingWaiver(item){
+ const pick=item&&[...acquiredFeatureIds()].flatMap(id=>listFeature(id)?.picks||[]).find(pick=>pick.lasting&&pickOptions(pick).some(option=>option.id===item.id));
+ return pick?{waive:pick.waive}:{};
 }
 // Every pick open to the Trainer: [{feature, pick, allowed, entries: [{entry, index}], scope}].
 // scope: the Class entry, for a pick made in each specialization of a [Branch] Class.
@@ -485,7 +491,7 @@ function prerequisiteConditions(item,targetRank=1){
 function prereqStatus(item,context={}){
  const {evaluate,RANKS:ranks}=window.PTUPrerequisiteEngine,entry=state.features.find(x=>x.featureId&&x.featureId===item?.id&&inScope(item,x,context.scope));
  const cls=catalogFor('classes').find(x=>x.id===(item?.classId||item?.id)),scope=context.scope||(item?.classId?classEntryOf(item,entry):undefined);
- const {waive,requires}='waive' in context?context:acquisitionContext(entry);
+ const {waive,requires}='waive' in context?context:acquisitionContext(entry,item);
  const conditions=waive==='all'?[]:requires||prerequisiteConditions(item,Math.max(1,Number(context.rank||entry?.rank)||1));
  const evaluation=prerequisiteContext(cls,scope,context.ownedIds);
  evaluation.ownChoices=item?.choice&&entry?classChoiceOptions(item,entry).map(option=>option.name):[];

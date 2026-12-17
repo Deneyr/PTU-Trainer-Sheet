@@ -303,3 +303,56 @@ test('Mountain of Faith replaces Lay on Hands, and its Ability teaches its Conne
   assert.deepEqual([...sheet.trainerAbilities().keys()].map(ability => ability.name), ['Wishmaster']);
   assert.ok([...sheet.trainerMoves().keys()].some(move => move.name === 'Wish'));
 });
+
+test('Rune Master opens with Basic Runes and teaches Hidden Power itself; its removed Features leave no links', () => {
+  assert.equal(brewer({ edges: ['Basic Runes'] }).check('rune-master').ok, true);
+  const sheet = brewer({ classes: ['Rune Master'] });
+  assert.deepEqual([...sheet.trainerMoves().keys()].map(move => move.name), ['Hidden Power']);
+  assert.deepEqual([...sheet.trainerSpecialCapabilities().keys()], [], 'no more Gather Unown');
+  for (const id of ['rune-master-hidden-power', 'rune-master-sentry-runes']) {
+    assert.ok(find('features', id, published) && !find('features', id));
+    assert.ok(!JSON.stringify(homebrew.relations).includes(id));
+  }
+  const glyph = { classes: ['Rune Master'], skills: { 'Occult Education': 'Master' }, edges: ['Tag Scribe'] };
+  assert.equal(brewer({ ...glyph, features: ['rune-master-glyph', 'rune-master-rewrite', 'rune-master-words-of-power'] }).check('rune-master-ley-lines').ok, true);
+  assert.equal(brewer({ ...glyph, features: ['rune-master-rewrite', 'rune-master-words-of-power', 'rune-master-alarm-runes'] }).check('rune-master-ley-lines').ok, false, 'Glyph is required');
+});
+
+test('the homebrew changes the Moves and Abilities that GoT Classes give', () => {
+  const sheet = brewer({ classes: [{ name: 'Stone Warrior', choice: 'Accelerock', choice2: 'Wide Guard' }, { name: 'Earth Shaker', choice: 'Mud-Slap', choice2: 'Bulldoze' }],
+    features: ['shade-caller-twisted-soul', 'apparition-silent-assassin', { featureId: 'stone-warrior-rock-power', choice: 'Cave Crasher' }] });
+  assert.deepEqual([...sheet.trainerMoves().keys()].map(move => move.name).sort(), ['Accelerock', 'Bulldoze', 'Mud-Slap', 'Wide Guard']);
+  assert.deepEqual([...sheet.trainerAbilities().keys()].map(ability => ability.name).sort(), ['Cave Crasher', 'Conqueror']);
+  assert.deepEqual([...sheet.trainerSpecialCapabilities().keys()].map(capability => capability.id), ['dead-silent'], 'the Bonus of Silent Assassin lasts');
+  assert.equal(brewer({ skills: { 'Occult Education': 'Adept' } }).check('arcanist').ok, true, 'Arcanist no longer needs Arcane Training');
+});
+
+test('Backpacker gives its Edges, and Hero’s Journey two Talents at each of its four Ranks', () => {
+  assert.equal(brewer({ edges: ['Traveler'] }).check('backpacker').ok, true);
+  const sheet = brewer({ classes: ['Backpacker'], features: [{ featureId: 'backpacker-hero-s-journey', rank: 4 }] });
+  const allowed = Object.fromEntries([...sheet.pickSources()].map(({ pick, allowed }) => [pick.id, allowed]));
+  assert.deepEqual(allowed, { enhancement: 1, stunt: 2, talent: 8 });
+  const talents = [...sheet.pickChoices([...sheet.pickSources()].find(({ pick }) => pick.id === 'talent'))];
+  assert.deepEqual(talents.filter(({ blocked }) => blocked).map(({ item }) => item.name), ['Wear it Better'], 'it needs Expert Survival');
+});
+
+test('Movement Mastery also waives the prerequisites of its Edges when they are taken later', () => {
+  const talent = { featureId: 'movement-mastery-backpacker', grantedBy: 'backpacker-hero-s-journey', pick: 'talent' };
+  const without = brewer({ classes: ['Backpacker'], features: ['backpacker-hero-s-journey'] });
+  const sheet = brewer({ classes: ['Backpacker'], features: ['backpacker-hero-s-journey', talent] });
+  assert.equal(without.check('wallrunner').ok, false);
+  assert.equal(sheet.check('wallrunner').ok, true);
+  assert.equal(sheet.check('virtuoso').ok, false, 'only its own Edges');
+});
+
+test('Medic and Glitch Bender give what their Features name', () => {
+  assert.equal(brewer({ edges: ['Medic Training'] }).check('medic').ok, true);
+  const medic = brewer({ classes: ['Medic'], features: [{ featureId: 'medic-i-m-a-doctor', rank: 2 }] });
+  assert.deepEqual(Object.fromEntries([...medic.pickSources()].map(({ pick, allowed }) => [pick.id, allowed])), { clinic: 2, care: 2 });
+  const doctor = { classes: ['Medic'], skills: { 'Medicine Education': 'Expert' }, features: ['medic-i-m-a-doctor'] };
+  assert.equal(brewer(doctor).check('medic-proper-care').ok, false);
+  assert.equal(brewer({ ...doctor, edges: ['Field Clinic'] }).check('medic-proper-care').ok, true);
+  const glitch = brewer({ classes: ['Glitch Bender'], features: ['glitch-bender-null-error'] });
+  assert.deepEqual([...glitch.trainerAbilities().keys()].map(ability => ability.name), ['Synchronize']);
+  assert.deepEqual([...glitch.trainerMoves().keys()].map(move => move.name).sort(), ['Disable', 'Snatch']);
+});

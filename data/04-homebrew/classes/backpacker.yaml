@@ -1,0 +1,166 @@
+# Backpacker, from the erratum of May 2015 as the reference gives it.
+
+id: backpacker
+name: Backpacker
+group: Errata
+tags: [Class, +Speed]
+roles: {Travel and Investigation: 3, Trainer Combat: 2}
+skills: [Survival]
+skillsLabel: Survival
+featureTreeStatus: transcribed
+prerequisites: Traveler
+relations:
+  requires:
+    - edge: traveler
+features:
+  - id: backpacker-backpacker
+    name: Backpacker
+    tags: [Class, +Speed]
+    activation: Static
+    effect: You gain the Skill Enhancement Edge. You then gain an instance of the Skill Stunt Edge for each of the two Skills you chose with Skill Enhancement.
+    picks:
+      - id: enhancement
+        label: Edge
+        waive: all
+        edges:
+          - skill-enhancement
+      - id: stunt
+        label: Skill Stunt
+        count: 2
+        waive: all
+        edges:
+          - skill-stunt
+
+  - id: backpacker-item-mastery
+    name: Item Mastery
+    tags: [+Speed]
+    activation: Static
+    effect: You learn the Moves Fling and Recycle.
+    prerequisites: Backpacker
+    relations:
+      requires:
+        - feature: backpacker-backpacker
+      grants:
+        - move: fling
+        - move: recycle
+
+  - id: backpacker-equipment-savant
+    name: Equipment Savant
+    tags: [+Speed]
+    activation: 2 AP – Swift Action
+    effect: Use or Equip an Item or piece of Equipment which would normally require a Standard Action to use or equip. You may not make an Attack with a Weapon this way – using other Items or Equipment that requires “Attacks” (such as Cap Cannons or Poké Balls) is acceptable.
+    prerequisites: Backpacker, Expert Survival
+    relations:
+      requires:
+        - feature: backpacker-backpacker
+        - {skill: Survival, rank: Expert}
+
+  - id: backpacker-hero-s-journey
+    name: Hero’s Journey
+    tags: [Ranked 4, +Speed]
+    activation: Static
+    effect: Each Rank, you may gain two Backpacker Talents for which you qualify.
+    picks:
+      - id: talent
+        label: Backpacker Talent
+        count: 2
+        features:
+          - call-to-adventure-backpacker
+          - frisk-backpacker
+          - handyman-backpacker
+          - hat-trick-backpacker
+          - movement-mastery-backpacker
+          - sole-power-backpacker
+          - wayfarer-backpacker
+          - wear-it-better-backpacker
+    dataNote: The reference tags it Ranked 3, but gives prerequisites for a Rank 4, and eight Talents for two at each Rank.
+    prerequisites: "Rank 1: Backpacker; Rank 2: Backpacker, Adept Survival; Rank 3: Backpacker, Expert Survival; Rank 4: Backpacker, Expert Survival"
+    relations:
+      requiresByRank:
+        "1":
+          - feature: backpacker-backpacker
+        "2":
+          - feature: backpacker-backpacker
+          - {skill: Survival, rank: Adept}
+        "3":
+          - feature: backpacker-backpacker
+          - {skill: Survival, rank: Expert}
+        "4":
+          - feature: backpacker-backpacker
+          - {skill: Survival, rank: Expert}
+grantedFeatures:
+  - id: call-to-adventure-backpacker
+    name: Call to Adventure
+    tags: []
+    activation: Static
+    effect: You gain the Instinctive Aptitude Edge, even if you do not meet its prerequisites. If you already have this Edge, gain another Edge for which you qualify. During Combat or tense situations (never Extended Actions), if you spend AP to add a bonus to a Skill Check, you may add +1d6 instead of +2.
+    picks:
+      - id: aptitude
+        label: Edge
+        waive: all
+        fallback: true
+        edges:
+          - instinctive-aptitude
+
+  - id: frisk-backpacker
+    name: Frisk
+    tags: []
+    activation: Static
+    effect: You gain the Frisk Ability.
+    relations:
+      grants:
+        - ability: frisk
+
+  - id: handyman-backpacker
+    name: Handyman
+    tags: []
+    activation: Static
+    effect: Whenever you use an item or a non-Weapon piece of equipment which calls for a Skill Check or has an effect or prerequisite based on a Skill Rank, you may substitute Survival for the used Skill. This does not affect prerequisites for Books.
+
+  - id: hat-trick-backpacker
+    name: Hat Trick
+    tags: []
+    activation: Static
+    effect: While wearing Head Equipment worth at least $1000, you gain 15 Damage Reduction against Critical Hits. This does not stack with any Damage Reduction granted by any Head Equipment.
+
+  - id: movement-mastery-backpacker
+    name: Movement Mastery
+    tags: []
+    activation: Static
+    effect: Choose one of Art of Stealth, Athletic Initiative, Mounted Prowess, Nimble Movement, Slippery, Stamina, Swimmer, or Wallrunner. You gain the chosen Edge, even if you do not meet the prerequisites. Additionally, you may take any of these Edges in the future as if you did meet the prerequisites.
+    picks:
+      - id: movement
+        label: Edge
+        waive: all
+        lasting: true
+        edges:
+          - art-of-stealth
+          - athletic-initiative
+          - mounted-prowess
+          - nimble-movement
+          - slippery
+          - stamina
+          - swimmer
+          - wallrunner
+
+  - id: sole-power-backpacker
+    name: Sole Power
+    tags: []
+    activation: Static
+    effect: While wearing Feet Equipment worth at least $1000, you do not trigger Hazards while Shifting. However, you still trigger any Hazards that you are standing on at the start or end of your turn. Reactive Hazards such as Stealth Rock cannot be triggered against you.
+
+  - id: wayfarer-backpacker
+    name: Wayfarer
+    tags: []
+    activation: Static
+    effect: You may use your Survival Skill when making Opposed Rolls when defending against Disarm, Grapple, Push, and Trip Maneuvers. When wielding a Weapon, you may use Survival instead of Combat to determine the Damage Base of your Struggle Attacks and to qualify for a Weapon’s Moves.
+
+  - id: wear-it-better-backpacker
+    name: Wear it Better
+    tags: []
+    activation: Static
+    effect: While wearing Body Equipment worth at least $1000, you gain +5 Damage Reduction. This does not stack with any Damage Reduction granted by any Body Equipment.
+    prerequisites: Expert Survival
+    relations:
+      requires:
+        - {skill: Survival, rank: Expert}

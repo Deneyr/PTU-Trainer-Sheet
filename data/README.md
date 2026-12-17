@@ -155,6 +155,7 @@ picks:
 - `skills` limits the Skills a picked Skill Edge can apply to.
 - `per: statMilestone` counts the Level milestones spent on Stat points (Dabbler).
 - `fallback: true` opens every Feature the Trainer qualifies for, once all the options are owned (Elite Trainer).
+- `lasting: true`, with `waive`, also waives the prerequisites of the options that the Trainer takes later in the usual way (Movement Mastery).
 - `{specialization: chosen}`, on the Class Feature of a `[Branch]` Class, opens the Features of the chosen specialization. The pick is made once per Class entry (Researcher).
 
 The accepted fields are listed in `FIELDS` in [`scripts/build-catalog.js`](../scripts/build-catalog.js).
@@ -175,7 +176,7 @@ Each version builds on every one above it. The order of the packs matters, and a
 
 A draft can only be followed by other drafts. `loadCatalog(undefined, { drafts: true })` reads them, and so does `npm run compare:reference -- --version=<id>`, which lists what still differs from the reference site.
 
-`sourcePage` is required, except when `pack.yaml` has no `pages`: its source has none. Correct the typing errors of a source, never its rules, and use `dataNote` when a correction is a choice.
+`sourcePage` and `classFeaturePage` are required, except when `pack.yaml` has no `pages`: its source has none. Correct the typing errors of a source, never its rules, and use `dataNote` when a correction is a choice.
 
 New elements go in the usual files. `changes.yaml` has the rest, in up to four lists:
 
