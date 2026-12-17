@@ -1,0 +1,260 @@
+# Edges that the base version doesn’t have.
+
+- id: arcane-weapon-focus
+  name: Arcane Weapon Focus
+  category: Combat
+  effect: Choose Mystic Senses, or an instance of Elemental Connection that you possess. Whenever you use an Arcane Weapon Move, you may choose to have it deal damage of that type instead of Normal. If you chose Elemental Connection (Normal) or Mystic Senses, your Arcane Weapon Moves gain a +1 bonus to Effect Range and Damage Base.
+  choice:
+    label: Source
+    options:
+      - name: Mystic Senses
+      - name: Normal
+      - name: Fire
+      - name: Water
+      - name: Electric
+      - name: Grass
+      - name: Ice
+      - name: Fighting
+      - name: Poison
+      - name: Ground
+      - name: Flying
+      - name: Psychic
+      - name: Bug
+      - name: Rock
+      - name: Ghost
+      - name: Dragon
+      - name: Dark
+      - name: Steel
+      - name: Fairy
+  prerequisites: Adept Occult Education, Elemental Connection or Mystic Senses
+  relations:
+    requires:
+      - {skill: Occult Education, rank: Adept}
+      - any:
+          - edge: elemental-connection
+          - edge: mystic-senses
+
+- id: bare-necessities
+  name: Bare Necessities
+  category: Crafting
+  effect: You may craft Tents, Fishing Lures, Flashlights, Water Filters, Sleeping Bags, Rope, and Lighters for half of their purchase price.
+  prerequisites: Novice Tech Education or Novice Survival
+  relations:
+    requires:
+      - {skill: [Technology Education, Survival], rank: Novice}
+    crafts:
+      - item: tent
+      - {item: fishing-lure, cost: 750}
+      - {item: flashlight, cost: 100}
+      - {item: water-filter, cost: 250}
+      - item: sleeping-bag
+      - {item: basic-rope, cost: 50}
+      - {item: utility-rope, cost: 100}
+      - {item: sturdy-rope, cost: 200}
+      - {item: lighter, cost: 75}
+
+- id: basic-runes
+  name: Basic Runes
+  category: Combat
+  effect: When you would take Massive or Super-Effective damage, you may destroy a Cleanse Tag in your possession to reduce that damage by 5, after Weakness and Resistance. This may prevent Massive Damage from occurring.
+  prerequisites: Novice Occult Education
+  relations:
+    requires:
+      - {skill: Occult Education, rank: Novice}
+
+- id: defensive-hacking
+  name: Defensive Hacking
+  category: Combat
+  effect: You may add your Focus Ranks as additional Damage Reduction while in digital battles. You may apply this Damage Reduction to Technology Education attacks.
+  prerequisites: Adept Technology Education, Novice Focus, Datajack Augmentation
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Adept}
+      - {skill: Focus, rank: Novice}
+      - manual: Datajack Augmentation
+
+- id: dream-architect
+  name: Dream Architect
+  category: Pokémon Training
+  effect: You know how to operate Dream Machines and can use them to study and influence a Pokémon’s dreams.
+  prerequisites: Adept Intuition, Pokémon Education, or Technology Education
+  relations:
+    requires:
+      - {skill: [Intuition, Pokémon Education, Technology Education], rank: Adept}
+
+- id: emergency-repairs
+  name: Emergency Repairs
+  category: Crafting
+  effect: You may repair vehicles as a standard action by making a Technology Education roll. You pay the amount of your roll and repair that much Hit Point damage to the vehicle. If the vehicle has any Breaches you may Patch one of them. Patched Breaches no longer count towards Breach Security but still count toward Breach Capacity.
+  prerequisites: Novice Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Novice}
+
+- id: expanded-repertoire
+  name: Expanded Repertoire
+  category: Combat
+  effect: Choose one Adept Weapon or Arcane Weapon Move of your choice. You may use this Move as a Weapon Move when wielding an appropriate Weapon. (Yes, you may choose an Arcane Weapon Move even if you qualified for the Edge with Combat, and vice-versa, but you must still have the right Weapon Type to use it.)
+  choice:
+    label: Weapon Move
+    text: true
+  prerequisites: Adept Combat or Occult Education
+  relations:
+    requires:
+      - {skill: [Combat, Occult Education], rank: Adept}
+
+- id: fast-hands
+  name: Fast Hands
+  category: Combat
+  effect: You may add half your Speed Evasion and half your number of positive Speed Combat Stages to all of your damage rolls (max 3 each).
+  prerequisites: Adept Acrobatics or Athletics; 12 Speed
+  relations:
+    requires:
+      - {skill: [Acrobatics, Athletics], rank: Adept}
+      - {stat: Speed, min: 12}
+
+- id: field-clinic
+  name: Field Clinic
+  category: Other
+  effect: |-
+    Whenever your party Sets Up Camp, you may spend $200 worth of Medical Scrap to set up a Field Clinic. While using the Field Clinic, all members gain the following benefits:
+    - You may spend $300 of Medical Scrap to create and apply a Bandage or use a First Aid Kit
+    - If you have the Nurse Feature, you may spend $300 to activate it without Draining AP.
+    - Potions, Super Potions, Hyper Potions, Full Restores, Revives, Energy Powders, and Energy Roots used in this area heal their target an additional 5 Hit Points.
+  prerequisites: Adept Medicine Education
+  relations:
+    requires:
+      - {skill: Medicine Education, rank: Adept}
+
+- id: glitched-existence
+  name: Glitched Existence
+  category: Other
+  effect: You gain +2 to all Skill rolls to deal with Glitch phenomena.
+  prerequisites: Exposure to Glitch Phenomena, GM Permission
+  relations:
+    requires:
+      - manual: Exposure to Glitch Phenomena
+      - manual: GM Permission
+
+- id: gravity-training
+  name: Gravity Training
+  category: Other
+  effect: You gain the Gravitic Tolerance capability at a value of 1-3 or 2-4.
+  prerequisites: Novice Athletics or Focus
+  relations:
+    requires:
+      - {skill: [Athletics, Focus], rank: Novice}
+    grants:
+      - capability: gravitic-tolerance
+
+- id: hawkeye
+  name: Hawkeye
+  category: Other
+  effect: You gain a +2 bonus on vision-based Perception checks, and you reduce the penalties to Accuracy Checks from being Blinded or Totally Blinded by 3.
+  prerequisites: Adept Perception
+  relations:
+    requires:
+      - {skill: Perception, rank: Adept}
+
+- id: i-can-use-this
+  name: I Can Use This
+  category: Crafting
+  effect: You may convert any Food, Medicine, Repellent, Poké Ball, or Fashion Item into Scrap of its category, even if you cannot Craft that item.
+  prerequisites: Expert Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Expert}
+
+- id: opportunist
+  name: Opportunist
+  category: Combat
+  effect: You gain a +2 bonus to Accuracy Checks when making Attacks of Opportunity.
+  prerequisites: Adept Perception or Stealth
+  relations:
+    requires:
+      - {skill: [Perception, Stealth], rank: Adept}
+
+- id: pokebot-training
+  name: Pokébot Training
+  category: Combat
+  effect: You may control a Pokébot with Complexity up to your Technology Rank by using a Pokémon turn.
+  prerequisites: Novice Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Novice}
+
+- id: psychic-navigator
+  name: Psychic Navigator
+  category: Other
+  effect: You gain the Psychic Navigator Capability.
+  prerequisites: Elemental Connection (Psychic), Adept Perception or Focus
+  relations:
+    requires:
+      - {edge: elemental-connection, choice: Psychic}
+      - {skill: [Perception, Focus], rank: Adept}
+    grants:
+      - capability: psychic-navigator-capability
+
+- id: quick-case
+  name: Quick Case
+  category: Combat
+  effect: You may remove a Case from a Poké Ball as a Swift Action. You may apply a Case to a Poké Ball as a Shift Action. (Normally these would be Shift and Standard Actions respectively)
+  prerequisites: Novice Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Novice}
+
+- id: saw-that-coming
+  name: Saw That Coming
+  category: Combat
+  effect: You gain +1 Evasion against ranged attacks originating at least 5 meters from you.
+  prerequisites: Expert Perception
+  relations:
+    requires:
+      - {skill: Perception, rank: Expert}
+
+- id: scrap-efficiency
+  name: Scrap Efficiency
+  category: Crafting
+  effect: When converting an item into Scrap, you gain Scrap equal to 75% of the item’s cost, instead of 50%.
+  prerequisites: Adept Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Adept}
+
+- id: shock-resistance
+  name: Shock Resistance
+  category: Combat
+  effect: You don’t suffer Augmentation Shock from Electric Type damage unless it is Massive Damage.
+  prerequisites: Novice Technology Education
+  relations:
+    requires:
+      - {skill: Technology Education, rank: Novice}
+
+- id: through-the-pain
+  name: Through The Pain
+  category: Other
+  effect: You gain a +3 bonus to Focus checks made for Precision Skill Checks and to resist pain.
+  prerequisites: Adept Focus
+  relations:
+    requires:
+      - {skill: Focus, rank: Adept}
+
+- id: up-to-speed
+  name: Up To Speed
+  category: Combat
+  effect: Increase your Overland Capability by one third of your Speed Evasion (max 2).
+  capabilityPerEvasion: {overland: {evasion: speed, divisor: 3, max: 2}}
+  prerequisites: 15 Speed
+  relations:
+    requires:
+      - {stat: Speed, min: 15}
+
+- id: you-can-do-better
+  name: You Can Do Better
+  category: Other
+  effect: When an ally within 3 meters of you makes a contested Skill Check, they may add half of your Rank in that Skill to their check.
+  prerequisites: Adept Command
+  relations:
+    requires:
+      - {skill: Command, rank: Adept}

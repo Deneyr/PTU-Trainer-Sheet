@@ -25,7 +25,7 @@ const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
   cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
-  capabilityBonuses: 'object', capabilityTotals: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
+  capabilityBonuses: 'object', capabilityTotals: 'object', capabilityPerEvasion: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
 };
 const omit = (fields, ...names) => Object.fromEntries(Object.entries(fields).filter(([name]) => !names.includes(name)));
@@ -57,19 +57,20 @@ const FIELDS = {
     specialization: 'string', dataNote: 'string', choice: 'object'
   },
   ability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
     effect: 'string!', evasionBonus: 'number', capabilityBonuses: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   move: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
     keywords: 'array', trigger: 'string', setUpEffect: 'string', resolutionEffect: 'string', effect: 'string', special: 'string', capabilityBonuses: 'object', capabilities: 'array', note: 'string',
     contestType: 'string', contestEffect: 'string', weaponRank: 'string', limitation: 'string', weaponSuggestions: 'string', dataNote: 'string', sourcePage: 'string!'
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
   },
-  pokeEdgeFile: { effect: 'string!', sourcePage: 'string!', categories: 'array!', pokeEdges: 'array!' },
+  // The first pack gives the rules they share. A patch only adds Poké Edges.
+  pokeEdgeFile: { effect: 'string', sourcePage: 'string', categories: 'array', pokeEdges: 'array!' },
   pokeEdge: {
     id: 'string!', name: 'string!', category: 'string!', tags: 'array', tutorPoints: 'number!', effect: 'string!', note: 'string', repeatable: 'boolean', maxTimes: 'number',
     dataNote: 'string', sourcePage: 'string!', prerequisites: 'string!', relations: 'object'
@@ -82,7 +83,7 @@ const FIELDS = {
   rangeKeyword: { id: 'string!', name: 'string!', pattern: 'string!', effect: 'string!', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', completed: 'boolean', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
     note: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
@@ -168,7 +169,7 @@ function loadVersion(dataDir, count) {
     for (const [field, type] of Object.entries(FIELDS[kind])) {
       if (type.endsWith('!') && record[field] === undefined && !(field === 'sourcePage' && !hasPages) && !(record.placeholder && !PLACEHOLDER_FIELDS.includes(field))) report(where, `missing field "${field}"`);
     }
-    if (record.completed !== undefined && (record.completed !== true || record.placeholder)) report(where, '"completed" is true, or left out, and replaces "placeholder"');
+    if (record.rulesSource !== undefined && (record.rulesSource !== 'community' || record.placeholder)) report(where, '"rulesSource" is "community", or left out, and replaces "placeholder"');
     if (record.placeholder !== undefined && (record.placeholder !== true || Object.keys(record).some(field => !PLACEHOLDER_FIELDS.includes(field)))) report(where, 'a placeholder has no rules: remove "placeholder" when they are added');
     if (typeof record.id === 'string' && !ID.test(record.id)) report(where, 'id must be lowercase words joined by hyphens');
     for (const tag of Array.isArray(record.tags) ? record.tags : []) if (!TAG.test(tag)) report(where, `unknown tag "${tag}"`);
@@ -425,7 +426,7 @@ function loadVersion(dataDir, count) {
   const moveNames = new Set(moves.map(({ record }) => record.name));
   for (const { record, file } of pokeEdges) {
     const where = `${file} › ${record.id}`, { category, tutorPoints, maxTimes = 1 } = record;
-    if (!pokeEdgeRules.categories.some(({ name }) => name === category)) report(where, `unknown category "${category}"`);
+    if (!(pokeEdgeRules.categories || []).some(({ name }) => name === category)) report(where, `unknown category "${category}"`);
     if (![tutorPoints, maxTimes].every(value => Number.isInteger(value) && value > 0)) report(where, 'invalid "tutorPoints" or "maxTimes"');
   }
   checkCapabilities();
@@ -704,8 +705,9 @@ function loadVersion(dataDir, count) {
     const where = `${file} › ${record.id}`;
     for (const pick of record.picks || []) checkPick(pick, where, ['Class', 'Branch'].every(tag => (record.tags || []).includes(tag)));
     checkDetails(record.details, where);
-    if (Object.keys({ ...record.capabilityBonuses, ...record.capabilityTotals }).some(name => !CAPABILITIES.includes(name))) report(where, 'unknown Capability');
+    if (Object.keys({ ...record.capabilityBonuses, ...record.capabilityTotals, ...record.capabilityPerEvasion }).some(name => !CAPABILITIES.includes(name))) report(where, 'unknown Capability');
     if (Object.values(record.capabilityTotals || {}).some(({ base, halfRank }) => !Number.isInteger(base) || !Array.isArray(halfRank) || VALUES.skill(halfRank))) report(where, 'invalid capabilityTotals');
+    if (Object.values(record.capabilityPerEvasion || {}).some(({ evasion, divisor, max }) => !['physical', 'special', 'speed'].includes(evasion) || ![divisor, max].every(value => Number.isInteger(value) && value > 0))) report(where, 'invalid capabilityPerEvasion');
     const stats = record.milestoneStats;
     if (stats && (!Number.isInteger(stats.amount) || !Array.isArray(stats.options) || stats.options.some(stat => !TAG.test(`+${stat}`)))) report(where, 'invalid milestoneStats');
   }

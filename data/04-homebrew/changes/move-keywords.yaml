@@ -1,0 +1,12 @@
+# Keywords of the Moves that the homebrew changes.
+
+changes:
+  - type: moveKeyword
+    id: double-strike
+    set:
+      effect: Whenever a Move with Double Strike is used, make two Attack Rolls. If one Attack Roll hits, the Move does damage as indicated by its Damage Base value; if both Attack Rolls hit however, the Damage Base value is doubled. Each hit may Critically Hit separately; when adding damage from Critical Hit, add the Damage Base before it’s doubled. For example, if one Double Kick attack is a Critical Hit, add +1d6+5 to the damage roll. If both are Critical Hits, add +2d6+10.
+
+  - type: moveKeyword
+    id: set-up
+    set:
+      effect: These are two-turn Moves which require the user to prepare in some way. On the first turn, the Set-Up Effect is used; then on the following turn the Resolution Effect occurs. If the Move has the Full Action keyword, both halves are Full Actions, and your next Standard Action is already considered earmarked for the Resolution effect.

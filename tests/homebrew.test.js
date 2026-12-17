@@ -3,10 +3,14 @@
 // The homebrew version is a draft: these tests read it without publishing it.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 const { loadCatalog } = require('../scripts/build-catalog.js');
 const { catalogAt } = globalThis.PTUVersionEngine;
 
 const published = loadCatalog(), drafts = loadCatalog(undefined, { drafts: true }), homebrew = catalogAt(drafts, 'homebrew');
+const window = {};
+vm.runInNewContext(fs.readFileSync('capability-engine.js', 'utf8'), { window });
 const find = (kind, id, catalog = homebrew) => catalog[kind].find(item => item.id === id);
 
 test('the homebrew is checked, but not published while it is a draft', () => {
@@ -95,4 +99,49 @@ test('every Move of Variable Transmission exists', () => {
 
 test('the base version has no space before an apostrophe', () => {
   assert.doesNotMatch(JSON.stringify(published.moves), /\w ’s\b/);
+});
+
+test('the homebrew adds 23 Edges and changes Grace', () => {
+  const added = homebrew.edges.filter(item => item.source === 'homebrew');
+  assert.deepEqual([added.length, homebrew.edges.length], [23, published.edges.length + 23]);
+  assert.deepEqual(homebrew.edges.filter(item => item.changedBy).map(item => item.id), ['grace']);
+  assert.ok(find('edges', 'grace').effect.startsWith(find('edges', 'grace', published).effect));
+  assert.match(find('edges', 'grace').effect, /\nBonus: Once per Scene/);
+  for (const { id, effect } of added) {
+    assert.ok(homebrew.relations.requires[id]?.length, id);
+    assert.doesNotMatch(effect, /\[\[|\]\]|Pokemon|\w\(|\.\(/, id);
+  }
+});
+
+test('Up To Speed adds a third of the Speed Evasion to Overland, up to 2', () => {
+  const overland = speed => window.PTUCapabilityEngine.calculate({}, [find('edges', 'up-to-speed')], { speed }).overland;
+  assert.deepEqual([0, 2, 3, 5, 6, 9].map(overland), [5, 5, 6, 6, 7, 7]);
+});
+
+test('Bare Necessities crafts at half of the price of the book', () => {
+  const crafts = homebrew.relations.crafts['bare-necessities'];
+  assert.equal(crafts.length, 9);
+  for (const { item, cost } of crafts) {
+    const price = find('items', item).cost;
+    assert.equal(cost, typeof price === 'number' ? price / 2 : undefined, item);
+  }
+});
+
+test('Mixed Power replaces Mixed Sweeper, and Basic Ranged Attacks has no Level', () => {
+  assert.equal(find('pokeEdges', 'mixed-sweeper'), undefined);
+  assert.ok(find('pokeEdges', 'mixed-sweeper', published));
+  assert.deepEqual(homebrew.relations.grants['mixed-power'], [{ ability: 'twisted-power', pokemon: true }]);
+  assert.deepEqual(homebrew.relations.requires['basic-ranged-attacks'].flatMap(Object.keys), ['capability']);
+  assert.deepEqual(homebrew.pokeEdgeRules, published.pokeEdgeRules);
+});
+
+test('the homebrew adds Capabilities, and says which ones have no rules', () => {
+  const added = homebrew.capabilities.filter(item => item.source === 'homebrew');
+  assert.equal(added.length, 13);
+  assert.deepEqual(added.filter(item => item.placeholder).map(item => item.name), ['Gravitic Tolerance', 'Psychic Navigator']);
+  for (const { id, effect, placeholder } of added) assert.equal(Boolean(effect), !placeholder, id);
+});
+
+test('Set-Up and Double Strike are the Move keywords that change', () => {
+  assert.deepEqual(homebrew.moveKeywords.filter(item => item.changedBy).map(item => item.id).sort(), ['double-strike', 'set-up']);
 });

@@ -1,0 +1,19 @@
+# Erratum of September 2015: Mixed Power replaces Mixed Sweeper.
+
+changes:
+  - type: pokeEdge
+    id: mixed-sweeper
+    remove: true
+
+  - type: pokeEdge
+    id: basic-ranged-attacks
+    set:
+      prerequisites: One of Firestarter, Fountain, Freezer, Guster, Materializer, or Zapper
+    requires:
+      - capability:
+          - Firestarter
+          - Fountain
+          - Freezer
+          - Guster
+          - Materializer
+          - Zapper

@@ -2,6 +2,7 @@
  * Catalogue entries passed as sources can declare:
  *   capabilityBonuses: {power, highJump, longJump, overland, swim, throwing, sky, levitate, burrow, teleporter}
  *   capabilityTotals: {levitate: {base, halfRank: [Skill…]}}: the Speed is the base plus half of the highest of these Ranks
+ *   capabilityPerEvasion: {overland: {evasion: 'speed', divisor, max}}: adds that Evasion divided by the divisor, up to the maximum
  *   capabilitySkillSubstitute: Skill usable in place of Athletics/Acrobatics
  *   swimAtOverland: Swim equals Overland instead of half
  */
@@ -19,7 +20,8 @@
 
   // ranks: effective Skill Ranks, 1 (Pathetic) to 6 (Master), or 8 with Virtuoso (Core p. 52).
   // sources: the acquired catalogue entries, each listed once.
-  function calculate(ranks={},sources=[]){
+  // evasion: {physical, special, speed} of the Trainer.
+  function calculate(ranks={},sources=[],evasion={}){
     const entries=(Array.isArray(sources)?sources:[]).filter(Boolean);
     const athletics=rankValue(ranks,'Athletics'),acrobatics=rankValue(ranks,'Acrobatics'),combat=rankValue(ranks,'Combat');
     // A substitution is optional ("you may use"), so it never lowers a value.
@@ -30,8 +32,9 @@
     const overland=3+Math.floor(overlandRanks/2)+bonus('overland');
 
     function bonus(capability){
-      return entries.reduce((sum,item)=>sum+(Number(item.capabilityBonuses?.[capability])||0),0);
+      return entries.reduce((sum,item)=>sum+(Number(item.capabilityBonuses?.[capability])||0)+perEvasion(item.capabilityPerEvasion?.[capability]),0);
     }
+    function perEvasion(rule){return rule?Math.max(0,Math.min(rule.max,Math.floor((evasion[rule.evasion]||0)/rule.divisor))):0;}
     const total=name=>Math.max(bonus(name),...entries.map(item=>item.capabilityTotals?.[name]).filter(Boolean).map(({base,halfRank})=>base+Math.floor(Math.max(...halfRank.map(skill=>rankValue(ranks,skill)))/2)));
     return {
       power:4+(powerRank>=NOVICE?1:0)+(combat>=ADEPT?1:0)+bonus('power'),

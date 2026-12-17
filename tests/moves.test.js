@@ -16,7 +16,7 @@ test('every Move of the books is there, counted page by page', () => {
   assert.deepEqual(printed.map((_, index) => count('core', 346 + index)), printed);
   assert.deepEqual([288, 289, 290, 291].map(page => count('core', page)), [5, 5, 7, 3]);
   assert.deepEqual([34, 44, 45].map(page => count('game-of-throhs', page)), [2, 5, 7]);
-  assert.equal(catalog.moves.filter(item => !item.completed).length, printed.reduce((sum, value) => sum + value) + 20 + 14);
+  assert.equal(catalog.moves.filter(item => !item.rulesSource).length, printed.reduce((sum, value) => sum + value) + 20 + 14);
 });
 
 test('each Type has its Moves, and each Move its effect', () => {

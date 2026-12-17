@@ -1,0 +1,16 @@
+# Erratum of September 2015.
+
+pokeEdges:
+  - id: mixed-power
+    name: Mixed Power
+    category: Stat and Skill
+    tutorPoints: 2
+    effect: The user gains the Twisted Power Ability.
+    prerequisites: Level 10, Invested at least 5 Level-Up Stat Points into both Attack and Special Attack
+    relations:
+      requires:
+        - pokemonLevel: 10
+        - {investedStat: Attack, min: 5}
+        - {investedStat: Special Attack, min: 5}
+      grants:
+        - {ability: twisted-power, pokemon: true}

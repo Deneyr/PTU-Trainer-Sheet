@@ -1,8 +1,8 @@
-# Named in the Pokédex, which doesn’t print its rules. Those come from the reference of the homebrew (`completed: true`).
+# Named in the Pokédex, which doesn’t print its rules. Those come from the reference of the homebrew (`rulesSource: community`).
 
 - id: hyperspace-hole
   name: Hyperspace Hole
-  completed: true
+  rulesSource: community
   frequency: Daily
   ac: 2
   damageBase: 8

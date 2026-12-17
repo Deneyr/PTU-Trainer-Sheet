@@ -56,6 +56,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     catalogFor: type => catalog[type] || [],
     listFeature: id => [...catalog.features, ...catalog.grantedFeatures].find(item => item.id === id),
     allocatedStatValue: name => name === 'Speed' ? speed : 5,
+    effectiveStats: () => ({ HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }),
     statFeatureBonuses: () => ({ Speed: 0 })
   });
   const item = id => {

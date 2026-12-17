@@ -1,8 +1,8 @@
-# Named in the Pokédex, which doesn’t print their rules. Those come from the reference of the homebrew (`completed: true`).
+# Named in the Pokédex, which doesn’t print their rules. Those come from the reference of the homebrew (`rulesSource: community`).
 
 - id: aqua-bullet
   name: Aqua Bullet
-  completed: true
+  rulesSource: community
   activation: Static
   keywords: [Connection]
   connection: Aqua Jet
@@ -11,7 +11,7 @@
 
 - id: combo-striker
   name: Combo Striker
-  completed: true
+  rulesSource: community
   activation: At-Will – Free Action
   trigger: The user rolls a natural 1, 10, or 11 on an attack roll
   effect: "After the triggering attack is resolved, the user may use a Struggle Attack as a Free Action. Note: Yes, Struggle Attacks made due to Combo Striker may trigger Combo Striker."
@@ -19,14 +19,14 @@
 
 - id: designer
   name: Designer
-  completed: true
+  rulesSource: community
   activation: At-Will – Extended Action
   effect: The user is adept at crafting clothes for itself out of common leaves. When activating this ability to create a leaf suit, the user may choose two Types; the user resists the chosen types one step further while wearing that suit. The user may only have one leaf suit at a time, and creating a new suit destroys the old one.
   sourcePage: "72"
 
 - id: dream-smoke
   name: Dream Smoke
-  completed: true
+  rulesSource: community
   activation: Scene – Free Action
   trigger: The user is hit by a Melee Attack
   effect: The attacking foe falls Asleep.
@@ -34,7 +34,7 @@
 
 - id: eggscellence
   name: Eggscellence
-  completed: true
+  rulesSource: community
   activation: Static
   keywords: [Connection]
   connection: Barrage
@@ -43,14 +43,14 @@
 
 - id: empower
   name: Empower
-  completed: true
+  rulesSource: community
   activation: Scene – Swift Action
   effect: The user may use a self-targeting Status-Class Move as a Free Action.
   sourcePage: "12"
 
 - id: full-guard
   name: Full Guard
-  completed: true
+  rulesSource: community
   activation: Scene – Swift Action
   keywords: [Defensive]
   trigger: You take Damage while having Temporary Hit Points
@@ -62,7 +62,7 @@
 
 - id: giver
   name: Giver
-  completed: true
+  rulesSource: community
   activation: Scene x2 – Swift Action
   keywords: [Connection]
   connection: Present
@@ -73,14 +73,14 @@
 
 - id: handyman
   name: Handyman
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user may hold two Held Items at once. Whenever an Ability or Move affects the user’s Held Items, you may choose which one is affected.
   sourcePage: "602"
 
 - id: heliovolt
   name: Heliovolt
-  completed: true
+  rulesSource: community
   activation: At-Will – Swift Action
   trigger: The user uses an Electric-Type Move
   effect: For 1 full round, the user gains +1 Evasion and is considered to be in Sunny Weather.
@@ -88,7 +88,7 @@
 
 - id: juicy-energy
   name: Juicy Energy
-  completed: true
+  rulesSource: community
   activation: Daily – Free Action
   trigger: The user trades in a Berry Juice Food Buff
   effect: Instead of gaining 30 Hit Points, the user gains Hit Points equal to their Level
@@ -96,42 +96,42 @@
 
 - id: lancer
   name: Lancer
-  completed: true
+  rulesSource: community
   activation: Static
   effect: During their turn, if the user Shifts at least 3 meters, they gain a +3 Bonus to Critical Hit Range until the beginning of their next turn. If they do not Shift or Disengage at all, they gain +5 Damage Reduction until the beginning of their next turn.
   sourcePage: "314"
 
 - id: leaf-rush
   name: Leaf Rush
-  completed: true
+  rulesSource: community
   activation: Scene x2 – Free Action, Priority
   effect: The user may activate Leaf Rush to use a Grass-Type Move with Priority. If the Move is a Damaging Move, the user adds half their Speed Stat to the Damage Roll.
   sourcePage: "24"
 
 - id: leafy-cloak
   name: Leafy Cloak
-  completed: true
+  rulesSource: community
   activation: Static
   effect: Whenever the user activates Designer, they choose two of Chlorophyll, Leaf Guard, or Overcoat. Until the user activates Designer again, they gain the chosen Abilities.
   sourcePage: "72"
 
 - id: line-charge
   name: Line Charge
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user can only shift in cardinal directions on the grid. However, they do not provoke attacks of opportunity from Shifting.
   sourcePage: "256"
 
 - id: maelstrom-pulse
   name: Maelstrom Pulse
-  completed: true
+  rulesSource: community
   activation: Scene x2 – Free Action, Priority
   effect: The user may activate Maelstrom Pulse to use a Water-Type Move with Priority. If the Move is a Damaging Move, the user adds half their Speed Stat to the Damage Roll.
   sourcePage: "305"
 
 - id: needles
   name: Needles
-  completed: true
+  rulesSource: community
   activation: Static
   keywords: [Connection]
   connection: Needle Arm
@@ -140,28 +140,28 @@
 
 - id: nimble-strikes
   name: Nimble Strikes
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user adds half their Speed Stat to the Damage Rolls of their physical Normal-Type Moves.
   sourcePage: "251"
 
 - id: ragelope
   name: Ragelope
-  completed: true
+  rulesSource: community
   activation: Static
   effect: "The user’s Physical Attacks gain the following Effect Range: On 18+, the user becomes Enraged and gains +1 Speed CS. If the user is already Enraged, they gain +1 Attack CS instead."
   sourcePage: "277"
 
 - id: sacred-bell
   name: Sacred Bell
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user resists Dark and Ghost-Type Damage one step further.
   sourcePage: "382"
 
 - id: seasonal
   name: Seasonal
-  completed: true
+  rulesSource: community
   activation: Static
   effect: |-
     The user gains an Ability based on the season.
@@ -173,14 +173,14 @@
 
 - id: snuggle
   name: Snuggle
-  completed: true
+  rulesSource: community
   activation: Scene – Standard Action
   effect: The user and the target each gain two ticks of Temporary Hit Points.
   sourcePage: "492"
 
 - id: sol-veil
   name: Sol Veil
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user gains +1 Evasion. This is increased to +2 Evasion while in Sunny Weather or on grassy terrain. While in Sunny Weather, the user gains +5 Damage Reduction.
   evasionBonus: 1
@@ -188,21 +188,21 @@
 
 - id: sorcery
   name: Sorcery
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user’s Base Special Attack Stat is increased by +5, and by +1 more for every 10 Levels the user has. This Ability cannot be disabled in any way.
   sourcePage: "45"
 
 - id: spike-shot
   name: Spike Shot
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user may use Moves with a Range of “Melee, 1-Target” as if they had a Range of “8, 1-Target” instead.
   sourcePage: "397"
 
 - id: tingle
   name: Tingle
-  completed: true
+  rulesSource: community
   activation: At-Will – Free Action
   trigger: The user hits an adjacent target foe with a 1-Target Move
   effect: The target loses a Tick of Hit Points and takes a -5 penalty to Damage Rolls for 1 full round.
@@ -211,7 +211,7 @@
 
 - id: tonguelash
   name: Tonguelash
-  completed: true
+  rulesSource: community
   activation: Scene x2 – Free Action
   keywords: [Connection]
   connection: Lick
@@ -223,7 +223,7 @@
 
 - id: trinity
   name: Trinity
-  completed: true
+  rulesSource: community
   activation: Static
   keywords: [Connection]
   connection: Tri Attack
@@ -232,14 +232,14 @@
 
 - id: type-aura
   name: Type Aura
-  completed: true
+  rulesSource: community
   activation: Static
   effect: The user and all allies within 3 meters gain a +5 Bonus to Damage Rolls with Moves matching the user’s Primary Type.
   sourcePage: "159"
 
 - id: weird-power
   name: Weird Power
-  completed: true
+  rulesSource: community
   activation: Static
   effect: If the user’s Attack is higher than its Special Attack, the user may add its Attack Stat to its Special Damage Rolls. If their Special Attack is higher, the user may add its Special Attack Stat to its Physical Damage Rolls.
   dataNote: Its source adds that it doesn’t stack with Mixed Power, which isn’t in this rules version.

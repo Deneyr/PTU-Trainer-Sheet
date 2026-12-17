@@ -80,12 +80,12 @@ coverage.yaml               What is transcribed on each page of the books, and w
   An Ability slot is an id, `{ability: type-aura, choice: Fire}`, or `{options: [drought, drizzle], note: …}` when the book offers two. A Special Capability is an id, or `{capability: naturewalk, terrains: [Forest]}`, with a `value` for Reach and Mountable X.
   `genderRatio` is the percentage of males. `signatureMoves` are marked § in the Level Up list, and `heartScaleMoves` (N) in the Tutor list. `dataNote` lists the misprints corrected.
 - **`placeholder: true`** marks an Ability, Move, Capability or item that a book names without giving its rules. It only has a name, its `type` or `group` and the page that names it. A later version completes it with `set` and `unset: [placeholder]`. The base version has none left.
-- **`completed: true`** marks one whose rules come from the reference of the homebrew, as its book only names it. The sheet says so. `dataNote` gives what was corrected in them.
+- **`rulesSource: community`** marks an element that its book only names: its rules come from the reference of the homebrew. The sheet says so. `dataNote` gives what was corrected in them.
 - **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
-- **`capabilityBonuses`** (`{overland: 2}`), **`capabilityTotals`** (`{levitate: {base: 4, halfRank: [Acrobatics, Perception]}}`), **`swimAtOverland`** and **`capabilitySkillSubstitute`** change the Trainer's Capabilities, on any Edge or Feature.
+- **`capabilityBonuses`** (`{overland: 2}`), **`capabilityTotals`** (`{levitate: {base: 4, halfRank: [Acrobatics, Perception]}}`), **`capabilityPerEvasion`** (`{overland: {evasion: speed, divisor: 3, max: 2}}`, a third of the Speed Evasion up to 2), **`swimAtOverland`** and **`capabilitySkillSubstitute`** change the Trainer's Capabilities, on any Edge or Feature.
 - **`picks`** lists what a Feature lets the player choose: see below.
 - **`details`** holds long rules printed apart from the effect, as a list of `title`, `text` and `items`. `specialRules` is the text printed after “Special:”.
 - **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.

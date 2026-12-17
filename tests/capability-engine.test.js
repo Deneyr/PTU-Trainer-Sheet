@@ -88,18 +88,19 @@ test('the sheet passes effective ranks and acquired Edges, and refreshes the Ski
   const source = app.slice(start, app.indexOf('function renderDerived(', start));
   const context = {
     window,
-    state: { edges: [{ name: 'power boost' }, { name: 'Power Boost' }, { name: 'Custom Edge' }] },
+    state: { edges: [{ name: 'power boost' }, { name: 'Power Boost' }, { name: 'Custom Edge' }, { name: 'Fast' }] },
     effectRanks: () => lisa,
-    catalogFor: type => catalog[type],
+    catalogFor: type => [...catalog[type], { name: 'Fast', capabilityPerEvasion: { overland: { evasion: 'speed', divisor: 3, max: 2 } } }],
+    effectiveStats: () => ({ Defense: 5, 'Special Defense': 5, Speed: 15 }),
     ownedFeatureIds: () => new Set(['plains-runner-survivalist']),
-    equipmentEffects: () => ({ capabilityBonuses: { throwing: 1 } }),
+    equipmentEffects: () => ({ capabilityBonuses: { throwing: 1 }, evasion: 0 }),
     trainerAbilities: () => new Map(),
     trainerMoves: () => new Map([[catalog.moves.find(move => move.id === 'splash'), ['Aerialist']]]),
     listFeature: id => catalog.grantedFeatures.find(item => item.id === id)
   };
   vm.runInNewContext(`${source};result=trainerCapabilities();`, context);
   assert.equal(context.result.power, 7, 'a duplicated Edge applies once');
-  assert.equal(context.result.overland, window.PTUCapabilityEngine.calculate(lisa).overland + 2, 'owned Features count too');
+  assert.equal(context.result.overland, window.PTUCapabilityEngine.calculate(lisa).overland + 3, 'owned Features count too, and the Speed Evasion of 3');
   assert.equal(context.result.longJump, window.PTUCapabilityEngine.calculate(lisa).longJump + 1, 'and so do known Moves');
   assert.equal(context.result.throwing, window.PTUCapabilityEngine.calculate(lisa).throwing + 1, 'and equipped gear');
   assert.match(app, /function refreshPrerequisiteViews\(\)\{[^}]*renderSkills\(\)/);

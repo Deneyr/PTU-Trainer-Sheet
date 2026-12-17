@@ -19,6 +19,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
 - **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): `Special (See Effect)` means a Move known by the Trainer, or by 3 of their Pokémon. The second case also needs the Pokémon to be tracked. Record the three Moves Mastered each time it is taken.
+- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45), so the Edge doesn’t say which ones qualify. Add the Move to those of the Trainer when they wield a Weapon of its type.
 - **Moves for a time**, marked `temporary` in `grants`: Seed Bag, for the day (Core p. 143), and Natural Fighter, by terrain (Core p. 149). They are only shown in the rules.
 
 ## Once Pokémon are tracked
@@ -45,6 +46,15 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Poké Edges** (Core pp. 204–205): they are in the catalogue, and only shown in the rules of the Features that give them. Record those of each Pokémon with their Tutor Points and choices (a different Skill, Move or Capability each time, the same Final Evolution for Underdog’s Lessons). Evaluate their prerequisites: their condition kinds always answer “unknown” for now. Remove and refund one whose prerequisites are lost. Pusher gives nine of them for free (Core p. 147), and Empowered Development three for 1 Tutor Point, once per Pokémon, without prerequisites (Core p. 89).
 
 - **Virtuoso** gives +15 Experience in Experience Training (Core p. 202), and Heavy Metal, Light Metal and Sumo Stance change the Weight Class (Core pp. 320, 322, 332): a Trainer can't have those Abilities.
+
+- **Mixed Power** (homebrew Poké Edge) gives Twisted Power to the Pokémon, marked `pokemon` in `grants`.
+- **Intoxicator** (homebrew Capability): a Pokémon that learns one of the Moves it lists gains it.
+
+## Homebrew prerequisites left to the Game Master
+
+- **Defensive Hacking** (Edge): `Datajack Augmentation`. Link it once the Augmentations are transcribed with the homebrew Features.
+- **Glitched Existence** (Edge): `Exposure to Glitch Phenomena` and `GM Permission`. Nothing on the sheet can tell.
+- **Gravity Training** and **Psychic Navigator** (Edges) give Capabilities that the reference names without their rules: Gravitic Tolerance, with a range to choose (1-3 or 2-4), and Psychic Navigator.
 
 ## Equipped gear: what remains
 
@@ -74,7 +84,10 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 - **Levitate** (Ability, Core p. 322) adds 2 to an existing Levitate Speed: only a Pokémon can have one.
 
 ## Once combat is modelled
+
 - **Homebrew Abilities** that change Stats or Evasion all the time, such as Abominable (+5 Base HP): only `evasionBonus` is applied.
+- **Homebrew Edges** that depend on the situation: Arcane Weapon Focus, Basic Runes, Fast Hands, Hawkeye, Opportunist, Saw That Coming, Shock Resistance, Through The Pain, You Can Do Better, and the bonus of Grace.
+- **Homebrew Status Afflictions**: Confusion and Suppressed change. Add both changes to the patch when the Afflictions of the base are transcribed.
 
 - **Evasion from Moves and effects** (Core p. 234): it goes from -6 to +6, applies to every type of Evasion and is cleared with Combat Stages. Add it in `trainerEvasion()`, which already applies the +9 limit on all sources together.
 - **Abilities of the Trainer** are listed with their rules, but only Instinct changes a value. The others depend on the situation, such as Sand Veil (+2 Evasion in a Sandstorm) or Infiltrator (+2 to Stealth Checks, Core p. 321).
