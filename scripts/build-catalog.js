@@ -7,14 +7,17 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { isDeepStrictEqual } = require('node:util');
 const YAML = require('yaml');
 
 require('../prerequisite-engine.js');
 require('../capability-engine.js');
+require('../version-engine.js');
 
 const root = path.resolve(__dirname, '..');
 const { kinds: CONDITION_KINDS, pokemonKinds: POKEMON_KINDS, RANKS } = globalThis.PTUPrerequisiteEngine;
 const { CAPABILITIES } = globalThis.PTUCapabilityEngine;
+const { applyChanges: applyVersion, diff } = globalThis.PTUVersionEngine;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // Accepted fields, in their canonical order. `!` marks a required field.
@@ -27,8 +30,14 @@ const RULE_FIELDS = {
 };
 const omit = (fields, ...names) => Object.fromEntries(Object.entries(fields).filter(([name]) => !names.includes(name)));
 const FIELDS = {
-  version: { id: 'string!', name: 'string!', packs: 'array!' },
-  pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string!', classes: 'array!' },
+  version: { id: 'string!', name: 'string!', packs: 'array!', notes: 'string' },
+  pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string!', classes: 'array' },
+  // What a patch does to the elements of the versions before it.
+  changeFile: { classFeatures: 'array', items: 'array', changes: 'array' },
+  change: {
+    type: 'string!', id: 'string!', remove: 'boolean', set: 'object', unset: 'array', requires: 'array', requiresByRank: 'object',
+    grants: 'object', crafts: 'object', note: 'string', sourcePage: 'string!'
+  },
   edge: {
     ...omit(RULE_FIELDS, 'tags', 'sourceSection', 'picks', 'milestoneStats'),
     skillCheckBonuses: 'object', choice: 'object'
@@ -121,7 +130,8 @@ function parseYaml(text) {
   return structuredClone(parsedTexts.get(text));
 }
 
-function loadCatalog(dataDir = path.join(root, 'data')) {
+// Loads the packs of the first `count` versions and checks the result. Returns the full catalogue and the list of versions.
+function loadVersion(dataDir, count) {
   const problems = [];
   const report = (where, message) => problems.push(`${where}: ${message}`);
 
@@ -161,20 +171,21 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
   }
 
   const versions = readList('version', 'trunk.yaml');
-  const packDirs = versions.flatMap(({ record }) => record.packs || []);
+  const packDirs = versions.slice(0, count).flatMap(({ record }) => record.packs || []);
   const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {};
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
     if (!pack || !checkRecord('pack', pack, packFile)) continue;
-    const source = pack.id;
+    // A patch only has the files it needs.
+    const source = pack.id, isPatch = fs.existsSync(path.join(dataDir, dir, 'changes.yaml')), readBasic = isPatch ? readOptional : readList;
     sources.push({ id: source, name: pack.name, scope: pack.scope, pages: pack.pages });
 
-    for (const { record, file } of readList('edge', `${dir}/edges.yaml`)) {
+    for (const { record, file } of readBasic('edge', `${dir}/edges.yaml`)) {
       // Edges are always Static (Core p. 52).
       edges.push({ file, record: { activation: 'Static', ...record, source, sourceSection: `${record.category} Edges` } });
     }
-    for (const { record, file } of readList('generalFeature', `${dir}/general-features.yaml`)) {
+    for (const { record, file } of readBasic('generalFeature', `${dir}/general-features.yaml`)) {
       features.push({ file, record: { ...record, source } });
     }
     for (const [kind, name, list] of [['grantedFeature', 'granted-features', grantedFeatures], ['ability', 'abilities', abilities], ['keyword', 'ability-keywords', abilityKeywords], ['keyword', 'move-keywords', moveKeywords], ['rangeKeyword', 'range-keywords', rangeKeywords], ['skill', 'skills', skills], ['rule', 'rules', rules]]) {
@@ -242,6 +253,84 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
       }
       if (!hasRoot) report(file, 'needs a Class Feature with the same name as the Class');
     }
+    if (isPatch) applyPatch(`${dir}/changes.yaml`, source);
+  }
+
+  // Adds elements to a Class or an item section that exists, then changes or removes elements.
+  function applyPatch(file, source) {
+    const data = read(file);
+    if (!data || !checkRecord('changeFile', data, file)) return;
+    const insert = (list, entry, after, isSibling) => {
+      const at = after === undefined ? list.findLastIndex(isSibling) : list.findIndex(({ record }) => record.id === after);
+      if (at < 0 && after !== undefined) report(`${file} › ${entry.record.id}`, `unknown element "${after}" in "after"`);
+      else list.splice(at < 0 ? list.length : at + 1, 0, entry);
+    };
+    for (const { class: classId, after, ...record } of data.classFeatures || []) {
+      if (!checkRecord('classFeature', record, file)) continue;
+      const cls = classes.find(entry => entry.record.id === classId)?.record;
+      if (!cls) { report(`${file} › ${record.id}`, `unknown class "${classId}"`); continue; }
+      if (record.prerequisites === undefined) report(`${file} › ${record.id}`, 'missing field "prerequisites"');
+      insert(features, { file, record: { ...record, source, category: 'Class Feature', classId, className: cls.name } }, after, entry => entry.record.classId === classId);
+    }
+    for (const { section: sectionId, after, ...record } of data.items || []) {
+      if (!checkRecord('item', record, file)) continue;
+      const section = itemSections.find(entry => entry.record.id === sectionId)?.record;
+      if (!section) { report(`${file} › ${record.id}`, `unknown item section "${sectionId}"`); continue; }
+      insert(items, { file, record: { ...record, section: sectionId, category: record.category || section.category, source } }, after, entry => entry.record.section === sectionId);
+    }
+    const lists = {
+      class: [classes], edge: [edges], feature: [features, grantedFeatures], ability: [abilities], move: [moves], item: [items], itemSection: [itemSections], pokeEdge: [pokeEdges],
+      capability: [capabilities], skill: [skills], rule: [rules], abilityKeyword: [abilityKeywords], moveKeyword: [moveKeywords], rangeKeyword: [rangeKeywords]
+    };
+    for (const change of data.changes || []) {
+      if (!checkRecord('change', change, file)) continue;
+      const where = `${file} › ${change.id}`, list = lists[change.type]?.find(entries => entries.some(({ record }) => record.id === change.id));
+      if (!list) { report(where, `unknown ${change.type} "${change.id}"`); continue; }
+      const at = list.findIndex(({ record }) => record.id === change.id);
+      if (change.remove) {
+        if (Object.keys(change).some(field => !['type', 'id', 'remove', 'note', 'sourcePage'].includes(field))) report(where, '"remove" goes alone');
+        list.splice(at, 1);
+        if (change.type === 'class') for (const own of [features, grantedFeatures]) own.splice(0, own.length, ...own.filter(({ record }) => record.classId !== change.id));
+      } else list[at] = { file, record: changedRecord(change, list[at].record, list, where, file, source) };
+    }
+  }
+  function changedRecord(change, before, list, where, file, source) {
+    const { type, set = {}, unset = [], requires, requiresByRank } = change, isClassFeature = list === features && before.classId !== undefined;
+    const isRoot = isClassFeature && before.name === before.className, linkFields = ['requires', 'requiresByRank', 'grants', 'crafts'].filter(name => change[name]);
+    if (isRoot && (linkFields.length || [...Object.keys(set), ...unset].some(field => ['name', 'prerequisites'].includes(field)))) report(where, 'the name, prerequisites and relations of a Class Feature come from its Class: change the Class');
+    for (const field of ['id', 'relations', 'features', 'grantedFeatures']) if (field in set || unset.includes(field)) report(where, `"${field}" can't be set`);
+    for (const field of unset) if (before[field] === undefined) report(where, `has no "${field}" to unset`);
+    const record = { ...structuredClone(before), ...set }, links = { ...record.relations };
+    for (const field of unset) delete record[field];
+    // The conditions are replaced as a whole. Grants and crafts are added or removed one by one.
+    const conditions = { ...(requires && { requires }), ...(requiresByRank && { requiresByRank }) }, hasConditions = Object.keys(conditions).length > 0, needsConditions = !/^none$/i.test(record.prerequisites || 'None');
+    if (hasConditions !== (set.prerequisites !== undefined && needsConditions)) report(where, 'the "prerequisites" text and its conditions are changed together');
+    if (hasConditions || !needsConditions) { delete links.requires; delete links.requiresByRank; Object.assign(links, conditions); }
+    for (const name of ['grants', 'crafts']) if (change[name]) {
+      const { add = [], remove = [], ...unknown } = change[name];
+      if (Object.keys(unknown).length || !Array.isArray(add) || !Array.isArray(remove)) report(where, `"${name}" only has the lists "add" and "remove"`);
+      const matches = (link, wanted) => Object.entries(wanted).every(([field, value]) => JSON.stringify(link[field]) === JSON.stringify(value)), old = links[name] || [];
+      for (const wanted of remove) if (!old.some(link => matches(link, wanted))) report(where, `has no link ${JSON.stringify(wanted)} to remove`);
+      const kept = [...old.filter(link => !remove.some(wanted => matches(link, wanted))), ...add];
+      if (kept.length) links[name] = kept; else delete links[name];
+    }
+    if (Object.keys(links).length) record.relations = links; else delete record.relations;
+    if (type === 'edge') record.sourceSection = `${record.category} Edges`;
+    record.changedBy = [...(before.changedBy || []), { source, sourcePage: change.sourcePage, ...(change.note && { note: change.note }) }];
+    // Checked like the file it comes from, without what the build added.
+    const kind = list === grantedFeatures ? 'grantedFeature' : type === 'feature' ? (isClassFeature ? 'classFeature' : 'generalFeature') : ['abilityKeyword', 'moveKeyword'].includes(type) ? 'keyword' : type;
+    const added = ['source', 'changedBy', ...(type === 'edge' ? ['sourceSection'] : []), ...(before.classId ? ['classId', 'className'] : []), ...(isClassFeature || type === 'class' ? ['category'] : []), ...(type === 'item' ? ['section'] : []), ...(isRoot ? ['prerequisites', 'relations'] : [])];
+    checkRecord(kind, { ...omit(record, ...added), ...(type === 'class' && { features: [] }), ...(type === 'itemSection' && { items: [] }) }, file);
+    if (type === 'class') {
+      for (const { record: own } of [...features, ...grantedFeatures].filter(entry => entry.record.classId === record.id)) {
+        if (own.name === own.className) {
+          own.name = record.name; own.changedBy = record.changedBy;
+          for (const field of ['prerequisites', 'relations']) if (record[field] === undefined) delete own[field]; else own[field] = record[field];
+        }
+        own.className = record.name;
+      }
+    }
+    return record;
   }
 
   const classFeatureTrees = Object.fromEntries(classes.map(({ record }) => [record.id, []]));
@@ -573,11 +662,25 @@ function loadCatalog(dataDir = path.join(root, 'data')) {
 
   if (problems.length) throw new Error(`${problems.length} problem(s) in data/:\n- ${problems.join('\n- ')}`);
   const records = list => list.map(({ record }) => record);
-  return {
+  return { versions: records(versions), catalog: {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
     abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), skills: records(skills), rules: records(rules), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, relations, classFeatureTrees
-  };
+  } };
+}
+
+// The first version in full, then what each later one changes. Every version is checked as a whole.
+function loadCatalog(dataDir = path.join(root, 'data')) {
+  const { catalog, versions } = loadVersion(dataDir, 1), steps = [];
+  let before = catalog;
+  for (let count = 2; count <= versions.length; count++) {
+    const { catalog: after } = loadVersion(dataDir, count), changes = diff(before, after);
+    // The order of the keys of a map has no meaning.
+    if (!isDeepStrictEqual(applyVersion(before, changes), after)) throw new Error(`The changes of "${versions[count - 1].id}" don't lead to its catalogue.`);
+    steps.push(changes);
+    before = after;
+  }
+  return { ...catalog, versions: versions.map(({ packs, ...version }, index) => ({ ...version, ...(index && { changes: steps[index - 1] }) })) };
 }
 
 // One record per line, so a data change gives a readable Git diff.

@@ -2543,5 +2543,8 @@
 "stone-warrior":["stone-warrior-stone-warrior","stone-warrior-stone-stance","stone-warrior-rock-power","stone-warrior-shards-of-stone","stone-warrior-stone-cold-finish","stone-warrior-stone-stance-mastery"],
 "steelheart":["steelheart-steelheart","steelheart-champion-of-steel","steelheart-steel-wind","steelheart-reactive-armour","steelheart-impenetrable","steelheart-master-of-arms","steelheart-man-of-steel"],
 "maelstrom":["maelstrom-maelstrom","maelstrom-call-the-current","maelstrom-hydro-jet","maelstrom-water-s-shroud","maelstrom-oceanic-feeling"]
-}
+},
+"versions":[
+{"id":"base","name":"Core 1.05 + Game of Throhs"}
+]
 }

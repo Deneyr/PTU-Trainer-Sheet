@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
+require('../version-engine.js');
 const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 const start = app.indexOf('let saveFailureReported='), end = app.indexOf('document.addEventListener(', start);
 const choices = app.slice(app.indexOf('function normalizeClassChoices('), app.indexOf('function normalizeTrainerProgression('));
@@ -19,9 +20,10 @@ function sheet({ stored = null, full = false } = {}) {
     state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
     DEFAULT_STATE: { avatarData: '', classes: [], skills: {} },
     $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
+    DEFAULT_RULES_KEY: 'rules', rulesCatalog: { versions: [{ id: 'base' }] }, window: { PTUVersionEngine: globalThis.PTUVersionEngine }, useRules() {},
     normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0,
     localStorage: {
-      getItem: () => storage.value,
+      getItem: key => key === 'key' ? storage.value : null,
       setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }
     }
   });
@@ -31,7 +33,7 @@ function sheet({ stored = null, full = false } = {}) {
 test('applying a Trainer keeps nothing from the previous one', () => {
   const { applyTrainerData, state, inputs } = sheet();
   applyTrainerData({ name: 'Lisa' });
-  assert.deepEqual(JSON.parse(JSON.stringify(state)), { avatarData: '', classes: [], skills: {}, name: 'Lisa', statMilestones: {} });
+  assert.deepEqual(JSON.parse(JSON.stringify(state)), { avatarData: '', classes: [], skills: {}, name: 'Lisa', statMilestones: {}, rulesVersion: 'base' });
   assert.equal(inputs.name.value, 'Lisa');
   state.classes.push({ name: 'Rider' });
   applyTrainerData({});

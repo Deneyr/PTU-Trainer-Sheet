@@ -33,6 +33,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
+<patch>/                    Same layout, with only the files it needs, and changes.yaml
 ```
 
 ## Conventions
@@ -145,6 +146,47 @@ picks:
 - `{specialization: chosen}`, on the Class Feature of a `[Branch]` Class, opens the Features of the chosen specialization. The pick is made once per Class entry (Researcher).
 
 The accepted fields are listed in `FIELDS` in [`scripts/build-catalog.js`](../scripts/build-catalog.js).
+
+## Patches
+
+A patch is a pack with a `changes.yaml`, listed in a new version of `trunk.yaml`:
+
+```yaml
+- id: playtest-packet
+  name: Playtest Packet
+  packs: [03-playtest-packet]
+  notes: Shown under the version choice. Optional.
+```
+
+Each version builds on every one above it. The order of the packs matters, and a published version only changes to fix a transcription error. The build checks each version as a whole, then publishes the first one in full and what each later one changes.
+
+New elements go in the usual files. `changes.yaml` has the rest, in up to three lists:
+
+```yaml
+classFeatures:                # new Features of a Class that exists
+  - class: martial-artist
+    after: martial-artist-second-strike   # optional, last by default
+    id: …                     # then the same fields as in a Class file
+items:                        # new items of a section that exists
+  - section: equipment
+    id: …
+changes:
+  - type: edge                # class, edge, feature, ability, move, item, itemSection, pokeEdge, capability, skill, rule,
+    id: swimmer               # abilityKeyword, moveKeyword or rangeKeyword
+    sourcePage: '3'           # page of the patch
+    set: {effect: …, prerequisites: Novice Athletics}
+    unset: [note]
+    requires: [{skill: Athletics, rank: Novice}]
+    grants: {add: [{ability: guts}], remove: [{ability: run-away}]}
+    note: Shown next to the source. Optional.
+  - {type: feature, id: …, sourcePage: '4', remove: true}
+```
+
+- `set` replaces whole fields: give the full new text.
+- `requires` or `requiresByRank` replaces all the conditions, and goes with the new `prerequisites` text. `set: {prerequisites: None}` removes them.
+- `grants` and `crafts` add or remove single links. A link to remove only needs the fields that identify it.
+- The Class Feature takes its name, prerequisites and relations from its Class: change the Class.
+- Removing a Class removes its Features. Links to a removed element must be changed too, or the build stops.
 
 ## Adding a Class
 

@@ -27,7 +27,7 @@ Node 20+. On this Windows machine, `git` and `python` are not on PATH.
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the nine engines → inline `#pokemonPartyData` JSON → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the ten engines → inline `#pokemonPartyData` JSON → `app.js`
 
 | File | Role |
 |---|---|
@@ -44,6 +44,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `progression-engine.js` | `PTUProgressionEngine`: milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
+| `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
@@ -55,6 +56,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 
 There is one mutable global, `state`, saved to localStorage under `ptu-trainer-sheet-v1`. The wallpaper has its own key, `ptu-trainer-wallpaper-v1`.
 
+- **Rules version:** `state.rulesVersion` is the id of a version of `data/trunk.yaml`. `catalog.js` holds the first version in full and the `changes` of each later one. `useRules()` sets `window.PTU_CATALOG` to the catalogue of the Trainer's version, and `rulesCatalog` keeps the published one: call it after changing the version, before rendering. A save without a version is on the first one. The default for new Trainers has its own key, `ptu-default-rules-v1`. An entry that only another version has is never deleted: `isOutOfRules()` flags it and it has no effect.
 - **Startup:** `load()` → `applyTrainerData()`, which resets `state` to its defaults, applies the save, then runs `normalizeSpecializations()` → `normalizeTrainerProgression()` → `normalizeEquipmentState()` → `render()`. JSON import uses the same function. Old saves must keep loading, so any change to the state shape needs a migration there.
 - **Change:** delegated `click`/`change`/`input` listeners read `data-*` attributes → mutate `state` → call the relevant `render*()` → `save()`. Rendering replaces `innerHTML`.
 - `refreshPrerequisiteViews()` re-renders everything that depends on prerequisites. Call it after changing level, Skills, Edges, Features or Classes.
@@ -111,7 +113,7 @@ Agreed with the user. Done: step 1 (YAML conversion) and step 2 (fields normalis
 Objects and relations share a file but are separate concepts: a link is written once, in the `relations` block of the element where the book prints it. Patches will replace a whole `requires` expression, but add or remove single `grants` links.
 
 3. In progress: every Class, Feature, Edge, Ability, Move, item, Poké Edge and Capability of both books is in full text (`effect`). Equipped gear applies its permanent effects. Coverage is proved page by page in `data/coverage.yaml`: update it with each transcription. What is still missing there waits for an unfinished part of the sheet. Use the books' full text instead of summaries.
-4. Rules versions. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
+4. In progress: rules versions. The engine, the patch format (`data/README.md`) and the choice on the sheet are done; no official patch is transcribed yet. `data/trunk.yaml` is a linear trunk: Core + GoT, then patches, each building on all previous ones. Patches add, change and remove elements. A published version never changes, except to fix a transcription error.
 5. Custom branches: a user's own Classes, General Features and Edges, based on any trunk version, in the same format as a patch. One branch per character, and no branch on a branch. Custom ids are prefixed with the branch id.
 
 The remaining technical debt comes after the site complies with the database and the books (steps above and "Known gaps"): it is listed in `TECHNICAL_DEBT.md`. Add to that list any display defect you notice. Until then, only fix debt that blocks the current work.

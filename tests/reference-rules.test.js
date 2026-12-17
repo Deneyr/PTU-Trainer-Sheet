@@ -7,6 +7,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 const { catalog } = require('./helpers/prerequisites.js');
 
+require('../version-engine.js');
 const app = fs.readFileSync('app.js', 'utf8');
 const explained = (kind, value) => [...catalog.rules].filter(rule => rule.explains?.[kind] && new RegExp(rule.explains[kind]).test(value)).map(rule => rule.name);
 
@@ -39,9 +40,10 @@ test('the Roles of each Class share five points (Core p. 66)', () => {
 });
 
 test('the RULES dialog lists every reference rule and Skill once', () => {
-  const source = app.slice(app.indexOf('function rulesLine('), app.indexOf('// Rules of an Ability, with'));
-  const context = vm.createContext({ catalogFor: type => catalog[type] || [], esc: value => String(value ?? ''), sourceLine: () => '' });
-  const markup = vm.runInContext(`${source};referenceMarkup()`, context);
+  const source = app.slice(app.indexOf('function rulesLine('), app.indexOf('// Rules of an Ability, with')), version = app.match(/function rulesVersionName.*/)[0];
+  const context = vm.createContext({ catalogFor: type => catalog[type] || [], esc: value => String(value ?? ''), rulesCatalog: catalog, state: { rulesVersion: 'base' }, window: { PTUVersionEngine: globalThis.PTUVersionEngine } });
+  const markup = vm.runInContext(`${version}\n${source};referenceMarkup()`, context);
   assert.equal(markup.split('<details').length - 1, catalog.rules.length + catalog.skills.length);
+  assert.ok(markup.includes('Core 1.05 + Game of Throhs'), 'it names the rules version');
   assert.ok(markup.includes('1/10th of your Maximum Hit Points'));
 });

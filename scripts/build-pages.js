@@ -10,6 +10,7 @@ const files = [
   'styles.css',
   'app.js',
   'catalog.js',
+  'version-engine.js',
   'prerequisite-engine.js',
   'skill-edge-engine.js',
   'skill-creation-engine.js',

@@ -29,7 +29,7 @@ test('Pages build contains only runtime files and preserves relative asset paths
 
   const output = path.join(root, 'dist');
   for (const file of [
-    'index.html', 'styles.css', 'app.js', 'catalog.js',
+    'index.html', 'styles.css', 'app.js', 'catalog.js', 'version-engine.js',
     'prerequisite-engine.js', 'skill-edge-engine.js', 'skill-creation-engine.js',
     'equipment-engine.js', 'capability-engine.js',
     'assets/backgrounds/manifest.js',

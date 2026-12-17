@@ -1,3 +1,9 @@
+## v0.4.157
+- Each Trainer now has a rules version, saved and exported with the sheet. Existing Trainers are on Core 1.05 + Game of Throhs, the only version so far.
+- The RULES button names the version. Once there are several, it lets you choose the one of this Trainer and the one new Trainers start with.
+- Changing version never deletes anything: what a version doesn't have is kept and flagged.
+- The rules of an element name the patches that changed it.
+
 ## v0.4.156
 - Click the name of a Skill to read its rules (Core pp. 35–51).
 - A new RULES button opens the reference rules: fundamentals, Skill Checks, how to read Classes, Features and Moves, and the glossary (Core pp. 33–34, 57–58, 66, 219–221, 337–338, 436, 465–466).
