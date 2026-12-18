@@ -130,7 +130,9 @@ function readSpecies(record) {
 // A Move a species only had in older games is marked Legacy: those make a list of their own.
 function moveLists(title, list) {
   // A Move is learned at a Level, or on evolution ("Evo").
-  const rows = [list || []].flat(), label = row => typeof row === 'string' ? row : [row.Level, readMoveName(row.Move).name.replace(/ \(N\)$/, '')].filter(value => value !== undefined).join(' '), isLegacy = row => row.Tags?.includes('Legacy');
+  // A row is a Move, or only its name: "Brick Break (N)".
+  const rows = [list || []].flat().map(row => typeof row === 'string' ? { Move: row } : row), isLegacy = row => row.Tags?.includes('Legacy');
+  const label = row => [row.Level, readMoveName(row.Move).name.replace(/ \(N\)$/, '')].filter(value => value !== undefined).join(' ');
   const games = row => row.Tags.filter(tag => !['Legacy', 'Stab', 'N'].includes(tag)).join(', '), heart = rows.filter(row => row.Tags?.includes('N') || / \(N\)$/.test(row.Move));
   return {
     [`${title} Moves`]: rows.map(label),

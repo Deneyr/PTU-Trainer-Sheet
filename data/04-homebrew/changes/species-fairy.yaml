@@ -1,0 +1,128 @@
+# What the homebrew changes in the species of the base version whose family has the first Type Fairy, in the order of the book:
+# their Move lists, and some Abilities, Base Stats, Gender Ratios and Evolutions. What the reference only loses from the book is
+# kept as in the book.
+
+changes:
+  - type: species
+    id: cleffa
+    set:
+      levelUpMoves: {1: [charm, copycat, pound, splash, tackle], 4: [encore, sing], 5: [fairy-wind], 8: [sweet-kiss], 9: [baby-doll-eyes], 12: [disarming-voice], 15: [draining-kiss], 16: [magical-leaf], 21: [calm-mind], 29: [psychic], 37: [moonblast], 47: [double-edge]}
+      tmMoves: [alluring-voice, amnesia, attract, body-slam, calm-mind, captivate, charm, chilling-water, confide, dazzling-gleam, dig, disarming-voice, double-team, draining-kiss, dream-eater, echoed-voice, encore, endeavor, endure, facade, fake-tears, fire-blast, flamethrower, flash, fling, frustration, grass-knot, gravity, helping-hand, hidden-power, hyper-voice, icy-wind, incinerate, iron-tail, light-screen, magical-leaf, mega-kick, mega-punch, metronome, misty-terrain, natural-gift, play-rough, protect, psybeam, psych-up, psychic, psyshock, rain-dance, recycle, reflect, rest, return, round, safeguard, secret-power, shadow-ball, shock-wave, sleep-talk, snore, solar-beam, stored-power, substitute, sunny-day, swagger, swift, telekinesis, tera-blast, thunder-wave, toxic, trick, uproar, water-pulse, wonder-room, work-up, zen-headbutt]
+      tutorMoves: [after-you, covet, endeavor, gravity, headbutt, helping-hand, hyper-voice, icy-wind, iron-tail, last-resort, magic-coat, mud-slap, recycle, role-play, rollout, shock-wave, signal-beam, sleep-talk, snore, telekinesis, trick, uproar, water-pulse, wonder-room, zen-headbutt]
+
+  - type: species
+    id: clefairy
+    set:
+      levelUpMoves: {1: [charm, copycat, pound, splash, tackle], 4: [defense-curl, encore, stored-power], 5: [fairy-wind], 6: [sing], 8: [minimize], 9: [baby-doll-eyes], 10: [double-slap], 12: [after-you], 15: [draining-kiss], 16: [amnesia, follow-me, life-dew], 18: [metronome], 19: [bestow], 21: [calm-mind], 22: [wake-up-slap], 24: [body-slam, moonlight], 25: [cosmic-power], 28: [gravity, lucky-chant, moonblast], 29: [psychic], 32: [meteor-mash], 40: [light-screen], 46: [healing-wish], 47: [double-edge]}
+      tmMoves: [alluring-voice, ally-switch, amnesia, attract, baton-pass, blizzard, body-slam, bounce, brick-break, calm-mind, captivate, charge-beam, charm, chilling-water, confide, cosmic-power, dazzling-gleam, dig, disarming-voice, double-edge, double-team, drain-punch, draining-kiss, dream-eater, dual-wingbeat, echoed-voice, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-punch, flamethrower, flash, fling, focus-punch, frustration, grass-knot, gravity, headbutt, helping-hand, hidden-power, hyper-voice, ice-beam, ice-punch, icy-wind, imprison, incinerate, iron-tail, knock-off, light-screen, magical-leaf, mega-kick, mega-punch, meteor-beam, metronome, misty-explosion, misty-terrain, mystical-fire, natural-gift, night-shade, play-rough, power-up-punch, protect, psybeam, psych-up, psychic, psyshock, rain-dance, recycle, reflect, rest, retaliate, return, rock-smash, round, safeguard, secret-power, seismic-toss, shadow-ball, shock-wave, skill-swap, sleep-talk, snatch, snore, solar-beam, stealth-rock, stored-power, strength, substitute, sunny-day, swagger, swift, take-down, telekinesis, teleport, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, tri-attack, trick, uproar, water-pulse, wonder-room, work-up, zen-headbutt]
+      tutorMoves: [after-you, bounce, covet, disarming-voice, drain-punch, dual-wingbeat, endeavor, fire-punch, focus-punch, gravity, growl, headbutt, heal-bell, helping-hand, hyper-voice, ice-punch, icy-wind, iron-tail, knock-off, last-resort, magic-coat, meteor-beam, misty-explosion, mud-slap, recycle, role-play, rollout, shock-wave, signal-beam, sleep-talk, snatch, snore, spotlight, stealth-rock, sweet-kiss, telekinesis, thunder-punch, trick, water-pulse, wonder-room, zen-headbutt]
+      heartScaleMoves: [disarming-voice, growl, spotlight, sweet-kiss]
+
+  - type: species
+    id: clefable
+    set:
+      levelUpMoves: {1: [charm, copycat, pound, splash, tackle], 5: [fairy-wind], 9: [baby-doll-eyes], 15: [draining-kiss], 21: [calm-mind], 29: [psychic], 37: [moonblast], 47: [double-edge], Evo: [metronome]}
+      tmMoves: [alluring-voice, ally-switch, amnesia, attract, baton-pass, blizzard, body-slam, bounce, brick-break, calm-mind, captivate, charge-beam, charm, chilling-water, confide, cosmic-power, dazzling-gleam, dig, disarming-voice, double-edge, double-team, drain-punch, draining-kiss, dream-eater, dual-wingbeat, echoed-voice, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-punch, flamethrower, flash, fling, focus-blast, focus-punch, frustration, future-sight, giga-impact, grass-knot, gravity, headbutt, helping-hand, hidden-power, hyper-beam, hyper-voice, ice-beam, ice-punch, icy-wind, imprison, incinerate, iron-tail, knock-off, light-screen, magical-leaf, mega-kick, mega-punch, meteor-beam, metronome, misty-explosion, misty-terrain, mystical-fire, natural-gift, night-shade, play-rough, power-up-punch, protect, psybeam, psych-up, psychic, psyshock, rain-dance, recycle, reflect, rest, retaliate, return, rock-smash, round, safeguard, secret-power, seismic-toss, shadow-ball, shock-wave, skill-swap, sleep-talk, snatch, snore, solar-beam, stealth-rock, stored-power, strength, substitute, sunny-day, swagger, swift, take-down, telekinesis, teleport, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, tri-attack, trick, uproar, water-pulse, wonder-room, work-up, zen-headbutt]
+      tutorMoves: [after-you, bounce, cosmic-power, covet, defense-curl, disarming-voice, double-slap, drain-punch, dual-wingbeat, encore, endeavor, fire-punch, focus-punch, follow-me, gravity, growl, headbutt, heal-bell, healing-wish, helping-hand, hyper-voice, ice-punch, icy-wind, iron-tail, knock-off, laser-focus, last-resort, life-dew, magic-coat, meteor-beam, meteor-mash, minimize, misty-explosion, moonlight, mud-slap, recycle, role-play, rollout, shock-wave, signal-beam, sing, sleep-talk, snatch, snore, spotlight, stealth-rock, stored-power, sweet-kiss, telekinesis, thunder-punch, trick, water-pulse, wonder-room, zen-headbutt]
+      heartScaleMoves: [after-you, cosmic-power, defense-curl, disarming-voice, double-slap, encore, follow-me, gravity, growl, healing-wish, life-dew, meteor-mash, minimize, moonlight, sing, spotlight, stored-power, sweet-kiss]
+
+  - type: species
+    id: togepi
+    set:
+      levelUpMoves: {1: [charm, growl, pound, tackle], 4: [sweet-kiss], 5: [metronome], 6: [fairy-wind], 8: [life-dew], 11: [draining-kiss], 13: [yawn], 16: [ancient-power], 17: [encore], 18: [calm-mind], 21: [follow-me], 25: [baby-doll-eyes, bestow], 28: [after-you, wish], 32: [double-edge], 34: [extrasensory], 36: [safeguard], 41: [baton-pass], 43: [moonblast], 48: [last-resort]}
+      tmMoves: [attract, baton-pass, body-slam, captivate, charm, confide, dazzling-gleam, double-team, draining-kiss, dream-eater, echoed-voice, encore, endure, facade, fire-blast, flamethrower, flash, fling, frustration, future-sight, grass-knot, helping-hand, hidden-power, hyper-voice, incinerate, light-screen, mega-kick, mega-punch, metronome, mystical-fire, nasty-plot, natural-gift, play-rough, protect, psych-up, psychic, psyshock, rain-dance, reflect, rest, return, rock-smash, round, safeguard, secret-power, shadow-ball, shock-wave, sleep-talk, snore, solar-beam, stored-power, substitute, sunny-day, swagger, swift, telekinesis, thunder-wave, toxic, tri-attack, trick, uproar, water-pulse, work-up, zen-headbutt]
+      eggMoves: [aerial-ace, extrasensory, foresight, future-sight, lucky-chant, mirror-move, morning-sun, nasty-plot, peck, present, psych-up, psycho-shift, secret-power, stored-power, substitute]
+      tutorMoves: [after-you, ancient-power, covet, endeavor, headbutt, heal-bell, hyper-voice, last-resort, magic-coat, mud-slap, rollout, shock-wave, signal-beam, sleep-talk, snore, swift, telekinesis, trick, uproar, water-pulse, zen-headbutt]
+
+  - type: species
+    id: togetic
+    set:
+      levelUpMoves: {1: [growl, pound, tackle], 5: [metronome], 9: [sweet-kiss], 11: [draining-kiss], 12: [charm], 13: [yawn], 16: [ancient-power], 17: [encore], 18: [calm-mind], 21: [follow-me], 25: [air-slash, baby-doll-eyes, bestow], 28: [after-you, wish], 32: [double-edge], 34: [extrasensory], 36: [safeguard], 41: [baton-pass], 43: [moonblast], 48: [last-resort], Evo: [air-cutter, fairy-wind]}
+      tmMoves: [aerial-ace, attract, baton-pass, body-slam, brick-break, captivate, charm, confide, dazzling-gleam, defog, double-team, drain-punch, draining-kiss, dream-eater, echoed-voice, encore, endure, facade, fire-blast, flamethrower, flash, fling, fly, focus-punch, frustration, future-sight, giga-impact, grass-knot, heat-wave, helping-hand, hidden-power, hyper-beam, hyper-voice, imprison, incinerate, light-screen, magical-leaf, mega-kick, mega-punch, metronome, mystical-fire, nasty-plot, natural-gift, play-rough, protect, psych-up, psychic, psyshock, rain-dance, reflect, rest, retaliate, return, rock-smash, roost, round, safeguard, secret-power, shadow-ball, shock-wave, silver-wind, sleep-talk, smart-strike, snore, solar-beam, steel-wing, stored-power, substitute, sunny-day, swagger, swift, telekinesis, thunder-wave, toxic, tri-attack, trick, uproar, water-pulse, work-up, zen-headbutt]
+      tutorMoves: [after-you, air-cutter, ancient-power, covet, defog, drain-punch, dual-wingbeat, endeavor, focus-punch, headbutt, heal-bell, heat-wave, hyper-voice, last-resort, life-dew, magic-coat, magical-leaf, mud-slap, ominous-wind, rollout, roost, shock-wave, signal-beam, sleep-talk, snore, swift, tailwind, telekinesis, trick, twister, water-pulse, zen-headbutt]
+      heartScaleMoves: [life-dew, magical-leaf]
+
+  - type: species
+    id: togekiss
+    set:
+      levelUpMoves: {1: [growl, pound, tackle], 6: [fairy-wind], 11: [air-cutter, draining-kiss], 18: [calm-mind], 25: [baby-doll-eyes], 34: [extrasensory], 43: [moonblast], Evo: [air-slash]}
+      tmMoves: [aerial-ace, air-slash, ally-switch, amnesia, attract, aura-sphere, baton-pass, body-slam, brick-break, captivate, charm, confide, dazzling-gleam, defog, double-team, drain-punch, draining-kiss, dream-eater, echoed-voice, encore, endure, facade, fire-blast, flamethrower, flash, fling, fly, focus-punch, frustration, future-sight, giga-impact, grass-knot, heat-wave, helping-hand, hidden-power, hyper-beam, hyper-voice, imprison, incinerate, light-screen, magical-leaf, mega-kick, mega-punch, metronome, mystical-fire, nasty-plot, natural-gift, play-rough, pluck, protect, psych-up, psychic, psyshock, rain-dance, reflect, rest, retaliate, return, rock-smash, roost, round, safeguard, secret-power, shadow-ball, shock-wave, silver-wind, sleep-talk, smart-strike, snore, solar-beam, steel-wing, stored-power, substitute, sunny-day, swagger, swift, telekinesis, thunder-wave, toxic, tri-attack, trick, uproar, water-pulse, work-up, zen-headbutt]
+      tutorMoves: [after-you, air-cutter, ancient-power, aura-sphere, baton-pass, charm, covet, defog, double-edge, drain-punch, dual-wingbeat, endeavor, extreme-speed, focus-punch, follow-me, headbutt, heal-bell, heat-wave, hyper-voice, laser-focus, last-resort, life-dew, magic-coat, metronome, mud-slap, ominous-wind, rollout, roost, safeguard, shock-wave, signal-beam, sky-attack, sleep-talk, snore, sweet-kiss, swift, tailwind, telekinesis, tri-attack, trick, twister, water-pulse, wish, yawn, zen-headbutt]
+      heartScaleMoves: [after-you, ancient-power, aura-sphere, baton-pass, charm, double-edge, extreme-speed, follow-me, last-resort, life-dew, metronome, safeguard, sky-attack, sweet-kiss, tri-attack, wish, yawn]
+
+  - type: species
+    id: flabebe
+    set:
+      levelUpMoves: {1: [tackle, vine-whip], 6: [fairy-wind], 10: [lucky-chant, safeguard], 15: [razor-leaf], 20: [wish], 22: [magical-leaf], 24: [grassy-terrain], 28: [petal-blizzard], 33: [aromatherapy, synthesis], 37: [misty-terrain], 41: [moonblast], 45: [petal-dance], 48: [solar-beam]}
+      tmMoves: [alluring-voice, attract, baton-pass, calm-mind, charm, chilling-water, confide, dazzling-gleam, disarming-voice, double-team, draining-kiss, echoed-voice, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, light-screen, magical-leaf, misty-terrain, nature-power, petal-blizzard, pollen-puff, protect, psychic, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, stored-power, substitute, sunny-day, swagger, swift, tera-blast, toxic, trailblaze]
+      eggMoves: [camouflage, captivate, copycat, endeavor, tearful-look]
+      tutorMoves: [after-you, ally-switch, covet, endeavor, giga-drain, heal-bell, helping-hand, magic-coat, seed-bomb, snore, synthesis, worry-seed]
+
+  - type: species
+    id: floette
+    set:
+      levelUpMoves: {1: [tackle, vine-whip], 6: [fairy-wind], 10: [lucky-chant, safeguard], 15: [razor-leaf], 20: [wish], 25: [magical-leaf], 27: [grassy-terrain], 33: [petal-blizzard], 38: [aromatherapy, synthesis], 43: [misty-terrain], 46: [moonblast], 51: [petal-dance], 58: [solar-beam]}
+      tmMoves: [alluring-voice, attract, baton-pass, calm-mind, charm, chilling-water, confide, dazzling-gleam, disarming-voice, double-team, draining-kiss, echoed-voice, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, light-screen, magical-leaf, metronome, misty-terrain, nature-power, petal-blizzard, pollen-puff, protect, psychic, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, skill-swap, sleep-talk, solar-beam, stored-power, substitute, sunny-day, swagger, swift, tera-blast, toxic, trailblaze, trick]
+      tutorMoves: [after-you, ally-switch, covet, endeavor, giga-drain, heal-bell, helping-hand, magic-coat, seed-bomb, snore, synthesis, worry-seed]
+
+  - type: species
+    id: florges
+    set:
+      levelUpMoves: {5: [moonblast], 6: [fairy-wind], 10: [lucky-chant, safeguard], 15: [razor-leaf], 20: [wish], 25: [magical-leaf], 27: [grassy-terrain], 33: [petal-blizzard], 38: [aromatherapy, synthesis], 43: [misty-terrain], 46: [moonblast], 51: [petal-dance], 58: [solar-beam]}
+      tmMoves: [alluring-voice, attract, baton-pass, calm-mind, charm, chilling-water, confide, dazzling-gleam, disarming-voice, double-team, draining-kiss, echoed-voice, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, helping-hand, hidden-power, hyper-beam, light-screen, magical-leaf, metronome, misty-explosion, misty-terrain, nature-power, petal-blizzard, pollen-puff, protect, psychic, psychic-noise, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, skill-swap, sleep-talk, solar-beam, stored-power, substitute, sunny-day, swagger, swift, tera-blast, toxic, trailblaze, trick]
+      tutorMoves: [after-you, ally-switch, aromatherapy, covet, defog, disarming-voice, endeavor, flower-shield, giga-drain, grass-knot, grassy-terrain, heal-bell, helping-hand, lucky-chant, magic-coat, magical-leaf, misty-terrain, petal-blizzard, petal-dance, safeguard, seed-bomb, snore, solar-beam, synthesis, wish, worry-seed, tackle, vine-whip]
+      heartScaleMoves: [aromatherapy, disarming-voice, flower-shield, grass-knot, grassy-terrain, lucky-chant, magical-leaf, misty-terrain, petal-blizzard, petal-dance, safeguard, solar-beam, synthesis, wish, tackle, vine-whip]
+
+  - type: species
+    id: snubbull
+    set:
+      levelUpMoves: {1: [charm, fire-fang, growl, ice-fang, scary-face, tackle, tail-whip, thunder-fang], 7: [bite], 13: [lick], 19: [headbutt], 25: [roar], 31: [last-resort, rage, taunt], 37: [play-rough, take-down], 43: [payback], 49: [crunch]}
+      tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, captivate, charm, close-combat, confide, crunch, curse, dazzling-gleam, dig, double-edge, double-team, earthquake, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-fang, fire-punch, flamethrower, fling, focus-punch, frustration, helping-hand, hidden-power, hyper-voice, ice-fang, ice-punch, incinerate, lash-out, low-kick, metronome, mud-slap, natural-gift, overheat, payback, play-rough, power-up-punch, protect, psychic-fangs, rain-dance, reflect, rest, retaliate, return, reversal, roar, rock-smash, round, scary-face, secret-power, shadow-ball, shock-wave, sleep-talk, sludge-bomb, snarl, solar-beam, spite, stomping-tantrum, strength, substitute, sunny-day, super-fang, swagger, take-down, taunt, temper-flare, tera-blast, thief, thunder, thunder-fang, thunder-punch, thunder-wave, thunderbolt, torment, toxic, trailblaze, uproar, water-pulse, wild-charge, work-up]
+      eggMoves: [close-combat, counter, crunch, double-edge, fake-tears, feint-attack, fire-fang, focus-punch, heal-bell, ice-fang, metronome, mimic, present, reflect, retaliate, smelling-salts, snore, thunder-fang]
+      tutorMoves: [covet, fire-punch, focus-punch, headbutt, heal-bell, hyper-voice, ice-punch, last-resort, low-kick, mud-slap, shock-wave, sleep-talk, snore, super-fang, superpower, thunder-punch, water-pulse]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: granbull
+    set:
+      levelUpMoves: {1: [charm, fire-fang, growl, ice-fang, scary-face, tackle, tail-whip, thunder-fang], 7: [bite], 13: [lick], 19: [headbutt], 27: [roar], 35: [last-resort, rage, taunt], 43: [play-rough, take-down], 51: [payback], 59: [crunch], 67: [outrage]}
+      tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, captivate, charm, close-combat, confide, crunch, curse, dazzling-gleam, dig, double-edge, double-team, earthquake, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-fang, fire-punch, flamethrower, fling, focus-blast, focus-punch, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, hyper-voice, ice-fang, ice-punch, incinerate, iron-tail, lash-out, low-kick, low-sweep, metronome, mud-slap, natural-gift, outrage, overheat, payback, play-rough, power-up-punch, protect, psychic-fangs, rain-dance, reflect, rest, retaliate, return, reversal, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, shadow-ball, shock-wave, sleep-talk, sludge-bomb, snarl, solar-beam, spite, stomping-tantrum, stone-edge, strength, substitute, sunny-day, super-fang, swagger, take-down, taunt, temper-flare, tera-blast, thief, thunder, thunder-fang, thunder-punch, thunder-wave, thunderbolt, torment, toxic, trailblaze, uproar, water-pulse, wild-charge, work-up]
+      tutorMoves: [covet, fire-punch, focus-punch, headbutt, heal-bell, hyper-voice, ice-punch, iron-tail, last-resort, low-kick, mud-slap, outrage, shock-wave, sleep-talk, snore, stomping-tantrum, super-fang, superpower, thunder-punch, water-pulse]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: spritzee
+    set:
+      levelUpMoves: {1: [fairy-wind, sweet-scent], 3: [sweet-kiss], 6: [echoed-voice], 8: [odor-sleuth], 9: [draining-kiss], 12: [aromatherapy], 17: [calm-mind], 18: [attract], 21: [flail], 24: [misty-terrain], 27: [psychic], 30: [charm], 31: [moonblast], 39: [skill-swap], 50: [disarming-voice]}
+      tmMoves: [ally-switch, attract, calm-mind, charge-beam, charm, confide, dazzling-gleam, double-team, draining-kiss, dream-eater, echoed-voice, encore, endure, energy-ball, facade, fake-tears, flash, flash-cannon, frustration, gyro-ball, helping-hand, hidden-power, light-screen, misty-terrain, nasty-plot, protect, psych-up, psychic, rain-dance, reflect, rest, return, round, secret-power, skill-swap, sleep-talk, snore, substitute, sunny-day, swagger, thunderbolt, torment, toxic, trick-room]
+      eggMoves: [after-you, captivate, disable, nasty-plot, refresh, wish]
+      tutorMoves: [after-you, ally-switch, covet, endeavor, heal-bell, helping-hand, magic-coat, misty-explosion, skill-swap, snore, telekinesis]
+
+  - type: species
+    id: aromatisse
+    set:
+      levelUpMoves: {1: [fairy-wind, sweet-scent], 6: [sweet-kiss], 8: [odor-sleuth], 9: [disarming-voice], 12: [aromatherapy], 13: [echoed-voice], 15: [draining-kiss], 17: [calm-mind], 18: [attract], 21: [flail], 24: [misty-terrain], 27: [psychic], 30: [charm], 31: [moonblast], 39: [skill-swap], 42: [psych-up], 57: [reflect]}
+      tmMoves: [ally-switch, attract, calm-mind, charge-beam, charm, confide, dazzling-gleam, double-team, drain-punch, draining-kiss, dream-eater, echoed-voice, encore, endure, energy-ball, facade, fake-tears, flash, flash-cannon, frustration, giga-impact, gyro-ball, helping-hand, hidden-power, hyper-beam, light-screen, metronome, misty-terrain, nasty-plot, protect, psych-up, psychic, psyshock, rain-dance, reflect, rest, return, round, secret-power, skill-swap, sleep-talk, snore, substitute, sunny-day, swagger, thunder, thunderbolt, torment, toxic, trick-room]
+      tutorMoves: [after-you, ally-switch, aromatic-mist, covet, drain-punch, endeavor, heal-bell, heal-pulse, helping-hand, magic-coat, misty-explosion, skill-swap, snore, telekinesis]
+
+  - type: species
+    id: swirlix
+    set:
+      levelUpMoves: {1: [sweet-scent, tackle], 3: [play-nice], 5: [fairy-wind], 9: [aromatherapy], 10: [fake-tears], 12: [draining-kiss], 13: [round], 17: [cotton-spore], 21: [endeavor, string-shot], 27: [energy-ball], 30: [wish], 33: [play-rough], 36: [cotton-guard], 58: [light-screen], 67: [safeguard]}
+      tmMoves: [amnesia, attract, calm-mind, charm, confide, dazzling-gleam, double-team, draining-kiss, dream-eater, endure, energy-ball, facade, fake-tears, flamethrower, flash, frustration, helping-hand, hidden-power, light-screen, play-rough, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, secret-power, sleep-talk, snore, substitute, sunny-day, surf, swagger, thief, thunderbolt, toxic]
+      eggMoves: [after-you, belly-drum, copycat, sticky-web, yawn]
+      tutorMoves: [after-you, covet, endeavor, gastro-acid, heal-bell, helping-hand, magic-coat, misty-explosion, snore]
+
+  - type: species
+    id: slurpuff
+    set:
+      levelUpMoves: {1: [sweet-scent, tackle], 5: [fairy-wind], 8: [play-nice], 9: [aromatherapy], 10: [fake-tears], 12: [draining-kiss], 13: [round], 17: [cotton-spore], 21: [endeavor, string-shot], 27: [energy-ball], 30: [wish], 33: [play-rough], 36: [cotton-guard], 42: [sticky-web], 58: [light-screen], 67: [safeguard]}
+      tmMoves: [amnesia, attract, calm-mind, charm, confide, dazzling-gleam, double-team, drain-punch, draining-kiss, dream-eater, endure, energy-ball, facade, fake-tears, flamethrower, flash, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, light-screen, metronome, play-rough, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, secret-power, sleep-talk, snore, substitute, sunny-day, surf, swagger, thief, thunder, thunderbolt, toxic]
+      tutorMoves: [after-you, covet, drain-punch, endeavor, gastro-acid, heal-bell, helping-hand, magic-coat, misty-explosion, snore]
+
+  - type: species
+    id: xerneas
+    set:
+      levelUpMoves: {1: [aromatherapy, gravity, heal-pulse, ingrain, tackle, take-down], 5: [light-screen], 10: [aurora-beam], 15: [nature-power], 20: [night-slash], 26: [geomancy], 30: [psych-up], 35: [horn-leech, moonblast], 40: [misty-terrain], 44: [megahorn], 75: [close-combat], 80: [outrage], 85: [giga-impact]}
+      tmMoves: [body-slam, calm-mind, close-combat, confide, cut, dazzling-gleam, double-team, draining-kiss, echoed-voice, endure, facade, flash, flash-cannon, focus-blast, frustration, giga-impact, grass-knot, hail, hidden-power, hyper-beam, hyper-voice, light-screen, megahorn, misty-terrain, nature-power, outrage, play-rough, protect, psych-up, psychic, psyshock, rain-dance, reflect, rest, return, roar, rock-slide, round, secret-power, sleep-talk, smart-strike, snore, substitute, sunny-day, swagger, swift, thunder, thunder-wave, thunderbolt, toxic, wonder-room, zen-headbutt]
+      tutorMoves: [block, defog, endeavor, gravity, hyper-voice, laser-focus, misty-explosion, outrage, snore, terrain-pulse, wonder-room, zen-headbutt]

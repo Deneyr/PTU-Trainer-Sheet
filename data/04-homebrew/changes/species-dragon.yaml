@@ -1,0 +1,196 @@
+# What the homebrew changes in the species of the base version whose family has the first Type Dragon, in the order of the book:
+# their Move lists, and some Abilities, Base Stats, Gender Ratios and Evolutions. What the reference only loses from the book is
+# kept as in the book.
+
+changes:
+  - type: species
+    id: axew
+    set:
+      levelUpMoves: {1: [leer, scratch], 3: [bite], 6: [false-swipe], 7: [assurance], 10: [dragon-rage], 12: [taunt], 13: [dual-chop], 15: [slash], 16: [scary-face], 18: [dragon-claw], 24: [crunch], 27: [dragon-dance], 30: [breaking-swipe], 33: [focus-energy, laser-focus], 36: [dragon-pulse], 39: [swords-dance], 42: [outrage], 45: [guillotine], 48: [giga-impact]}
+      tmMoves: [aerial-ace, assurance, attract, breaking-swipe, brick-break, bulldoze, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endeavor, endure, facade, false-swipe, fling, focus-energy, frustration, giga-impact, hidden-power, hone-claws, incinerate, iron-head, iron-tail, outrage, payback, poison-jab, protect, rain-dance, rest, return, reversal, roar, rock-smash, rock-tomb, round, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, x-scissor]
+      eggMoves: [aqua-tail, counter, dragon-pulse, endeavor, endure, first-impression, focus-energy, harden, iron-tail, night-slash, razor-wind, reversal]
+      tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, outrage, scale-shot, shock-wave, sleep-talk, snore, superpower]
+
+  - type: species
+    id: fraxure
+    set:
+      levelUpMoves: {1: [scratch], 4: [leer], 7: [assurance], 10: [dragon-rage], 12: [taunt], 13: [dual-chop], 15: [slash], 16: [scary-face], 18: [dragon-claw], 24: [crunch, false-swipe], 27: [dragon-dance], 30: [breaking-swipe], 33: [focus-energy, laser-focus], 36: [dragon-pulse], 41: [swords-dance], 46: [outrage], 51: [guillotine], 56: [giga-impact]}
+      tmMoves: [aerial-ace, assurance, attract, breaking-swipe, brick-break, bulldoze, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endeavor, endure, facade, false-swipe, fling, focus-energy, frustration, giga-impact, hidden-power, hone-claws, incinerate, iron-head, iron-tail, low-kick, outrage, payback, poison-jab, protect, rain-dance, rest, return, reversal, roar, rock-smash, rock-tomb, round, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, x-scissor]
+      tutorMoves: [aqua-tail, bite, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, low-kick, outrage, scale-shot, shock-wave, sleep-talk, snore, stomping-tantrum, superpower]
+      heartScaleMoves: [bite]
+
+  - type: species
+    id: haxorus
+    set:
+      levelUpMoves: {1: [scratch], 4: [leer], 7: [assurance], 10: [dragon-rage], 12: [taunt], 13: [dual-chop], 15: [slash], 16: [scary-face], 18: [dragon-claw], 24: [crunch, false-swipe], 27: [dragon-dance], 30: [breaking-swipe], 33: [focus-energy, laser-focus], 36: [dragon-pulse], 41: [swords-dance], 46: [outrage], 53: [guillotine], 60: [giga-impact]}
+      tmMoves: [aerial-ace, assurance, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, close-combat, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earthquake, endeavor, endure, facade, false-swipe, fling, focus-blast, focus-energy, frustration, giga-impact, grass-knot, hidden-power, hone-claws, hyper-beam, incinerate, iron-head, iron-tail, low-kick, low-sweep, outrage, payback, poison-jab, protect, psycho-cut, rain-dance, rest, return, reversal, roar, rock-slide, rock-smash, rock-tomb, round, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, x-scissor]
+      tutorMoves: [aqua-tail, bite, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, laser-focus, low-kick, outrage, scale-shot, shock-wave, sleep-talk, snore, stomping-tantrum, superpower]
+      heartScaleMoves: [bite]
+
+  - type: species
+    id: druddigon
+    set:
+      levelUpMoves: {1: [leer, scratch], 5: [bite, hone-claws], 10: [dragon-tail], 13: [scary-face], 15: [metal-claw], 18: [dragon-rage], 21: [slash], 25: [crunch], 27: [dragon-claw], 31: [chip-away], 35: [revenge], 40: [night-slash], 45: [iron-head], 49: [rock-climb], 50: [outrage], 55: [superpower]}
+      tmMoves: [aerial-ace, attract, body-slam, bulldoze, charge-beam, confide, crunch, cut, dark-pulse, dig, double-team, dragon-claw, dragon-pulse, dragon-tail, earthquake, endure, facade, fire-fang, fire-punch, flamethrower, flash-cannon, fling, focus-blast, frustration, giga-impact, gunk-shot, heat-wave, hidden-power, hone-claws, hyper-beam, incinerate, iron-head, iron-tail, mega-punch, outrage, payback, power-up-punch, protect, rain-dance, rest, retaliate, return, revenge, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, shadow-claw, sleep-talk, sludge-bomb, smack-down, snarl, snore, stealth-rock, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, taunt, thunder-fang, thunder-punch, torment, toxic]
+      eggMoves: [crush-claw, feint-attack, fire-fang, glare, iron-tail, metal-claw, night-slash, poison-tail, pursuit, snatch, sucker-punch, thunder-fang]
+      tutorMoves: [aqua-tail, dark-pulse, draco-meteor, dragon-pulse, dual-wingbeat, fire-punch, gunk-shot, heat-wave, iron-head, iron-tail, lash-out, outrage, scale-shot, shock-wave, sleep-talk, snatch, snore, stealth-rock, stomping-tantrum, superpower, thunder-punch]
+
+  - type: species
+    id: dratini
+    set:
+      levelUpMoves: {1: [leer, wrap], 5: [thunder-wave, twister], 14: [dragon-rage], 15: [dragon-tail], 20: [agility], 21: [slam], 31: [aqua-tail], 35: [dragon-rush], 40: [safeguard], 42: [outrage], 45: [dragon-dance, rain-dance], 49: [hyper-beam]}
+      tmMoves: [agility, attract, blizzard, body-slam, breaking-swipe, brutal-swing, captivate, chilling-water, confide, double-team, draco-meteor, dragon-cheer, dragon-dance, dragon-pulse, dragon-tail, endure, facade, fire-blast, fire-spin, flamethrower, frustration, giga-impact, hail, haze, headbutt, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, incinerate, iron-head, iron-tail, light-screen, natural-gift, outrage, protect, rain-dance, reflect, rest, return, round, safeguard, scale-shot, secret-power, shock-wave, sleep-talk, snore, substitute, sunny-day, surf, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, water-pulse, waterfall, whirlpool]
+      eggMoves: [aqua-jet, dragon-breath, dragon-dance, dragon-pulse, dragon-rush, extreme-speed, haze, iron-tail, light-screen, mist, supersonic, water-pulse]
+      tutorMoves: [aqua-tail, bind, draco-meteor, dragon-pulse, headbutt, icy-wind, iron-tail, outrage, scale-shot, shock-wave, sleep-talk, snore, swift, twister, water-pulse]
+
+  - type: species
+    id: dragonair
+    set:
+      levelUpMoves: {1: [leer, wrap], 5: [thunder-wave], 11: [twister], 14: [dragon-rage], 15: [dragon-tail], 20: [agility], 21: [slam], 33: [aqua-tail], 39: [dragon-rush], 46: [safeguard], 52: [outrage], 53: [dragon-dance, rain-dance], 64: [hyper-beam]}
+      tmMoves: [agility, attract, blizzard, body-slam, breaking-swipe, brutal-swing, captivate, chilling-water, confide, double-team, draco-meteor, dragon-cheer, dragon-dance, dragon-pulse, dragon-tail, endure, facade, fire-blast, fire-spin, flamethrower, frustration, giga-impact, hail, haze, headbutt, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, incinerate, iron-head, iron-tail, light-screen, natural-gift, outrage, protect, rain-dance, reflect, rest, return, round, safeguard, scale-shot, secret-power, shock-wave, sleep-talk, snore, substitute, sunny-day, surf, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, water-pulse, waterfall, weather-ball, whirlpool]
+      tutorMoves: [aqua-tail, bind, draco-meteor, dragon-pulse, headbutt, icy-wind, iron-tail, outrage, scale-shot, shock-wave, sleep-talk, snore, swift, twister, water-pulse]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: dragonite
+    set:
+      levelUpMoves: {1: [leer, wrap], 5: [thunder-wave], 11: [twister], 14: [dragon-rage], 15: [dragon-tail], 20: [agility], 21: [slam], 33: [aqua-tail], 39: [dragon-rush], 41: [outrage], 46: [safeguard], 53: [dragon-dance, rain-dance], 70: [hyper-beam], 88: [roost], Evo: [hurricane, wing-attack]}
+      tmMoves: [aerial-ace, agility, air-cutter, air-slash, attract, blizzard, body-press, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, captivate, chilling-water, confide, cut, defog, dive, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earthquake, encore, endure, facade, fire-blast, fire-punch, fire-spin, flamethrower, fling, fly, focus-blast, focus-punch, frustration, giga-impact, hail, haze, headbutt, heat-wave, helping-hand, hidden-power, hone-claws, hurricane, hydro-pump, hyper-beam, ice-beam, ice-punch, ice-spinner, icy-wind, incinerate, iron-head, iron-tail, light-screen, low-kick, mega-kick, mega-punch, metronome, natural-gift, outrage, power-up-punch, protect, rain-dance, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, safeguard, sandstorm, scale-shot, scary-face, secret-power, shock-wave, sky-drop, sleep-talk, snore, snowscape, steel-wing, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, surf, swagger, swift, tailwind, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, water-pulse, waterfall, weather-ball, whirlpool]
+      tutorMoves: [air-cutter, aqua-jet, aqua-tail, bind, defog, dive, draco-meteor, dragon-pulse, dual-wingbeat, extreme-speed, fire-punch, focus-punch, fury-cutter, headbutt, heat-wave, ice-punch, icy-wind, iron-head, iron-tail, mist, mud-slap, ominous-wind, outrage, roost, scale-shot, shock-wave, sleep-talk, snore, superpower, swift, tailwind, thunder-punch, twister, water-pulse]
+      heartScaleMoves: [aqua-jet, extreme-speed, fire-punch, mist, thunder-punch]
+
+  - type: species
+    id: bagon
+    set:
+      levelUpMoves: {1: [ember, leer, rage], 5: [bite], 10: [dragon-breath], 15: [headbutt], 20: [focus-energy, scary-face], 25: [crunch], 29: [dragon-claw], 34: [zen-headbutt], 44: [flamethrower], 49: [double-edge], 50: [outrage]}
+      tmMoves: [aerial-ace, attract, body-slam, brick-break, captivate, confide, crunch, cut, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endure, facade, fire-blast, fire-fang, fire-spin, flamethrower, focus-energy, frustration, helping-hand, hidden-power, hone-claws, hydro-pump, hyper-voice, incinerate, iron-defense, iron-head, mud-slap, natural-gift, outrage, protect, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, shadow-claw, sleep-talk, snore, strength, substitute, sunny-day, swagger, take-down, tera-blast, thunder-fang, toxic, zen-headbutt]
+      tutorMoves: [draco-meteor, dragon-pulse, fury-cutter, headbutt, hyper-voice, mud-slap, outrage, sleep-talk, snore, twister, zen-headbutt]
+
+  - type: species
+    id: shelgon
+    set:
+      levelUpMoves: {1: [rage], 4: [ember], 5: [bite], 7: [leer], 13: [dragon-breath], 15: [headbutt], 20: [focus-energy, scary-face], 25: [crunch], 29: [dragon-claw], 35: [zen-headbutt], 49: [flamethrower], 56: [double-edge], 60: [outrage], Evo: [protect]}
+      tmMoves: [aerial-ace, attract, body-slam, brick-break, captivate, confide, crunch, cut, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endure, facade, fire-blast, fire-fang, fire-spin, flamethrower, focus-energy, frustration, helping-hand, hidden-power, hone-claws, hydro-pump, hyper-voice, incinerate, iron-defense, iron-head, mud-slap, natural-gift, outrage, protect, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, shadow-claw, sleep-talk, snore, strength, substitute, sunny-day, swagger, take-down, temper-flare, tera-blast, thunder-fang, toxic, zen-headbutt]
+      tutorMoves: [draco-meteor, dragon-pulse, fury-cutter, headbutt, hyper-voice, iron-defense, mud-slap, outrage, rollout, sleep-talk, snore, twister, zen-headbutt]
+
+  - type: species
+    id: salamence
+    set:
+      levelUpMoves: {1: [rage], 4: [ember], 5: [bite], 7: [leer], 13: [dragon-breath], 15: [headbutt], 20: [focus-energy, scary-face], 25: [crunch], 29: [dragon-claw], 30: [protect], 35: [zen-headbutt], 49: [flamethrower], 63: [double-edge], 64: [outrage], 80: [dragon-tail], Evo: [fly]}
+      tmMoves: [aerial-ace, air-slash, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, captivate, confide, crunch, cut, defog, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earthquake, endure, facade, fire-blast, fire-fang, fire-spin, flamethrower, fly, focus-energy, frustration, giga-impact, heat-wave, helping-hand, hidden-power, hone-claws, hurricane, hydro-pump, hyper-beam, hyper-voice, incinerate, iron-defense, iron-head, iron-tail, mud-slap, natural-gift, outrage, protect, psychic-fangs, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, scary-face, secret-power, shadow-claw, sleep-talk, snore, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, tailwind, take-down, temper-flare, tera-blast, thunder-fang, toxic, zen-headbutt]
+      tutorMoves: [air-cutter, aqua-tail, defog, draco-meteor, dragon-pulse, dual-wingbeat, fire-fang, fury-cutter, headbutt, heat-wave, hyper-voice, iron-tail, laser-focus, mud-slap, ominous-wind, outrage, rollout, roost, sleep-talk, snore, swift, tailwind, thunder-fang, twister, zen-headbutt]
+      heartScaleMoves: [dual-wingbeat, fire-fang, roost, thunder-fang]
+
+  - type: species
+    id: gible
+    set:
+      levelUpMoves: {1: [sand-tomb, tackle], 3: [sand-attack], 5: [twister], 7: [dragon-rage], 12: [dragon-breath], 13: [sandstorm], 15: [take-down], 18: [bulldoze], 25: [bite, slash], 27: [dragon-claw], 29: [earth-power], 31: [dig], 37: [double-edge, dragon-rush], 47: [outrage]}
+      tmMoves: [aerial-ace, attract, body-slam, bulldoze, captivate, confide, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, false-swipe, fire-blast, fire-fang, flamethrower, frustration, helping-hand, hidden-power, hone-claws, incinerate, iron-head, iron-tail, metal-claw, mud-shot, natural-gift, outrage, protect, rain-dance, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, scale-shot, scary-face, scorching-sands, secret-power, shadow-claw, sleep-talk, snore, stealth-rock, stone-edge, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thunder-fang, toxic]
+      tutorMoves: [draco-meteor, dragon-pulse, earth-power, fury-cutter, headbutt, iron-head, iron-tail, mud-slap, outrage, scale-shot, scorching-sands, sleep-talk, snore, stealth-rock, swift, twister]
+      abilities: {basic: [sand-veil], advanced: [intimidate, rough-skin, vital-spirit], high: [dig-away]}
+
+  - type: species
+    id: gabite
+    set:
+      levelUpMoves: {1: [tackle], 3: [sand-attack], 5: [twister], 7: [dragon-rage], 13: [sandstorm], 15: [take-down], 18: [bulldoze], 19: [sand-tomb], 27: [bite], 28: [slash], 29: [earth-power], 33: [dragon-claw], 37: [double-edge], 40: [dig], 47: [outrage], 49: [dragon-rush], Evo: [dual-chop]}
+      tmMoves: [aerial-ace, attract, body-slam, breaking-swipe, bulldoze, captivate, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, false-swipe, fire-blast, fire-fang, flamethrower, frustration, helping-hand, hidden-power, hone-claws, incinerate, iron-head, iron-tail, metal-claw, mud-shot, natural-gift, outrage, power-gem, protect, rain-dance, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, scale-shot, scary-face, scorching-sands, secret-power, shadow-claw, sleep-talk, snore, stealth-rock, stone-edge, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thunder-fang, toxic]
+      tutorMoves: [draco-meteor, dragon-breath, dragon-pulse, dual-chop, earth-power, fury-cutter, headbutt, iron-head, iron-tail, laser-focus, mud-slap, outrage, scale-shot, scorching-sands, sleep-talk, snore, stealth-rock, swift, twister]
+      heartScaleMoves: [dragon-breath]
+      abilities: {basic: [sand-veil], advanced: [intimidate, rough-skin, vital-spirit], high: [dig-away]}
+
+  - type: species
+    id: garchomp
+    set:
+      levelUpMoves: {1: [tackle], 3: [sand-attack], 5: [twister], 7: [dragon-rage], 13: [sandstorm], 15: [take-down], 18: [bulldoze], 19: [sand-tomb], 24: [dual-chop], 27: [bite], 28: [slash], 29: [earth-power], 33: [dragon-claw], 37: [double-edge], 40: [dig], 47: [outrage], 55: [dragon-rush], Evo: [crunch]}
+      tmMoves: [aerial-ace, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, captivate, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, false-swipe, fire-blast, fire-fang, flamethrower, fling, frustration, giga-impact, helping-hand, hidden-power, hone-claws, hyper-beam, incinerate, iron-head, iron-tail, liquidation, metal-claw, mud-shot, natural-gift, outrage, poison-jab, power-gem, protect, rain-dance, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, scale-shot, scary-face, scorching-sands, secret-power, shadow-claw, sleep-talk, snore, spikes, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, surf, swagger, swift, swords-dance, take-down, tera-blast, thunder-fang, toxic, whirlpool]
+      tutorMoves: [aqua-tail, draco-meteor, dragon-breath, dragon-pulse, dual-chop, earth-power, fire-fang, fury-cutter, headbutt, iron-head, iron-tail, laser-focus, mud-slap, outrage, scale-shot, scorching-sands, sleep-talk, snore, stealth-rock, stomping-tantrum, swift, twister]
+      heartScaleMoves: [dragon-breath, fire-fang]
+      abilities: {basic: [sand-veil], advanced: [frighten, rough-skin, vital-spirit], high: [rocket]}
+
+  - type: species
+    id: goomy
+    set:
+      levelUpMoves: {1: [absorb, bubble, tackle], 5: [water-gun], 6: [acid-spray], 9: [protect], 10: [dragon-breath], 11: [acid-armor], 13: [bide], 20: [flail], 25: [rain-dance, water-pulse], 32: [body-slam], 34: [shelter], 35: [dragon-pulse], 38: [muddy-water], 41: [curse], 43: [hydro-pump]}
+      tmMoves: [attract, body-slam, charm, chilling-water, confide, curse, double-team, draco-meteor, dragon-pulse, endure, facade, frustration, hidden-power, infestation, iron-tail, mud-shot, muddy-water, outrage, protect, rain-dance, rest, return, rock-slide, round, secret-power, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snore, substitute, sunny-day, swagger, take-down, tera-blast, thunderbolt, toxic, water-pulse]
+      eggMoves: [acid-armor, counter, curse, endure, iron-tail, life-dew, poison-tail]
+      tutorMoves: [draco-meteor, dragon-pulse, iron-tail, outrage, shock-wave, skitter-smack, snore, water-pulse]
+      evolution: [{stage: 1, species: Goomy}, {stage: 2, species: Sliggoo, minLevel: 40}, {stage: 2, species: Sliggoo, form: Hisui, minLevel: 15}, {stage: 3, species: Goodra, minLevel: 50, condition: in Rain}, {stage: 3, species: Goodra, form: Hisui, minLevel: 30}]
+
+  - type: species
+    id: sliggoo
+    set:
+      levelUpMoves: {1: [bubble, tackle], 5: [absorb], 9: [protect], 13: [bide], 18: [dragon-breath], 20: [flail], 25: [rain-dance, water-pulse], 32: [body-slam], 35: [dragon-pulse], 38: [muddy-water], 43: [curse], Evo: [acid-spray]}
+      tmMoves: [acid-spray, attract, blizzard, body-slam, charm, chilling-water, confide, curse, double-team, draco-meteor, dragon-pulse, endure, facade, frustration, hidden-power, ice-beam, infestation, iron-tail, mud-shot, muddy-water, outrage, protect, rain-dance, rest, return, rock-slide, round, secret-power, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snore, substitute, sunny-day, swagger, take-down, tera-blast, thunder, thunderbolt, toxic, water-pulse]
+      tutorMoves: [acid-armor, draco-meteor, dragon-pulse, iron-tail, outrage, shock-wave, skitter-smack, snore, water-gun, water-pulse]
+      heartScaleMoves: [acid-armor, water-gun]
+
+  - type: species
+    id: goodra
+    set:
+      levelUpMoves: {1: [bubble, tackle], 5: [absorb], 9: [protect], 13: [bide], 18: [dragon-breath], 20: [flail], 25: [rain-dance, water-pulse], 32: [body-slam], 35: [dragon-pulse], 38: [muddy-water], 43: [curse], 50: [power-whip], 55: [outrage], Evo: [aqua-tail]}
+      tmMoves: [acid-spray, assurance, attract, blizzard, body-press, body-slam, breaking-swipe, brutal-swing, bulldoze, charm, chilling-water, confide, curse, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, earthquake, endure, facade, fire-blast, fire-punch, flamethrower, focus-blast, focus-punch, frustration, giga-impact, hail, hidden-power, hydro-pump, hyper-beam, ice-beam, incinerate, infestation, iron-tail, knock-off, mega-kick, mega-punch, mud-shot, muddy-water, outrage, poison-tail, power-whip, protect, rain-dance, rest, return, rock-slide, rock-smash, round, scald, secret-power, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, take-down, tera-blast, thunder, thunder-punch, thunderbolt, toxic, water-pulse, weather-ball]
+      tutorMoves: [acid-spray, aqua-tail, draco-meteor, dragon-pulse, feint, fire-punch, focus-punch, iron-tail, laser-focus, outrage, poison-tail, shock-wave, skitter-smack, snore, stomping-tantrum, superpower, tearful-look, thunder-punch, water-gun, water-pulse]
+      heartScaleMoves: [acid-spray, feint, poison-tail, tearful-look, water-gun]
+
+  - type: species
+    id: latias
+    set:
+      levelUpMoves: {1: [charm, dragon-pulse, guard-split, heal-pulse, healing-wish, helping-hand, psywave, reflect-type, safeguard, stored-power, wish], 4: [water-sport], 10: [recover], 13: [refresh], 15: [confusion], 20: [dragon-breath, tailwind], 24: [mist-ball], 28: [psycho-shift], 40: [zen-headbutt], 51: [psychic]}
+      tmMoves: [aerial-ace, agility, air-cutter, air-slash, alluring-voice, ally-switch, attract, aura-sphere, baton-pass, body-slam, breaking-swipe, bulldoze, calm-mind, captivate, charge-beam, charm, chilling-water, confide, cut, defog, disarming-voice, dive, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, draining-kiss, dream-eater, dual-wingbeat, earthquake, endure, energy-ball, facade, flash, fly, frustration, future-sight, giga-impact, grass-knot, helping-hand, hidden-power, hone-claws, hyper-beam, ice-beam, icy-wind, light-screen, liquidation, magic-room, mystical-fire, natural-gift, outrage, protect, psych-up, psychic, psycho-cut, psyshock, rain-dance, reflect, rest, retaliate, return, roar, roost, round, safeguard, sandstorm, scale-shot, secret-power, shadow-ball, shadow-claw, shock-wave, sleep-talk, snore, solar-beam, steel-wing, stored-power, substitute, sunny-day, surf, swagger, swift, tailwind, take-down, telekinesis, tera-blast, thunder, thunder-wave, thunderbolt, toxic, tri-attack, trick, water-pulse, waterfall, weather-ball, whirlpool, zen-headbutt]
+      tutorMoves: [ally-switch, covet, defog, dive, draco-meteor, dragon-pulse, dual-wingbeat, fury-cutter, helping-hand, icy-wind, laser-focus, last-resort, magic-coat, magic-room, mud-slap, outrage, role-play, roost, scale-shot, shock-wave, sleep-talk, snore, sucker-punch, swift, tailwind, telekinesis, trick, twister, water-pulse, zen-headbutt]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: latios
+    set:
+      levelUpMoves: {1: [dragon-dance, dragon-pulse, heal-block, heal-pulse, helping-hand, memento, power-split, psywave, safeguard, stored-power, telekinesis], 4: [protect], 10: [recover], 13: [refresh], 15: [confusion], 20: [dragon-breath, tailwind], 24: [luster-purge], 28: [psycho-shift], 30: [ally-switch], 40: [zen-headbutt], 51: [psychic], 55: [simple-beam]}
+      tmMoves: [aerial-ace, agility, air-cutter, air-slash, ally-switch, attract, aura-sphere, baton-pass, body-slam, breaking-swipe, bulldoze, calm-mind, captivate, charge-beam, chilling-water, confide, cut, defog, dive, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dream-eater, dual-wingbeat, earthquake, endure, energy-ball, facade, flash, flip-turn, fly, frustration, future-sight, giga-impact, grass-knot, helping-hand, hidden-power, hone-claws, hyper-beam, ice-beam, icy-wind, light-screen, liquidation, mystical-fire, natural-gift, outrage, protect, psych-up, psychic, psychic-noise, psycho-cut, psyshock, rain-dance, reflect, rest, retaliate, return, roar, roost, round, safeguard, sandstorm, scale-shot, secret-power, shadow-ball, shadow-claw, shock-wave, sleep-talk, snore, solar-beam, steel-wing, stored-power, substitute, sunny-day, surf, swagger, swift, tailwind, take-down, telekinesis, tera-blast, thunder, thunder-wave, thunderbolt, toxic, tri-attack, trick, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
+      tutorMoves: [ally-switch, defog, dive, draco-meteor, dragon-pulse, dual-wingbeat, fury-cutter, helping-hand, icy-wind, laser-focus, last-resort, magic-coat, mud-slap, outrage, roost, scale-shot, shock-wave, sleep-talk, snore, swift, tailwind, telekinesis, trick, twister, water-pulse, wonder-room, zen-headbutt]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: rayquaza
+    set:
+      levelUpMoves: {1: [air-slash, ancient-power, dragon-ascent, scary-face, twister], 9: [crunch], 18: [dragon-dance], 20: [dragon-claw, hyper-voice], 27: [extreme-speed], 30: [rest], 36: [dragon-pulse], 45: [fly], 50: [outrage], 65: [hyper-beam], 72: [hurricane]}
+      tmMoves: [aerial-ace, air-slash, avalanche, blizzard, body-slam, breaking-swipe, brick-break, brutal-swing, bulk-up, bulldoze, confide, cosmic-power, crunch, dive, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, echoed-voice, endure, energy-ball, facade, fire-blast, flamethrower, fling, fly, focus-blast, frustration, giga-impact, gyro-ball, helping-hand, hidden-power, hone-claws, hurricane, hydro-pump, hyper-beam, hyper-voice, ice-beam, icy-wind, incinerate, iron-head, iron-tail, meteor-beam, natural-gift, outrage, overheat, protect, psych-up, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, sandstorm, scale-shot, scary-face, secret-power, shadow-claw, shock-wave, sky-drop, sleep-talk, snore, solar-beam, stealth-rock, stone-edge, strength, substitute, sunny-day, surf, swagger, swift, swords-dance, tailwind, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, u-turn, uproar, water-pulse, waterfall, whirlpool, wild-charge]
+      tutorMoves: [ancient-power, aqua-tail, bind, defog, dive, draco-meteor, dragon-ascent, dragon-pulse, earth-power, fury-cutter, headbutt, hyper-voice, icy-wind, iron-head, iron-tail, meteor-beam, mud-slap, outrage, scale-shot, shock-wave, sleep-talk, snore, swift, tailwind, twister, uproar, water-pulse]
+
+  - type: species
+    id: reshiram
+    set:
+      levelUpMoves: {1: [ancient-power, dragon-breath, dragon-rage, fire-fang, noble-roar], 8: [imprison, slash], 16: [crunch], 22: [flamethrower], 24: [extrasensory], 32: [dragon-pulse], 48: [fusion-flare], 56: [hyper-voice], 64: [fire-blast], 80: [outrage], 88: [blue-flare]}
+      tmMoves: [body-press, body-slam, breaking-swipe, brutal-swing, confide, crunch, cut, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earth-power, echoed-voice, endure, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, fling, fly, focus-blast, frustration, giga-impact, heat-crash, heat-wave, helping-hand, hidden-power, hone-claws, hyper-beam, hyper-voice, imprison, incinerate, light-screen, mystical-fire, outrage, overheat, payback, protect, psychic, rain-dance, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, safeguard, scale-shot, scary-face, scorching-sands, secret-power, shadow-ball, shadow-claw, sleep-talk, snore, solar-beam, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, tailwind, take-down, tera-blast, toxic, weather-ball, will-o-wisp, zen-headbutt]
+      tutorMoves: [defog, draco-meteor, dragon-pulse, dual-wingbeat, earth-power, heat-wave, hyper-voice, laser-focus, outrage, roost, scale-shot, scorching-sands, sleep-talk, snore, tailwind, zen-headbutt]
+
+  - type: species
+    id: zekrom
+    set:
+      levelUpMoves: {1: [ancient-power, dragon-breath, dragon-rage, noble-roar, thunder-fang], 8: [imprison, slash], 16: [crunch], 22: [thunderbolt], 24: [zen-headbutt], 32: [dragon-claw], 48: [fusion-bolt], 56: [hyper-voice], 64: [thunder], 80: [outrage], 88: [bolt-strike]}
+      tmMoves: [body-press, body-slam, breaking-swipe, brick-break, brutal-swing, charge, charge-beam, confide, crunch, cut, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earth-power, echoed-voice, electric-terrain, electro-ball, endure, facade, flash, flash-cannon, fling, fly, focus-blast, focus-punch, frustration, giga-impact, haze, helping-hand, hidden-power, hone-claws, hyper-beam, hyper-voice, imprison, light-screen, outrage, payback, protect, psychic, rain-dance, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, safeguard, scale-shot, scary-face, secret-power, shadow-ball, shadow-claw, sleep-talk, snore, stealth-rock, steel-wing, stone-edge, strength, substitute, sunny-day, supercell-slam, swagger, swift, tailwind, take-down, tera-blast, thunder, thunder-fang, thunder-punch, thunder-wave, thunderbolt, toxic, volt-switch, weather-ball, wild-charge, zen-headbutt]
+      tutorMoves: [defog, draco-meteor, dragon-pulse, dual-wingbeat, earth-power, hyper-voice, laser-focus, magnet-rise, outrage, rising-voltage, roost, scale-shot, shock-wave, signal-beam, sleep-talk, snore, tailwind, thunder-punch, zen-headbutt]
+
+  - type: species
+    id: kyurem
+    set:
+      levelUpMoves: {1: [ancient-power, dragon-breath, dragon-rage, freeze-dry, icy-wind, noble-roar], 8: [imprison, slash], 16: [endeavor], 22: [ice-beam], 24: [dragon-pulse], 40: [hyper-voice], 43: [scary-face], 50: [glaciate], 56: [blizzard], 72: [outrage], 88: [sheer-cold]}
+      tmMoves: [aerial-ace, avalanche, blizzard, body-press, body-slam, breaking-swipe, brutal-swing, confide, cut, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earth-power, echoed-voice, endeavor, endure, facade, flash-cannon, fling, fly, focus-blast, frustration, giga-impact, hail, helping-hand, hidden-power, hone-claws, hyper-beam, hyper-voice, ice-beam, ice-fang, icicle-spear, icy-wind, imprison, iron-head, light-screen, outrage, payback, protect, psychic, rain-dance, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, safeguard, scale-shot, scary-face, secret-power, shadow-ball, shadow-claw, sleep-talk, snore, snowscape, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, toxic, weather-ball, zen-headbutt]
+      tutorMoves: [draco-meteor, dragon-pulse, dual-wingbeat, earth-power, endeavor, hyper-voice, icy-wind, iron-head, laser-focus, outrage, roost, scale-shot, signal-beam, sleep-talk, snore, zen-headbutt]
+
+  - type: species
+    id: kyurem-zekrom-fusion-forme
+    set:
+      tmMoves: [aerial-ace, avalanche, blizzard, body-press, body-slam, breaking-swipe, brutal-swing, confide, cut, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earth-power, echoed-voice, endeavor, endure, facade, flash-cannon, fling, fly, focus-blast, frustration, giga-impact, hail, helping-hand, hidden-power, hone-claws, hyper-beam, hyper-voice, ice-beam, ice-fang, icicle-spear, icy-wind, imprison, iron-head, light-screen, outrage, payback, protect, psychic, rain-dance, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, safeguard, scale-shot, scary-face, secret-power, shadow-ball, shadow-claw, sleep-talk, snore, snowscape, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, toxic, weather-ball, zen-headbutt]
+      tutorMoves: [draco-meteor, dragon-pulse, dual-wingbeat, earth-power, endeavor, hyper-voice, icy-wind, iron-head, laser-focus, outrage, roost, scale-shot, signal-beam, sleep-talk, snore, zen-headbutt]
+
+  - type: species
+    id: kyurem-reshiram-fusion-forme
+    set:
+      tmMoves: [aerial-ace, avalanche, blizzard, body-press, body-slam, breaking-swipe, brutal-swing, confide, cut, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earth-power, echoed-voice, endeavor, endure, facade, flash-cannon, fling, fly, focus-blast, frustration, giga-impact, hail, helping-hand, hidden-power, hone-claws, hyper-beam, hyper-voice, ice-beam, ice-fang, icicle-spear, icy-wind, imprison, iron-head, light-screen, outrage, payback, protect, psychic, rain-dance, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, safeguard, scale-shot, scary-face, secret-power, shadow-ball, shadow-claw, sleep-talk, snore, snowscape, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, toxic, weather-ball, zen-headbutt]
+      tutorMoves: [draco-meteor, dragon-pulse, dual-wingbeat, earth-power, endeavor, hyper-voice, icy-wind, iron-head, laser-focus, outrage, roost, scale-shot, signal-beam, sleep-talk, snore, zen-headbutt]
+
+  - type: species
+    id: zygarde
+    set:
+      levelUpMoves: {1: [bind, bite, bulldoze, core-enforcer, dragon-breath, glare, thousand-arrows, thousand-waves], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil, dragon-dance], 80: [outrage], 88: [extreme-speed]}
+      tmMoves: [body-slam, breaking-swipe, brick-break, bulldoze, confide, crunch, dig, double-team, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, focus-blast, frustration, giga-impact, grass-knot, hidden-power, high-horsepower, hyper-beam, hyper-voice, iron-tail, outrage, payback, protect, rest, retaliate, return, reversal, rock-slide, rock-smash, round, safeguard, sandstorm, secret-power, sleep-talk, sludge-wave, snore, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, swagger, swift, toxic, zen-headbutt]
+      tutorMoves: [bind, block, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]

@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { tokens, compareEntries, similarity } = require('../scripts/reference/compare.js');
-const { KINDS } = require('../scripts/reference/read-reference.js');
+const { KINDS, READERS } = require('../scripts/reference/read-reference.js');
 const { compareReference } = require('../scripts/compare-reference.js');
 const { wordDiff, kindPage } = require('../scripts/reference/report.js');
 const catalog = require('../catalog.json');
@@ -101,4 +101,12 @@ test('a Move made for the homebrew keeps its model, and unknown names are report
   assert.deepEqual(changes['Level Up Moves'], { field: 'Level Up Moves', removed: ['7 Ember'], added: ['5 Ember', 'Evo Crush'] });
   assert.deepEqual(changes['Level Up: Legacy'].added, ['5 Ember (X/Y)']);
   assert.deepEqual(links.filter(link => link.kind !== 'Capabilities').map(link => link.name).sort(), ['Blaze', 'Nowhere']);
+});
+
+test('a Move written as a plain name keeps its Heart Scale mark apart', () => {
+  const [species] = READERS.species([{
+    Species: 'Bisharp', 'Base Stats': { HP: 7 }, 'Basic Information': { Type: ['Dark', 'Steel'] }, Evolution: [], Capabilities: [], Skills: {},
+    'Other Information': { Genders: '50.0% Male / 50.0% Female' }, Moves: { 'TM/Tutor Moves List': ['Brick Break (N)', 'Dig'] }
+  }]);
+  assert.deepEqual([species.fields['TM/Tutor Moves'], species.fields['Heart Scale Moves']], [['Brick Break', 'Dig'], ['Brick Break']]);
 });

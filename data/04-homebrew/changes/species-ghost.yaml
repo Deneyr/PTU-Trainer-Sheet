@@ -1,0 +1,190 @@
+# What the homebrew changes in the species of the base version whose family has the first Type Ghost, in the order of the book:
+# their Move lists, and some Abilities, Base Stats, Gender Ratios and Evolutions. What the reference only loses from the book is
+# kept as in the book.
+
+changes:
+  - type: species
+    id: gastly
+    set:
+      levelUpMoves: {1: [astonish, confuse-ray, hypnosis, lick, smog], 5: [spite], 7: [poison-gas], 8: [mean-look], 12: [curse, night-shade, payback], 14: [will-o-wisp], 18: [venoshock], 19: [sucker-punch], 21: [toxic], 24: [hex], 26: [shadow-ball], 28: [dark-pulse], 33: [dream-eater], 40: [destiny-bond], 43: [nightmare]}
+      tmMoves: [acid-spray, ally-switch, attract, captivate, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, dream-eater, embargo, endure, energy-ball, explosion, facade, fire-punch, foul-play, frustration, giga-drain, gunk-shot, haze, headbutt, hex, hidden-power, ice-punch, icy-wind, imprison, infestation, mega-drain, nasty-plot, natural-gift, night-shade, pain-split, payback, poison-jab, poltergeist, protect, psych-up, psychic, rain-dance, rest, return, round, scary-face, secret-power, self-destruct, shadow-ball, skill-swap, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snatch, snore, spite, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, thunder, thunder-punch, thunderbolt, torment, toxic, trick, trick-room, uproar, venoshock, will-o-wisp, wonder-room]
+      eggMoves: [astonish, clear-smog, disable, explosion, fire-punch, grudge, haze, ice-punch, perish-song, psywave, reflect-type, scary-face, smog, thunder-punch, toxic, will-o-wisp]
+      tutorMoves: [ally-switch, corrosive-gas, dark-pulse, fire-punch, foul-play, giga-drain, ice-punch, icy-wind, knock-off, ominous-wind, pain-split, poltergeist, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, uproar, wonder-room]
+      abilities: {basic: [levitate], advanced: [cursed-body, frighten, spiteful-intervention], high: [soulstealer]}
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: haunter
+    set:
+      levelUpMoves: {1: [astonish, lick, smog], 5: [confuse-ray, spite], 7: [poison-gas], 8: [mean-look], 12: [curse, night-shade, payback], 14: [will-o-wisp], 18: [venoshock], 19: [sucker-punch], 21: [toxic], 24: [hex], 25: [hypnosis], 30: [shadow-ball], 36: [dark-pulse], 39: [dream-eater], 50: [destiny-bond], 55: [nightmare], Evo: [shadow-punch]}
+      tmMoves: [acid-spray, ally-switch, attract, captivate, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, dream-eater, embargo, encore, endure, energy-ball, explosion, facade, fire-punch, fling, focus-blast, foul-play, frustration, giga-drain, gunk-shot, haze, headbutt, hex, hidden-power, ice-punch, icy-wind, imprison, infestation, mega-drain, metronome, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poison-jab, poltergeist, protect, psych-up, psychic, rain-dance, rest, return, round, scary-face, secret-power, self-destruct, shadow-ball, shadow-claw, skill-swap, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snatch, snore, spite, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, thunder, thunder-punch, thunderbolt, torment, toxic, toxic-spikes, trick, trick-room, uproar, venoshock, will-o-wisp, wonder-room]
+      tutorMoves: [ally-switch, corrosive-gas, dark-pulse, fire-punch, foul-play, giga-drain, ice-punch, icy-wind, knock-off, ominous-wind, pain-split, poltergeist, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, uproar, wonder-room]
+      abilities: {basic: [levitate], advanced: [cursed-body, frighten, spiteful-intervention], high: [soulstealer]}
+
+  - type: species
+    id: gengar
+    set:
+      levelUpMoves: {1: [astonish, lick, smog], 5: [confuse-ray, spite], 7: [poison-gas], 8: [mean-look], 12: [curse, night-shade, payback], 14: [will-o-wisp], 18: [venoshock], 19: [sucker-punch], 21: [toxic], 24: [hex], 25: [hypnosis], 30: [shadow-ball], 36: [dark-pulse], 39: [dream-eater], 50: [destiny-bond], 55: [nightmare], Evo: [shadow-punch]}
+      tmMoves: [acid-spray, ally-switch, attract, body-slam, brick-break, captivate, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, drain-punch, dream-eater, embargo, encore, endure, energy-ball, explosion, facade, fire-punch, fling, focus-blast, focus-punch, foul-play, frustration, giga-drain, giga-impact, gunk-shot, haze, headbutt, hex, hidden-power, hyper-beam, ice-punch, icy-wind, imprison, infestation, knock-off, mega-drain, mega-kick, mega-punch, metronome, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poison-jab, poltergeist, power-up-punch, protect, psych-up, psychic, psychic-noise, rain-dance, rest, return, rock-smash, round, scary-face, secret-power, seismic-toss, self-destruct, shadow-ball, shadow-claw, skill-swap, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snatch, snore, spite, strength, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, torment, toxic, toxic-spikes, trick, trick-room, uproar, venoshock, will-o-wisp, wonder-room]
+      tutorMoves: [ally-switch, corrosive-gas, dark-pulse, disable, drain-punch, fire-punch, focus-punch, foul-play, giga-drain, haze, headbutt, ice-punch, icy-wind, knock-off, laser-focus, ominous-wind, pain-split, perish-song, poltergeist, reflect-type, role-play, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, uproar, wonder-room]
+      heartScaleMoves: [disable, haze, perish-song, reflect-type]
+      abilities: {basic: [levitate], advanced: [cursed-body, frighten, spiteful-intervention], high: [soulstealer]}
+
+  - type: species
+    id: duskull
+    set:
+      levelUpMoves: {1: [absorb, astonish, leer, night-shade], 4: [disable], 8: [shadow-sneak], 9: [foresight], 12: [confuse-ray], 18: [leech-life], 20: [payback], 22: [pursuit], 24: [will-o-wisp], 25: [dark-pulse], 28: [mean-look], 30: [curse], 32: [hex], 40: [shadow-ball], 43: [psychic], 44: [future-sight]}
+      tmMoves: [ally-switch, attract, blizzard, body-slam, calm-mind, captivate, charge-beam, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, facade, flash, fling, frustration, future-sight, gravity, haze, helping-hand, hex, hidden-power, ice-beam, icy-wind, imprison, infestation, leech-life, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, protect, psych-up, psychic, rain-dance, rest, return, revenge, round, secret-power, shadow-ball, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, torment, toxic, trick, trick-room, will-o-wisp, wonder-room]
+      eggMoves: [dark-pulse, destiny-bond, feint-attack, grudge, haze, imprison, memento, ominous-wind, pain-split, skill-swap]
+      tutorMoves: [ally-switch, dark-pulse, gravity, headbutt, icy-wind, ominous-wind, pain-split, poltergeist, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, trick, wonder-room]
+
+  - type: species
+    id: dusclops
+    set:
+      levelUpMoves: {1: [absorb, leer], 6: [disable], 9: [astonish, foresight], 12: [confuse-ray], 16: [night-shade], 17: [shadow-sneak], 18: [leech-life], 20: [payback], 22: [pursuit], 24: [will-o-wisp], 25: [dark-pulse], 28: [mean-look], 30: [curse], 32: [hex], 42: [shadow-ball], 43: [psychic], 48: [future-sight], Evo: [shadow-punch]}
+      tmMoves: [ally-switch, attract, blizzard, body-slam, brick-break, bulldoze, calm-mind, captivate, charge-beam, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, earthquake, embargo, endure, facade, fire-punch, flash, fling, focus-punch, frustration, future-sight, giga-impact, gravity, haze, helping-hand, hex, hidden-power, hyper-beam, ice-beam, ice-punch, icy-wind, imprison, infestation, leech-life, mega-kick, mega-punch, metronome, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, power-up-punch, protect, psych-up, psychic, rain-dance, rest, return, revenge, rock-slide, rock-smash, rock-tomb, round, secret-power, shadow-ball, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, strength, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, thunder-punch, torment, toxic, trick, trick-room, will-o-wisp, wonder-room]
+      tutorMoves: [ally-switch, bind, dark-pulse, fire-punch, focus-punch, gravity, headbutt, ice-punch, icy-wind, mud-slap, ominous-wind, pain-split, poltergeist, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, wonder-room]
+      heartScaleMoves: [bind, fire-punch, gravity, ice-punch, thunder-punch]
+
+  - type: species
+    id: dusknoir
+    set:
+      levelUpMoves: {1: [absorb, leer], 6: [disable], 9: [astonish, foresight], 12: [confuse-ray], 16: [night-shade], 17: [shadow-sneak], 18: [leech-life], 20: [payback], 22: [pursuit], 24: [will-o-wisp], 25: [dark-pulse], 28: [mean-look], 30: [curse], 32: [hex], 37: [shadow-punch], 42: [shadow-ball], 43: [psychic], 48: [future-sight], 54: [destiny-bond]}
+      tmMoves: [ally-switch, attract, blizzard, body-slam, brick-break, bulldoze, calm-mind, captivate, charge-beam, confide, confuse-ray, curse, dark-pulse, darkest-lariat, double-team, dream-eater, earthquake, embargo, endure, facade, fire-punch, flash, fling, focus-blast, focus-punch, frustration, future-sight, giga-impact, gravity, hard-press, haze, helping-hand, hex, hidden-power, hyper-beam, ice-beam, ice-punch, icy-wind, imprison, infestation, leech-life, mega-kick, mega-punch, metronome, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, power-up-punch, protect, psych-up, psychic, rain-dance, rest, return, revenge, rock-slide, rock-smash, rock-tomb, round, secret-power, shadow-ball, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, strength, substitute, sunny-day, swagger, swift, taunt, telekinesis, tera-blast, thief, thunder-punch, torment, toxic, trick, trick-room, will-o-wisp, wonder-room]
+      tutorMoves: [ally-switch, bind, dark-pulse, fire-punch, focus-punch, gravity, headbutt, ice-punch, icy-wind, laser-focus, mud-slap, ominous-wind, pain-split, poltergeist, skill-swap, skitter-smack, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, thunder-punch, trick, wonder-room]
+      heartScaleMoves: [bind, fire-punch, gravity, ice-punch, thunder-punch]
+
+  - type: species
+    id: litwick
+    set:
+      levelUpMoves: {1: [astonish, ember, smog], 3: [minimize], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [hex, will-o-wisp], 20: [flame-burst], 24: [imprison], 32: [curse], 33: [memento], 36: [shadow-ball], 38: [inferno], 48: [pain-split], 52: [overheat]}
+      tmMoves: [ally-switch, attract, burning-jealousy, calm-mind, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, haze, heat-wave, hex, hidden-power, imprison, incinerate, mystical-fire, night-shade, overheat, pain-split, payback, poltergeist, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, shadow-ball, skitter-smack, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, taunt, telekinesis, temper-flare, tera-blast, thief, toxic, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, burning-jealousy, dark-pulse, heat-wave, pain-split, poltergeist, shock-wave, skitter-smack, sleep-talk, snore, spite, telekinesis, trick]
+
+  - type: species
+    id: lampent
+    set:
+      levelUpMoves: {1: [astonish, ember], 3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [hex, will-o-wisp], 20: [flame-burst], 24: [imprison], 32: [curse], 33: [memento], 36: [shadow-ball], 38: [inferno], 52: [pain-split], 58: [overheat]}
+      tmMoves: [ally-switch, attract, burning-jealousy, calm-mind, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, haze, heat-wave, hex, hidden-power, imprison, incinerate, lash-out, mystical-fire, night-shade, overheat, pain-split, payback, poltergeist, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, shadow-ball, skitter-smack, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, taunt, telekinesis, temper-flare, tera-blast, thief, toxic, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, burning-jealousy, dark-pulse, heat-wave, pain-split, poltergeist, shock-wave, skitter-smack, sleep-talk, snore, spite, telekinesis, trick]
+
+  - type: species
+    id: chandelure
+    set:
+      levelUpMoves: {3: [minimize], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [hex, will-o-wisp], 20: [flame-burst], 24: [imprison], 32: [curse], 33: [memento], 36: [shadow-ball], 38: [inferno], 48: [pain-split], 52: [overheat]}
+      tmMoves: [ally-switch, attract, burning-jealousy, calm-mind, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, giga-impact, haze, heat-wave, hex, hidden-power, hyper-beam, imprison, incinerate, lash-out, mystical-fire, night-shade, overheat, pain-split, payback, poltergeist, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, shadow-ball, skitter-smack, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, taunt, telekinesis, temper-flare, tera-blast, thief, toxic, trailblaze, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, burning-jealousy, confuse-ray, curse, dark-pulse, fire-spin, flame-burst, heat-wave, hex, imprison, inferno, laser-focus, memento, minimize, night-shade, overheat, pain-split, poltergeist, shadow-ball, shock-wave, skitter-smack, sleep-talk, snore, spite, telekinesis, trick, will-o-wisp, astonish, ember, smog]
+      heartScaleMoves: [confuse-ray, curse, fire-spin, flame-burst, hex, imprison, inferno, memento, minimize, night-shade, overheat, pain-split, shadow-ball, will-o-wisp, astonish, ember, smog]
+
+  - type: species
+    id: misdreavus
+    set:
+      levelUpMoves: {1: [confusion, growl, psywave, shadow-sneak], 5: [spite], 10: [astonish], 11: [hypnosis], 14: [confuse-ray], 19: [mean-look], 23: [hex, psybeam], 25: [extrasensory], 28: [pain-split], 32: [payback], 37: [shadow-ball], 41: [perish-song], 46: [grudge], 50: [power-gem]}
+      tmMoves: [aerial-ace, attract, burning-jealousy, calm-mind, captivate, charge-beam, charm, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, draining-kiss, dream-eater, echoed-voice, embargo, endure, energy-ball, facade, fake-tears, flash, foul-play, frustration, future-sight, giga-impact, grass-knot, helping-hand, hex, hidden-power, hyper-beam, hyper-voice, icy-wind, imprison, magical-leaf, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, power-gem, protect, psybeam, psych-up, psychic, psychic-noise, psyshock, rain-dance, rest, return, round, scary-face, secret-power, shadow-ball, shock-wave, skill-swap, sleep-talk, snatch, snowscape, spite, stored-power, substitute, sunny-day, swagger, swift, taunt, telekinesis, tera-blast, thief, thunder, thunder-wave, thunderbolt, torment, toxic, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, dark-pulse, foul-play, headbutt, heal-bell, hyper-voice, icy-wind, magic-coat, magic-room, ominous-wind, pain-split, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, swift, telekinesis, trick, uproar, wonder-room]
+
+  - type: species
+    id: mismagius
+    set:
+      levelUpMoves: {5: [spite], 6: [confusion], 10: [astonish], 11: [hypnosis], 14: [confuse-ray], 18: [hex], 19: [mean-look], 23: [hex, psybeam], 25: [extrasensory], 28: [pain-split], 32: [payback], 34: [power-gem], 37: [shadow-ball], 41: [perish-song], 43: [shadow-ball], 46: [grudge], 50: [power-gem]}
+      tmMoves: [aerial-ace, attract, burning-jealousy, calm-mind, captivate, charge-beam, charm, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, draining-kiss, dream-eater, echoed-voice, embargo, endure, energy-ball, facade, fake-tears, flash, foul-play, frustration, future-sight, giga-impact, grass-knot, helping-hand, hex, hidden-power, hyper-beam, hyper-voice, icy-wind, imprison, lash-out, magical-leaf, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, power-gem, protect, psybeam, psych-up, psychic, psychic-noise, psyshock, rain-dance, rest, return, round, scary-face, secret-power, shadow-ball, shock-wave, skill-swap, sleep-talk, snatch, snowscape, spite, stored-power, substitute, sunny-day, swagger, swift, taunt, telekinesis, tera-blast, thief, thunder, thunder-wave, thunderbolt, torment, toxic, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, astonish, confuse-ray, dark-pulse, foul-play, grudge, headbutt, heal-bell, hyper-voice, icy-wind, laser-focus, lucky-chant, magic-coat, magic-room, magical-leaf, mean-look, mystical-fire, ominous-wind, pain-split, payback, perish-song, phantom-force, psybeam, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, swift, telekinesis, trick, uproar, wonder-room, growl, psywave, shadow-sneak, confusion]
+      heartScaleMoves: [astonish, confuse-ray, grudge, lucky-chant, magical-leaf, mean-look, mystical-fire, pain-split, payback, perish-song, phantom-force, psybeam, spite, growl, psywave, shadow-sneak, confusion]
+
+  - type: species
+    id: shuppet
+    set:
+      levelUpMoves: {1: [astonish, knock-off], 4: [screech], 7: [night-shade], 10: [spite], 13: [curse, shadow-sneak, will-o-wisp], 19: [feint-attack, pain-split], 22: [hex], 30: [shadow-ball], 34: [embargo, role-play, sucker-punch], 42: [snatch, trick], 46: [grudge], 48: [phantom-force]}
+      tmMoves: [attract, calm-mind, captivate, charge-beam, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, dream-eater, embargo, encore, endure, facade, flash, foul-play, frustration, gunk-shot, helping-hand, hex, hidden-power, icy-wind, imprison, lash-out, metronome, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, pounce, protect, psybeam, psych-up, psychic, rain-dance, rest, return, round, scary-face, secret-power, shadow-ball, shock-wave, skill-swap, skitter-smack, sleep-talk, snatch, spite, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, thunder, thunder-wave, thunderbolt, torment, toxic, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, dark-pulse, foul-play, gunk-shot, headbutt, icy-wind, knock-off, magic-coat, magic-room, ominous-wind, pain-split, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, trick]
+
+  - type: species
+    id: banette
+    set:
+      levelUpMoves: {4: [screech], 5: [night-shade], 10: [spite], 13: [curse, shadow-sneak, will-o-wisp], 19: [feint-attack, pain-split], 22: [hex], 30: [shadow-ball], 34: [embargo, role-play, sucker-punch], 46: [snatch, trick], 52: [grudge], 53: [phantom-force], Evo: [knock-off]}
+      tmMoves: [attract, burning-jealousy, calm-mind, captivate, charge-beam, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, dream-eater, embargo, encore, endure, facade, flash, fling, foul-play, frustration, giga-impact, gunk-shot, helping-hand, hex, hidden-power, hyper-beam, icy-wind, imprison, infestation, knock-off, lash-out, metronome, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, pounce, protect, psybeam, psych-up, psychic, rain-dance, rest, return, round, scary-face, secret-power, shadow-ball, shadow-claw, shock-wave, skill-swap, skitter-smack, sleep-talk, snatch, spite, substitute, sunny-day, swagger, swords-dance, taunt, telekinesis, tera-blast, thief, throat-chop, thunder, thunder-wave, thunderbolt, torment, toxic, trailblaze, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, dark-pulse, foul-play, gunk-shot, headbutt, icy-wind, knock-off, magic-coat, magic-room, mud-slap, ominous-wind, pain-split, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, throat-chop, trick]
+
+  - type: species
+    id: drifloon
+    set:
+      levelUpMoves: {1: [astonish, confusion, constrict, minimize], 4: [gust], 5: [hypnosis], 8: [focus-energy], 12: [payback], 15: [calm-mind], 16: [hex], 20: [ominous-wind, shadow-ball], 22: [stockpile], 24: [spit-up, swallow], 25: [mystical-fire], 29: [extrasensory, self-destruct], 32: [destiny-bond], 33: [baton-pass], 40: [amnesia, tailwind], 43: [explosion]}
+      tmMoves: [acrobatics, aerial-ace, air-cutter, ally-switch, amnesia, attract, baton-pass, body-slam, brutal-swing, calm-mind, captivate, charge-beam, confide, curse, cut, defog, double-team, dream-eater, embargo, endure, explosion, facade, flash, fly, focus-energy, frustration, gyro-ball, haze, helping-hand, hex, hidden-power, icy-wind, imprison, knock-off, natural-gift, night-shade, pain-split, payback, phantom-force, protect, psybeam, psych-up, psychic, rain-dance, recycle, rest, return, round, secret-power, self-destruct, shadow-ball, shock-wave, silver-wind, skill-swap, sleep-talk, snore, spite, stored-power, substitute, sunny-day, swagger, swift, tailwind, telekinesis, temper-flare, tera-blast, thief, thunder, thunder-wave, thunderbolt, toxic, trick, trick-room, weather-ball, will-o-wisp]
+      tutorMoves: [air-cutter, ally-switch, bind, defog, icy-wind, knock-off, magic-coat, mud-slap, ominous-wind, pain-split, recycle, rollout, shock-wave, skill-swap, sleep-talk, snore, spite, sucker-punch, swift, tailwind, telekinesis, trick]
+
+  - type: species
+    id: drifblim
+    set:
+      levelUpMoves: {1: [confusion, constrict, minimize], 4: [astonish], 5: [hypnosis], 8: [gust], 12: [payback], 13: [focus-energy], 15: [calm-mind], 16: [hex], 20: [ominous-wind, shadow-ball], 22: [stockpile], 24: [spit-up, swallow], 25: [mystical-fire], 29: [extrasensory], 31: [self-destruct], 36: [destiny-bond], 37: [baton-pass], 46: [amnesia], 48: [tailwind], 51: [explosion], Evo: [phantom-force]}
+      tmMoves: [acrobatics, aerial-ace, air-cutter, air-slash, ally-switch, amnesia, attract, baton-pass, body-slam, brutal-swing, calm-mind, captivate, charge-beam, confide, curse, cut, defog, double-team, dream-eater, embargo, endure, explosion, facade, flash, fling, fly, focus-energy, frustration, giga-impact, gyro-ball, haze, helping-hand, hex, hidden-power, hyper-beam, icy-wind, imprison, knock-off, natural-gift, night-shade, pain-split, payback, phantom-force, protect, psybeam, psych-up, psychic, rain-dance, recycle, rest, return, round, secret-power, self-destruct, shadow-ball, shock-wave, silver-wind, skill-swap, sleep-talk, snore, spite, stored-power, substitute, sunny-day, swagger, swift, tailwind, telekinesis, temper-flare, tera-blast, thief, thunder, thunder-wave, thunderbolt, toxic, trick, trick-room, weather-ball, will-o-wisp]
+      tutorMoves: [air-cutter, ally-switch, bind, defog, icy-wind, knock-off, magic-coat, mud-slap, ominous-wind, pain-split, recycle, rollout, shock-wave, skill-swap, sleep-talk, snore, spite, strength-sap, sucker-punch, swift, tailwind, telekinesis, trick]
+      heartScaleMoves: [strength-sap]
+
+  - type: species
+    id: yamask
+    set:
+      levelUpMoves: {1: [astonish, protect], 4: [haze], 5: [disable], 8: [night-shade], 16: [will-o-wisp], 17: [hex], 20: [crafty-shield], 25: [ominous-wind], 28: [mean-look], 29: [curse], 32: [grudge], 33: [guard-split, power-split], 37: [shadow-ball], 44: [dark-pulse], 49: [destiny-bond]}
+      tmMoves: [ally-switch, attract, calm-mind, confide, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fake-tears, flash, frustration, hex, hidden-power, imprison, infestation, iron-defense, nasty-plot, payback, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, secret-power, shadow-ball, skill-swap, sleep-talk, snore, substitute, swagger, telekinesis, thief, toxic, toxic-spikes, trick, trick-room, will-o-wisp, wonder-room, zen-headbutt]
+      eggMoves: [ally-switch, crafty-shield, disable, endure, fake-tears, heal-block, imprison, memento, nasty-plot, nightmare, toxic-spikes]
+      tutorMoves: [after-you, ally-switch, block, dark-pulse, iron-defense, knock-off, magic-coat, pain-split, poltergeist, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, telekinesis, trick, wonder-room, zen-headbutt]
+
+  - type: species
+    id: cofagrigus
+    set:
+      levelUpMoves: {1: [astonish, protect], 5: [disable], 9: [haze], 13: [night-shade], 16: [will-o-wisp], 17: [hex], 20: [crafty-shield], 25: [ominous-wind], 28: [mean-look], 29: [curse], 32: [grudge], 33: [guard-split, power-split], 39: [shadow-ball], 50: [dark-pulse], 57: [destiny-bond], Evo: [scary-face, shadow-claw]}
+      tmMoves: [ally-switch, attract, body-press, calm-mind, confide, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fake-tears, flash, frustration, giga-impact, grass-knot, guard-swap, hex, hidden-power, hyper-beam, imprison, infestation, iron-defense, nasty-plot, payback, phantom-force, power-swap, protect, psych-up, psychic, rain-dance, rest, return, revenge, round, safeguard, scary-face, secret-power, shadow-ball, shadow-claw, skill-swap, sleep-talk, snore, substitute, swagger, telekinesis, thief, toxic, toxic-spikes, trick, trick-room, will-o-wisp, wonder-room, zen-headbutt]
+      tutorMoves: [after-you, ally-switch, block, dark-pulse, iron-defense, knock-off, magic-coat, pain-split, poltergeist, role-play, shock-wave, skill-swap, sleep-talk, snatch, snore, spite, telekinesis, trick, wonder-room, zen-headbutt]
+
+  - type: species
+    id: phantump
+    set:
+      levelUpMoves: {1: [astonish, confuse-ray, tackle], 4: [branch-poke], 8: [growth, leech-seed], 13: [ingrain], 16: [will-o-wisp], 19: [feint-attack], 20: [hex], 28: [curse, horn-leech], 35: [forests-curse], 36: [phantom-force], 39: [destiny-bond], 44: [wood-hammer]}
+      tmMoves: [ally-switch, attract, bulldoze, confide, confuse-ray, curse, cut, dark-pulse, dig, double-team, dream-eater, endure, energy-ball, facade, foul-play, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, hex, hidden-power, imprison, lash-out, magical-leaf, nature-power, night-shade, pain-split, phantom-force, poison-jab, poltergeist, protect, psych-up, psychic, rain-dance, reflect, rest, return, rock-slide, rock-smash, round, safeguard, secret-power, seed-bomb, shadow-ball, shadow-claw, skill-swap, skitter-smack, sleep-talk, snore, solar-beam, spite, strength, substitute, sunny-day, swagger, tera-blast, thief, toxic, trailblaze, trick, trick-room, venom-drench, will-o-wisp]
+      eggMoves: [ally-switch, bestow, disable, grudge, imprison, power-up-punch, sucker-punch, venom-drench]
+      tutorMoves: [ally-switch, foul-play, giga-drain, grassy-glide, magic-coat, pain-split, poltergeist, role-play, seed-bomb, skill-swap, skitter-smack, snore, spite, telekinesis, trick, worry-seed]
+
+  - type: species
+    id: trevenant
+    set:
+      levelUpMoves: {1: [tackle], 5: [astonish], 8: [growth], 12: [confuse-ray], 13: [ingrain], 16: [will-o-wisp], 19: [feint-attack], 20: [hex], 23: [leech-seed], 28: [curse, horn-leech], 35: [forests-curse], 36: [phantom-force], 39: [destiny-bond], 44: [wood-hammer], Evo: [shadow-claw]}
+      tmMoves: [ally-switch, attract, brutal-swing, bulldoze, burning-jealousy, calm-mind, confide, confuse-ray, curse, cut, dark-pulse, dig, double-team, drain-punch, dream-eater, earthquake, endure, energy-ball, facade, focus-blast, foul-play, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, haze, hex, hidden-power, hone-claws, hyper-beam, imprison, knock-off, lash-out, leaf-storm, magical-leaf, nature-power, night-shade, pain-split, phantom-force, poison-jab, poltergeist, power-up-punch, protect, psych-up, psychic, psychic-noise, rain-dance, reflect, rest, return, rock-slide, rock-smash, round, safeguard, scary-face, secret-power, seed-bomb, shadow-ball, shadow-claw, skill-swap, skitter-smack, sleep-talk, snore, solar-beam, spite, strength, substitute, sunny-day, swagger, take-down, tera-blast, thief, toxic, trailblaze, trick, trick-room, venom-drench, will-o-wisp, x-scissor]
+      tutorMoves: [ally-switch, block, branch-poke, drain-punch, foul-play, giga-drain, grassy-glide, magic-coat, pain-split, poltergeist, role-play, seed-bomb, skill-swap, skitter-smack, snore, spite, telekinesis, trick, worry-seed]
+      heartScaleMoves: [branch-poke]
+
+  - type: species
+    id: pumpkaboo
+    set:
+      levelUpMoves: {1: [astonish, confuse-ray, trick, trick-or-treat], 4: [scary-face, shadow-sneak], 11: [worry-seed], 12: [razor-leaf], 16: [leech-seed], 20: [bullet-seed], 32: [seed-bomb], 36: [shadow-ball], 42: [pain-split]}
+      tmMoves: [ally-switch, attract, bullet-seed, charge-beam, confide, dark-pulse, double-team, dream-eater, endure, energy-ball, explosion, facade, fire-blast, flame-charge, flamethrower, flash, foul-play, frustration, giga-drain, grass-knot, gyro-ball, hex, hidden-power, imprison, incinerate, light-screen, mystical-fire, nature-power, protect, psychic, rest, return, rock-slide, rock-smash, round, safeguard, scary-face, secret-power, seed-bomb, shadow-ball, skill-swap, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, thief, toxic, trick, trick-room, will-o-wisp]
+      eggMoves: [bestow, curse, destiny-bond, disable]
+      tutorMoves: [ally-switch, foul-play, giga-drain, grassy-glide, magic-coat, pain-split, poltergeist, role-play, seed-bomb, skill-swap, skitter-smack, spite, synthesis, telekinesis, trick, worry-seed]
+
+  - type: species
+    id: gourgeist
+    set:
+      levelUpMoves: {1: [astonish, confuse-ray], 4: [scary-face], 6: [trick-or-treat], 11: [worry-seed], 12: [razor-leaf], 16: [leech-seed], 20: [bullet-seed], 30: [shadow-sneak], 32: [seed-bomb], 36: [shadow-ball], 40: [trick], 42: [pain-split], 48: [phantom-force], 70: [explosion]}
+      tmMoves: [ally-switch, attract, brutal-swing, bullet-seed, charge-beam, confide, dark-pulse, double-team, dream-eater, endure, energy-ball, explosion, facade, fire-blast, flame-charge, flamethrower, flash, focus-blast, foul-play, frustration, giga-drain, giga-impact, grass-knot, gyro-ball, hex, hidden-power, hyper-beam, imprison, incinerate, light-screen, mystical-fire, nasty-plot, nature-power, phantom-force, power-whip, protect, psychic, rest, return, rock-slide, rock-smash, round, safeguard, scary-face, secret-power, seed-bomb, shadow-ball, skill-swap, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, thief, toxic, trick, trick-room, will-o-wisp]
+      tutorMoves: [ally-switch, foul-play, giga-drain, grassy-glide, magic-coat, moonblast, pain-split, poltergeist, role-play, seed-bomb, skill-swap, skitter-smack, spite, synthesis, telekinesis, trick, worry-seed]
+      heartScaleMoves: [moonblast]
+
+  - type: species
+    id: spiritomb
+    set:
+      levelUpMoves: {1: [confuse-ray, curse, night-shade, pursuit, spite], 5: [shadow-sneak], 7: [feint-attack], 13: [hypnosis], 15: [payback], 19: [dream-eater], 20: [nasty-plot], 25: [extrasensory, hex, ominous-wind], 30: [memento], 31: [sucker-punch], 45: [shadow-ball], 49: [dark-pulse]}
+      tmMoves: [ally-switch, attract, body-slam, burning-jealousy, calm-mind, captivate, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, facade, flash, foul-play, frustration, giga-impact, helping-hand, hex, hidden-power, hyper-beam, icy-wind, imprison, infestation, lash-out, nasty-plot, natural-gift, night-shade, pain-split, payback, phantom-force, poltergeist, protect, psybeam, psych-up, psychic, psyshock, quash, rain-dance, rest, retaliate, return, rock-tomb, round, scary-face, secret-power, shadow-ball, shock-wave, silver-wind, skill-swap, sleep-talk, snarl, snatch, snore, spite, stored-power, substitute, sunny-day, swagger, taunt, telekinesis, tera-blast, thief, torment, toxic, trick, trick-room, uproar, water-pulse, will-o-wisp, wonder-room]
+      eggMoves: [ally-switch, captivate, destiny-bond, disable, foul-play, grudge, imprison, nightmare, pain-split, shadow-sneak, smokescreen]
+      tutorMoves: [ally-switch, burning-jealousy, dark-pulse, foul-play, icy-wind, lash-out, ominous-wind, pain-split, poltergeist, shock-wave, sleep-talk, snatch, snore, spite, sucker-punch, telekinesis, trick, uproar, water-pulse, wonder-room]
+
+  - type: species
+    id: giratina-origin-forme
+    set:
+      levelUpMoves: {1: [defog, dragon-breath, scary-face, shadow-sneak], 6: [ominous-wind], 10: [ancient-power], 15: [slash], 21: [hex], 24: [destiny-bond], 28: [dragon-claw], 30: [shadow-ball], 33: [earth-power], 37: [aura-sphere], 40: [shadow-force], 42: [dragon-pulse, shadow-claw], 49: [pain-split], 50: [heal-block]}
+      tmMoves: [aerial-ace, aura-sphere, body-slam, breaking-swipe, brutal-swing, bulldoze, calm-mind, charge-beam, confide, confuse-ray, curse, cut, dark-pulse, defog, double-team, draco-meteor, dragon-claw, dragon-pulse, dragon-tail, dream-eater, dual-wingbeat, earth-power, earthquake, echoed-voice, endure, energy-ball, facade, fly, frustration, giga-impact, gravity, hex, hidden-power, hone-claws, hyper-beam, hyper-voice, icy-wind, iron-head, iron-tail, natural-gift, outrage, pain-split, payback, phantom-force, poltergeist, protect, psych-up, psychic, rain-dance, rest, return, roar, rock-climb, rock-smash, round, safeguard, scary-face, secret-power, shadow-ball, shadow-claw, shock-wave, silver-wind, skitter-smack, sleep-talk, snore, spite, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, take-down, telekinesis, tera-blast, thunder, thunder-wave, thunderbolt, toxic, will-o-wisp]
+      tutorMoves: [air-cutter, ancient-power, aqua-tail, dark-pulse, defog, draco-meteor, dragon-pulse, dual-wingbeat, earth-power, fury-cutter, gravity, headbutt, hyper-voice, icy-wind, iron-head, iron-tail, magic-coat, mud-slap, ominous-wind, outrage, poltergeist, shock-wave, sleep-talk, snore, spite, swift, tailwind, telekinesis, twister]
+
+  - type: species
+    id: giratina-altered-forme
+    set:
+      levelUpMoves: {1: [defog, dragon-breath, scary-face, shadow-sneak], 6: [ominous-wind], 10: [ancient-power], 15: [slash], 21: [hex], 24: [destiny-bond], 28: [dragon-claw], 33: [earth-power], 37: [aura-sphere], 40: [shadow-force], 42: [shadow-claw], 49: [pain-split], 50: [heal-block]}
+      tmMoves: [aerial-ace, aura-sphere, body-slam, breaking-swipe, brutal-swing, bulldoze, calm-mind, charge-beam, confide, confuse-ray, curse, cut, dark-pulse, defog, double-team, draco-meteor, dragon-claw, dragon-pulse, dragon-tail, dream-eater, dual-wingbeat, earth-power, earthquake, echoed-voice, endure, energy-ball, facade, fly, frustration, giga-impact, gravity, hex, hidden-power, hone-claws, hyper-beam, hyper-voice, icy-wind, iron-head, iron-tail, natural-gift, outrage, pain-split, payback, phantom-force, poltergeist, protect, psych-up, psychic, rain-dance, rest, return, roar, rock-climb, rock-smash, round, safeguard, scary-face, secret-power, shadow-ball, shadow-claw, shock-wave, silver-wind, skitter-smack, sleep-talk, snore, spite, steel-wing, stone-edge, strength, substitute, sunny-day, swagger, swift, take-down, telekinesis, tera-blast, thunder, thunder-wave, thunderbolt, toxic, will-o-wisp]
+      tutorMoves: [air-cutter, ancient-power, aqua-tail, dark-pulse, defog, draco-meteor, dragon-pulse, dual-wingbeat, earth-power, fury-cutter, gravity, headbutt, hyper-voice, icy-wind, iron-head, iron-tail, mud-slap, ominous-wind, outrage, pain-split, poltergeist, shock-wave, sleep-talk, snore, spite, swift, telekinesis, twister]

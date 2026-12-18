@@ -1,0 +1,523 @@
+# What the homebrew changes in the species of the base version whose family has the first Type Grass, in the order of the book:
+# their Move lists, and some Abilities, Base Stats, Gender Ratios and Evolutions. What the reference only loses from the book is
+# kept as in the book.
+
+changes:
+  - type: species
+    id: bulbasaur
+    set:
+      levelUpMoves: {1: [growl, tackle], 3: [vine-whip], 6: [growth], 7: [leech-seed], 12: [razor-leaf], 13: [poison-powder, sleep-powder], 15: [take-down], 18: [seed-bomb], 21: [sweet-scent], 27: [double-edge, synthesis], 30: [worry-seed], 33: [power-whip], 36: [solar-beam]}
+      tmMoves: [acid-spray, amnesia, attract, body-slam, bullet-seed, captivate, charm, confide, curse, cut, double-edge, double-team, echoed-voice, endure, energy-ball, facade, false-swipe, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, knock-off, leaf-storm, light-screen, magical-leaf, mega-drain, natural-gift, nature-power, outrage, power-whip, protect, reflect, rest, return, rock-smash, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, venoshock, weather-ball, work-up]
+      eggMoves: [amnesia, charm, curse, endure, giga-drain, grass-whistle, grassy-terrain, ingrain, leaf-storm, light-screen, magical-leaf, nature-power, petal-dance, power-whip, safeguard, skull-bash, sludge, toxic]
+      tutorMoves: [bind, fury-cutter, giga-drain, grass-pledge, grassy-glide, headbutt, knock-off, mud-slap, seed-bomb, sleep-talk, snore, string-shot, synthesis, worry-seed]
+
+  - type: species
+    id: ivysaur
+    set:
+      levelUpMoves: {1: [tackle], 3: [growl], 5: [vine-whip], 7: [leech-seed], 12: [razor-leaf], 13: [poison-powder, sleep-powder], 15: [take-down], 20: [seed-bomb], 23: [sweet-scent], 28: [growth], 31: [double-edge], 35: [synthesis], 36: [worry-seed], 44: [solar-beam], 45: [power-whip]}
+      tmMoves: [acid-spray, amnesia, attract, body-slam, bullet-seed, captivate, charm, confide, curse, cut, double-edge, double-team, echoed-voice, endure, energy-ball, facade, false-swipe, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, knock-off, leaf-storm, light-screen, magical-leaf, mega-drain, natural-gift, nature-power, outrage, power-whip, protect, reflect, rest, return, roar, rock-smash, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, venoshock, weather-ball, work-up]
+      tutorMoves: [bind, fury-cutter, giga-drain, grass-pledge, grassy-glide, headbutt, knock-off, mud-slap, seed-bomb, sleep-talk, snore, string-shot, synthesis, worry-seed]
+
+  - type: species
+    id: venusaur
+    set:
+      levelUpMoves: {1: [tackle], 3: [growl], 5: [vine-whip], 7: [leech-seed], 12: [razor-leaf], 13: [poison-powder, sleep-powder], 15: [take-down], 20: [seed-bomb], 23: [sweet-scent], 28: [growth], 31: [double-edge], 37: [synthesis], 39: [worry-seed], 51: [power-whip], 53: [solar-beam], Evo: [petal-blizzard, petal-dance]}
+      tmMoves: [acid-spray, amnesia, attract, body-slam, bulldoze, bullet-seed, captivate, charm, confide, curse, cut, double-edge, double-team, earth-power, earthquake, echoed-voice, endure, energy-ball, facade, false-swipe, flash, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, hyper-beam, knock-off, leaf-storm, light-screen, magical-leaf, mega-drain, natural-gift, nature-power, outrage, petal-blizzard, poison-jab, power-whip, protect, reflect, rest, return, roar, rock-climb, rock-smash, round, safeguard, scary-face, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, stomping-tantrum, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, venoshock, weather-ball, work-up]
+      tutorMoves: [amnesia, bind, block, frenzy-plant, fury-cutter, giga-drain, grass-pledge, grassy-glide, headbutt, knock-off, mud-slap, outrage, seed-bomb, sleep-talk, snore, stomping-tantrum, string-shot, synthesis, terrain-pulse, worry-seed]
+      heartScaleMoves: [amnesia]
+
+  - type: species
+    id: chikorita
+    set:
+      levelUpMoves: {1: [growl, tackle], 6: [razor-leaf], 9: [poison-powder], 12: [synthesis], 17: [reflect], 20: [magical-leaf], 23: [leech-seed, natural-gift, nature-power], 28: [sweet-scent], 31: [light-screen], 34: [body-slam], 39: [safeguard], 42: [aromatherapy, giga-drain], 45: [solar-beam]}
+      tmMoves: [attract, body-slam, bullet-seed, captivate, charm, confide, curse, cut, double-edge, double-team, echoed-voice, encore, endure, energy-ball, facade, fake-tears, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, iron-tail, leaf-storm, light-screen, magical-leaf, mud-slap, natural-gift, nature-power, protect, reflect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, solar-blade, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, work-up]
+      tutorMoves: [ancient-power, fury-cutter, giga-drain, grass-pledge, headbutt, iron-tail, magic-coat, mud-slap, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: bayleef
+    set:
+      levelUpMoves: {1: [growl, tackle], 6: [razor-leaf], 9: [poison-powder], 12: [synthesis], 18: [reflect], 22: [magical-leaf], 26: [leech-seed, natural-gift, nature-power], 32: [sweet-scent], 36: [light-screen], 40: [body-slam], 46: [safeguard], 50: [aromatherapy, giga-drain], 54: [solar-beam]}
+      tmMoves: [attract, body-slam, bullet-seed, captivate, charm, confide, curse, cut, double-edge, double-team, echoed-voice, encore, endure, energy-ball, facade, fake-tears, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, iron-tail, knock-off, leaf-storm, light-screen, magical-leaf, mud-slap, natural-gift, nature-power, protect, reflect, rest, return, rock-smash, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, solar-blade, stomping-tantrum, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, work-up]
+      tutorMoves: [ancient-power, fury-cutter, giga-drain, grass-pledge, headbutt, iron-tail, laser-focus, magic-coat, mud-slap, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: meganium
+    set:
+      levelUpMoves: {1: [growl, tackle], 6: [razor-leaf], 9: [poison-powder], 12: [synthesis], 18: [reflect], 22: [magical-leaf], 26: [leech-seed, natural-gift, nature-power], 34: [sweet-scent], 40: [light-screen], 46: [body-slam], 54: [safeguard], 60: [aromatherapy, giga-drain], 65: [solar-beam], 70: [petal-blizzard], Evo: [petal-dance]}
+      tmMoves: [attract, body-press, body-slam, bulldoze, bullet-seed, captivate, charm, confide, curse, cut, double-edge, double-team, dragon-tail, earthquake, echoed-voice, encore, endeavor, endure, energy-ball, facade, fake-tears, flash, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, iron-tail, knock-off, leaf-storm, light-screen, magical-leaf, mud-slap, natural-gift, nature-power, outrage, petal-blizzard, protect, reflect, rest, return, rock-climb, rock-smash, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, solar-blade, stomping-tantrum, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, weather-ball, work-up, zen-headbutt]
+      tutorMoves: [ancient-power, frenzy-plant, fury-cutter, giga-drain, grass-pledge, headbutt, iron-tail, laser-focus, magic-coat, mud-slap, outrage, seed-bomb, sleep-talk, snore, stomping-tantrum, synthesis, worry-seed]
+
+  - type: species
+    id: treecko
+    set:
+      levelUpMoves: {1: [leer, pound], 3: [leafage], 5: [absorb], 6: [quick-attack], 9: [mega-drain], 12: [detect], 15: [quick-guard], 16: [pursuit], 18: [assurance], 21: [giga-drain, screech], 24: [slam], 25: [agility], 27: [double-team], 30: [energy-ball], 36: [endeavor], 39: [leaf-storm]}
+      tmMoves: [acrobatics, aerial-ace, agility, assurance, attract, body-slam, breaking-swipe, brick-break, bullet-seed, captivate, confide, crunch, cut, dig, double-team, dragon-tail, drain-punch, endeavor, endure, energy-ball, facade, flash, fling, focus-punch, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, iron-tail, leaf-storm, low-kick, magical-leaf, mega-kick, mega-punch, natural-gift, nature-power, power-up-punch, protect, rest, return, rock-slide, rock-smash, rock-tomb, round, safeguard, screech, secret-power, seed-bomb, sleep-talk, snore, solar-beam, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thief, thunder-punch, toxic, trailblaze, upper-hand, work-up]
+      eggMoves: [absorb, bullet-seed, crunch, crush-claw, double-kick, dragon-breath, endeavor, grass-whistle, grassy-terrain, leaf-storm, leech-seed, magical-leaf, mud-sport, natural-gift, night-slash, razor-wind, slash, synthesis, worry-seed]
+      tutorMoves: [drain-punch, endeavor, focus-punch, fury-cutter, giga-drain, grass-pledge, grassy-glide, headbutt, iron-tail, low-kick, mud-slap, seed-bomb, sleep-talk, snore, swift, synthesis, thunder-punch, worry-seed]
+
+  - type: species
+    id: grovyle
+    set:
+      levelUpMoves: {1: [leer, pound], 5: [absorb], 9: [mega-drain, quick-attack], 12: [detect], 15: [quick-guard], 17: [pursuit], 20: [assurance], 23: [leaf-blade, screech], 25: [giga-drain], 28: [agility], 30: [slam], 35: [double-team], 43: [x-scissor], 48: [false-swipe], 50: [endeavor], 55: [leaf-storm], Evo: [fury-cutter]}
+      tmMoves: [acrobatics, aerial-ace, agility, assurance, attract, body-slam, breaking-swipe, brick-break, bullet-seed, captivate, confide, crunch, cut, dig, double-team, dragon-tail, drain-punch, endeavor, endure, energy-ball, facade, false-swipe, flash, fling, focus-punch, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, iron-tail, leaf-blade, leaf-storm, low-kick, low-sweep, magical-leaf, mega-kick, mega-punch, natural-gift, nature-power, power-up-punch, protect, rest, return, rock-slide, rock-smash, rock-tomb, round, safeguard, screech, secret-power, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thief, thunder-punch, toxic, trailblaze, upper-hand, vacuum-wave, work-up, x-scissor]
+      tutorMoves: [drain-punch, endeavor, energy-ball, focus-punch, fury-cutter, giga-drain, grass-pledge, grassy-glide, headbutt, iron-tail, leafage, low-kick, mud-slap, seed-bomb, sleep-talk, snore, swift, synthesis, thunder-punch, worry-seed]
+      heartScaleMoves: [energy-ball, leafage]
+
+  - type: species
+    id: sceptile
+    set:
+      levelUpMoves: {1: [leer, pound], 5: [absorb, mega-drain], 9: [quick-attack], 12: [detect], 15: [quick-guard], 16: [fury-cutter, x-scissor], 17: [pursuit], 20: [assurance], 23: [screech], 25: [giga-drain], 28: [agility], 30: [slam], 35: [double-team], 49: [endeavor], 51: [false-swipe], 56: [leaf-storm], Evo: [dual-chop, leaf-blade]}
+      tmMoves: [acrobatics, aerial-ace, agility, assurance, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, bullet-seed, captivate, confide, cross-poison, crunch, cut, dig, double-edge, double-team, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, drain-punch, earthquake, endeavor, endure, energy-ball, facade, false-swipe, flash, fling, focus-blast, focus-punch, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, hone-claws, hyper-beam, iron-tail, leaf-blade, leaf-storm, low-kick, low-sweep, magical-leaf, mega-kick, mega-punch, natural-gift, nature-power, outrage, power-up-punch, protect, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, safeguard, scale-shot, screech, secret-power, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thief, throat-chop, thunder-punch, toxic, trailblaze, upper-hand, vacuum-wave, work-up, x-scissor]
+      tutorMoves: [dragon-pulse, drain-punch, dual-chop, endeavor, energy-ball, focus-punch, frenzy-plant, fury-cutter, giga-drain, grass-pledge, grassy-glide, headbutt, iron-tail, laser-focus, leafage, low-kick, mud-slap, night-slash, outrage, scale-shot, seed-bomb, sleep-talk, snore, swift, synthesis, throat-chop, thunder-punch, worry-seed]
+      heartScaleMoves: [energy-ball, leafage, night-slash]
+
+  - type: species
+    id: turtwig
+    set:
+      levelUpMoves: {1: [tackle], 5: [withdraw], 6: [leafage], 9: [absorb], 10: [growth], 13: [razor-leaf], 17: [curse], 18: [bulldoze], 21: [bite], 25: [mega-drain, sleep-powder], 29: [leech-seed], 33: [synthesis], 34: [leaf-blade], 37: [crunch], 41: [giga-drain], 43: [double-edge], 45: [leaf-storm]}
+      tmMoves: [amnesia, attract, body-slam, bulldoze, bullet-seed, captivate, confide, crunch, curse, cut, double-edge, double-team, earth-power, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, heavy-slam, hidden-power, iron-head, iron-tail, leaf-storm, light-screen, magical-leaf, mud-shot, mud-slap, natural-gift, nature-power, protect, reflect, rest, return, roar, rock-climb, rock-smash, round, safeguard, sand-tomb, secret-power, seed-bomb, sleep-talk, smack-down, solar-beam, stealth-rock, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, work-up, zen-headbutt]
+      eggMoves: [amnesia, body-slam, double-edge, earth-power, grassy-terrain, growth, heavy-slam, sand-tomb, seed-bomb, shell-smash, spit-up, stockpile, superpower, swallow, thrash, tickle, wide-guard, worry-seed]
+      tutorMoves: [earth-power, giga-drain, grass-pledge, headbutt, iron-tail, mud-slap, seed-bomb, sleep-talk, snore, stealth-rock, superpower, synthesis, worry-seed]
+
+  - type: species
+    id: grotle
+    set:
+      levelUpMoves: {1: [tackle], 5: [withdraw], 6: [leafage], 9: [absorb], 10: [growth], 13: [razor-leaf], 17: [curse], 18: [bulldoze], 22: [bite], 25: [sleep-powder], 27: [mega-drain], 32: [leech-seed], 34: [leaf-blade], 37: [synthesis], 42: [crunch], 43: [double-edge], 47: [giga-drain], 52: [leaf-storm]}
+      tmMoves: [amnesia, attract, body-slam, bulldoze, bullet-seed, captivate, confide, crunch, curse, cut, double-edge, double-team, earth-power, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, heavy-slam, hidden-power, iron-head, iron-tail, leaf-storm, light-screen, magical-leaf, mud-shot, mud-slap, natural-gift, nature-power, protect, reflect, rest, return, roar, rock-climb, rock-smash, round, safeguard, sand-tomb, secret-power, seed-bomb, sleep-talk, smack-down, solar-beam, stealth-rock, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, work-up, zen-headbutt]
+      tutorMoves: [earth-power, giga-drain, grass-pledge, headbutt, iron-tail, mud-slap, seed-bomb, sleep-talk, snore, stealth-rock, superpower, synthesis, worry-seed]
+
+  - type: species
+    id: torterra
+    set:
+      levelUpMoves: {1: [tackle], 5: [withdraw], 6: [leafage], 9: [absorb], 10: [growth], 13: [razor-leaf], 17: [curse], 18: [bulldoze], 22: [bite], 25: [sleep-powder], 27: [mega-drain], 33: [leech-seed], 34: [leaf-blade], 39: [synthesis], 43: [double-edge], 45: [crunch], 51: [giga-drain], 52: [wood-hammer], 57: [leaf-storm], 63: [headlong-rush], Evo: [earthquake]}
+      tmMoves: [amnesia, attract, body-press, body-slam, bulldoze, bullet-seed, captivate, confide, crunch, curse, cut, double-edge, double-team, earth-power, earthquake, endure, energy-ball, facade, flash, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, hard-press, heavy-slam, hidden-power, high-horsepower, hyper-beam, hyper-voice, iron-defense, iron-head, iron-tail, leaf-storm, light-screen, magical-leaf, mud-shot, mud-slap, natural-gift, nature-power, outrage, protect, reflect, rest, return, roar, rock-blast, rock-climb, rock-polish, rock-slide, rock-smash, rock-tomb, round, safeguard, sand-tomb, sandstorm, scary-face, scorching-sands, secret-power, seed-bomb, sleep-talk, smack-down, solar-beam, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, work-up, zen-headbutt]
+      tutorMoves: [block, earth-power, frenzy-plant, giga-drain, grass-pledge, headbutt, iron-head, iron-tail, mud-slap, outrage, seed-bomb, sleep-talk, snore, stealth-rock, stomping-tantrum, superpower, synthesis, worry-seed]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: snivy
+    set:
+      levelUpMoves: {1: [tackle], 4: [leer], 7: [vine-whip], 10: [wrap], 13: [growth], 16: [leaf-tornado, magical-leaf], 19: [leech-seed], 22: [mega-drain], 25: [slam], 28: [leaf-blade], 31: [coil], 34: [giga-drain], 37: [gastro-acid, wring-out], 40: [leaf-storm]}
+      tmMoves: [aerial-ace, attract, bullet-seed, calm-mind, confide, cut, double-edge, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, knock-off, leaf-storm, light-screen, magical-leaf, nature-power, petal-blizzard, protect, reflect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, take-down, taunt, tera-blast, torment, toxic, trailblaze, work-up]
+      eggMoves: [captivate, glare, grassy-terrain, iron-tail, magical-leaf, mean-look, mirror-coat, natural-gift, pursuit, sweet-scent, synthesis, twister]
+      tutorMoves: [aqua-tail, bind, defog, gastro-acid, giga-drain, grass-pledge, iron-tail, knock-off, seed-bomb, sleep-talk, snatch, snore, synthesis, worry-seed]
+      abilities: {basic: [sol-veil, overgrow], advanced: [contrary, accelerate], high: [sway]}
+
+  - type: species
+    id: servine
+    set:
+      levelUpMoves: {1: [tackle], 4: [leer], 7: [vine-whip], 10: [wrap], 13: [growth], 16: [leaf-tornado, magical-leaf], 20: [leech-seed], 24: [mega-drain], 28: [slam], 32: [leaf-blade], 36: [coil], 40: [giga-drain], 44: [gastro-acid, wring-out], 48: [leaf-storm]}
+      tmMoves: [aerial-ace, attract, bullet-seed, calm-mind, confide, cut, double-edge, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, knock-off, leaf-storm, light-screen, magical-leaf, nature-power, petal-blizzard, protect, reflect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, take-down, taunt, tera-blast, torment, toxic, trailblaze, work-up]
+      tutorMoves: [aqua-tail, bind, defog, gastro-acid, giga-drain, grass-pledge, iron-tail, knock-off, seed-bomb, sleep-talk, snatch, snore, synthesis, worry-seed]
+      abilities: {basic: [sol-veil, overgrow], advanced: [contrary, accelerate], high: [sway]}
+
+  - type: species
+    id: serperior
+    set:
+      levelUpMoves: {1: [tackle], 4: [leer], 7: [vine-whip], 10: [wrap], 13: [growth], 16: [leaf-tornado, magical-leaf], 20: [leech-seed], 24: [mega-drain], 28: [slam], 32: [leaf-blade], 38: [coil], 44: [giga-drain], 50: [gastro-acid, wring-out], 56: [leaf-storm]}
+      tmMoves: [aerial-ace, attract, body-slam, breaking-swipe, brutal-swing, bullet-seed, calm-mind, confide, cut, double-edge, double-team, dragon-pulse, dragon-tail, endure, energy-ball, facade, flash, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, knock-off, leaf-storm, light-screen, magical-leaf, nature-power, outrage, petal-blizzard, protect, reflect, rest, return, rock-smash, round, safeguard, scale-shot, scary-face, secret-power, seed-bomb, sleep-talk, solar-beam, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, taunt, tera-blast, torment, toxic, trailblaze, work-up]
+      tutorMoves: [aqua-tail, bind, defog, dragon-pulse, frenzy-plant, gastro-acid, giga-drain, grass-pledge, iron-tail, knock-off, outrage, seed-bomb, sleep-talk, snatch, snore, synthesis, worry-seed]
+      abilities: {basic: [sol-veil, overgrow], advanced: [contrary, accelerate], high: [regal-challenge]}
+
+  - type: species
+    id: chespin
+    set:
+      levelUpMoves: {1: [growl, tackle, vine-whip], 8: [rollout], 11: [bite], 15: [leech-seed], 18: [pin-missile], 27: [take-down], 32: [seed-bomb], 35: [mud-shot], 39: [bulk-up], 42: [body-slam], 45: [pain-split], 48: [wood-hammer]}
+      tmMoves: [aerial-ace, attract, body-slam, brick-break, bulk-up, bulldoze, bullet-seed, confide, curse, cut, dig, double-team, drain-punch, endeavor, endure, energy-ball, facade, flash, fling, focus-punch, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, gyro-ball, helping-hand, hidden-power, iron-head, leaf-storm, low-kick, low-sweep, magical-leaf, metal-claw, mud-shot, nature-power, pain-split, payback, poison-jab, power-up-punch, protect, rain-dance, reflect, rest, retaliate, return, roar, rock-slide, rock-smash, rock-tomb, round, secret-power, seed-bomb, shadow-claw, sleep-talk, sludge-bomb, smack-down, solar-beam, spikes, stomping-tantrum, stone-edge, strength, substitute, sunny-day, super-fang, swagger, swift, swords-dance, take-down, taunt, tera-blast, thunder-punch, toxic, trailblaze, work-up, zen-headbutt]
+      eggMoves: [belly-drum, curse, defense-curl, power-up-punch, quick-guard, rollout, spikes, super-fang, synthesis, wide-guard]
+      tutorMoves: [drain-punch, dual-chop, endeavor, focus-punch, giga-drain, grass-pledge, helping-hand, iron-defense, iron-head, iron-tail, low-kick, pain-split, seed-bomb, snore, stomping-tantrum, super-fang, superpower, synthesis, thunder-punch, worry-seed, zen-headbutt]
+
+  - type: species
+    id: quilladin
+    set:
+      levelUpMoves: {1: [growl, tackle], 5: [vine-whip], 8: [rollout], 11: [bite], 15: [leech-seed], 19: [pin-missile], 20: [seed-bomb], 29: [take-down], 34: [mud-shot], 38: [bulk-up], 43: [body-slam], 47: [pain-split], 53: [wood-hammer], Evo: [needle-arm]}
+      tmMoves: [aerial-ace, attract, body-slam, brick-break, bulk-up, bulldoze, bullet-seed, confide, curse, cut, dig, double-team, drain-punch, endeavor, endure, energy-ball, facade, flash, fling, focus-punch, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, gyro-ball, helping-hand, hidden-power, hone-claws, iron-defense, iron-head, leaf-storm, low-kick, low-sweep, magical-leaf, metal-claw, mud-shot, nature-power, pain-split, payback, poison-jab, power-up-punch, protect, rain-dance, reflect, rest, retaliate, return, roar, rock-slide, rock-smash, rock-tomb, round, secret-power, seed-bomb, shadow-claw, sleep-talk, sludge-bomb, smack-down, solar-beam, spikes, stomping-tantrum, stone-edge, strength, substitute, sunny-day, super-fang, swagger, swift, swords-dance, take-down, taunt, tera-blast, thunder-punch, toxic, trailblaze, work-up, zen-headbutt]
+      tutorMoves: [drain-punch, dual-chop, endeavor, focus-punch, giga-drain, grass-pledge, helping-hand, iron-defense, iron-head, iron-tail, low-kick, pain-split, seed-bomb, snore, stomping-tantrum, super-fang, superpower, synthesis, thunder-punch, worry-seed, zen-headbutt]
+
+  - type: species
+    id: chesnaught
+    set:
+      levelUpMoves: {1: [growl, tackle], 5: [vine-whip], 8: [rollout], 11: [bite], 15: [leech-seed], 19: [pin-missile], 26: [needle-arm], 29: [take-down], 35: [seed-bomb], 41: [mud-shot], 44: [bulk-up], 48: [body-slam], 52: [pain-split], 55: [wood-hammer], 60: [hammer-arm], 70: [giga-impact], Evo: [spiky-shield]}
+      tmMoves: [aerial-ace, attract, body-press, body-slam, brick-break, bulk-up, bulldoze, bullet-seed, close-combat, coaching, confide, crunch, curse, cut, dig, double-edge, double-team, dragon-claw, drain-punch, earthquake, endeavor, endure, energy-ball, facade, flash, fling, focus-blast, focus-punch, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, gyro-ball, helping-hand, hidden-power, high-horsepower, hone-claws, hyper-beam, iron-defense, iron-head, knock-off, leaf-storm, low-kick, low-sweep, magical-leaf, metal-claw, mud-shot, mud-slap, nature-power, pain-split, payback, poison-jab, power-up-punch, protect, rain-dance, reflect, rest, retaliate, return, reversal, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, seed-bomb, shadow-claw, sleep-talk, sludge-bomb, smack-down, solar-beam, spikes, stomping-tantrum, stone-edge, strength, substitute, sunny-day, super-fang, swagger, swift, swords-dance, take-down, taunt, tera-blast, thunder-punch, toxic, trailblaze, work-up, zen-headbutt]
+      tutorMoves: [belly-drum, block, drain-punch, dual-chop, endeavor, feint, focus-punch, frenzy-plant, giga-drain, grass-pledge, helping-hand, iron-defense, iron-head, iron-tail, low-kick, pain-split, seed-bomb, snore, stomping-tantrum, super-fang, superpower, synthesis, thunder-punch, worry-seed, zen-headbutt]
+      heartScaleMoves: [belly-drum, feint]
+
+  - type: species
+    id: oddish
+    set:
+      levelUpMoves: {1: [absorb, growth], 4: [acid], 5: [sweet-scent], 12: [mega-drain, poison-powder], 13: [stun-spore], 14: [sleep-powder], 18: [razor-leaf], 20: [giga-drain], 23: [lucky-chant], 24: [toxic], 27: [moonlight], 28: [moonblast], 29: [natural-gift], 32: [grassy-terrain], 40: [petal-dance]}
+      tmMoves: [acid-spray, attract, bullet-seed, captivate, charm, confide, cut, dazzling-gleam, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, infestation, leaf-storm, magical-leaf, mega-drain, natural-gift, nature-power, protect, reflect, rest, return, round, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, swords-dance, tera-blast, toxic, trailblaze, venoshock]
+      eggMoves: [after-you, charm, flail, ingrain, leech-seed, nature-power, razor-leaf, secret-power, strength-sap, swords-dance, synthesis, teeter-dance, tickle]
+      tutorMoves: [after-you, gastro-acid, giga-drain, grassy-glide, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: gloom
+    set:
+      levelUpMoves: {1: [absorb], 4: [growth], 5: [sweet-scent], 8: [acid], 12: [mega-drain, poison-powder], 13: [stun-spore], 14: [sleep-powder], 18: [razor-leaf], 20: [giga-drain], 24: [lucky-chant], 26: [toxic], 29: [moonlight], 32: [moonblast], 35: [natural-gift], 38: [grassy-terrain], 49: [petal-blizzard], 50: [petal-dance]}
+      tmMoves: [acid-spray, attract, bullet-seed, captivate, charm, confide, cut, dazzling-gleam, double-team, drain-punch, endure, energy-ball, facade, flash, fling, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, infestation, leaf-storm, magical-leaf, mega-drain, natural-gift, nature-power, petal-blizzard, pollen-puff, protect, reflect, rest, return, round, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, swords-dance, tera-blast, toxic, trailblaze, venoshock]
+      tutorMoves: [after-you, drain-punch, gastro-acid, giga-drain, grassy-glide, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: vileplume
+    set:
+      levelUpMoves: {4: [growth], 5: [sweet-scent], 8: [acid], 12: [mega-drain, poison-powder], 13: [stun-spore], 14: [sleep-powder], 18: [razor-leaf], 20: [giga-drain], 24: [lucky-chant], 26: [toxic], 29: [moonlight], 32: [moonblast], 35: [natural-gift], 38: [grassy-terrain], 49: [petal-blizzard], 50: [petal-dance], 53: [petal-dance], 64: [solar-beam], Evo: [petal-blizzard]}
+      tmMoves: [acid-spray, attract, body-slam, bullet-seed, captivate, charm, confide, cut, dazzling-gleam, double-team, drain-punch, endure, energy-ball, facade, flash, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, hyper-beam, infestation, leaf-storm, magical-leaf, mega-drain, natural-gift, nature-power, petal-blizzard, pollen-puff, protect, reflect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, sludge-wave, snore, solar-beam, solar-blade, substitute, sunny-day, swagger, swords-dance, tera-blast, toxic, trailblaze, venoshock, weather-ball]
+      tutorMoves: [acid, after-you, aromatherapy, corrosive-gas, drain-punch, gastro-acid, giga-drain, grassy-glide, grassy-terrain, growth, mega-drain, moonblast, moonlight, poison-powder, seed-bomb, sleep-powder, sleep-talk, snore, stun-spore, sweet-scent, synthesis, toxic, worry-seed, absorb]
+      heartScaleMoves: [acid, aromatherapy, giga-drain, grassy-terrain, growth, mega-drain, moonblast, moonlight, poison-powder, sleep-powder, stun-spore, sweet-scent, toxic, absorb]
+
+  - type: species
+    id: bellossom
+    set:
+      levelUpMoves: {4: [growth], 5: [sweet-scent], 8: [acid], 12: [mega-drain, poison-powder], 13: [stun-spore], 14: [sleep-powder], 18: [razor-leaf], 20: [giga-drain], 24: [lucky-chant], 26: [toxic], 29: [moonlight], 32: [moonblast], 35: [natural-gift], 38: [grassy-terrain], 39: [quiver-dance], 49: [petal-blizzard], 50: [petal-dance], 53: [leaf-storm], 59: [petal-dance], Evo: [magical-leaf, petal-blizzard]}
+      tmMoves: [acid-spray, attract, baton-pass, bullet-seed, captivate, charm, confide, cut, dazzling-gleam, double-team, drain-punch, encore, endeavor, endure, energy-ball, facade, flash, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, infestation, leaf-blade, leaf-storm, magical-leaf, natural-gift, nature-power, petal-blizzard, play-rough, pollen-puff, protect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, solar-blade, substitute, sunny-day, swagger, swords-dance, tera-blast, toxic, trailblaze, triple-axel, uproar, venoshock, weather-ball]
+      tutorMoves: [acid, after-you, drain-punch, gastro-acid, giga-drain, grassy-glide, grassy-terrain, growth, laser-focus, leaf-blade, mega-drain, moonblast, moonlight, poison-powder, seed-bomb, sleep-powder, sleep-talk, snore, stun-spore, sunny-day, sweet-scent, synthesis, toxic, uproar, worry-seed, absorb]
+      heartScaleMoves: [acid, giga-drain, grassy-terrain, growth, leaf-blade, mega-drain, moonblast, moonlight, poison-powder, sleep-powder, stun-spore, sunny-day, sweet-scent, toxic, absorb]
+
+  - type: species
+    id: bellsprout
+    set:
+      levelUpMoves: {1: [vine-whip], 4: [growth], 8: [wrap], 12: [acid], 13: [sleep-powder], 15: [poison-powder], 17: [stun-spore], 22: [razor-leaf], 26: [poison-jab], 27: [knock-off], 29: [sweet-scent], 30: [slam], 35: [gastro-acid], 47: [wring-out], 52: [power-whip]}
+      tmMoves: [acid-spray, attract, bullet-seed, captivate, confide, cut, double-team, encore, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, headbutt, hidden-power, infestation, knock-off, leaf-storm, leech-life, lunge, magical-leaf, mega-drain, natural-gift, nature-power, poison-jab, pounce, protect, reflect, rest, return, round, secret-power, seed-bomb, sleep-talk, sludge-bomb, sludge-wave, solar-beam, substitute, sunny-day, swagger, swords-dance, tera-blast, thief, toxic, trailblaze, venoshock, weather-ball]
+      eggMoves: [acid-spray, belch, bullet-seed, clear-smog, encore, giga-drain, ingrain, leech-life, magical-leaf, natural-gift, power-whip, reflect, strength-sap, sucker-punch, swords-dance, synthesis, tickle, weather-ball, worry-seed]
+      tutorMoves: [bind, gastro-acid, giga-drain, knock-off, seed-bomb, sleep-talk, snore, sucker-punch, synthesis, worry-seed]
+
+  - type: species
+    id: weepinbell
+    set:
+      levelUpMoves: {1: [vine-whip], 4: [growth], 8: [wrap], 12: [acid], 13: [sleep-powder], 15: [poison-powder], 17: [stun-spore], 27: [knock-off, razor-leaf], 29: [sweet-scent], 35: [gastro-acid], 36: [poison-jab], 41: [slam], 47: [wring-out], 58: [power-whip]}
+      tmMoves: [acid-spray, attract, body-slam, bug-bite, bullet-seed, captivate, confide, cut, double-team, encore, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, headbutt, hidden-power, infestation, knock-off, leaf-storm, leech-life, lunge, magical-leaf, mega-drain, natural-gift, nature-power, poison-jab, pounce, protect, reflect, rest, return, round, secret-power, seed-bomb, sleep-talk, sludge-bomb, sludge-wave, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, toxic, trailblaze, venoshock, weather-ball]
+      tutorMoves: [bind, bug-bite, gastro-acid, giga-drain, knock-off, seed-bomb, sleep-talk, snore, sucker-punch, synthesis, worry-seed]
+
+  - type: species
+    id: victreebel
+    set:
+      levelUpMoves: {4: [growth], 8: [wrap], 12: [acid], 13: [sleep-powder], 15: [poison-powder], 17: [stun-spore], 27: [knock-off, razor-leaf], 29: [sweet-scent], 35: [gastro-acid], 36: [poison-jab], 41: [slam], 44: [leaf-blade], 47: [wring-out], 54: [power-whip], 58: [power-whip], Evo: [leaf-storm, leaf-tornado]}
+      tmMoves: [acid-spray, attract, body-slam, bug-bite, bullet-seed, captivate, confide, cut, double-team, encore, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, headbutt, hidden-power, hyper-beam, infestation, knock-off, leaf-storm, leech-life, lunge, magical-leaf, mega-drain, natural-gift, nature-power, poison-jab, pounce, protect, reflect, rest, return, round, scary-face, secret-power, seed-bomb, sleep-talk, sludge-bomb, sludge-wave, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, toxic, trailblaze, venoshock, weather-ball]
+      tutorMoves: [acid, bind, bug-bite, clear-smog, gastro-acid, giga-drain, growth, knock-off, leech-life, poison-jab, poison-powder, razor-leaf, seed-bomb, slam, sleep-powder, sleep-talk, snore, spit-up, stockpile, stun-spore, sucker-punch, swallow, sweet-scent, swords-dance, synthesis, worry-seed, wrap, vine-whip]
+      heartScaleMoves: [acid, clear-smog, gastro-acid, growth, knock-off, leech-life, poison-jab, poison-powder, razor-leaf, slam, sleep-powder, spit-up, stockpile, stun-spore, sucker-punch, swallow, sweet-scent, swords-dance, wrap, vine-whip]
+
+  - type: species
+    id: hoppip
+    set:
+      levelUpMoves: {1: [absorb, splash, tackle], 4: [synthesis, tail-whip], 8: [fairy-wind], 10: [poison-powder, sleep-powder, stun-spore], 12: [bullet-seed], 19: [leech-seed], 22: [mega-drain], 24: [acrobatics], 27: [cotton-spore], 29: [u-turn], 31: [rage-powder], 32: [giga-drain], 34: [worry-seed], 35: [bounce], 38: [memento]}
+      tmMoves: [acrobatics, aerial-ace, attract, baton-pass, bullet-seed, captivate, charm, confide, dazzling-gleam, double-edge, double-team, encore, endure, energy-ball, facade, flash, fling, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, infestation, leaf-storm, light-screen, lunge, magical-leaf, natural-gift, pollen-puff, protect, psych-up, rain-dance, reflect, rest, return, round, secret-power, seed-bomb, silver-wind, sleep-talk, solar-beam, substitute, sunny-day, swagger, swords-dance, tailwind, take-down, tera-blast, thief, toxic, trailblaze, u-turn]
+      eggMoves: [amnesia, aromatherapy, confusion, cotton-guard, double-edge, encore, endure, grassy-terrain, helping-hand, psych-up, rage-powder, reflect, seed-bomb, strength-sap, switcheroo, worry-seed]
+      tutorMoves: [bounce, giga-drain, headbutt, helping-hand, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: skiploom
+    set:
+      levelUpMoves: {1: [absorb, splash], 4: [synthesis], 6: [tail-whip], 8: [tackle], 10: [fairy-wind], 12: [poison-powder, sleep-powder, stun-spore], 15: [bullet-seed], 20: [leech-seed], 24: [mega-drain], 28: [acrobatics], 31: [cotton-spore], 34: [u-turn], 36: [rage-powder], 37: [giga-drain], 40: [worry-seed], 41: [bounce], 44: [memento]}
+      tmMoves: [acrobatics, aerial-ace, attract, baton-pass, bullet-seed, captivate, charm, confide, dazzling-gleam, double-edge, double-team, encore, endeavor, endure, energy-ball, facade, flash, fling, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, infestation, leaf-storm, light-screen, lunge, magical-leaf, natural-gift, pollen-puff, protect, psych-up, reflect, rest, return, round, secret-power, seed-bomb, silver-wind, sleep-talk, solar-beam, substitute, sunny-day, swagger, swords-dance, tailwind, take-down, tera-blast, thief, toxic, trailblaze, u-turn]
+      tutorMoves: [bounce, giga-drain, headbutt, helping-hand, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: jumpluff
+    set:
+      levelUpMoves: {1: [absorb, splash], 4: [synthesis], 6: [tail-whip], 8: [tackle], 10: [fairy-wind], 12: [poison-powder, sleep-powder, stun-spore], 15: [bullet-seed], 20: [leech-seed], 24: [mega-drain], 30: [acrobatics], 32: [cotton-spore], 36: [u-turn], 39: [rage-powder], 40: [worry-seed], 43: [giga-drain], 48: [bounce], 52: [memento]}
+      tmMoves: [acrobatics, aerial-ace, attract, baton-pass, bullet-seed, captivate, charm, confide, dazzling-gleam, double-edge, double-team, encore, endeavor, endure, energy-ball, facade, flash, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, helping-hand, hidden-power, hyper-beam, infestation, leaf-storm, light-screen, lunge, magical-leaf, natural-gift, pollen-puff, protect, psych-up, rain-dance, reflect, rest, return, round, secret-power, seed-bomb, silver-wind, sleep-talk, solar-beam, substitute, sunny-day, swagger, swords-dance, tailwind, take-down, tera-blast, thief, toxic, trailblaze, u-turn]
+      tutorMoves: [bounce, giga-drain, headbutt, helping-hand, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: seedot
+    set:
+      levelUpMoves: {1: [bide, harden, tackle], 3: [absorb], 6: [astonish], 7: [growth], 12: [rollout], 13: [nature-power], 15: [mega-drain], 18: [payback], 21: [headbutt, synthesis], 24: [sunny-day], 30: [sucker-punch], 33: [explosion]}
+      tmMoves: [amnesia, attract, beat-up, body-slam, bullet-seed, captivate, confide, curse, dig, double-edge, double-team, endeavor, endure, energy-ball, explosion, facade, false-swipe, flash, foul-play, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, hidden-power, leaf-storm, magical-leaf, nasty-plot, natural-gift, nature-power, payback, power-swap, protect, rain-dance, rest, retaliate, return, rock-smash, round, secret-power, seed-bomb, self-destruct, shadow-ball, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze]
+      eggMoves: [amnesia, beat-up, bullet-seed, defog, false-swipe, foul-play, grassy-terrain, leech-seed, nasty-plot, night-slash, power-swap, quick-attack, razor-wind, take-down, worry-seed]
+      tutorMoves: [defog, foul-play, giga-drain, grassy-glide, headbutt, rollout, seed-bomb, sleep-talk, snore, spite, synthesis, worry-seed]
+
+  - type: species
+    id: nuzleaf
+    set:
+      levelUpMoves: {1: [tackle], 3: [harden], 6: [growth], 9: [nature-power, torment], 12: [fake-out, rollout], 18: [mega-drain], 20: [razor-wind], 24: [feint-attack, payback], 28: [leaf-blade], 30: [synthesis], 32: [swagger], 36: [extrasensory, sunny-day], 50: [sucker-punch], Evo: [razor-leaf]}
+      tmMoves: [air-cutter, amnesia, assurance, attract, beat-up, body-slam, brick-break, bullet-seed, captivate, chilling-water, confide, curse, cut, dark-pulse, dig, double-edge, double-team, embargo, endeavor, endure, energy-ball, explosion, facade, false-swipe, flash, fling, foul-play, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, hidden-power, hyper-beam, knock-off, lash-out, leaf-blade, leaf-storm, low-kick, low-sweep, magical-leaf, mega-kick, nasty-plot, natural-gift, nature-power, payback, power-swap, power-up-punch, protect, psych-up, rain-dance, rest, retaliate, return, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, seed-bomb, self-destruct, shadow-ball, sleep-talk, snarl, snore, solar-beam, solar-blade, spite, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thief, torment, toxic, trailblaze, uproar, weather-ball]
+      tutorMoves: [absorb, air-cutter, astonish, dark-pulse, defog, explosion, foul-play, fury-cutter, giga-drain, grassy-glide, headbutt, lash-out, low-kick, mud-slap, pound, rollout, seed-bomb, sleep-talk, snore, spite, swift, synthesis, worry-seed]
+      heartScaleMoves: [absorb, air-cutter, astonish, explosion, pound]
+
+  - type: species
+    id: shiftry
+    set:
+      levelUpMoves: {3: [harden], 6: [growth], 9: [nature-power, torment], 12: [fake-out, rollout], 18: [mega-drain], 20: [razor-wind], 24: [feint-attack, payback], 28: [leaf-blade], 30: [synthesis], 32: [hurricane, swagger], 36: [extrasensory, sunny-day], 44: [leaf-storm], 50: [sucker-punch], Evo: [leaf-blade, leaf-tornado, razor-leaf]}
+      tmMoves: [aerial-ace, air-cutter, air-slash, amnesia, assurance, attract, beat-up, body-slam, bounce, brick-break, brutal-swing, bullet-seed, captivate, chilling-water, confide, confuse-ray, curse, cut, dark-pulse, defog, dig, double-edge, double-team, embargo, endeavor, endure, energy-ball, explosion, facade, false-swipe, flash, fling, focus-blast, foul-play, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, heat-wave, hex, hidden-power, hurricane, hyper-beam, icy-wind, imprison, knock-off, lash-out, leaf-blade, leaf-storm, low-kick, low-sweep, magical-leaf, mega-kick, nasty-plot, natural-gift, nature-power, payback, petal-blizzard, power-swap, power-up-punch, protect, psych-up, rain-dance, rest, retaliate, return, revenge, reversal, rock-slide, rock-smash, rock-tomb, round, scary-face, screech, secret-power, seed-bomb, self-destruct, shadow-ball, silver-wind, sleep-talk, snarl, snore, solar-beam, solar-blade, spite, strength, substitute, sunny-day, swagger, swift, swords-dance, tailwind, take-down, taunt, tera-blast, thief, throat-chop, torment, toxic, toxic-spikes, trailblaze, upper-hand, uproar, vacuum-wave, weather-ball, will-o-wisp, x-scissor]
+      tutorMoves: [absorb, air-cutter, astonish, bounce, dark-pulse, defog, explosion, extrasensory, fake-out, feint-attack, foul-play, fury-cutter, giga-drain, grassy-glide, growth, harden, headbutt, icy-wind, knock-off, lash-out, low-kick, mega-drain, mud-slap, nasty-plot, nature-power, ominous-wind, payback, razor-leaf, rollout, seed-bomb, sleep-talk, snore, spite, sucker-punch, sunny-day, swagger, swift, synthesis, tailwind, throat-chop, torment, twister, whirlwind, worry-seed, tackle]
+      heartScaleMoves: [absorb, air-cutter, astonish, explosion, extrasensory, fake-out, feint-attack, growth, harden, mega-drain, nasty-plot, nature-power, payback, razor-leaf, rollout, sucker-punch, sunny-day, swagger, synthesis, torment, whirlwind, tackle]
+      abilities: {basic: [chlorophyll, wind-rider], advanced: [windveiled, omen], high: [blow-away]}
+
+  - type: species
+    id: budew
+    set:
+      levelUpMoves: {1: [absorb, growth, poison-sting, stun-spore, worry-seed], 7: [water-sport], 11: [poison-powder], 13: [mega-drain], 25: [venoshock], 34: [poison-jab], 43: [energy-ball], 52: [petal-dance]}
+      tmMoves: [attract, bullet-seed, captivate, confide, cut, dazzling-gleam, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, hidden-power, leaf-storm, natural-gift, nature-power, pin-missile, protect, psych-up, rain-dance, rest, return, round, secret-power, seed-bomb, shadow-ball, sleep-talk, sludge-bomb, snore, solar-beam, spikes, substitute, sunny-day, swagger, swift, swords-dance, toxic, uproar, venoshock, weather-ball]
+      eggMoves: [cotton-spore, extrasensory, giga-drain, grass-whistle, leaf-storm, life-dew, mind-reader, natural-gift, pin-missile, razor-leaf, seed-bomb, sleep-powder, spikes, synthesis]
+      tutorMoves: [covet, giga-drain, grassy-glide, mud-slap, seed-bomb, sleep-talk, snore, swift, synthesis, uproar, worry-seed]
+
+  - type: species
+    id: roselia
+    set:
+      levelUpMoves: {1: [worry-seed], 4: [growth], 5: [mega-drain], 6: [absorb], 10: [leech-seed, stun-spore], 11: [poison-powder], 15: [magical-leaf], 20: [toxic-spikes], 22: [grass-whistle], 25: [giga-drain, sweet-scent, venoshock], 34: [ingrain, poison-jab], 35: [synthesis], 37: [petal-blizzard, petal-dance, toxic], 43: [aromatherapy, energy-ball], Evo: [poison-sting]}
+      tmMoves: [attract, body-slam, bullet-seed, captivate, confide, cut, dazzling-gleam, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, hidden-power, leaf-storm, magical-leaf, natural-gift, nature-power, pin-missile, poison-jab, power-whip, protect, psych-up, rain-dance, rest, return, round, secret-power, seed-bomb, shadow-ball, sleep-talk, sludge-bomb, snore, solar-beam, spikes, substitute, sunny-day, swagger, swift, swords-dance, toxic, toxic-spikes, uproar, venoshock, weather-ball]
+      tutorMoves: [covet, fury-cutter, giga-drain, grassy-glide, mud-slap, seed-bomb, sleep-talk, snore, swift, synthesis, worry-seed]
+
+  - type: species
+    id: roserade
+    set:
+      levelUpMoves: {4: [growth], 5: [mega-drain], 6: [absorb], 10: [leech-seed, stun-spore], 11: [poison-powder], 15: [magical-leaf], 18: [stun-spore], 20: [toxic-spikes], 22: [grass-whistle], 25: [giga-drain, sweet-scent, venoshock], 34: [ingrain, poison-jab], 35: [synthesis], 37: [petal-blizzard, petal-dance, toxic], 43: [aromatherapy, energy-ball], 52: [petal-dance], Evo: [poison-sting]}
+      tmMoves: [attract, body-slam, bullet-seed, captivate, confide, cut, dazzling-gleam, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, hidden-power, hyper-beam, leaf-storm, magical-leaf, natural-gift, nature-power, pin-missile, poison-jab, power-whip, protect, psych-up, rain-dance, rest, return, round, secret-power, seed-bomb, shadow-ball, sleep-talk, sludge-bomb, snore, solar-beam, spikes, substitute, sunny-day, swagger, swift, swords-dance, toxic, toxic-spikes, uproar, venom-drench, venoshock, weather-ball]
+      tutorMoves: [aromatherapy, covet, fury-cutter, giga-drain, grassy-glide, grassy-terrain, growth, ingrain, laser-focus, leech-seed, magical-leaf, mega-drain, mud-slap, petal-blizzard, poison-sting, seed-bomb, sleep-talk, snore, sweet-scent, swift, synthesis, toxic, toxic-spikes, venom-drench, weather-ball, worry-seed]
+      heartScaleMoves: [aromatherapy, giga-drain, grassy-terrain, growth, ingrain, leech-seed, magical-leaf, mega-drain, petal-blizzard, poison-sting, sweet-scent, synthesis, toxic, toxic-spikes, venom-drench, weather-ball]
+
+  - type: species
+    id: sunkern
+    set:
+      levelUpMoves: {1: [absorb, growth, tackle], 4: [ingrain], 5: [mega-drain], 7: [grass-whistle], 13: [leech-seed], 16: [razor-leaf], 19: [worry-seed], 21: [endeavor], 22: [giga-drain], 28: [synthesis], 31: [natural-gift, solar-beam], 34: [double-edge], 36: [sunny-day], 39: [seed-bomb]}
+      tmMoves: [attract, bullet-seed, captivate, confide, curse, cut, double-edge, double-team, earth-power, encore, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, leaf-storm, light-screen, magical-leaf, natural-gift, nature-power, protect, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, solar-beam, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, weather-ball]
+      eggMoves: [bide, curse, encore, endure, grass-whistle, grassy-terrain, helping-hand, ingrain, leech-seed, morning-sun, natural-gift, nature-power, sweet-scent]
+      tutorMoves: [after-you, earth-power, endeavor, giga-drain, helping-hand, seed-bomb, sleep-talk, snore, synthesis, uproar, worry-seed]
+
+  - type: species
+    id: sunflora
+    set:
+      levelUpMoves: {1: [growth, tackle], 4: [ingrain], 5: [mega-drain], 7: [absorb, grass-whistle], 13: [leech-seed], 16: [razor-leaf], 19: [worry-seed], 21: [bullet-seed], 22: [giga-drain], 28: [petal-dance], 31: [natural-gift, solar-beam], 34: [double-edge], 37: [sunny-day], 43: [leaf-storm], 50: [petal-blizzard]}
+      tmMoves: [attract, bullet-seed, captivate, confide, curse, cut, dazzling-gleam, double-edge, double-team, earth-power, encore, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, leaf-storm, light-screen, magical-leaf, natural-gift, nature-power, petal-blizzard, protect, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, solar-beam, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, weather-ball]
+      tutorMoves: [after-you, earth-power, endeavor, flower-shield, giga-drain, helping-hand, pound, seed-bomb, sleep-talk, snore, synthesis, uproar, worry-seed]
+      heartScaleMoves: [endeavor, flower-shield, pound, seed-bomb, synthesis]
+
+  - type: species
+    id: tangela
+    set:
+      levelUpMoves: {1: [absorb, bind, constrict, ingrain], 4: [sleep-powder, stun-spore], 7: [vine-whip], 8: [growth], 10: [confusion], 11: [poison-powder], 12: [mega-drain], 15: [acid-spray], 18: [double-hit], 24: [ancient-power], 25: [energy-ball], 27: [knock-off], 32: [giga-drain], 33: [natural-gift], 39: [leech-seed], 40: [slam], 44: [tickle], 46: [wring-out], 48: [grassy-terrain, power-whip], 49: [amnesia]}
+      tmMoves: [amnesia, attract, body-slam, bullet-seed, captivate, confide, cut, double-team, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, headbutt, hidden-power, hyper-beam, infestation, leaf-storm, mega-drain, natural-gift, nature-power, power-swap, power-whip, protect, psych-up, reflect, rest, return, rock-smash, round, secret-power, seed-bomb, shock-wave, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, swords-dance, thief, toxic]
+      eggMoves: [amnesia, confusion, endeavor, flail, giga-drain, leaf-storm, leech-seed, mega-drain, natural-gift, nature-power, power-swap, rage-powder, reflect, wake-up-slap]
+      tutorMoves: [ancient-power, bind, endeavor, giga-drain, grassy-glide, headbutt, knock-off, pain-split, seed-bomb, shock-wave, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: tangrowth
+    set:
+      levelUpMoves: {1: [constrict], 4: [sleep-powder], 6: [stun-spore], 7: [vine-whip], 8: [absorb], 11: [poison-powder], 12: [growth, mega-drain], 15: [acid-spray], 17: [bind], 18: [double-hit], 24: [ancient-power], 25: [energy-ball], 27: [knock-off], 32: [giga-drain], 33: [natural-gift], 40: [slam], 44: [tickle], 48: [power-whip], 49: [wring-out], 50: [grassy-terrain], 52: [ingrain, sludge-bomb], 56: [block]}
+      tmMoves: [aerial-ace, amnesia, attract, body-slam, brick-break, brutal-swing, bulldoze, bullet-seed, captivate, confide, cut, double-team, earthquake, endure, energy-ball, facade, flash, fling, focus-blast, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, hidden-power, hyper-beam, infestation, leaf-storm, natural-gift, nature-power, payback, poison-jab, power-swap, power-whip, protect, psych-up, reflect, rest, return, rock-slide, rock-smash, rock-tomb, round, secret-power, seed-bomb, shock-wave, sleep-talk, sludge-bomb, snore, solar-beam, solar-blade, stomping-tantrum, strength, substitute, sunny-day, swagger, swords-dance, thief, toxic]
+      tutorMoves: [ancient-power, bind, block, endeavor, giga-drain, grassy-glide, headbutt, knock-off, mud-slap, pain-split, seed-bomb, shock-wave, sleep-talk, snore, stomping-tantrum, synthesis, worry-seed]
+
+  - type: species
+    id: cherubi
+    set:
+      levelUpMoves: {1: [absorb, morning-sun, tackle], 5: [leafage], 7: [growth], 9: [stun-spore], 10: [leech-seed], 13: [helping-hand], 15: [draining-kiss], 19: [magical-leaf], 21: [energy-ball], 22: [sunny-day], 28: [worry-seed], 29: [sleep-powder], 30: [take-down], 35: [petal-blizzard], 37: [double-edge, solar-beam], 40: [lucky-chant], 47: [petal-dance]}
+      tmMoves: [attract, bullet-seed, captivate, confide, dazzling-gleam, double-team, draining-kiss, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, magical-leaf, natural-gift, nature-power, pollen-puff, protect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, swords-dance, toxic, weather-ball]
+      eggMoves: [aromatherapy, defense-curl, flower-shield, grass-whistle, grassy-terrain, heal-pulse, healing-wish, natural-gift, nature-power, razor-leaf, rollout, seed-bomb, sweet-scent, tickle, weather-ball]
+      tutorMoves: [giga-drain, grassy-glide, helping-hand, rollout, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+
+  - type: species
+    id: cherrim
+    set:
+      levelUpMoves: {1: [absorb, morning-sun], 5: [tackle], 7: [growth], 9: [stun-spore], 10: [leech-seed], 13: [helping-hand], 15: [draining-kiss], 19: [magical-leaf], 21: [energy-ball], 29: [sleep-powder], 30: [worry-seed], 34: [take-down], 37: [double-edge], 41: [petal-blizzard], 43: [solar-beam], 48: [lucky-chant], Evo: [petal-dance, sunny-day]}
+      tmMoves: [attract, bullet-seed, captivate, confide, dazzling-gleam, double-team, draining-kiss, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, helping-hand, hidden-power, hyper-beam, magical-leaf, natural-gift, nature-power, play-rough, pollen-puff, protect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, substitute, sunny-day, swagger, swords-dance, toxic, weather-ball]
+      tutorMoves: [flower-shield, giga-drain, grassy-glide, helping-hand, laser-focus, leafage, rollout, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+      heartScaleMoves: [flower-shield, leafage]
+
+  - type: species
+    id: cottonee
+    set:
+      levelUpMoves: {1: [absorb, fairy-wind, helping-hand], 4: [growth], 6: [stun-spore], 8: [leech-seed], 12: [mega-drain], 15: [razor-leaf], 17: [cotton-spore], 21: [poison-powder], 24: [giga-drain], 27: [charm], 35: [energy-ball], 37: [cotton-guard], 39: [sunny-day], 42: [endeavor], 46: [solar-beam]}
+      tmMoves: [attract, beat-up, charm, confide, dazzling-gleam, double-team, dream-eater, encore, endeavor, endure, energy-ball, facade, fake-tears, flash, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, misty-terrain, nature-power, protect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, swift, taunt, tera-blast, toxic]
+      eggMoves: [beat-up, captivate, encore, fake-tears, grass-whistle, memento, misty-terrain, natural-gift, nature-power, switcheroo, tickle, worry-seed]
+      tutorMoves: [covet, defog, endeavor, giga-drain, grassy-glide, helping-hand, knock-off, seed-bomb, sleep-talk, snore, tailwind, worry-seed]
+
+  - type: species
+    id: whimsicott
+    set:
+      levelUpMoves: {4: [growth], 6: [stun-spore], 8: [leech-seed], 10: [gust], 12: [mega-drain], 15: [razor-leaf], 17: [cotton-spore], 21: [poison-powder], 24: [giga-drain], 27: [charm], 28: [tailwind], 35: [energy-ball], 37: [cotton-guard], 39: [sunny-day], 42: [endeavor], 46: [hurricane, solar-beam], 50: [moonblast]}
+      tmMoves: [attract, beat-up, charm, confide, dazzling-gleam, double-team, dream-eater, encore, endeavor, endure, energy-ball, facade, fake-tears, flash, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hurricane, hyper-beam, light-screen, misty-terrain, nature-power, play-rough, protect, psychic, rest, return, round, safeguard, secret-power, seed-bomb, shadow-ball, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, swift, tailwind, taunt, tera-blast, thief, toxic, trick-room, u-turn]
+      tutorMoves: [charm, cotton-guard, cotton-spore, covet, defog, endeavor, energy-ball, giga-drain, grassy-glide, growth, helping-hand, knock-off, leech-seed, mega-drain, memento, poison-powder, razor-leaf, seed-bomb, sleep-talk, snore, solar-beam, stun-spore, sunny-day, tailwind, worry-seed, absorb, fairy-wind]
+      heartScaleMoves: [charm, cotton-guard, cotton-spore, endeavor, energy-ball, giga-drain, growth, leech-seed, mega-drain, memento, poison-powder, razor-leaf, solar-beam, stun-spore, sunny-day, absorb, fairy-wind]
+
+  - type: species
+    id: petilil
+    set:
+      levelUpMoves: {1: [absorb, growth], 3: [helping-hand], 5: [leafage], 6: [stun-spore], 8: [leech-seed], 9: [mega-drain], 10: [sleep-powder], 12: [aromatherapy, charm], 15: [magical-leaf, poison-powder], 17: [synthesis], 21: [giga-drain], 27: [after-you], 30: [energy-ball], 36: [sunny-day], 37: [entrainment, recover], 42: [leaf-storm]}
+      tmMoves: [attract, bullet-seed, charm, confide, cut, double-team, dream-eater, encore, endure, energy-ball, facade, flash, frustration, giga-drain, grass-knot, grassy-glide, helping-hand, hidden-power, leaf-storm, magical-leaf, nature-power, pollen-puff, protect, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, tera-blast, toxic, trailblaze]
+      eggMoves: [bide, charm, encore, endure, grass-whistle, healing-wish, ingrain, natural-gift, sweet-scent, worry-seed]
+      tutorMoves: [after-you, covet, giga-drain, grassy-glide, heal-bell, helping-hand, laser-focus, seed-bomb, sleep-talk, snore, synthesis, worry-seed]
+      evolution: [{stage: 1, species: Petilil}, {stage: 2, species: Lilligant, minLevel: 20, condition: Sun Stone, item: sun-stone}, {stage: 2, species: Lilligant, form: Hisui, minLevel: 25}]
+
+  - type: species
+    id: lilligant
+    set:
+      levelUpMoves: {3: [helping-hand], 5: [leafage, magical-leaf], 6: [stun-spore], 8: [leech-seed], 9: [mega-drain], 10: [sleep-powder, teeter-dance], 12: [aromatherapy, charm], 15: [magical-leaf, poison-powder], 17: [synthesis], 21: [giga-drain], 27: [after-you], 28: [quiver-dance], 30: [energy-ball], 36: [sunny-day], 37: [entrainment, recover], 42: [leaf-storm], 50: [petal-blizzard], Evo: [petal-dance]}
+      tmMoves: [alluring-voice, attract, bullet-seed, charm, confide, cut, double-team, dream-eater, encore, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, leaf-blade, leaf-storm, light-screen, magical-leaf, nature-power, petal-blizzard, pollen-puff, protect, psych-up, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, substitute, sunny-day, swagger, swords-dance, tera-blast, toxic, trailblaze, weather-ball]
+      tutorMoves: [after-you, aromatherapy, charm, covet, energy-ball, entrainment, giga-drain, grassy-glide, heal-bell, helping-hand, laser-focus, leaf-storm, leech-seed, mega-drain, role-play, seed-bomb, sleep-powder, sleep-talk, snore, stun-spore, sunny-day, synthesis, worry-seed, absorb, growth]
+      heartScaleMoves: [after-you, aromatherapy, charm, energy-ball, entrainment, giga-drain, helping-hand, leaf-storm, leech-seed, mega-drain, sleep-powder, stun-spore, sunny-day, synthesis, absorb, growth]
+
+  - type: species
+    id: foongus
+    set:
+      levelUpMoves: {1: [absorb, astonish], 4: [growth], 8: [stun-spore], 12: [bide, mega-drain], 16: [synthesis], 18: [ingrain], 20: [clear-smog, feint-attack], 24: [sweet-scent], 28: [giga-drain], 32: [toxic], 40: [rage-powder], 43: [solar-beam], 48: [spore]}
+      tmMoves: [attract, body-slam, bullet-seed, confide, double-team, endure, energy-ball, facade, flash, foul-play, frustration, giga-drain, grass-knot, grassy-terrain, hidden-power, leaf-storm, magical-leaf, nature-power, payback, pollen-puff, protect, rain-dance, rest, return, round, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, tera-blast, toxic, venoshock]
+      eggMoves: [body-slam, defense-curl, endure, gastro-acid, growth, poison-powder, rollout, stun-spore, worry-seed]
+
+  - type: species
+    id: amoonguss
+    set:
+      levelUpMoves: {1: [absorb], 6: [growth], 8: [astonish], 12: [bide, mega-drain], 16: [synthesis], 18: [ingrain], 20: [clear-smog, feint-attack], 24: [sweet-scent], 28: [giga-drain], 32: [toxic], 42: [rage-powder], 48: [solar-beam], 54: [spore]}
+      tmMoves: [attract, body-slam, bullet-seed, confide, double-team, endure, energy-ball, facade, flash, foul-play, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, hex, hidden-power, hyper-beam, leaf-storm, magical-leaf, nature-power, payback, pollen-puff, protect, rain-dance, rest, return, round, scary-face, secret-power, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, stomping-tantrum, substitute, sunny-day, swagger, tera-blast, toxic, venoshock]
+      tutorMoves: [after-you, foul-play, gastro-acid, giga-drain, seed-bomb, sleep-talk, snore, stomping-tantrum, stun-spore, synthesis, worry-seed]
+      heartScaleMoves: [stun-spore]
+
+  - type: species
+    id: shroomish
+    set:
+      tmMoves: [attract, body-slam, bullet-seed, captivate, charm, confide, double-team, drain-punch, endure, energy-ball, facade, fake-tears, false-swipe, flash, frustration, giga-drain, grass-knot, grassy-terrain, gunk-shot, helping-hand, hidden-power, magical-leaf, natural-gift, pounce, protect, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, snatch, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, toxic, venoshock, zen-headbutt]
+      tutorMoves: [drain-punch, focus-punch, giga-drain, headbutt, helping-hand, seed-bomb, sleep-talk, snatch, snore, synthesis, worry-seed]
+
+  - type: species
+    id: breloom
+    set:
+      levelUpMoves: {1: [absorb], 5: [stun-spore, tackle], 8: [leech-seed], 12: [mega-drain], 15: [headbutt], 19: [feint], 22: [counter], 28: [force-palm], 33: [mind-reader, sky-uppercut, worry-seed], 39: [brick-break, drain-punch], 41: [seed-bomb], 45: [dynamic-punch], 55: [focus-punch], Evo: [mach-punch]}
+      tmMoves: [aerial-ace, attract, body-slam, brick-break, bulk-up, bulldoze, bullet-seed, captivate, charm, close-combat, confide, cut, dig, double-team, drain-punch, endure, energy-ball, facade, fake-tears, false-swipe, flash, fling, focus-blast, focus-punch, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, gunk-shot, helping-hand, hidden-power, hyper-beam, iron-tail, leaf-storm, low-kick, low-sweep, magical-leaf, mud-shot, mud-slap, natural-gift, poison-jab, pounce, power-up-punch, protect, rain-dance, rest, retaliate, return, reversal, rock-slide, rock-smash, rock-tomb, round, safeguard, secret-power, seed-bomb, sleep-talk, sludge-bomb, snatch, solar-beam, stone-edge, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thunder-punch, toxic, venoshock, work-up, zen-headbutt]
+      tutorMoves: [drain-punch, focus-punch, fury-cutter, giga-drain, growth, headbutt, helping-hand, iron-tail, laser-focus, mud-slap, poison-powder, seed-bomb, sleep-talk, snatch, snore, spore, superpower, synthesis, thunder-punch, toxic, vacuum-wave, worry-seed]
+      heartScaleMoves: [giga-drain, growth, poison-powder, spore, toxic]
+
+  - type: species
+    id: ferroseed
+    set:
+      levelUpMoves: {1: [harden, tackle], 5: [metal-claw], 6: [rollout], 9: [curse], 10: [pin-missile], 15: [ingrain], 20: [flash-cannon], 21: [gyro-ball], 25: [iron-head], 26: [iron-defense], 30: [mirror-shot, self-destruct], 47: [payback], 50: [explosion]}
+      tmMoves: [assurance, attract, bullet-seed, confide, double-team, endure, energy-ball, explosion, facade, flash, flash-cannon, frustration, giga-drain, gyro-ball, hidden-power, hone-claws, iron-defense, iron-head, nature-power, payback, pin-missile, poison-jab, protect, rest, return, revenge, rock-polish, rock-smash, round, secret-power, seed-bomb, self-destruct, sleep-talk, snore, solar-beam, spikes, stealth-rock, substitute, sunny-day, swagger, thunder-wave, thunderbolt, toxic]
+      eggMoves: [acid-spray, bullet-seed, gravity, knock-off, leech-seed, rock-climb, seed-bomb, spikes, stealth-rock, toxic, worry-seed]
+      tutorMoves: [endeavor, giga-drain, gravity, iron-defense, iron-head, knock-off, magnet-rise, seed-bomb, sleep-talk, snore, stealth-rock, steel-beam, steel-roller, worry-seed]
+
+  - type: species
+    id: ferrothorn
+    set:
+      levelUpMoves: {1: [harden, tackle], 6: [rollout], 9: [curse], 14: [metal-claw], 15: [ingrain], 18: [pin-missile], 20: [flash-cannon], 21: [gyro-ball], 25: [iron-head], 26: [iron-defense], 30: [mirror-shot, self-destruct], 53: [payback], 56: [explosion], Evo: [power-whip]}
+      tmMoves: [aerial-ace, assurance, attract, body-press, brutal-swing, bulldoze, bullet-seed, confide, cut, double-team, endure, energy-ball, explosion, facade, flash, flash-cannon, frustration, giga-drain, giga-impact, grass-knot, gyro-ball, heavy-slam, hidden-power, hone-claws, hyper-beam, iron-defense, iron-head, nature-power, payback, pin-missile, poison-jab, power-whip, protect, rest, return, revenge, rock-polish, rock-smash, round, sandstorm, secret-power, seed-bomb, self-destruct, shadow-claw, sleep-talk, snore, solar-beam, spikes, stealth-rock, strength, substitute, sunny-day, swagger, swords-dance, thunder, thunder-wave, thunderbolt, toxic]
+      tutorMoves: [block, endeavor, giga-drain, gravity, iron-defense, iron-head, knock-off, magnet-rise, rock-climb, seed-bomb, sleep-talk, snore, stealth-rock, steel-beam, steel-roller, worry-seed]
+
+  - type: species
+    id: cacnea
+    set:
+      levelUpMoves: {1: [leer, poison-sting], 4: [absorb], 7: [growth], 10: [leech-seed], 13: [sand-attack], 16: [bullet-seed, needle-arm, poison-jab], 19: [assurance, feint-attack, power-trip], 21: [pin-missile], 22: [ingrain], 26: [payback], 30: [spikes], 34: [sucker-punch], 42: [energy-ball], 46: [cotton-spore], 50: [sandstorm], 54: [destiny-bond]}
+      tmMoves: [attract, body-slam, brick-break, bulldoze, bullet-seed, captivate, confide, curse, cut, dark-pulse, dig, double-team, drain-punch, encore, endeavor, endure, energy-ball, facade, flash, fling, focus-punch, foul-play, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, leaf-storm, low-kick, magical-leaf, nasty-plot, natural-gift, nature-power, payback, poison-jab, power-up-punch, protect, rain-dance, rest, return, round, sandstorm, scary-face, secret-power, seed-bomb, skitter-smack, sleep-talk, solar-beam, spikes, spite, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, thief, throat-chop, thunder-punch, toxic, toxic-spikes, trailblaze, venoshock]
+      eggMoves: [acid, belch, block, counter, disable, dynamic-punch, fell-stinger, grass-whistle, low-kick, magical-leaf, nasty-plot, power-up-punch, rototiller, seed-bomb, smelling-salts, switcheroo, teeter-dance, worry-seed]
+      tutorMoves: [block, dark-pulse, drain-punch, focus-punch, fury-cutter, giga-drain, headbutt, low-kick, mud-slap, role-play, seed-bomb, sleep-talk, snore, spite, sucker-punch, synthesis, thunder-punch, worry-seed]
+
+  - type: species
+    id: cacturne
+    set:
+      levelUpMoves: {1: [leer, poison-sting], 4: [absorb], 7: [growth], 10: [leech-seed], 13: [sand-attack], 16: [bullet-seed, needle-arm, poison-jab], 19: [assurance, feint-attack, power-trip], 21: [pin-missile], 22: [ingrain], 26: [payback], 30: [spikes], 35: [sucker-punch], 44: [energy-ball], 49: [cotton-spore], 54: [sandstorm], 59: [destiny-bond], Evo: [spiky-shield]}
+      tmMoves: [attract, body-slam, brick-break, bulldoze, bullet-seed, captivate, confide, curse, cut, dark-pulse, dig, double-team, drain-punch, embargo, encore, endeavor, endure, energy-ball, facade, flash, fling, focus-blast, focus-punch, foul-play, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, knock-off, lash-out, leaf-storm, low-kick, lunge, magical-leaf, nasty-plot, natural-gift, nature-power, payback, poison-jab, power-up-punch, protect, rain-dance, rest, retaliate, return, round, sandstorm, scary-face, secret-power, seed-bomb, shadow-ball, skitter-smack, sleep-talk, solar-beam, spikes, spite, stomping-tantrum, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder-punch, toxic, toxic-spikes, trailblaze, venoshock, zen-headbutt]
+      tutorMoves: [block, dark-pulse, drain-punch, focus-punch, foul-play, fury-cutter, giga-drain, headbutt, low-kick, mud-slap, revenge, role-play, seed-bomb, sleep-talk, snore, spite, stomping-tantrum, sucker-punch, superpower, synthesis, thunder-punch, worry-seed]
+      heartScaleMoves: [revenge]
+
+  - type: species
+    id: exeggcute
+    set:
+      levelUpMoves: {1: [absorb, barrage, hypnosis, uproar], 5: [reflect], 10: [leech-seed], 14: [confusion], 15: [mega-drain], 16: [stun-spore], 17: [bullet-seed], 18: [poison-powder], 20: [sleep-powder], 25: [synthesis], 27: [psybeam], 33: [worry-seed], 35: [giga-drain], 37: [natural-gift], 40: [extrasensory], 43: [solar-beam], 47: [psychic], 50: [bestow]}
+      tmMoves: [attract, bullet-seed, captivate, confide, curse, double-team, dream-eater, endure, energy-ball, explosion, facade, flash, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, headbutt, helping-hand, hidden-power, imprison, infestation, leaf-storm, light-screen, mega-drain, natural-gift, nature-power, power-swap, protect, psybeam, psych-up, psychic, psychic-noise, psyshock, reflect, rest, return, round, secret-power, seed-bomb, self-destruct, skill-swap, sleep-talk, sludge-bomb, snore, solar-beam, stored-power, strength, substitute, sunny-day, swagger, swords-dance, telekinesis, teleport, tera-blast, thief, toxic, trick, trick-room, uproar, zen-headbutt]
+      eggMoves: [ancient-power, block, curse, giga-drain, grassy-terrain, ingrain, leaf-storm, lucky-chant, moonlight, natural-gift, nature-power, poison-powder, power-swap, psych-up, reflect, skill-swap, sleep-powder, stun-spore, synthesis]
+      tutorMoves: [ancient-power, block, giga-drain, grassy-glide, gravity, rollout, seed-bomb, skill-swap, sleep-talk, snore, synthesis, telekinesis, uproar, worry-seed]
+      evolution: [{stage: 1, species: Exeggcute}, {stage: 2, species: Exeggutor, minLevel: 20, condition: Leaf Stone, item: leaf-stone}, {stage: 2, species: Exeggutor, form: Alola, minLevel: 20, condition: Leaf Stone, item: leaf-stone}]
+
+  - type: species
+    id: exeggutor
+    set:
+      levelUpMoves: {5: [reflect], 10: [leech-seed], 14: [confusion], 15: [mega-drain], 16: [stun-spore], 17: [bullet-seed, psyshock], 18: [poison-powder], 20: [sleep-powder], 25: [synthesis], 27: [egg-bomb, psybeam], 33: [worry-seed], 35: [giga-drain], 37: [natural-gift, wood-hammer], 40: [extrasensory], 43: [solar-beam], 47: [leaf-storm, psychic], 50: [bestow], Evo: [stomp]}
+      tmMoves: [attract, body-slam, bulldoze, bullet-seed, calm-mind, captivate, confide, curse, double-edge, double-team, dream-eater, earthquake, endure, energy-ball, expanding-force, explosion, facade, flash, frustration, future-sight, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, gravity, headbutt, helping-hand, hidden-power, hyper-beam, imprison, infestation, leaf-storm, light-screen, low-kick, magical-leaf, mega-drain, natural-gift, nature-power, power-swap, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psycho-cut, psyshock, reflect, rest, return, round, secret-power, seed-bomb, self-destruct, skill-swap, sleep-talk, sludge-bomb, snore, solar-beam, stomping-tantrum, stored-power, strength, substitute, sunny-day, swagger, swords-dance, take-down, telekinesis, teleport, tera-blast, thief, toxic, trick, trick-room, uproar, zen-headbutt]
+      tutorMoves: [ancient-power, block, bullet-seed, confusion, expanding-force, extrasensory, giga-drain, grassy-glide, gravity, headbutt, leech-seed, low-kick, mega-drain, power-whip, reflect, rollout, seed-bomb, skill-swap, sleep-talk, snore, solar-beam, stomping-tantrum, stun-spore, synthesis, telekinesis, terrain-pulse, worry-seed, zen-headbutt, absorb, barrage, hypnosis, uproar]
+      heartScaleMoves: [bullet-seed, confusion, extrasensory, giga-drain, leech-seed, mega-drain, power-whip, reflect, seed-bomb, solar-beam, stun-spore, synthesis, worry-seed, absorb, barrage, hypnosis, uproar]
+      evolution: [{stage: 1, species: Exeggcute}, {stage: 2, species: Exeggutor, minLevel: 20, condition: Leaf Stone, item: leaf-stone}]
+
+  - type: species
+    id: snover
+    set:
+      levelUpMoves: {1: [leer, powder-snow], 5: [leafage, razor-leaf], 9: [icy-wind], 10: [mist], 13: [grass-whistle], 15: [ice-shard], 17: [swagger], 18: [icicle-crash], 25: [energy-ball], 31: [ingrain], 36: [wood-hammer], 41: [blizzard], 46: [sheer-cold]}
+      tmMoves: [attract, avalanche, blizzard, body-slam, bullet-seed, captivate, chilling-water, confide, curse, double-edge, double-team, endure, energy-ball, facade, flash, frost-breath, frustration, giga-drain, grass-knot, grassy-glide, hail, helping-hand, hidden-power, ice-beam, ice-punch, ice-spinner, icicle-spear, icy-wind, iron-tail, leaf-storm, light-screen, magical-leaf, mega-punch, mud-slap, natural-gift, protect, rain-dance, rest, return, round, safeguard, secret-power, seed-bomb, shadow-ball, sleep-talk, snore, snowscape, solar-beam, substitute, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, water-pulse, weather-ball]
+      eggMoves: [avalanche, bullet-seed, double-edge, growth, leech-seed, magical-leaf, mist, natural-gift, seed-bomb, skull-bash, stomp, weather-ball]
+      tutorMoves: [giga-drain, grassy-glide, headbutt, ice-punch, icy-wind, iron-tail, mud-slap, role-play, seed-bomb, sleep-talk, snore, synthesis, water-pulse, worry-seed]
+
+  - type: species
+    id: abomasnow
+    set:
+      levelUpMoves: {1: [leer, powder-snow], 5: [razor-leaf], 6: [leafage], 9: [icy-wind], 13: [grass-whistle], 15: [ice-shard], 17: [swagger], 18: [icicle-crash], 21: [mist], 25: [energy-ball], 31: [ingrain], 36: [wood-hammer], 47: [blizzard], 56: [sheer-cold], Evo: [ice-punch]}
+      tmMoves: [attract, avalanche, blizzard, body-press, body-slam, brick-break, bulldoze, bullet-seed, captivate, chilling-water, confide, curse, double-edge, double-team, earth-power, earthquake, endure, energy-ball, facade, flash, fling, focus-blast, focus-punch, frost-breath, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, hail, hard-press, helping-hand, hidden-power, hyper-beam, ice-beam, ice-punch, ice-spinner, icicle-spear, icy-wind, iron-tail, leaf-storm, light-screen, low-kick, magical-leaf, mega-kick, mega-punch, mud-slap, natural-gift, outrage, protect, rain-dance, rest, return, rock-climb, rock-slide, rock-smash, rock-tomb, round, safeguard, scary-face, secret-power, seed-bomb, shadow-ball, sleep-talk, snore, snowscape, solar-beam, stomping-tantrum, strength, substitute, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, water-pulse, weather-ball]
+      tutorMoves: [aurora-veil, block, focus-punch, giga-drain, grassy-glide, headbutt, ice-punch, icy-wind, iron-tail, mud-slap, outrage, role-play, seed-bomb, sleep-talk, snore, stomping-tantrum, synthesis, water-pulse, worry-seed]
+      heartScaleMoves: [aurora-veil]
+
+  - type: species
+    id: skiddo
+    set:
+      levelUpMoves: {1: [growth, tackle], 7: [vine-whip], 9: [tail-whip], 12: [leech-seed], 13: [razor-leaf], 16: [worry-seed], 20: [synthesis], 22: [take-down], 26: [bulldoze], 30: [seed-bomb], 34: [bulk-up], 38: [double-edge], 42: [horn-leech], 45: [leaf-blade], 50: [milk-drink]}
+      tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, bullet-seed, confide, dig, double-edge, double-team, endeavor, endure, energy-ball, facade, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, leaf-storm, magical-leaf, mud-shot, mud-slap, nature-power, payback, play-rough, protect, rain-dance, rest, retaliate, return, roar, rock-slide, rock-smash, round, secret-power, seed-bomb, sleep-talk, solar-beam, stomping-tantrum, strength, substitute, sunny-day, surf, swagger, take-down, tera-blast, toxic, trailblaze, wild-charge, work-up, zen-headbutt]
+      eggMoves: [defense-curl, grassy-terrain, milk-drink, rollout]
+      abilities: {basic: [grass-pelt], advanced: [{options: [chlorophyll, rock-head]}, sap-sipper], high: [noble-steed]}
+
+  - type: species
+    id: gogoat
+    set:
+      levelUpMoves: {1: [growth, tackle], 7: [vine-whip], 9: [tail-whip], 12: [leech-seed], 13: [razor-leaf], 16: [worry-seed], 20: [synthesis], 22: [take-down], 26: [bulldoze], 30: [seed-bomb], 34: [bulk-up], 40: [double-edge], 47: [horn-leech], 55: [leaf-blade], 58: [milk-drink], 60: [earthquake], Evo: [aerial-ace]}
+      tmMoves: [aerial-ace, attract, body-slam, brick-break, bulk-up, bulldoze, bullet-seed, confide, dig, double-edge, double-team, earthquake, endeavor, endure, energy-ball, facade, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, high-horsepower, hyper-beam, leaf-storm, magical-leaf, mud-shot, mud-slap, nature-power, payback, play-rough, protect, rain-dance, rest, retaliate, return, roar, rock-slide, rock-smash, round, secret-power, seed-bomb, sleep-talk, solar-beam, stomping-tantrum, strength, substitute, sunny-day, surf, swagger, take-down, tera-blast, throat-chop, toxic, trailblaze, wild-charge, work-up, zen-headbutt]
+      tutorMoves: [bounce, giga-drain, iron-tail, seed-bomb, snore, stomping-tantrum, superpower, synthesis, worry-seed, zen-headbutt]
+      abilities: {basic: [grass-pelt], advanced: [{options: [chlorophyll, rock-head]}, sap-sipper], high: [noble-steed]}
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: pansage
+    set:
+      levelUpMoves: {1: [play-nice, scratch], 4: [leer], 7: [lick], 10: [vine-whip], 13: [fury-swipes], 16: [leech-seed], 19: [bite], 22: [seed-bomb], 25: [torment], 28: [fling], 31: [acrobatics], 34: [grass-knot], 37: [recycle], 40: [natural-gift], 43: [crunch]}
+      tmMoves: [acrobatics, attract, confide, cut, dig, double-team, energy-ball, facade, flash, fling, frustration, grass-knot, hidden-power, hone-claws, low-sweep, nature-power, payback, protect, rest, return, rock-smash, rock-tomb, round, secret-power, shadow-claw, sleep-talk, solar-beam, substitute, sunny-day, swagger, taunt, thief, torment, toxic, work-up]
+      eggMoves: [astonish, bullet-seed, covet, disarming-voice, grass-whistle, leaf-storm, low-kick, magical-leaf, nasty-plot, role-play, spiky-shield, tickle]
+      tutorMoves: [covet, endeavor, focus-punch, gastro-acid, giga-drain, grass-pledge, gunk-shot, helping-hand, iron-tail, knock-off, low-kick, recycle, role-play, seed-bomb, sleep-talk, snore, synthesis, uproar, worry-seed]
+
+  - type: species
+    id: simisage
+    set:
+      tmMoves: [acrobatics, attract, brick-break, confide, cut, dig, double-team, energy-ball, facade, flash, fling, focus-blast, frustration, giga-impact, grass-knot, hidden-power, hone-claws, hyper-beam, low-sweep, nature-power, payback, power-up-punch, protect, rest, return, rock-slide, rock-smash, rock-tomb, round, secret-power, shadow-claw, sleep-talk, solar-beam, substitute, sunny-day, swagger, taunt, thief, torment, toxic, work-up]
+      tutorMoves: [covet, endeavor, focus-punch, fury-swipes, gastro-acid, giga-drain, grass-pledge, gunk-shot, helping-hand, iron-tail, knock-off, leer, lick, low-kick, recycle, role-play, seed-bomb, sleep-talk, snore, superpower, synthesis, throat-chop, uproar, worry-seed, play-nice, scratch]
+      heartScaleMoves: [fury-swipes, leer, lick, seed-bomb, play-nice, scratch]
+
+  - type: species
+    id: carnivine
+    set:
+      levelUpMoves: {1: [absorb, bind, growth], 6: [acid-spray], 7: [bite], 11: [vine-whip], 17: [sweet-scent], 18: [stun-spore], 21: [ingrain], 25: [crunch], 27: [feint-attack, grass-knot], 31: [leaf-tornado, spit-up, stockpile, swallow], 34: [sleep-powder], 41: [wring-out], 43: [energy-ball], 47: [power-whip, seed-bomb]}
+      tmMoves: [attract, bullet-seed, captivate, confide, cut, double-team, endure, energy-ball, facade, flash, fling, frustration, giga-drain, giga-impact, grass-knot, hidden-power, hyper-beam, infestation, natural-gift, nature-power, payback, protect, rest, return, round, secret-power, sleep-talk, sludge-bomb, solar-beam, substitute, sunny-day, swagger, swords-dance, thief, toxic]
+      eggMoves: [acid-spray, giga-drain, grass-whistle, leech-seed, magical-leaf, rage-powder, razor-leaf, slam, sleep-powder, stun-spore, synthesis, worry-seed]
+      tutorMoves: [bind, bug-bite, defog, fury-cutter, gastro-acid, giga-drain, knock-off, mud-slap, seed-bomb, sleep-talk, snore, synthesis, throat-chop, worry-seed]
+
+  - type: species
+    id: maractus
+    set:
+      levelUpMoves: {1: [absorb, after-you, cotton-guard, ingrain, peck, spiky-shield], 3: [sweet-scent], 4: [growth], 8: [mega-drain], 10: [pin-missile], 12: [leech-seed], 15: [synthesis], 16: [sucker-punch], 18: [cotton-spore], 22: [needle-arm], 24: [giga-drain], 29: [acupressure], 36: [petal-blizzard], 38: [petal-dance], 44: [sunny-day], 48: [solar-beam]}
+      tmMoves: [aerial-ace, assurance, attract, bounce, bullet-seed, confide, double-team, drain-punch, endure, energy-ball, facade, frustration, giga-drain, grass-knot, grassy-terrain, helping-hand, hidden-power, hyper-voice, leaf-storm, nature-power, pin-missile, poison-jab, protect, rain-dance, rest, return, round, safeguard, screech, secret-power, seed-bomb, sleep-talk, snore, solar-beam, spikes, substitute, sunny-day, swagger, throat-chop, toxic, uproar, weather-ball]
+      tutorMoves: [after-you, bounce, drain-punch, endeavor, giga-drain, grassy-glide, helping-hand, hyper-voice, knock-off, seed-bomb, sleep-talk, snore, synthesis, throat-chop, uproar, worry-seed]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: tropius
+    set:
+      levelUpMoves: {1: [bestow, growth, gust, leaf-storm, leer, natural-gift, razor-leaf], 6: [sweet-scent], 10: [stomp], 16: [magical-leaf], 21: [whirlwind], 26: [leaf-tornado], 30: [dragon-dance, wide-guard], 36: [air-slash], 37: [body-slam], 41: [synthesis], 46: [dragon-hammer, outrage], 51: [solar-beam]}
+      tmMoves: [aerial-ace, air-cutter, air-slash, attract, body-press, body-slam, brutal-swing, bulldoze, bullet-seed, captivate, confide, curse, cut, defog, double-edge, double-team, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, earthquake, endure, energy-ball, facade, flash, fly, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, helping-hand, hidden-power, hurricane, hyper-beam, leaf-storm, magical-leaf, natural-gift, nature-power, outrage, petal-blizzard, protect, rain-dance, rest, return, roar, rock-smash, roost, round, safeguard, secret-power, seed-bomb, silver-wind, sleep-talk, solar-beam, solar-blade, spite, steel-wing, stomping-tantrum, strength, substitute, sunny-day, swagger, swords-dance, tailwind, take-down, tera-blast, toxic, trailblaze, u-turn, zen-headbutt]
+      eggMoves: [bullet-seed, curse, dragon-dance, dragon-hammer, headbutt, leaf-blade, leaf-storm, leech-seed, natural-gift, nature-power, razor-wind, slam, synthesis]
+      tutorMoves: [air-cutter, defog, dragon-pulse, fury-cutter, giga-drain, headbutt, mud-slap, ominous-wind, outrage, roost, seed-bomb, sleep-talk, snore, stomping-tantrum, synthesis, tailwind, twister, worry-seed]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: virizion
+    set:
+      levelUpMoves: {1: [close-combat, double-kick, helping-hand, leaf-blade, leer, magical-leaf, quick-attack, quick-guard, work-up], 7: [take-down], 19: [retaliate], 25: [giga-drain], 31: [sacred-sword], 37: [swords-dance], 42: [synthesis]}
+      tmMoves: [aerial-ace, air-slash, aura-sphere, body-slam, bounce, brick-break, bullet-seed, calm-mind, close-combat, coaching, confide, cut, double-edge, double-team, endure, energy-ball, facade, false-swipe, flash, focus-blast, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, helping-hand, hidden-power, hyper-beam, leaf-blade, leaf-storm, light-screen, magical-leaf, megahorn, nature-power, protect, psych-up, reflect, rest, retaliate, return, revenge, reversal, roar, rock-smash, round, safeguard, scary-face, secret-power, seed-bomb, sleep-talk, smart-strike, snore, solar-beam, solar-blade, stone-edge, strength, substitute, sunny-day, superpower, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, upper-hand, vacuum-wave, work-up, x-scissor, zen-headbutt]
+      eggMoves: [take-down]
+      tutorMoves: [block, bounce, coaching, giga-drain, grassy-glide, helping-hand, laser-focus, seed-bomb, sleep-talk, snore, superpower, synthesis, worry-seed, zen-headbutt]
+      abilities: {basic: [justified], advanced: [sprint, sharpness, discipline], high: [courage]}
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: shaymin-land-forme
+    set:
+      levelUpMoves: {1: [defense-curl, growth, leafage], 6: [quick-attack], 10: [magical-leaf], 12: [sleep-powder], 19: [air-slash, leech-seed], 27: [recover], 28: [synthesis], 37: [sweet-scent], 46: [earth-power, natural-gift, play-rough], 55: [worry-seed], 64: [aromatherapy, grassy-terrain], 73: [energy-ball], 82: [grass-whistle, sweet-kiss], 91: [healing-wish, lucky-chant], 100: [seed-flare]}
+      tmMoves: [air-cutter, air-slash, baton-pass, bullet-seed, confide, dazzling-gleam, disarming-voice, double-edge, double-team, earth-power, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, hidden-power, hyper-beam, leaf-storm, magical-leaf, natural-gift, nature-power, petal-blizzard, play-rough, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, tailwind, take-down, tera-blast, toxic, trailblaze, zen-headbutt]
+      tutorMoves: [aerial-ace, baby-doll-eyes, covet, dazzling-gleam, earth-power, endeavor, energy-ball, giga-drain, giga-impact, headbutt, hyper-beam, laser-focus, last-resort, magical-leaf, mud-slap, ominous-wind, play-rough, psychic, rest, seed-bomb, sleep-talk, snore, swift, synthesis, worry-seed, zen-headbutt]
+
+  - type: species
+    id: shaymin-sky-forme
+    set:
+      levelUpMoves: {1: [growth], 10: [magical-leaf], 19: [leech-seed], 28: [quick-attack], 37: [sweet-scent], 46: [natural-gift, play-rough], 55: [worry-seed], 64: [air-slash], 73: [energy-ball], 82: [sweet-kiss], 91: [leaf-storm], 100: [seed-flare]}
+      tmMoves: [air-cutter, air-slash, baton-pass, bullet-seed, confide, dazzling-gleam, disarming-voice, double-edge, double-team, earth-power, endeavor, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, hidden-power, hyper-beam, leaf-storm, magical-leaf, natural-gift, nature-power, petal-blizzard, play-rough, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, seed-bomb, sleep-talk, solar-beam, substitute, sunny-day, swagger, swift, swords-dance, tailwind, take-down, tera-blast, toxic, trailblaze, zen-headbutt]
+      tutorMoves: [aerial-ace, air-cutter, baby-doll-eyes, covet, dazzling-gleam, earth-power, energy-ball, giga-drain, giga-impact, headbutt, hyper-beam, laser-focus, last-resort, magical-leaf, mud-slap, ominous-wind, play-rough, psychic, rest, seed-bomb, sleep-talk, snore, swift, synthesis, tailwind, worry-seed, zen-headbutt]
+      abilities: {basic: [serene-grace], advanced: [leaf-guard, sol-veil, rocket], high: [accelerate]}

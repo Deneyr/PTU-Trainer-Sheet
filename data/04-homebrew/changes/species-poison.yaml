@@ -1,0 +1,222 @@
+# What the homebrew changes in the species of the base version whose family has the first Type Poison, in the order of the book:
+# their Move lists, and some Abilities, Base Stats, Gender Ratios and Evolutions. What the reference only loses from the book is
+# kept as in the book.
+
+changes:
+  - type: species
+    id: nidoran-f
+    set:
+      levelUpMoves: {1: [growl, poison-sting, scratch], 3: [tail-whip], 9: [double-kick], 12: [bite], 15: [fury-swipes, helping-hand], 18: [toxic], 20: [toxic-spikes], 24: [crunch], 27: [super-fang], 33: [flatter], 43: [captivate], 45: [poison-fang], 55: [earth-power]}
+      tmMoves: [aerial-ace, attract, beat-up, blizzard, body-slam, captivate, charm, confide, crunch, cut, dig, double-team, earth-power, echoed-voice, endure, facade, focus-energy, frustration, headbutt, helping-hand, hidden-power, hone-claws, ice-beam, iron-tail, natural-gift, poison-jab, protect, rain-dance, reflect, rest, return, rock-smash, round, secret-power, shadow-claw, shock-wave, sleep-talk, sludge-bomb, snore, strength, substitute, sunny-day, swagger, thief, thunder, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock, water-pulse]
+      eggMoves: [beat-up, charm, chip-away, counter, disable, endure, focus-energy, iron-tail, poison-fang, poison-tail, pursuit, skull-bash, supersonic, take-down, venom-drench]
+      tutorMoves: [headbutt, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, super-fang, water-pulse]
+
+  - type: species
+    id: nidorina
+    set:
+      levelUpMoves: {1: [growl, scratch], 3: [tail-whip], 6: [poison-sting], 9: [double-kick], 12: [bite], 15: [fury-swipes, helping-hand], 22: [toxic-spikes], 23: [toxic], 38: [flatter], 39: [crunch], 47: [super-fang], 50: [captivate], 58: [poison-fang], 71: [earth-power]}
+      tmMoves: [aerial-ace, attract, beat-up, blizzard, body-slam, captivate, charm, confide, crunch, cut, dig, double-team, earth-power, echoed-voice, endure, facade, focus-energy, frustration, headbutt, helping-hand, hidden-power, hone-claws, ice-beam, iron-tail, natural-gift, poison-jab, protect, rain-dance, reflect, rest, return, rock-smash, round, secret-power, shadow-claw, shock-wave, sleep-talk, sludge-bomb, snore, stomping-tantrum, strength, substitute, sunny-day, swagger, thief, thunder, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock, water-pulse]
+      tutorMoves: [headbutt, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, stomping-tantrum, super-fang, water-pulse]
+
+  - type: species
+    id: nidoqueen
+    set:
+      levelUpMoves: {3: [tail-whip], 6: [poison-sting], 9: [double-kick], 12: [bite], 15: [fury-swipes, helping-hand], 22: [toxic-spikes], 23: [chip-away, toxic], 38: [flatter], 39: [crunch], 43: [earth-power], 47: [super-fang], 50: [captivate], 58: [poison-fang], 71: [earth-power], Evo: [body-slam, superpower]}
+      tmMoves: [aerial-ace, attract, avalanche, beat-up, blizzard, body-press, body-slam, brick-break, bulldoze, captivate, charm, confide, crunch, cut, dig, double-team, dragon-pulse, dragon-tail, drill-run, earth-power, earthquake, echoed-voice, endure, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-energy, focus-punch, frustration, giga-impact, headbutt, helping-hand, hex, hidden-power, high-horsepower, hone-claws, hyper-beam, ice-beam, ice-punch, icy-wind, incinerate, iron-tail, mega-kick, mega-punch, mud-shot, natural-gift, outrage, pay-day, poison-jab, power-up-punch, protect, quash, rain-dance, reflect, rest, return, roar, rock-blast, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, secret-power, seismic-toss, shadow-ball, shadow-claw, shock-wave, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, surf, swagger, taunt, thief, throat-chop, thunder, thunder-punch, thunderbolt, torment, toxic, toxic-spikes, uproar, venom-drench, venoshock, water-pulse, whirlpool]
+      tutorMoves: [aqua-tail, bite, counter, crunch, double-kick, dragon-pulse, drill-run, earth-power, fire-punch, flatter, focus-punch, fury-cutter, fury-swipes, headbutt, helping-hand, ice-punch, icy-wind, iron-tail, mud-slap, outrage, poison-sting, scorching-sands, shock-wave, sleep-talk, sludge-wave, snore, stealth-rock, stomping-tantrum, super-fang, superpower, supersonic, tail-whip, throat-chop, thunder-punch, toxic, toxic-spikes, uproar, water-pulse, growl, scratch]
+      heartScaleMoves: [bite, counter, crunch, double-kick, flatter, fury-swipes, helping-hand, poison-sting, sludge-wave, supersonic, tail-whip, toxic, toxic-spikes, growl, scratch]
+
+  - type: species
+    id: nidoran-m
+    set:
+      levelUpMoves: {1: [leer, peck, poison-sting], 3: [focus-energy], 9: [double-kick], 12: [horn-attack], 15: [fury-attack, helping-hand], 18: [toxic], 20: [toxic-spikes], 24: [poison-jab], 27: [horn-drill], 33: [flatter], 43: [captivate], 55: [earth-power]}
+      tmMoves: [amnesia, attract, beat-up, blizzard, body-slam, captivate, confide, cut, dig, double-team, drill-run, earth-power, echoed-voice, endure, facade, focus-energy, frustration, headbutt, helping-hand, hidden-power, hone-claws, ice-beam, iron-tail, natural-gift, poison-jab, protect, rain-dance, reflect, rest, return, rock-smash, round, secret-power, shadow-claw, shock-wave, sleep-talk, sludge-bomb, smart-strike, snore, strength, substitute, sunny-day, swagger, thief, thunder, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock, water-pulse]
+      eggMoves: [amnesia, beat-up, chip-away, confusion, counter, disable, endure, head-smash, horn-drill, iron-tail, poison-tail, sucker-punch, supersonic, take-down, thrash, venom-drench]
+      tutorMoves: [drill-run, headbutt, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, sucker-punch, super-fang, water-pulse]
+
+  - type: species
+    id: nidorino
+    set:
+      levelUpMoves: {1: [leer, peck], 3: [focus-energy], 6: [poison-sting], 9: [double-kick], 12: [horn-attack], 15: [fury-attack, helping-hand], 22: [toxic-spikes], 23: [toxic], 38: [flatter], 39: [poison-jab], 47: [horn-drill], 50: [captivate], 71: [earth-power]}
+      tmMoves: [amnesia, attract, beat-up, blizzard, body-slam, captivate, confide, cut, dig, double-team, drill-run, earth-power, echoed-voice, endure, facade, focus-energy, frustration, headbutt, helping-hand, hidden-power, hone-claws, ice-beam, iron-tail, natural-gift, poison-jab, protect, rain-dance, reflect, rest, return, rock-smash, round, secret-power, shadow-claw, shock-wave, sleep-talk, sludge-bomb, smart-strike, snore, stomping-tantrum, strength, substitute, sunny-day, swagger, thief, thunder, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock, water-pulse]
+      tutorMoves: [drill-run, headbutt, helping-hand, iron-tail, mud-slap, shock-wave, sleep-talk, snore, stomping-tantrum, sucker-punch, super-fang, water-pulse]
+
+  - type: species
+    id: nidoking
+    set:
+      levelUpMoves: {3: [focus-energy], 6: [poison-sting], 9: [double-kick], 12: [horn-attack], 15: [fury-attack, helping-hand], 22: [toxic-spikes], 23: [chip-away, toxic], 38: [flatter], 39: [poison-jab], 43: [earth-power], 47: [horn-drill], 50: [captivate], 71: [earth-power], Evo: [megahorn, thrash]}
+      tmMoves: [amnesia, attract, avalanche, beat-up, blizzard, body-press, body-slam, brick-break, bulldoze, captivate, confide, cut, dig, double-team, dragon-pulse, dragon-tail, drill-run, earth-power, earthquake, echoed-voice, endure, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-energy, focus-punch, frustration, giga-impact, headbutt, helping-hand, hex, hidden-power, high-horsepower, hone-claws, hyper-beam, ice-beam, ice-punch, icy-wind, incinerate, iron-tail, mega-kick, mega-punch, megahorn, mud-shot, natural-gift, outrage, pay-day, poison-jab, power-up-punch, protect, quash, rain-dance, reflect, rest, return, roar, rock-blast, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, secret-power, seismic-toss, shadow-ball, shadow-claw, shock-wave, sleep-talk, sludge-bomb, sludge-wave, smack-down, smart-strike, snore, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, surf, swagger, taunt, thief, throat-chop, thunder, thunder-punch, thunderbolt, torment, toxic, toxic-spikes, uproar, venom-drench, venoshock, water-pulse, whirlpool]
+      tutorMoves: [aqua-tail, counter, double-kick, dragon-pulse, drill-run, earth-power, fire-punch, flatter, focus-energy, focus-punch, fury-attack, fury-cutter, headbutt, helping-hand, horn-attack, ice-punch, icy-wind, iron-tail, mud-slap, outrage, poison-jab, poison-sting, scorching-sands, shock-wave, sleep-talk, sludge-wave, snore, stealth-rock, stomping-tantrum, sucker-punch, super-fang, superpower, supersonic, throat-chop, thunder-punch, toxic, toxic-spikes, uproar, water-pulse, leer, peck]
+      heartScaleMoves: [counter, double-kick, flatter, focus-energy, fury-attack, helping-hand, horn-attack, poison-jab, poison-sting, sludge-wave, supersonic, toxic, toxic-spikes, leer, peck]
+
+  - type: species
+    id: zubat
+    set:
+      levelUpMoves: {1: [absorb, gust, leech-life, supersonic], 4: [wing-attack], 5: [astonish], 6: [hypnosis], 9: [bite], 10: [mean-look], 12: [swift], 15: [poison-fang], 17: [confuse-ray], 18: [air-cutter], 20: [haze, quick-guard], 25: [cross-poison], 28: [toxic], 30: [acrobatics], 33: [air-slash], 37: [venoshock]}
+      tmMoves: [acrobatics, aerial-ace, agility, air-slash, assurance, attract, brave-bird, captivate, confide, crunch, defog, double-team, endure, facade, fly, frustration, giga-drain, headbutt, heat-wave, hidden-power, leech-life, mega-drain, nasty-plot, natural-gift, payback, pluck, protect, rain-dance, rest, return, roost, round, secret-power, shadow-ball, sleep-talk, sludge-bomb, snatch, snore, steel-wing, substitute, sunny-day, swagger, swift, taunt, thief, torment, toxic, u-turn, uproar, venom-drench, venoshock, zen-headbutt]
+      eggMoves: [brave-bird, curse, defog, feint-attack, giga-drain, gust, hypnosis, nasty-plot, pursuit, quick-attack, steel-wing, venom-drench, whirlwind, wing-attack, zen-headbutt]
+      tutorMoves: [air-cutter, defog, dual-wingbeat, giga-drain, heat-wave, ominous-wind, roost, sleep-talk, snatch, snore, super-fang, swift, tailwind, twister, uproar, zen-headbutt]
+
+  - type: species
+    id: golbat
+    set:
+      levelUpMoves: {1: [absorb, gust], 4: [supersonic, wing-attack], 6: [hypnosis], 7: [astonish], 8: [bite], 12: [swift], 15: [poison-fang], 17: [confuse-ray], 18: [air-cutter], 20: [haze, quick-guard], 25: [cross-poison], 31: [leech-life], 32: [mean-look], 33: [acrobatics], 34: [air-slash], 40: [toxic], 43: [venoshock], Evo: [crunch]}
+      tmMoves: [acrobatics, aerial-ace, agility, air-slash, assurance, attract, brave-bird, captivate, confide, crunch, defog, double-team, endure, facade, fly, frustration, giga-drain, giga-impact, headbutt, heat-wave, hidden-power, hyper-beam, leech-life, mega-drain, nasty-plot, natural-gift, payback, pluck, protect, rain-dance, rest, return, roost, round, screech, secret-power, shadow-ball, sleep-talk, sludge-bomb, snatch, snore, steel-wing, substitute, sunny-day, swagger, swift, taunt, thief, torment, toxic, u-turn, uproar, venom-drench, venoshock, zen-headbutt]
+      tutorMoves: [air-cutter, defog, dual-wingbeat, giga-drain, heat-wave, ominous-wind, quick-attack, roost, screech, sleep-talk, snatch, snore, super-fang, swift, tailwind, twister, uproar, whirlwind, zen-headbutt]
+      heartScaleMoves: [quick-attack, screech, whirlwind]
+
+  - type: species
+    id: crobat
+    set:
+      levelUpMoves: {1: [absorb, gust], 4: [supersonic], 6: [hypnosis], 7: [astonish], 11: [bite], 13: [wing-attack], 15: [poison-fang], 17: [confuse-ray], 18: [air-cutter], 20: [quick-guard], 24: [swift], 32: [mean-look], 33: [acrobatics], 34: [air-slash], 35: [leech-life], 40: [haze], 43: [venoshock], Evo: [cross-poison]}
+      tmMoves: [acrobatics, aerial-ace, agility, air-slash, assurance, attract, brave-bird, captivate, confide, cross-poison, crunch, dark-pulse, defog, double-team, endure, facade, fly, frustration, giga-drain, giga-impact, heat-wave, hex, hidden-power, hurricane, hyper-beam, leech-life, nasty-plot, natural-gift, payback, pluck, protect, rain-dance, rest, return, roost, round, screech, secret-power, shadow-ball, sleep-talk, sludge-bomb, snatch, snore, steel-wing, substitute, sunny-day, swagger, swift, taunt, thief, torment, toxic, u-turn, uproar, venom-drench, venoshock, x-scissor, zen-headbutt]
+      tutorMoves: [air-cutter, dark-pulse, defog, dual-wingbeat, giga-drain, heat-wave, ominous-wind, roost, screech, sky-attack, sleep-talk, snatch, snore, super-fang, swift, tailwind, toxic, twister, uproar, zen-headbutt]
+      heartScaleMoves: [screech, tailwind, toxic]
+
+  - type: species
+    id: ekans
+    set:
+      levelUpMoves: {1: [leer, poison-sting, wrap], 8: [acid], 9: [bite], 12: [glare], 16: [haze], 17: [screech], 24: [poison-jab], 25: [spit-up, stockpile, swallow], 28: [acid-spray, mud-bomb, slam], 33: [gastro-acid, sludge-bomb], 36: [toxic], 38: [belch], 41: [gunk-shot], 44: [coil]}
+      tmMoves: [acid-spray, attract, brutal-swing, bulldoze, captivate, confide, crunch, dark-pulse, dig, double-edge, double-team, earthquake, endure, facade, fire-fang, frustration, giga-drain, gunk-shot, haze, headbutt, hidden-power, infestation, iron-tail, knock-off, lash-out, leech-life, mega-drain, mud-shot, mud-slap, natural-gift, payback, poison-jab, poison-tail, protect, psychic-fangs, rain-dance, rest, return, rock-slide, rock-tomb, round, scale-shot, scary-face, secret-power, seed-bomb, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snarl, snatch, spite, strength, substitute, sunny-day, swagger, take-down, tera-blast, thief, torment, toxic, toxic-spikes, trailblaze, venoshock]
+      tutorMoves: [aqua-tail, bind, dark-pulse, gastro-acid, giga-drain, gunk-shot, headbutt, iron-tail, seed-bomb, sleep-talk, snatch, snore, spite]
+
+  - type: species
+    id: arbok
+    set:
+      levelUpMoves: {1: [wrap], 4: [leer, poison-sting], 9: [acid, bite], 12: [glare], 16: [haze], 17: [screech], 27: [spit-up, stockpile, swallow], 28: [poison-jab], 32: [acid-spray], 34: [mud-bomb], 36: [slam], 39: [sludge-bomb], 42: [gastro-acid], 48: [belch], 52: [toxic], 56: [coil, gunk-shot], Evo: [crunch]}
+      tmMoves: [acid-spray, attract, body-slam, breaking-swipe, brutal-swing, bulldoze, captivate, confide, crunch, dark-pulse, dig, double-edge, double-team, dragon-tail, earthquake, endure, facade, fire-fang, frustration, giga-drain, giga-impact, gunk-shot, haze, headbutt, hidden-power, hyper-beam, ice-fang, infestation, iron-tail, knock-off, lash-out, leech-life, mega-drain, mud-shot, mud-slap, natural-gift, pain-split, payback, poison-jab, poison-tail, protect, psychic-fangs, rain-dance, rest, return, rock-slide, rock-tomb, round, scale-shot, scary-face, secret-power, seed-bomb, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snarl, snatch, spite, stomping-tantrum, strength, substitute, sunny-day, swagger, take-down, tera-blast, thief, throat-chop, thunder-fang, torment, toxic, toxic-spikes, trailblaze, venoshock]
+      tutorMoves: [aqua-tail, bind, dark-pulse, fire-fang, gastro-acid, giga-drain, gunk-shot, headbutt, ice-fang, iron-tail, seed-bomb, sleep-talk, snatch, snore, spite, stomping-tantrum, sucker-punch, throat-chop, thunder-fang]
+      heartScaleMoves: [fire-fang, ice-fang, sucker-punch, thunder-fang]
+
+  - type: species
+    id: stunky
+    set:
+      levelUpMoves: {1: [focus-energy, poison-gas, scratch, tackle], 3: [feint], 6: [smokescreen], 7: [screech], 9: [acid-spray, fury-swipes], 18: [bite], 20: [toxic], 21: [venoshock], 22: [slash], 30: [sucker-punch], 31: [night-slash], 33: [memento], 34: [poison-jab], 37: [venom-drench], 39: [belch], 42: [explosion], 43: [double-edge]}
+      tmMoves: [acid-spray, assurance, attract, body-slam, captivate, confide, crunch, cut, dark-pulse, defog, dig, double-edge, double-team, endure, explosion, facade, fire-blast, flamethrower, focus-energy, foul-play, frustration, gunk-shot, haze, helping-hand, hex, hidden-power, hone-claws, incinerate, iron-tail, knock-off, lash-out, nasty-plot, natural-gift, payback, play-rough, poison-jab, poison-tail, protect, rain-dance, rest, return, roar, rock-smash, round, scary-face, screech, secret-power, shadow-ball, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, snarl, snatch, snore, substitute, sunny-day, swagger, swift, tail-slap, take-down, taunt, temper-flare, tera-blast, thief, throat-chop, torment, toxic, toxic-spikes, trailblaze, venom-drench, venoshock]
+      eggMoves: [astonish, crunch, double-edge, flame-burst, foul-play, haze, iron-tail, leer, play-rough, punishment, pursuit, scary-face, slash, smog]
+      tutorMoves: [corrosive-gas, dark-pulse, defog, foul-play, fury-cutter, headbutt, iron-tail, lash-out, mud-slap, sleep-talk, snatch, snore, sucker-punch, swift, throat-chop]
+
+  - type: species
+    id: skuntank
+    set:
+      levelUpMoves: {1: [scratch, tackle], 3: [poison-gas], 7: [screech], 9: [acid-spray, fury-swipes], 13: [smokescreen], 15: [feint, focus-energy], 18: [bite], 20: [toxic], 21: [venoshock], 22: [slash], 30: [sucker-punch], 31: [night-slash], 33: [memento], 34: [poison-jab], 37: [venom-drench], 43: [belch, double-edge], 45: [explosion], Evo: [flamethrower]}
+      tmMoves: [acid-spray, assurance, attract, body-slam, burning-jealousy, captivate, confide, crunch, cut, dark-pulse, defog, dig, double-edge, double-team, endeavor, endure, explosion, facade, fire-blast, fire-spin, flamethrower, focus-energy, foul-play, frustration, giga-impact, gunk-shot, haze, helping-hand, hex, hidden-power, hone-claws, hyper-beam, incinerate, iron-tail, knock-off, lash-out, nasty-plot, natural-gift, payback, play-rough, poison-jab, poison-tail, protect, rain-dance, rest, return, roar, rock-smash, round, scary-face, screech, secret-power, shadow-ball, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, snarl, snatch, snore, strength, substitute, sunny-day, super-fang, swagger, swift, tail-slap, take-down, taunt, temper-flare, tera-blast, thief, throat-chop, torment, toxic, toxic-spikes, trailblaze, venom-drench, venoshock]
+      tutorMoves: [burning-jealousy, corrosive-gas, dark-pulse, defog, foul-play, fury-cutter, headbutt, iron-tail, lash-out, mud-slap, sleep-talk, snatch, snore, sucker-punch, swift, throat-chop]
+
+  - type: species
+    id: grimer
+    set:
+      levelUpMoves: {1: [poison-gas, pound], 4: [harden], 7: [mud-slap], 12: [disable, minimize], 15: [sludge], 18: [mud-bomb, mud-shot, smog], 26: [fling, sludge-bomb, toxic], 30: [screech], 32: [sludge-wave], 39: [acid-armor], 40: [gunk-shot], 46: [belch], 48: [memento]}
+      tmMoves: [acid-spray, attract, body-slam, captivate, confide, confuse-ray, curse, dig, double-team, drain-punch, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, frustration, giga-drain, gunk-shot, haze, headbutt, helping-hand, hex, hidden-power, ice-punch, imprison, incinerate, infestation, mega-drain, metronome, mud-shot, mud-slap, natural-gift, pain-split, payback, poison-jab, power-up-punch, protect, rain-dance, rest, return, rock-slide, rock-tomb, round, sandstorm, scary-face, secret-power, self-destruct, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, strength, substitute, sunny-day, swagger, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunderbolt, torment, toxic, venoshock, zen-headbutt]
+      eggMoves: [acid-spray, curse, explosion, haze, imprison, lick, mean-look, power-up-punch, scary-face, shadow-punch, shadow-sneak, spit-up, stockpile, swallow]
+      tutorMoves: [fire-punch, giga-drain, gunk-shot, ice-punch, mud-slap, pain-split, shock-wave, sleep-talk, snore, thunder-punch]
+
+  - type: species
+    id: muk
+    set:
+      levelUpMoves: {1: [poison-gas, pound], 4: [harden], 7: [mud-slap], 12: [disable, minimize], 15: [sludge], 18: [mud-bomb, mud-shot, smog], 26: [fling, sludge-bomb, toxic], 30: [screech], 32: [sludge-wave], 40: [gunk-shot], 42: [acid-armor], 52: [belch], 57: [memento], Evo: [venom-drench]}
+      tmMoves: [acid-spray, attract, body-slam, brick-break, captivate, confide, confuse-ray, curse, dark-pulse, dig, double-team, drain-punch, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-punch, frustration, giga-drain, giga-impact, gunk-shot, haze, headbutt, helping-hand, hex, hidden-power, hyper-beam, ice-punch, imprison, incinerate, infestation, knock-off, lash-out, lunge, mega-drain, metronome, mud-shot, mud-slap, natural-gift, pain-split, payback, poison-jab, power-up-punch, protect, rain-dance, rest, return, rock-slide, rock-smash, rock-tomb, round, sandstorm, scary-face, secret-power, self-destruct, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, spite, strength, substitute, sunny-day, swagger, swift, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunderbolt, torment, toxic, toxic-spikes, venoshock, zen-headbutt]
+      tutorMoves: [block, dark-pulse, fire-punch, focus-punch, giga-drain, gunk-shot, haze, ice-punch, moonblast, mud-slap, pain-split, shock-wave, sleep-talk, snore, thunder-punch]
+      heartScaleMoves: [haze, moonblast]
+
+  - type: species
+    id: koffing
+    set:
+      levelUpMoves: {1: [poison-gas, tackle], 4: [smog], 7: [smokescreen], 12: [assurance, clear-smog], 18: [sludge], 19: [self-destruct], 24: [haze], 29: [gyro-ball], 30: [toxic], 32: [sludge-bomb], 37: [explosion], 40: [belch, destiny-bond], 45: [memento]}
+      tmMoves: [acid-spray, assurance, attract, body-slam, captivate, confide, curse, dark-pulse, double-team, endure, explosion, facade, fire-blast, flamethrower, flash, frustration, gunk-shot, gyro-ball, haze, headbutt, hidden-power, incinerate, infestation, natural-gift, pain-split, payback, protect, psybeam, rain-dance, rest, return, round, scary-face, screech, secret-power, self-destruct, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, snore, spite, substitute, sunny-day, swagger, take-down, taunt, tera-blast, thief, thunder, thunderbolt, torment, toxic, toxic-spikes, uproar, venom-drench, venoshock, will-o-wisp]
+      eggMoves: [curse, destiny-bond, grudge, pain-split, psybeam, psywave, screech, spit-up, spite, stockpile, swallow, toxic-spikes, venom-drench, will-o-wisp]
+      tutorMoves: [corrosive-gas, dark-pulse, pain-split, rollout, shock-wave, sleep-talk, snore, spite, uproar]
+      abilities: {basic: [levitate], advanced: [sticky-smoke, aftermath, stench], high: [neutralizing-gas]}
+      evolution: [{stage: 1, species: Koffing}, {stage: 2, species: Weezing, minLevel: 35}, {stage: 2, species: Weezing, form: Galar, minLevel: 30}]
+
+  - type: species
+    id: weezing
+    set:
+      levelUpMoves: {1: [poison-gas, tackle], 4: [smog], 7: [smokescreen], 12: [assurance, clear-smog], 18: [sludge], 19: [self-destruct], 24: [haze], 29: [gyro-ball], 30: [toxic], 32: [sludge-bomb], 40: [explosion], 44: [belch], 46: [destiny-bond], 54: [memento], Evo: [double-hit]}
+      tmMoves: [acid-spray, assurance, attract, body-slam, captivate, confide, curse, dark-pulse, double-team, endure, explosion, facade, fire-blast, flamethrower, flash, frustration, giga-impact, gunk-shot, gyro-ball, haze, headbutt, heat-wave, hidden-power, hyper-beam, incinerate, infestation, natural-gift, pain-split, payback, protect, psybeam, rain-dance, rest, return, round, scary-face, screech, secret-power, self-destruct, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, snore, spite, substitute, sunny-day, swagger, take-down, taunt, tera-blast, thief, thunder, thunderbolt, torment, toxic, toxic-spikes, uproar, venom-drench, venoshock, will-o-wisp]
+      tutorMoves: [corrosive-gas, dark-pulse, heat-wave, pain-split, psybeam, rollout, screech, shock-wave, sleep-talk, snore, spite, uproar]
+      heartScaleMoves: [heat-wave, psybeam, screech]
+      abilities: {basic: [levitate], advanced: [sticky-smoke, aftermath, stench], high: [neutralizing-gas]}
+
+  - type: species
+    id: gulpin
+    set:
+      levelUpMoves: {1: [pound], 5: [yawn], 8: [poison-gas], 10: [sludge], 12: [amnesia], 17: [acid-spray], 20: [encore], 25: [toxic], 28: [spit-up, stockpile, swallow], 33: [sludge-bomb], 36: [gastro-acid], 40: [belch], 44: [pain-split, wring-out], 49: [gunk-shot]}
+      tmMoves: [acid-spray, amnesia, attract, body-slam, bullet-seed, captivate, confide, curse, double-team, dream-eater, encore, endure, explosion, facade, fire-punch, fling, frustration, giga-drain, gunk-shot, helping-hand, hidden-power, ice-beam, ice-punch, infestation, mud-shot, mud-slap, natural-gift, pain-split, poison-jab, power-up-punch, protect, rain-dance, rest, return, rock-smash, round, secret-power, seed-bomb, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, snatch, solar-beam, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, thief, thunder-punch, thunder-wave, toxic, toxic-spikes, venoshock, water-pulse]
+      eggMoves: [acid-armor, clear-smog, curse, destiny-bond, dream-eater, gunk-shot, mud-slap, pain-split, smog, stuff-cheeks, venom-drench]
+      tutorMoves: [fire-punch, gastro-acid, giga-drain, gunk-shot, headbutt, ice-punch, mud-slap, pain-split, rollout, seed-bomb, shock-wave, sleep-talk, snatch, snore, thunder-punch, water-pulse]
+
+  - type: species
+    id: swalot
+    set:
+      levelUpMoves: {1: [pound], 5: [yawn], 8: [poison-gas], 10: [sludge], 12: [amnesia], 17: [acid-spray], 20: [encore], 25: [toxic], 30: [spit-up, stockpile, swallow], 37: [sludge-bomb], 42: [gastro-acid], 46: [belch], 54: [pain-split, wring-out], 61: [gunk-shot], Evo: [body-slam]}
+      tmMoves: [acid-spray, amnesia, attract, body-press, body-slam, brick-break, bulldoze, bullet-seed, captivate, confide, curse, double-edge, double-team, dream-eater, earthquake, encore, endure, explosion, facade, fire-punch, fling, frustration, giga-drain, giga-impact, gunk-shot, helping-hand, hidden-power, hyper-beam, ice-beam, ice-punch, infestation, knock-off, metronome, mud-shot, mud-slap, natural-gift, pain-split, poison-jab, power-up-punch, protect, rain-dance, rest, return, rock-smash, round, secret-power, seed-bomb, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, snatch, solar-beam, strength, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, thief, thunder-punch, thunder-wave, toxic, toxic-spikes, venoshock, water-pulse, zen-headbutt]
+      tutorMoves: [block, fire-punch, gastro-acid, giga-drain, gunk-shot, headbutt, ice-punch, mud-slap, pain-split, rollout, seed-bomb, shock-wave, sleep-talk, snatch, snore, thunder-punch, venom-drench, water-pulse]
+      heartScaleMoves: [venom-drench]
+
+  - type: species
+    id: trubbish
+    set:
+      levelUpMoves: {1: [poison-gas, pound], 3: [recycle], 6: [acid-spray], 7: [toxic-spikes], 9: [amnesia], 12: [clear-smog], 14: [double-slap], 18: [sludge], 21: [stockpile, swallow], 24: [take-down], 27: [sludge-bomb], 30: [toxic], 33: [belch], 37: [pain-split], 39: [gunk-shot], 42: [explosion]}
+      tmMoves: [amnesia, attract, confide, dark-pulse, double-team, drain-punch, endure, explosion, facade, frustration, giga-drain, gunk-shot, hidden-power, infestation, payback, protect, rain-dance, rest, return, rock-blast, round, secret-power, seed-bomb, self-destruct, sleep-talk, sludge-bomb, sludge-wave, snore, spikes, substitute, sunny-day, swagger, thief, toxic, toxic-spikes, venom-drench, venoshock]
+      eggMoves: [autotomize, curse, haze, mud-sport, rock-blast, rollout, sand-attack, self-destruct, spikes]
+      tutorMoves: [corrosive-gas, dark-pulse, drain-punch, giga-drain, gunk-shot, pain-split, recycle, seed-bomb, sleep-talk, snore, spite]
+
+  - type: species
+    id: garbodor
+    set:
+      levelUpMoves: {1: [poison-gas, pound], 3: [recycle], 7: [toxic-spikes], 9: [amnesia], 12: [acid-spray, clear-smog], 14: [double-slap], 18: [sludge], 21: [stockpile, swallow], 24: [body-slam], 27: [sludge-bomb], 30: [toxic], 33: [belch], 39: [pain-split], 43: [gunk-shot], 48: [explosion]}
+      tmMoves: [amnesia, attract, body-press, body-slam, confide, cross-poison, dark-pulse, double-team, drain-punch, endure, explosion, facade, fling, focus-blast, frustration, giga-drain, giga-impact, gunk-shot, hidden-power, hyper-beam, infestation, payback, protect, psychic, rain-dance, rest, return, rock-blast, rock-polish, round, screech, secret-power, seed-bomb, self-destruct, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, solar-beam, spikes, stomping-tantrum, substitute, sunny-day, swagger, thief, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock]
+      tutorMoves: [corrosive-gas, dark-pulse, drain-punch, giga-drain, gunk-shot, metal-claw, pain-split, recycle, seed-bomb, sleep-talk, snore, spite, stomping-tantrum, take-down]
+      heartScaleMoves: [metal-claw, take-down]
+
+  - type: species
+    id: skorupi
+    set:
+      levelUpMoves: {1: [bite, leer, poison-sting], 3: [hone-claws], 5: [knock-off], 6: [fell-stinger], 9: [pin-missile, poison-fang], 11: [venoshock], 13: [acupressure], 15: [toxic-spikes], 16: [pursuit], 18: [bug-bite, cross-poison], 23: [scary-face], 25: [swords-dance], 33: [toxic], 34: [x-scissor], 36: [night-slash], 43: [crunch]}
+      tmMoves: [aerial-ace, agility, assurance, attract, brick-break, bug-buzz, captivate, confide, cross-poison, crunch, cut, dark-pulse, dig, double-team, endure, facade, false-swipe, flash, fling, frustration, hidden-power, hone-claws, infestation, iron-tail, natural-gift, payback, pin-missile, poison-jab, protect, rain-dance, rest, return, rock-smash, rock-tomb, round, scary-face, screech, secret-power, shadow-ball, sleep-talk, sludge-bomb, snore, strength, struggle-bug, substitute, sunny-day, swagger, swords-dance, taunt, thief, torment, toxic, toxic-spikes, venoshock, x-scissor]
+      tutorMoves: [aqua-tail, bug-bite, dark-pulse, fury-cutter, headbutt, iron-tail, knock-off, mud-slap, skitter-smack, sleep-talk, snore]
+
+  - type: species
+    id: drapion
+    set:
+      levelUpMoves: {1: [poison-sting], 5: [knock-off], 6: [bite, leer], 9: [pin-missile, poison-fang], 11: [venoshock], 13: [acupressure], 15: [toxic-spikes], 16: [pursuit], 18: [bug-bite, cross-poison], 23: [scary-face], 25: [swords-dance], 30: [hone-claws], 33: [toxic], 34: [x-scissor], 36: [night-slash], 43: [crunch], 53: [fell-stinger]}
+      tmMoves: [aerial-ace, agility, assurance, attract, brick-break, brutal-swing, bug-buzz, bulldoze, captivate, confide, cross-poison, crunch, cut, dark-pulse, dig, double-team, earthquake, endure, facade, false-swipe, fire-fang, flash, fling, frustration, giga-impact, hidden-power, hone-claws, hyper-beam, ice-fang, infestation, iron-defense, iron-tail, leech-life, natural-gift, payback, pin-missile, poison-jab, protect, rain-dance, rest, retaliate, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, scary-face, screech, secret-power, shadow-ball, sleep-talk, sludge-bomb, snarl, snore, stomping-tantrum, strength, struggle-bug, substitute, sunny-day, swagger, swords-dance, taunt, thief, throat-chop, thunder-fang, torment, toxic, toxic-spikes, venom-drench, venoshock, x-scissor]
+      tutorMoves: [aqua-tail, bug-bite, dark-pulse, fire-fang, fury-cutter, headbutt, ice-fang, iron-tail, knock-off, lash-out, mud-slap, skitter-smack, sleep-talk, snore, stomping-tantrum, throat-chop, thunder-fang]
+
+  - type: species
+    id: croagunk
+    set:
+      levelUpMoves: {1: [astonish, mud-slap, poison-sting], 5: [rock-smash], 8: [taunt], 12: [flatter], 15: [pursuit], 16: [low-kick, revenge], 17: [feint-attack], 20: [venoshock], 24: [sucker-punch, swagger], 29: [mud-bomb], 32: [poison-jab], 36: [nasty-plot, toxic], 37: [earth-power], 43: [sludge-bomb], 47: [belch, close-combat]}
+      tmMoves: [acid-spray, aerial-ace, assurance, attract, baton-pass, bounce, brick-break, bulk-up, bulldoze, captivate, chilling-water, coaching, confide, dark-pulse, dig, double-team, drain-punch, earthquake, embargo, encore, endure, facade, fling, focus-blast, focus-punch, foul-play, frustration, gunk-shot, helping-hand, hidden-power, ice-punch, icy-wind, knock-off, lash-out, low-kick, low-sweep, mega-kick, mega-punch, mud-shot, mud-slap, nasty-plot, natural-gift, payback, poison-jab, power-up-punch, protect, rain-dance, rest, retaliate, return, revenge, reversal, rock-climb, rock-slide, rock-smash, rock-tomb, round, scary-face, screech, secret-power, shadow-ball, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, snatch, snore, spite, strength, substitute, sunny-day, super-fang, swagger, take-down, taunt, tera-blast, thief, thunder-punch, torment, toxic, upper-hand, vacuum-wave, venom-drench, venoshock, work-up, x-scissor]
+      tutorMoves: [bounce, coaching, dark-pulse, drain-punch, dual-chop, focus-punch, foul-play, fury-cutter, gunk-shot, headbutt, helping-hand, ice-punch, icy-wind, knock-off, lash-out, low-kick, mud-slap, role-play, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, thunder-punch, vacuum-wave]
+
+  - type: species
+    id: toxicroak
+    set:
+      levelUpMoves: {1: [astonish], 3: [mud-slap], 5: [rock-smash], 8: [poison-sting], 10: [taunt], 12: [flatter], 15: [pursuit], 16: [low-kick, revenge], 17: [feint-attack], 20: [venoshock], 24: [sucker-punch, swagger], 29: [mud-bomb], 32: [poison-jab], 36: [nasty-plot, toxic], 37: [earth-power], 47: [close-combat], 48: [sludge-bomb], 54: [belch]}
+      tmMoves: [acid-spray, aerial-ace, assurance, attract, baton-pass, bounce, brick-break, bulk-up, bulldoze, captivate, chilling-water, close-combat, coaching, confide, cross-poison, cut, dark-pulse, dig, double-team, drain-punch, earthquake, embargo, encore, endure, facade, fling, focus-blast, focus-punch, foul-play, frustration, giga-impact, gunk-shot, helping-hand, hidden-power, hyper-beam, ice-punch, icy-wind, knock-off, lash-out, low-kick, low-sweep, mega-kick, mega-punch, mud-shot, mud-slap, nasty-plot, natural-gift, payback, poison-jab, power-up-punch, protect, rain-dance, rest, retaliate, return, revenge, reversal, rock-climb, rock-slide, rock-smash, rock-tomb, round, scary-face, screech, secret-power, shadow-ball, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, snatch, snore, spite, stone-edge, strength, substitute, sunny-day, super-fang, swagger, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder-punch, torment, toxic, upper-hand, vacuum-wave, venom-drench, venoshock, work-up, x-scissor]
+      tutorMoves: [bounce, coaching, corrosive-gas, dark-pulse, drain-punch, dual-chop, focus-punch, foul-play, fury-cutter, gunk-shot, headbutt, helping-hand, ice-punch, icy-wind, knock-off, lash-out, low-kick, mud-slap, role-play, sleep-talk, snatch, snore, spite, sucker-punch, super-fang, throat-chop, thunder-punch, vacuum-wave]
+
+  - type: species
+    id: skrelp
+    set:
+      levelUpMoves: {1: [smokescreen, tackle, water-gun], 5: [acid, feint-attack], 9: [tail-whip], 12: [bubble], 19: [camouflage], 20: [double-team], 23: [poison-tail], 25: [water-pulse], 32: [toxic], 35: [aqua-tail], 38: [sludge-bomb], 40: [dragon-pulse], 42: [hydro-pump]}
+      tmMoves: [acid-spray, attract, bounce, chilling-water, confide, dive, double-team, dragon-pulse, dragon-tail, endure, facade, flip-turn, frustration, gunk-shot, hail, haze, hidden-power, hydro-pump, icy-wind, iron-tail, liquidation, mud-shot, mud-slap, muddy-water, outrage, play-rough, poison-tail, protect, rain-dance, rest, return, round, scald, scale-shot, scary-face, secret-power, shadow-ball, sleep-talk, sludge-bomb, sludge-wave, snore, snowscape, spite, substitute, surf, swagger, take-down, tera-blast, thief, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock, water-pulse, waterfall, whirlpool]
+      eggMoves: [acid-armor, dragon-tail, haze, play-rough, toxic-spikes, twister, venom-drench]
+      tutorMoves: [aqua-tail, bounce, dragon-pulse, flip-turn, gunk-shot, icy-wind, iron-tail, outrage, scale-shot, shock-wave, snore, water-pulse]
+
+  - type: species
+    id: dragalge
+    set:
+      levelUpMoves: {1: [smokescreen, tackle, water-gun], 5: [feint-attack], 9: [tail-whip], 12: [bubble], 15: [acid], 19: [camouflage], 20: [double-team], 23: [poison-tail], 25: [water-pulse], 32: [toxic], 35: [aqua-tail], 38: [sludge-bomb], 40: [dragon-pulse], 42: [hydro-pump], 59: [dragon-tail], 66: [outrage], Evo: [twister]}
+      tmMoves: [acid-spray, attract, bounce, chilling-water, confide, dive, double-team, draco-meteor, dragon-pulse, dragon-tail, endure, facade, flip-turn, focus-blast, frustration, giga-impact, gunk-shot, hail, haze, hidden-power, hydro-pump, hyper-beam, icy-wind, iron-tail, liquidation, mud-shot, mud-slap, muddy-water, outrage, play-rough, poison-tail, protect, rain-dance, rest, return, round, scald, scale-shot, scary-face, secret-power, shadow-ball, sleep-talk, sludge-bomb, sludge-wave, snore, snowscape, spite, substitute, surf, swagger, take-down, tera-blast, thief, thunder, thunderbolt, toxic, toxic-spikes, venom-drench, venoshock, water-pulse, waterfall, whirlpool]
+      tutorMoves: [aqua-tail, bounce, draco-meteor, dragon-pulse, flip-turn, gunk-shot, icy-wind, iron-tail, outrage, scale-shot, shock-wave, snore, water-pulse]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: seviper
+    set:
+      levelUpMoves: {1: [lick, swagger, wrap], 4: [bite], 9: [poison-tail], 11: [feint], 13: [screech], 16: [venoshock], 19: [glare], 21: [poison-fang], 24: [venom-drench], 26: [night-slash], 28: [crunch], 29: [gastro-acid], 31: [poison-jab], 34: [haze], 36: [swords-dance], 41: [belch], 44: [coil], 46: [sludge-bomb, wring-out]}
+      tmMoves: [acid-spray, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, captivate, confide, crunch, curse, dark-pulse, dig, double-edge, double-team, dragon-tail, earthquake, endeavor, endure, facade, fire-fang, flamethrower, frustration, giga-drain, giga-impact, gunk-shot, haze, helping-hand, hidden-power, hyper-beam, ice-fang, infestation, iron-head, iron-tail, knock-off, lash-out, natural-gift, payback, poison-jab, poison-tail, pounce, protect, psychic-fangs, rain-dance, rest, retaliate, return, reversal, rock-smash, round, scary-face, secret-power, seed-bomb, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snarl, snatch, strength, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder-fang, toxic, trailblaze, venoshock, x-scissor, zen-headbutt]
+      tutorMoves: [aqua-tail, bind, dark-pulse, fury-cutter, gastro-acid, giga-drain, headbutt, iron-tail, knock-off, mud-slap, sleep-talk, snatch, snore, sucker-punch, swift, throat-chop]

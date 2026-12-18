@@ -1,0 +1,294 @@
+# What the homebrew changes in the species of the base version whose family has the first Type Electric, in the order of the book:
+# their Move lists, and some Abilities, Base Stats, Gender Ratios and Evolutions. What the reference only loses from the book is
+# kept as in the book.
+
+changes:
+  - type: species
+    id: pichu
+    set:
+      levelUpMoves: {1: [charm, tail-whip, thunder-shock], 4: [play-nice], 5: [quick-attack], 8: [sweet-kiss], 10: [thunder-wave], 12: [nuzzle], 13: [nasty-plot], 15: [swift], 21: [spark], 29: [thunderbolt], 37: [iron-tail], 47: [thunder]}
+      tmMoves: [attract, body-slam, captivate, charge, charge-beam, charm, confide, disarming-voice, double-team, echoed-voice, electric-terrain, electro-ball, electroweb, encore, endure, facade, flash, fling, frustration, grass-knot, helping-hand, hidden-power, iron-tail, light-screen, mega-kick, mega-punch, nasty-plot, natural-gift, play-rough, protect, rain-dance, reflect, rest, return, reversal, round, secret-power, shock-wave, sleep-talk, snore, substitute, surf, swagger, swift, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      eggMoves: [bestow, bide, charge, disarming-voice, double-slap, electric-terrain, encore, endure, fake-out, flail, lucky-chant, present, reversal, thunder-punch, tickle, wish]
+      tutorMoves: [covet, electroweb, headbutt, helping-hand, iron-tail, magnet-rise, mud-slap, rollout, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+      evolution: [{stage: 1, species: Pichu}, {stage: 2, species: Pikachu, minLevel: 10}, {stage: 3, species: Raichu, minLevel: 20, condition: Thunderstone, item: thunder-stone}, {stage: 3, species: Raichu, form: Alola, minLevel: 20, condition: Thunderstone, item: thunder-stone}]
+
+  - type: species
+    id: pikachu
+    set:
+      levelUpMoves: {1: [charm, thunder-shock], 3: [tail-whip], 4: [thunder-wave], 5: [growl], 6: [quick-attack], 7: [play-nice], 8: [double-team], 9: [double-kick], 12: [electro-ball], 15: [swift], 16: [feint], 18: [light-screen], 20: [spark], 21: [slam, thunderbolt], 23: [nuzzle], 24: [agility], 28: [iron-tail], 30: [thunder], 32: [discharge], 50: [wild-charge]}
+      tmMoves: [agility, alluring-voice, attract, body-slam, brick-break, calm-mind, captivate, charge, charge-beam, charm, confide, dig, disarming-voice, double-team, draining-kiss, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, encore, endeavor, endure, facade, fake-tears, flash, fling, focus-punch, frustration, grass-knot, headbutt, helping-hand, hidden-power, iron-tail, knock-off, light-screen, mega-kick, mega-punch, nasty-plot, natural-gift, pay-day, play-rough, protect, rain-dance, reflect, rest, return, reversal, rock-smash, round, secret-power, seismic-toss, shock-wave, sleep-talk, snore, strength, substitute, surf, swagger, swift, take-down, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, upper-hand, uproar, volt-switch, wild-charge]
+      tutorMoves: [covet, electroweb, focus-punch, headbutt, helping-hand, iron-tail, knock-off, laser-focus, magnet-rise, mud-slap, nasty-plot, rising-voltage, rollout, shock-wave, signal-beam, sleep-talk, snore, sweet-kiss, swift, thunder-punch, volt-tackle]
+      heartScaleMoves: [nasty-plot, sweet-kiss]
+      evolution: [{stage: 1, species: Pichu}, {stage: 2, species: Pikachu, minLevel: 10}, {stage: 3, species: Raichu, minLevel: 20, condition: Thunderstone, item: thunder-stone}, {stage: 3, species: Raichu, form: Alola, minLevel: 20, condition: Thunderstone, item: thunder-stone}]
+
+  - type: species
+    id: raichu
+    set:
+      levelUpMoves: {1: [charm, thunder-shock], 5: [quick-attack, thunderbolt], 9: [thunder-wave], 15: [swift], 21: [spark], 37: [iron-tail], 47: [thunder], Evo: [thunder-punch]}
+      tmMoves: [agility, alluring-voice, attract, body-slam, brick-break, brutal-swing, calm-mind, captivate, charge, charge-beam, charm, confide, dig, disarming-voice, double-team, draining-kiss, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, encore, endeavor, endure, facade, flash, fling, focus-blast, focus-punch, frustration, giga-impact, grass-knot, headbutt, helping-hand, hidden-power, hyper-beam, iron-tail, knock-off, light-screen, mega-kick, mega-punch, nasty-plot, natural-gift, pay-day, play-rough, protect, rain-dance, reflect, rest, return, reversal, rock-smash, round, safeguard, secret-power, seismic-toss, shock-wave, sleep-talk, snore, speed-swap, strength, substitute, surf, swagger, swift, take-down, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, upper-hand, uproar, volt-switch, wild-charge]
+      tutorMoves: [agility, covet, discharge, double-team, electro-ball, electroweb, encore, fake-out, feint, focus-punch, growl, headbutt, helping-hand, iron-tail, knock-off, laser-focus, light-screen, magnet-rise, mud-slap, nasty-plot, nuzzle, play-nice, rising-voltage, rollout, shock-wave, signal-beam, slam, sleep-talk, snore, sweet-kiss, swift, tail-whip, thunder-punch]
+      heartScaleMoves: [agility, discharge, double-team, electro-ball, encore, fake-out, feint, growl, light-screen, nasty-plot, nuzzle, play-nice, slam, sweet-kiss, tail-whip]
+      evolution: [{stage: 1, species: Pichu}, {stage: 2, species: Pikachu, minLevel: 10}, {stage: 3, species: Raichu, minLevel: 20, condition: Thunderstone, item: thunder-stone}]
+
+  - type: species
+    id: magnemite
+    set:
+      levelUpMoves: {1: [metal-sound, supersonic, tackle, thunder-shock], 7: [magnet-bomb, thunder-wave], 11: [sonic-boom], 12: [electro-ball], 13: [light-screen], 16: [gyro-ball], 19: [spark], 23: [mirror-shot], 24: [screech], 26: [thunderbolt], 27: [lock-on], 28: [magnet-rise], 31: [flash-cannon], 36: [discharge], 44: [thunder], 49: [zap-cannon]}
+      tmMoves: [charge, charge-beam, confide, confuse-ray, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, explosion, facade, flash, flash-cannon, frustration, gravity, gyro-ball, headbutt, heavy-slam, helping-hand, hidden-power, iron-defense, iron-head, light-screen, metal-sound, natural-gift, protect, psych-up, rain-dance, recycle, reflect, rest, return, round, sandstorm, screech, secret-power, shock-wave, sleep-talk, snore, steel-beam, substitute, sunny-day, swagger, swift, take-down, teleport, tera-blast, thunder, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge]
+      eggMoves: [electroweb, explosion]
+      tutorMoves: [electroweb, gravity, iron-defense, magic-coat, magnet-rise, recycle, rising-voltage, rollout, shock-wave, signal-beam, sleep-talk, snore, steel-beam, swift]
+
+  - type: species
+    id: magneton
+    set:
+      levelUpMoves: {4: [supersonic], 5: [thunder-shock], 6: [tackle], 7: [magnet-bomb, thunder-wave], 11: [electric-terrain, sonic-boom], 12: [electro-ball], 13: [light-screen], 16: [gyro-ball], 19: [spark], 23: [mirror-shot], 24: [screech], 25: [metal-sound], 26: [thunderbolt], 27: [lock-on], 28: [magnet-rise], 33: [flash-cannon], 40: [discharge], 56: [thunder], 60: [zap-cannon], Evo: [tri-attack]}
+      tmMoves: [charge, charge-beam, confide, confuse-ray, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, explosion, facade, flash, flash-cannon, frustration, giga-impact, gravity, gyro-ball, headbutt, heavy-slam, helping-hand, hidden-power, hyper-beam, iron-defense, iron-head, light-screen, metal-sound, natural-gift, protect, psych-up, rain-dance, recycle, reflect, rest, return, round, sandstorm, screech, secret-power, shock-wave, sleep-talk, snore, steel-beam, substitute, sunny-day, swagger, swift, take-down, teleport, tera-blast, thunder, thunder-wave, thunderbolt, toxic, tri-attack, volt-switch, wild-charge]
+      tutorMoves: [electroweb, gravity, iron-defense, magic-coat, magnet-rise, recycle, rising-voltage, rollout, shock-wave, signal-beam, sleep-talk, snore, steel-beam, swift]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: magnezone
+    set:
+      levelUpMoves: {4: [supersonic], 5: [thunder-shock], 6: [tackle], 7: [magnet-bomb, thunder-wave], 11: [electric-terrain, sonic-boom], 12: [electro-ball], 13: [light-screen], 16: [gyro-ball], 19: [spark], 23: [mirror-shot], 24: [screech], 25: [metal-sound, tri-attack], 27: [lock-on], 28: [magnet-rise], 33: [flash-cannon], 34: [thunderbolt], 40: [discharge], 43: [thunder], 60: [zap-cannon]}
+      tmMoves: [ally-switch, body-press, body-slam, charge, charge-beam, confide, confuse-ray, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, explosion, facade, flash, flash-cannon, frustration, giga-impact, gravity, gyro-ball, hard-press, heavy-slam, helping-hand, hidden-power, hyper-beam, iron-defense, iron-head, light-screen, metal-sound, natural-gift, protect, psych-up, rain-dance, recycle, reflect, rest, return, round, sandstorm, screech, secret-power, self-destruct, shock-wave, sleep-talk, snore, steel-beam, substitute, sunny-day, supercell-slam, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, tri-attack, volt-switch, wild-charge]
+      tutorMoves: [ally-switch, barrier, electroweb, gravity, iron-defense, iron-head, magic-coat, magnet-rise, magnetic-flux, mirror-coat, recycle, rising-voltage, rollout, shock-wave, signal-beam, sleep-talk, snore, steel-beam, steel-roller, swift]
+      heartScaleMoves: [barrier, magnetic-flux, mirror-coat]
+
+  - type: species
+    id: mareep
+    set:
+      levelUpMoves: {1: [growl, tackle], 4: [thunder-wave], 8: [thunder-shock], 11: [cotton-spore], 15: [charge], 18: [take-down], 22: [electro-ball], 25: [confuse-ray], 28: [discharge], 29: [power-gem], 32: [cotton-guard, signal-beam], 37: [light-screen], 39: [charge-beam, dazzling-gleam], 46: [thunder]}
+      tmMoves: [agility, attract, body-slam, captivate, charge, charge-beam, confide, confuse-ray, dazzling-gleam, dig, double-edge, double-team, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, flash, frustration, helping-hand, hidden-power, iron-tail, light-screen, natural-gift, power-gem, protect, rain-dance, reflect, rest, return, round, safeguard, secret-power, shock-wave, sleep-talk, substitute, sunny-day, swagger, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, wild-charge]
+      eggMoves: [after-you, agility, body-slam, charge, eerie-impulse, electric-terrain, electroweb, flatter, iron-tail, odor-sleuth, reflect, safeguard, sand-attack, screech, take-down]
+      tutorMoves: [after-you, electroweb, headbutt, heal-bell, iron-tail, magnet-rise, shock-wave, signal-beam, sleep-talk, snore, swift]
+
+  - type: species
+    id: flaaffy
+    set:
+      levelUpMoves: {1: [tackle], 4: [thunder-wave], 5: [growl], 6: [thunder-shock], 11: [cotton-spore], 16: [charge], 20: [take-down], 25: [electro-ball], 29: [confuse-ray], 31: [discharge], 34: [power-gem], 36: [cotton-guard, signal-beam], 42: [light-screen], 47: [charge-beam, dazzling-gleam], 53: [thunder]}
+      tmMoves: [agility, attract, body-slam, brick-break, captivate, charge, charge-beam, confide, confuse-ray, dazzling-gleam, dig, double-edge, double-team, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, fire-punch, flash, fling, focus-punch, frustration, helping-hand, hidden-power, ice-punch, iron-tail, light-screen, low-kick, natural-gift, power-gem, power-up-punch, protect, rain-dance, reflect, rest, return, roar, rock-smash, round, safeguard, secret-power, shock-wave, sleep-talk, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, wild-charge]
+      tutorMoves: [after-you, electroweb, fire-punch, focus-punch, headbutt, heal-bell, iron-tail, magnet-rise, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch]
+
+  - type: species
+    id: ampharos
+    set:
+      levelUpMoves: {1: [tackle], 4: [thunder-wave], 5: [growl], 8: [thunder-shock], 11: [cotton-spore], 16: [charge], 20: [take-down], 25: [electro-ball], 29: [confuse-ray], 34: [discharge], 35: [power-gem], 40: [cotton-guard], 42: [signal-beam], 51: [charge-beam, dazzling-gleam, light-screen], 62: [thunder], 65: [dragon-pulse], Evo: [thunder-punch]}
+      tmMoves: [agility, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, captivate, charge, charge-beam, confide, confuse-ray, dazzling-gleam, dig, double-edge, double-team, dragon-cheer, dragon-pulse, dragon-tail, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, fire-punch, flash, fling, focus-blast, focus-punch, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, ice-punch, iron-tail, light-screen, low-kick, meteor-beam, natural-gift, outrage, power-gem, power-up-punch, protect, rain-dance, reflect, rest, return, roar, rock-climb, rock-smash, round, safeguard, secret-power, shock-wave, sleep-talk, stomping-tantrum, strength, substitute, sunny-day, supercell-slam, swagger, swift, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, wild-charge]
+      tutorMoves: [after-you, dragon-pulse, electroweb, fire-punch, focus-punch, headbutt, heal-bell, ion-deluge, iron-tail, laser-focus, magnet-rise, magnetic-flux, outrage, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, zap-cannon]
+      heartScaleMoves: [fire-punch, ion-deluge, magnetic-flux, zap-cannon]
+
+  - type: species
+    id: shinx
+    set:
+      levelUpMoves: {1: [leer, quick-attack, tackle], 4: [thunder-shock], 8: [charge], 11: [baby-doll-eyes], 12: [bite], 13: [spark], 20: [roar], 24: [volt-switch], 25: [swagger], 28: [scary-face], 29: [thunder-fang], 32: [thunder-wave], 33: [crunch], 40: [discharge], 45: [wild-charge], 47: [thunder]}
+      tmMoves: [attract, captivate, charge, charge-beam, confide, confuse-ray, crunch, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fake-tears, fire-fang, flash, frustration, helping-hand, hidden-power, ice-fang, iron-tail, light-screen, natural-gift, play-rough, protect, psychic-fangs, rain-dance, rest, return, roar, round, scary-face, secret-power, shock-wave, sleep-talk, snarl, snore, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, wild-charge]
+      eggMoves: [baby-doll-eyes, double-kick, eerie-impulse, fake-tears, fire-fang, helping-hand, howl, ice-fang, night-slash, quick-attack, shock-wave, signal-beam, swift, take-down, thunder-fang]
+      tutorMoves: [fury-cutter, headbutt, helping-hand, iron-tail, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, swift]
+
+  - type: species
+    id: luxio
+    set:
+      levelUpMoves: {1: [quick-attack, tackle], 5: [leer, thunder-shock], 9: [charge], 12: [bite], 13: [spark], 23: [roar], 28: [swagger], 31: [volt-switch], 33: [crunch, thunder-fang], 36: [scary-face], 42: [thunder-wave], 47: [thunder], 48: [discharge], 53: [wild-charge]}
+      tmMoves: [attract, captivate, charge, charge-beam, confide, confuse-ray, crunch, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fake-tears, fire-fang, flash, frustration, helping-hand, hidden-power, ice-fang, iron-tail, light-screen, natural-gift, play-rough, protect, psychic-fangs, rain-dance, rest, return, roar, round, scary-face, secret-power, shock-wave, sleep-talk, snarl, snore, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, wild-charge]
+      tutorMoves: [fury-cutter, headbutt, helping-hand, iron-tail, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, swift]
+
+  - type: species
+    id: luxray
+    set:
+      levelUpMoves: {1: [quick-attack, tackle], 5: [leer, thunder-shock], 9: [charge], 12: [bite], 13: [spark], 23: [roar], 28: [swagger], 33: [volt-switch], 35: [crunch, thunder-fang], 40: [scary-face], 47: [thunder], 48: [thunder-wave], 56: [discharge], 63: [wild-charge], 67: [electric-terrain]}
+      tmMoves: [agility, attract, body-slam, captivate, charge, charge-beam, confide, confuse-ray, crunch, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fake-tears, fire-fang, flash, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, ice-fang, iron-tail, light-screen, natural-gift, play-rough, protect, psychic-fangs, rain-dance, rest, return, roar, round, scary-face, secret-power, shock-wave, sleep-talk, snarl, snore, strength, substitute, sunny-day, supercell-slam, superpower, swagger, swift, take-down, tera-blast, thief, throat-chop, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, wild-charge]
+      tutorMoves: [fury-cutter, headbutt, helping-hand, iron-tail, laser-focus, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, superpower, swift, throat-chop]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: tynamo
+    set:
+      tmMoves: [charge, charge-beam, knock-off, tera-blast, thunder-wave]
+
+  - type: species
+    id: eelektrik
+    set:
+      levelUpMoves: {1: [charge-beam, spark, thunder-wave], 9: [bind], 19: [acid], 29: [discharge], 44: [thunderbolt], 49: [acid-spray], 54: [coil], 59: [wild-charge], 64: [gastro-acid], 69: [zap-cannon], 74: [thrash], Evo: [crunch]}
+      tmMoves: [acid-spray, acrobatics, attract, body-slam, charge, charge-beam, confide, crunch, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, flash, flash-cannon, frustration, giga-drain, hidden-power, knock-off, light-screen, lunge, protect, rain-dance, rest, return, round, scary-face, secret-power, sleep-talk, substitute, super-fang, swagger, take-down, tera-blast, throat-chop, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, u-turn, volt-switch, wild-charge]
+      tutorMoves: [aqua-tail, bind, bounce, gastro-acid, giga-drain, headbutt, iron-tail, knock-off, magnet-rise, shock-wave, signal-beam, sleep-talk, snore, super-fang, throat-chop]
+      heartScaleMoves: [headbutt]
+
+  - type: species
+    id: eelektross
+    set:
+      levelUpMoves: {5: [wild-charge], 9: [bind], 19: [acid], 29: [discharge], 44: [thunderbolt], 49: [acid-spray], 54: [coil], 59: [wild-charge], 64: [gastro-acid], 69: [zap-cannon], 74: [thrash], Evo: [crunch]}
+      tmMoves: [acid-spray, acrobatics, attract, body-press, body-slam, brick-break, bulk-up, bulldoze, charge, charge-beam, close-combat, confide, confuse-ray, crunch, cut, double-team, dragon-claw, dragon-pulse, dragon-tail, drain-punch, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fire-punch, flamethrower, flash, flash-cannon, focus-punch, frustration, giga-drain, giga-impact, grass-knot, heavy-slam, hex, hidden-power, hone-claws, hyper-beam, knock-off, light-screen, liquidation, lunge, outrage, power-up-punch, protect, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, sleep-talk, stomping-tantrum, strength, substitute, sunny-day, super-fang, supercell-slam, swagger, swift, take-down, tera-blast, throat-chop, thunder, thunder-fang, thunder-punch, thunder-wave, thunderbolt, toxic, u-turn, volt-switch, wild-charge, zen-headbutt]
+      tutorMoves: [acid, aqua-tail, bind, bounce, coil, crunch, crush-claw, discharge, dragon-pulse, drain-punch, fire-punch, focus-punch, gastro-acid, giga-drain, headbutt, ion-deluge, iron-tail, knock-off, magnet-rise, outrage, shock-wave, signal-beam, sleep-talk, snore, super-fang, superpower, thrash, throat-chop, thunder-punch, zap-cannon, charge-beam, spark, thunder-wave]
+      heartScaleMoves: [acid, coil, crunch, crush-claw, discharge, gastro-acid, headbutt, ion-deluge, thrash, zap-cannon, charge-beam, spark, thunder-wave]
+
+  - type: species
+    id: elekid
+    set:
+      levelUpMoves: {1: [leer, quick-attack], 4: [thunder-shock], 8: [charge, low-kick], 11: [spark], 12: [swift], 15: [shock-wave], 19: [thunder-wave], 22: [electro-ball], 24: [screech], 25: [light-screen], 28: [thunder-punch], 32: [discharge], 37: [thunderbolt], 46: [thunder]}
+      tmMoves: [attract, body-slam, brick-break, captivate, charge, charge-beam, confide, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fire-punch, flash, fling, focus-blast, focus-punch, frustration, helping-hand, hidden-power, ice-punch, knock-off, light-screen, low-kick, mega-kick, mega-punch, metal-sound, natural-gift, power-up-punch, protect, psychic, rain-dance, rest, return, rock-smash, round, screech, secret-power, shock-wave, sleep-talk, snore, substitute, supercell-slam, swagger, swift, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      eggMoves: [barrier, cross-chop, dynamic-punch, feint, fire-punch, focus-punch, follow-me, hammer-arm, ice-punch, karate-chop, meditate, rolling-kick]
+      tutorMoves: [covet, dual-chop, electroweb, fire-punch, focus-punch, headbutt, helping-hand, ice-punch, low-kick, magnet-rise, mud-slap, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+
+  - type: species
+    id: electabuzz
+    set:
+      levelUpMoves: {1: [leer], 5: [thunder-shock], 6: [quick-attack], 8: [low-kick], 11: [spark, thunder-wave], 12: [swift], 15: [shock-wave], 22: [electro-ball], 24: [screech], 25: [light-screen], 28: [thunder-punch], 34: [discharge], 43: [thunderbolt], 50: [thunder], 64: [giga-impact]}
+      tmMoves: [attract, body-slam, brick-break, bulk-up, captivate, charge, charge-beam, confide, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fire-punch, flash, fling, focus-blast, focus-punch, frustration, giga-impact, headbutt, helping-hand, hidden-power, hyper-beam, ice-punch, iron-tail, knock-off, light-screen, low-kick, low-sweep, mega-kick, mega-punch, metal-sound, metronome, natural-gift, power-up-punch, protect, psychic, rain-dance, reflect, rest, return, rock-climb, rock-smash, round, screech, secret-power, seismic-toss, shock-wave, sleep-talk, snore, strength, substitute, supercell-slam, swagger, swift, take-down, taunt, teleport, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      tutorMoves: [charge, covet, dual-chop, electroweb, fire-punch, focus-punch, headbutt, helping-hand, ice-punch, iron-tail, low-kick, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch]
+      heartScaleMoves: [charge]
+
+  - type: species
+    id: electivire
+    set:
+      levelUpMoves: {1: [leer], 5: [thunder-shock], 6: [quick-attack], 8: [low-kick], 11: [spark], 12: [swift], 15: [shock-wave], 19: [thunder-wave], 22: [electro-ball], 24: [screech], 25: [light-screen], 28: [thunder-punch], 34: [discharge], 43: [thunderbolt], 55: [thunder], 62: [giga-impact], 65: [electric-terrain]}
+      tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, captivate, charge, charge-beam, confide, darkest-lariat, dig, double-edge, double-team, earthquake, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fire-punch, flamethrower, flash, fling, focus-blast, focus-punch, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, ice-punch, iron-tail, knock-off, light-screen, low-kick, low-sweep, mega-kick, mega-punch, metal-sound, metronome, natural-gift, power-up-punch, protect, psychic, rain-dance, reflect, rest, return, rock-climb, rock-slide, rock-smash, rock-tomb, round, screech, secret-power, shock-wave, sleep-talk, snore, stomping-tantrum, strength, substitute, supercell-slam, swagger, swift, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, torment, toxic, trailblaze, uproar, volt-switch, weather-ball, wild-charge]
+      tutorMoves: [charge, covet, dual-chop, electroweb, fire-punch, focus-punch, headbutt, helping-hand, ice-punch, ion-deluge, iron-tail, low-kick, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, stomping-tantrum, swift, thunder-punch, wild-charge]
+      heartScaleMoves: [charge, fire-punch, ion-deluge, wild-charge]
+
+  - type: species
+    id: voltorb
+    set:
+      levelUpMoves: {1: [charge, tackle], 3: [light-screen], 4: [sonic-boom, thunder-shock], 6: [eerie-impulse], 9: [spark], 11: [rollout], 13: [screech], 14: [swift], 16: [charge-beam], 19: [self-destruct], 22: [electro-ball], 31: [thunderbolt], 34: [magnet-rise], 37: [discharge], 38: [mirror-coat], 40: [gyro-ball], 41: [explosion]}
+      tmMoves: [agility, charge, charge-beam, confide, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, explosion, facade, flash, foul-play, frustration, gyro-ball, headbutt, helping-hand, hidden-power, light-screen, metal-sound, natural-gift, protect, rain-dance, reflect, rest, return, round, secret-power, self-destruct, shock-wave, sleep-talk, substitute, swagger, swift, take-down, taunt, teleport, tera-blast, thief, thunder, thunder-wave, thunderbolt, torment, toxic, volt-switch, wild-charge]
+      eggMoves: [metal-sound, recycle]
+      tutorMoves: [foul-play, headbutt, magic-coat, magnet-rise, rollout, shock-wave, signal-beam, sleep-talk, snore, sucker-punch, swift]
+
+  - type: species
+    id: electrode
+    set:
+      levelUpMoves: {1: [charge], 3: [light-screen], 4: [sonic-boom, thunder-shock], 5: [tackle], 6: [eerie-impulse], 9: [spark], 11: [rollout], 13: [screech], 14: [swift], 16: [charge-beam], 19: [self-destruct], 22: [electro-ball], 36: [magnet-rise, thunderbolt], 41: [discharge], 46: [gyro-ball], 47: [explosion], 48: [mirror-coat]}
+      tmMoves: [agility, charge, charge-beam, confide, curse, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, explosion, facade, flash, foul-play, frustration, giga-impact, gyro-ball, headbutt, helping-hand, hidden-power, hyper-beam, light-screen, metal-sound, natural-gift, protect, rain-dance, reflect, rest, return, round, scary-face, secret-power, self-destruct, shock-wave, sleep-talk, substitute, supercell-slam, swagger, swift, take-down, taunt, teleport, tera-blast, thief, thunder, thunder-wave, thunderbolt, torment, toxic, volt-switch, wild-charge]
+      tutorMoves: [foul-play, headbutt, magic-coat, magnet-rise, magnetic-flux, rollout, shock-wave, signal-beam, sleep-talk, snore, sucker-punch, swift, telekinesis]
+      baseStats: {HP: 6, Attack: 5, Defense: 7, Special Attack: 8, Special Defense: 8, Speed: 15}
+
+  - type: species
+    id: electrike
+    set:
+      levelUpMoves: {1: [tackle, thunder-wave], 4: [leer], 7: [howl], 10: [quick-attack], 13: [spark], 16: [odor-sleuth, shock-wave], 19: [thunder-fang], 20: [bite], 28: [roar], 29: [discharge], 36: [charge], 39: [wild-charge], 44: [thunder]}
+      tmMoves: [agility, attract, body-slam, captivate, charge-beam, confide, crunch, double-team, eerie-impulse, electro-ball, endure, facade, fire-fang, flamethrower, flash, frustration, hidden-power, ice-fang, iron-tail, light-screen, natural-gift, protect, psychic-fangs, rain-dance, rest, return, roar, round, secret-power, shock-wave, sleep-talk, snarl, snore, strength, substitute, swagger, swift, thief, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, uproar, volt-switch, wild-charge]
+      eggMoves: [crunch, curse, discharge, eerie-impulse, electro-ball, fire-fang, flame-burst, headbutt, ice-fang, shock-wave, spark, swift, switcheroo, thunder-fang, uproar]
+      tutorMoves: [headbutt, iron-tail, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, swift, uproar]
+
+  - type: species
+    id: manectric
+    set:
+      levelUpMoves: {1: [tackle], 4: [leer, thunder-wave], 7: [howl], 10: [quick-attack], 13: [spark], 16: [odor-sleuth, shock-wave], 19: [thunder-fang], 20: [bite], 30: [discharge, roar], 42: [charge, wild-charge], 54: [thunder], 60: [electric-terrain]}
+      tmMoves: [agility, attract, body-slam, captivate, charge-beam, confide, crunch, double-team, eerie-impulse, electric-terrain, electro-ball, endure, facade, fire-fang, flamethrower, flash, frustration, giga-impact, hidden-power, hyper-beam, hyper-voice, ice-fang, iron-tail, light-screen, natural-gift, overheat, protect, psychic-fangs, rain-dance, rest, return, roar, round, scary-face, secret-power, shock-wave, sleep-talk, snarl, snore, strength, substitute, swagger, swift, thief, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, uproar, volt-switch, wild-charge]
+      tutorMoves: [fire-fang, headbutt, iron-tail, laser-focus, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, swift, uproar]
+      heartScaleMoves: [fire-fang]
+
+  - type: species
+    id: blitzle
+    set:
+      levelUpMoves: {1: [quick-attack], 4: [tail-whip], 8: [charge], 11: [shock-wave], 15: [thunder-wave], 18: [flame-charge], 22: [pursuit, spark], 25: [stomp], 29: [discharge], 33: [agility], 35: [wild-charge], 40: [thrash]}
+      tmMoves: [agility, attract, baton-pass, body-slam, charge, charge-beam, confide, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, flame-charge, flash, frustration, helping-hand, hidden-power, light-screen, low-kick, protect, rain-dance, rest, return, round, secret-power, sleep-talk, smart-strike, substitute, sunny-day, supercell-slam, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      eggMoves: [double-edge, double-kick, endure, feint, me-first, rage, sand-attack, screech, shock-wave, snatch, take-down]
+      tutorMoves: [bounce, low-kick, magnet-rise, shock-wave, signal-beam, sleep-talk, snatch, snore]
+
+  - type: species
+    id: zebstrika
+    set:
+      levelUpMoves: {1: [quick-attack], 4: [tail-whip], 8: [charge], 11: [shock-wave], 15: [thunder-wave], 18: [flame-charge], 22: [pursuit], 25: [spark], 31: [stomp], 36: [discharge], 42: [agility], 47: [wild-charge], 53: [thrash], 58: [ion-deluge]}
+      tmMoves: [agility, attract, baton-pass, body-slam, bulldoze, charge, charge-beam, confide, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, flame-charge, flash, frustration, giga-impact, helping-hand, hidden-power, high-horsepower, hyper-beam, light-screen, low-kick, overheat, protect, rain-dance, rest, return, roar, rock-smash, round, secret-power, sleep-talk, smart-strike, substitute, sunny-day, supercell-slam, swagger, swift, take-down, taunt, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      tutorMoves: [ally-switch, bounce, laser-focus, low-kick, magnet-rise, shock-wave, signal-beam, sleep-talk, snatch, snore]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: helioptile
+    set:
+      levelUpMoves: {1: [mud-slap, pound, tail-whip], 6: [thunder-shock], 11: [charge], 12: [quick-attack], 20: [bulldoze], 22: [razor-wind], 24: [volt-switch], 25: [parabolic-charge], 31: [thunder-wave], 36: [thunderbolt], 40: [electrify], 44: [thunder]}
+      tmMoves: [agility, ally-switch, attract, bulldoze, charge-beam, confide, cut, dark-pulse, dig, double-team, dragon-tail, electric-terrain, electro-ball, electroweb, endure, facade, flash, frustration, grass-knot, hidden-power, iron-tail, light-screen, low-sweep, protect, psych-up, rain-dance, rest, return, rock-slide, rock-tomb, round, sandstorm, secret-power, sleep-talk, snore, substitute, surf, swagger, swift, thunder, thunder-wave, thunderbolt, toxic, u-turn, volt-switch, wild-charge]
+      eggMoves: [agility, camouflage, dragon-rush, dragon-tail, electric-terrain, glare]
+      tutorMoves: [ally-switch, electroweb, iron-tail, magnet-rise, rising-voltage, scale-shot, shock-wave, signal-beam, snore]
+
+  - type: species
+    id: heliolisk
+    set:
+      levelUpMoves: {6: [thunder-shock], 11: [charge], 12: [quick-attack], 20: [bulldoze], 22: [razor-wind], 24: [volt-switch], 25: [parabolic-charge], 31: [thunder-wave], 36: [thunderbolt], 40: [electrify], 44: [thunder]}
+      tmMoves: [agility, ally-switch, attract, breaking-swipe, brutal-swing, bulldoze, charge-beam, confide, cut, dark-pulse, dig, double-team, dragon-pulse, dragon-tail, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fire-punch, flash, focus-blast, frustration, giga-impact, grass-knot, hidden-power, hyper-beam, hyper-voice, iron-tail, light-screen, low-kick, low-sweep, mega-kick, mega-punch, protect, psych-up, rain-dance, rest, return, rock-slide, rock-tomb, round, sandstorm, secret-power, sleep-talk, snore, solar-beam, substitute, sunny-day, surf, swagger, swift, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, u-turn, volt-switch, weather-ball, wild-charge]
+      tutorMoves: [ally-switch, bulldoze, charge, discharge, dragon-pulse, eerie-impulse, electrify, electroweb, fire-punch, hyper-voice, iron-tail, low-kick, magnet-rise, parabolic-charge, quick-attack, razor-wind, rising-voltage, scale-shot, shock-wave, signal-beam, snore, thunder, thunder-punch, thunder-shock, thunder-wave, thunderbolt, volt-switch, mud-slap, pound, tail-whip]
+      heartScaleMoves: [bulldoze, charge, discharge, eerie-impulse, electrify, parabolic-charge, quick-attack, razor-wind, thunder, thunder-shock, thunder-wave, thunderbolt, volt-switch, mud-slap, pound, tail-whip]
+
+  - type: species
+    id: pachirisu
+    set:
+      levelUpMoves: {1: [baby-doll-eyes, bide, growl, thunder-shock], 5: [quick-attack], 9: [bite, charm], 13: [spark], 17: [endure], 19: [nuzzle], 21: [swift], 25: [electro-ball, sweet-kiss], 29: [crunch, discharge], 33: [super-fang, thunder-wave], 37: [last-resort], 49: [hyper-fang, thunder]}
+      tmMoves: [aerial-ace, agility, alluring-voice, attract, captivate, charge, charge-beam, charm, confide, cut, dig, double-team, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, encore, endeavor, endure, facade, fake-tears, flash, fling, frustration, giga-impact, grass-knot, gunk-shot, helping-hand, hidden-power, hyper-beam, iron-tail, light-screen, mud-shot, mud-slap, natural-gift, play-rough, protect, rain-dance, rest, return, round, secret-power, seed-bomb, shock-wave, sleep-talk, substitute, sunny-day, super-fang, swagger, swift, take-down, tera-blast, thief, thunder, thunder-fang, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, u-turn, uproar, volt-switch, wild-charge]
+      eggMoves: [baby-doll-eyes, bestow, bite, charge, covet, defense-curl, fake-tears, flail, flatter, follow-me, ion-deluge, iron-tail, rollout, tail-whip]
+      tutorMoves: [covet, electroweb, gunk-shot, headbutt, helping-hand, iron-tail, laser-focus, last-resort, magnet-rise, mud-slap, rollout, seed-bomb, shock-wave, sleep-talk, snore, super-fang, swift, thunder-punch, uproar]
+
+  - type: species
+    id: emolga
+    set:
+      levelUpMoves: {1: [nuzzle, tail-whip, thunder-shock], 4: [quick-attack], 5: [double-team], 10: [charge], 13: [spark], 16: [pursuit], 22: [shock-wave], 25: [acrobatics], 26: [electro-ball], 34: [light-screen], 35: [encore], 40: [volt-switch], 46: [agility], 50: [discharge]}
+      tmMoves: [acrobatics, aerial-ace, agility, air-slash, attract, baton-pass, charge-beam, charm, confide, cut, double-team, eerie-impulse, electro-ball, electroweb, encore, endure, energy-ball, facade, flash, fling, frustration, helping-hand, hidden-power, iron-tail, light-screen, protect, rain-dance, rest, return, roost, round, secret-power, sleep-talk, snore, solar-beam, speed-swap, substitute, swagger, swift, taunt, thunder, thunder-wave, thunderbolt, toxic, u-turn, volt-switch, wild-charge]
+      eggMoves: [air-slash, astonish, baton-pass, charm, covet, defog, ion-deluge, iron-tail, roost, shock-wave, speed-swap, tickle]
+      tutorMoves: [covet, defog, dual-wingbeat, electroweb, helping-hand, iron-tail, knock-off, last-resort, rising-voltage, roost, shock-wave, signal-beam, sleep-talk, snore, tailwind]
+
+  - type: species
+    id: rotom-normal-form
+    set:
+      levelUpMoves: {1: [astonish, charge, confuse-ray, discharge, double-team, thunder-wave, trick], 5: [thunder-shock], 6: [charge-beam], 8: [uproar], 20: [electro-ball], 22: [shock-wave], 25: [shadow-ball], 29: [ominous-wind], 34: [thunderbolt], 35: [hex], 36: [substitute], 43: [thunder]}
+      tmMoves: [ally-switch, charge, charge-beam, confide, confuse-ray, dark-pulse, double-team, dream-eater, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, flash, foul-play, frustration, helping-hand, hex, hidden-power, hyper-voice, light-screen, nasty-plot, natural-gift, night-shade, pain-split, poltergeist, protect, psych-up, rain-dance, reflect, rest, return, round, secret-power, shadow-ball, shock-wave, sleep-talk, snatch, snore, spite, stored-power, substitute, sunny-day, swagger, swift, telekinesis, tera-blast, thief, thunder, thunder-wave, thunderbolt, toxic, trick, uproar, volt-switch, will-o-wisp]
+      tutorMoves: [ally-switch, dark-pulse, defog, electroweb, foul-play, mud-slap, ominous-wind, pain-split, poltergeist, rising-voltage, shock-wave, signal-beam, sleep-talk, snatch, snore, spite, sucker-punch, swift, telekinesis, trick, uproar]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: dedenne
+    set:
+      levelUpMoves: {1: [nuzzle, tackle, tail-whip], 7: [thunder-shock], 10: [charge], 14: [charm], 17: [parabolic-charge], 23: [thunder-wave], 26: [volt-switch], 30: [rest], 31: [snore], 34: [charge-beam], 39: [entrainment], 40: [discharge], 42: [play-rough], 45: [thunder], 50: [super-fang]}
+      tmMoves: [aerial-ace, agility, ally-switch, attract, charge, charge-beam, charm, confide, cut, dazzling-gleam, dig, double-team, draining-kiss, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, flash, fling, frustration, giga-impact, grass-knot, helping-hand, hidden-power, hyper-beam, iron-tail, light-screen, misty-terrain, play-rough, protect, rain-dance, rest, retaliate, return, round, secret-power, seed-bomb, sleep-talk, snore, substitute, sunny-day, super-fang, swagger, swift, take-down, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, u-turn, volt-switch, wild-charge]
+      eggMoves: [covet, eerie-impulse, helping-hand, magnet-rise, natural-gift, tearful-look]
+      tutorMoves: [ally-switch, covet, electroweb, helping-hand, iron-tail, last-resort, magnet-rise, recycle, rising-voltage, shock-wave, signal-beam, snore, super-fang, thunder-punch]
+
+  - type: species
+    id: plusle
+    set:
+      levelUpMoves: {1: [entrainment, growl, nasty-plot, nuzzle, play-nice, quick-attack, thunder-wave], 4: [helping-hand], 7: [spark], 10: [encore], 13: [bestow, skill-swap, switcheroo], 16: [swift], 19: [electro-ball], 21: [fake-tears], 22: [copycat], 25: [charm], 26: [charge], 31: [discharge], 34: [baton-pass], 37: [agility], 38: [thunder], 40: [last-resort]}
+      tmMoves: [agility, alluring-voice, attract, baton-pass, captivate, charge, charge-beam, charm, confide, double-team, echoed-voice, eerie-impulse, electric-terrain, electro-ball, electroweb, encore, endeavor, endure, facade, fake-tears, flash, fling, frustration, grass-knot, helping-hand, hidden-power, iron-tail, light-screen, mud-slap, nasty-plot, natural-gift, play-rough, protect, rain-dance, rest, return, round, secret-power, shock-wave, skill-swap, sleep-talk, substitute, super-fang, swagger, swift, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      eggMoves: [charm, discharge, fake-tears, lucky-chant, nuzzle, sing, substitute, sweet-kiss, tearful-look, wish]
+      tutorMoves: [covet, electroweb, headbutt, helping-hand, iron-tail, last-resort, magnet-rise, mud-slap, rollout, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: minun
+    set:
+      levelUpMoves: {1: [entrainment, growl, nasty-plot, nuzzle, play-nice, quick-attack, thunder-wave], 4: [helping-hand], 7: [spark], 10: [encore], 13: [switcheroo], 16: [swift], 19: [electro-ball], 21: [charm], 22: [copycat], 25: [fake-tears], 26: [charge], 31: [discharge], 34: [baton-pass], 37: [agility], 38: [thunder], 40: [last-resort, trump-card]}
+      tmMoves: [agility, alluring-voice, attract, baton-pass, captivate, charge, charge-beam, charm, confide, double-team, echoed-voice, electric-terrain, electro-ball, electroweb, encore, endeavor, endure, facade, fake-tears, flash, fling, frustration, grass-knot, helping-hand, hidden-power, iron-tail, light-screen, mud-slap, nasty-plot, natural-gift, play-rough, protect, rain-dance, rest, return, round, secret-power, shock-wave, sleep-talk, substitute, super-fang, swagger, swift, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, trailblaze, uproar, volt-switch, wild-charge]
+      eggMoves: [charm, discharge, fake-tears, lucky-chant, nuzzle, sing, substitute, sweet-kiss, tearful-look, wish]
+      tutorMoves: [covet, electroweb, headbutt, helping-hand, iron-tail, last-resort, magnet-rise, mud-slap, rollout, shock-wave, signal-beam, sleep-talk, snore, swift, thunder-punch, uproar]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: zapdos
+    set:
+      levelUpMoves: {1: [drill-peck, peck, roost, thunder-shock, thunder-wave, zap-cannon], 10: [light-screen], 15: [detect, pluck], 16: [leer], 20: [agility], 25: [ancient-power], 30: [charge], 32: [thunderbolt], 45: [discharge], 50: [rain-dance], 55: [thunder], 65: [magnetic-flux], 72: [sky-attack]}
+      tmMoves: [acrobatics, aerial-ace, agility, air-cutter, baton-pass, brave-bird, charge, charge-beam, confide, defog, double-team, dual-wingbeat, eerie-impulse, electric-terrain, electro-ball, endure, facade, flash, fly, frustration, giga-impact, hail, headbutt, heat-wave, helping-hand, hidden-power, hurricane, hyper-beam, light-screen, metal-sound, natural-gift, pluck, protect, rain-dance, reflect, rest, return, roar, rock-smash, roost, round, sandstorm, secret-power, shock-wave, sky-drop, sleep-talk, snore, steel-wing, substitute, sunny-day, supercell-slam, swagger, swift, tailwind, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, u-turn, volt-switch, weather-ball, wild-charge]
+      tutorMoves: [air-cutter, ancient-power, defog, dual-wingbeat, heat-wave, laser-focus, mud-slap, ominous-wind, rising-voltage, roost, shock-wave, signal-beam, sky-attack, sleep-talk, snore, swift, tailwind, twister]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: raikou
+    set:
+      levelUpMoves: {1: [bite, charge, discharge, extrasensory, extreme-speed, leer, quick-attack, thunder-shock], 6: [spark], 15: [roar], 18: [calm-mind], 30: [thunder-fang], 36: [howl, reflect], 42: [crunch], 66: [rain-dance], 71: [thunder], 78: [zap-cannon]}
+      tmMoves: [agility, aura-sphere, body-slam, bulldoze, calm-mind, charge, charge-beam, confide, crunch, cut, dig, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, flash, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, iron-head, iron-tail, light-screen, mud-slap, natural-gift, protect, psych-up, quash, rain-dance, reflect, rest, return, roar, rock-climb, rock-smash, round, sandstorm, scald, scary-face, secret-power, shadow-ball, shock-wave, sleep-talk, snarl, snore, strength, substitute, sunny-day, supercell-slam, swagger, swift, take-down, tera-blast, throat-chop, thunder, thunder-fang, thunder-wave, thunderbolt, toxic, trailblaze, volt-switch, weather-ball, wild-charge]
+      tutorMoves: [headbutt, iron-head, iron-tail, laser-focus, magnet-rise, mud-slap, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, swift, throat-chop]
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: thundurus-incarnate-forme
+    set:
+      levelUpMoves: {1: [astonish, charge, hammer-arm, nasty-plot, swagger, tackle, thrash, thunder-shock, uproar], 5: [leer], 11: [twister], 13: [bite, revenge], 14: [spark], 19: [shock-wave], 25: [agility, heal-block], 31: [extrasensory], 35: [volt-switch], 37: [discharge], 40: [crunch], 60: [rain-dance], 61: [thunder], 67: [dark-pulse], 75: [wildbolt-storm]}
+      tmMoves: [acrobatics, agility, assurance, attract, body-slam, brick-break, brutal-swing, bulk-up, charge, charge-beam, confide, crunch, dark-pulse, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, embargo, endure, facade, flash-cannon, fling, fly, focus-blast, foul-play, frustration, giga-impact, grass-knot, hidden-power, hyper-beam, incinerate, iron-tail, knock-off, lash-out, nasty-plot, payback, protect, psychic, rain-dance, rest, return, revenge, rock-smash, round, scary-face, secret-power, sky-drop, sleep-talk, sludge-bomb, sludge-wave, smack-down, smart-strike, snarl, snore, strength, substitute, sunny-day, supercell-slam, superpower, swagger, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, torment, toxic, u-turn, uproar, volt-switch, weather-ball, wild-charge, zen-headbutt]
+      tutorMoves: [dark-pulse, defog, electroweb, foul-play, iron-tail, knock-off, lash-out, rising-voltage, role-play, shock-wave, sleep-talk, snore, superpower, thunder-punch, uproar]
+      genderRatio: 100
+    unset: [heartScaleMoves]
+
+  - type: species
+    id: thundurus-therian-forme
+    set:
+      levelUpMoves: {1: [astonish, charge, hammer-arm, nasty-plot, swagger, thrash, thunder-shock, uproar], 5: [leer], 7: [bite], 13: [revenge], 19: [shock-wave], 25: [agility, heal-block], 35: [volt-switch], 37: [discharge], 40: [crunch], 60: [rain-dance], 61: [thunder], 67: [dark-pulse], 75: [wildbolt-storm]}
+      tmMoves: [acrobatics, agility, assurance, attract, body-slam, brick-break, brutal-swing, bulk-up, charge, charge-beam, confide, crunch, dark-pulse, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, embargo, endure, facade, flash-cannon, fling, fly, focus-blast, foul-play, frustration, giga-impact, grass-knot, hidden-power, hyper-beam, incinerate, iron-tail, knock-off, lash-out, nasty-plot, payback, protect, psychic, rain-dance, rest, return, revenge, rock-smash, round, scary-face, secret-power, sky-drop, sleep-talk, sludge-bomb, sludge-wave, smack-down, smart-strike, snarl, snore, strength, substitute, sunny-day, supercell-slam, superpower, swagger, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunder-wave, thunderbolt, torment, toxic, u-turn, uproar, volt-switch, weather-ball, wild-charge, zen-headbutt]
+      tutorMoves: [dark-pulse, defog, electroweb, foul-play, iron-tail, knock-off, lash-out, rising-voltage, role-play, shock-wave, sleep-talk, snore, superpower, thunder-punch, uproar]
+      genderRatio: 100
+    unset: [heartScaleMoves]

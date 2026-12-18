@@ -412,7 +412,8 @@ test('the entry of a homebrew species shows its forms, its Moves learned on evol
   const sheet = vm.runInNewContext(`${source};({ speciesRulesMarkup })`, { catalogFor: type => homebrew[type] || [], esc: value => String(value ?? ''), window: { PTU_CATALOG: homebrew } });
   const entry = id => sheet.speciesRulesMarkup(find('species', id));
   // Pikachu's page links to Raichu alone, Raichu Alola's to itself.
-  const pichu = find('species', 'pichu');
+  // The Pichu of the base version, without the step to Raichu Alola that the homebrew gives it.
+  const pichu = find('species', 'pichu', published);
   assert.ok(entry('raichu-alola').includes('<strong>Raichu Alola</strong>'));
   assert.ok(sheet.speciesRulesMarkup({ ...pichu, evolution: [...pichu.evolution.slice(0, 2), { stage: 3, species: 'Raichu', form: 'Alola' }] }).includes('data-species-rules="raichu-alola"'));
   assert.ok(!sheet.speciesRulesMarkup(pichu).includes('data-species-rules="raichu-alola"'));
@@ -444,4 +445,23 @@ test('Naturewalk names more terrains in the homebrew, and the Survivalist keeps 
     fs.writeFileSync(target, text.replace('terrains: [Wetlands]', 'terrains: [Beach]'));
     assert.throws(() => loadCatalog(copy), /invalid "specialCapabilities"/);
   } finally { fs.rmSync(copy, { recursive: true, force: true }); }
+});
+
+test('the homebrew changes the species of the base version, and keeps the book where the reference only loses something', () => {
+  const species = (id, catalog = homebrew) => find('species', id, catalog);
+  assert.equal(homebrew.species.filter(item => item.changedBy).length, 733);
+  // Its Move lists, as they are.
+  assert.deepEqual([species('bulbasaur').levelUpMoves['33'], species('bulbasaur', published).levelUpMoves['33']], [['power-whip'], ['synthesis']]);
+  // Its Abilities, Base Stats and Gender Ratios, and those of the core of the site.
+  assert.deepEqual(species('fletchling').abilities.basic, ['keen-eye', 'gale-wings']);
+  assert.equal(species('aegislash').baseStats.Defense, 14);
+  assert.deepEqual([species('tornadus-incarnate-forme').genderRatio, species('meowstic-m').genderRatio, species('staryu').genderRatio], [100, 100, 'Hermaphrodite']);
+  // Evolutions to its new species and forms, and the Minimum Level of an evolution by item.
+  assert.deepEqual(species('pikachu').evolution.map(step => [step.species, step.form, step.minLevel]), [['Pichu', undefined, undefined], ['Pikachu', undefined, 10], ['Raichu', undefined, 20], ['Raichu', 'Alola', 20]]);
+  assert.deepEqual(species('eevee').evolution.find(step => step.species === 'Sylveon'), { stage: 2, species: 'Sylveon', minLevel: 20, condition: 'Moon Stone', item: 'moon-stone' });
+  assert.deepEqual(species('girafarig').evolution[1], { stage: 2, species: 'Farigiraf', minLevel: 30 });
+  // What the reference loses stays as in the book.
+  assert.equal(species('nidoran-f').skills.Combat, '3d6-1');
+  assert.deepEqual(species('sandslash').abilities.high, species('sandslash', published).abilities.high);
+  assert.ok(species('kyurem-zekrom-fusion-forme').levelUpMoves['43'].includes('fusion-bolt'));
 });
