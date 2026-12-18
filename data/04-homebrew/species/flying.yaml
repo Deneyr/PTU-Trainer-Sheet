@@ -1,0 +1,172 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Flying, in the order of their number.
+
+- id: rookidee
+  name: Rookidee
+  types: [Flying]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 3, Special Defense: 4, Speed: 6}
+  abilities: {basic: [keen-eye, moxie], advanced: [unnerve, guts], high: [big-pecks]}
+  evolution: [{stage: 1, species: Rookidee}, {stage: 2, species: Corvisquire, minLevel: 15}, {stage: 3, species: Corviknight, minLevel: 30}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 4 lbs. / 1.8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Omnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 2, swim: 2, sky: 4, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [guster, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6, Perception: 2d6+1, Focus: 2d6}
+  levelUpMoves: {1: [leer, peck], 4: [power-trip], 8: [hone-claws], 12: [fury-attack], 16: [pluck], 20: [taunt], 24: [scary-face], 28: [drill-peck], 32: [swagger], 36: [brave-bird]}
+  tmMoves: [aerial-ace, agility, air-cutter, air-slash, assurance, attract, brave-bird, dual-wingbeat, endure, facade, fake-tears, fly, focus-energy, nasty-plot, payback, protect, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snore, spite, substitute, swift, tailwind, take-down, taunt, tera-blast, thief, u-turn, work-up]
+  eggMoves: [defog, rock-smash, roost, sand-attack, sky-attack, spite, tailwind]
+  tutorMoves: [dual-wingbeat]
+
+- id: corvisquire
+  name: Corvisquire
+  types: [Flying]
+  baseStats: {HP: 7, Attack: 7, Defense: 6, Special Attack: 4, Special Defense: 6, Speed: 8}
+  abilities: {basic: [keen-eye, moxie], advanced: [unnerve, guts], high: [big-pecks]}
+  evolution: [{stage: 1, species: Rookidee}, {stage: 2, species: Corvisquire, minLevel: 15}, {stage: 3, species: Corviknight, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 35.3 lbs. / 16kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Omnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 3, swim: 2, sky: 6, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [guster, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 4d6, Stealth: 3d6+1, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, peck], 12: [fury-attack], 16: [pluck], 22: [taunt], 28: [scary-face], 34: [drill-peck], 40: [swagger], 46: [brave-bird]}
+  tmMoves: [aerial-ace, agility, air-cutter, air-slash, assurance, attract, brave-bird, dual-wingbeat, endure, facade, fake-tears, fly, focus-energy, hurricane, nasty-plot, payback, protect, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snore, spite, substitute, sunny-day, swift, tailwind, take-down, taunt, tera-blast, thief, u-turn, work-up]
+  tutorMoves: [dual-wingbeat, hone-claws, power-trip]
+  heartScaleMoves: [hone-claws, power-trip]
+
+- id: corviknight
+  name: Corviknight
+  types: [Flying, Steel]
+  baseStats: {HP: 10, Attack: 9, Defense: 11, Special Attack: 5, Special Defense: 9, Speed: 7}
+  abilities: {basic: [pressure, moxie], advanced: [unnerve, guts], high: [mirror-armor]}
+  evolution: [{stage: 1, species: Rookidee}, {stage: 2, species: Corvisquire, minLevel: 15}, {stage: 3, species: Corviknight, minLevel: 30}]
+  height: 7’ 3” / 2.2m
+  size: Large
+  weight: 165.3 lbs. / 75kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Flying]
+  diet: [Omnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 3, swim: 2, sky: 8, high-jump: 4, long-jump: 4, power: 7}
+  specialCapabilities: [guster, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6, Stealth: 4d6, Perception: 5d6, Focus: 4d6}
+  levelUpMoves: {1: [leer, peck], 12: [fury-attack], 16: [pluck], 22: [taunt], 28: [scary-face], 34: [drill-peck], 42: [swagger], 50: [brave-bird], Evo: [steel-wing]}
+  tmMoves: [aerial-ace, agility, air-cutter, air-slash, assurance, attract, body-press, body-slam, brave-bird, bulk-up, curse, double-edge, dual-wingbeat, endure, facade, fake-tears, flash-cannon, fly, focus-energy, giga-impact, heavy-slam, hurricane, hyper-beam, iron-defense, iron-head, light-screen, metal-claw, metal-sound, nasty-plot, payback, protect, rain-dance, reflect, rest, retaliate, revenge, reversal, round, scary-face, screech, sleep-talk, snore, spite, steel-beam, steel-wing, substitute, sunny-day, swift, tailwind, take-down, taunt, tera-blast, thief, u-turn, work-up]
+  tutorMoves: [dual-wingbeat, hone-claws, iron-defense, metal-sound, power-trip, screech, steel-beam]
+  heartScaleMoves: [hone-claws, iron-defense, metal-sound, power-trip, screech]
+
+- id: cramorant
+  name: Cramorant
+  types: [Flying, Water]
+  baseStats: {HP: 7, Attack: 9, Defense: 6, Special Attack: 9, Special Defense: 10, Speed: 9}
+  abilities: {basic: [gulp-missile], advanced: [gluttony, oblivious, early-bird], high: [strange-tempo]}
+  evolution: [{stage: 1, species: Cramorant}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 39.7 lbs. / 18kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Water 1, Flying]
+  diet: [Carnivore]
+  habitat: [Freshwater]
+  capabilities: {overland: 5, swim: 5, sky: 6, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [guster]
+  skills: {Athletics: 3d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 3d6+2, Perception: 5d6, Focus: 2d6}
+  levelUpMoves: {1: [belch, peck, spit-up, stockpile, swallow], 7: [water-gun], 14: [fury-attack], 21: [pluck], 28: [dive], 35: [drill-peck], 42: [amnesia], 49: [thrash], 56: [hydro-pump]}
+  tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, amnesia, assurance, attract, blizzard, brave-bird, chilling-water, dive, dual-wingbeat, endeavor, endure, facade, feather-dance, fly, giga-impact, hurricane, hydro-pump, hyper-beam, ice-beam, icy-wind, liquidation, pounce, protect, rain-dance, rest, reversal, round, scald, sleep-talk, snore, steel-wing, substitute, superpower, surf, tailwind, take-down, tera-blast, thief, throat-chop, uproar, water-pulse, weather-ball, whirlpool]
+  eggMoves: [aerial-ace, aqua-cutter, aqua-ring, belch, defog, feather-dance, roost]
+  tutorMoves: [dual-wingbeat]
+
+- id: wattrel
+  name: Wattrel
+  types: [Flying, Electric]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 7}
+  abilities: {basic: [wind-power, volt-absorb], advanced: [competitive, perception], high: [accelerate]}
+  evolution: [{stage: 1, species: Wattrel}, {stage: 2, species: Kilowattrel, minLevel: 25}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 7.9 lbs. / 3.6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Ocean, Beach]
+  capabilities: {overland: 3, swim: 2, sky: 6, high-jump: 3, long-jump: 3, power: 1}
+  specialCapabilities: [underdog, zapper]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 2d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [peck, gust, growl, quick-attack], 4: [charge-beam], 7: [agility], 11: [spark], 15: [air-cutter], 19: [signal-beam], 23: [volt-switch], 25: [air-slash], 28: [uproar], 30: [roost], 34: [shock-wave], 37: [discharge], 40: [heat-wave], 43: [hurricane], 48: [thunder]}
+  tmTutorMoves: [acrobatics, aerial-ace, attract, blizzard, brave-bird, charge, confide, defog, double-team, dual-wingbeat, eerie-impulse, electric-terrain, electro-ball, electroweb, endeavor, endure, facade, feather-dance, flash-cannon, fly, frustration, giga-impact, hidden-power, hyper-beam, protect, rest, return, round, scary-face, sleep-talk, solar-beam, spit-up, stockpile, substitute, swagger, swallow, swift, tailwind, take-down, tera-blast, thunder-wave, thunderbolt, toxic, u-turn, vacuum-wave, weather-ball, wild-charge]
+  heartScaleMoves: [aerial-ace, charge, dual-wingbeat, spit-up, stockpile, swallow, thunderbolt, weather-ball]
+
+- id: kilowattrel
+  name: Kilowattrel
+  types: [Flying, Electric]
+  baseStats: {HP: 7, Attack: 7, Defense: 6, Special Attack: 11, Special Defense: 6, Speed: 13}
+  abilities: {basic: [wind-power, volt-absorb], advanced: [competitive, perception], high: [accelerate]}
+  evolution: [{stage: 1, species: Wattrel}, {stage: 2, species: Kilowattrel, minLevel: 25}]
+  height: 4’ 07” / 1.4m
+  size: Medium
+  weight: 85.2 lbs. / 38.6kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Ocean, Beach]
+  capabilities: {overland: 4, swim: 2, sky: 7, high-jump: 3, long-jump: 3, power: 1}
+  specialCapabilities: [zapper]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6+1, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [peck, gust, growl, quick-attack], 4: [charge-beam], 7: [agility], 11: [spark], 15: [air-cutter], 19: [signal-beam], 23: [volt-switch], 25: [air-slash], 28: [uproar], 30: [roost], 34: [shock-wave], 37: [discharge], 40: [heat-wave], 43: [hurricane], 48: [thunder], Evo: [electro-ball]}
+  tmTutorMoves: [acrobatics, aerial-ace, attract, blizzard, brave-bird, charge, confide, defog, double-team, dual-wingbeat, eerie-impulse, electric-terrain, electroweb, endeavor, endure, facade, feather-dance, flash-cannon, fly, frustration, giga-impact, hidden-power, hyper-beam, protect, rest, return, rising-voltage, round, scary-face, sleep-talk, solar-beam, spit-up, stockpile, substitute, supercell-slam, swagger, swallow, swift, tailwind, take-down, tera-blast, thunder-wave, thunderbolt, toxic, u-turn, vacuum-wave, weather-ball, wild-charge]
+  heartScaleMoves: [aerial-ace, charge, dual-wingbeat, spit-up, stockpile, swallow, thunderbolt, weather-ball]
+
+- id: bombirdier
+  name: Bombirdier
+  types: [Flying, Dark]
+  baseStats: {HP: 7, Attack: 10, Defense: 9, Special Attack: 6, Special Defense: 9, Speed: 8}
+  abilities: {basic: [keen-eye, pickpocket], advanced: [rocky-payload, handyman], high: [cruelty]}
+  evolution: [{stage: 1, species: Bombirdier}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 94.6 lbs. / 42.9kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Beach, Mountain, Ocean, River]
+  capabilities: {overland: 5, swim: 3, sky: 6, high-jump: 2, long-jump: 2, power: 6}
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 2d6, Perception: 5d6, Focus: 4d6}
+  levelUpMoves: {1: [leer, peck, fling, memento, hone-claws], 7: [thief], 11: [rock-throw], 13: [wing-attack], 15: [whirlwind], 17: [knock-off], 20: [pluck], 23: [rock-tomb], 25: [torment], 28: [payback], 30: [dual-wingbeat], 33: [rock-blast], 36: [parting-shot], 40: [fly], 43: [assurance], 47: [rock-slide], 50: [sky-attack]}
+  tmTutorMoves: [acrobatics, aerial-ace, air-cutter, air-slash, attract, brave-bird, confide, curse, dark-pulse, double-team, drill-run, endeavor, endure, explosion, facade, feather-dance, first-impression, foul-play, frustration, giga-impact, heat-wave, hidden-power, hurricane, hyper-beam, hyper-voice, icy-wind, lash-out, magnet-bomb, nasty-plot, pin-missile, power-gem, power-trip, protect, psych-up, rain-dance, rest, return, roost, round, sandstorm, scary-face, seed-bomb, signal-beam, sleep-talk, snarl, stealth-rock, stone-edge, substitute, sucker-punch, sunny-day, swagger, tailwind, take-down, taunt, tera-blast, toxic, u-turn]
+  heartScaleMoves: [air-cutter, brave-bird, dark-pulse, hurricane, power-gem, roost, snarl]
+
+- id: flamigo
+  name: Flamigo
+  types: [Flying, Fighting]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 8, Special Defense: 6, Speed: 9}
+  abilities: {basic: [scrappy, tangled-feet], advanced: [teamwork, costar], high: [lightning-kicks]}
+  evolution: [{stage: 1, species: Flamigo}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 81.6 lbs. / 37.0kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Beach, Marsh]
+  capabilities: {overland: 5, swim: 5, sky: 6, high-jump: 2, long-jump: 1, power: 5}
+  specialCapabilities: [pack-mon]
+  skills: {Athletics: 4d6, Acrobatics: 4d6+1, Combat: 4d6, Stealth: 2d6, Perception: 5d6, Focus: 3d6}
+  levelUpMoves: {1: [peck, copycat], 5: [double-kick], 7: [pursuit], 9: [detect], 12: [wing-attack], 15: [focus-energy], 18: [low-kick], 21: [feint], 24: [dual-wingbeat], 27: [payback], 30: [jump-kick], 33: [roost], 36: [acrobatics], 39: [mega-kick], 42: [wide-guard], 45: [high-jump-kick], 48: [throat-chop], 50: [brave-bird]}
+  tmTutorMoves: [aerial-ace, agility, air-cutter, air-slash, attract, bounce, brick-break, bulk-up, chilling-water, close-combat, coaching, confide, counter, defog, double-team, endeavor, endure, facade, feather-dance, fling, fly, frustration, giga-impact, hidden-power, hurricane, hyper-beam, lash-out, liquidation, low-sweep, lunge, play-rough, pluck, pounce, power-trip, protect, psych-up, quick-guard, rest, return, reversal, round, sky-attack, sky-drop, sleep-talk, substitute, swagger, swords-dance, tailwind, take-down, taunt, tera-blast, thief, thrash, toxic, u-turn, upper-hand, vacuum-wave, water-pulse]
+  heartScaleMoves: [air-slash]

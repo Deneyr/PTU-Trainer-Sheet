@@ -67,7 +67,7 @@ const FIELDS = {
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', terrains: 'array', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   // The first pack gives the rules they share. A patch only adds Poké Edges.
   pokeEdgeFile: { effect: 'string', sourcePage: 'string', categories: 'array', pokeEdges: 'array!' },
@@ -89,9 +89,9 @@ const FIELDS = {
   },
   // species: the name shared by the entries of its other forms or genders, when it isn't its own.
   species: {
-    id: 'string!', name: 'string!', species: 'string', types: 'array!', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string!', size: 'string!', weight: 'string!',
-    weightClass: 'number|string!', genderRatio: 'number|string!', eggGroups: 'array!', hatchDays: 'number', diet: 'array!', habitat: 'array!', capabilities: 'object!', capabilityNotes: 'object',
-    specialCapabilities: 'array', skills: 'object!', levelUpMoves: 'object', signatureMoves: 'array', tmMoves: 'array', eggMoves: 'array', tutorMoves: 'array', heartScaleMoves: 'array', forms: 'array',
+    id: 'string!', name: 'string!', species: 'string', types: 'array!', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string', size: 'string', weight: 'string',
+    weightClass: 'number|string', genderRatio: 'number|string!', eggGroups: 'array!', hatchDays: 'number', diet: 'array!', habitat: 'array!', capabilities: 'object!', capabilityNotes: 'object',
+    specialCapabilities: 'array', skills: 'object!', levelUpMoves: 'object', signatureMoves: 'array', tmMoves: 'array', eggMoves: 'array', tutorMoves: 'array', tmTutorMoves: 'array', heartScaleMoves: 'array', forms: 'array',
     note: 'string', dataNote: 'string', sourcePage: 'string!'
   },
   speciesForm: {
@@ -490,8 +490,11 @@ function loadVersion(dataDir, count) {
     for (const { record, file } of [...abilities, ...moves]) if (!capabilityLinksAreValid(record.capabilities)) report(`${file} › ${record.id}`, 'invalid "capabilities"');
     for (const { record, file } of abilities) if (Object.keys(record.capabilityBonuses || {}).some(name => !CAPABILITIES.includes(name))) report(`${file} › ${record.id}`, 'unknown Capability');
   }
-  // Naturewalk always names its terrains (Core p. 306).
-  function terrainsAreValid(id, terrains) { return id === 'naturewalk' ? Array.isArray(terrains) && terrains.length > 0 && terrains.every(name => TERRAINS.includes(name)) : terrains === undefined; }
+  // Naturewalk always names its terrains (Core p. 306): those its entry lists in this rules version.
+  function terrainsAreValid(id, terrains) {
+    const known = capabilities.find(({ record }) => record.id === 'naturewalk')?.record.terrains || [];
+    return id === 'naturewalk' ? Array.isArray(terrains) && terrains.length > 0 && terrains.every(name => known.includes(name)) : terrains === undefined;
+  }
   // Capabilities given by an Ability, a Move or an item: {capability: id}, with its `terrains`, and `temporary: true` when it depends on the situation.
   function capabilityLinksAreValid(list = []) {
     return list.every(({ capability, terrains, temporary, ...unknown }) => ids(capabilities).has(capability) && terrainsAreValid(capability, terrains) && [undefined, true].includes(temporary) && !Object.keys(unknown).length);
@@ -511,6 +514,8 @@ function loadVersion(dataDir, count) {
   // Every element a species names must be in the catalogue, if only as a placeholder.
   function checkSpecies() {
     const lists = { ability: ids(abilities), move: ids(moves), item: ids(items), capability: ids(capabilities) }, names = new Set(species.map(({ record }) => record.species || record.name));
+    // A step can name one form of a species, such as Raichu Alola.
+    const forms = new Set(species.filter(({ record }) => record.species).map(({ record }) => record.name));
     const figures = new Map(capabilities.filter(({ record }) => record.value).map(({ record }) => [record.id, record])), dice = /^\d+d6(?:[+-]\d+)?(?: \(.+\))?$/;
     const whole = value => Number.isInteger(value), strings = list => list === undefined || list.every(value => typeof value === 'string');
     for (const { record, file } of species) {
@@ -540,16 +545,20 @@ function loadVersion(dataDir, count) {
       check(sameList(Object.keys(record.abilities), ['basic', 'advanced', 'high']), 'abilities', record.abilities);
       Object.values(record.abilities).flat().forEach(checkAbility);
       for (const step of record.evolution) {
-        only(step, 'evolution', 'stage', 'species', 'minLevel', 'condition', 'item', 'move');
-        check(whole(step.stage) && (step.minLevel === undefined || whole(step.minLevel)) && names.has(step.species), 'evolution', step);
+        only(step, 'evolution', 'stage', 'species', 'form', 'minLevel', 'condition', 'item', 'move');
+        check(whole(step.stage) && (step.minLevel === undefined || whole(step.minLevel)) && names.has(step.species) && (step.form === undefined || forms.has(`${step.species} ${step.form}`)), 'evolution', step);
         for (const kind of ['item', 'move']) if (step[kind] !== undefined) known(kind, step[kind]);
       }
       check(record.evolution.some(step => step.species === (record.species || record.name)), 'evolution', record.evolution);
       const { genderRatio, levelUpMoves = {} } = record;
       check(typeof genderRatio === 'number' ? genderRatio >= 0 && genderRatio <= 100 : ['Genderless', 'Hermaphrodite'].includes(genderRatio), 'genderRatio', genderRatio);
       for (const field of ['eggGroups', 'diet', 'habitat']) check(strings(record[field]), field, record[field]);
-      check(Object.keys(levelUpMoves).every(level => /^\d+$/.test(level)), 'levelUpMoves', levelUpMoves);
-      const learned = new Set([...Object.values(levelUpMoves), record.tmMoves, record.eggMoves, record.tutorMoves].flatMap(list => list || []));
+      // Evo: learned when it evolves into this species.
+      check(Object.keys(levelUpMoves).every(level => /^(\d+|Evo)$/.test(level)), 'levelUpMoves', levelUpMoves);
+      // Some sources print no size: then it has none of its four lines.
+      const size = ['height', 'size', 'weight', 'weightClass'].map(field => record[field] !== undefined);
+      check(size.every(Boolean) || !size.some(Boolean), 'size', record.size);
+      const learned = new Set([...Object.values(levelUpMoves), record.tmMoves, record.eggMoves, record.tutorMoves, record.tmTutorMoves].flatMap(list => list || []));
       for (const id of learned) known('move', id);
       for (const field of ['signatureMoves', 'heartScaleMoves']) for (const id of record[field] || []) if (!learned.has(id)) report(where, `"${id}" of "${field}" isn't in its Move List`);
       for (const form of record.forms || []) { if (checkRecord('speciesForm', form, `${file} › ${record.id}`)) { checkBody(form); if (form.ability) known('ability', form.ability); } }

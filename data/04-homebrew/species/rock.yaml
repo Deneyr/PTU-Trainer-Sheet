@@ -1,0 +1,460 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Rock, in the order of their number.
+
+- id: geodude-alola
+  name: Geodude Alola
+  species: Geodude
+  types: [Rock, Electric]
+  baseStats: {HP: 4, Attack: 8, Defense: 10, Special Attack: 3, Special Defense: 3, Speed: 2}
+  abilities: {basic: [levitate], advanced: [magnet-pull, sturdy, galvanize], high: [rock-head]}
+  evolution: [{stage: 1, species: Geodude, form: Alola}, {stage: 2, species: Graveler, form: Alola, minLevel: 25}, {stage: 3, species: Golem, form: Alola, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 44.8 lbs. / 20.3kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 4, swim: 2, levitate: 3, high-jump: 0, long-jump: 1, power: 3}
+  specialCapabilities: [magnetic, underdog, volatile-bomb, zapper]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 2d6+2, Stealth: 2d6, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [defense-curl, tackle], 3: [thunder-shock], 4: [charge], 6: [bide, rock-polish], 9: [rock-throw], 10: [rollout], 12: [spark, stealth-rock], 15: [take-down], 18: [smack-down], 19: [self-destruct], 22: [thunder-punch], 23: [rock-slide], 30: [rock-blast], 31: [double-edge], 34: [discharge], 35: [explosion], 42: [stone-edge]}
+  tmMoves: [attract, body-slam, brick-break, brutal-swing, bulldoze, charge, charge-beam, confide, curse, dig, double-edge, double-team, earth-power, earthquake, electroweb, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, focus-punch, frustration, gyro-ball, headbutt, hidden-power, high-horsepower, iron-defense, mud-shot, mud-slap, nature-power, protect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, seismic-toss, self-destruct, sleep-talk, smack-down, stealth-rock, stone-edge, substitute, sunny-day, supercell-slam, superpower, swagger, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge]
+  eggMoves: [autotomize, block, counter, curse, endure, flail, magnet-rise, rock-climb, screech, wide-guard, zap-cannon]
+  tutorMoves: [block, earth-power, electroweb, fire-punch, focus-punch, iron-defense, magnet-rise, snore, stealth-rock, superpower, thunder-punch]
+
+- id: graveler-alola
+  name: Graveler Alola
+  species: Graveler
+  types: [Rock, Electric]
+  baseStats: {HP: 6, Attack: 10, Defense: 12, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [rock-head], advanced: [magnet-pull, sturdy, galvanize], high: [full-guard]}
+  evolution: [{stage: 1, species: Geodude, form: Alola}, {stage: 2, species: Graveler, form: Alola, minLevel: 25}, {stage: 3, species: Golem, form: Alola, minLevel: 30}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 242.5 lbs. / 110kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 5, swim: 3, burrow: 3, high-jump: 0, long-jump: 1, power: 8}
+  specialCapabilities: [magnetic, {capability: naturewalk, terrains: [Cave, Mountain]}, underdog, volatile-bomb, zapper]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 4d6, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {1: [defense-curl, tackle], 3: [thunder-shock], 4: [charge], 6: [bide, rock-polish], 9: [rock-throw], 10: [rollout], 12: [spark, stealth-rock], 15: [take-down], 18: [smack-down], 19: [self-destruct], 22: [thunder-punch], 23: [rock-slide], 34: [rock-blast], 39: [double-edge], 40: [discharge], 44: [explosion], 54: [stone-edge]}
+  tmMoves: [attract, body-slam, brick-break, brutal-swing, bulldoze, charge, charge-beam, confide, curse, dig, double-edge, double-team, earth-power, earthquake, electric-terrain, electroweb, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-punch, frustration, gyro-ball, hard-press, headbutt, hidden-power, high-horsepower, iron-defense, metronome, mud-shot, mud-slap, nature-power, protect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, seismic-toss, self-destruct, sleep-talk, smack-down, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, supercell-slam, superpower, swagger, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge]
+  tutorMoves: [ally-switch, block, earth-power, electroweb, fire-punch, focus-punch, iron-defense, magnet-rise, shock-wave, snore, stealth-rock, stomping-tantrum, superpower, thunder-punch]
+
+- id: golem-alola
+  name: Golem Alola
+  species: Golem
+  types: [Rock, Electric]
+  baseStats: {HP: 8, Attack: 12, Defense: 13, Special Attack: 6, Special Defense: 7, Speed: 5}
+  abilities: {basic: [rock-head], advanced: [magnet-pull, sturdy, galvanize], high: [full-guard]}
+  evolution: [{stage: 1, species: Geodude, form: Alola}, {stage: 2, species: Graveler, form: Alola, minLevel: 25}, {stage: 3, species: Golem, form: Alola, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Medium
+  weight: 696.7 lbs. / 316kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 10}
+  specialCapabilities: [groundshaper, magnetic, {capability: naturewalk, terrains: [Cave, Mountain]}, volatile-bomb, zapper]
+  skills: {Athletics: 5d6+4, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6}
+  levelUpMoves: {1: [defense-curl, tackle], 3: [thunder-shock], 4: [charge], 6: [bide, rock-polish], 9: [rock-throw], 10: [steamroller], 12: [spark, stealth-rock], 15: [take-down], 18: [smack-down], 19: [self-destruct], 22: [thunder-punch], 23: [rock-slide], 34: [rock-blast], 39: [double-edge], 40: [discharge], 44: [explosion], 54: [stone-edge], 60: [heavy-slam]}
+  tmMoves: [attract, body-press, body-slam, brick-break, brutal-swing, bulldoze, charge, charge-beam, confide, curse, dig, double-edge, double-team, earth-power, earthquake, echoed-voice, electric-terrain, electroweb, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-punch, frustration, giga-impact, gyro-ball, hard-press, headbutt, heavy-slam, hidden-power, hyper-beam, iron-defense, iron-head, meteor-beam, metronome, mud-shot, mud-slap, nature-power, protect, rest, return, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, seismic-toss, self-destruct, sleep-talk, smack-down, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, supercell-slam, superpower, swagger, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge]
+  tutorMoves: [ally-switch, block, earth-power, electroweb, fire-punch, focus-punch, iron-defense, iron-head, magnet-rise, mega-punch, shock-wave, snore, stealth-rock, stomping-tantrum, superpower, thunder-punch]
+  heartScaleMoves: [mega-punch]
+
+- id: rockruff
+  name: Rockruff
+  types: [Rock]
+  baseStats: {HP: 5, Attack: 7, Defense: 4, Special Attack: 3, Special Defense: 4, Speed: 6}
+  abilities: {basic: [keen-eye, vital-spirit], advanced: [own-tempo, steadfast], high: [cute-charm]}
+  evolution: [{stage: 1, species: Rockruff}, {stage: 2, species: Lycanroc, form: Midday, minLevel: 25, condition: Sun Stone, item: sun-stone}, {stage: 2, species: Lycanroc, form: Midnight, minLevel: 25, condition: Moon Stone, item: moon-stone}, {stage: 2, species: Lycanroc, form: Dusk, minLevel: 25, condition: Dusk Stone, item: dusk-stone}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 20.3 lbs. / 9.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 5, swim: 4, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, tracker, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 2d6+2, Stealth: 2d6, Perception: 4d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 8: [double-team], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 32: [rock-slide], 36: [crunch], 37: [scary-face], 45: [rock-climb], 48: [stone-edge]}
+  tmMoves: [attract, body-slam, bulldoze, charm, confide, crunch, dig, double-edge, double-team, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, frustration, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, mud-slap, play-rough, protect, psychic-fangs, rest, return, roar, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, swagger, swords-dance, take-down, taunt, tera-blast, thunder-fang, toxic, trailblaze, zen-headbutt]
+  eggMoves: [crush-claw, endeavor, fire-fang, last-resort, sucker-punch, thrash, thunder-fang]
+  tutorMoves: [covet, earth-power, endeavor, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, snore, stealth-rock, stomping-tantrum, zen-headbutt]
+
+- id: lycanroc-midday
+  name: Lycanroc Midday
+  species: Lycanroc
+  types: [Rock]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 6, Special Defense: 7, Speed: 11}
+  abilities: {basic: [keen-eye, vital-spirit], advanced: [sand-rush, steadfast], high: [accelerate]}
+  evolution: [{stage: 1, species: Rockruff}, {stage: 2, species: Lycanroc, form: Midday, minLevel: 25, condition: Sun Stone, item: sun-stone}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 55.1 lbs. / 25kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, tracker]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 3d6+2, Stealth: 4d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 34: [rock-slide], 37: [scary-face], 40: [crunch], 45: [rock-climb], 48: [stone-edge], Evo: [accelerock, sucker-punch]}
+  tmMoves: [agility, assurance, attract, body-slam, brick-break, bulk-up, bulldoze, charm, close-combat, confide, crunch, dig, double-edge, double-team, drill-run, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, frustration, giga-impact, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, mud-slap, play-rough, protect, psychic-fangs, rest, return, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swift, swords-dance, tail-slap, take-down, taunt, tera-blast, thunder-fang, toxic, trailblaze, zen-headbutt]
+  tutorMoves: [covet, double-team, drill-run, earth-power, endeavor, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, quick-attack, quick-guard, snore, stealth-rock, stomping-tantrum, zen-headbutt]
+  heartScaleMoves: [double-team, quick-attack, quick-guard]
+
+- id: lycanroc-midnight
+  name: Lycanroc Midnight
+  species: Lycanroc
+  types: [Rock]
+  baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 6, Special Defense: 8, Speed: 8}
+  abilities: {basic: [keen-eye, vital-spirit], advanced: [no-guard, steadfast], high: [super-luck]}
+  evolution: [{stage: 1, species: Rockruff}, {stage: 2, species: Lycanroc, form: Midnight, minLevel: 25, condition: Moon Stone, item: moon-stone}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 55.1 lbs. / 25kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 7, swim: 5, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Mountain]}, tracker]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 34: [rock-slide], 37: [scary-face], 40: [crunch], 45: [rock-climb], 48: [stone-edge], Evo: [counter]}
+  tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, charm, close-combat, confide, crunch, dig, double-edge, double-team, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, fire-punch, fling, focus-punch, foul-play, frustration, giga-impact, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, lash-out, low-sweep, mega-kick, mega-punch, mud-slap, outrage, payback, play-rough, protect, psychic-fangs, rest, return, revenge, reversal, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, throat-chop, thunder-fang, thunder-punch, toxic, trailblaze, upper-hand, uproar, zen-headbutt]
+  tutorMoves: [covet, double-team, dual-chop, earth-power, endeavor, endure, fire-punch, focus-punch, foul-play, hyper-voice, iron-defense, iron-head, iron-tail, laser-focus, lash-out, last-resort, outrage, reversal, snore, stealth-rock, stomping-tantrum, taunt, throat-chop, thunder-punch, uproar, zen-headbutt]
+  heartScaleMoves: [double-team, endure, reversal, taunt]
+
+- id: lycanroc-dusk
+  name: Lycanroc Dusk
+  species: Lycanroc
+  types: [Rock]
+  baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 6, Special Defense: 7, Speed: 11}
+  abilities: {basic: [keen-eye, vital-spirit], advanced: [own-tempo, steadfast], high: [tough-claws]}
+  evolution: [{stage: 1, species: Rockruff}, {stage: 2, species: Lycanroc, form: Dusk, minLevel: 25, condition: Dusk Stone, item: dusk-stone}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 55.1 lbs. / 25kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, tracker]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 3d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 34: [rock-slide], 37: [scary-face], 40: [crunch], 45: [rock-climb], 48: [stone-edge], Evo: [crush-claw, thrash]}
+  tmMoves: [attract, brick-break, bulk-up, bulldoze, charm, close-combat, confide, crunch, dig, double-edge, double-team, drill-run, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, focus-energy, frustration, giga-impact, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, outrage, play-rough, protect, psychic-fangs, rest, return, reversal, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, swagger, swords-dance, tail-slap, take-down, taunt, tera-blast, throat-chop, thunder-fang, toxic, trailblaze, work-up, zen-headbutt]
+  tutorMoves: [accelerock, counter, covet, double-team, drill-run, earth-power, endeavor, endure, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, outrage, quick-attack, quick-guard, reversal, snore, stealth-rock, stomping-tantrum, sucker-punch, taunt, zen-headbutt]
+  heartScaleMoves: [accelerock, counter, double-team, endure, quick-attack, quick-guard, reversal, sucker-punch, taunt]
+
+- id: minior-meteor
+  name: Minior Meteor
+  species: Minior
+  types: [Rock, Flying]
+  baseStats: {HP: 6, Attack: 6, Defense: 10, Special Attack: 6, Special Defense: 10, Speed: 6}
+  abilities: {basic: [shields-down], advanced: [weak-armor, sturdy, rock-head], high: [illuminate]}
+  evolution: [{stage: 1, species: Minior}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 88.2 lbs. / 40kg
+  weightClass: 3
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Nullivore]
+  habitat: [Mountain]
+  capabilities: {overland: 1, swim: 2, sky: 5, high-jump: 0, long-jump: 0, power: 3}
+  specialCapabilities: [forme-change, glow]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 4d6, Perception: 3d6+2, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 3: [defense-curl], 8: [rollout], 10: [confuse-ray], 15: [swift], 17: [ancient-power], 22: [self-destruct], 24: [stealth-rock], 29: [take-down], 31: [autotomize, rock-polish], 36: [cosmic-power], 38: [power-gem], 43: [double-edge], 45: [shell-smash], 50: [explosion]}
+  tmMoves: [acrobatics, attract, bulldoze, calm-mind, charge-beam, confide, confuse-ray, dazzling-gleam, double-edge, double-team, earth-power, earthquake, endeavor, endure, explosion, facade, frustration, giga-impact, gravity, gyro-ball, hidden-power, hyper-beam, iron-head, light-screen, meteor-beam, power-gem, protect, psych-up, psychic, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, safeguard, sandstorm, scorching-sands, sleep-talk, solar-beam, stealth-rock, stone-edge, substitute, swagger, swift, take-down, tera-blast, toxic, u-turn, zen-headbutt]
+  tutorMoves: [endeavor, gravity, iron-head, last-resort, magnet-rise, snore, stealth-rock, telekinesis, zen-headbutt]
+
+- id: minior-core
+  name: Minior Core
+  species: Minior
+  types: [Rock, Flying]
+  baseStats: {HP: 6, Attack: 10, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 12}
+  abilities: {basic: [shields-down], advanced: [weak-armor, sturdy, rock-head], high: [illuminate]}
+  evolution: [{stage: 1, species: Minior}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: [Mineral]
+  diet: [Nullivore]
+  habitat: [Mountain]
+  capabilities: {overland: 1, swim: 2, sky: 7, high-jump: 0, long-jump: 0, power: 2}
+  specialCapabilities: [forme-change, glow]
+  skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6+2, Focus: 2d6}
+  levelUpMoves: {1: [tackle], 3: [defense-curl], 8: [rollout], 10: [confuse-ray], 15: [swift], 17: [ancient-power], 22: [self-destruct], 24: [stealth-rock], 29: [take-down], 31: [autotomize, rock-polish], 36: [cosmic-power], 38: [power-gem], 43: [double-edge], 45: [shell-smash], 50: [explosion]}
+  tmMoves: [acrobatics, attract, bulldoze, calm-mind, charge-beam, confide, confuse-ray, dazzling-gleam, double-edge, double-team, earth-power, earthquake, endeavor, endure, explosion, facade, frustration, giga-impact, gravity, gyro-ball, hidden-power, hyper-beam, iron-head, light-screen, meteor-beam, power-gem, protect, psych-up, psychic, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, safeguard, sandstorm, scorching-sands, sleep-talk, solar-beam, stealth-rock, stone-edge, substitute, swagger, swift, take-down, tera-blast, toxic, u-turn, zen-headbutt]
+  tutorMoves: [endeavor, gravity, iron-head, last-resort, magnet-rise, snore, stealth-rock, telekinesis, zen-headbutt]
+
+- id: nihilego
+  name: Nihilego
+  types: [Rock, Poison]
+  baseStats: {HP: 11, Attack: 5, Defense: 5, Special Attack: 13, Special Defense: 13, Speed: 10}
+  abilities: {basic: [beast-boost], advanced: [poison-touch, infiltrator, levitate], high: [moody]}
+  evolution: [{stage: 1, species: Nihilego}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 122.4 lbs. / 55.5kg
+  weightClass: 3
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 3, swim: 5, levitate: 6, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [dead-silent, chilled]
+  skills: {Athletics: 3d6+2, Acrobatics: 4d6, Combat: 2d6, Stealth: 5d6+1, Perception: 3d6, Focus: 4d6+2}
+  levelUpMoves: {1: [acid, constrict, guard-split, pound, power-split, tickle, wrap], 7: [clear-smog], 13: [psywave], 15: [acid-spray], 19: [headbutt], 23: [venoshock], 29: [toxic-spikes], 31: [safeguard], 37: [power-gem], 43: [mirror-coat], 45: [venom-drench], 55: [stealth-rock], 65: [wonder-room], 70: [head-smash]}
+  tmMoves: [ally-switch, body-slam, brutal-swing, charge-beam, confide, cross-poison, dazzling-gleam, double-team, echoed-voice, endure, facade, foul-play, frustration, grass-knot, gunk-shot, hex, hidden-power, iron-head, light-screen, poison-jab, power-gem, protect, psychic, psyshock, reflect, rest, return, rock-slide, rock-tomb, round, safeguard, sandstorm, sleep-talk, sludge-bomb, sludge-wave, snore, stealth-rock, substitute, swagger, thunder, thunder-wave, thunderbolt, toxic, toxic-spikes, trick-room, venom-drench, venoshock, wonder-room, zen-headbutt]
+  tutorMoves: [ally-switch, bind, corrosive-gas, foul-play, gunk-shot, iron-head, knock-off, magic-coat, meteor-beam, pain-split, role-play, snore, spite, stealth-rock, telekinesis, wonder-room, worry-seed, zen-headbutt]
+
+- id: stakataka
+  name: Stakataka
+  types: [Rock, Steel]
+  baseStats: {HP: 6, Attack: 13, Defense: 21, Special Attack: 5, Special Defense: 10, Speed: 1}
+  abilities: {basic: [beast-boost], advanced: [suction-cups, cluster-mind, rock-head], high: [filter]}
+  evolution: [{stage: 1, species: Stakataka}]
+  height: 18’ 1” / 5.5m
+  size: Huge
+  weight: 1087.8 lbs. / 820kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 10}
+  specialCapabilities: [mindlock, reach]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 6d6+3, Focus: 4d6}
+  levelUpMoves: {1: [harden, protect, tackle], 5: [rock-slide, rock-throw], 11: [stealth-rock], 15: [stomp], 17: [bide], 19: [take-down], 20: [block], 30: [wide-guard], 31: [autotomize], 37: [iron-defense], 40: [rock-blast], 43: [iron-head], 45: [magnet-rise], 61: [double-edge]}
+  tmMoves: [ally-switch, body-press, body-slam, brutal-swing, bulldoze, earthquake, endure, facade, flash-cannon, frustration, giga-impact, gyro-ball, heat-crash, heavy-slam, hidden-power, high-horsepower, infestation, iron-defense, iron-head, light-screen, magic-room, mega-kick, protect, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, safeguard, sandstorm, skill-swap, sleep-talk, smack-down, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, superpower, toxic, trick-room, wonder-room, zen-headbutt]
+  tutorMoves: [ally-switch, bind, block, gravity, iron-defense, iron-head, magic-coat, magic-room, magnet-rise, meteor-beam, recycle, role-play, skill-swap, snore, stealth-rock, steel-beam, steel-roller, stomping-tantrum, superpower, telekinesis, wonder-room, zen-headbutt]
+
+- id: rolycoly
+  name: Rolycoly
+  types: [Rock]
+  baseStats: {HP: 3, Attack: 4, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 3}
+  abilities: {basic: [flash-fire, steam-engine], advanced: [sturdy, fiery-crash], high: [speed-boost]}
+  evolution: [{stage: 1, species: Rolycoly}, {stage: 2, species: Carkol, minLevel: 20}, {stage: 3, species: Coalossal, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave, Grassland]
+  capabilities: {overland: 5, swim: 1, high-jump: 0, long-jump: 1, power: 3}
+  specialCapabilities: [darkvision, materializer, {capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [smokescreen, tackle], 5: [rapid-spin], 10: [smack-down], 15: [rock-polish], 20: [ancient-power], 25: [incinerate], 30: [stealth-rock], 35: [heat-crash], 40: [rock-blast]}
+  tmMoves: [attract, body-slam, bulldoze, curse, dig, endure, facade, gyro-ball, heat-crash, iron-defense, iron-head, meteor-beam, mud-slap, power-gem, protect, reflect, rest, rock-blast, rock-slide, rock-tomb, round, sand-tomb, sandstorm, self-destruct, sleep-talk, smack-down, snore, spikes, stealth-rock, stone-edge, substitute, take-down, temper-flare, tera-blast, will-o-wisp]
+  eggMoves: [block, explosion, mud-slap]
+  tutorMoves: [meteor-beam]
+
+- id: carkol
+  name: Carkol
+  types: [Rock, Fire]
+  baseStats: {HP: 8, Attack: 6, Defense: 9, Special Attack: 6, Special Defense: 7, Speed: 5}
+  abilities: {basic: [flash-fire, steam-engine], advanced: [sturdy, fiery-crash], high: [speed-boost]}
+  evolution: [{stage: 1, species: Rolycoly}, {stage: 2, species: Carkol, minLevel: 20}, {stage: 3, species: Coalossal, minLevel: 30}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 172 lbs. / 78kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave]
+  capabilities: {overland: 6, swim: 3, high-jump: 0, long-jump: 1, power: 5}
+  specialCapabilities: [darkvision, firestarter, glow, heater, materializer, {capability: naturewalk, terrains: [Cave]}, underdog]
+  skills: {Athletics: 4d6+1, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [smokescreen, tackle], 15: [rock-polish], 20: [ancient-power], 27: [incinerate], 35: [stealth-rock], 41: [heat-crash], 48: [rock-blast], 55: [burn-up, stone-edge], Evo: [flame-charge]}
+  tmMoves: [attract, body-press, body-slam, bulldoze, curse, dig, endure, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, gyro-ball, heat-crash, heat-wave, heavy-slam, high-horsepower, iron-defense, iron-head, meteor-beam, mud-slap, overheat, power-gem, protect, reflect, rest, rock-blast, rock-slide, rock-tomb, round, sand-tomb, sandstorm, scald, scorching-sands, self-destruct, sleep-talk, smack-down, snore, spikes, stealth-rock, stone-edge, substitute, sunny-day, take-down, temper-flare, tera-blast, will-o-wisp]
+  tutorMoves: [meteor-beam, rapid-spin, scorching-sands, smack-down]
+  heartScaleMoves: [rapid-spin, smack-down]
+
+- id: coalossal
+  name: Coalossal
+  types: [Rock, Fire]
+  baseStats: {HP: 11, Attack: 8, Defense: 12, Special Attack: 8, Special Defense: 9, Speed: 3}
+  abilities: {basic: [flash-fire, steam-engine], advanced: [sturdy, fiery-crash], high: [speed-boost]}
+  evolution: [{stage: 1, species: Rolycoly}, {stage: 2, species: Carkol, minLevel: 20}, {stage: 3, species: Coalossal, minLevel: 30}]
+  height: 9’ 2” / 2.8m
+  size: Huge
+  weight: 684.5 lbs. / 310.5kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Cave]
+  capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 1, power: 10}
+  specialCapabilities: [darkvision, firestarter, glow, heater, materializer, {capability: naturewalk, terrains: [Cave]}]
+  skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [smokescreen, tackle], 15: [rock-polish], 20: [ancient-power], 27: [incinerate], 37: [stealth-rock], 45: [heat-crash], 54: [rock-blast], 63: [burn-up, stone-edge], Evo: [tar-shot]}
+  tmMoves: [attract, body-press, body-slam, bulldoze, curse, dig, earth-power, earthquake, endure, facade, fire-blast, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, giga-impact, gyro-ball, heat-crash, heat-wave, heavy-slam, high-horsepower, hyper-beam, iron-defense, iron-head, mega-kick, mega-punch, meteor-beam, overheat, power-gem, protect, reflect, rest, rock-blast, rock-slide, rock-tomb, round, sand-tomb, sandstorm, scald, scorching-sands, self-destruct, sleep-talk, smack-down, snore, solar-beam, spikes, stealth-rock, stone-edge, substitute, sunny-day, take-down, temper-flare, tera-blast, will-o-wisp]
+  tutorMoves: [flame-charge, meteor-beam, rapid-spin, scorching-sands, smack-down]
+  heartScaleMoves: [flame-charge, rapid-spin, smack-down]
+
+- id: stonjourner
+  name: Stonjourner
+  types: [Rock]
+  baseStats: {HP: 10, Attack: 13, Defense: 14, Special Attack: 2, Special Defense: 2, Speed: 7}
+  abilities: {basic: [power-spot], advanced: [sturdy, inner-focus, thrust], high: [magic-guard]}
+  evolution: [{stage: 1, species: Stonjourner}]
+  height: 8’ 2” / 2.5m
+  size: Large
+  weight: 1146 .4 lbs. / 520kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Mineral]
+  diet: [Terravore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 8, swim: 3, high-jump: 2, long-jump: 2, power: 9}
+  specialCapabilities: [groundshaper, materializer, {capability: naturewalk, terrains: [Mountain]}, telekinetic]
+  skills: {Athletics: 5d6, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 4d6+1, Perception: 4d6, Focus: 5d6+2}
+  levelUpMoves: {1: [block, rock-throw], 6: [rock-polish], 12: [rock-tomb], 18: [gravity], 24: [stomp], 30: [stealth-rock], 36: [rock-slide], 42: [body-slam], 48: [wide-guard], 54: [heavy-slam], 60: [stone-edge], 66: [mega-kick]}
+  tmMoves: [assurance, attract, body-press, body-slam, brutal-swing, bulldoze, curse, earth-power, earthquake, endeavor, endure, facade, giga-impact, gravity, hard-press, heat-crash, heavy-slam, high-horsepower, hyper-beam, imprison, iron-defense, low-kick, low-sweep, mega-kick, meteor-beam, power-gem, protect, psych-up, rest, rock-blast, rock-slide, rock-tomb, round, safeguard, sand-tomb, sandstorm, self-destruct, sleep-talk, smack-down, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, superpower, take-down, tera-blast, wonder-room]
+  eggMoves: [ancient-power, curse]
+  tutorMoves: [meteor-beam]
+
+- id: nacli
+  name: Nacli
+  types: [Rock]
+  baseStats: {HP: 6, Attack: 6, Defense: 8, Special Attack: 4, Special Defense: 4, Speed: 3}
+  abilities: {basic: [purifying-salt, sturdy], advanced: [clear-body, blessed-touch], high: [solid-rock]}
+  evolution: [{stage: 1, species: Nacli}, {stage: 2, species: Naclstack, minLevel: 15}, {stage: 3, species: Garganacl, minLevel: 30}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 35.3 lbs. / 16.0kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 4, swim: 1, burrow: 4, high-jump: 0, long-jump: 0, power: 1}
+  specialCapabilities: [alluring, darkvision, materializer, {capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 3d6+1, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [tackle, harden], 5: [rock-throw], 7: [mud-shot], 10: [smack-down], 12: [rock-polish], 15: [bulldoze], 17: [headbutt], 21: [iron-defense], 24: [rock-blast], 27: [iron-head], 30: [recover], 33: [stealth-rock], 36: [stone-edge], 39: [heavy-slam], 43: [rock-slide], 46: [earthquake], 50: [explosion]}
+  tmTutorMoves: [ancient-power, attract, bide, body-slam, confide, curse, dig, double-edge, double-team, earth-power, endure, facade, fissure, flash-cannon, frustration, heat-crash, helping-hand, hidden-power, meteor-beam, power-gem, protect, quash, rain-dance, rest, return, rollout, round, sandstorm, sleep-talk, stomping-tantrum, substitute, sunny-day, swagger, take-down, tera-blast, toxic, waterfall, zen-headbutt]
+  heartScaleMoves: [power-gem]
+
+- id: naclstack
+  name: Naclstack
+  types: [Rock]
+  baseStats: {HP: 6, Attack: 6, Defense: 10, Special Attack: 4, Special Defense: 7, Speed: 4}
+  abilities: {basic: [purifying-salt, sturdy], advanced: [clear-body, blessed-touch], high: [solid-rock]}
+  evolution: [{stage: 1, species: Nacli}, {stage: 2, species: Naclstack, minLevel: 15}, {stage: 3, species: Garganacl, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 231.5 lbs. / 105.0kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 6, swim: 3, burrow: 3, high-jump: 0, long-jump: 1, power: 5}
+  specialCapabilities: [alluring, darkvision, materializer, {capability: naturewalk, terrains: [Cave, Mountain]}, underdog]
+  skills: {Athletics: 3d6+2, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6+1}
+  levelUpMoves: {1: [tackle, harden], 5: [rock-throw], 7: [mud-shot], 10: [smack-down], 12: [rock-polish], 15: [bulldoze], 17: [headbutt], 21: [iron-defense], 24: [rock-blast], 27: [iron-head], 30: [recover], 33: [stealth-rock], 36: [stone-edge], 39: [heavy-slam], 43: [rock-slide], 46: [earthquake], 50: [explosion], Evo: [salt-cure]}
+  tmTutorMoves: [ancient-power, attract, bide, body-press, body-slam, confide, curse, dig, double-edge, double-team, earth-power, endure, facade, fissure, flash-cannon, frustration, giga-impact, heat-crash, helping-hand, hidden-power, hyper-beam, meteor-beam, power-gem, protect, quash, rain-dance, rest, return, rock-smash, rollout, round, sandstorm, sleep-talk, stomping-tantrum, strength, substitute, sunny-day, swagger, take-down, tera-blast, toxic, waterfall, zen-headbutt]
+  heartScaleMoves: [power-gem]
+
+- id: garganacl
+  name: Garganacl
+  types: [Rock]
+  baseStats: {HP: 10, Attack: 10, Defense: 13, Special Attack: 5, Special Defense: 9, Speed: 4}
+  abilities: {basic: [purifying-salt, sturdy], advanced: [clear-body, blessed-touch], high: [solid-rock]}
+  evolution: [{stage: 1, species: Nacli}, {stage: 2, species: Naclstack, minLevel: 15}, {stage: 3, species: Garganacl, minLevel: 30}]
+  height: 7’ 07” /2.3m
+  size: Large
+  weight: 529.1 lbs. / 240.0kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Cave, Desert, Mountain]
+  capabilities: {overland: 6, swim: 3, burrow: 3, high-jump: 0, long-jump: 1, power: 11}
+  specialCapabilities: [alluring, darkvision, materializer, {capability: naturewalk, terrains: [Cave, Mountain]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 5d6, Stealth: 2d6, Perception: 2d6, Focus: 5d6+1}
+  levelUpMoves: {1: [salt-cure, tackle, harden], 5: [rock-throw], 7: [mud-shot], 10: [smack-down], 12: [rock-polish], 15: [bulldoze], 17: [headbutt], 21: [iron-defense], 24: [rock-blast], 27: [iron-head], 30: [recover], 33: [stealth-rock], 36: [stone-edge], 39: [heavy-slam], 43: [rock-slide], 46: [earthquake], 50: [explosion], Evo: [hammer-arm]}
+  tmTutorMoves: [ancient-power, attract, avalanche, bide, body-press, body-slam, brick-break, confide, curse, dig, double-team, double-edge, dynamic-punch, earth-power, endure, facade, fire-punch, fissure, flash-cannon, fling, focus-punch, frustration, giga-impact, gravity, hard-press, heat-crash, helping-hand, hidden-power, hyper-beam, ice-punch, meteor-beam, power-gem, protect, quash, rain-dance, rest, return, rock-smash, rock-tomb, rollout, round, sandstorm, sleep-talk, stomping-tantrum, strength, substitute, sunny-day, swagger, take-down, tera-blast, thunder-punch, toxic, waterfall, zen-headbutt]
+  heartScaleMoves: [power-gem, thunder-punch]
+
+- id: klawf
+  name: Klawf
+  types: [Rock]
+  baseStats: {HP: 7, Attack: 10, Defense: 12, Special Attack: 4, Special Defense: 6, Speed: 8}
+  abilities: {basic: [anger-shell, shell-armor], advanced: [sand-force, ambush], high: [regenerator]}
+  evolution: [{stage: 1, species: Klawf}]
+  height: 4’ 03” / 1.3m
+  size: Medium
+  weight: 174.2 lbs. / 79.0kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Desert, Mountain]
+  capabilities: {overland: 5, swim: 1, burrow: 3, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, underdog, wallclimber]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 2d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [vice-grip, astonish, rock-throw], 6: [harden], 9: [rock-smash], 12: [metal-claw], 15: [protect], 18: [rock-tomb], 21: [feint-attack], 23: [bulldoze], 25: [swords-dance], 27: [x-scissor], 29: [stone-axe], 33: [flail], 37: [iron-head], 40: [stone-edge], 43: [iron-defense], 46: [rock-slide], 49: [high-horsepower], 52: [earthquake]}
+  tmTutorMoves: [aerial-ace, ancient-power, attract, body-press, body-slam, brick-break, confide, crabhammer, cross-poison, dig, double-team, earth-power, endeavor, endure, facade, fling, frustration, giga-impact, guillotine, helping-hand, hidden-power, hyper-beam, knock-off, meteor-beam, mud-shot, mud-slap, power-gem, psycho-cut, rain-dance, rest, return, reversal, rock-blast, rock-climb, round, sandstorm, scary-face, shadow-claw, skitter-smack, sleep-talk, smack-down, stealth-rock, stomping-tantrum, substitute, sucker-punch, sunny-day, swagger, take-down, temper-flare, tera-blast, thief, throat-chop, toxic, trailblaze]
+  heartScaleMoves: [body-press, power-gem, rock-blast, rock-climb, stealth-rock]
+
+- id: iron-thorns
+  name: Iron Thorns
+  types: [Rock, Electric]
+  baseStats: {HP: 10, Attack: 14, Defense: 11, Special Attack: 7, Special Defense: 8, Speed: 7}
+  abilities: {basic: [quark-drive], advanced: [stalwart, battle-armor, sand-stream], high: [iron-barbs]}
+  evolution: [{stage: 1, species: Iron Thorns}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 668.0 lbs. / 303.0kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Ergovore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 11}
+  specialCapabilities: [breathless, darkvision, glow, magnetic, {capability: naturewalk, terrains: [Mountain, Urban]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 1d6, Combat: 5d6+1, Stealth: 2d6, Perception: 4d6+3, Focus: 6d6+2}
+  levelUpMoves: {1: [rock-throw, iron-defense, surge], 4: [screech], 8: [sand-tomb], 12: [rock-tomb], 16: [bite], 18: [fire-fang, ice-fang, thunder-fang], 20: [charge], 24: [smack-down], 26: [sandstorm], 28: [pin-missile], 30: [stealth-rock], 32: [wild-charge], 34: [spiky-shield], 36: [stone-edge], 40: [megahorn], 44: [earthquake], 48: [rock-slide], 52: [giga-impact]}
+  tmTutorMoves: [attract, blizzard, body-press, body-slam, breaking-swipe, brick-break, bulldoze, charge-beam, confide, crunch, curse, dig, double-team, double-edge, dragon-claw, dragon-dance, dragon-tail, earth-power, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, frustration, heavy-slam, hidden-power, high-horsepower, hyper-beam, ice-beam, ice-punch, iron-head, low-kick, metal-claw, meteor-beam, power-gem, protect, rain-dance, rest, return, rock-blast, round, scary-face, sleep-talk, snarl, spikes, stomping-tantrum, substitute, sunny-day, supercell-slam, swagger, swords-dance, take-down, taunt, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, volt-switch]
+  heartScaleMoves: [electric-terrain]
+
+- id: iron-boulder
+  name: Iron Boulder
+  types: [Rock, Psychic]
+  baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 7, Special Defense: 11, Speed: 12}
+  abilities: {basic: [quark-drive], advanced: [thrust, tower-shield, justified], high: [sharpness]}
+  evolution: [{stage: 1, species: Iron Boulder}]
+  height: 4’ 11'' / 1.5m
+  size: Large
+  weight: 358.2 lbs. / 162.5kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Ergovore]
+  habitat: [Cave, Mountain, Urban]
+  capabilities: {overland: 6, swim: 2, high-jump: 4, long-jump: 3, power: 11}
+  specialCapabilities: [breathless, glow, materializer, {capability: mountable-x, value: 1}, {capability: naturewalk, terrains: [Mountain]}, tremorsense]
+  skills: {Athletics: 6d6+6, Acrobatics: 4d6, Combat: 5d6+3, Stealth: 3d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, rock-throw, quick-attack], 4: [psy-kick], 8: [horn-attack], 12: [quick-guard], 16: [rock-tomb], 20: [swords-dance, agility], 22: [psycho-cut], 24: [slash], 28: [x-scissor], 32: [mighty-cleave], 34: [counter], 36: [sacred-sword], 40: [megahorn], 44: [rock-slide], 48: [steel-roller], 50: [close-combat], 52: [occult-razor]}
+  tmTutorMoves: [aerial-ace, air-slash, attract, body-slam, brick-break, bulldoze, confide, double-team, double-edge, earthquake, electric-terrain, endure, facade, frustration, giga-impact, hidden-power, hyper-beam, iron-defense, iron-head, meteor-beam, poison-jab, protect, psychic, psyshock, rest, return, rock-blast, round, sandstorm, scary-face, sleep-talk, solar-blade, stone-edge, substitute, swagger, take-down, taunt, tera-blast, throat-chop, toxic, wild-charge, zen-headbutt]
+  heartScaleMoves: [electric-terrain, giga-impact, stone-edge, zen-headbutt]

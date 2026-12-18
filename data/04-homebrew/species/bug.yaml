@@ -1,0 +1,425 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Bug, in the order of their number.
+
+- id: grubbin
+  name: Grubbin
+  types: [Bug]
+  baseStats: {HP: 5, Attack: 6, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 5}
+  abilities: {basic: [hyper-cutter], advanced: [swarm, shed-skin, silk-threads], high: [{ability: type-aura, choice: Electric}]}
+  evolution: [{stage: 1, species: Grubbin}, {stage: 2, species: Charjabug, minLevel: 20}, {stage: 3, species: Vikavolt, condition: Electrical Conditions}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 9.7 lbs. / 4.4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 2, burrow: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, threaded, underdog, wallclimber]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 2d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [mud-slap, vice-grip], 4: [string-shot], 10: [bite, bug-bite], 16: [spark], 19: [acrobatics], 22: [crunch], 25: [sticky-web, x-scissor], 28: [dig]}
+  tmMoves: [acrobatics, attract, baton-pass, bug-bite, charge, charge-beam, confide, crunch, dig, double-team, electric-terrain, electroweb, endure, facade, frustration, hidden-power, light-screen, lunge, mud-shot, mud-slap, poison-jab, pounce, protect, rain-dance, rest, return, round, screech, skitter-smack, sleep-talk, snore, struggle-bug, substitute, swagger, take-down, tera-blast, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge, x-scissor]
+  eggMoves: [discharge, electroweb, endure, harden, mud-shot]
+  tutorMoves: [bug-bite, electroweb, magnet-rise, rising-voltage, shock-wave, skitter-smack, snore]
+
+- id: charjabug
+  name: Charjabug
+  types: [Bug, Electric]
+  baseStats: {HP: 6, Attack: 8, Defense: 10, Special Attack: 6, Special Defense: 8, Speed: 4}
+  abilities: {basic: [battery], advanced: [swarm, shed-skin, silk-threads], high: [{ability: type-aura, choice: Electric}]}
+  evolution: [{stage: 1, species: Grubbin}, {stage: 2, species: Charjabug, minLevel: 20}, {stage: 3, species: Vikavolt, condition: Electrical Conditions}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 9.7 lbs. / 4.4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 1, burrow: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, threaded, underdog, wallclimber]
+  skills: {Athletics: 3d6, Acrobatics: 1d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {1: [vice-grip], 4: [string-shot], 7: [mud-slap], 10: [bite], 13: [bug-bite], 16: [spark], 19: [acrobatics], 25: [crunch], 29: [sticky-web], 31: [x-scissor], 37: [dig], 43: [discharge], 49: [iron-defense], Evo: [charge]}
+  tmMoves: [acrobatics, attract, baton-pass, bug-bite, charge, charge-beam, confide, crunch, dig, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, frustration, hidden-power, iron-defense, light-screen, lunge, mud-shot, mud-slap, poison-jab, pounce, protect, rain-dance, rest, return, round, screech, skitter-smack, sleep-talk, snore, struggle-bug, substitute, swagger, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge, x-scissor]
+  tutorMoves: [bug-bite, electroweb, iron-defense, magnet-rise, rising-voltage, shock-wave, skitter-smack, snore]
+
+- id: vikavolt
+  name: Vikavolt
+  types: [Bug, Electric]
+  baseStats: {HP: 8, Attack: 7, Defense: 9, Special Attack: 15, Special Defense: 8, Speed: 4}
+  abilities: {basic: [levitate], advanced: [swarm, motor-drive, silk-threads], high: [rocket]}
+  evolution: [{stage: 1, species: Grubbin}, {stage: 2, species: Charjabug, minLevel: 20}, {stage: 3, species: Vikavolt, condition: Electrical Conditions}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 99.2 lbs. / 45kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 3, sky: 7, high-jump: 1, long-jump: 2, power: 4}
+  specialCapabilities: [threaded]
+  skills: {Athletics: 3d6, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [vice-grip], 4: [string-shot], 7: [mud-slap], 10: [bite], 13: [bug-bite], 16: [spark], 19: [acrobatics], 25: [guillotine], 29: [sticky-web], 31: [bug-buzz], 37: [dig], 41: [zap-cannon], 49: [agility], 50: [fly], Evo: [thunderbolt]}
+  tmMoves: [acrobatics, agility, air-slash, attract, baton-pass, bug-bite, bug-buzz, bulldoze, charge, charge-beam, confide, crunch, dig, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, energy-ball, facade, flash-cannon, fly, frustration, giga-impact, hidden-power, hyper-beam, iron-defense, light-screen, lunge, mud-shot, mud-slap, poison-jab, pounce, protect, rain-dance, rest, return, roost, round, screech, skitter-smack, sky-drop, sleep-talk, snore, solar-beam, struggle-bug, substitute, supercell-slam, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge, x-scissor]
+  tutorMoves: [air-slash, bug-bite, charge, crunch, discharge, dual-wingbeat, electroweb, iron-defense, laser-focus, magnet-rise, rising-voltage, shock-wave, signal-beam, skitter-smack, snore, x-scissor]
+  heartScaleMoves: [air-slash, charge, crunch, discharge, iron-defense, x-scissor]
+
+- id: cutiefly
+  name: Cutiefly
+  types: [Bug, Fairy]
+  baseStats: {HP: 4, Attack: 5, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 8}
+  abilities: {basic: [shield-dust, sweet-veil], advanced: [compound-eyes, tinted-lens], high: [cute-charm]}
+  evolution: [{stage: 1, species: Cutiefly}, {stage: 2, species: Ribombee, minLevel: 25}]
+  height: 0’ 4” / 0.1m
+  size: Small
+  weight: 0.4 lbs. / 0.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Bug, Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 3, swim: 3, sky: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [aura-reader, honey-gather, underdog, wallclimber]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6+1, Focus: 3d6}
+  levelUpMoves: {1: [absorb, fairy-wind], 6: [stun-spore], 10: [struggle-bug], 12: [sweet-scent], 13: [silver-wind], 16: [draining-kiss], 26: [bug-buzz], 30: [aromatherapy, covet], 31: [dazzling-gleam], 36: [switcheroo], 41: [quiver-dance]}
+  tmMoves: [acrobatics, aerial-ace, ally-switch, attract, baton-pass, bug-bite, bug-buzz, calm-mind, charm, confide, dazzling-gleam, double-team, draining-kiss, dream-eater, endure, energy-ball, facade, fake-tears, frustration, grass-knot, helping-hand, hidden-power, imprison, infestation, leech-life, light-screen, magic-room, magical-leaf, play-rough, pollen-puff, pounce, protect, psych-up, psychic, reflect, rest, return, roost, round, safeguard, skill-swap, skitter-smack, sleep-talk, snore, speed-swap, struggle-bug, substitute, sunny-day, swagger, swift, tailwind, tera-blast, thief, toxic, trailblaze, trick, u-turn, wonder-room]
+  eggMoves: [aromatic-mist, baton-pass, bestow, moonblast, powder, skill-swap, speed-swap, sticky-web]
+  tutorMoves: [after-you, ally-switch, bug-bite, covet, defog, dual-wingbeat, helping-hand, last-resort, magic-room, signal-beam, skill-swap, snore, tailwind, telekinesis, trick, wonder-room]
+
+- id: ribombee
+  name: Ribombee
+  types: [Bug, Fairy]
+  baseStats: {HP: 6, Attack: 6, Defense: 6, Special Attack: 10, Special Defense: 7, Speed: 12}
+  abilities: {basic: [shield-dust, sweet-veil], advanced: [compound-eyes, tinted-lens], high: [cute-charm]}
+  evolution: [{stage: 1, species: Cutiefly}, {stage: 2, species: Ribombee, minLevel: 25}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 1.1 lbs. / 0.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Bug, Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 3, sky: 6, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [aura-reader, honey-gather, wallclimber]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 4d6+2, Perception: 3d6+1, Focus: 4d6}
+  levelUpMoves: {1: [absorb], 4: [fairy-wind], 7: [stun-spore], 10: [struggle-bug], 13: [silver-wind], 16: [draining-kiss], 21: [sweet-scent], 28: [bug-buzz], 32: [aromatherapy, covet], 35: [dazzling-gleam], 40: [switcheroo], 49: [quiver-dance], Evo: [pollen-puff]}
+  tmMoves: [acrobatics, aerial-ace, agility, alluring-voice, ally-switch, attract, baton-pass, bug-bite, bug-buzz, calm-mind, charm, confide, dazzling-gleam, double-team, draining-kiss, dream-eater, dual-wingbeat, endure, energy-ball, facade, fake-tears, frustration, giga-impact, grass-knot, helping-hand, hidden-power, hyper-beam, imprison, infestation, leech-life, light-screen, lunge, magic-room, magical-leaf, nature-power, play-rough, pollen-puff, pounce, protect, psych-up, psychic, psychic-noise, reflect, rest, return, roost, round, safeguard, skill-swap, skitter-smack, sleep-talk, snore, solar-beam, speed-swap, stored-power, struggle-bug, substitute, sunny-day, swagger, swift, tailwind, take-down, tera-blast, thief, toxic, trailblaze, trick, u-turn, wonder-room]
+  tutorMoves: [after-you, ally-switch, bug-bite, covet, defog, dual-wingbeat, helping-hand, last-resort, magic-room, signal-beam, skill-swap, snore, tailwind, telekinesis, trick, wonder-room]
+
+- id: wimpod
+  name: Wimpod
+  types: [Bug, Water]
+  baseStats: {HP: 3, Attack: 4, Defense: 4, Special Attack: 2, Special Defense: 3, Speed: 8}
+  abilities: {basic: [emergency-exit], advanced: [shell-armor, poison-point, damp], high: [run-away]}
+  evolution: [{stage: 1, species: Wimpod}, {stage: 2, species: Golisopod, minLevel: 30}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Bug, Water 3]
+  diet: [Omnivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 6, swim: 6, high-jump: 1, long-jump: 2, power: 1}
+  specialCapabilities: [gilled, underdog]
+  skills: {Athletics: 1d6+2, Acrobatics: 3d6, Combat: 1d6, Stealth: 4d6, Perception: 4d6+1, Focus: 1d6}
+  levelUpMoves: {1: [defense-curl, sand-attack, struggle-bug]}
+  tmMoves: [assurance, attract, bug-buzz, confide, double-team, endure, facade, frustration, hail, hidden-power, leech-life, mud-shot, protect, rain-dance, rest, return, round, scald, screech, sleep-talk, snore, spikes, substitute, surf, swagger, swift, taunt, toxic, waterfall]
+  eggMoves: [aqua-jet, harden, metal-claw, rollout, spikes, wide-guard]
+  tutorMoves: [skitter-smack, snore]
+
+- id: golisopod
+  name: Golisopod
+  types: [Bug, Water]
+  baseStats: {HP: 8, Attack: 13, Defense: 14, Special Attack: 6, Special Defense: 9, Speed: 4}
+  abilities: {basic: [emergency-exit], advanced: [shell-armor, poison-point, damp], high: [tough-claws]}
+  evolution: [{stage: 1, species: Wimpod}, {stage: 2, species: Golisopod, minLevel: 30}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 238.1 lbs. / 108kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Bug, Water 3]
+  diet: [Omnivore]
+  habitat: [Beach, Ocean]
+  capabilities: {overland: 7, swim: 7, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [gilled]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 3d6, Perception: 4d6, Focus: 5d6+1}
+  levelUpMoves: {1: [defense-curl, sand-attack, struggle-bug], 4: [fury-cutter, rock-smash], 10: [bug-bite], 12: [mud-shot], 13: [spite], 16: [swords-dance], 20: [iron-defense], 21: [slash], 24: [sucker-punch], 26: [razor-shell], 36: [pin-missile], 44: [liquidation], Evo: [first-impression]}
+  tmMoves: [aerial-ace, assurance, attract, blizzard, brick-break, bug-buzz, bulk-up, close-combat, confide, dark-pulse, dive, double-team, drill-run, endure, facade, false-swipe, fling, focus-blast, frost-breath, frustration, giga-impact, hail, hidden-power, hyper-beam, ice-beam, icy-wind, iron-defense, iron-head, leech-life, liquidation, mud-shot, muddy-water, payback, pin-missile, poison-jab, protect, psych-up, rain-dance, razor-shell, rest, return, rock-slide, rock-tomb, round, scald, screech, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, snarl, snore, spikes, substitute, surf, swagger, swift, swords-dance, taunt, throat-chop, toxic, venoshock, waterfall, x-scissor]
+  tutorMoves: [bug-bite, drill-run, dual-chop, endeavor, icy-wind, iron-defense, iron-head, knock-off, laser-focus, liquidation, pain-split, skitter-smack, snore, spite, throat-chop, water-pulse]
+
+- id: buzzwole
+  name: Buzzwole
+  types: [Bug, Fighting]
+  baseStats: {HP: 11, Attack: 14, Defense: 14, Special Attack: 5, Special Defense: 5, Speed: 8}
+  abilities: {basic: [beast-boost], advanced: [iron-fist, scrappy, sumo-stance], high: [empower]}
+  evolution: [{stage: 1, species: Buzzwole}]
+  height: 7’ 10” / 2.4m
+  size: Large
+  weight: 735.5 lbs. / 333.6kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 7, swim: 3, sky: 5, high-jump: 2, long-jump: 2, power: 12}
+  skills: {Athletics: 5d6+3, Acrobatics: 3d6, Combat: 5d6+2, Stealth: 2d6, Perception: 3d6, Focus: 4d6+2}
+  levelUpMoves: {1: [fell-stinger, focus-energy, harden, ice-punch, power-up-punch, reversal, thunder-punch], 5: [taunt], 7: [comet-punch], 13: [bulk-up], 15: [vital-throw], 23: [endure], 29: [leech-life], 35: [mega-punch], 40: [lunge], 43: [counter], 47: [hammer-arm], 50: [dynamic-punch], 65: [superpower], 70: [focus-punch]}
+  tmMoves: [body-slam, bounce, brick-break, bulk-up, bulldoze, close-combat, confide, darkest-lariat, double-team, drain-punch, earthquake, endure, facade, false-swipe, fling, focus-energy, frustration, giga-impact, gyro-ball, hidden-power, high-horsepower, ice-punch, iron-head, leech-life, low-sweep, mega-punch, outrage, payback, poison-jab, protect, rest, return, revenge, reversal, rock-slide, rock-tomb, roost, round, sleep-talk, smack-down, snore, stomping-tantrum, stone-edge, substitute, superpower, swagger, taunt, thunder-punch, toxic, work-up]
+  tutorMoves: [bounce, bug-bite, coaching, drain-punch, dual-chop, dual-wingbeat, endeavor, focus-punch, ice-punch, iron-head, outrage, snore, stomping-tantrum, superpower, thunder-punch]
+
+- id: pheromosa
+  name: Pheromosa
+  types: [Bug, Fighting]
+  baseStats: {HP: 7, Attack: 14, Defense: 4, Special Attack: 14, Special Defense: 4, Speed: 15}
+  abilities: {basic: [beast-boost], advanced: [technician, vanguard, celebrate], high: [lightning-kicks]}
+  evolution: [{stage: 1, species: Pheromosa}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 55.1 lbs. / 25kg
+  weightClass: 3
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 12, swim: 6, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [wallclimber]
+  skills: {Athletics: 3d6, Acrobatics: 6d6+1, Combat: 5d6+2, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [double-kick, feint, leer, low-kick, quick-guard, quiver-dance, rapid-spin], 7: [swift], 13: [stomp], 15: [bug-bite], 23: [silver-wind], 29: [bounce], 30: [triple-kick], 31: [jump-kick], 37: [agility], 45: [lunge], 53: [bug-buzz], 55: [speed-swap], 59: [me-first], 67: [high-jump-kick]}
+  tmMoves: [agility, assurance, blizzard, bounce, brick-break, bug-buzz, close-combat, confide, double-team, drill-run, echoed-voice, electroweb, endure, facade, false-swipe, fling, focus-blast, foul-play, frustration, giga-impact, hidden-power, hyper-beam, ice-beam, icy-wind, low-kick, low-sweep, outrage, poison-jab, protect, rest, return, roost, round, sleep-talk, snore, speed-swap, substitute, swagger, swift, taunt, throat-chop, torment, toxic, u-turn]
+  tutorMoves: [block, bounce, bug-bite, coaching, drill-run, electroweb, foul-play, icy-wind, laser-focus, low-kick, outrage, shock-wave, signal-beam, skitter-smack, snatch, snore, throat-chop, triple-axel]
+
+- id: blipbug
+  name: Blipbug
+  types: [Bug]
+  baseStats: {HP: 3, Attack: 2, Defense: 2, Special Attack: 3, Special Defense: 5, Speed: 5}
+  abilities: {basic: [swarm, forewarn], advanced: [telepathy, compound-eyes], high: [shield-dust]}
+  evolution: [{stage: 1, species: Blipbug}, {stage: 2, species: Dottler, minLevel: 10}, {stage: 3, species: Orbeetle, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 17.6 lbs. / 8kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, threaded, wallclimber, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [struggle-bug]}
+  eggMoves: [infestation, recover, sticky-web, supersonic]
+
+- id: dottler
+  name: Dottler
+  types: [Bug, Psychic]
+  baseStats: {HP: 5, Attack: 4, Defense: 8, Special Attack: 5, Special Defense: 9, Speed: 3}
+  abilities: {basic: [swarm, forewarn], advanced: [telepathy, compound-eyes], high: [magic-guard]}
+  evolution: [{stage: 1, species: Blipbug}, {stage: 2, species: Dottler, minLevel: 10}, {stage: 3, species: Orbeetle, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 43 lbs. / 19.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Nullivore]
+  habitat: [Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [glow, {capability: naturewalk, terrains: [Grassland]}, telepath, threaded, wallclimber, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [struggle-bug], Evo: [confusion, light-screen, reflect]}
+  tmMoves: [ally-switch, attract, body-press, bug-buzz, calm-mind, endure, energy-ball, facade, future-sight, guard-swap, helping-hand, imprison, iron-defense, leech-life, light-screen, magic-room, payback, power-swap, protect, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, shadow-ball, skill-swap, sleep-talk, snore, solar-beam, stored-power, substitute, trick, trick-room, wonder-room, zen-headbutt]
+  tutorMoves: [expanding-force]
+
+- id: orbeetle
+  name: Orbeetle
+  types: [Bug, Psychic]
+  baseStats: {HP: 6, Attack: 5, Defense: 11, Special Attack: 8, Special Defense: 12, Speed: 9}
+  abilities: {basic: [swarm, forewarn], advanced: [telepathy, compound-eyes], high: [hypnotic]}
+  evolution: [{stage: 1, species: Blipbug}, {stage: 2, species: Dottler, minLevel: 10}, {stage: 3, species: Orbeetle, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 89.9 lbs. / 40.8kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Nullivore]
+  habitat: [Grassland]
+  capabilities: {overland: 5, swim: 2, sky: 7, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [glow, {capability: naturewalk, terrains: [Grassland]}, telekinetic, telepath, threaded, wallclimber]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 3d6, Perception: 5d6, Focus: 6d6}
+  levelUpMoves: {1: [struggle-bug], 4: [confuse-ray], 8: [magic-coat], 12: [agility], 16: [psybeam], 20: [hypnosis], 24: [ally-switch], 28: [bug-buzz], 32: [mirror-coat], 36: [psychic], 40: [after-you], 44: [calm-mind], 48: [psychic-terrain]}
+  tmMoves: [agility, ally-switch, attract, baton-pass, body-press, bug-buzz, calm-mind, endure, energy-ball, facade, future-sight, giga-drain, giga-impact, guard-swap, helping-hand, hyper-beam, imprison, iron-defense, leech-life, light-screen, magic-room, payback, power-swap, protect, psychic, psychic-terrain, psycho-cut, psyshock, reflect, rest, round, safeguard, shadow-ball, skill-swap, sleep-talk, snore, solar-beam, stored-power, substitute, trick, trick-room, u-turn, wonder-room, zen-headbutt]
+  tutorMoves: [confusion, expanding-force, light-screen, reflect]
+  heartScaleMoves: [confusion, light-screen, reflect]
+
+- id: kleavor
+  name: Kleavor
+  types: [Bug, Rock]
+  baseStats: {HP: 7, Attack: 14, Defense: 10, Special Attack: 5, Special Defense: 7, Speed: 9}
+  abilities: {basic: [sheer-force, sturdy], advanced: [mold-breaker, sharpness], high: [anger-point]}
+  evolution: [{stage: 1, species: Scyther}, {stage: 2, species: Kleavor, minLevel: 30}]
+  height: 5’ 11” / 1. 7m
+  size: Medium
+  weight: 196.2 lbs. / 89kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Carnivore]
+  habitat: [Forest, Grassland, Mountain]
+  capabilities: {overland: 7, swim: 4, sky: 6, high-jump: 2, long-jump: 3, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 4d6+2, Stealth: 3d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {4: [fury-cutter], 6: [silver-wind], 8: [false-swipe], 11: [aerial-ace], 12: [smack-down], 14: [stealth-rock], 16: [double-team], 18: [air-slash], 20: [double-hit], 24: [slash], 28: [focus-energy], 32: [agility], 36: [rock-slide], 40: [x-scissor], 43: [close-combat], 44: [swords-dance], Evo: [stone-axe]}
+  tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, baton-pass, brick-break, bug-bite, bug-buzz, close-combat, double-edge, dual-wingbeat, endure, facade, false-swipe, giga-impact, helping-hand, hyper-beam, light-screen, lunge, pounce, protect, rest, reversal, rock-blast, rock-slide, rock-tomb, sandstorm, scary-face, skitter-smack, sleep-talk, smack-down, stealth-rock, stone-edge, struggle-bug, substitute, sunny-day, swift, swords-dance, tailwind, take-down, tera-blast, thief, trailblaze, u-turn, vacuum-wave, x-scissor]
+  tutorMoves: [leer, quick-attack]
+  heartScaleMoves: [leer, quick-attack]
+
+- id: tarountula
+  name: Tarountula
+  types: [Bug]
+  baseStats: {HP: 4, Attack: 4, Defense: 5, Special Attack: 3, Special Defense: 4, Speed: 2}
+  abilities: {basic: [compound-eyes, overcoat], advanced: [silk-threads, stakeout], high: [sturdy]}
+  evolution: [{stage: 1, species: Tarountula}, {stage: 2, species: Spidops, minLevel: 15}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 8.8 lbs. / 4.0kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Forest]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}, threaded, underdog, wallclimber]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6+1, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {1: [tackle, string-shot], 3: [struggle-bug], 6: [feint-attack], 8: [bug-bite], 11: [feint], 14: [pounce], 17: [spider-web], 20: [low-sweep], 22: [skitter-smack], 25: [counter], 27: [throat-chop], 30: [sticky-web], 33: [lunge], 36: [headbutt], 39: [gastro-acid], 41: [leech-life], 45: [foul-play], 48: [circle-throw], 52: [assurance]}
+  tmTutorMoves: [attract, block, body-slam, bug-buzz, bullet-seed, confide, double-team, electroweb, endure, facade, false-swipe, first-impression, frustration, giga-drain, giga-impact, grass-knot, hidden-power, knock-off, memento, poison-jab, protect, quash, rain-dance, rest, return, rock-climb, round, seed-bomb, shadow-claw, sleep-talk, smack-down, spikes, stone-edge, substitute, sucker-punch, sunny-day, swagger, take-down, tera-blast, thief, toxic, toxic-spikes, trailblaze, x-scissor]
+  heartScaleMoves: [poison-jab, toxic-spikes]
+
+- id: spidops
+  name: Spidops
+  types: [Bug]
+  baseStats: {HP: 6, Attack: 8, Defense: 9, Special Attack: 5, Special Defense: 9, Speed: 4}
+  abilities: {basic: [compound-eyes, infiltrator], advanced: [silk-threads, stakeout], high: [ambush]}
+  evolution: [{stage: 1, species: Tarountula}, {stage: 2, species: Spidops, minLevel: 15}]
+  height: 3’ 3” / 1.0m
+  size: Mediuml
+  weight: 36.4 lbs. / 16.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Forest]
+  capabilities: {overland: 6, swim: 3, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}, stealth, threaded, underdog, wallclimber]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 3d6+1, Stealth: 5d6+2, Perception: 4d6+2, Focus: 3d6+1}
+  levelUpMoves: {1: [tackle, string-shot], 3: [struggle-bug], 6: [feint-attack], 8: [bug-bite], 11: [feint], 14: [pounce], 17: [spider-web], 20: [low-sweep], 22: [skitter-smack], 25: [counter], 27: [throat-chop], 30: [sticky-web], 33: [lunge], 36: [headbutt], 39: [gastro-acid], 41: [leech-life], 45: [foul-play], 48: [circle-throw], 52: [assurance], Evo: [silk-trap]}
+  tmTutorMoves: [aerial-ace, attract, block, body-slam, bounce, brick-break, brutal-swing, bug-buzz, bullet-seed, confide, double-team, electroweb, endure, facade, false-swipe, first-impression, fling, frustration, giga-drain, giga-impact, grass-knot, hidden-power, knock-off, low-kick, memento, pain-split, poison-jab, protect, quash, rain-dance, rest, return, reversal, rock-climb, rock-tomb, round, scary-face, seed-bomb, shadow-claw, sleep-talk, smack-down, spikes, stone-edge, substitute, sucker-punch, sunny-day, swagger, take-down, taunt, tera-blast, thief, toxic, toxic-spikes, trailblaze, u-turn, upper-hand, x-scissor]
+  heartScaleMoves: [block, first-impression, grass-knot, poison-jab, smack-down, toxic-spikes]
+
+- id: nymble
+  name: Nymble
+  types: [Bug]
+  baseStats: {HP: 3, Attack: 5, Defense: 4, Special Attack: 2, Special Defense: 3, Speed: 5}
+  abilities: {basic: [swarm], advanced: [tinted-lens, run-away, unburden], high: [flutter]}
+  evolution: [{stage: 1, species: Nymble}, {stage: 2, species: Lokix, minLevel: 20}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 2.2 lbs. / 1.0kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Grassland, Forest]
+  capabilities: {overland: 4, swim: 2, high-jump: 3, long-jump: 3, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 4d6+1, Combat: 2d6, Stealth: 3d6, Perception: 3d6+1, Focus: 3d6}
+  levelUpMoves: {1: [tackle, leer, pounce], 4: [astonish], 6: [pursuit], 9: [screech], 11: [double-kick], 14: [bug-bite], 18: [agility], 20: [skitter-smack], 22: [sucker-punch], 25: [triple-kick], 28: [psycho-cut], 30: [feint], 32: [throat-chop], 34: [mega-kick], 36: [jump-kick], 38: [first-impression], 40: [endure], 44: [axe-kick], 47: [bounce], 50: [detect], 53: [assurance]}
+  tmTutorMoves: [attract, bug-buzz, bullet-punch, confide, counter, double-team, facade, frustration, hidden-power, leech-life, low-kick, protect, psy-kick, rain-dance, rest, return, round, sleep-talk, splash, struggle-bug, substitute, sunny-day, swagger, take-down, tera-blast, thief, toxic, trailblaze, u-turn, x-scissor]
+  heartScaleMoves: [low-kick, splash, struggle-bug, u-turn]
+
+- id: lokix
+  name: Lokix
+  types: [Bug, Dark]
+  baseStats: {HP: 7, Attack: 10, Defense: 8, Special Attack: 5, Special Defense: 6, Speed: 9}
+  abilities: {basic: [kampfgeist], advanced: [tinted-lens, technician, showdown-mode], high: [lightning-kicks]}
+  evolution: [{stage: 1, species: Nymble}, {stage: 2, species: Lokix, minLevel: 20}]
+  height: 3’ 3” / 1.0m
+  size: Medium
+  weight: 38.6 lbs. / 17.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Bug]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 8, swim: 4, high-jump: 7, long-jump: 7, power: 5}
+  specialCapabilities: [darkvision, stealth, tracker, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 5d6+3, Combat: 4d6+3, Stealth: 4d6, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {1: [tackle, leer, pounce], 4: [astonish], 6: [pursuit], 9: [screech], 11: [double-kick], 14: [bug-bite], 18: [agility], 20: [skitter-smack], 22: [sucker-punch], 25: [triple-kick], 28: [psycho-cut], 30: [feint], 32: [throat-chop], 34: [mega-kick], 36: [jump-kick], 38: [first-impression], 40: [endure], 44: [axe-kick], 47: [bounce], 50: [detect], 53: [assurance], Evo: [lunge]}
+  tmTutorMoves: [aerial-ace, attract, blaze-kick, brick-break, bug-buzz, bulldoze, bullet-punch, confide, counter, dark-pulse, double-team, double-edge, dual-chop, facade, fling, frustration, giga-impact, hidden-power, hyper-beam, knock-off, lash-out, leech-life, liquidation, low-kick, low-sweep, protect, psy-kick, psychic, rain-dance, rest, return, reversal, rolling-kick, round, scary-face, skitter-smack, sleep-talk, splash, spite, struggle-bug, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, thief, thunder-punch, toxic, trailblaze, u-turn, x-scissor, zen-headbutt]
+  heartScaleMoves: [low-kick, rolling-kick, struggle-bug, u-turn]
+
+- id: rellor
+  name: Rellor
+  types: [Bug]
+  baseStats: {HP: 4, Attack: 5, Defense: 6, Special Attack: 3, Special Defense: 6, Speed: 3}
+  abilities: {basic: [frisk, compound-eyes], advanced: [shed-skin, ballistic], high: [stench]}
+  evolution: [{stage: 1, species: Rellor}, {stage: 2, species: Rabsca, minLevel: 25}]
+  height: 0’ 08” / 0.2m
+  size: Small
+  weight: 2.2 lbs. / 1.0kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Desert]
+  capabilities: {overland: 6, swim: 1, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, scavenger, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, defense-curl, psy-kick], 4: [sand-attack], 7: [pounce], 11: [sand-tomb], 14: [bug-bite], 17: [rollout], 20: [clayball], 22: [take-down], 25: [dig], 28: [steamroller], 33: [zen-headbutt], 35: [bulldoze], 38: [rock-slide], 41: [gyro-ball], 44: [megahorn], 47: [earthquake], 50: [rock-wrecker]}
+  tmTutorMoves: [attract, bug-bite, bug-buzz, confide, cosmic-power, double-team, endure, facade, fling, frustration, gunk-shot, hidden-power, ice-ball, iron-defense, leech-life, lunge, memento, mud-slap, protect, recover, rest, return, rock-tomb, round, shadow-ball, skitter-smack, sleep-talk, sludge-bomb, steel-roller, substitute, swagger, tera-blast, thief, toxic, weather-ball, x-scissor]
+  heartScaleMoves: [gunk-shot, leech-life, lunge]
+
+- id: rabsca
+  name: Rabsca
+  types: [Bug, Psychic]
+  baseStats: {HP: 8, Attack: 5, Defense: 9, Special Attack: 12, Special Defense: 10, Speed: 5}
+  abilities: {basic: [synchronize, compound-eyes], advanced: [telepathy, ballistic], high: [decoy]}
+  evolution: [{stage: 1, species: Rellor}, {stage: 2, species: Rabsca, minLevel: 25}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 7.7 lbs. / 3.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Desert]
+  capabilities: {overland: 1, swim: 1, high-jump: 1, long-jump: 1, levitate: 6, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, telekinetic, telepath]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 1d6, Stealth: 3d6, Perception: 4d6, Focus: 6d6}
+  levelUpMoves: {1: [tackle, defense-curl, confusion], 4: [sand-attack], 7: [struggle-bug], 11: [rollout], 14: [sand-tomb], 17: [bug-bite], 20: [clayball], 22: [take-down], 25: [dig], 28: [steamroller], 31: [extrasensory], 33: [mud-bomb], 35: [speed-swap, power-swap, guard-swap], 38: [psychic], 41: [gyro-ball], 44: [bug-buzz], 47: [earth-power], 50: [future-sight], Evo: [revival-blessing, psybeam, signal-beam, mud-shot]}
+  tmTutorMoves: [attract, calm-mind, confide, confuse-ray, cosmic-power, dazzling-gleam, double-team, electro-ball, endure, energy-ball, expanding-force, facade, fling, frustration, giga-impact, gravity, gunk-shot, hidden-power, hyper-beam, ice-ball, imprison, iron-defense, leech-life, light-screen, lunge, memento, mud-slap, poltergeist, pounce, power-gem, protect, psych-up, psychic-noise, psychic-terrain, psyshock, rain-dance, recover, reflect, rest, return, rock-tomb, round, sandstorm, shadow-ball, skill-swap, skitter-smack, sleep-talk, sludge-bomb, steel-roller, stored-power, substitute, sunny-day, swagger, tera-blast, thief, toxic, trick, trick-room, weather-ball, x-scissor, zen-headbutt]
+  heartScaleMoves: [gunk-shot, leech-life, lunge, pounce]
+
+- id: slither-wing
+  name: Slither Wing
+  types: [Bug, Fighting]
+  baseStats: {HP: 9, Attack: 14, Defense: 8, Special Attack: 9, Special Defense: 11, Speed: 8}
+  abilities: {basic: [protosynthesis], advanced: [fiery-crash, fur-coat, tinted-lens], high: [reckless]}
+  evolution: [{stage: 1, species: Slither Wing}]
+  height: 10’ 6” / 3.2m
+  size: Huge
+  weight: 202.0 lbs. / 92.0kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Cave, Mountain, Rainforest]
+  capabilities: {overland: 7, swim: 3, sky: 2, high-jump: 1, long-jump: 1, power: 8}
+  specialCapabilities: [egg-warmer, firestarter, heater, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 1d6+2, Perception: 4d6+1, Focus: 5d6+2}
+  levelUpMoves: {1: [ember, pounce, rock-smash], 4: [poison-powder, stun-spore], 8: [flame-charge], 10: [wing-attack], 12: [stomp], 14: [bug-bite], 16: [low-sweep], 20: [morning-sun], 24: [lunge], 28: [bulk-up], 30: [submission], 32: [dual-wingbeat], 34: [take-down], 36: [first-impression], 40: [flare-blitz], 42: [whirlwind], 44: [superpower], 48: [leech-life], 52: [thrash]}
+  tmTutorMoves: [acrobatics, aerial-ace, attract, body-press, body-slam, brick-break, bug-buzz, close-combat, confide, curse, double-team, double-edge, earthquake, endure, facade, frustration, giga-drain, giga-impact, heat-crash, heat-wave, heavy-slam, hidden-power, high-horsepower, hurricane, hyper-beam, low-kick, protect, rain-dance, rest, return, reversal, round, sandstorm, skitter-smack, sleep-talk, stomping-tantrum, substitute, sunny-day, swagger, temper-flare, tera-blast, toxic, trailblaze, u-turn, wild-charge, will-o-wisp, zen-headbutt]
+  heartScaleMoves: [bug-buzz, sunny-day, trailblaze, u-turn, zen-headbutt]

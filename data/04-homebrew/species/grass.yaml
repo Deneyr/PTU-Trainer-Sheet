@@ -1,0 +1,903 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Grass, in the order of their number.
+
+- id: exeggutor-alola
+  name: Exeggutor Alola
+  species: Exeggutor
+  types: [Grass, Dragon]
+  baseStats: {HP: 10, Attack: 11, Defense: 9, Special Attack: 13, Special Defense: 8, Speed: 5}
+  abilities: {basic: [filter, cluster-mind], advanced: [frisk, eggscellence], high: [harvest]}
+  evolution: [{stage: 1, species: Exeggcute}, {stage: 2, species: Exeggutor, form: Alola, minLevel: 20, condition: Leaf Stone, item: leaf-stone}]
+  height: 35’ 9” / 10.9m
+  size: Huge
+  weight: 916.2 lbs. / 415.6kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Grassland, Rainforest]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 2, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}, reach]
+  skills: {Athletics: 3d6+2, Acrobatics: 1d6, Combat: 3d6, Stealth: 3d6+3, Perception: 5d6+2, Focus: 5d6+2}
+  levelUpMoves: {5: [reflect], 10: [leech-seed], 14: [confusion], 15: [mega-drain], 16: [stun-spore], 17: [bullet-seed, psyshock], 18: [poison-powder], 20: [sleep-powder], 25: [synthesis], 27: [egg-bomb, psybeam], 33: [worry-seed], 35: [giga-drain], 37: [natural-gift, wood-hammer], 40: [extrasensory], 43: [solar-beam], 47: [leaf-storm, psychic], 50: [bestow], Evo: [dragon-hammer, dragon-pulse]}
+  tmMoves: [attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, bullet-seed, calm-mind, confide, curse, double-edge, double-team, draco-meteor, dragon-cheer, dragon-pulse, dragon-tail, dream-eater, earthquake, endure, energy-ball, explosion, facade, flamethrower, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, gravity, headbutt, helping-hand, hidden-power, hyper-beam, imprison, infestation, iron-head, iron-tail, knock-off, leaf-storm, light-screen, low-kick, magical-leaf, mega-drain, nature-power, outrage, power-swap, power-whip, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, reflect, rest, return, round, seed-bomb, self-destruct, skill-swap, sleep-talk, sludge-bomb, snore, solar-beam, stomping-tantrum, stored-power, substitute, sunny-day, superpower, swagger, swords-dance, take-down, teleport, tera-blast, thief, toxic, trailblaze, trick, trick-room, uproar, zen-headbutt]
+  tutorMoves: [absorb, barrage, block, bullet-seed, confusion, draco-meteor, dragon-pulse, extrasensory, giga-drain, grassy-glide, gravity, hypnosis, iron-head, iron-tail, knock-off, leech-seed, low-kick, mega-drain, outrage, power-whip, reflect, seed-bomb, skill-swap, snore, solar-beam, stomping-tantrum, stun-spore, superpower, synthesis, telekinesis, terrain-pulse, uproar, worry-seed, zen-headbutt]
+  heartScaleMoves: [absorb, barrage, bullet-seed, confusion, extrasensory, giga-drain, hypnosis, leech-seed, mega-drain, power-whip, reflect, seed-bomb, solar-beam, stun-spore, synthesis, uproar, worry-seed]
+
+- id: lilligant-hisui
+  name: Lilligant Hisui
+  species: Lilligant
+  types: [Grass, Fighting]
+  baseStats: {HP: 7, Attack: 11, Defense: 8, Special Attack: 5, Special Defense: 8, Speed: 11}
+  abilities: {basic: [hustle, chlorophyll], advanced: [leaf-guard, flower-veil], high: [confidence]}
+  evolution: [{stage: 1, species: Petilil}, {stage: 2, species: Lilligant, form: Hisui, minLevel: 25}]
+  height: 3’ 11” / 1. 2m
+  size: Medium
+  weight: 42.3 lbs. / 19.2kg
+  weightClass: 2
+  genderRatio: 0
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Mountain, Tundra]
+  capabilities: {overland: 5, swim: 2, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [herb-growth, {capability: naturewalk, terrains: [Mountain, Tundra]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 3d6+2, Perception: 3d6+2, Focus: 4d6+2}
+  levelUpMoves: {5: [axe-kick, leafage], 9: [stun-spore], 15: [poison-powder], 21: [energy-ball], 29: [sleep-powder], 34: [drain-punch], 37: [leaf-blade, recover], 47: [leaf-storm], 53: [petal-dance], 57: [close-combat], Evo: [rock-smash, victory-dance]}
+  tmMoves: [acrobatics, aerial-ace, air-slash, brick-break, bullet-seed, charm, close-combat, coaching, encore, endure, energy-ball, facade, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hurricane, hyper-beam, ice-spinner, leaf-storm, low-kick, low-sweep, magical-leaf, metronome, petal-blizzard, poison-jab, pollen-puff, protect, psych-up, rain-dance, rest, seed-bomb, sleep-talk, solar-beam, solar-blade, substitute, sunny-day, swords-dance, take-down, tera-blast, trailblaze, triple-axel, upper-hand, vacuum-wave, weather-ball]
+  tutorMoves: [absorb, aerial-ace, after-you, baby-doll-eyes, defog, drain-punch, energy-ball, entrainment, focus-energy, giga-drain, giga-impact, growth, helping-hand, hyper-beam, leech-seed, magical-leaf, mega-drain, mega-kick, petal-blizzard, poison-jab, rest, rock-smash, solar-blade, sunny-day, synthesis, teeter-dance]
+  heartScaleMoves: [absorb, after-you, defog, entrainment, giga-drain, growth, helping-hand, leech-seed, magical-leaf, mega-drain, mega-kick, petal-blizzard, solar-blade, sunny-day, synthesis, teeter-dance]
+
+- id: rowlet
+  name: Rowlet
+  types: [Grass, Flying]
+  baseStats: {HP: 7, Attack: 6, Defense: 6, Special Attack: 5, Special Defense: 5, Speed: 4}
+  abilities: {basic: [keen-eye, overgrow], advanced: [long-reach, perception], high: [sniper]}
+  evolution: [{stage: 1, species: Rowlet}, {stage: 2, species: Dartrix, minLevel: 15}, {stage: 3, species: Decidueye, minLevel: 30}, {stage: 3, species: Decidueye, form: Hisui, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 3.3 lbs. / 1.5kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Forest]
+  capabilities: {overland: 2, swim: 2, sky: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, stealth, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6+1, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {1: [growl, gust, leafage, tackle], 6: [astonish], 8: [peck], 11: [roost], 12: [shadow-sneak], 14: [razor-leaf], 16: [ominous-wind], 18: [aerial-ace, foresight, synthesis], 21: [magical-leaf, pluck], 24: [nasty-plot], 25: [air-slash], 27: [sucker-punch], 29: [fury-attack], 30: [leaf-blade], 33: [feather-dance], 36: [brave-bird], 43: [leaf-storm]}
+  tmMoves: [aerial-ace, air-cutter, air-slash, attract, baton-pass, brave-bird, bullet-seed, confide, confuse-ray, double-team, dual-wingbeat, echoed-voice, endure, energy-ball, facade, false-swipe, feather-dance, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, haze, helping-hand, hidden-power, knock-off, leaf-blade, leaf-storm, light-screen, magical-leaf, nasty-plot, nature-power, night-shade, protect, rain-dance, rest, return, roost, round, safeguard, seed-bomb, shadow-claw, sleep-talk, snore, solar-beam, steel-wing, substitute, sunny-day, swagger, swift, swords-dance, take-down, tera-blast, toxic, trailblaze, work-up]
+  eggMoves: [baton-pass, confuse-ray, curse, defog, double-team, haze, knock-off, ominous-wind, roost]
+  tutorMoves: [covet, defog, dual-wingbeat, giga-drain, grass-pledge, grassy-glide, seed-bomb, sky-attack, snore, synthesis, worry-seed]
+
+- id: dartrix
+  name: Dartrix
+  types: [Grass, Flying]
+  baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 7, Special Defense: 7, Speed: 5}
+  abilities: {basic: [keen-eye, overgrow], advanced: [long-reach, perception], high: [sniper]}
+  evolution: [{stage: 1, species: Rowlet}, {stage: 2, species: Dartrix, minLevel: 15}, {stage: 3, species: Decidueye, minLevel: 30}, {stage: 3, species: Decidueye, form: Hisui, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 35.3 lbs. / 16kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Forest]
+  capabilities: {overland: 4, swim: 2, sky: 6, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [darkvision, stealth, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6+1, Perception: 4d6+2, Focus: 3d6}
+  levelUpMoves: {1: [gust, tackle], 4: [growl], 6: [leafage], 8: [peck], 11: [astonish, roost], 12: [shadow-sneak], 14: [razor-leaf], 16: [ominous-wind], 18: [aerial-ace], 19: [foresight], 20: [synthesis], 21: [magical-leaf], 24: [pluck], 25: [air-slash], 30: [nasty-plot], 33: [fury-attack], 35: [sucker-punch], 40: [leaf-blade], 43: [leaf-storm], 45: [feather-dance], 50: [brave-bird]}
+  tmMoves: [aerial-ace, air-cutter, air-slash, attract, baton-pass, brave-bird, bullet-seed, confide, confuse-ray, double-team, dual-wingbeat, echoed-voice, endure, energy-ball, facade, false-swipe, feather-dance, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, haze, helping-hand, hidden-power, knock-off, leaf-blade, leaf-storm, light-screen, magical-leaf, nasty-plot, nature-power, night-shade, protect, rain-dance, rest, return, roost, round, safeguard, seed-bomb, shadow-claw, sleep-talk, snore, solar-beam, steel-wing, substitute, sunny-day, swagger, swift, swords-dance, tailwind, take-down, tera-blast, toxic, trailblaze, work-up]
+  tutorMoves: [covet, defog, dual-wingbeat, giga-drain, grass-pledge, grassy-glide, seed-bomb, sky-attack, snore, synthesis, worry-seed]
+
+- id: decidueye
+  name: Decidueye
+  types: [Grass, Ghost]
+  baseStats: {HP: 8, Attack: 11, Defense: 8, Special Attack: 10, Special Defense: 10, Speed: 7}
+  abilities: {basic: [keen-eye, overgrow], advanced: [long-reach, perception], high: [sniper]}
+  evolution: [{stage: 1, species: Rowlet}, {stage: 2, species: Dartrix, minLevel: 15}, {stage: 3, species: Decidueye, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 80.7 lbs. / 36.6kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Forest]
+  capabilities: {overland: 6, swim: 3, sky: 8, high-jump: 3, long-jump: 3, power: 4}
+  specialCapabilities: [darkvision, dead-silent, stealth]
+  skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 3d6, Stealth: 5d6+1, Perception: 5d6+2, Focus: 4d6}
+  levelUpMoves: {1: [tackle], 4: [growl], 8: [peck], 11: [astonish], 12: [shadow-sneak], 14: [razor-leaf], 16: [ominous-wind], 19: [foresight], 20: [synthesis], 24: [pluck], 30: [nasty-plot], 33: [fury-attack], 37: [sucker-punch], 44: [leaf-blade], 49: [feather-dance], 55: [brave-bird], Evo: [spirit-shackle]}
+  tmMoves: [acrobatics, aerial-ace, air-cutter, air-slash, attract, aura-sphere, baton-pass, brave-bird, brick-break, bulk-up, bullet-seed, close-combat, coaching, confide, confuse-ray, curse, double-team, dual-wingbeat, echoed-voice, endure, energy-ball, facade, false-swipe, feather-dance, focus-blast, focus-punch, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, haze, helping-hand, hex, hidden-power, hurricane, hyper-beam, imprison, knock-off, leaf-blade, leaf-storm, light-screen, low-kick, low-sweep, magical-leaf, nasty-plot, nature-power, night-shade, phantom-force, poltergeist, protect, psycho-cut, rain-dance, rest, return, reversal, rock-tomb, roost, round, safeguard, scary-face, seed-bomb, shadow-ball, shadow-claw, skitter-smack, sleep-talk, smack-down, snore, solar-beam, solar-blade, spite, steel-wing, substitute, sunny-day, swagger, swift, swords-dance, tailwind, take-down, taunt, tera-blast, toxic, trailblaze, u-turn, upper-hand, work-up]
+  tutorMoves: [covet, defog, dual-wingbeat, frenzy-plant, giga-drain, grass-pledge, grassy-glide, laser-focus, leaf-storm, leafage, phantom-force, poltergeist, seed-bomb, skitter-smack, sky-attack, snore, spite, synthesis, tailwind, u-turn, worry-seed]
+  heartScaleMoves: [leaf-storm, leafage, phantom-force, spite, u-turn]
+
+- id: decidueye-hisui
+  name: Decidueye Hisui
+  species: Decidueye
+  types: [Grass, Fighting]
+  baseStats: {HP: 9, Attack: 11, Defense: 8, Special Attack: 10, Special Defense: 10, Speed: 6}
+  abilities: {basic: [keen-eye, overgrow], advanced: [long-reach, technician], high: [thick-fat]}
+  evolution: [{stage: 1, species: Rowlet}, {stage: 2, species: Dartrix, minLevel: 15}, {stage: 3, species: Decidueye, form: Hisui, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 81.6 lbs. / 37kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: [Flying]
+  diet: [Carnivore]
+  habitat: [Forest, Mountain]
+  capabilities: {overland: 6, swim: 3, sky: 8, high-jump: 3, long-jump: 3, power: 5}
+  specialCapabilities: [darkvision, stealth]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 4d6, Stealth: 4d6+1, Perception: 4d6+2, Focus: 4d6}
+  levelUpMoves: {6: [leafage], 9: [peck], 11: [roost], 12: [shadow-sneak], 15: [razor-leaf], 18: [aerial-ace], 20: [synthesis], 21: [magical-leaf], 25: [air-slash, pluck], 30: [aura-sphere, bulk-up], 37: [sucker-punch], 43: [leaf-storm], 44: [leaf-blade], 51: [feather-dance], 58: [brave-bird], Evo: [rock-smash, triple-arrows]}
+  tmMoves: [aerial-ace, air-cutter, air-slash, aura-sphere, baton-pass, brave-bird, brick-break, bulk-up, bullet-seed, close-combat, coaching, dual-wingbeat, endure, energy-ball, facade, false-swipe, feather-dance, focus-blast, focus-punch, frenzy-plant, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, haze, helping-hand, hyper-beam, knock-off, leaf-storm, low-kick, low-sweep, magical-leaf, nasty-plot, protect, rain-dance, rest, reversal, rock-tomb, scary-face, seed-bomb, shadow-claw, sleep-talk, smack-down, solar-beam, substitute, sunny-day, swift, swords-dance, tailwind, take-down, taunt, tera-blast, trailblaze, u-turn, upper-hand]
+  tutorMoves: [aerial-ace, bulk-up, energy-ball, false-swipe, focus-energy, giga-impact, growl, gust, hyper-beam, magical-leaf, psycho-cut, rest, rock-smash, shadow-claw, spikes, swift, tackle, u-turn]
+  heartScaleMoves: [growl, gust, tackle, u-turn]
+
+- id: fomantis
+  name: Fomantis
+  types: [Grass]
+  baseStats: {HP: 4, Attack: 6, Defense: 4, Special Attack: 5, Special Defense: 4, Speed: 4}
+  abilities: {basic: [compound-eyes, tinted-lens], advanced: [contrary, leaf-guard], high: [radiant-beam]}
+  evolution: [{stage: 1, species: Fomantis}, {stage: 2, species: Lurantis, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 3.3 lbs. / 1.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Rainforest]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 3d6, Stealth: 4d6+2, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [fury-cutter, leafage], 5: [growth], 10: [ingrain, razor-leaf], 20: [sweet-scent], 23: [leaf-blade], 25: [slash], 28: [synthesis], 30: [x-scissor], 41: [solar-beam], 45: [sunny-day]}
+  tmMoves: [attract, bug-bite, bullet-seed, confide, double-team, endure, energy-ball, facade, false-swipe, fling, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, hidden-power, leaf-blade, leaf-storm, leech-life, magical-leaf, nature-power, payback, petal-blizzard, poison-jab, protect, rest, return, round, safeguard, seed-bomb, skitter-smack, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, weather-ball, x-scissor]
+  eggMoves: [aromatherapy, defog, giga-drain, leaf-storm, weather-ball, worry-seed]
+  tutorMoves: [bug-bite, defog, dual-chop, giga-drain, grassy-glide, seed-bomb, signal-beam, snore, synthesis, worry-seed]
+
+- id: lurantis
+  name: Lurantis
+  types: [Grass]
+  baseStats: {HP: 7, Attack: 11, Defense: 9, Special Attack: 8, Special Defense: 9, Speed: 5}
+  abilities: {basic: [compound-eyes, tinted-lens], advanced: [contrary, leaf-guard], high: [radiant-beam]}
+  evolution: [{stage: 1, species: Fomantis}, {stage: 2, species: Lurantis, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 40.8 lbs. / 18.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Omnivore]
+  habitat: []
+  capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest]}]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+2, Combat: 4d6+2, Stealth: 5d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [fury-cutter], 5: [leafage], 10: [razor-leaf], 14: [growth], 19: [ingrain], 20: [sweet-scent], 23: [leaf-blade], 25: [slash], 28: [synthesis], 30: [x-scissor], 47: [solar-blade], 51: [sunny-day], Evo: [petal-blizzard]}
+  tmMoves: [aerial-ace, attract, brick-break, bug-bite, bullet-seed, confide, cross-poison, double-team, endure, energy-ball, facade, false-swipe, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, hidden-power, hyper-beam, knock-off, leaf-blade, leaf-storm, leech-life, low-sweep, magical-leaf, nature-power, payback, petal-blizzard, poison-jab, pollen-puff, protect, psycho-cut, rain-dance, rest, return, round, safeguard, scary-face, seed-bomb, skitter-smack, sleep-talk, snore, solar-beam, solar-blade, substitute, sunny-day, superpower, swagger, swords-dance, take-down, tera-blast, toxic, trailblaze, weather-ball, x-scissor]
+  tutorMoves: [bug-bite, defog, dual-chop, giga-drain, grassy-glide, knock-off, laser-focus, night-slash, seed-bomb, signal-beam, snore, solar-beam, superpower, synthesis, worry-seed]
+  heartScaleMoves: [dual-chop, night-slash, solar-beam]
+
+- id: morelull
+  name: Morelull
+  types: [Grass, Fairy]
+  baseStats: {HP: 4, Attack: 4, Defense: 6, Special Attack: 7, Special Defense: 8, Speed: 2}
+  abilities: {basic: [illuminate, effect-spore], advanced: [liquid-ooze, root-down], high: [rain-dish]}
+  evolution: [{stage: 1, species: Morelull}, {stage: 2, species: Shiinotic, minLevel: 20}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 3.3 lbs. / 1.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 4, swim: 1, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [glow, mushroom-harvest, {capability: naturewalk, terrains: [Forest]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [absorb, astonish], 4: [confuse-ray], 8: [flash, ingrain], 11: [moonlight], 12: [mega-drain], 16: [sleep-powder], 25: [strength-sap], 28: [giga-drain], 32: [dazzling-gleam], 36: [spore], 39: [moonblast], 43: [dream-eater], 46: [spotlight]}
+  tmMoves: [amnesia, attract, confide, dazzling-gleam, double-team, draining-kiss, dream-eater, endure, energy-ball, facade, frustration, giga-drain, grass-knot, hidden-power, light-screen, magic-room, nature-power, pollen-puff, protect, rest, return, round, safeguard, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, thunder-wave, toxic, wonder-room]
+  eggMoves: [amnesia, growth, leech-seed, poison-powder, stun-spore]
+  tutorMoves: [after-you, giga-drain, magic-coat, magic-room, recycle, seed-bomb, signal-beam, snore, synthesis, wonder-room, worry-seed]
+
+- id: shiinotic
+  name: Shiinotic
+  types: [Grass, Fairy]
+  baseStats: {HP: 6, Attack: 5, Defense: 8, Special Attack: 9, Special Defense: 10, Speed: 3}
+  abilities: {basic: [illuminate, effect-spore], advanced: [liquid-ooze, root-down], high: [rain-dish]}
+  evolution: [{stage: 1, species: Morelull}, {stage: 2, species: Shiinotic, minLevel: 20}]
+  height: 3’ 3” / 1m
+  size: Medum
+  weight: 25.4 lbs. / 11.5kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 1, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [glow, mushroom-harvest, {capability: naturewalk, terrains: [Forest]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [absorb], 4: [astonish], 8: [flash], 11: [moonlight], 12: [mega-drain], 16: [sleep-powder], 22: [ingrain], 26: [confuse-ray], 27: [strength-sap], 31: [giga-drain], 38: [dazzling-gleam], 40: [spore], 44: [moonblast], 49: [dream-eater], 53: [spotlight]}
+  tmMoves: [amnesia, attract, charge-beam, confide, dazzling-gleam, double-team, drain-punch, draining-kiss, dream-eater, endure, energy-ball, facade, frustration, giga-drain, giga-impact, grass-knot, hidden-power, hyper-beam, light-screen, magic-room, nature-power, pollen-puff, protect, rain-dance, rest, return, round, safeguard, seed-bomb, sleep-talk, sludge-bomb, snore, solar-beam, substitute, sunny-day, swagger, thunder-wave, toxic, weather-ball, wonder-room]
+  tutorMoves: [after-you, giga-drain, magic-coat, magic-room, recycle, seed-bomb, signal-beam, snore, synthesis, wonder-room, worry-seed]
+
+- id: bounsweet
+  name: Bounsweet
+  types: [Grass]
+  baseStats: {HP: 4, Attack: 3, Defense: 4, Special Attack: 3, Special Defense: 4, Speed: 3}
+  abilities: {basic: [oblivious], advanced: [sweet-veil, leaf-guard, run-away], high: [chlorophyll]}
+  evolution: [{stage: 1, species: Bounsweet}, {stage: 2, species: Steenee, minLevel: 15}, {stage: 3, species: Tsareena, condition: Learn Stomp, move: stomp}]
+  height: 0’ 4” / 0.1m
+  size: Small
+  weight: 1.3 lbs. / 0.6kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 3, swim: 1, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [splash], 4: [play-nice], 8: [rapid-spin], 12: [razor-leaf], 16: [sweet-scent], 20: [magical-leaf], 24: [flail], 25: [teeter-dance], 32: [aromatic-mist], 36: [aromatherapy]}
+  tmMoves: [attract, bounce, bullet-seed, charm, confide, dazzling-gleam, double-team, draining-kiss, endeavor, endure, energy-ball, facade, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, leaf-storm, light-screen, magical-leaf, nature-power, play-rough, protect, reflect, rest, return, round, safeguard, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, swift, take-down, tera-blast, toxic, trailblaze, zen-headbutt]
+  eggMoves: [acupressure, charm, endeavor, feint, grass-whistle, play-rough, synthesis]
+  tutorMoves: [bounce, covet, endeavor, giga-drain, grassy-glide, helping-hand, seed-bomb, snore, synthesis, worry-seed, zen-headbutt]
+
+- id: steenee
+  name: Steenee
+  types: [Grass]
+  baseStats: {HP: 5, Attack: 4, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 6}
+  abilities: {basic: [oblivious], advanced: [sweet-veil, leaf-guard, run-away], high: [chlorophyll]}
+  evolution: [{stage: 1, species: Bounsweet}, {stage: 2, species: Steenee, minLevel: 15}, {stage: 3, species: Tsareena, condition: Learn Stomp, move: stomp}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 18.1 lbs. / 8.2kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 3, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest]}, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 4d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [splash], 5: [play-nice], 9: [rapid-spin], 13: [razor-leaf], 16: [sweet-scent], 21: [magical-leaf], 25: [teeter-dance], 28: [stomp], 33: [aromatic-mist], 37: [captivate], 41: [aromatherapy], 45: [leaf-storm], Evo: [double-slap]}
+  tmMoves: [attract, bounce, bullet-seed, charm, confide, dazzling-gleam, double-team, draining-kiss, endeavor, endure, energy-ball, facade, fling, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, leaf-storm, light-screen, low-sweep, magical-leaf, nature-power, payback, petal-blizzard, play-rough, protect, reflect, rest, return, round, safeguard, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, swagger, swift, take-down, tera-blast, toxic, trailblaze, triple-axel, zen-headbutt]
+  tutorMoves: [bounce, covet, endeavor, flail, giga-drain, grassy-glide, helping-hand, knock-off, seed-bomb, snore, synthesis, triple-axel, worry-seed, zen-headbutt]
+  heartScaleMoves: [flail]
+
+- id: tsareena
+  name: Tsareena
+  types: [Grass]
+  baseStats: {HP: 7, Attack: 12, Defense: 10, Special Attack: 5, Special Defense: 10, Speed: 7}
+  abilities: {basic: [queenly-majesty], advanced: [sweet-veil, leaf-guard, regal-challenge], high: [lightning-kicks]}
+  evolution: [{stage: 1, species: Bounsweet}, {stage: 2, species: Steenee, minLevel: 15}, {stage: 3, species: Tsareena, condition: Learn Stomp, move: stomp}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 47.2 lbs. / 21.4kg
+  weightClass: 2
+  genderRatio: 0
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 7, swim: 5, high-jump: 3, long-jump: 3, power: 5}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest]}]
+  skills: {Athletics: 3d6+2, Acrobatics: 5d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [splash], 5: [swagger], 9: [rapid-spin], 13: [razor-leaf], 16: [sweet-scent], 21: [magical-leaf], 25: [teeter-dance], 28: [stomp], 33: [aromatic-mist], 37: [captivate], 41: [aromatherapy], 45: [leaf-storm], 49: [high-jump-kick], 53: [power-whip], Evo: [trop-kick]}
+  tmMoves: [acrobatics, attract, bounce, bullet-seed, charm, confide, dazzling-gleam, double-team, draining-kiss, endeavor, endure, energy-ball, facade, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, knock-off, leaf-storm, light-screen, low-kick, low-sweep, magical-leaf, mega-kick, nature-power, payback, petal-blizzard, play-rough, power-whip, protect, reflect, rest, return, round, safeguard, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, substitute, sunny-day, swagger, swift, take-down, taunt, tera-blast, toxic, trailblaze, triple-axel, u-turn, zen-headbutt]
+  tutorMoves: [bounce, covet, double-slap, endeavor, flail, giga-drain, grassy-glide, helping-hand, knock-off, laser-focus, low-kick, play-nice, punishment, seed-bomb, snore, synthesis, triple-axel, worry-seed, zen-headbutt]
+  heartScaleMoves: [double-slap, flail, play-nice, punishment]
+
+- id: tapu-bulu
+  name: Tapu Bulu
+  types: [Grass, Fairy]
+  baseStats: {HP: 7, Attack: 13, Defense: 12, Special Attack: 9, Special Defense: 10, Speed: 8}
+  abilities: {basic: [grassy-surge], advanced: [telepathy, mold-breaker, shell-shield], high: [abominable]}
+  evolution: [{stage: 1, species: Tapu Bulu}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 100.3 lbs. / 45.5kg
+  weightClass: 3
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Cave, Desert]
+  capabilities: {overland: 6, swim: 5, sky: 6, high-jump: 1, long-jump: 1, power: 9}
+  specialCapabilities: [aura-reader, gardener-capability, sprouter]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 5d6, Stealth: 3d6+1, Perception: 4d6+2, Focus: 4d6}
+  levelUpMoves: {1: [disable, grassy-terrain, leafage, mean-look, rock-smash, superpower, whirlwind, withdraw, wood-hammer], 8: [horn-attack], 14: [giga-drain], 15: [leech-seed], 20: [mega-drain, scary-face], 32: [horn-leech], 38: [rototiller], 43: [natures-madness], 45: [zen-headbutt], 53: [megahorn], 58: [skull-bash]}
+  tmMoves: [brick-break, brutal-swing, bulk-up, bullet-seed, calm-mind, close-combat, confide, darkest-lariat, dazzling-gleam, echoed-voice, endure, energy-ball, facade, false-swipe, fling, focus-blast, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, guard-swap, hidden-power, high-horsepower, hyper-beam, iron-defense, light-screen, mega-punch, megahorn, nature-power, payback, power-swap, protect, psych-up, reflect, rest, return, revenge, roar, rock-slide, rock-tomb, round, safeguard, scary-face, seed-bomb, sleep-talk, smart-strike, snarl, snore, solar-beam, stone-edge, stored-power, substitute, sunny-day, superpower, swagger, swords-dance, taunt, torment, toxic, work-up, zen-headbutt]
+  tutorMoves: [dual-chop, focus-punch, giga-drain, iron-defense, seed-bomb, snore, superpower, synthesis, telekinesis, worry-seed, zen-headbutt]
+
+- id: kartana
+  name: Kartana
+  types: [Grass, Steel]
+  baseStats: {HP: 6, Attack: 18, Defense: 13, Special Attack: 6, Special Defense: 3, Speed: 11}
+  abilities: {basic: [beast-boost], advanced: [levitate, sharpness, sniper], high: [flutter]}
+  evolution: [{stage: 1, species: Kartana}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 0.2 lbs. / 0.1kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 4, swim: 2, levitate: 6, high-jump: 1, long-jump: 1, power: 7}
+  skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 4d6+1, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [air-cutter, cut, defog, fury-cutter, sacred-sword, vacuum-wave], 5: [razor-leaf], 7: [false-swipe], 19: [synthesis], 23: [aerial-ace], 29: [laser-focus], 30: [detect], 31: [night-slash], 37: [swords-dance], 43: [leaf-blade], 47: [x-scissor], 59: [air-slash], 67: [psycho-cut], 70: [guillotine]}
+  tmMoves: [aerial-ace, air-slash, brick-break, calm-mind, confide, double-team, endure, false-swipe, frustration, giga-drain, giga-impact, hidden-power, iron-defense, leaf-blade, protect, psycho-cut, rest, return, round, screech, sleep-talk, smart-strike, snore, solar-blade, substitute, swagger, swords-dance, toxic, x-scissor]
+  tutorMoves: [defog, giga-drain, iron-defense, knock-off, laser-focus, last-resort, snore, steel-beam, synthesis, tailwind]
+
+- id: grookey
+  name: Grookey
+  types: [Grass]
+  baseStats: {HP: 5, Attack: 7, Defense: 5, Special Attack: 4, Special Defense: 4, Speed: 7}
+  abilities: {basic: [overgrow, frisk], advanced: [drown-out, celebrate], high: [grassy-surge]}
+  evolution: [{stage: 1, species: Grookey}, {stage: 2, species: Thwackey, minLevel: 15}, {stage: 3, species: Rillaboom, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 11 lbs. / 5kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: [Field, Plant]
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 5, swim: 3, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, pack-mon, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6+3, Combat: 2d6, Stealth: 3d6, Perception: 2d6, Focus: 3d6+2}
+  levelUpMoves: {1: [growl, scratch], 6: [branch-poke], 8: [taunt], 12: [razor-leaf], 17: [screech], 20: [knock-off], 24: [slam], 28: [uproar], 32: [wood-hammer], 36: [endeavor]}
+  tmMoves: [acrobatics, assurance, attract, body-slam, bullet-seed, drain-punch, endeavor, endure, energy-ball, facade, false-swipe, fling, focus-energy, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, knock-off, leaf-storm, low-kick, magical-leaf, mega-kick, mega-punch, protect, rest, round, screech, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, substitute, sunny-day, swift, swords-dance, take-down, taunt, tera-blast, thief, trailblaze, u-turn, uproar, work-up]
+  eggMoves: [fake-out, growth, hammer-arm, leech-seed, nature-power, strength, worry-seed]
+  tutorMoves: [grass-pledge, grassy-glide]
+
+- id: thwackey
+  name: Thwackey
+  types: [Grass]
+  baseStats: {HP: 7, Attack: 9, Defense: 7, Special Attack: 6, Special Defense: 6, Speed: 8}
+  abilities: {basic: [overgrow, vital-spirit], advanced: [drown-out, celebrate], high: [grassy-surge]}
+  evolution: [{stage: 1, species: Grookey}, {stage: 2, species: Thwackey, minLevel: 15}, {stage: 3, species: Rillaboom, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 30.9 lbs. / 14kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: [Field, Plant]
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 7, swim: 4, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, pack-mon, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 4d6+2, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6+2}
+  levelUpMoves: {1: [growl, scratch], 12: [razor-leaf], 19: [screech], 24: [knock-off], 30: [slam], 36: [uproar], 42: [wood-hammer], 48: [endeavor], Evo: [double-hit]}
+  tmMoves: [acrobatics, assurance, attract, body-slam, bullet-seed, double-edge, drain-punch, endeavor, endure, energy-ball, facade, false-swipe, fling, focus-energy, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, knock-off, leaf-storm, low-kick, magical-leaf, mega-kick, mega-punch, protect, rest, round, scary-face, screech, seed-bomb, sleep-talk, snore, solar-beam, solar-blade, substitute, sunny-day, swift, swords-dance, take-down, taunt, tera-blast, thief, trailblaze, u-turn, uproar, work-up]
+  tutorMoves: [branch-poke, grass-pledge, grassy-glide, taunt]
+  heartScaleMoves: [branch-poke, taunt]
+
+- id: rillaboom
+  name: Rillaboom
+  types: [Grass]
+  baseStats: {HP: 10, Attack: 13, Defense: 9, Special Attack: 6, Special Defense: 7, Speed: 9}
+  abilities: {basic: [overgrow, vital-spirit], advanced: [drown-out, abominable], high: [grassy-surge]}
+  evolution: [{stage: 1, species: Grookey}, {stage: 2, species: Thwackey, minLevel: 15}, {stage: 3, species: Rillaboom, minLevel: 30}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 198.4 lbs. / 90kg
+  weightClass: 4
+  genderRatio: 87.5
+  eggGroups: [Field, Plant]
+  diet: [Herbivore]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 8, swim: 5, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, pack-mon]
+  skills: {Athletics: 6d6, Acrobatics: 4d6+2, Combat: 5d6, Stealth: 2d6, Perception: 4d6, Focus: 5d6+2}
+  levelUpMoves: {1: [growl, scratch], 12: [razor-leaf], 19: [screech], 24: [knock-off], 30: [slam], 38: [uproar], 46: [wood-hammer], 54: [endeavor], 62: [boomburst], Evo: [drum-beating]}
+  tmMoves: [acrobatics, assurance, attract, body-press, body-slam, brick-break, brutal-swing, bulk-up, bulldoze, bullet-seed, darkest-lariat, double-edge, drain-punch, earth-power, earthquake, endeavor, endure, energy-ball, facade, false-swipe, fling, focus-blast, focus-energy, focus-punch, frenzy-plant, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, grassy-terrain, high-horsepower, hyper-beam, hyper-voice, knock-off, leaf-storm, low-kick, low-sweep, magical-leaf, mega-kick, mega-punch, mud-shot, protect, rest, round, scary-face, screech, seed-bomb, sleep-talk, snarl, snore, solar-beam, solar-blade, stomping-tantrum, substitute, sunny-day, superpower, swift, swords-dance, take-down, taunt, tera-blast, thief, trailblaze, u-turn, uproar, work-up]
+  tutorMoves: [branch-poke, double-hit, frenzy-plant, grass-pledge, grassy-glide, grassy-terrain, noble-roar, taunt]
+  heartScaleMoves: [branch-poke, double-hit, grassy-terrain, noble-roar, taunt]
+
+- id: gossifleur
+  name: Gossifleur
+  types: [Grass]
+  baseStats: {HP: 4, Attack: 4, Defense: 6, Special Attack: 4, Special Defense: 6, Speed: 1}
+  abilities: {basic: [effect-spore, cotton-down], advanced: [regenerator, lullaby], high: [celebrate]}
+  evolution: [{stage: 1, species: Gossifleur}, {stage: 2, species: Eldegoss, minLevel: 20}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 4.9 lbs. / 2.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Grassland]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [leafage, sing], 4: [rapid-spin], 8: [sweet-scent], 12: [razor-leaf], 16: [round], 21: [leaf-tornado], 24: [synthesis], 28: [hyper-voice], 32: [aromatherapy], 36: [leaf-storm]}
+  tmMoves: [attract, bullet-seed, charm, endure, energy-ball, facade, giga-drain, grass-knot, grassy-terrain, helping-hand, hyper-voice, leaf-storm, light-screen, magical-leaf, pollen-puff, protect, rest, round, sleep-talk, snore, solar-beam, substitute, sunny-day]
+  eggMoves: [growth, leech-seed, poison-powder, sleep-powder, stun-spore, worry-seed]
+  tutorMoves: [grassy-glide]
+
+- id: eldegoss
+  name: Eldegoss
+  types: [Grass]
+  baseStats: {HP: 6, Attack: 5, Defense: 9, Special Attack: 8, Special Defense: 12, Speed: 6}
+  abilities: {basic: [effect-spore, cotton-down], advanced: [regenerator, lullaby], high: [{ability: type-aura, choice: Grass}]}
+  evolution: [{stage: 1, species: Gossifleur}, {stage: 2, species: Eldegoss, minLevel: 20}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 5.5 lbs. / 2.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Grassland]
+  capabilities: {overland: 2, swim: 2, levitate: 6, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, gardener-capability]
+  skills: {Athletics: 2d6, Acrobatics: 4d6, Combat: 3d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [leafage, sing], 12: [razor-leaf], 16: [round], 23: [leaf-tornado], 28: [synthesis], 34: [hyper-voice], 40: [aromatherapy], 46: [leaf-storm], 52: [cotton-guard], Evo: [cotton-spore]}
+  tmMoves: [attract, bullet-seed, charm, endure, energy-ball, facade, giga-drain, giga-impact, grass-knot, grassy-terrain, helping-hand, hyper-beam, hyper-voice, leaf-storm, light-screen, magical-leaf, pollen-puff, protect, rest, round, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, weather-ball]
+  tutorMoves: [grassy-glide, rapid-spin, sweet-scent]
+  heartScaleMoves: [rapid-spin, sweet-scent]
+
+- id: applin
+  name: Applin
+  types: [Grass, Dragon]
+  baseStats: {HP: 4, Attack: 4, Defense: 8, Special Attack: 4, Special Defense: 4, Speed: 2}
+  abilities: {basic: [gluttony, immunity], advanced: [ripen, decoy], high: [bulletproof]}
+  evolution: [{stage: 1, species: Applin}, {stage: 2, species: Flapple, minLevel: 20, condition: Tart Apple Keepsake}, {stage: 2, species: Appletun, minLevel: 20, condition: Sweet Apple Keepsake}, {stage: 2, species: Dipplin, minLevel: 20}, {stage: 3, species: Hydrapple, minLevel: 35}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 1.1 lbs. / 0.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant, Dragon]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Grassland]}, stealth, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 4d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, withdraw]}
+  tmMoves: [attract, pounce, tera-blast]
+  eggMoves: [defense-curl, recycle, rollout, sucker-punch]
+  tutorMoves: [draco-meteor, grassy-glide]
+
+- id: flapple
+  name: Flapple
+  types: [Grass, Dragon]
+  baseStats: {HP: 7, Attack: 11, Defense: 8, Special Attack: 10, Special Defense: 6, Speed: 7}
+  abilities: {basic: [gluttony, liquid-ooze], advanced: [ripen, hustle], high: [flutter]}
+  evolution: [{stage: 1, species: Applin}, {stage: 2, species: Flapple, minLevel: 20, condition: Tart Apple Keepsake}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 2.2 lbs. / 1kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Plant, Dragon]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 2, sky: 6, high-jump: 2, long-jump: 2, power: 1}
+  specialCapabilities: [guster, {capability: naturewalk, terrains: [Forest, Grassland]}, stealth]
+  skills: {Athletics: 2d6, Acrobatics: 5d6, Combat: 3d6, Stealth: 4d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, withdraw], 4: [acid-spray], 8: [acrobatics], 12: [leech-seed], 16: [protect], 20: [dragon-breath], 24: [dragon-dance], 28: [dragon-pulse], 32: [grav-apple], 36: [iron-defense], 40: [fly], 44: [dragon-rush], Evo: [wing-attack]}
+  tmMoves: [acid-spray, acrobatics, aerial-ace, air-slash, attract, bullet-seed, draco-meteor, dragon-dance, dragon-pulse, dual-wingbeat, endeavor, endure, energy-ball, facade, fly, focus-energy, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, heavy-slam, hyper-beam, iron-defense, leaf-storm, magical-leaf, outrage, pounce, protect, rest, round, scary-face, seed-bomb, sleep-talk, snore, solar-beam, substitute, sunny-day, take-down, tera-blast, trailblaze, u-turn]
+  tutorMoves: [draco-meteor, dual-wingbeat, grassy-glide, growth, recycle, twister]
+  heartScaleMoves: [growth, recycle, twister]
+
+- id: appletun
+  name: Appletun
+  types: [Grass, Dragon]
+  baseStats: {HP: 11, Attack: 9, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 3}
+  abilities: {basic: [gluttony, sweet-veil], advanced: [ripen, danger-syrup], high: [thick-fat]}
+  evolution: [{stage: 1, species: Applin}, {stage: 2, species: Appletun, minLevel: 20, condition: Sweet Apple Keepsake}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 28.7 lbs. / 13kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Plant, Dragon]
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 6, swim: 4, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}]
+  skills: {Athletics: 4d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 4d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [astonish, withdraw], 4: [curse], 8: [stomp], 12: [leech-seed], 16: [protect], 20: [bullet-seed], 24: [recover], 28: [apple-acid], 32: [body-slam], 36: [iron-defense], 40: [dragon-pulse], 44: [energy-ball], Evo: [headbutt]}
+  tmMoves: [amnesia, attract, body-press, body-slam, bulldoze, bullet-seed, curse, draco-meteor, dragon-pulse, dragon-tail, earthquake, endure, energy-ball, facade, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, gyro-ball, heavy-slam, helping-hand, high-horsepower, hyper-beam, iron-defense, iron-head, leaf-storm, light-screen, magical-leaf, outrage, payback, pounce, protect, rain-dance, reflect, rest, round, safeguard, seed-bomb, sleep-talk, snore, solar-beam, stomping-tantrum, substitute, sunny-day, superpower, take-down, tera-blast, trailblaze, zen-headbutt]
+  tutorMoves: [draco-meteor, grassy-glide, growth, recycle, sweet-scent]
+  heartScaleMoves: [growth, recycle, sweet-scent]
+
+- id: sprigatito
+  name: Sprigatito
+  types: [Grass]
+  baseStats: {HP: 4, Attack: 6, Defense: 5, Special Attack: 4, Special Defense: 4, Speed: 7}
+  abilities: {basic: [overgrow, pickpocket], advanced: [chlorophyll, protean], high: [aroma-veil]}
+  evolution: [{stage: 1, species: Sprigatito}, {stage: 2, species: Floragato, minLevel: 15}, {stage: 3, species: Meowscarada, minLevel: 30}]
+  height: 1’ 04” / 0.4m
+  size: Small
+  weight: 9.0 lbs. / 4.1kg
+  weightClass: 1
+  genderRatio: 87.5
+  eggGroups: []
+  diet: [Omnivore, Phototroph]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 6, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+3, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {1: [scratch, tail-whip, leafage], 7: [bite], 10: [hone-claws], 13: [razor-leaf], 15: [quick-attack], 18: [feint-attack], 22: [seed-bomb], 25: [skitter-smack], 28: [worry-seed], 33: [slash], 36: [night-slash], 39: [play-rough], 42: [leaf-blade], 45: [grassy-terrain], 48: [false-surrender], 51: [power-whip]}
+  tmTutorMoves: [acrobatics, agility, ally-switch, attract, bullet-seed, captivate, charm, confide, copycat, disarming-voice, double-team, endure, facade, fake-tears, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, leaf-storm, leech-seed, magical-leaf, mud-slap, nasty-plot, petal-blizzard, pounce, protect, rest, return, round, shadow-claw, sleep-talk, solar-beam, substitute, sucker-punch, swagger, swift, take-down, taunt, tera-blast, toxic, trailblaze, u-turn]
+  heartScaleMoves: [double-team, magical-leaf, u-turn]
+
+- id: floragato
+  name: Floragato
+  types: [Grass]
+  baseStats: {HP: 6, Attack: 8, Defense: 6, Special Attack: 6, Special Defense: 6, Speed: 8}
+  abilities: {basic: [overgrow, pickpocket], advanced: [sleight-of-hand, protean], high: [long-reach]}
+  evolution: [{stage: 1, species: Sprigatito}, {stage: 2, species: Floragato, minLevel: 15}, {stage: 3, species: Meowscarada, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 26.9 lbs. / 12.2kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: []
+  diet: [Omnivore, Phototroph]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, reach, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 4d6+2, Combat: 3d6, Stealth: 4d6+1, Perception: 4d6, Focus: 4d6+1}
+  levelUpMoves: {1: [scratch, tail-whip, leafage], 7: [bite], 10: [hone-claws], 13: [razor-leaf], 15: [quick-attack], 18: [feint-attack], 22: [seed-bomb], 25: [skitter-smack], 28: [worry-seed], 33: [slash], 36: [night-slash], 39: [play-rough], 42: [leaf-blade], 45: [grassy-terrain], 48: [false-surrender], 51: [power-whip], Evo: [knock-off]}
+  tmTutorMoves: [acrobatics, aerial-ace, agility, ally-switch, attract, bullet-seed, charm, confide, copycat, disarming-voice, double-team, endure, energy-ball, facade, fake-tears, fling, frustration, giga-drain, grass-knot, grass-pledge, grassy-glide, grassy-terrain, helping-hand, hidden-power, leaf-storm, leech-seed, low-kick, low-sweep, magical-leaf, mud-slap, nasty-plot, petal-blizzard, pounce, protect, rest, return, round, shadow-claw, sleep-talk, solar-beam, substitute, sucker-punch, swagger, swift, take-down, taunt, tera-blast, thunder-punch, toxic, trailblaze, u-turn]
+  heartScaleMoves: [double-team, energy-ball, leaf-storm, magical-leaf, u-turn]
+
+- id: meowscarada
+  name: Meowscarada
+  types: [Grass, Dark]
+  baseStats: {HP: 8, Attack: 11, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 12}
+  abilities: {basic: [overgrow, magician], advanced: [sleight-of-hand, protean], high: [long-reach]}
+  evolution: [{stage: 1, species: Sprigatito}, {stage: 2, species: Floragato, minLevel: 15}, {stage: 3, species: Meowscarada, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 68.8 lbs. / 31.2kg
+  weightClass: 3
+  genderRatio: 87.5
+  eggGroups: []
+  diet: [Omnivore, Phototroph]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 8, swim: 3, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, reach, stealth, darkvision, mindlock]
+  skills: {Athletics: 2d6+2, Acrobatics: 5d6+1, Combat: 3d6+1, Stealth: 5d6, Perception: 5d6, Focus: 5d6+1}
+  levelUpMoves: {1: [scratch, tail-whip, leafage], 7: [bite], 10: [hone-claws], 13: [razor-leaf], 15: [quick-attack], 18: [feint-attack], 22: [seed-bomb], 25: [skitter-smack], 28: [worry-seed], 33: [slash], 36: [night-slash], 39: [play-rough], 42: [leaf-blade], 45: [grassy-terrain], 48: [false-surrender], 51: [power-whip], Evo: [flower-trick]}
+  tmTutorMoves: [acrobatics, aerial-ace, agility, ally-switch, attract, aura-sphere, brick-break, bullet-seed, charm, chilling-water, confide, copycat, dark-pulse, disarming-voice, double-team, endure, energy-ball, facade, fake-tears, fling, foul-play, frenzy-plant, frustration, giga-drain, giga-impact, grass-knot, grass-pledge, grassy-glide, helping-hand, hidden-power, hyper-beam, knock-off, lash-out, leaf-storm, leech-seed, low-kick, low-sweep, magical-leaf, mud-slap, nasty-plot, petal-blizzard, pollen-puff, pounce, power-gem, protect, psych-up, rest, return, round, shadow-ball, shadow-claw, skill-swap, sleep-talk, solar-beam, spikes, substitute, sucker-punch, swagger, swift, take-down, taunt, tera-blast, thief, throat-chop, thunder-punch, toxic, toxic-spikes, trailblaze, trick, trick-room, triple-axel, u-turn]
+  heartScaleMoves: [double-team, energy-ball, knock-off, leaf-storm, magical-leaf, trick, u-turn]
+
+- id: smoliv
+  name: Smoliv
+  types: [Grass, Normal]
+  baseStats: {HP: 4, Attack: 4, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 3}
+  abilities: {basic: [early-bird, harvest], advanced: [seed-sower, stench], high: [grassy-surge]}
+  evolution: [{stage: 1, species: Smoliv}, {stage: 2, species: Dolliv, minLevel: 15}, {stage: 3, species: Arboliva, minLevel: 30}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 14.3 lbs. / 6.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Phototroph]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 3, swim: 1, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 1d6+1, Acrobatics: 1d6+1, Combat: 2d6, Stealth: 1d6+1, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [sweet-scent, safeguard, tackle], 4: [absorb], 6: [growth], 8: [stored-power], 10: [water-gun], 13: [clear-smog], 16: [flail], 20: [mega-drain], 23: [grassy-terrain], 25: [swift], 27: [artillerolives], 30: [water-pulse], 32: [dazzling-gleam], 35: [pollen-puff], 37: [leech-seed], 40: [energy-ball], 46: [earth-power], 49: [hydro-pump], 52: [petal-dance]}
+  tmTutorMoves: [acid, attract, bullet-seed, charm, confide, double-team, endure, facade, frustration, gastro-acid, giga-drain, grass-knot, grassy-glide, gunk-shot, hidden-power, leaf-storm, magical-leaf, memento, misty-terrain, mud-bomb, muddy-water, ominous-wind, protect, rest, return, rototiller, round, seed-bomb, sleep-talk, solar-beam, solar-blade, strength-sap, substitute, sunny-day, swagger, synthesis, tar-shot, tera-blast, toxic, trailblaze, weather-ball]
+  heartScaleMoves: [rototiller]
+
+- id: dolliv
+  name: Dolliv
+  types: [Grass, Normal]
+  baseStats: {HP: 5, Attack: 5, Defense: 6, Special Attack: 8, Special Defense: 8, Speed: 3}
+  abilities: {basic: [early-bird, harvest], advanced: [seed-sower, healer], high: [grassy-surge]}
+  evolution: [{stage: 1, species: Smoliv}, {stage: 2, species: Dolliv, minLevel: 15}, {stage: 3, species: Arboliva, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 26.2 lbs. / 11.9kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: []
+  diet: [Phototroph]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [sweet-scent, safeguard, tackle], 4: [absorb], 6: [growth], 8: [stored-power], 10: [water-gun], 13: [clear-smog], 16: [flail], 20: [mega-drain], 23: [grassy-terrain], 25: [swift], 27: [artillerolives], 30: [water-pulse], 32: [dazzling-gleam], 35: [pollen-puff], 37: [leech-seed], 40: [energy-ball], 46: [earth-power], 49: [hydro-pump], 52: [petal-dance], Evo: [helping-hand]}
+  tmTutorMoves: [acid, attract, bulldoze, bullet-seed, charm, confide, double-team, drain-punch, earthquake, endure, facade, flamethrower, frustration, gastro-acid, giga-drain, grass-knot, grassy-glide, gunk-shot, hidden-power, leaf-storm, magical-leaf, memento, misty-terrain, mud-bomb, muddy-water, ominous-wind, protect, rest, return, rototiller, round, scald, seed-bomb, sleep-talk, sludge, sludge-wave, solar-beam, solar-blade, strength-sap, substitute, sunny-day, swagger, synthesis, tar-shot, tera-blast, toxic, trailblaze, weather-ball]
+  heartScaleMoves: [rototiller, sludge]
+
+- id: arboliva
+  name: Arboliva
+  types: [Grass, Normal]
+  baseStats: {HP: 8, Attack: 7, Defense: 9, Special Attack: 13, Special Defense: 10, Speed: 4}
+  abilities: {basic: [early-bird, harvest], advanced: [seed-sower, forest-lord], high: [grassy-surge]}
+  evolution: [{stage: 1, species: Smoliv}, {stage: 2, species: Dolliv, minLevel: 15}, {stage: 3, species: Arboliva, minLevel: 30}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 106.3 lbs. / 48.2kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: []
+  diet: [Phototroph]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [alluring, herb-growth, {capability: naturewalk, terrains: [Forest, Grassland]}]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6+1, Combat: 3d6+1, Stealth: 3d6, Perception: 5d6, Focus: 5d6}
+  levelUpMoves: {1: [sweet-scent, safeguard, tackle], 4: [absorb], 6: [growth], 8: [stored-power], 10: [water-gun], 13: [clear-smog], 16: [flail], 20: [mega-drain], 23: [grassy-terrain], 25: [swift], 27: [artillerolives], 30: [water-pulse], 32: [dazzling-gleam], 35: [pollen-puff], 37: [leech-seed], 40: [energy-ball], 46: [earth-power], 49: [hydro-pump], 52: [petal-dance], Evo: [terrain-pulse]}
+  tmTutorMoves: [acid, air-cutter, alluring-voice, attract, bulldoze, bullet-seed, charm, confide, double-team, drain-punch, earthquake, encore, endure, facade, flamethrower, fling, frustration, gastro-acid, giga-drain, giga-impact, grass-knot, grassy-glide, gunk-shot, helping-hand, hidden-power, hyper-beam, hyper-voice, leaf-storm, light-screen, magical-leaf, memento, metronome, mirror-coat, misty-terrain, mud-bomb, muddy-water, ominous-wind, petal-blizzard, protect, psych-up, razor-leaf, reflect, rest, return, rototiller, round, scald, seed-bomb, sleep-talk, sludge, sludge-wave, solar-beam, strength-sap, substitute, sunny-day, swagger, synthesis, tar-shot, tera-blast, toxic, trailblaze, weather-ball]
+  heartScaleMoves: [giga-drain, helping-hand, mirror-coat, petal-blizzard, razor-leaf, rototiller, seed-bomb, sludge]
+
+- id: bramblin
+  name: Bramblin
+  types: [Grass, Ghost]
+  baseStats: {HP: 4, Attack: 7, Defense: 3, Special Attack: 5, Special Defense: 4, Speed: 6}
+  abilities: {basic: [weird-power, wind-rider], advanced: [sand-veil, iron-barbs], high: [infiltrator]}
+  evolution: [{stage: 1, species: Bramblin}, {stage: 2, species: Brambleghast, minLevel: 25}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 1.3 lbs. / 0.6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Desert]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 3d6+2, Perception: 3d6, Focus: 2d6+2}
+  levelUpMoves: {1: [defense-curl, astonish, rapid-spin], 5: [absorb, trailblaze], 9: [infestation], 12: [rollout], 15: [mega-drain, needle-arm], 18: [disable], 21: [hex], 23: [skitter-smack], 24: [bullet-seed], 27: [scorching-sands], 29: [giga-drain], 32: [shadow-ball], 35: [phantom-force], 38: [leech-life], 40: [curse], 43: [earth-power], 47: [power-whip], 50: [pain-split, poltergeist]}
+  tmTutorMoves: [attract, beat-up, block, confide, confuse-ray, curse, double-team, endure, energy-ball, facade, frustration, grass-knot, grassy-glide, grassy-terrain, hidden-power, leaf-storm, leech-seed, night-shade, pain-split, poison-sting, pounce, protect, rest, return, round, scary-face, seed-bomb, shadow-punch, shadow-sneak, sleep-talk, solar-beam, spikes, spite, strength-sap, substitute, swagger, tera-blast, thief, toxic, trailblaze]
+  heartScaleMoves: [double-team, grassy-terrain, leech-seed, pounce, shadow-punch, shadow-sneak, solar-beam]
+
+- id: brambleghast
+  name: Brambleghast
+  types: [Grass, Ghost]
+  baseStats: {HP: 6, Attack: 12, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 9}
+  abilities: {basic: [weird-power, wind-rider], advanced: [sand-veil, iron-barbs], high: [infiltrator]}
+  evolution: [{stage: 1, species: Bramblin}, {stage: 2, species: Brambleghast, minLevel: 25}]
+  height: 3’ 11” / 1.2m
+  size: Small
+  weight: 13.2 lbs. / 6kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Desert]
+  capabilities: {overland: 4, swim: 2, levitate: 6, high-jump: 1, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Desert]}]
+  skills: {Athletics: 2d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 3d6+2, Perception: 4d6, Focus: 4d6+2}
+  levelUpMoves: {1: [defense-curl, astonish, rapid-spin], 5: [absorb, trailblaze], 9: [infestation], 12: [rollout], 15: [mega-drain, needle-arm], 18: [disable], 21: [hex], 23: [skitter-smack], 24: [bullet-seed], 27: [scorching-sands], 29: [giga-drain], 32: [shadow-ball], 35: [phantom-force], 38: [leech-life], 40: [curse], 43: [earth-power], 47: [power-whip], 50: [pain-split, poltergeist]}
+  tmTutorMoves: [attract, beat-up, block, confide, confuse-ray, curse, double-team, earthquake, endure, energy-ball, expanding-force, facade, frustration, giga-impact, grass-knot, grassy-glide, grassy-terrain, hidden-power, hyper-beam, leaf-storm, leech-seed, night-shade, pain-split, poison-jab, poison-sting, pounce, protect, rest, return, round, scary-face, seed-bomb, shadow-punch, shadow-sneak, skitter-smack, sleep-talk, solar-beam, spikes, spite, strength-sap, substitute, swagger, tera-blast, terrain-pulse, thief, toxic, trailblaze, venoshock, zen-headbutt]
+  heartScaleMoves: [double-team, grassy-terrain, leech-seed, pounce, shadow-punch, shadow-sneak, solar-beam]
+
+- id: toedscool
+  name: Toedscool
+  types: [Grass, Ground]
+  baseStats: {HP: 4, Attack: 4, Defense: 4, Special Attack: 5, Special Defense: 10, Speed: 7}
+  abilities: {basic: [mycelium-might, sprint], advanced: [fungus-lord, tochukaso], high: [effect-spore]}
+  evolution: [{stage: 1, species: Toedscool}, {stage: 2, species: Toedscruel, minLevel: 25}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 72.8 lbs. / 33.0kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Rainforest]
+  capabilities: {overland: 6, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [mushroom-harvest, {capability: naturewalk, terrains: [Forest, Grassland]}, shrinkable, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+1, Combat: 1d6, Stealth: 3d6+2, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [reflect-type, wrap, tackle, mud-slap], 4: [absorb], 8: [stun-spore, fairy-wind], 11: [supersonic], 13: [acid], 15: [mega-drain], 17: [mud-shot], 20: [screech, draining-kiss], 23: [clear-smog], 27: [hex], 30: [mud-bomb], 33: [seed-bomb], 36: [spore], 39: [dazzling-gleam], 42: [growth], 45: [giga-drain], 48: [earth-power], 52: [power-whip]}
+  tmTutorMoves: [acid-spray, acupressure, attract, bulldoze, bullet-seed, confide, confuse-ray, double-team, endure, energy-ball, facade, flash-cannon, foul-play, frustration, grass-knot, grassy-glide, grassy-terrain, hidden-power, high-horsepower, knock-off, leaf-storm, leech-seed, light-screen, lunge, magical-leaf, mirror-coat, pain-split, play-rough, poison-jab, protect, rage-powder, rain-dance, rapid-spin, reflect, rest, return, round, scary-face, skitter-smack, sleep-talk, sludge-bomb, solar-beam, spikes, substitute, swagger, swift, taunt, tera-blast, tickle, toxic, toxic-spikes, trailblaze, trick-room, venoshock, vine-whip]
+  heartScaleMoves: [energy-ball, grassy-glide, high-horsepower, leech-seed, play-rough, trailblaze, vine-whip]
+
+- id: toedscruel
+  name: Toedscruel
+  types: [Grass, Ground]
+  baseStats: {HP: 8, Attack: 7, Defense: 7, Special Attack: 8, Special Defense: 12, Speed: 10}
+  abilities: {basic: [mycelium-might, sprint], advanced: [fungus-lord, tochukaso], high: [effect-spore]}
+  evolution: [{stage: 1, species: Toedscool}, {stage: 2, species: Toedscruel, minLevel: 25}]
+  height: 6’ 3” / 1.9m
+  size: Medium
+  weight: 127.9 lbs. / 58.0kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Forest, Grassland, Rainforest]
+  capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [mushroom-harvest, {capability: naturewalk, terrains: [Forest, Grassland]}, reach, shrinkable, {capability: mountable-x, value: 1}]
+  skills: {Athletics: 4d6, Acrobatics: 4d6+1, Combat: 4d6, Stealth: 5d6+2, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {1: [reflect-type, wrap, tackle, mud-slap], 4: [absorb], 8: [stun-spore, fairy-wind], 11: [supersonic], 13: [acid], 15: [mega-drain], 17: [mud-shot], 20: [screech, draining-kiss], 23: [clear-smog], 27: [hex], 30: [mud-bomb], 33: [seed-bomb], 36: [spore], 39: [dazzling-gleam], 42: [growth], 45: [giga-drain], 48: [earth-power], 52: [power-whip], Evo: [mould]}
+  tmTutorMoves: [acid-spray, acupressure, attract, bulldoze, bullet-seed, confide, confuse-ray, double-team, endure, energy-ball, facade, flash-cannon, foul-play, frustration, giga-impact, grass-knot, grassy-glide, grassy-terrain, hidden-power, high-horsepower, hyper-beam, infestation, knock-off, leaf-storm, leech-seed, light-screen, lunge, magical-leaf, mirror-coat, pain-split, play-rough, poison-jab, protect, rage-powder, rain-dance, rapid-spin, reflect, rest, return, round, scary-face, skitter-smack, sleep-talk, sludge-bomb, solar-beam, spikes, substitute, swagger, swift, taunt, tera-blast, tickle, toxic, toxic-spikes, trailblaze, trick-room, venoshock, vine-whip]
+  heartScaleMoves: [energy-ball, grassy-glide, high-horsepower, leech-seed, play-rough, trailblaze, vine-whip]
+
+- id: capsakid
+  name: Capsakid
+  types: [Grass]
+  baseStats: {HP: 5, Attack: 6, Defense: 4, Special Attack: 6, Special Defense: 4, Speed: 5}
+  abilities: {basic: [insomnia, chlorophyll], advanced: [klutz, desert-weather], high: [sun-blanket]}
+  evolution: [{stage: 1, species: Capsakid}, {stage: 2, species: Scovillain, minLevel: 25}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 6.6 lbs. / 4.0kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Desert, Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland]}, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 1d6}
+  levelUpMoves: {1: [leafage, leer], 4: [bite], 10: [growth], 13: [razor-leaf], 17: [snarl], 20: [sunny-day, worry-seed], 23: [headbutt], 26: [crunch], 29: [shadow-ball], 32: [seed-bomb], 35: [zen-headbutt], 38: [flamethrower], 41: [power-whip], 44: [flare-blitz], 48: [solar-beam, overheat]}
+  tmTutorMoves: [attract, bullet-seed, confide, double-team, dual-chop, endeavor, endure, energy-ball, facade, fire-fang, frustration, giga-drain, grass-knot, grassy-glide, helping-hand, hidden-power, ingrain, leaf-storm, leech-seed, protect, rage-powder, rest, return, rollout, round, sandstorm, sleep-talk, sludge-bomb, stomping-tantrum, substitute, super-fang, swagger, take-down, tera-blast, thief, toxic, trailblaze]
+  heartScaleMoves: [bullet-seed, dual-chop, fire-fang, leaf-storm]
+
+- id: scovillain
+  name: Scovillain
+  types: [Grass, Fire]
+  baseStats: {HP: 7, Attack: 11, Defense: 7, Special Attack: 11, Special Defense: 7, Speed: 8}
+  abilities: {basic: [insomnia, chlorophyll], advanced: [weird-power, cluster-mind], high: [moody]}
+  evolution: [{stage: 1, species: Capsakid}, {stage: 2, species: Scovillain, minLevel: 25}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 33.1 lbs. / 15.0kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Desert, Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [firestarter, {capability: naturewalk, terrains: [Grassland]}]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 5d6, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [leafage, leer], 4: [bite], 10: [growth], 13: [razor-leaf], 17: [snarl], 20: [sunny-day, worry-seed], 23: [headbutt], 26: [crunch], 29: [shadow-ball], 32: [seed-bomb], 35: [zen-headbutt], 38: [flamethrower], 41: [power-whip], 44: [flare-blitz], 48: [solar-beam, overheat], Evo: [fire-fang, incinerate, spicy-extract]}
+  tmTutorMoves: [attract, bullet-seed, burning-jealousy, confide, double-team, dual-chop, endeavor, endure, energy-ball, facade, fire-blast, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, ingrain, lash-out, leaf-storm, leech-seed, protect, psychic, rage-powder, rest, return, rollout, round, sandstorm, scary-face, sleep-talk, sludge-bomb, stomping-tantrum, substitute, super-fang, swagger, take-down, temper-flare, tera-blast, thief, toxic, trailblaze, will-o-wisp]
+  heartScaleMoves: [bullet-seed, dual-chop, leaf-storm]
+
+- id: brute-bonnet
+  name: Brute Bonnet
+  types: [Grass, Dark]
+  baseStats: {HP: 11, Attack: 13, Defense: 10, Special Attack: 8, Special Defense: 10, Speed: 6}
+  abilities: {basic: [protosynthesis], advanced: [effect-spore, bully, rough-skin], high: [fungus-lord]}
+  evolution: [{stage: 1, species: Brute Bonnet}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 46.3 lbs. / 21.0kg
+  weightClass: 2
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Phototroph]
+  habitat: [Cave, Forest, Grassland]
+  capabilities: {overland: 5, swim: 1, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Grassland, Forest]}, mushroom-harvest, shrinkable]
+  skills: {Athletics: 3d6+1, Acrobatics: 1d6+1, Combat: 2d6+1, Stealth: 4d6+2, Perception: 4d6, Focus: 3d6+2}
+  levelUpMoves: {1: [leafage, growth, astonish], 4: [stun-spore], 8: [synthesis], 12: [brutal-swing], 16: [needle-arm], 20: [payback], 24: [spore], 28: [seed-bomb], 32: [sucker-punch], 34: [spiky-shield], 36: [lash-out], 40: [thrash], 44: [rage-powder], 48: [brutal-beatdown], 52: [power-whip]}
+  tmTutorMoves: [attract, body-press, body-slam, bullet-seed, close-combat, confide, confuse-ray, crunch, dark-pulse, double-team, double-edge, drain-punch, earth-power, endure, energy-ball, facade, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, hex, hidden-power, high-horsepower, hyper-beam, leaf-storm, magical-leaf, outrage, pollen-puff, protect, rest, return, round, scary-face, sleep-talk, solar-beam, stomping-tantrum, submission, substitute, sunny-day, swagger, taunt, tera-blast, thief, toxic, trailblaze, triple-kick, venoshock, zen-headbutt]
+  heartScaleMoves: [dark-pulse, giga-drain, high-horsepower, outrage, submission, sunny-day, trailblaze]
+
+- id: iron-leaves
+  name: Iron Leaves
+  types: [Grass, Psychic]
+  baseStats: {HP: 9, Attack: 13, Defense: 9, Special Attack: 7, Special Defense: 11, Speed: 10}
+  abilities: {basic: [quark-drive], advanced: [radiant-beam, inner-focus, justified], high: [sharpness]}
+  evolution: [{stage: 1, species: Iron Leaves}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 275.6 lbs. / 125kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Ergovore, Phototroph]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 8, swim: 4, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [{capability: mountable-x, value: 1}, breathless, darkvision, glow, magnetic, {capability: naturewalk, terrains: [Grassland, Urban]}, telekinetic]
+  skills: {Athletics: 2d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 2d6, Perception: 3d6+1, Focus: 4d6+3}
+  levelUpMoves: {1: [work-up, helping-hand, quick-attack, leer, psy-kick], 4: [trailblaze], 8: [double-kick], 12: [quick-guard], 16: [flash-step], 20: [swords-dance], 22: [razor-leaf], 24: [retaliate], 28: [night-slash], 32: [psyblade], 34: [imprison], 36: [sacred-sword], 40: [leaf-blade], 44: [ally-switch], 46: [close-combat], 48: [megahorn], 50: [solar-blade], 52: [occult-razor]}
+  tmTutorMoves: [aerial-ace, agility, air-slash, attract, brick-break, calm-mind, coaching, confide, double-team, double-edge, electric-terrain, endure, energy-ball, facade, false-swipe, focus-blast, frustration, giga-drain, giga-impact, grass-knot, grassy-terrain, gravity, hidden-power, hyper-beam, iron-defense, leaf-storm, magical-leaf, metal-sound, protect, psychic-terrain, quash, rest, return, reversal, round, scary-face, sleep-talk, smart-strike, solar-beam, substitute, swagger, swift, take-down, taunt, tera-blast, throat-chop, toxic, wild-charge, x-scissor]
+  heartScaleMoves: [electric-terrain, magical-leaf, quash]
+
+- id: dipplin
+  name: Dipplin
+  types: [Grass, Dragon]
+  baseStats: {HP: 8, Attack: 8, Defense: 11, Special Attack: 10, Special Defense: 8, Speed: 4}
+  abilities: {basic: [gluttony, supersweet-syrup], advanced: [ripen, ballistic], high: [polycephaly]}
+  evolution: [{stage: 1, species: Applin}, {stage: 2, species: Dipplin, minLevel: 20}, {stage: 3, species: Hydrapple, minLevel: 35}]
+  height: 1’ 04' / 0.4m
+  size: Small
+  weight: 9.7 lbs. / 4.4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, stealth, sticky-hold]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 3d6, Stealth: 3d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, recycle, withdraw, astonish, sweet-scent], 4: [mega-drain], 7: [growth], 11: [dragon-breath], 14: [protect], 16: [infestation], 20: [dragon-tail], 24: [signal-beam], 27: [dragon-pulse], 30: [energy-ball], 33: [belch], 37: [leaf-tornado], 40: [grassy-terrain], 44: [substitute], 47: [leaf-storm], 50: [recover], Evo: [double-hit, syrup-bomb]}
+  tmTutorMoves: [aqua-tail, attract, body-slam, bug-bite, bullet-seed, confide, dazzling-gleam, defense-curl, double-team, draco-meteor, dragon-cheer, endure, facade, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, gyro-ball, hidden-power, hyper-beam, misty-explosion, outrage, poison-tail, pollen-puff, pounce, protect, recycle, reflect, rest, return, rollout, round, seed-bomb, shadow-ball, skitter-smack, sleep-talk, solar-beam, substitute, sucker-punch, sugar-rush, sunny-day, swagger, take-down, tera-blast, toxic, weather-ball]
+  heartScaleMoves: [dragon-cheer, poison-tail, rollout, sugar-rush]
+
+- id: poltchageist
+  name: Poltchageist
+  types: [Grass, Ghost]
+  baseStats: {HP: 4, Attack: 5, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 5}
+  abilities: {basic: [hospitality, pastel-veil], advanced: [water-absorb, soulstealer], high: [heatproof]}
+  evolution: [{stage: 1, species: Poltchageist}, {stage: 2, species: Sinistcha, minLevel: 20}]
+  height: 0’ 04' / 0.1m
+  size: Small
+  weight: 2.4 lbs. / 1.1kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 2, swim: 1, levitate: 4, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, dead-silent, fountain, phasing, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 4d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, withdraw, stun-spore, absorb], 5: [spook], 9: [mega-drain], 12: [bubble], 15: [ominous-wind], 18: [life-dew], 21: [rage-powder], 24: [hex], 27: [scald], 30: [giga-drain], 33: [shadow-ball], 36: [pollen-puff], 39: [foul-play], 42: [strength-sap], 45: [leaf-storm], 47: [memento], 50: [hydro-pump]}
+  tmTutorMoves: [attract, belch, calm-mind, confide, curse, double-team, draining-kiss, ember, endure, energy-ball, facade, fairy-wind, frustration, grassy-glide, grassy-terrain, hidden-power, hyper-beam, imprison, infestation, iron-defense, lava-plume, leech-seed, magical-leaf, moonblast, nasty-plot, night-shade, pain-split, phantom-force, poltergeist, protect, psych-up, reflect, rest, return, round, sleep-powder, sleep-talk, sludge, sludge-wave, solar-beam, spite, substitute, swagger, tera-blast, toxic, trick-room, uproar]
+
+- id: sinistcha
+  name: Sinistcha
+  types: [Grass, Ghost]
+  baseStats: {HP: 7, Attack: 6, Defense: 11, Special Attack: 12, Special Defense: 8, Speed: 7}
+  abilities: {basic: [hospitality, pastel-veil], advanced: [water-absorb, soulstealer], high: [heatproof]}
+  evolution: [{stage: 1, species: Poltchageist}, {stage: 2, species: Sinistcha, minLevel: 20}]
+  height: 0’ 08' / 0.2m
+  size: Small
+  weight: 4.9 lbs. / 2.2kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Forest, Grassland, Urban]
+  capabilities: {overland: 2, swim: 1, levitate: 6, high-jump: 0, long-jump: 1, power: 1}
+  specialCapabilities: [darkvision, dead-silent, fountain, phasing]
+  skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 5d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [astonish, withdraw, stun-spore, absorb], 5: [spook], 9: [mega-drain], 12: [bubble], 15: [ominous-wind], 18: [life-dew], 21: [rage-powder], 24: [hex], 27: [scald], 30: [giga-drain], 33: [shadow-ball], 36: [pollen-puff], 39: [foul-play], 42: [strength-sap], 45: [leaf-storm], 47: [memento], 50: [hydro-pump], Evo: [matcha-gotcha]}
+  tmTutorMoves: [attract, belch, calm-mind, confide, curse, double-team, draining-kiss, ember, endure, energy-ball, facade, fairy-wind, frustration, grassy-glide, grassy-terrain, hidden-power, hyper-beam, imprison, infestation, iron-defense, lava-plume, leech-seed, magical-leaf, moonblast, nasty-plot, night-shade, pain-split, phantom-force, poltergeist, protect, reflect, psych-up, rest, return, round, sleep-powder, sleep-talk, sludge, sludge-wave, solar-beam, spite, substitute, swagger, tera-blast, toxic, trick-room, uproar]
+  heartScaleMoves: [infestation]
+
+- id: ogerpon
+  name: Ogerpon
+  types: [Grass]
+  baseStats: {HP: 8, Attack: 12, Defense: 8, Special Attack: 6, Special Defense: 10, Speed: 11}
+  abilities: {basic: [embody-aspect], advanced: [sturdy, needles, accelerate], high: [tera-cudgel]}
+  evolution: [{stage: 1, species: Ogerpon}]
+  height: 3’ 11' / 1.2m
+  size: Small
+  weight: 87.7 lbs. / 39.8kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: [Undiscovered]
+  diet: [Omnivore]
+  habitat: [Cave, Mountain, Urban]
+  capabilities: {overland: 7, swim: 4, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, stealth, wielder]
+  skills: {Athletics: 5d6, Acrobatics: 3d6, Combat: 4d6+3, Stealth: 4d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [vine-whip, leech-seed, quick-attack, rock-smash], 5: [focus-energy], 10: [growth], 15: [needle-arm], 18: [low-sweep], 20: [slam], 23: [brutal-swing], 26: [follow-me], 28: [sky-uppercut], 30: [ivy-cudgel], 33: [throat-chop], 37: [spiky-shield], 40: [counter], 42: [assurance], 45: [power-whip], 47: [synthesis], 50: [superpower], 52: [wood-hammer]}
+  tmTutorMoves: [attract, brick-break, bullet-seed, charm, confide, double-kick, double-team, encore, endure, energy-ball, facade, false-swipe, fling, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, horn-leech, knock-off, lash-out, leaf-storm, low-kick, low-sweep, magical-leaf, play-rough, protect, rain-dance, rest, retaliate, return, reversal, rock-tomb, round, sandstorm, scary-face, seed-bomb, sleep-talk, solar-beam, solar-blade, spikes, stomping-tantrum, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, u-turn, zen-headbutt]
+  heartScaleMoves: [double-kick, horn-leech, retaliate, scary-face]
+
+- id: hydrapple
+  name: Hydrapple
+  types: [Grass, Dragon]
+  baseStats: {HP: 11, Attack: 8, Defense: 11, Special Attack: 12, Special Defense: 8, Speed: 4}
+  abilities: {basic: [gluttony, supersweet-syrup], advanced: [ripen, regenerator], high: [polycephaly]}
+  evolution: [{stage: 1, species: Applin}, {stage: 2, species: Dipplin, minLevel: 20}, {stage: 3, species: Hydrapple, minLevel: 35}]
+  height: 5’ 11'' / 1.8m
+  size: Medium
+  weight: 205.0 lbs. / 93.0kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 8}
+  specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest, Grassland]}, reach, sticky-hold]
+  skills: {Athletics: 2d6+1, Acrobatics: 1d6, Combat: 4d6, Stealth: 2d6, Perception: 5d6+2, Focus: 5d6}
+  levelUpMoves: {1: [syrup-bomb, tackle, recycle, withdraw, astonish, sweet-scent], 4: [mega-drain], 7: [growth], 11: [dragon-breath], 14: [protect], 16: [infestation], 20: [dragon-tail], 24: [signal-beam], 27: [dragon-pulse], 30: [energy-ball], 33: [belch], 37: [leaf-tornado], 40: [grassy-terrain], 44: [substitute], 47: [leaf-storm], 50: [recover], Evo: [fickle-beam]}
+  tmTutorMoves: [aqua-tail, attract, body-press, body-slam, breaking-swipe, bug-bite, bullet-seed, confide, curse, dazzling-gleam, defense-curl, double-edge, double-team, draco-meteor, dragon-cheer, earth-power, earthquake, endure, facade, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, gyro-ball, heavy-slam, hidden-power, hydro-pump, hyper-beam, magical-leaf, misty-explosion, nasty-plot, outrage, poison-tail, pollen-puff, pounce, protect, rain-dance, recycle, reflect, rest, return, rollout, round, seed-bomb, shadow-ball, skitter-smack, sleep-talk, solar-beam, substitute, sucker-punch, sugar-rush, sunny-day, swagger, take-down, tera-blast, toxic, uproar, weather-ball]
+  heartScaleMoves: [dragon-cheer, poison-tail, rollout, sugar-rush]

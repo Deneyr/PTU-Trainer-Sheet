@@ -1,0 +1,575 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Psychic, in the order of their number.
+
+- id: ponyta-galar
+  name: Ponyta Galar
+  species: Ponyta
+  types: [Psychic]
+  baseStats: {HP: 5, Attack: 9, Defense: 6, Special Attack: 7, Special Defense: 7, Speed: 9}
+  abilities: {basic: [pastel-veil, run-away], advanced: [anticipation, healer], high: [blessed-touch]}
+  evolution: [{stage: 1, species: Ponyta, form: Galar}, {stage: 2, species: Rapidash, form: Galar, minLevel: 30}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 52.9 lbs. / 24kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 6, swim: 2, high-jump: 1, long-jump: 2, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6+2, Acrobatics: 3d6+1, Combat: 2d6, Stealth: 2d6, Perception: 3d6+1, Focus: 3d6+1}
+  levelUpMoves: {1: [growl, tackle], 5: [tail-whip], 10: [confusion], 15: [fairy-wind], 20: [agility], 25: [psybeam], 30: [stomp], 35: [heal-pulse], 41: [take-down], 45: [dazzling-gleam], 50: [psychic], 55: [healing-wish]}
+  tmMoves: [agility, ally-switch, attract, body-slam, bounce, calm-mind, charm, dazzling-gleam, endure, facade, future-sight, high-horsepower, imprison, iron-tail, low-kick, mystical-fire, play-rough, protect, psychic, rest, round, sleep-talk, snore, stored-power, substitute, swift, wild-charge, zen-headbutt]
+  eggMoves: [double-edge, double-kick, horn-drill, hypnosis, morning-sun, thrash]
+  tutorMoves: [expanding-force]
+
+- id: rapidash-galar
+  name: Rapidash Galar
+  species: Rapidash
+  types: [Psychic, Fairy]
+  baseStats: {HP: 7, Attack: 10, Defense: 7, Special Attack: 8, Special Defense: 8, Speed: 11}
+  abilities: {basic: [pastel-veil, run-away], advanced: [anticipation, healer], high: [blessed-touch]}
+  evolution: [{stage: 1, species: Ponyta, form: Galar}, {stage: 2, species: Rapidash, form: Galar, minLevel: 30}]
+  height: 5’ 7” / 1.7m
+  size: Large
+  weight: 176.4 lbs. / 80kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 10, swim: 4, high-jump: 2, long-jump: 3, power: 6}
+  specialCapabilities: [{capability: mountable-x, value: 2}, {capability: naturewalk, terrains: [Forest]}, telekinetic, telepath]
+  skills: {Athletics: 4d6+4, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 2d6, Perception: 5d6+2, Focus: 6d6+2}
+  levelUpMoves: {1: [growl, tackle], 15: [fairy-wind], 20: [agility], 25: [psybeam], 30: [stomp], 35: [heal-pulse], 43: [take-down], 49: [dazzling-gleam], 56: [psychic], 63: [healing-wish], Evo: [psycho-cut]}
+  tmMoves: [agility, ally-switch, attract, baton-pass, body-slam, bounce, calm-mind, charm, dazzling-gleam, drill-run, endure, facade, future-sight, giga-impact, high-horsepower, hyper-beam, imprison, iron-tail, low-kick, magic-room, megahorn, misty-terrain, mystical-fire, pay-day, play-rough, protect, psychic, psychic-terrain, psycho-cut, rest, round, sleep-talk, smart-strike, snore, stored-power, substitute, swift, swords-dance, throat-chop, trick-room, wild-charge, wonder-room, zen-headbutt]
+  tutorMoves: [confusion, expanding-force, megahorn, quick-attack, tail-whip]
+  heartScaleMoves: [confusion, megahorn, quick-attack, tail-whip]
+
+- id: slowpoke-galar
+  name: Slowpoke Galar
+  species: Slowpoke
+  types: [Psychic]
+  baseStats: {HP: 9, Attack: 7, Defense: 7, Special Attack: 4, Special Defense: 4, Speed: 2}
+  abilities: {basic: [gluttony, own-tempo], advanced: [flame-body, unaware], high: [regenerator]}
+  evolution: [{stage: 1, species: Slowpoke, form: Galar}, {stage: 2, species: Slowbro, form: Galar, minLevel: 30}, {stage: 2, species: Slowking, form: Galar, minLevel: 30}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 79.4 lbs. / 36kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 3, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Wetlands]}, telekinetic, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 1d6, Perception: 1d6, Focus: 4d6}
+  levelUpMoves: {1: [curse, tackle], 3: [growl], 6: [acid], 9: [yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [surf], 33: [slack-off], 36: [psychic], 39: [psych-up], 42: [rain-dance], 45: [heal-pulse]}
+  tmMoves: [amnesia, attract, avalanche, blizzard, body-slam, brine, bulldoze, calm-mind, chilling-water, curse, dig, dive, earthquake, endure, expanding-force, facade, fire-blast, flamethrower, foul-play, future-sight, grass-knot, hail, helping-hand, hydro-pump, ice-beam, icy-wind, imprison, iron-tail, light-screen, liquidation, mud-shot, pay-day, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, rain-dance, rest, round, safeguard, scald, shadow-ball, skill-swap, sleep-talk, snore, snowscape, stored-power, substitute, sunny-day, surf, swift, take-down, tera-blast, thunder-wave, tri-attack, trick, trick-room, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
+  eggMoves: [belch, belly-drum, block, stomp]
+  tutorMoves: [expanding-force]
+
+- id: slowbro-galar
+  name: Slowbro Galar
+  species: Slowbro
+  types: [Poison, Psychic]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 7, Speed: 3}
+  abilities: {basic: [quick-draw, own-tempo], advanced: [flame-body, poison-touch], high: [regenerator]}
+  evolution: [{stage: 1, species: Slowpoke, form: Galar}, {stage: 2, species: Slowbro, form: Galar, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 155.4 lbs. / 70.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 3, swim: 4, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Wetlands]}, telekinetic]
+  skills: {Athletics: 4d6+1, Acrobatics: 1d6+1, Combat: 3d6, Stealth: 1d6, Perception: 1d6, Focus: 5d6+2}
+  levelUpMoves: {1: [curse, tackle], 9: [yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [surf], 33: [slack-off], 36: [psychic], 39: [psych-up], 42: [rain-dance], 45: [heal-pulse], Evo: [shell-side-arm]}
+  tmMoves: [acid-spray, amnesia, attract, avalanche, blizzard, body-press, body-slam, brick-break, brine, brutal-swing, bulldoze, calm-mind, chilling-water, curse, dig, dive, double-edge, drain-punch, earthquake, endure, expanding-force, facade, fire-blast, flamethrower, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, gunk-shot, hail, haze, helping-hand, hydro-pump, hyper-beam, ice-beam, ice-fang, ice-punch, icy-wind, imprison, iron-defense, iron-tail, light-screen, liquidation, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, pay-day, poison-jab, power-gem, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, rain-dance, razor-shell, rest, rock-blast, round, safeguard, sandstorm, scald, scary-face, shadow-ball, skill-swap, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, snowscape, stored-power, substitute, sunny-day, surf, swift, take-down, tera-blast, thunder-wave, toxic, tri-attack, trick, trick-room, venoshock, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
+  tutorMoves: [acid, expanding-force, growl, withdraw]
+  heartScaleMoves: [acid, growl, withdraw]
+
+- id: mr-mime-galar
+  name: Mr. Mime Galar
+  species: Mr. Mime
+  types: [Ice, Psychic]
+  baseStats: {HP: 5, Attack: 7, Defense: 7, Special Attack: 9, Special Defense: 9, Speed: 10}
+  abilities: {basic: [vital-spirit, filter], advanced: [ice-body, ice-shield], high: [screen-cleaner]}
+  evolution: [{stage: 1, species: Mime Jr.}, {stage: 2, species: Mr. Mime, form: Galar, minLevel: 20}, {stage: 3, species: Mr. Rime, minLevel: 30}]
+  height: 4’ 7” / 1. 4m
+  size: Medium
+  weight: 125.2 lbs. / 56.8kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Tundra]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [chilled, freezer, {capability: naturewalk, terrains: [Tundra]}, telekinetic, telepath]
+  skills: {Athletics: 2d6+2, Acrobatics: 4d6+1, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6+2, Focus: 5d6+3}
+  levelUpMoves: {12: [confusion], 16: [ally-switch], 20: [icy-wind], 24: [double-kick], 28: [psybeam], 32: [hypnosis], 36: [mirror-coat], 40: [sucker-punch], 44: [freeze-dry], 48: [psychic], 52: [teeter-dance]}
+  tmMoves: [ally-switch, attract, avalanche, baton-pass, blizzard, body-slam, brick-break, calm-mind, charm, dazzling-gleam, drain-punch, encore, endure, energy-ball, facade, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, guard-swap, hail, helping-hand, hyper-beam, ice-beam, ice-punch, icicle-spear, icy-wind, iron-defense, light-screen, magic-room, mega-kick, mega-punch, metronome, misty-terrain, nasty-plot, payback, power-swap, protect, psychic, psychic-terrain, psyshock, rain-dance, reflect, rest, round, safeguard, screech, shadow-ball, skill-swap, sleep-talk, snore, solar-beam, stomping-tantrum, stored-power, substitute, sunny-day, taunt, thief, thunder, thunder-wave, thunderbolt, trick, trick-room, uproar, wonder-room, zen-headbutt]
+  tutorMoves: [baton-pass, copycat, dazzling-gleam, encore, expanding-force, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard, triple-axel]
+  heartScaleMoves: [baton-pass, copycat, dazzling-gleam, encore, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard]
+
+- id: articuno-galar
+  name: Articuno Galar
+  species: Articuno
+  types: [Psychic, Flying]
+  baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 13, Special Defense: 10, Speed: 10}
+  abilities: {basic: [competitive, keen-eye], advanced: [{ability: type-aura, choice: Psychic}, perception], high: [beam-cannon]}
+  evolution: [{stage: 1, species: Articuno, form: Galar}]
+  height: 5’ 7” / 1.7m
+  size: Large
+  weight: 112.2 lbs. / 50.9kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Taiga, Tundra]
+  capabilities: {overland: 5, swim: 5, sky: 10, high-jump: 2, long-jump: 3, power: 7}
+  specialCapabilities: [glow, guster, {capability: mountable-x, value: 1}, telekinetic]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 4d6+2, Stealth: 2d6+1, Perception: 3d6, Focus: 5d6}
+  levelUpMoves: {1: [gust, psycho-shift], 5: [confusion], 10: [reflect], 15: [hypnosis], 20: [agility], 25: [ancient-power], 30: [tailwind], 35: [psycho-cut], 40: [recover], 45: [freezing-glare], 50: [dream-eater], 55: [hurricane], 60: [double-team, mind-reader], 65: [future-sight], 70: [trick-room]}
+  tmMoves: [agility, air-cutter, air-slash, ally-switch, brave-bird, calm-mind, dual-wingbeat, endure, expanding-force, facade, fly, future-sight, giga-impact, guard-swap, helping-hand, hurricane, hyper-beam, hyper-voice, imprison, light-screen, power-swap, protect, psybeam, psychic, psychic-noise, psycho-cut, psyshock, rain-dance, reflect, rest, round, scary-face, shadow-ball, skill-swap, sleep-talk, snore, snowscape, steel-wing, stored-power, substitute, sunny-day, swift, tailwind, take-down, tera-blast, trick, trick-room, u-turn]
+  tutorMoves: [dual-wingbeat, expanding-force]
+
+- id: slowking-galar
+  name: Slowking Galar
+  species: Slowking
+  types: [Poison, Psychic]
+  baseStats: {HP: 10, Attack: 7, Defense: 8, Special Attack: 11, Special Defense: 11, Speed: 3}
+  abilities: {basic: [curious-medicine, own-tempo], advanced: [flame-body, healer], high: [regenerator]}
+  evolution: [{stage: 1, species: Slowpoke, form: Galar}, {stage: 2, species: Slowking, form: Galar, minLevel: 30}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 175.3 lbs. / 79.5kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Monster, Water 1]
+  diet: [Herbivore]
+  habitat: [Beach, Freshwater]
+  capabilities: {overland: 4, swim: 3, high-jump: 1, long-jump: 1, power: 5}
+  specialCapabilities: [{capability: naturewalk, terrains: [Wetlands]}, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 5d6+2, Focus: 4d6}
+  levelUpMoves: {1: [curse, tackle], 9: [yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [surf], 33: [slack-off], 36: [psychic], 39: [psych-up], 42: [rain-dance], 45: [heal-pulse], Evo: [eerie-spell]}
+  tmMoves: [acid-spray, amnesia, attract, avalanche, blizzard, body-slam, brick-break, brine, bulldoze, calm-mind, chilling-water, curse, dig, dive, drain-punch, earthquake, endure, expanding-force, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, gunk-shot, hail, hex, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, imprison, iron-defense, iron-tail, light-screen, liquidation, low-sweep, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, pay-day, poison-jab, power-gem, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, rain-dance, razor-shell, rest, round, safeguard, scald, scary-face, shadow-ball, skill-swap, sleep-talk, sludge-bomb, sludge-wave, snarl, snore, stomping-tantrum, stored-power, substitute, sunny-day, surf, swift, take-down, taunt, tera-blast, thunder-punch, thunder-wave, toxic, toxic-spikes, tri-attack, trick, trick-room, venom-drench, venoshock, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
+  tutorMoves: [acid, expanding-force, growl, nasty-plot, power-gem, swagger]
+  heartScaleMoves: [acid, growl, nasty-plot, power-gem, swagger]
+
+- id: tapu-lele
+  name: Tapu Lele
+  types: [Psychic, Fairy]
+  baseStats: {HP: 7, Attack: 9, Defense: 8, Special Attack: 13, Special Defense: 12, Speed: 10}
+  abilities: {basic: [psychic-surge], advanced: [telepathy, cruelty, shell-shield], high: [flutter]}
+  evolution: [{stage: 1, species: Tapu Lele}]
+  height: 3’ 11” / 1 .2m
+  size: Medium
+  weight: 41 lbs. / 18.6kg
+  weightClass: 2
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Cave, Grassland]
+  capabilities: {overland: 4, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 4}
+  specialCapabilities: [aura-reader, telekinetic]
+  skills: {Athletics: 2d6, Acrobatics: 5d6+2, Combat: 3d6, Stealth: 4d6, Perception: 4d6+2, Focus: 5d6+1}
+  levelUpMoves: {1: [aromatherapy, aromatic-mist, astonish, confusion, draining-kiss, mean-look, psychic-terrain, withdraw], 8: [psywave], 14: [psybeam], 20: [sweet-scent], 25: [flatter], 26: [skill-swap], 32: [psyshock], 38: [tickle], 40: [extrasensory], 43: [natures-madness], 58: [moonblast]}
+  tmMoves: [ally-switch, calm-mind, charge-beam, charm, confide, dazzling-gleam, double-team, draining-kiss, echoed-voice, endure, energy-ball, facade, fling, focus-blast, frustration, future-sight, giga-impact, grass-knot, guard-swap, hidden-power, hyper-beam, iron-defense, light-screen, magic-room, nature-power, play-rough, power-swap, protect, psych-up, psychic, psychic-terrain, psycho-cut, psyshock, reflect, rest, return, round, safeguard, shadow-ball, skill-swap, sleep-talk, snore, speed-swap, stored-power, substitute, sunny-day, swagger, taunt, thief, thunder, thunderbolt, torment, toxic, wonder-room]
+  tutorMoves: [ally-switch, gravity, iron-defense, magic-coat, magic-room, skill-swap, snore, telekinesis, wonder-room]
+
+- id: cosmog
+  name: Cosmog
+  types: [Psychic]
+  baseStats: {HP: 4, Attack: 3, Defense: 3, Special Attack: 3, Special Defense: 3, Speed: 4}
+  abilities: {basic: [unaware], advanced: [run-away, rally, snuggle], high: [transporter]}
+  evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}, {stage: 3, species: Lunala, minLevel: 50, condition: Moon Stone, item: moon-stone}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 0.2 lbs. / 0.1kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 2, swim: 1, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+2, Combat: 1d6, Stealth: 4d6+3, Perception: 3d6, Focus: 1d6}
+  levelUpMoves: {1: [splash, teleport]}
+
+- id: cosmoem
+  name: Cosmoem
+  types: [Psychic]
+  baseStats: {HP: 4, Attack: 3, Defense: 13, Special Attack: 3, Special Defense: 13, Speed: 4}
+  abilities: {basic: [unaware], advanced: [sturdy, battle-armor, filter], high: [wonder-guard]}
+  evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}, {stage: 3, species: Lunala, minLevel: 50, condition: Moon Stone, item: moon-stone}]
+  height: 0’ 4” / 0.1m
+  size: Small
+  weight: 2204.4 lbs. / 999.9kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 1, swim: 1, levitate: 3, high-jump: 0, long-jump: 0, power: 1}
+  specialCapabilities: [heater]
+  skills: {Athletics: 2d6, Acrobatics: 1d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 6d6+3}
+  levelUpMoves: {1: [teleport], Evo: [cosmic-power]}
+  tmMoves: [cosmic-power]
+
+- id: solgaleo
+  name: Solgaleo
+  types: [Psychic, Steel]
+  baseStats: {HP: 14, Attack: 14, Defense: 11, Special Attack: 11, Special Defense: 9, Speed: 10}
+  abilities: {basic: [full-metal-body], advanced: [illuminate, heatproof, sunglow], high: [bulletproof]}
+  evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}]
+  height: 11’ 2” / 3.4m
+  size: Huge
+  weight: 507. 1 lbs. / 230kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 10, swim: 5, high-jump: 3, long-jump: 3, power: 14}
+  specialCapabilities: [darkvision, glow, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 5d6+4, Acrobatics: 4d6, Combat: 5d6, Stealth: 3d6, Perception: 4d6+2, Focus: 4d6+3}
+  levelUpMoves: {1: [teleport], 7: [iron-head], 13: [metal-sound], 19: [zen-headbutt], 23: [flash-cannon], 31: [morning-sun], 37: [crunch], 43: [metal-burst], 47: [solar-beam], 56: [wild-charge], 59: [noble-roar], 61: [flare-blitz], 67: [wide-guard], 73: [giga-impact], Evo: [sunsteel-strike]}
+  tmMoves: [agility, body-slam, bulldoze, calm-mind, close-combat, confide, cosmic-power, crunch, double-edge, double-team, earthquake, endeavor, endure, expanding-force, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash-cannon, focus-blast, frustration, future-sight, giga-impact, gyro-ball, heat-crash, heavy-slam, helping-hand, hidden-power, hyper-beam, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, light-screen, metal-claw, metal-sound, meteor-beam, mystical-fire, outrage, protect, psych-up, psychic, psychic-fangs, psyshock, reflect, rest, return, roar, rock-slide, rock-tomb, round, safeguard, scary-face, sleep-talk, snarl, snore, solar-beam, steel-beam, stone-edge, substitute, sunny-day, superpower, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trick-room, wild-charge, work-up, zen-headbutt]
+  tutorMoves: [cosmic-power, endeavor, expanding-force, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, last-resort, metal-claw, meteor-beam, outrage, shock-wave, snore, steel-beam, steel-roller, superpower, wake-up-slap, zen-headbutt]
+  heartScaleMoves: [cosmic-power, metal-claw, wake-up-slap]
+
+- id: lunala
+  name: Lunala
+  types: [Psychic, Ghost]
+  baseStats: {HP: 14, Attack: 12, Defense: 9, Special Attack: 14, Special Defense: 11, Speed: 10}
+  abilities: {basic: [shadow-shield], advanced: [infiltrator, sacred-bell, starlight], high: [fade-away]}
+  evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Lunala, minLevel: 50, condition: Moon Stone, item: moon-stone}]
+  height: 13’ 1” / 4m
+  size: Huge
+  weight: 264.6 lbs. / 120kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 4, swim: 2, sky: 10, high-jump: 2, long-jump: 2, power: 8}
+  specialCapabilities: [darkvision, invisibility, phasing, stealth, {capability: mountable-x, value: 2}]
+  skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 4d6, Stealth: 5d6+4, Perception: 4d6+3, Focus: 5d6}
+  levelUpMoves: {1: [teleport], 7: [night-shade], 13: [confuse-ray], 19: [air-slash], 23: [shadow-ball], 31: [moonlight], 37: [night-daze], 43: [magic-coat], 47: [moonblast], 49: [psychic], 59: [dream-eater], 61: [phantom-force], 67: [wide-guard], 73: [hyper-beam], Evo: [moongeist-beam]}
+  tmMoves: [acrobatics, aerial-ace, agility, air-slash, blizzard, calm-mind, charge-beam, confide, confuse-ray, cosmic-power, dazzling-gleam, double-team, dream-eater, dual-wingbeat, endure, expanding-force, facade, fly, focus-blast, frustration, future-sight, giga-impact, heat-wave, helping-hand, hex, hidden-power, hyper-beam, ice-beam, icy-wind, light-screen, magic-room, meteor-beam, night-shade, phantom-force, poltergeist, protect, psych-up, psychic, psycho-cut, psyshock, rain-dance, reflect, rest, return, roar, roost, round, safeguard, scary-face, shadow-ball, shadow-claw, sky-drop, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, swift, tailwind, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trick, trick-room, will-o-wisp, wonder-room, work-up]
+  tutorMoves: [confusion, cosmic-power, defog, dual-wingbeat, expanding-force, heat-wave, hypnosis, icy-wind, magic-coat, magic-room, meteor-beam, poltergeist, shock-wave, signal-beam, sky-attack, snore, spite, tailwind, telekinesis, trick, wonder-room]
+  heartScaleMoves: [confusion, cosmic-power, hypnosis]
+
+- id: necrozma
+  name: Necrozma
+  types: [Psychic]
+  baseStats: {HP: 10, Attack: 11, Defense: 10, Special Attack: 13, Special Defense: 9, Speed: 8}
+  abilities: {basic: [prism-armor], advanced: [{options: [sunglow, starlight]}, solar-power, chlorophyll], high: [beam-cannon]}
+  evolution: [{stage: 1, species: Necrozma}]
+  height: 7’ 10” / 2.4m
+  size: Large
+  weight: 507.1 lbs. / 230kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Illumivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 6, swim: 3, sky: 10, high-jump: 2, long-jump: 2, power: 9}
+  specialCapabilities: [darkvision, dead-silent, mindlock, viral-fusion]
+  skills: {Athletics: 4d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 5d6+2, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [charge-beam, confusion, gravity, metal-claw, mirror-shot, moonlight, morning-sun], 7: [slash], 8: [stealth-rock], 13: [stored-power], 19: [rock-blast], 23: [night-slash], 32: [psycho-cut], 43: [power-gem], 47: [autotomize], 50: [photon-geyser], 56: [iron-defense], 67: [wring-out], 73: [prismatic-laser]}
+  tmMoves: [aerial-ace, ally-switch, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, calm-mind, charge-beam, confide, cosmic-power, dark-pulse, double-team, dragon-dance, dragon-pulse, earth-power, earthquake, embargo, endure, expanding-force, facade, flash-cannon, fling, frustration, future-sight, giga-impact, gravity, gyro-ball, heat-wave, hidden-power, hyper-beam, hyper-voice, imprison, iron-defense, iron-head, knock-off, light-screen, metal-claw, meteor-beam, outrage, power-gem, protect, psychic, psychic-fangs, psycho-cut, psyshock, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, smart-strike, snore, solar-beam, stealth-rock, stone-edge, stored-power, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, thunder-wave, toxic, trick-room, x-scissor]
+  tutorMoves: [ally-switch, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
+
+- id: necrozma-dusk-mane
+  name: Necrozma Dusk Mane
+  species: Necrozma
+  types: [Psychic, Steel]
+  baseStats: {HP: 10, Attack: 16, Defense: 13, Special Attack: 11, Special Defense: 11, Speed: 8}
+  abilities: {basic: [prism-armor], advanced: [{options: [sunglow, starlight]}, solar-power, chlorophyll], high: [beam-cannon]}
+  evolution: [{stage: 1, species: Necrozma}]
+  height: 12’ 6” / 3.8m
+  size: Huge
+  weight: 1014.1 lbs. / 460kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Illumivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 10, swim: 5, high-jump: 3, long-jump: 3, power: 14}
+  specialCapabilities: [darkvision, dead-silent, mindlock, viral-fusion]
+  skills: {Athletics: 6d6+4, Acrobatics: 5d6, Combat: 6d6, Stealth: 4d6, Perception: 5d6+2, Focus: 5d6}
+  levelUpMoves: {1: [charge-beam, confusion, gravity, metal-claw, mirror-shot, moonlight, morning-sun], 7: [slash], 8: [stealth-rock], 13: [stored-power], 19: [rock-blast], 23: [night-slash], 32: [psycho-cut], 43: [power-gem], 47: [autotomize], 50: [photon-geyser], 56: [iron-defense], 67: [wring-out], 73: [prismatic-laser]}
+  tmMoves: [aerial-ace, ally-switch, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, calm-mind, charge-beam, confide, cosmic-power, dark-pulse, double-team, dragon-dance, dragon-pulse, earth-power, earthquake, embargo, endure, expanding-force, facade, flash-cannon, fling, frustration, future-sight, giga-impact, gravity, gyro-ball, heat-wave, hidden-power, hyper-beam, hyper-voice, imprison, iron-defense, iron-head, knock-off, light-screen, metal-claw, meteor-beam, outrage, power-gem, protect, psychic, psychic-fangs, psycho-cut, psyshock, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, smart-strike, snore, solar-beam, stealth-rock, stone-edge, stored-power, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, thunder-wave, toxic, trick-room, x-scissor]
+  tutorMoves: [ally-switch, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
+  forms: [{name: Ultra Burst, types: [Psychic, Dragon], ability: neuroforce, statChanges: {Attack: 1, Defense: -3, Special Attack: 6, Special Defense: -1, Speed: 5}}]
+  note: "Ultra Burst: its Advanced Ability 1 becomes Illuminate, and it gains Glow."
+
+- id: necrozma-dawn-wings
+  name: Necrozma Dawn Wings
+  species: Necrozma
+  types: [Psychic, Ghost]
+  baseStats: {HP: 10, Attack: 11, Defense: 11, Special Attack: 16, Special Defense: 13, Speed: 8}
+  abilities: {basic: [prism-armor], advanced: [{options: [sunglow, starlight]}, solar-power, chlorophyll], high: [beam-cannon]}
+  evolution: [{stage: 1, species: Necrozma}]
+  height: 13’ 9” / 4.2m
+  size: Huge
+  weight: 771.6 lbs. / 350kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Illumivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 4, swim: 2, sky: 10, high-jump: 2, long-jump: 2, power: 9}
+  specialCapabilities: [darkvision, dead-silent, mindlock, viral-fusion]
+  skills: {Athletics: 4d6, Acrobatics: 6d6+2, Combat: 5d6, Stealth: 6d6+4, Perception: 5d6+3, Focus: 5d6}
+  levelUpMoves: {1: [charge-beam, confusion, gravity, metal-claw, mirror-shot, moonlight, morning-sun], 7: [slash], 8: [stealth-rock], 13: [stored-power], 19: [rock-blast], 23: [night-slash], 32: [psycho-cut], 43: [power-gem], 47: [autotomize], 50: [photon-geyser], 56: [iron-defense], 66: [prismatic-laser], 67: [wring-out]}
+  tmMoves: [aerial-ace, ally-switch, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, calm-mind, charge-beam, confide, cosmic-power, dark-pulse, double-team, dragon-dance, dragon-pulse, earth-power, earthquake, embargo, endure, expanding-force, facade, flash-cannon, fling, frustration, future-sight, giga-impact, gravity, gyro-ball, heat-wave, hidden-power, hyper-beam, hyper-voice, imprison, iron-defense, iron-head, knock-off, light-screen, metal-claw, meteor-beam, outrage, power-gem, protect, psychic, psychic-fangs, psycho-cut, psyshock, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, smart-strike, snore, solar-beam, stealth-rock, stone-edge, stored-power, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, thunder-wave, toxic, trick-room, x-scissor]
+  tutorMoves: [ally-switch, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
+  forms: [{name: Ultra Burst, types: [Psychic, Dragon], ability: neuroforce, statChanges: {Attack: 6, Defense: -1, Special Attack: 1, Special Defense: -3, Speed: 5}}]
+  note: "Ultra Burst: its Advanced Ability 1 becomes Illuminate, and it gains Glow."
+
+- id: hatenna
+  name: Hatenna
+  types: [Psychic]
+  baseStats: {HP: 4, Attack: 3, Defense: 5, Special Attack: 6, Special Defense: 5, Speed: 4}
+  abilities: {basic: [anticipation, run-away], advanced: [healer, gentle-vibe], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Hatenna}, {stage: 2, species: Hattrem, minLevel: 20}, {stage: 3, species: Hatterene, minLevel: 40}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 7.5 lbs. / 3.4kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 1d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [confusion, play-nice], 5: [life-dew], 10: [disarming-voice], 15: [aromatherapy, aromatic-mist], 20: [psybeam], 25: [heal-pulse], 30: [dazzling-gleam], 35: [calm-mind], 40: [psychic], 45: [healing-wish]}
+  tmMoves: [attract, baton-pass, calm-mind, charm, dark-pulse, dazzling-gleam, disarming-voice, draining-kiss, endure, expanding-force, facade, future-sight, giga-drain, helping-hand, imprison, light-screen, magical-leaf, metronome, misty-terrain, mystical-fire, play-rough, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, skill-swap, sleep-talk, snore, stored-power, substitute, swift, tera-blast, thunder-wave, trick, trick-room]
+  eggMoves: [after-you, aromatic-mist, mystical-fire, nuzzle, quash]
+  tutorMoves: [expanding-force]
+
+- id: hattrem
+  name: Hattrem
+  types: [Psychic]
+  baseStats: {HP: 6, Attack: 4, Defense: 7, Special Attack: 9, Special Defense: 7, Speed: 5}
+  abilities: {basic: [anticipation, cruelty], advanced: [healer, prime-fury], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Hatenna}, {stage: 2, species: Hattrem, minLevel: 20}, {stage: 3, species: Hatterene, minLevel: 40}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 10.6 lbs. / 4.8kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, telekinetic, telepath, underdog]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [confusion, play-nice], 15: [aromatherapy, aromatic-mist], 20: [psybeam], 25: [heal-pulse], 30: [dazzling-gleam], 37: [calm-mind], 44: [psychic], 51: [healing-wish], Evo: [brutal-swing]}
+  tmMoves: [attract, baton-pass, brutal-swing, calm-mind, charm, dark-pulse, dazzling-gleam, disarming-voice, draining-kiss, endure, expanding-force, facade, future-sight, giga-drain, helping-hand, imprison, light-screen, magical-leaf, metronome, misty-terrain, mystical-fire, play-rough, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, skill-swap, sleep-talk, snore, stored-power, substitute, swift, tera-blast, thunder-wave, trick, trick-room]
+  tutorMoves: [disarming-voice, expanding-force, life-dew]
+  heartScaleMoves: [disarming-voice, life-dew]
+
+- id: hatterene
+  name: Hatterene
+  types: [Psychic, Fairy]
+  baseStats: {HP: 6, Attack: 9, Defense: 10, Special Attack: 14, Special Defense: 10, Speed: 3}
+  abilities: {basic: [anticipation, cruelty], advanced: [healer, prime-fury], high: [magic-bounce]}
+  evolution: [{stage: 1, species: Hatenna}, {stage: 2, species: Hattrem, minLevel: 20}, {stage: 3, species: Hatterene, minLevel: 40}]
+  height: 6’ 11” / 2.1m
+  size: Large
+  weight: 11.2 lbs. / 5.1kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 2, power: 3}
+  specialCapabilities: [invisibility, {capability: naturewalk, terrains: [Forest]}, telekinetic, telepath]
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 5d6, Perception: 4d6, Focus: 6d6}
+  levelUpMoves: {1: [confusion, play-nice], 15: [aromatherapy, aromatic-mist], 20: [psybeam], 25: [heal-pulse], 30: [dazzling-gleam], 37: [calm-mind], 46: [psychic], 55: [healing-wish], 64: [magic-powder], Evo: [psycho-cut]}
+  tmMoves: [agility, attract, baton-pass, brutal-swing, calm-mind, charm, dark-pulse, dazzling-gleam, disarming-voice, draining-kiss, endure, expanding-force, facade, future-sight, giga-drain, giga-impact, gravity, guard-swap, helping-hand, hyper-beam, imprison, light-screen, magic-room, magical-leaf, metronome, misty-explosion, misty-terrain, mystical-fire, pain-split, play-rough, power-swap, power-whip, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psycho-cut, psyshock, reflect, rest, round, safeguard, shadow-ball, shadow-claw, skill-swap, sleep-talk, snore, stored-power, substitute, swift, swords-dance, tera-blast, thunder-wave, trick, trick-room, wonder-room]
+  tutorMoves: [brutal-swing, disarming-voice, expanding-force, life-dew, misty-explosion]
+  heartScaleMoves: [brutal-swing, disarming-voice, life-dew]
+
+- id: mr-rime
+  name: Mr. Rime
+  types: [Ice, Psychic]
+  baseStats: {HP: 8, Attack: 9, Defense: 8, Special Attack: 11, Special Defense: 10, Speed: 7}
+  abilities: {basic: [vital-spirit, filter], advanced: [ice-body, ice-shield], high: [screen-cleaner]}
+  evolution: [{stage: 1, species: Mime Jr.}, {stage: 2, species: Mr. Mime, form: Galar, minLevel: 20}, {stage: 3, species: Mr. Rime, minLevel: 30}]
+  height: 4’ 11” / 1.5m
+  size: Medium
+  weight: 128.3 lbs. / 58.2kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Humanshape]
+  diet: [Omnivore]
+  habitat: [Tundra]
+  capabilities: {overland: 8, swim: 4, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [chilled, freezer, {capability: naturewalk, terrains: [Tundra]}, telekinetic, telepath]
+  skills: {Athletics: 3d6+2, Acrobatics: 5d6+1, Combat: 3d6, Stealth: 3d6+2, Perception: 4d6+2, Focus: 5d6+3}
+  levelUpMoves: {12: [confusion], 16: [ally-switch], 20: [icy-wind], 24: [double-kick], 28: [psybeam], 32: [hypnosis], 36: [mirror-coat], 40: [sucker-punch], 44: [freeze-dry], 48: [psychic], 52: [teeter-dance]}
+  tmMoves: [ally-switch, attract, avalanche, baton-pass, blizzard, body-slam, brick-break, calm-mind, charm, dazzling-gleam, drain-punch, encore, endure, energy-ball, facade, fake-tears, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, guard-swap, hail, helping-hand, hyper-beam, ice-beam, ice-punch, icicle-spear, icy-wind, iron-defense, light-screen, magic-room, mega-kick, mega-punch, metronome, misty-terrain, nasty-plot, payback, power-swap, protect, psychic, psychic-terrain, psyshock, rain-dance, reflect, rest, round, safeguard, screech, shadow-ball, skill-swap, sleep-talk, snore, solar-beam, stomping-tantrum, stored-power, substitute, sunny-day, taunt, thief, thunder, thunder-wave, thunderbolt, trick, trick-room, uproar, wonder-room, zen-headbutt]
+  tutorMoves: [after-you, baton-pass, block, copycat, dazzling-gleam, encore, expanding-force, fake-tears, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard, slack-off, triple-axel]
+  heartScaleMoves: [after-you, baton-pass, block, copycat, dazzling-gleam, encore, fake-tears, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard, slack-off]
+
+- id: indeedee-male
+  name: Indeedee Male
+  species: Indeedee
+  types: [Psychic, Normal]
+  baseStats: {HP: 6, Attack: 7, Defense: 6, Special Attack: 11, Special Defense: 10, Speed: 10}
+  abilities: {basic: [inner-focus, synchronize], advanced: [helper, bodyguard], high: [psychic-surge]}
+  evolution: [{stage: 1, species: Indeedee}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [play-nice, stored-power], 5: [encore], 10: [disarming-voice], 15: [psybeam], 20: [helping-hand], 25: [after-you], 30: [aromatherapy, healing-wish], 35: [psychic], 40: [calm-mind], 45: [power-split], 50: [psychic-terrain], 55: [last-resort]}
+  tmMoves: [ally-switch, attract, body-slam, calm-mind, dazzling-gleam, disarming-voice, drain-punch, draining-kiss, encore, endure, energy-ball, expanding-force, facade, future-sight, gravity, helping-hand, hyper-voice, imprison, magic-room, magical-leaf, metronome, mystical-fire, pay-day, play-rough, power-swap, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, rest, round, shadow-ball, skill-swap, sleep-talk, snore, stored-power, substitute, swift, take-down, tera-blast, tri-attack, trick, trick-room, wonder-room, zen-headbutt]
+  eggMoves: [extrasensory, fake-out, psych-up]
+  tutorMoves: [expanding-force, terrain-pulse]
+
+- id: indeedee-female
+  name: Indeedee Female
+  species: Indeedee
+  types: [Psychic, Normal]
+  baseStats: {HP: 7, Attack: 6, Defense: 7, Special Attack: 10, Special Defense: 11, Speed: 9}
+  abilities: {basic: [own-tempo, synchronize], advanced: [helper, friend-guard], high: [psychic-surge]}
+  evolution: [{stage: 1, species: Indeedee}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Fairy]
+  diet: [Herbivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [play-nice, stored-power], 5: [baton-pass], 10: [disarming-voice], 15: [psybeam], 20: [helping-hand], 25: [follow-me], 30: [aromatherapy, healing-wish], 35: [psychic], 40: [calm-mind], 45: [guard-split], 50: [psychic-terrain]}
+  tmMoves: [ally-switch, attract, baton-pass, body-slam, calm-mind, charm, dazzling-gleam, disarming-voice, drain-punch, draining-kiss, endure, energy-ball, expanding-force, facade, future-sight, gravity, guard-swap, helping-hand, hyper-voice, imprison, light-screen, magical-leaf, metronome, mystical-fire, pay-day, play-rough, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, reflect, rest, round, safeguard, shadow-ball, skill-swap, sleep-talk, snore, stored-power, substitute, swift, take-down, tera-blast, trick, trick-room, zen-headbutt]
+  eggMoves: [fake-out, heal-pulse, psych-up, psycho-shift]
+  tutorMoves: [expanding-force, terrain-pulse]
+
+- id: calyrex
+  name: Calyrex
+  types: [Psychic, Grass]
+  baseStats: {HP: 10, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 8}
+  abilities: {basic: [unnerve], advanced: [battle-armor, blessed-touch, regal-challenge], high: [splendorous-rider]}
+  evolution: [{stage: 1, species: Calyrex}]
+  height: 3’ 7” / 1.1m
+  size: Medium
+  weight: 17 lbs. / 7.7kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain, Taiga, Tundra]
+  capabilities: {overland: 6, swim: 5, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [as-one, {capability: naturewalk, terrains: [Forest]}, premonition, sprouter, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+1}
+  levelUpMoves: {1: [confusion, growth, mega-drain, pound], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain, psychic-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
+  tmMoves: [agility, ally-switch, baton-pass, body-press, bullet-seed, calm-mind, draining-kiss, encore, endure, energy-ball, expanding-force, facade, future-sight, giga-drain, giga-impact, grass-knot, grassy-terrain, gravity, guard-swap, helping-hand, hyper-beam, imprison, leaf-storm, light-screen, magic-room, magical-leaf, metronome, mud-shot, pay-day, pollen-puff, power-swap, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, scary-face, seed-bomb, skill-swap, sleep-talk, snarl, snore, solar-beam, solar-blade, speed-swap, stored-power, substitute, sunny-day, swift, take-down, tera-blast, tri-attack, trick, trick-room, wonder-room, zen-headbutt]
+  tutorMoves: [expanding-force]
+
+- id: calyrex-ice-rider
+  name: Calyrex Ice Rider
+  species: Calyrex
+  types: [Psychic, Ice]
+  baseStats: {HP: 10, Attack: 17, Defense: 15, Special Attack: 9, Special Defense: 13, Speed: 5}
+  abilities: {basic: [unnerve], advanced: [battle-armor, blessed-touch, regal-challenge], high: [splendorous-rider]}
+  evolution: [{stage: 1, species: Calyrex, condition: Mounting Glastrier}]
+  height: 7’ 10” / 2.4m
+  size: Large
+  weight: 1783.7 lbs. / 809.1kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain, Taiga, Tundra]
+  capabilities: {overland: 9, swim: 8, high-jump: 2, long-jump: 4, power: 6}
+  specialCapabilities: [as-one, {capability: naturewalk, terrains: [Ocean, Taiga, Tundra]}, premonition, sprouter, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+1}
+  levelUpMoves: {1: [avalanche, confusion, double-edge, double-kick, glacial-lance, growth, icicle-crash, iron-defense, mega-drain, mist, pound, stomp, swords-dance, tackle, tail-whip, take-down, taunt, thrash, torment], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
+  tmMoves: [agility, ally-switch, assurance, avalanche, baton-pass, blizzard, body-press, body-slam, bulldoze, bullet-seed, calm-mind, close-combat, crunch, draining-kiss, encore, endure, energy-ball, facade, future-sight, giga-drain, giga-impact, grass-knot, grassy-terrain, guard-swap, hail, heavy-slam, helping-hand, high-horsepower, hyper-beam, ice-beam, icicle-spear, icy-wind, imprison, iron-defense, leaf-storm, light-screen, magic-room, magical-leaf, megahorn, metronome, mud-shot, outrage, pay-day, payback, pollen-puff, power-swap, protect, psybeam, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, scary-face, seed-bomb, skill-swap, sleep-talk, smart-strike, snarl, snore, snowscape, solar-beam, solar-blade, speed-swap, stomping-tantrum, stored-power, substitute, sunny-day, superpower, swift, swords-dance, take-down, taunt, tera-blast, throat-chop, trailblaze, tri-attack, trick, trick-room, uproar, wonder-room, zen-headbutt]
+  tutorMoves: [expanding-force, lash-out]
+
+- id: calyrex-shadow-rider
+  name: Calyrex Shadow Rider
+  species: Calyrex
+  types: [Psychic, Ghost]
+  baseStats: {HP: 10, Attack: 9, Defense: 8, Special Attack: 17, Special Defense: 10, Speed: 15}
+  abilities: {basic: [unnerve], advanced: [battle-armor, blessed-touch, regal-challenge], high: [splendorous-rider]}
+  evolution: [{stage: 1, species: Calyrex, condition: Mounting Spectrier}]
+  height: 7’ 10” / 2.4m
+  size: Large
+  weight: 118.2 lbs. / 53.6kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain, Taiga, Tundra]
+  capabilities: {overland: 9, swim: 4, levitate: 8, high-jump: 2, long-jump: 4, power: 6}
+  specialCapabilities: [as-one, premonition, sprouter, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+1}
+  levelUpMoves: {1: [agility, astral-barrage, confuse-ray, confusion, disable, double-edge, double-kick, growth, haze, hex, mega-drain, nasty-plot, pound, shadow-ball, stomp, tackle, tail-whip, take-down, thrash], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain, psychic-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
+  tmMoves: [agility, ally-switch, assurance, baton-pass, body-slam, bulldoze, bullet-seed, calm-mind, confuse-ray, crunch, dark-pulse, draining-kiss, encore, endure, energy-ball, facade, foul-play, future-sight, giga-drain, giga-impact, grass-knot, grassy-terrain, guard-swap, helping-hand, hex, hyper-beam, imprison, leaf-storm, light-screen, magic-room, magical-leaf, metronome, mud-shot, nasty-plot, night-shade, pay-day, payback, phantom-force, pollen-puff, power-swap, protect, psybeam, psychic, psychic-terrain, psycho-cut, psyshock, reflect, rest, round, safeguard, scary-face, seed-bomb, shadow-ball, skill-swap, sleep-talk, snarl, snore, solar-beam, solar-blade, speed-swap, stomping-tantrum, stored-power, substitute, sunny-day, swift, take-down, taunt, tera-blast, tri-attack, trick, trick-room, uproar, will-o-wisp, wonder-room, zen-headbutt]
+  tutorMoves: [expanding-force, lash-out]
+
+- id: flittle
+  name: Flittle
+  types: [Psychic]
+  baseStats: {HP: 3, Attack: 4, Defense: 3, Special Attack: 6, Special Defense: 3, Speed: 8}
+  abilities: {basic: [anticipation, frisk], advanced: [speed-boost, desert-weather], high: [cute-charm]}
+  evolution: [{stage: 1, species: Flittle}, {stage: 2, species: Espathra, minLevel: 30}]
+  height: 0’ 08” / 0.2m
+  size: Small
+  weight: 3.3 lbs. / 1.5kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Insectivore]
+  habitat: [Desert, Grassland]
+  capabilities: {overland: 3, swim: 3, levitate: 5, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [telekinetic, underdog]
+  skills: {Athletics: 1d6, Acrobatics: 3d6, Combat: 1d6, Stealth: 4d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [peck, gust, growl], 5: [confusion], 8: [baby-doll-eyes], 11: [disarming-voice], 15: [quick-attack], 18: [psybeam], 21: [snarl], 24: [air-cutter], 27: [agility], 32: [hypnosis], 35: [uproar], 38: [air-slash], 41: [dazzling-gleam], 44: [dark-pulse], 46: [hyper-voice], 49: [future-sight], 52: [hurricane], 54: [last-resort]}
+  tmTutorMoves: [ally-switch, attract, baton-pass, calm-mind, confide, confuse-ray, double-team, endure, expanding-force, facade, foul-play, frustration, helping-hand, hidden-power, hypnosis, light-screen, mud-slap, mud-shot, pluck, pounce, protect, psychic, psychic-terrain, psyshock, rain-dance, reflect, rest, return, roost, round, sandstorm, seed-bomb, skill-swap, sleep-talk, stored-power, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, toxic, trick, trick-room, u-turn, zen-headbutt]
+  heartScaleMoves: [pluck, psychic, roost, swift]
+
+- id: espathra
+  name: Espathra
+  types: [Psychic]
+  baseStats: {HP: 10, Attack: 6, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 11}
+  abilities: {basic: [opportunist, frisk], advanced: [speed-boost, desert-weather], high: [cruelty]}
+  evolution: [{stage: 1, species: Flittle}, {stage: 2, species: Espathra, minLevel: 30}]
+  height: 6’ 03” / 1.9m
+  size: Medium
+  weight: 198.4 lbs. / 90.0kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: []
+  diet: [Carnivore]
+  habitat: [Desert, Grassland]
+  capabilities: {overland: 8, swim: 3, high-jump: 4, long-jump: 5, power: 5}
+  specialCapabilities: [{capability: mountable-x, value: 1}, telekinetic, telepath]
+  skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6, Focus: 6d6}
+  levelUpMoves: {1: [peck, gust, growl], 5: [confusion], 8: [baby-doll-eyes], 11: [disarming-voice], 15: [quick-attack], 18: [psybeam], 21: [snarl], 24: [air-cutter], 27: [agility], 32: [hypnosis], 35: [uproar], 38: [air-slash], 41: [dazzling-gleam], 44: [dark-pulse], 46: [hyper-voice], 49: [future-sight], 52: [hurricane], 54: [last-resort], Evo: [lumina-crash]}
+  tmTutorMoves: [aerial-ace, ally-switch, attract, baton-pass, body-slam, brave-bird, calm-mind, confide, confuse-ray, double-team, double-edge, drill-peck, endure, energy-ball, expanding-force, facade, feather-dance, flash-cannon, foul-play, frustration, giga-impact, helping-hand, hex, hidden-power, hyper-beam, light-screen, low-kick, mud-slap, mud-shot, night-shade, pluck, pounce, protect, psych-up, psychic, psychic-terrain, psyshock, rain-dance, reflect, rest, return, roost, round, sandstorm, seed-bomb, shadow-ball, skill-swap, sleep-talk, stored-power, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, toxic, trick, trick-room, u-turn, zen-headbutt]
+  heartScaleMoves: [drill-peck, feather-dance, pluck, psychic, roost, shadow-ball, swift]

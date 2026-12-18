@@ -71,10 +71,10 @@ function readSpecies(item, names) {
   const own = {
     ...base, key: keyOf(item.name), name: item.name, fields: {
       Type: item.types.join(' / '), 'Base Stats': statList(item.baseStats), 'Basic Abilities': item.abilities.basic.flatMap(slot), 'Advanced Abilities': item.abilities.advanced.flatMap(slot), 'High Abilities': item.abilities.high.flatMap(slot),
-      Evolution: item.evolution.map(step => [step.stage, step.species, step.minLevel && `Level ${step.minLevel}`, step.condition].filter(Boolean).join(' ')),
-      Height: `${item.height} (${item.size})`, Weight: `${item.weight} (Weight Class ${item.weightClass})`, 'Gender Ratio': typeof item.genderRatio === 'number' ? `${item.genderRatio}% Male / ${100 - item.genderRatio}% Female` : item.genderRatio,
+      Evolution: item.evolution.map(step => [step.stage, step.species, step.form, step.minLevel && `Level ${step.minLevel}`, step.condition].filter(Boolean).join(' ')),
+      Height: item.size && `${item.height} (${item.size})`, Weight: item.size && `${item.weight} (Weight Class ${item.weightClass})`, 'Gender Ratio': typeof item.genderRatio === 'number' ? `${item.genderRatio}% Male / ${100 - item.genderRatio}% Female` : item.genderRatio,
       Diet: item.diet, Habitat: item.habitat, 'Egg Groups': item.eggGroups, Capabilities: capabilities(item), Skills: dice(item.skills),
-      'Level Up Moves': Object.entries(item.levelUpMoves || {}).flatMap(([level, ids]) => moves(ids).map(name => `${level} ${name}`)), 'TM/HM Moves': moves(item.tmMoves), 'Egg Moves': moves(item.eggMoves), 'Tutor Moves': moves(item.tutorMoves), 'Heart Scale Moves': moves(item.heartScaleMoves)
+      'Level Up Moves': Object.entries(item.levelUpMoves || {}).flatMap(([level, ids]) => moves(ids).map(name => `${level} ${name}`)), 'TM/HM Moves': moves(item.tmMoves), 'Egg Moves': moves(item.eggMoves), 'Tutor Moves': moves(item.tutorMoves), 'TM/Tutor Moves': moves(item.tmTutorMoves), 'Heart Scale Moves': moves(item.heartScaleMoves)
     }
   };
   // A form with its own Base Stats is an entry of its own on the reference site.

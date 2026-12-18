@@ -1,0 +1,8 @@
+# Capabilities that the homebrew changes.
+
+changes:
+  - type: capability
+    id: naturewalk
+    set:
+      terrains: [Grassland, Forest, Wetlands, Ocean, Tundra, Mountain, Cave, Urban, Desert, Beach, Freshwater, Taiga]
+    note: The species of the homebrew also have Naturewalk for Beach, Freshwater and Taiga (decided by the user).

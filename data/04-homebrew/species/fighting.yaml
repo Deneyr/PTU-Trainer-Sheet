@@ -1,0 +1,522 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Fighting, in the order of their number.
+
+- id: farfetchd-galar
+  name: Farfetch’d Galar
+  species: Farfetch’d
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 10, Defense: 6, Special Attack: 6, Special Defense: 6, Speed: 6}
+  abilities: {basic: [scrappy, steadfast], advanced: [defiant, super-luck], high: [thrust]}
+  evolution: [{stage: 1, species: Farfetch’d, form: Galar}, {stage: 2, species: Sirfetch'D, minLevel: 25}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 92.6 lbs. / 42kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Flying, Field]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 6, swim: 2, sky: 2, high-jump: 2, long-jump: 2, power: 5}
+  specialCapabilities: [underdog, wielder]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 4d6, Stealth: 4d6+2, Perception: 4d6, Focus: 4d6+2}
+  levelUpMoves: {1: [peck, sand-attack], 5: [leer], 10: [fury-cutter], 15: [rock-smash], 20: [brutal-swing], 25: [detect], 30: [knock-off], 35: [defog], 40: [brick-break], 45: [swords-dance], 50: [slam], 55: [leaf-blade], 60: [final-gambit], 65: [brave-bird]}
+  tmMoves: [assurance, attract, body-slam, brave-bird, brick-break, brutal-swing, close-combat, endure, facade, focus-energy, helping-hand, leaf-blade, poison-jab, protect, rest, retaliate, revenge, round, sleep-talk, snore, solar-blade, steel-wing, substitute, sunny-day, superpower, swords-dance, throat-chop, work-up]
+  eggMoves: [counter, covet, curse, double-edge, feint, flail, night-slash, quick-attack, quick-guard, simple-beam, sky-attack]
+  tutorMoves: [dual-wingbeat]
+
+- id: tauros-combat-breed
+  name: Tauros Combat Breed
+  species: Tauros
+  types: [Fighting]
+  baseStats: {HP: 8, Attack: 11, Defense: 11, Special Attack: 3, Special Defense: 7, Speed: 10}
+  abilities: {basic: [intimidate, anger-point], advanced: [bully, cud-chew], high: [gore]}
+  evolution: [{stage: 1, species: Tauros, form: Combat Breed}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 253.5 lbs. / 115.0kg
+  weightClass: 5
+  genderRatio: 100
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 2, power: 9}
+  specialCapabilities: [{capability: mountable-x, value: 1}, pack-mon]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6+2, Combat: 4d6+1, Stealth: 1d6+2, Perception: 1d6+2, Focus: 3d6+2}
+  levelUpMoves: {1: [tackle, tail-whip, rock-smash], 5: [pursuit], 7: [work-up], 10: [double-kick], 13: [horn-attack], 15: [bulldoze], 17: [headbutt], 20: [brutal-swing], 22: [scary-face], 25: [reversal], 28: [zen-headbutt], 30: [counter], 33: [raging-bull], 37: [thrash], 40: [assurance], 44: [rest], 48: [swagger], 50: [earthquake], 53: [close-combat]}
+  tmTutorMoves: [attract, body-press, body-slam, bulk-up, confide, curse, dig, double-team, double-edge, drill-run, endeavor, endure, facade, frustration, giga-impact, hidden-power, high-horsepower, hyper-beam, iron-head, lash-out, outrage, protect, rain-dance, return, rock-slide, rock-tomb, round, sandstorm, sleep-talk, smart-strike, stomping-tantrum, stone-edge, substitute, sunny-day, surf, take-down, tera-blast, thief, throat-chop, toxic, trailblaze, wild-charge]
+  heartScaleMoves: [double-edge, high-horsepower, iron-head]
+
+- id: tauros-blaze-breed
+  name: Tauros Blaze Breed
+  species: Tauros
+  types: [Fighting, Fire]
+  baseStats: {HP: 8, Attack: 11, Defense: 11, Special Attack: 3, Special Defense: 7, Speed: 10}
+  abilities: {basic: [intimidate, anger-point], advanced: [fiery-crash, cud-chew], high: [gore]}
+  evolution: [{stage: 1, species: Tauros, form: Blaze Breed}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 187.4 lbs. / 85.0kg
+  weightClass: 5
+  genderRatio: 100
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 2, power: 9}
+  specialCapabilities: [{capability: mountable-x, value: 1}, firestarter, heater, pack-mon]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6+2, Combat: 4d6+1, Stealth: 1d6+2, Perception: 1d6+2, Focus: 3d6+2}
+  levelUpMoves: {1: [tackle, tail-whip, rock-smash], 5: [flame-charge], 7: [work-up], 10: [double-kick], 13: [horn-attack], 15: [bulldoze], 17: [headbutt], 20: [flame-wheel], 22: [scary-face], 25: [reversal], 28: [zen-headbutt], 30: [iron-head], 33: [raging-bull], 37: [thrash], 40: [flare-blitz], 44: [rest], 48: [swagger], 50: [earthquake], 53: [close-combat]}
+  tmTutorMoves: [attract, body-press, body-slam, bulk-up, confide, curse, dig, double-team, double-edge, drill-run, endeavor, endure, facade, fire-blast, fire-spin, flamethrower, frustration, giga-impact, heat-crash, hidden-power, high-horsepower, hyper-beam, lash-out, outrage, overheat, protect, rain-dance, return, rock-slide, rock-tomb, round, sandstorm, sleep-talk, smart-strike, stomping-tantrum, stone-edge, substitute, sunny-day, take-down, temper-flare, tera-blast, thief, toxic, trailblaze, wild-charge, will-o-wisp]
+  heartScaleMoves: [double-edge, high-horsepower]
+
+- id: tauros-aqua-breed
+  name: Tauros Aqua Breed
+  species: Tauros
+  types: [Fighting, Water]
+  baseStats: {HP: 8, Attack: 11, Defense: 11, Special Attack: 3, Special Defense: 7, Speed: 10}
+  abilities: {basic: [intimidate, anger-point], advanced: [aqua-bullet, cud-chew], high: [gore]}
+  evolution: [{stage: 1, species: Tauros, form: Aqua Breed}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 242.5 lbs. / 110.0kg
+  weightClass: 5
+  genderRatio: 100
+  eggGroups: []
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 8, swim: 6, high-jump: 1, long-jump: 3, power: 9}
+  specialCapabilities: [{capability: mountable-x, value: 1}, fountain, pack-mon]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6+2, Combat: 4d6+1, Stealth: 1d6+2, Perception: 1d6+2, Focus: 3d6+2}
+  levelUpMoves: {1: [tackle, tail-whip, rock-smash], 5: [aqua-jet], 7: [work-up], 10: [double-kick], 13: [horn-attack], 15: [bulldoze], 17: [headbutt], 20: [flip-turn], 22: [scary-face], 25: [reversal], 28: [zen-headbutt], 30: [bounce], 33: [raging-bull], 37: [thrash], 40: [wave-crash], 44: [rest], 48: [swagger], 50: [earthquake], 53: [close-combat]}
+  tmTutorMoves: [attract, body-press, body-slam, bulk-up, chilling-water, confide, curse, dig, dive, double-team, double-edge, drill-run, endeavor, endure, facade, frustration, giga-impact, hidden-power, high-horsepower, hydro-pump, hyper-beam, iron-head, lash-out, liquidation, outrage, protect, rain-dance, return, rock-slide, rock-tomb, round, sandstorm, sleep-talk, smart-strike, stomping-tantrum, stone-edge, substitute, surf, take-down, tera-blast, thief, toxic, trailblaze, water-pulse, whirlpool, wild-charge]
+  heartScaleMoves: [double-edge, high-horsepower, iron-head]
+
+- id: zapdos-galar
+  name: Zapdos Galar
+  species: Zapdos
+  types: [Fighting, Flying]
+  baseStats: {HP: 9, Attack: 13, Defense: 9, Special Attack: 9, Special Defense: 9, Speed: 10}
+  abilities: {basic: [defiant, scrappy], advanced: [{ability: type-aura, choice: Fighting}, perception], high: [stalwart]}
+  evolution: [{stage: 1, species: Zapdos, form: Galar}]
+  height: 5’ 3” / 1.6m
+  size: Large
+  weight: 128.3 lbs. / 58.2kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 10, swim: 5, sky: 5, high-jump: 4, long-jump: 5, power: 9}
+  specialCapabilities: [glow, guster, {capability: mountable-x, value: 1}, {capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 2d6+1, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [focus-energy, peck], 5: [rock-smash], 10: [light-screen], 15: [pluck], 20: [agility], 25: [ancient-power], 30: [brick-break], 35: [drill-peck], 40: [quick-guard], 45: [thunderous-kick], 50: [bulk-up], 55: [counter], 60: [detect], 65: [close-combat], 70: [reversal]}
+  tmMoves: [acrobatics, aerial-ace, agility, assurance, blaze-kick, bounce, brave-bird, brick-break, bulk-up, close-combat, coaching, double-edge, dual-wingbeat, endeavor, endure, facade, fly, focus-energy, giga-impact, helping-hand, hurricane, hyper-beam, knock-off, light-screen, low-kick, low-sweep, mega-kick, payback, protect, rain-dance, rest, retaliate, revenge, reversal, round, sandstorm, scary-face, screech, sleep-talk, snore, steel-wing, stomping-tantrum, substitute, sunny-day, superpower, swift, tailwind, take-down, taunt, tera-blast, throat-chop, trailblaze, u-turn]
+  tutorMoves: [coaching, dual-wingbeat]
+
+- id: sneasel-hisui
+  name: Sneasel Hisui
+  species: Sneasel
+  types: [Fighting, Poison]
+  baseStats: {HP: 6, Attack: 10, Defense: 6, Special Attack: 4, Special Defense: 8, Speed: 12}
+  abilities: {basic: [inner-focus, keen-eye], advanced: [ambush, poison-touch], high: [tough-claws]}
+  evolution: [{stage: 1, species: Sneasel, form: Hisui}, {stage: 2, species: Sneasler, minLevel: 30}]
+  height: 2’ 11” / 0.9m
+  size: Small
+  weight: 59.5 lbs. / 27kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Mountain, Taiga, Tundra]
+  capabilities: {overland: 7, swim: 3, high-jump: 3, long-jump: 3, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain, Tundra]}, wallclimber]
+  skills: {Athletics: 4d6+2, Acrobatics: 3d6+2, Combat: 3d6+2, Stealth: 2d6+1, Perception: 2d6, Focus: 2d6+1}
+  levelUpMoves: {1: [leer, rock-smash, scratch], 6: [taunt], 11: [swift], 12: [quick-attack], 18: [metal-claw], 24: [poison-jab], 30: [brick-break], 34: [swords-dance], 36: [hone-claws], 42: [slash], 48: [agility], 54: [screech], 60: [close-combat]}
+  tmMoves: [acid-spray, aerial-ace, agility, brick-break, bulk-up, calm-mind, close-combat, coaching, dig, endure, facade, false-swipe, fling, focus-blast, focus-punch, giga-impact, grass-knot, gunk-shot, lash-out, low-kick, low-sweep, metal-claw, nasty-plot, poison-jab, poison-tail, protect, rain-dance, rest, reversal, shadow-ball, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, spite, substitute, sunny-day, swift, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, toxic, toxic-spikes, trailblaze, vacuum-wave, venoshock, x-scissor]
+  eggMoves: [counter, double-hit, fake-out, feint, night-slash, quick-guard, switcheroo]
+  tutorMoves: [aerial-ace, bulk-up, calm-mind, drain-punch, false-swipe, focus-energy, iron-tail, poison-jab, rest, rock-smash, shadow-ball, shadow-claw, snarl, swift, x-scissor]
+
+- id: crabrawler
+  name: Crabrawler
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 8, Defense: 6, Special Attack: 4, Special Defense: 5, Speed: 6}
+  abilities: {basic: [hyper-cutter], advanced: [anger-point, iron-fist, water-absorb], high: [abominable]}
+  evolution: [{stage: 1, species: Crabrawler}, {stage: 2, species: Crabominable, minLevel: 25}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 15.4 lbs. / 7kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 3]
+  diet: [Herbivore]
+  habitat: [Beach, Grassland]
+  capabilities: {overland: 4, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [gilled, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 3d6, Perception: 2d6, Focus: 3d6}
+  levelUpMoves: {1: [bubble], 5: [rock-smash], 9: [leer], 13: [bubble-beam, pursuit], 17: [protect], 22: [brick-break, power-up-punch], 25: [dizzy-punch, slam], 29: [payback], 33: [reversal], 37: [crabhammer], 42: [iron-defense], 45: [dynamic-punch], 49: [close-combat]}
+  tmMoves: [amnesia, attract, body-slam, brick-break, brutal-swing, bulk-up, bulldoze, chilling-water, close-combat, coaching, confide, dig, double-team, drain-punch, earthquake, endeavor, endure, facade, fling, focus-blast, focus-punch, frost-breath, frustration, gunk-shot, helping-hand, hidden-power, ice-punch, iron-defense, iron-head, knock-off, liquidation, mud-shot, mud-slap, payback, protect, rain-dance, rest, return, reversal, rock-slide, rock-tomb, round, scald, sleep-talk, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, thunder-punch, toxic, upper-hand, work-up, zen-headbutt]
+  eggMoves: [amnesia, endeavor, focus-punch, superpower, wide-guard]
+  tutorMoves: [drain-punch, dual-chop, endeavor, focus-punch, ice-punch, iron-defense, iron-head, snore, superpower, thunder-punch, zen-headbutt]
+
+- id: crabominable
+  name: Crabominable
+  types: [Fighting, Ice]
+  baseStats: {HP: 10, Attack: 13, Defense: 8, Special Attack: 6, Special Defense: 7, Speed: 4}
+  abilities: {basic: [hyper-cutter], advanced: [anger-point, iron-fist, water-absorb], high: [abominable]}
+  evolution: [{stage: 1, species: Crabrawler}, {stage: 2, species: Crabominable, minLevel: 25}]
+  height: 5’ 7” / 1.7m
+  size: Large
+  weight: 396.8 lbs. / 180kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Water 3]
+  diet: [Omnivore]
+  habitat: [Tundra]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [gilled, {capability: naturewalk, terrains: [Tundra]}]
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 5d6+2, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [bubble], 5: [rock-smash], 9: [leer], 13: [pursuit], 17: [bubble-beam], 22: [brick-break, power-up-punch], 25: [dizzy-punch, slam], 29: [avalanche], 33: [reversal], 37: [ice-hammer], 42: [iron-defense], 45: [dynamic-punch], 49: [close-combat], Evo: [ice-punch]}
+  tmMoves: [amnesia, attract, avalanche, blizzard, body-press, body-slam, brick-break, brutal-swing, bulk-up, bulldoze, chilling-water, close-combat, coaching, confide, dig, double-team, drain-punch, earthquake, endeavor, endure, facade, fling, focus-blast, focus-punch, frost-breath, frustration, giga-impact, gunk-shot, hail, hard-press, helping-hand, hidden-power, hyper-beam, ice-beam, ice-punch, ice-spinner, icy-wind, iron-defense, iron-head, knock-off, liquidation, mud-shot, mud-slap, payback, protect, rain-dance, rest, return, reversal, rock-slide, rock-tomb, round, scald, scary-face, sleep-talk, snowscape, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, thunder-punch, toxic, upper-hand, work-up, zen-headbutt]
+  tutorMoves: [block, drain-punch, dual-chop, endeavor, focus-punch, ice-punch, icy-wind, iron-defense, iron-head, protect, snore, superpower, thunder-punch, zen-headbutt]
+  heartScaleMoves: [protect]
+
+- id: passimian
+  name: Passimian
+  types: [Fighting]
+  baseStats: {HP: 10, Attack: 12, Defense: 9, Special Attack: 4, Special Defense: 6, Speed: 8}
+  abilities: {basic: [defiant, teamwork], advanced: [bodyguard, receiver], high: [celebrate]}
+  evolution: [{stage: 1, species: Passimian}]
+  height: 6’ 7” / 2m
+  size: Large
+  weight: 182.5 lbs. / 82.8kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Herbivore]
+  habitat: [Rainforest]
+  capabilities: {overland: 8, swim: 5, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest]}, pack-mon]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6+1, Combat: 3d6+1, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [leer, tackle], 5: [rock-smash], 10: [focus-energy], 15: [beat-up], 18: [scary-face], 22: [take-down], 25: [bestow], 29: [thrash], 30: [fling], 32: [bulk-up], 36: [double-edge], 43: [close-combat], 46: [reversal], 50: [giga-impact]}
+  tmMoves: [acrobatics, aerial-ace, assurance, attract, baton-pass, beat-up, body-slam, brick-break, brutal-swing, bulk-up, bulldoze, chilling-water, close-combat, coaching, confide, curse, double-edge, double-team, drain-punch, earthquake, electroweb, endure, energy-ball, facade, fling, focus-blast, focus-energy, focus-punch, frustration, giga-impact, grass-knot, gunk-shot, gyro-ball, hidden-power, hyper-beam, iron-head, iron-tail, knock-off, low-kick, low-sweep, mega-kick, mega-punch, pain-split, payback, protect, rain-dance, rest, retaliate, return, revenge, reversal, rock-slide, rock-tomb, round, scary-face, seed-bomb, shadow-ball, sleep-talk, smack-down, snore, substitute, sunny-day, superpower, swagger, take-down, taunt, tera-blast, thief, toxic, trailblaze, u-turn, upper-hand, uproar, vacuum-wave, work-up]
+  eggMoves: [counter, feint, iron-head, knock-off, quick-attack, quick-guard, seismic-toss, vital-throw]
+  tutorMoves: [block, coaching, drain-punch, electroweb, endeavor, focus-punch, gunk-shot, iron-head, iron-tail, knock-off, laser-focus, seed-bomb, shock-wave, snatch, snore, superpower, uproar]
+
+- id: marshadow
+  name: Marshadow
+  types: [Fighting, Ghost]
+  baseStats: {HP: 9, Attack: 13, Defense: 8, Special Attack: 9, Special Defense: 9, Speed: 13}
+  abilities: {basic: [technician], advanced: [ambush, run-away, copy-master], high: [fade-away]}
+  evolution: [{stage: 1, species: Marshadow}]
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 7}
+  specialCapabilities: [darkvision, dead-silent, invisibility, phasing, shadow-meld, stealth]
+  skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 5d6, Stealth: 5d6+3, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [assurance, copycat, counter, drain-punch, feint, fire-punch, ice-punch, laser-focus, pursuit, shadow-sneak, thunder-punch], 5: [force-palm], 9: [role-play], 15: [rolling-kick], 18: [shadow-punch], 35: [jump-kick], 41: [psych-up], 45: [spectral-thief, sucker-punch], 50: [close-combat], 60: [endeavor]}
+  tmMoves: [acrobatics, agility, assurance, aura-sphere, blaze-kick, bounce, brick-break, bulk-up, calm-mind, close-combat, confide, double-team, drain-punch, echoed-voice, endure, facade, false-swipe, fire-punch, fling, focus-blast, foul-play, frustration, giga-impact, grass-knot, hex, hidden-power, hyper-beam, ice-punch, iron-head, low-kick, low-sweep, mega-kick, mega-punch, outrage, payback, phantom-force, poison-jab, protect, psych-up, rest, return, revenge, reversal, rock-slide, rock-tomb, round, shadow-ball, shadow-claw, sleep-talk, smack-down, snore, stone-edge, substitute, superpower, swagger, swift, thief, throat-chop, thunder-punch, toxic, will-o-wisp, work-up, zen-headbutt]
+  tutorMoves: [bounce, coaching, drain-punch, endeavor, fire-punch, focus-punch, foul-play, ice-punch, iron-head, knock-off, laser-focus, last-resort, low-kick, outrage, poltergeist, role-play, skitter-smack, snatch, snore, superpower, throat-chop, thunder-punch, zen-headbutt]
+
+- id: clobbopus
+  name: Clobbopus
+  types: [Fighting]
+  baseStats: {HP: 5, Attack: 7, Defense: 6, Special Attack: 5, Special Defense: 5, Speed: 3}
+  abilities: {basic: [limber, inner-focus], advanced: [technician, delayed-reaction], high: [regenerator]}
+  evolution: [{stage: 1, species: Clobbopus}, {stage: 2, species: Grapploct, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 8.8 lbs. / 4kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Water 1, Humanshape]
+  diet: [Omnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 4, swim: 5, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [gilled, underdog]
+  skills: {Athletics: 2d6+3, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 2d6}
+  levelUpMoves: {1: [leer, rock-smash], 5: [feint], 10: [bind], 15: [detect], 20: [brick-break], 25: [bulk-up], 30: [submission], 35: [taunt], 40: [reversal], 45: [superpower]}
+  tmMoves: [attract, body-slam, brick-break, brine, bulk-up, close-combat, dive, endure, facade, focus-blast, ice-punch, liquidation, mega-punch, mud-shot, muddy-water, payback, protect, rest, retaliate, revenge, reversal, round, sleep-talk, snore, substitute, superpower, taunt, waterfall, work-up]
+  eggMoves: [circle-throw, pain-split, power-up-punch, seismic-toss, soak, sucker-punch]
+  tutorMoves: [coaching]
+
+- id: grapploct
+  name: Grapploct
+  types: [Fighting]
+  baseStats: {HP: 8, Attack: 12, Defense: 9, Special Attack: 7, Special Defense: 8, Speed: 4}
+  abilities: {basic: [limber, inner-focus], advanced: [technician, analytic], high: [regenerator]}
+  evolution: [{stage: 1, species: Clobbopus}, {stage: 2, species: Grapploct, minLevel: 30}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 86 lbs. / 39kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Water 1, Humanshape]
+  diet: [Omnivore]
+  habitat: [Ocean]
+  capabilities: {overland: 6, swim: 7, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [gilled]
+  skills: {Athletics: 4d6+3, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [leer, rock-smash], 15: [detect], 20: [brick-break], 25: [bulk-up], 30: [submission], 35: [taunt], 40: [reversal], 45: [superpower], 50: [topsy-turvy], Evo: [octolock]}
+  tmMoves: [attract, body-slam, brick-break, brine, brutal-swing, bulk-up, close-combat, dig, dive, drain-punch, endure, facade, focus-blast, giga-impact, hydro-pump, hyper-beam, ice-punch, liquidation, mega-punch, mud-shot, muddy-water, payback, protect, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snore, stomping-tantrum, substitute, superpower, surf, taunt, waterfall, whirlpool, work-up]
+  tutorMoves: [bind, coaching, feint, octazooka, skitter-smack]
+  heartScaleMoves: [bind, feint, octazooka]
+
+- id: sirfetchd
+  name: Sirfetch'D
+  types: [Fighting]
+  baseStats: {HP: 6, Attack: 14, Defense: 10, Special Attack: 7, Special Defense: 8, Speed: 7}
+  abilities: {basic: [scrappy, steadfast], advanced: [lancer, super-luck], high: [parry]}
+  evolution: [{stage: 1, species: Farfetch’d, form: Galar}, {stage: 2, species: Sirfetch'D, minLevel: 25}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 257.9 lbs. / 117kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Flying, Field]
+  diet: [Herbivore]
+  habitat: [Grassland]
+  capabilities: {overland: 8, swim: 3, sky: 2, high-jump: 3, long-jump: 3, power: 7}
+  specialCapabilities: [wielder]
+  skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 6d6+1, Stealth: 4d6, Perception: 5d6, Focus: 5d6+2}
+  levelUpMoves: {1: [peck, sand-attack], 15: [rock-smash], 20: [brutal-swing], 25: [detect], 30: [knock-off], 35: [defog], 40: [brick-break], 45: [swords-dance], 50: [slam], 55: [leaf-blade], 60: [final-gambit], 65: [brave-bird], 70: [meteor-assault], Evo: [iron-defense]}
+  tmMoves: [assurance, attract, body-slam, brave-bird, brick-break, brutal-swing, close-combat, endure, facade, focus-energy, helping-hand, iron-defense, leaf-blade, poison-jab, protect, rest, retaliate, revenge, round, sleep-talk, snore, solar-blade, steel-wing, substitute, sunny-day, superpower, swords-dance, throat-chop, work-up]
+  tutorMoves: [coaching, dual-wingbeat, first-impression, fury-cutter, grassy-glide, leer]
+  heartScaleMoves: [first-impression, fury-cutter, leer]
+
+- id: falinks
+  name: Falinks
+  types: [Fighting]
+  baseStats: {HP: 7, Attack: 10, Defense: 10, Special Attack: 7, Special Defense: 6, Speed: 8}
+  abilities: {basic: [battle-armor, teamwork], advanced: [defiant, pack-hunt], high: [bulletproof]}
+  evolution: [{stage: 1, species: Falinks}]
+  height: 9’ 10” / 3m
+  size: Huge
+  weight: 136.7 lbs. / 62kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: [Fairy, Mineral]
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 9}
+  specialCapabilities: [mindlock, pack-mon]
+  skills: {Athletics: 5d6, Acrobatics: 4d6, Combat: 5d6, Stealth: 3d6, Perception: 6d6, Focus: 5d6}
+  levelUpMoves: {1: [protect, tackle], 5: [rock-smash], 10: [focus-energy], 15: [headbutt], 20: [bulk-up], 25: [endure], 30: [reversal], 35: [first-impression], 40: [no-retreat], 45: [iron-defense], 50: [close-combat], 55: [megahorn], 60: [counter]}
+  tmMoves: [agility, assurance, beat-up, body-press, body-slam, brick-break, bulk-up, close-combat, coaching, endeavor, endure, facade, false-swipe, focus-blast, focus-energy, giga-impact, helping-hand, high-horsepower, hyper-beam, iron-defense, iron-head, knock-off, lunge, megahorn, payback, poison-jab, protect, psych-up, rain-dance, rest, retaliate, revenge, reversal, rock-slide, rock-tomb, round, screech, sleep-talk, smart-strike, snore, substitute, sunny-day, superpower, swords-dance, take-down, tera-blast, throat-chop, trailblaze, upper-hand, uproar, zen-headbutt]
+  tutorMoves: [coaching]
+
+- id: zamazenta-hero-of-many-battles-forme
+  name: Zamazenta Hero Of Many Battles Forme
+  species: Zamazenta
+  types: [Fighting]
+  baseStats: {HP: 9, Attack: 12, Defense: 14, Special Attack: 8, Special Defense: 14, Speed: 14}
+  abilities: {basic: [dauntless-shield], advanced: [stamina, friend-guard, fade-away], high: [bulletproof]}
+  evolution: [{stage: 1, species: Zamazenta}]
+  height: 9’ 6” / 2.9m
+  size: Huge
+  weight: 463 lbs. / 210kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest]
+  capabilities: {overland: 9, swim: 5, high-jump: 3, long-jump: 3, power: 9}
+  specialCapabilities: [aura-reader, forme-change, invisibility, {capability: mountable-x, value: 2}, phasing, weapon-bond]
+  skills: {Athletics: 5d6, Acrobatics: 4d6, Combat: 5d6, Stealth: 5d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [bite, howl, metal-burst, metal-claw, quick-attack, wide-guard], 11: [slash], 22: [iron-defense], 33: [iron-head], 44: [laser-focus], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
+  tmMoves: [agility, body-press, body-slam, brick-break, close-combat, coaching, crunch, dazzling-gleam, dig, endure, facade, fire-fang, flash-cannon, focus-blast, focus-energy, giga-impact, guard-swap, heavy-slam, helping-hand, hyper-beam, hyper-voice, ice-fang, imprison, iron-defense, iron-head, iron-tail, light-screen, metal-claw, payback, play-rough, power-swap, protect, psychic-fangs, rain-dance, reflect, rest, retaliate, revenge, reversal, roar, round, safeguard, sandstorm, scary-face, sleep-talk, snarl, snore, solar-beam, steel-beam, stone-edge, substitute, sunny-day, swift, tail-slap, take-down, tera-blast, thunder-fang, trailblaze, wild-charge, work-up]
+  tutorMoves: [coaching, steel-beam]
+
+- id: zamazenta-crowned-shield-forme
+  name: Zamazenta Crowned Shield Forme
+  species: Zamazenta
+  types: [Fighting, Steel]
+  baseStats: {HP: 9, Attack: 12, Defense: 14, Special Attack: 8, Special Defense: 14, Speed: 14}
+  abilities: {basic: [dauntless-shield], advanced: [stamina, friend-guard, sprint], high: [bulletproof]}
+  evolution: [{stage: 1, species: Zamazenta}]
+  height: 9’ 6” / 2.9m
+  size: Huge
+  weight: 463 lbs. / 210kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest]
+  capabilities: {overland: 9, swim: 5, high-jump: 3, long-jump: 3, power: 11}
+  specialCapabilities: [aura-pulse, aura-reader, forme-change, {capability: mountable-x, value: 2}, weapon-bond]
+  skills: {Athletics: 6d6+2, Acrobatics: 4d6, Combat: 6d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+2}
+  levelUpMoves: {1: [bite, howl, metal-burst, metal-claw, quick-attack, wide-guard], 11: [slash], 22: [iron-defense], 33: [iron-head], 44: [laser-focus], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
+  tmMoves: [agility, body-press, body-slam, brick-break, close-combat, crunch, dazzling-gleam, dig, endure, facade, fire-fang, flash-cannon, focus-blast, focus-energy, giga-impact, guard-swap, heavy-slam, helping-hand, hyper-beam, hyper-voice, ice-fang, imprison, iron-defense, iron-head, iron-tail, light-screen, metal-claw, payback, play-rough, power-swap, protect, psychic-fangs, rain-dance, reflect, rest, retaliate, revenge, reversal, roar, round, safeguard, sandstorm, scary-face, sleep-talk, snarl, snore, solar-beam, steel-beam, stone-edge, substitute, sunny-day, swift, tail-slap, take-down, tera-blast, thunder-fang, trailblaze, wild-charge, work-up]
+  tutorMoves: [coaching, steel-beam]
+
+- id: kubfu
+  name: Kubfu
+  types: [Fighting]
+  baseStats: {HP: 6, Attack: 9, Defense: 6, Special Attack: 5, Special Defense: 5, Speed: 7}
+  abilities: {basic: [inner-focus], advanced: [hustle, guts, aura-storm], high: [empower]}
+  evolution: [{stage: 1, species: Kubfu}, {stage: 2, species: Urshifu, form: Single Strike Form, minLevel: 30}, {stage: 2, species: Urshifu, form: Rapid Strike Form, minLevel: 30}]
+  height: 2’ 0” / 0.6m
+  size: Small
+  weight: 26.5 lbs. / 12kg
+  weightClass: 2
+  genderRatio: 87.5
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 6, swim: 4, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 3d6+1, Combat: 4d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {1: [leer, rock-smash], 4: [endure], 8: [focus-energy], 12: [aerial-ace], 16: [scary-face], 20: [headbutt], 24: [brick-break], 28: [detect], 32: [bulk-up], 36: [iron-head], 40: [dynamic-punch], 44: [counter], 48: [close-combat], 52: [focus-punch]}
+  tmMoves: [acrobatics, aerial-ace, attract, body-slam, brick-break, bulk-up, close-combat, dig, double-edge, endure, facade, fire-punch, fling, focus-energy, focus-punch, helping-hand, ice-punch, iron-head, low-kick, low-sweep, mega-kick, mega-punch, metal-claw, protect, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snore, substitute, superpower, swords-dance, take-down, tera-blast, thunder-punch, u-turn, work-up, zen-headbutt]
+  tutorMoves: [coaching]
+
+- id: urshifu-single-strike-form
+  name: Urshifu Single Strike Form
+  species: Urshifu
+  types: [Fighting, Dark]
+  baseStats: {HP: 10, Attack: 13, Defense: 10, Special Attack: 6, Special Defense: 6, Speed: 10}
+  abilities: {basic: [unseen-fist], advanced: [sprint, prime-fury, aura-storm], high: [{ability: type-aura, choice: Dark}]}
+  evolution: [{stage: 1, species: Kubfu}, {stage: 2, species: Urshifu, form: Single Strike Form, minLevel: 30}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 231.5 lbs. / 105kg
+  weightClass: 5
+  genderRatio: 87.5
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 8, swim: 6, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [darkvision, {capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 5d6+1, Acrobatics: 4d6+1, Combat: 6d6, Stealth: 2d6+1, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [leer, rock-smash], 12: [aerial-ace], 16: [scary-face], 20: [headbutt], 24: [brick-break], 28: [detect], 32: [bulk-up], 36: [iron-head], 40: [dynamic-punch], 44: [counter], 48: [close-combat], 52: [focus-punch], Evo: [wicked-blow]}
+  tmMoves: [acrobatics, aerial-ace, assurance, attract, aura-sphere, beat-up, body-press, body-slam, brick-break, bulk-up, close-combat, coaching, crunch, dark-pulse, darkest-lariat, dig, double-edge, drain-punch, endure, facade, false-swipe, fire-punch, fling, focus-blast, focus-energy, focus-punch, foul-play, giga-impact, helping-hand, ice-punch, iron-defense, iron-head, lash-out, low-kick, low-sweep, mega-kick, mega-punch, metal-claw, payback, poison-jab, protect, rest, retaliate, revenge, reversal, roar, rock-slide, rock-tomb, round, scary-face, sleep-talk, snarl, snore, stone-edge, substitute, superpower, swift, swords-dance, take-down, taunt, tera-blast, throat-chop, thunder-punch, trailblaze, u-turn, work-up, zen-headbutt]
+  tutorMoves: [coaching, endure, focus-energy, lash-out, sucker-punch]
+  heartScaleMoves: [endure, focus-energy, sucker-punch]
+
+- id: urshifu-rapid-strike-form
+  name: Urshifu Rapid Strike Form
+  species: Urshifu
+  types: [Fighting, Water]
+  baseStats: {HP: 10, Attack: 13, Defense: 10, Special Attack: 6, Special Defense: 6, Speed: 10}
+  abilities: {basic: [unseen-fist], advanced: [celebrate, prime-fury, aura-storm], high: [{ability: type-aura, choice: Water}]}
+  evolution: [{stage: 1, species: Kubfu}, {stage: 2, species: Urshifu, form: Rapid Strike Form, minLevel: 30}]
+  height: 6’ 3” / 1.9m
+  size: Large
+  weight: 231.5 lbs. / 105kg
+  weightClass: 5
+  genderRatio: 87.5
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 7, swim: 7, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [fountain, {capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 5d6+1, Acrobatics: 4d6+1, Combat: 6d6, Stealth: 2d6+1, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [leer, rock-smash], 12: [aerial-ace], 16: [scary-face], 20: [headbutt], 24: [brick-break], 28: [detect], 32: [bulk-up], 36: [iron-head], 40: [dynamic-punch], 44: [counter], 48: [close-combat], 52: [focus-punch], Evo: [surging-strikes]}
+  tmMoves: [acrobatics, aerial-ace, attract, aura-sphere, body-press, body-slam, brick-break, brine, bulk-up, chilling-water, close-combat, coaching, dig, dive, double-edge, drain-punch, endure, facade, false-swipe, fire-punch, fling, focus-blast, focus-energy, focus-punch, giga-impact, helping-hand, ice-punch, ice-spinner, iron-defense, iron-head, liquidation, low-kick, low-sweep, mega-kick, mega-punch, poison-jab, protect, rain-dance, rest, retaliate, revenge, reversal, rock-slide, rock-tomb, round, scald, scary-face, sleep-talk, snore, stone-edge, substitute, superpower, swift, swords-dance, take-down, taunt, tera-blast, thunder-punch, trailblaze, u-turn, waterfall, whirlpool, work-up, zen-headbutt]
+  tutorMoves: [aqua-jet, coaching, endure, focus-energy]
+  heartScaleMoves: [aqua-jet, endure, focus-energy]
+
+- id: sneasler
+  name: Sneasler
+  types: [Fighting, Poison]
+  baseStats: {HP: 8, Attack: 13, Defense: 6, Special Attack: 4, Special Defense: 8, Speed: 12}
+  abilities: {basic: [pressure, prime-fury], advanced: [ambush, poison-touch], high: [tough-claws]}
+  evolution: [{stage: 1, species: Sneasel, form: Hisui}, {stage: 2, species: Sneasler, minLevel: 30}]
+  height: 4’ 3” / 1. 3m
+  size: Medium
+  weight: 94.8 lbs. / 43kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Omnivore]
+  habitat: [Cave, Taiga, Tundra]
+  capabilities: {overland: 8, swim: 4, high-jump: 3, long-jump: 3, power: 3}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain, Tundra]}, wallclimber]
+  skills: {Athletics: 5d6+2, Acrobatics: 5d6+1, Combat: 4d6+2, Stealth: 3d6+1, Perception: 3d6, Focus: 3d6+2}
+  levelUpMoves: {1: [leer, scratch], 6: [rock-smash, taunt], 11: [swift], 12: [quick-attack], 18: [metal-claw], 24: [poison-jab], 30: [brick-break], 34: [swords-dance], 36: [hone-claws], 42: [slash], 48: [agility], 54: [screech], 60: [close-combat], Evo: [dire-claw]}
+  tmMoves: [acid-spray, acrobatics, aerial-ace, agility, brick-break, bulk-up, calm-mind, close-combat, coaching, dig, endure, facade, false-swipe, fire-punch, fling, focus-blast, focus-punch, giga-impact, grass-knot, gunk-shot, hyper-beam, lash-out, low-kick, low-sweep, metal-claw, nasty-plot, poison-jab, poison-tail, protect, rain-dance, rest, reversal, rock-slide, rock-tomb, shadow-ball, shadow-claw, sleep-talk, sludge-bomb, sludge-wave, spite, substitute, sunny-day, swift, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, toxic, toxic-spikes, trailblaze, u-turn, upper-hand, vacuum-wave, venoshock, x-scissor]
+  tutorMoves: [fling]
+  heartScaleMoves: [fling]
+
+- id: annihilape
+  name: Annihilape
+  types: [Fighting, Ghost]
+  baseStats: {HP: 10, Attack: 12, Defense: 8, Special Attack: 5, Special Defense: 9, Speed: 9}
+  abilities: {basic: [vital-spirit, defiant], advanced: [anger-point, prime-fury], high: [enduring-rage]}
+  evolution: [{stage: 1, species: Mankey}, {stage: 2, species: Primeape, minLevel: 25}, {stage: 3, species: Annihilape, minLevel: 35}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 123.5 lbs. / 56.0kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest, Grassland, Mountain]
+  capabilities: {overland: 8, swim: 3, high-jump: 3, long-jump: 4, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Forest, Mountain]}, breathless]
+  skills: {Athletics: 6d6+2, Acrobatics: 6d6+2, Combat: 6d6+1, Stealth: 2d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [scratch, leer, rock-smash], 3: [focus-energy], 6: [swagger], 8: [low-kick], 12: [seismic-toss], 15: [bulldoze], 18: [screech], 20: [fury-swipes], 23: [punishment], 25: [submission], 28: [stomping-tantrum], 30: [rage-fist], 33: [counter], 37: [cross-chop], 41: [thrash], 44: [assurance], 47: [close-combat], 50: [outrage], 53: [final-gambit], Evo: [shadow-punch]}
+  tmTutorMoves: [acrobatics, aerial-ace, attract, beat-up, body-slam, brick-break, bulk-up, coaching, confide, covet, curse, dig, double-team, double-edge, drain-punch, dual-chop, dynamic-punch, earthquake, encore, endeavor, endure, facade, fire-punch, fling, focus-blast, focus-punch, foresight, frustration, giga-impact, gunk-shot, helping-hand, hidden-power, hyper-beam, ice-punch, karate-chop, lash-out, low-sweep, meditate, mega-kick, mega-punch, metronome, night-shade, night-slash, overheat, payback, phantom-force, poison-jab, poltergeist, power-trip, protect, rain-dance, rest, return, revenge, reversal, rock-slide, rock-tomb, round, scary-face, seed-bomb, shadow-ball, shadow-claw, sleep-talk, smack-down, smelling-salts, snore, spite, stealth-rock, stone-edge, substitute, sunny-day, swift, take-down, taunt, tera-blast, thief, throat-chop, thunder, thunder-punch, thunderbolt, toxic, u-turn, uproar, vacuum-wave]
+  heartScaleMoves: [covet, fling, karate-chop, poltergeist, spite]
+
+- id: iron-hands
+  name: Iron Hands
+  types: [Fighting, Electric]
+  baseStats: {HP: 15, Attack: 14, Defense: 11, Special Attack: 5, Special Defense: 7, Speed: 5}
+  abilities: {basic: [quark-drive], advanced: [sumo-stance, guts, galvanize], high: [iron-fist]}
+  evolution: [{stage: 1, species: Iron Hands}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 839.3 lbs. / 380.7kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Ergovore]
+  habitat: [Cave, Mountain]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 14}
+  specialCapabilities: [breathless, glow, magnetic, reach]
+  skills: {Athletics: 5d6+2, Acrobatics: 1d6, Combat: 5d6, Stealth: 1d6, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {1: [sand-attack, tackle, focus-energy, rock-smash, bullet-punch], 4: [fake-out], 6: [surge], 8: [whirlwind], 12: [force-palm], 14: [spark], 16: [slam], 18: [arm-thrust], 20: [seismic-toss], 24: [thunder-punch], 28: [charge], 30: [brick-break], 32: [wild-charge], 36: [heavy-slam], 40: [detect], 44: [close-combat], 48: [belly-drum], 52: [focus-punch]}
+  tmTutorMoves: [attract, body-press, body-slam, bulldoze, confide, double-team, double-edge, drain-punch, earthquake, electric-terrain, endure, facade, fire-punch, fling, focus-blast, frustration, giga-impact, hard-press, hidden-power, hyper-beam, ice-punch, iron-defense, iron-head, low-kick, low-sweep, metronome, play-rough, protect, rest, return, reversal, rock-slide, rock-tomb, round, scary-face, sleep-talk, stomping-tantrum, substitute, supercell-slam, swagger, swords-dance, take-down, tera-blast, thunder, thunderbolt, toxic, volt-switch]
+  heartScaleMoves: [body-press, electric-terrain, fire-punch, ice-punch]
+
+- id: iron-valiant
+  name: Iron Valiant
+  types: [Fighting, Fairy]
+  baseStats: {HP: 7, Attack: 13, Defense: 9, Special Attack: 12, Special Defense: 6, Speed: 12}
+  abilities: {basic: [quark-drive], advanced: [download, cruelty, sharpness], high: [trace]}
+  evolution: [{stage: 1, species: Iron Valiant}]
+  height: 4’ 7” / 1.4m
+  size: Medium
+  weight: 77.2 lbs. / 35.0kg
+  weightClass: 3
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Ergovore]
+  habitat: [Forest, Urban]
+  capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 7}
+  specialCapabilities: [aura-reader, breathless, darkvision, glow, magnetic, {capability: naturewalk, terrains: [Urban]}, stealth, telekinetic, telepath, wielder]
+  skills: {Athletics: 4d6, Acrobatics: 2d6+2, Combat: 6d6+4, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6+3}
+  levelUpMoves: {1: [disable, double-team, shadow-sneak, butterfly-knife, vacuum-wave], 4: [feint], 8: [confusion], 12: [hypnosis], 14: [force-palm], 16: [draining-kiss], 20: [knock-off], 24: [magical-leaf], 26: [psycho-cut], 28: [aura-sphere], 30: [spirit-break], 32: [wide-guard, quick-guard], 34: [mystical-fire], 36: [sacred-sword], 40: [moonblast], 42: [leaf-blade], 44: [future-sight], 48: [destiny-bond], 52: [close-combat]}
+  tmTutorMoves: [aerial-ace, agility, attract, brick-break, calm-mind, charge-beam, coaching, confide, confuse-ray, cross-poison, dazzling-gleam, drain-punch, electric-terrain, encore, endure, energy-ball, expanding-force, facade, false-swipe, fire-punch, fling, focus-blast, frustration, giga-impact, grass-knot, helping-hand, hex, hidden-power, hyper-beam, hyper-voice, ice-punch, icy-wind, imprison, light-screen, liquidation, low-kick, metronome, misty-terrain, poison-jab, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, reflect, rest, return, reversal, round, shadow-ball, shadow-claw, skill-swap, sleep-talk, stored-power, substitute, swagger, swift, swords-dance, taunt, tera-blast, throat-chop, thunder-punch, thunder-wave, thunderbolt, toxic, trick, trick-room, x-scissor, zen-headbutt]
+  heartScaleMoves: [aerial-ace, dazzling-gleam, electric-terrain, false-swipe, psychic]
+
+- id: koraidon
+  name: Koraidon
+  types: [Fighting, Dragon]
+  baseStats: {HP: 10, Attack: 14, Defense: 12, Special Attack: 9, Special Defense: 10, Speed: 14}
+  abilities: {basic: [mold-breaker, sprint], advanced: [regal-challenge, noble-steed], high: [orichalcum-pulse]}
+  evolution: [{stage: 1, species: Koraidon}]
+  height: 8’ 2” / 2.5m
+  size: Large
+  weight: 668.0 lbs. / 303.0kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain, Cave, Grassland]
+  capabilities: {overland: 10, swim: 7, high-jump: 5, long-jump: 6, power: 9, sky: 8}
+  specialCapabilities: [{capability: mountable-x, value: 4}, materializer, wallclimber]
+  skills: {Athletics: 6d6, Acrobatics: 6d6, Combat: 5d6, Stealth: 2d6, Perception: 3d6, Focus: 2d6}
+  levelUpMoves: {1: [sunny-day, rock-smash, dragon-rage, draco-jet], 4: [flame-charge], 8: [ancient-power], 12: [breaking-swipe], 16: [force-palm], 20: [agility], 24: [dragon-claw], 26: [brick-break], 28: [fire-punch], 32: [drain-punch], 34: [redline], 36: [screech], 38: [collision-course], 40: [counter], 44: [outrage], 48: [close-combat], 52: [flare-blitz], 56: [giga-impact]}
+  tmTutorMoves: [acrobatics, ancient-power, body-press, body-slam, bulk-up, bulldoze, crunch, dig, double-edge, draco-meteor, dragon-cheer, dragon-dance, dragon-pulse, dragon-tail, dual-wingbeat, endure, facade, fire-blast, fire-fang, fire-spin, flamethrower, focus-blast, focus-punch, heat-crash, heat-wave, heavy-slam, helping-hand, hyper-beam, ice-fang, iron-head, low-kick, low-sweep, meteor-beam, mud-shot, mud-slap, overheat, protect, rest, reversal, roar, scale-shot, scary-face, shadow-claw, sleep-talk, snarl, solar-beam, solar-blade, stomping-tantrum, substitute, swords-dance, take-down, taunt, temper-flare, tera-blast, thunder-fang, u-turn, uproar, wild-charge, zen-headbutt]
+  heartScaleMoves: [body-press, flamethrower, iron-head]

@@ -1,0 +1,277 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Fairy, in the order of their number.
+
+- id: comfey
+  name: Comfey
+  types: [Fairy]
+  baseStats: {HP: 5, Attack: 5, Defense: 9, Special Attack: 8, Special Defense: 11, Speed: 10}
+  abilities: {basic: [flower-power, flower-veil], advanced: [triage, natural-cure], high: [healer]}
+  evolution: [{stage: 1, species: Comfey}]
+  height: 0’ 4” / 0.1m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: 25
+  eggGroups: [Plant]
+  diet: [Phototroph]
+  habitat: [Forest, Rainforest]
+  capabilities: {overland: 2, swim: 1, levitate: 6, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [alluring, sticky-hold, threaded]
+  skills: {Athletics: 2d6, Acrobatics: 3d6+2, Combat: 1d6, Stealth: 4d6, Perception: 3d6+1, Focus: 4d6}
+  levelUpMoves: {1: [flower-shield, growth, helping-hand, vine-whip, wrap], 4: [leech-seed], 7: [draining-kiss], 10: [magical-leaf], 12: [charm], 18: [synthesis], 19: [sweet-kiss], 22: [natural-gift], 24: [grass-knot], 25: [petal-blizzard], 30: [floral-healing], 31: [sweet-scent], 36: [aromatherapy, bind], 39: [play-rough], 40: [petal-dance], 46: [grassy-terrain]}
+  tmMoves: [acrobatics, alluring-voice, ally-switch, amnesia, attract, bullet-seed, calm-mind, charm, confide, dazzling-gleam, disarming-voice, double-team, draining-kiss, echoed-voice, encore, endure, energy-ball, facade, fling, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, helping-hand, hidden-power, hyper-beam, knock-off, light-screen, magical-leaf, nature-power, pain-split, petal-blizzard, play-rough, pollen-puff, protect, psych-up, rest, return, round, safeguard, seed-bomb, sleep-talk, snore, solar-beam, stored-power, substitute, sunny-day, swagger, swift, tailwind, taunt, tera-blast, thief, toxic, trailblaze, trick, trick-room, u-turn]
+  eggMoves: [after-you, amnesia, endure, leaf-tornado, lucky-chant, worry-seed]
+  tutorMoves: [after-you, ally-switch, bind, covet, defog, giga-drain, grassy-glide, heal-bell, helping-hand, magic-coat, pain-split, role-play, seed-bomb, snore, synthesis, tailwind, telekinesis, trick, worry-seed]
+
+- id: milcery
+  name: Milcery
+  types: [Fairy]
+  baseStats: {HP: 5, Attack: 4, Defense: 4, Special Attack: 5, Special Defense: 6, Speed: 3}
+  abilities: {basic: [sweet-veil, aroma-veil], advanced: [spinning-dance, flavorful-aroma], high: [absorb-force]}
+  evolution: [{stage: 1, species: Milcery}, {stage: 2, species: Alcremie, minLevel: 20, condition: Sweet Item Keepsake}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 0.7 lbs. / 0.3kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy, Indeterminate]
+  diet: [Herbivore]
+  habitat: [Urban]
+  capabilities: {overland: 2, swim: 2, levitate: 4, high-jump: 1, long-jump: 1, power: 1}
+  specialCapabilities: [alluring, amorphous, sticky-hold, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [aromatic-mist, tackle], 5: [sweet-kiss], 10: [sweet-scent], 15: [draining-kiss], 20: [aromatherapy, charm], 25: [attract], 30: [acid-armor], 35: [dazzling-gleam], 40: [recover], 45: [misty-terrain], 50: [entrainment]}
+  tmMoves: [attract, charm, dazzling-gleam, draining-kiss, endure, facade, fling, helping-hand, misty-terrain, protect, rest, round, sleep-talk, snore, stored-power, substitute, tera-blast]
+  eggMoves: [baby-doll-eyes, last-resort]
+
+- id: alcremie
+  name: Alcremie
+  types: [Fairy]
+  baseStats: {HP: 7, Attack: 6, Defense: 8, Special Attack: 11, Special Defense: 12, Speed: 6}
+  abilities: {basic: [sweet-veil, aroma-veil], advanced: [cherry-power, flavorful-aroma], high: [absorb-force]}
+  evolution: [{stage: 1, species: Milcery}, {stage: 2, species: Alcremie, minLevel: 20, condition: Sweet Item Keepsake}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 1.1 lbs. / 0.5kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: [Fairy, Indeterminate]
+  diet: [Herbivore]
+  habitat: [Urban]
+  capabilities: {overland: 2, swim: 2, levitate: 6, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [alluring, amorphous, sticky-hold]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6+2, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [aromatic-mist, tackle], 15: [draining-kiss], 20: [aromatherapy, charm], 25: [attract], 30: [acid-armor], 35: [dazzling-gleam], 40: [recover], 45: [misty-terrain], 50: [entrainment], Evo: [decorate]}
+  tmMoves: [alluring-voice, attract, calm-mind, charm, dazzling-gleam, disarming-voice, drain-punch, draining-kiss, encore, endeavor, endure, energy-ball, facade, fake-tears, fling, giga-drain, giga-impact, helping-hand, hyper-beam, imprison, light-screen, magic-room, magical-leaf, metronome, misty-explosion, misty-terrain, mystical-fire, pain-split, play-rough, protect, psych-up, psychic, psyshock, rest, round, safeguard, sleep-talk, snore, solar-beam, stored-power, substitute, tera-blast, tri-attack, wonder-room]
+  tutorMoves: [misty-explosion, sweet-kiss, sweet-scent]
+  heartScaleMoves: [sweet-kiss, sweet-scent]
+
+- id: zacian-hero-of-many-battles-forme
+  name: Zacian Hero Of Many Battles Forme
+  species: Zacian
+  types: [Fairy]
+  baseStats: {HP: 9, Attack: 12, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 14}
+  abilities: {basic: [intrepid-sword], advanced: [defiant, mold-breaker, fade-away], high: [tough-claws]}
+  evolution: [{stage: 1, species: Zacian}]
+  height: 9’ 2” / 2.8m
+  size: Huge
+  weight: 242.5 lbs. / 110kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest]
+  capabilities: {overland: 10, swim: 5, high-jump: 3, long-jump: 3, power: 8}
+  specialCapabilities: [aura-reader, forme-change, invisibility, {capability: mountable-x, value: 2}, phasing, weapon-bond]
+  skills: {Athletics: 5d6, Acrobatics: 4d6+2, Combat: 5d6, Stealth: 5d6, Perception: 4d6+2, Focus: 4d6}
+  levelUpMoves: {1: [bite, howl, metal-claw, quick-attack, quick-guard, sacred-sword], 11: [slash], 22: [swords-dance], 33: [iron-head], 44: [laser-focus, noble-roar], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
+  tmMoves: [agility, air-slash, assurance, body-slam, brick-break, brutal-swing, close-combat, crunch, dazzling-gleam, dig, endure, facade, false-swipe, fire-fang, flash-cannon, focus-blast, focus-energy, giga-impact, helping-hand, hyper-beam, hyper-voice, ice-fang, imprison, iron-defense, iron-head, iron-tail, metal-claw, misty-terrain, play-rough, poison-jab, protect, psychic-fangs, psycho-cut, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snarl, snore, solar-blade, steel-beam, substitute, swift, swords-dance, tail-slap, take-down, tera-blast, thunder-fang, trailblaze, wild-charge, work-up]
+  tutorMoves: [steel-beam]
+
+- id: zacian-crowned-sword-forme
+  name: Zacian Crowned Sword Forme
+  species: Zacian
+  types: [Fairy, Steel]
+  baseStats: {HP: 9, Attack: 12, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 15}
+  abilities: {basic: [intrepid-sword], advanced: [defiant, mold-breaker, sprint], high: [tough-claws]}
+  evolution: [{stage: 1, species: Zacian}]
+  height: 9’ 2” / 2.8m
+  size: Huge
+  weight: 242.5 lbs. / 110kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Forest]
+  capabilities: {overland: 10, swim: 5, high-jump: 3, long-jump: 3, power: 10}
+  specialCapabilities: [aura-pulse, aura-reader, forme-change, {capability: mountable-x, value: 2}, weapon-bond]
+  skills: {Athletics: 6d6, Acrobatics: 4d6, Combat: 6d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [bite, howl, metal-claw, quick-attack, quick-guard, sacred-sword], 11: [slash], 22: [swords-dance], 33: [iron-head], 44: [laser-focus, noble-roar], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
+  tmMoves: [agility, air-slash, assurance, body-slam, brick-break, brutal-swing, close-combat, crunch, dazzling-gleam, dig, endure, facade, false-swipe, fire-fang, flash-cannon, focus-blast, focus-energy, giga-impact, helping-hand, hyper-beam, hyper-voice, ice-fang, imprison, iron-defense, iron-head, iron-tail, metal-claw, misty-terrain, play-rough, poison-jab, protect, psychic-fangs, psycho-cut, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snarl, snore, solar-blade, steel-beam, substitute, swift, swords-dance, tail-slap, take-down, tera-blast, thunder-fang, trailblaze, wild-charge, work-up]
+  tutorMoves: [steel-beam]
+
+- id: enamorus-incarnate-forme
+  name: Enamorus Incarnate Forme
+  species: Enamorus
+  types: [Fairy, Flying]
+  baseStats: {HP: 7, Attack: 12, Defense: 7, Special Attack: 14, Special Defense: 8, Speed: 11}
+  abilities: {basic: [healer], advanced: [frisk, pride, confidence], high: [misty-surge]}
+  evolution: [{stage: 1, species: Enamorus}]
+  height: 5’ 3” / 1. 6m
+  size: Medium
+  weight: 105.8 lbs. / 48kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 5, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 6}
+  specialCapabilities: [forme-change, guster, sprouter, therian-forme]
+  skills: {Athletics: 4d6, Acrobatics: 5d6+3, Combat: 4d6, Stealth: 6d6+3, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, fairy-wind, tackle], 5: [torment], 7: [bite], 10: [flatter], 15: [twister], 20: [draining-kiss], 25: [iron-defense], 30: [imprison], 35: [mystical-fire], 40: [dazzling-gleam], 41: [crunch], 45: [extrasensory], 50: [uproar], 55: [superpower], 60: [healing-wish], 65: [moonblast], 70: [outrage], 75: [springtide-storm]}
+  tmMoves: [agility, alluring-voice, body-slam, calm-mind, dazzling-gleam, disarming-voice, draining-kiss, earth-power, endure, facade, fly, focus-blast, giga-impact, grass-knot, grassy-terrain, hyper-beam, imprison, iron-defense, iron-head, misty-explosion, misty-terrain, outrage, play-rough, protect, psych-up, psychic, rain-dance, rest, scary-face, sleep-talk, sludge-bomb, substitute, sunny-day, tailwind, take-down, taunt, tera-blast, uproar, weather-ball, zen-headbutt]
+
+- id: enamorus-therian-forme
+  name: Enamorus Therian Forme
+  species: Enamorus
+  types: [Fairy, Flying]
+  baseStats: {HP: 7, Attack: 12, Defense: 11, Special Attack: 14, Special Defense: 10, Speed: 5}
+  abilities: {basic: [overcoat], advanced: [frisk, pride, contrary], high: [misty-surge]}
+  evolution: [{stage: 1, species: Enamorus}]
+  height: 5’ 3” / 1.6m
+  size: Medium
+  weight: 105.8 lbs. / 48kg
+  weightClass: 3
+  genderRatio: 0
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Mountain]
+  capabilities: {overland: 4, swim: 6, sky: 6, high-jump: 0, long-jump: 0, power: 8}
+  specialCapabilities: [forme-change, {capability: mountable-x, value: 1}, sprouter, therian-forme]
+  skills: {Athletics: 6d6+3, Acrobatics: 3d6, Combat: 5d6+3, Stealth: 4d6+3, Perception: 5d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, fairy-wind], 5: [torment], 10: [flatter], 15: [twister], 20: [draining-kiss], 25: [iron-defense], 30: [imprison], 35: [mystical-fire], 40: [dazzling-gleam], 45: [extrasensory], 50: [uproar], 55: [superpower], 60: [healing-wish], 65: [moonblast], 70: [outrage], 75: [springtide-storm]}
+  tmMoves: [agility, alluring-voice, body-slam, calm-mind, dazzling-gleam, disarming-voice, draining-kiss, earth-power, endure, facade, fly, focus-blast, giga-impact, grass-knot, grassy-terrain, hyper-beam, imprison, iron-defense, iron-head, misty-explosion, misty-terrain, outrage, play-rough, protect, psych-up, psychic, rain-dance, rest, scary-face, sleep-talk, sludge-bomb, substitute, sunny-day, tailwind, take-down, taunt, tera-blast, uproar, weather-ball, zen-headbutt]
+
+- id: fidough
+  name: Fidough
+  types: [Fairy]
+  baseStats: {HP: 4, Attack: 6, Defense: 7, Special Attack: 3, Special Defense: 6, Speed: 7}
+  abilities: {basic: [own-tempo, klutz], advanced: [sweet-veil, ball-fetch], high: [danger-syrup]}
+  evolution: [{stage: 1, species: Fidough}, {stage: 2, species: Dachsbun, minLevel: 25}]
+  height: 1’ 0” / 0.3m
+  size: Small
+  weight: 24.0 lbs. / 10.9kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Urban, Forest, Grassland]
+  capabilities: {overland: 5, swim: 4, high-jump: 2, long-jump: 2, power: 2}
+  specialCapabilities: [{capability: naturewalk, terrains: [Urban]}, alluring, tracker, pack-mon, underdog]
+  skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 1d6, Stealth: 2d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [tackle, growl], 3: [lick], 6: [tail-whip], 8: [covet], 10: [sugar-rush], 12: [bite], 15: [baby-doll-eyes], 19: [dig], 22: [work-up], 24: [take-down], 28: [baton-pass], 31: [play-rough], 34: [crunch], 37: [roar], 40: [charm, double-edge], 44: [fey-wild], 47: [flare-blitz], 50: [last-resort]}
+  tmTutorMoves: [agility, alluring-voice, attract, body-slam, confide, copycat, dazzling-gleam, double-team, draining-kiss, endeavor, endure, facade, fire-fang, frustration, helping-hand, hidden-power, howl, ice-fang, misty-explosion, misty-terrain, mud-shot, mud-slap, protect, psych-up, psychic-fangs, rain-dance, rest, return, round, sleep-talk, snarl, stomping-tantrum, substitute, sugar-rush, sunny-day, swagger, sweet-scent, tera-blast, thunder-fang, toxic, trailblaze, wish, yawn]
+
+- id: dachsbun
+  name: Dachsbun
+  types: [Fairy]
+  baseStats: {HP: 6, Attack: 8, Defense: 12, Special Attack: 5, Special Defense: 8, Speed: 10}
+  abilities: {basic: [aroma-veil, pickup], advanced: [well-baked-body, ball-fetch], high: [{ability: type-aura, choice: Fairy}]}
+  evolution: [{stage: 1, species: Fidough}, {stage: 2, species: Dachsbun, minLevel: 25}]
+  height: 1’ 8” / 0.5m
+  size: Small
+  weight: 32.8 lbs. / 14.9kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Urban, Forest, Grassland]
+  capabilities: {overland: 7, swim: 5, high-jump: 3, long-jump: 3, power: 4}
+  specialCapabilities: [{capability: naturewalk, terrains: [Urban]}, alluring, pack-mon, tracker]
+  skills: {Athletics: 4d6+1, Acrobatics: 4d6, Combat: 2d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [tackle, growl], 3: [lick], 6: [tail-whip], 8: [covet], 10: [sugar-rush], 12: [bite], 15: [baby-doll-eyes], 19: [dig], 22: [work-up], 24: [take-down], 28: [baton-pass], 31: [play-rough], 34: [crunch], 37: [roar], 40: [charm, double-edge], 44: [fey-wild], 47: [flare-blitz], 50: [last-resort], Evo: [fire-fang]}
+  tmTutorMoves: [agility, alluring-voice, attract, body-press, body-slam, confide, copycat, dazzling-gleam, double-team, draining-kiss, endure, facade, frustration, giga-impact, helping-hand, hidden-power, howl, hyper-beam, ice-fang, misty-explosion, misty-terrain, mud-shot, mud-slap, protect, psychic-fangs, rain-dance, rest, return, round, scary-face, sleep-talk, snarl, stomping-tantrum, substitute, sugar-rush, sunny-day, swagger, sweet-scent, tera-blast, thunder-fang, toxic, trailblaze, wish, yawn]
+  heartScaleMoves: [body-press, draining-kiss, sugar-rush]
+
+- id: tinkatink
+  name: Tinkatink
+  types: [Fairy, Steel]
+  baseStats: {HP: 5, Attack: 5, Defense: 5, Special Attack: 4, Special Defense: 6, Speed: 6}
+  abilities: {basic: [mold-breaker, own-tempo], advanced: [pickpocket, no-guard], high: [huge-power]}
+  evolution: [{stage: 1, species: Tinkatink}, {stage: 2, species: Tinkatuff, minLevel: 15}, {stage: 3, species: Tinkaton, minLevel: 30}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 19.6 lbs. / 8.9kg
+  weightClass: 1
+  genderRatio: 0
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 4, swim: 2, high-jump: 0, long-jump: 1, power: 3}
+  specialCapabilities: [scavenger, tinker, wielder, underdog]
+  skills: {Athletics: 2d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 3d6+2, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [astonish, sugar-rush, rock-smash], 5: [baby-doll-eyes], 8: [metal-claw], 11: [covet], 14: [fake-out], 17: [crush], 20: [magnet-bomb], 23: [sweet-kiss], 25: [brutal-swing], 28: [slam], 33: [skitter-smack], 36: [knock-off], 39: [play-rough], 43: [flatter], 46: [meteor-mash], 49: [fey-wild], 52: [heavy-slam]}
+  tmTutorMoves: [attract, confide, double-team, draining-kiss, encore, endeavor, endure, facade, fake-tears, feint, flash-cannon, fling, foul-play, frustration, heat-crash, helping-hand, hidden-power, ice-hammer, light-screen, metal-sound, metronome, pounce, protect, quash, reflect, rest, return, rock-slide, rock-tomb, round, skill-swap, sleep-talk, smack-down, stealth-rock, steel-beam, steel-roller, stone-edge, substitute, swagger, swords-dance, tera-blast, thief, thunder-wave, toxic]
+  heartScaleMoves: [draining-kiss, feint, flash-cannon, pounce, smack-down]
+
+- id: tinkatuff
+  name: Tinkatuff
+  types: [Fairy, Steel]
+  baseStats: {HP: 7, Attack: 6, Defense: 6, Special Attack: 5, Special Defense: 8, Speed: 8}
+  abilities: {basic: [mold-breaker, own-tempo], advanced: [pickpocket, no-guard], high: [huge-power]}
+  evolution: [{stage: 1, species: Tinkatink}, {stage: 2, species: Tinkatuff, minLevel: 15}, {stage: 3, species: Tinkaton, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 130.3 lbs. / 59.1kg
+  weightClass: 4
+  genderRatio: 0
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [scavenger, tinker, wielder, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 4d6+1, Stealth: 2d6+2, Perception: 3d6, Focus: 4d6+1}
+  levelUpMoves: {1: [astonish, sugar-rush, rock-smash], 5: [baby-doll-eyes], 8: [metal-claw], 11: [covet], 14: [fake-out], 17: [crush], 20: [magnet-bomb], 23: [sweet-kiss], 25: [brutal-swing], 28: [slam], 33: [skitter-smack], 36: [knock-off], 39: [play-rough], 43: [flatter], 46: [meteor-mash], 49: [fey-wild], 52: [heavy-slam]}
+  tmTutorMoves: [attract, brick-break, confide, double-team, draining-kiss, encore, endeavor, endure, facade, fake-tears, feint, flash-cannon, fling, foul-play, frustration, heat-crash, heavy-slam, helping-hand, hidden-power, ice-hammer, light-screen, metal-sound, metronome, pounce, protect, quash, reflect, rest, return, rock-slide, rock-tomb, round, skill-swap, sleep-talk, smack-down, stealth-rock, steel-beam, steel-roller, stone-edge, strength, substitute, swagger, swords-dance, tera-blast, thief, thunder-wave, toxic, wild-charge]
+  heartScaleMoves: [draining-kiss, feint, flash-cannon, heavy-slam, pounce, smack-down]
+
+- id: tinkaton
+  name: Tinkaton
+  types: [Fairy, Steel]
+  baseStats: {HP: 9, Attack: 8, Defense: 8, Special Attack: 7, Special Defense: 11, Speed: 9}
+  abilities: {basic: [mold-breaker, own-tempo], advanced: [pickpocket, no-guard], high: [huge-power]}
+  evolution: [{stage: 1, species: Tinkatink}, {stage: 2, species: Tinkatuff, minLevel: 15}, {stage: 3, species: Tinkaton, minLevel: 30}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 248.7 lbs. / 112.8kg
+  weightClass: 5
+  genderRatio: 0
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Grassland, Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, power: 9}
+  specialCapabilities: [reach, scavenger, tinker, wielder]
+  skills: {Athletics: 5d6+3, Acrobatics: 2d6, Combat: 5d6+2, Stealth: 2d6, Perception: 3d6+2, Focus: 5d6+2}
+  levelUpMoves: {1: [astonish, sugar-rush, rock-smash], 5: [baby-doll-eyes], 8: [metal-claw], 11: [covet], 14: [fake-out], 17: [crush], 20: [magnet-bomb], 23: [sweet-kiss], 25: [brutal-swing], 28: [slam], 33: [skitter-smack], 36: [knock-off], 39: [play-rough], 43: [flatter], 46: [meteor-mash], 49: [fey-wild], 52: [heavy-slam], Evo: [gigaton-hammer]}
+  tmTutorMoves: [attract, brick-break, confide, double-team, draining-kiss, encore, endeavor, endure, facade, fake-tears, feint, flash-cannon, fling, foul-play, frustration, giga-impact, hard-press, heat-crash, heavy-slam, helping-hand, hidden-power, ice-hammer, light-screen, metal-sound, metronome, pounce, protect, quash, reflect, rest, return, rock-slide, rock-tomb, round, skill-swap, sleep-talk, smack-down, stealth-rock, steel-beam, steel-roller, stone-edge, strength, substitute, swagger, swords-dance, tera-blast, thief, thunder-wave, toxic, wild-charge]
+  heartScaleMoves: [draining-kiss, feint, flash-cannon, heavy-slam, pounce, smack-down]
+
+- id: scream-tail
+  name: Scream Tail
+  types: [Fairy, Psychic]
+  baseStats: {HP: 12, Attack: 7, Defense: 10, Special Attack: 7, Special Defense: 12, Speed: 11}
+  abilities: {basic: [protosynthesis], advanced: [cute-charm, weird-power, sound-lance], high: [punk-rock]}
+  evolution: [{stage: 1, species: Scream Tail}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 17.6 lbs. / 8.0kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Cave, Grassland]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 2, levitate: 4, power: 3}
+  specialCapabilities: [inflatable, {capability: naturewalk, terrains: [Grassland, Cave]}]
+  skills: {Athletics: 3d6+1, Acrobatics: 4d6+1, Combat: 2d6+2, Stealth: 2d6+2, Perception: 3d6+2, Focus: 4d6+3}
+  levelUpMoves: {1: [pound, sing, disable, disarming-voice], 4: [howl], 8: [noble-roar], 10: [confusion], 12: [bite], 14: [heart-stamp], 16: [draining-kiss], 18: [body-slam], 20: [rest], 24: [crush], 28: [hyper-voice], 30: [psychic-fangs], 32: [dazzling-gleam], 34: [psyshock], 36: [crunch], 38: [play-rough], 40: [wish], 42: [synchronoise], 44: [gyro-ball], 48: [perish-song], 52: [boomburst]}
+  tmTutorMoves: [amnesia, attract, baton-pass, blizzard, bulk-up, calm-mind, confide, dig, double-team, double-edge, drain-punch, encore, endure, expanding-force, facade, fake-tears, fire-blast, fire-fang, fire-punch, flamethrower, fling, focus-blast, frustration, giga-impact, grass-knot, helping-hand, hidden-power, hyper-beam, ice-beam, ice-fang, ice-punch, imprison, light-screen, metronome, misty-explosion, misty-terrain, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, rain-dance, reflect, return, roar, rock-tomb, round, sandstorm, scary-face, sleep-talk, snowscape, stealth-rock, stomping-tantrum, stored-power, substitute, sunny-day, swagger, take-down, tera-blast, thunder, thunder-fang, thunder-punch, thunder-wave, thunderbolt, toxic, trick, trick-room, uproar, water-pulse, zen-headbutt]
+  heartScaleMoves: [sunny-day, thunder-fang, thunderbolt]

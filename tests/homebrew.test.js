@@ -385,3 +385,63 @@ test('Arcane Weapon Moves are Adept and Master in the homebrew, and a saved Arca
   assert.deepEqual(moves(brewer, 'Master'), ['Energy Blast', 'Bane']);
   assert.ok(homebrew.moves.filter(move => move.arcane).every(move => ['Adept', 'Master'].includes(move.weaponRank)));
 });
+
+test('the homebrew adds the species of generations 7 to 9 and of Hisui, in the format of the base version', () => {
+  const added = homebrew.species.filter(item => item.source === 'homebrew');
+  assert.deepEqual([added.length, homebrew.species.length], [385, published.species.length + 385]);
+  const species = id => find('species', id);
+  // A regional form is an entry of its species, and its evolution names that form.
+  assert.equal(species('raichu-alola').species, 'Raichu');
+  assert.deepEqual(species('raichu-alola').evolution[2], { stage: 3, species: 'Raichu', form: 'Alola', minLevel: 20, condition: 'Thunderstone', item: 'thunder-stone' });
+  // Evo: a Move learned on evolving.
+  assert.deepEqual(species('charjabug').levelUpMoves.Evo, ['charge']);
+  // The Pokédex of generation 9 has one list for TM and Tutor Moves.
+  assert.ok(species('sprigatito').tmTutorMoves.includes('acrobatics') && !species('sprigatito').tmMoves);
+  // "00.0% Male / 00.0% Female" is genderless; "00.0% Male / 100.0% Female" isn't.
+  assert.deepEqual([species('gimmighoul').genderRatio, species('tinkatink').genderRatio], ['Genderless', 0]);
+  assert.deepEqual(species('darmanitan-galar').forms.map(form => form.name), ['Zen Mode']);
+  assert.deepEqual(species('oricorio').forms.map(form => form.types[0]), ['Electric', 'Psychic', 'Ghost']);
+  // What a source doesn't print is left out, not made up.
+  assert.equal(species('primarina').size, undefined);
+  assert.deepEqual(species('quaxly').specialCapabilities.find(link => link.capability === 'naturewalk').terrains, ['Beach', 'Ocean']);
+});
+
+test('the entry of a homebrew species shows its forms, its Moves learned on evolving and its TM/Tutor list', () => {
+  const app = fs.readFileSync('app.js', 'utf8'), line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
+  const source = [line('sameName'), line('listElement'), app.slice(app.indexOf('function rulesLine('), app.indexOf('// What each kind of linked element is called'))].join('\n');
+  const sheet = vm.runInNewContext(`${source};({ speciesRulesMarkup })`, { catalogFor: type => homebrew[type] || [], esc: value => String(value ?? ''), window: { PTU_CATALOG: homebrew } });
+  const entry = id => sheet.speciesRulesMarkup(find('species', id));
+  // Pikachu's page links to Raichu alone, Raichu Alola's to itself.
+  const pichu = find('species', 'pichu');
+  assert.ok(entry('raichu-alola').includes('<strong>Raichu Alola</strong>'));
+  assert.ok(sheet.speciesRulesMarkup({ ...pichu, evolution: [...pichu.evolution.slice(0, 2), { stage: 3, species: 'Raichu', form: 'Alola' }] }).includes('data-species-rules="raichu-alola"'));
+  assert.ok(!sheet.speciesRulesMarkup(pichu).includes('data-species-rules="raichu-alola"'));
+  assert.match(entry('charjabug'), /<li><small>On Evolution<\/small> <button[^>]*data-move-rules="charge"/);
+  assert.match(entry('sprigatito'), /TM\/Tutor <small>46<\/small>/);
+  for (const item of homebrew.species) assert.doesNotMatch(sheet.speciesRulesMarkup(item), /undefined|\[object|Level Evo/, item.id);
+});
+
+test('the build refuses an evolution to a form that no entry has, and a size without all its lines', () => {
+  const os = require('node:os'), path = require('node:path'), copy = fs.mkdtempSync(path.join(os.tmpdir(), 'ptu-brew-dex-'));
+  try {
+    fs.cpSync('data', copy, { recursive: true });
+    const target = path.join(copy, '04-homebrew', 'species', 'electric.yaml'), text = fs.readFileSync(target, 'utf8');
+    fs.writeFileSync(target, text.replace('species: Raichu, form: Alola', 'species: Raichu, form: Kanto').replace('\n  weightClass: 2\n', '\n'));
+    assert.throws(() => loadCatalog(copy, { drafts: true }), error => /raichu-alola: invalid "evolution"/.test(error.message) && /invalid "size"/.test(error.message));
+  } finally { fs.rmSync(copy, { recursive: true, force: true }); }
+});
+
+test('Naturewalk names more terrains in the homebrew, and the Survivalist keeps those of the book', () => {
+  const book = ['Grassland', 'Forest', 'Wetlands', 'Ocean', 'Tundra', 'Mountain', 'Cave', 'Urban', 'Desert'];
+  assert.deepEqual(find('capabilities', 'naturewalk', published).terrains, book);
+  assert.deepEqual(find('capabilities', 'naturewalk').terrains, [...book, 'Beach', 'Freshwater', 'Taiga']);
+  for (const catalog of [published, homebrew]) assert.deepEqual(find('classes', 'survivalist', catalog).choice.options.map(option => option.name), book);
+  // The base version still refuses a terrain that only the homebrew has.
+  const os = require('node:os'), path = require('node:path'), copy = fs.mkdtempSync(path.join(os.tmpdir(), 'ptu-terrain-'));
+  try {
+    fs.cpSync('data', copy, { recursive: true });
+    const target = path.join(copy, '03-pokedex', 'species', 'water.yaml'), text = fs.readFileSync(target, 'utf8');
+    fs.writeFileSync(target, text.replace('terrains: [Wetlands]', 'terrains: [Beach]'));
+    assert.throws(() => loadCatalog(copy), /invalid "specialCapabilities"/);
+  } finally { fs.rmSync(copy, { recursive: true, force: true }); }
+});

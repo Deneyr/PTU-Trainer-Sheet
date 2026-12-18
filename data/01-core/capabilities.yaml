@@ -524,6 +524,8 @@ capabilities:
     group: Special
     effect: Naturewalk is always listed with Terrain types in parentheses, such as Naturewalk (Forest and Grassland).
       Pokémon with Naturewalk treat all listed terrains as Basic Terrain.
+    terrains: [Grassland, Forest, Wetlands, Ocean, Tundra, Mountain, Cave, Urban, Desert]
+    dataNote: The terrains are those listed by the Survivalist (Core p. 149).
     sourcePage: "306"
 
   - id: pack-mon

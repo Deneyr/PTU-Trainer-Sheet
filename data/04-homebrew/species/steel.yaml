@@ -1,0 +1,280 @@
+# Species that the base version doesn’t have, of the families whose first Stage has the first Type Steel, in the order of their number.
+
+- id: meowth-galar
+  name: Meowth Galar
+  species: Meowth
+  types: [Steel]
+  baseStats: {HP: 5, Attack: 7, Defense: 6, Special Attack: 4, Special Defense: 4, Speed: 4}
+  abilities: {basic: [pickup, limber], advanced: [tough-claws, unnerve], high: [defiant]}
+  evolution: [{stage: 1, species: Meowth, form: Galar}, {stage: 2, species: Perrserker, minLevel: 20}]
+  height: 1’ 4” / 0.4m
+  size: Small
+  weight: 9.3 lbs. / 4.2kg
+  weightClass: 1
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 5, swim: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [fortune, {capability: naturewalk, terrains: [Forest]}, tracker, underdog]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 3d6}
+  levelUpMoves: {1: [fake-out, growl], 4: [hone-claws], 8: [scratch], 12: [pay-day], 16: [metal-claw], 20: [taunt], 24: [swagger], 29: [fury-swipes], 32: [screech], 36: [slash], 40: [metal-sound], 44: [thrash]}
+  tmMoves: [aerial-ace, amnesia, assurance, attract, body-slam, brick-break, charm, crunch, curse, dark-pulse, dig, double-edge, endeavor, endure, facade, fake-tears, false-swipe, flash-cannon, fling, foul-play, gunk-shot, gyro-ball, helping-hand, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, lash-out, metal-claw, metal-sound, metronome, nasty-plot, pay-day, payback, play-rough, protect, rain-dance, rest, retaliate, round, screech, seed-bomb, shadow-ball, shadow-claw, sleep-talk, snore, spite, stealth-rock, steel-beam, substitute, sunny-day, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder, thunderbolt, trailblaze, u-turn, uproar, work-up, x-scissor]
+  eggMoves: [covet, curse, double-edge, flail, night-slash, spite]
+  tutorMoves: [lash-out, steel-beam]
+
+- id: dialga-origin-forme
+  name: Dialga Origin Forme
+  species: Dialga
+  types: [Steel, Dragon]
+  baseStats: {HP: 10, Attack: 10, Defense: 12, Special Attack: 15, Special Defense: 12, Speed: 9}
+  abilities: {basic: [probability-control], advanced: [magic-guard, telepathy, pressure], high: [adaptability]}
+  evolution: [{stage: 1, species: Dialga}]
+  height: 22’ 11” / 7m
+  size: Gigantic
+  weight: 1871 lbs. / 848.7kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Omnivore]
+  habitat: [Non-Space]
+  capabilities: {overland: 8, swim: 8, sky: 9, high-jump: 3, long-jump: 3, power: 10}
+  specialCapabilities: [aura-reader, {capability: mountable-x, value: 2}, origin-forme, telekinetic, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 4d6+3, Stealth: 3d6, Perception: 5d6+4, Focus: 5d6+2}
+  levelUpMoves: {1: [metal-claw, scary-face], 8: [dragon-breath], 16: [ancient-power], 24: [slash], 32: [flash-cannon], 40: [dragon-claw], 48: [aura-sphere], 56: [power-gem], 64: [metal-burst], 72: [earth-power], 80: [iron-tail], 88: [roar-of-time]}
+  tmMoves: [aura-sphere, blizzard, body-press, body-slam, brick-break, bulk-up, bulldoze, draco-meteor, dragon-claw, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, fire-blast, flamethrower, flash-cannon, focus-blast, giga-impact, heavy-slam, hyper-beam, hyper-voice, ice-beam, iron-defense, iron-head, metal-claw, outrage, overheat, power-gem, protect, rain-dance, rest, rock-slide, rock-tomb, sandstorm, scary-face, shadow-claw, sleep-talk, stealth-rock, steel-beam, stomping-tantrum, stone-edge, substitute, sunny-day, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, trick, trick-room]
+
+- id: celesteela
+  name: Celesteela
+  types: [Steel, Flying]
+  baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 11, Special Defense: 10, Speed: 6}
+  abilities: {basic: [beast-boost], advanced: [rocket, battle-armor, beam-cannon], high: [clay-cannons]}
+  evolution: [{stage: 1, species: Celesteela}]
+  height: 30’ 2” / 9.2m
+  size: Gigantic
+  weight: 2204.4 lbs. / 999.9kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Ultra Space]
+  capabilities: {overland: 6, swim: 3, sky: 10, high-jump: 1, long-jump: 1, power: 8}
+  specialCapabilities: [firestarter]
+  skills: {Athletics: 5d6+1, Acrobatics: 4d6+2, Combat: 3d6+3, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [absorb, air-slash, harden, ingrain, tackle, wide-guard], 7: [smack-down], 13: [mega-drain], 19: [leech-seed], 23: [metal-sound], 29: [iron-head], 30: [autotomize], 31: [giga-drain], 37: [flash-cannon], 47: [seed-bomb], 50: [iron-defense], 53: [skull-bash], 60: [heavy-slam], 65: [double-edge]}
+  tmMoves: [acrobatics, air-slash, body-slam, brutal-swing, bulldoze, confide, double-team, earthquake, endure, energy-ball, explosion, facade, fire-blast, flame-charge, flamethrower, flash-cannon, fly, frustration, giga-drain, giga-impact, grass-knot, gyro-ball, heavy-slam, hidden-power, hyper-beam, iron-defense, iron-head, megahorn, protect, rest, return, rock-slide, round, seed-bomb, self-destruct, sleep-talk, smack-down, smart-strike, snore, solar-beam, stomping-tantrum, stone-edge, substitute, superpower, swagger, toxic, zen-headbutt]
+  tutorMoves: [block, giga-drain, gravity, iron-defense, iron-head, magnet-rise, meteor-beam, seed-bomb, shock-wave, snore, steel-beam, steel-roller, stomping-tantrum, superpower, zen-headbutt]
+
+- id: magearna
+  name: Magearna
+  types: [Steel, Fairy]
+  baseStats: {HP: 8, Attack: 10, Defense: 12, Special Attack: 13, Special Defense: 12, Speed: 7}
+  abilities: {basic: [soul-heart], advanced: [quick-curl, download, magic-guard], high: [life-force]}
+  evolution: [{stage: 1, species: Magearna}]
+  height: 3’ 3” / 1m
+  size: Medium
+  weight: 177.5 lbs. / 80.5kg
+  weightClass: 4
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Nullivore]
+  habitat: [Urban]
+  capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 6}
+  specialCapabilities: [aura-reader, dead-silent, telepath]
+  skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6, Perception: 5d6+2, Focus: 5d6}
+  levelUpMoves: {1: [crafty-shield, defense-curl, gear-up, gyro-ball, helping-hand, iron-head, psybeam, shift-gear, sonic-boom], 9: [lucky-chant], 12: [rollout], 17: [aurora-beam], 18: [iron-defense], 24: [magnetic-flux], 25: [mirror-shot], 33: [mind-reader], 41: [flash-cannon], 42: [lock-on], 49: [fleur-cannon], 54: [trick], 65: [pain-split], 66: [aura-sphere], 73: [synchronoise], 84: [zap-cannon], 89: [heart-swap], 97: [trump-card]}
+  tmMoves: [agility, aura-sphere, baton-pass, body-slam, brick-break, calm-mind, charge-beam, confide, confuse-ray, dazzling-gleam, disarming-voice, double-team, draining-kiss, echoed-voice, eerie-impulse, electro-ball, electroweb, embargo, encore, endure, energy-ball, explosion, facade, false-swipe, flash-cannon, focus-blast, frustration, giga-impact, grass-knot, gravity, guard-swap, gyro-ball, heavy-slam, helping-hand, hidden-power, hyper-beam, ice-beam, ice-spinner, imprison, iron-defense, iron-head, light-screen, metal-sound, misty-explosion, misty-terrain, pain-split, play-rough, power-swap, protect, psybeam, psychic, psyshock, reflect, rest, return, round, self-destruct, shadow-ball, skill-swap, sleep-talk, snore, snowscape, solar-beam, speed-swap, spikes, steel-beam, stored-power, substitute, sunny-day, swagger, swift, take-down, tera-blast, thunder-wave, thunderbolt, tri-attack, trick, trick-room, volt-switch, zen-headbutt]
+  tutorMoves: [after-you, heal-bell, helping-hand, iron-defense, iron-head, last-resort, magnet-rise, misty-explosion, pain-split, shock-wave, signal-beam, snore, steel-beam, steel-roller, zen-headbutt]
+
+- id: meltan
+  name: Meltan
+  types: [Steel]
+  baseStats: {HP: 5, Attack: 7, Defense: 7, Special Attack: 6, Special Defense: 4, Speed: 3}
+  abilities: {basic: [magnet-pull], advanced: [frisk, keen-eye, light-metal], high: [absorb-force]}
+  evolution: [{stage: 1, species: Meltan}, {stage: 2, species: Melmetal, minLevel: 30}]
+  height: 0’ 8” / 0.2m
+  size: Small
+  weight: 17.6 lbs. / 8kg
+  weightClass: 1
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Urban]
+  capabilities: {overland: 4, swim: 1, burrow: 2, high-jump: 1, long-jump: 1, power: 2}
+  specialCapabilities: [amorphous, dead-silent, magnetic, sticky-hold, underdog, wallclimber, zapper]
+  skills: {Athletics: 2d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 4d6, Perception: 3d6, Focus: 3d6}
+  levelUpMoves: {1: [harden, headbutt, thunder-shock], 8: [tail-whip], 18: [thunder-wave], 32: [acid-armor], 40: [flash-cannon]}
+  tmMoves: [endure, facade, flash-cannon, gyro-ball, headbutt, iron-defense, protect, rest, round, sleep-talk, snore, substitute, thunder-wave, thunderbolt, toxic]
+  tutorMoves: [steel-beam]
+
+- id: melmetal
+  name: Melmetal
+  types: [Steel]
+  baseStats: {HP: 14, Attack: 14, Defense: 14, Special Attack: 8, Special Defense: 7, Speed: 3}
+  abilities: {basic: [iron-fist], advanced: [mold-breaker, keen-eye, heavy-metal], high: [absorb-force]}
+  evolution: [{stage: 1, species: Meltan}, {stage: 2, species: Melmetal, minLevel: 30}]
+  height: 8’ 2” / 2.5m
+  size: Large
+  weight: 1763.7 lbs. / 800kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Urban]
+  capabilities: {overland: 8, swim: 3, burrow: 4, high-jump: 2, long-jump: 2, power: 11}
+  specialCapabilities: [amorphous, dead-silent, magnetic, materializer, sticky-hold, wallclimber, zapper]
+  skills: {Athletics: 5d6, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [harden, headbutt], 9: [tail-whip], 18: [thunder-wave], 27: [thunder-shock], 32: [acid-armor], 40: [flash-cannon], 48: [mega-punch], 56: [protect], 64: [discharge], 72: [double-iron-bash, dynamic-punch], 80: [superpower], 90: [hyper-beam], Evo: [thunder-punch]}
+  tmMoves: [body-press, body-slam, brick-break, brutal-swing, darkest-lariat, earthquake, electric-terrain, endure, facade, flash-cannon, giga-impact, gyro-ball, headbutt, heavy-slam, high-horsepower, hyper-beam, ice-beam, ice-punch, iron-defense, iron-head, mega-kick, mega-punch, protect, rest, rock-slide, rock-tomb, round, self-destruct, sleep-talk, snore, solar-beam, substitute, superpower, thunder, thunder-punch, thunder-wave, thunderbolt, toxic]
+  tutorMoves: [steel-beam, steel-roller]
+
+- id: perrserker
+  name: Perrserker
+  types: [Steel]
+  baseStats: {HP: 7, Attack: 11, Defense: 10, Special Attack: 5, Special Defense: 6, Speed: 5}
+  abilities: {basic: [battle-armor, limber], advanced: [tough-claws, {ability: type-aura, choice: Steel}], high: [defiant]}
+  evolution: [{stage: 1, species: Meowth, form: Galar}, {stage: 2, species: Perrserker, minLevel: 20}]
+  height: 2’ 7” / 0.8m
+  size: Small
+  weight: 61.7 lbs. / 28kg
+  weightClass: 3
+  genderRatio: 50
+  eggGroups: [Field]
+  diet: [Carnivore]
+  habitat: [Forest, Grassland]
+  capabilities: {overland: 7, swim: 3, high-jump: 1, long-jump: 1, power: 4}
+  specialCapabilities: [fortune, {capability: naturewalk, terrains: [Forest]}, tracker, underdog]
+  skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 1d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [fake-out, growl], 12: [pay-day], 16: [metal-claw], 20: [taunt], 24: [swagger], 31: [fury-swipes], 36: [screech], 42: [slash], 48: [metal-sound], 54: [thrash], Evo: [iron-head]}
+  tmMoves: [amnesia, assurance, attract, baton-pass, body-slam, brick-break, charm, chilling-water, close-combat, crunch, curse, dark-pulse, dig, double-edge, endeavor, endure, facade, fake-tears, false-swipe, fling, foul-play, giga-impact, gunk-shot, gyro-ball, heavy-slam, helping-hand, hyper-beam, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, lash-out, metal-claw, metal-sound, metronome, nasty-plot, pay-day, payback, play-rough, protect, rain-dance, rest, retaliate, round, screech, seed-bomb, shadow-ball, shadow-claw, sleep-talk, snore, spite, stealth-rock, steel-beam, substitute, sunny-day, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder, thunderbolt, trailblaze, u-turn, uproar, work-up, x-scissor]
+  tutorMoves: [hone-claws, iron-defense, lash-out, metal-burst, scratch, steel-beam]
+  heartScaleMoves: [hone-claws, iron-defense, metal-burst, scratch]
+
+- id: cufant
+  name: Cufant
+  types: [Steel]
+  baseStats: {HP: 7, Attack: 8, Defense: 5, Special Attack: 4, Special Defense: 5, Speed: 4}
+  abilities: {basic: [guts, battle-armor], advanced: [heavy-metal, sheer-force], high: [heatproof]}
+  evolution: [{stage: 1, species: Cufant}, {stage: 2, species: Copperajah, minLevel: 30}]
+  height: 3’ 11” / 1.2m
+  size: Medium
+  weight: 220.5 lbs. / 100kg
+  weightClass: 5
+  genderRatio: 50
+  eggGroups: [Field, Mineral]
+  diet: [Terravore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 5, swim: 2, high-jump: 0, long-jump: 1, power: 8}
+  specialCapabilities: [groundshaper, {capability: mountable-x, value: 1}, {capability: naturewalk, terrains: [Mountain]}, underdog]
+  skills: {Athletics: 4d6+2, Acrobatics: 1d6, Combat: 3d6, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
+  levelUpMoves: {1: [growl, tackle], 5: [rollout], 10: [rock-smash], 15: [bulldoze], 20: [stomp], 25: [iron-defense], 30: [dig], 35: [strength], 40: [iron-head], 45: [play-rough], 50: [high-horsepower], 55: [superpower]}
+  tmMoves: [attract, body-press, body-slam, brick-break, brutal-swing, bulldoze, curse, dig, double-edge, earth-power, earthquake, endeavor, endure, facade, flash-cannon, fling, heavy-slam, high-horsepower, iron-defense, iron-head, mega-kick, mud-shot, play-rough, power-whip, protect, rest, rock-blast, rock-slide, rock-tomb, round, sandstorm, screech, sleep-talk, snore, stealth-rock, steel-beam, stomping-tantrum, stone-edge, substitute, superpower, take-down, tera-blast, work-up, zen-headbutt]
+  eggMoves: [belch, curse, defense-curl, double-edge, fissure, slam, swagger, whirlwind]
+  tutorMoves: [steel-beam, steel-roller]
+
+- id: copperajah
+  name: Copperajah
+  types: [Steel]
+  baseStats: {HP: 12, Attack: 13, Defense: 7, Special Attack: 8, Special Defense: 7, Speed: 3}
+  abilities: {basic: [guts, battle-armor], advanced: [heavy-metal, sheer-force], high: [heatproof]}
+  evolution: [{stage: 1, species: Cufant}, {stage: 2, species: Copperajah, minLevel: 30}]
+  height: 9’ 10” / 3m
+  size: Huge
+  weight: 1433 lbs. / 650kg
+  weightClass: 6
+  genderRatio: 50
+  eggGroups: [Field, Mineral]
+  diet: [Terravore]
+  habitat: [Grassland, Mountain]
+  capabilities: {overland: 7, swim: 3, high-jump: 0, long-jump: 1, power: 12}
+  specialCapabilities: [groundshaper, {capability: mountable-x, value: 2}, {capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 6d6+2, Acrobatics: 1d6, Combat: 4d6, Stealth: 1d6, Perception: 3d6, Focus: 5d6}
+  levelUpMoves: {1: [growl, tackle], 15: [bulldoze], 20: [stomp], 25: [iron-defense], 30: [dig], 37: [strength], 44: [iron-head], 51: [play-rough], 58: [high-horsepower], 65: [superpower], Evo: [heavy-slam]}
+  tmMoves: [attract, body-press, body-slam, brick-break, brutal-swing, bulldoze, curse, dig, double-edge, earth-power, earthquake, endeavor, endure, facade, flash-cannon, fling, giga-impact, hard-press, heat-crash, heavy-slam, high-horsepower, hyper-beam, iron-defense, iron-head, knock-off, mega-kick, mud-shot, outrage, payback, play-rough, power-whip, protect, rest, revenge, rock-blast, rock-slide, rock-tomb, round, sandstorm, scary-face, screech, sleep-talk, smack-down, snarl, snore, stealth-rock, steel-beam, stomping-tantrum, stone-edge, substitute, supercell-slam, superpower, take-down, taunt, tera-blast, work-up, zen-headbutt]
+  tutorMoves: [rock-smash, rollout, steel-beam, steel-roller]
+  heartScaleMoves: [rock-smash, rollout]
+
+- id: duraludon
+  name: Duraludon
+  types: [Steel, Dragon]
+  baseStats: {HP: 7, Attack: 10, Defense: 12, Special Attack: 12, Special Defense: 5, Speed: 9}
+  abilities: {basic: [{options: [light-metal, heavy-metal]}], advanced: [confidence, stalwart, battle-armor], high: [clear-body]}
+  evolution: [{stage: 1, species: Duraludon}, {stage: 2, species: Archaludon, minLevel: 35}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 88.2 lbs. / 40kg
+  weightClass: 2
+  genderRatio: 50
+  eggGroups: [Mineral, Dragon]
+  diet: [Terravore]
+  habitat: [Mountain]
+  capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 3, power: 8}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 4d6+2, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
+  levelUpMoves: {1: [leer, metal-claw], 6: [rock-smash], 12: [hone-claws], 18: [metal-sound], 24: [breaking-swipe], 30: [dragon-tail], 36: [iron-defense], 42: [focus-energy, laser-focus], 48: [dragon-claw], 54: [flash-cannon], 60: [metal-burst], 66: [hyper-beam]}
+  tmMoves: [attract, body-press, body-slam, breaking-swipe, brick-break, dark-pulse, double-edge, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, endure, facade, flash-cannon, foul-play, giga-impact, gyro-ball, heavy-slam, hyper-beam, iron-defense, iron-head, light-screen, metal-claw, metal-sound, outrage, protect, reflect, rest, roar, rock-slide, rock-tomb, round, scary-face, screech, sleep-talk, snarl, snore, solar-beam, stealth-rock, steel-beam, stomping-tantrum, stone-edge, substitute, swords-dance, take-down, tera-blast, thunder, thunder-wave, thunderbolt]
+  eggMoves: [mirror-coat, night-slash, slash]
+  tutorMoves: [draco-meteor, steel-beam, steel-roller]
+
+- id: orthworm
+  name: Orthworm
+  types: [Steel]
+  baseStats: {HP: 7, Attack: 9, Defense: 15, Special Attack: 6, Special Defense: 7, Speed: 7}
+  abilities: {basic: [earth-eater, arena-trap], advanced: [bulletproof, sand-force], high: [dig-away]}
+  evolution: [{stage: 1, species: Orthworm}]
+  height: 8’ 02” / 2.5m
+  size: Large
+  weight: 683.4 lbs. / 310.0kg
+  weightClass: 6
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Terravore]
+  habitat: [Mountain, Desert]
+  capabilities: {overland: 7, swim: 4, burrow: 7, high-jump: 2, long-jump: 3, power: 10}
+  specialCapabilities: [groundshaper, {capability: mountable-x, value: 2}, reach, tremorsense]
+  skills: {Athletics: 6d6+2, Acrobatics: 1d6, Combat: 3d6+2, Stealth: 1d6, Perception: 3d6, Focus: 3d6+1}
+  levelUpMoves: {1: [tackle, wrap, harden, mud-slap], 5: [bullet-punch], 7: [sand-tomb], 12: [smack-down], 16: [magnet-bomb], 18: [bulldoze], 21: [dig], 24: [take-down], 26: [iron-head], 30: [sandstorm], 32: [thunder-punch], 35: [iron-defense], 38: [rock-slide], 43: [shed-tail], 47: [iron-tail], 52: [earthquake]}
+  tmTutorMoves: [aqua-tail, attract, body-press, body-slam, breaking-swipe, charge-beam, close-combat, coil, confide, curse, dive, double-team, double-edge, earth-power, endure, extreme-speed, facade, fire-punch, flame-charge, flash-cannon, frustration, giga-impact, gunk-shot, gyro-ball, headbutt, heavy-slam, helping-hand, hidden-power, high-horsepower, hyper-beam, magnet-rise, metal-burst, metal-sound, mud-shot, protect, rest, return, rock-blast, rock-tomb, round, signal-beam, skitter-smack, sleep-talk, spikes, stealth-rock, steamroller, steel-beam, steel-roller, stomping-tantrum, substitute, swagger, tera-blast, toxic]
+  heartScaleMoves: [dive, extreme-speed, flash-cannon, headbutt, heavy-slam, high-horsepower, magnet-rise]
+
+- id: archaludon
+  name: Archaludon
+  types: [Steel, Dragon]
+  baseStats: {HP: 9, Attack: 11, Defense: 13, Special Attack: 13, Special Defense: 7, Speed: 9}
+  abilities: {basic: [sumo-stance], advanced: [stamina, stalwart, sturdy], high: [clear-body]}
+  evolution: [{stage: 1, species: Duraludon}, {stage: 2, species: Archaludon, minLevel: 35}]
+  height: 6’ 0' / 2.0m
+  size: Large
+  weight: 123.3 lbs. / 60kg
+  weightClass: 4
+  genderRatio: 50
+  eggGroups: []
+  diet: [Ergovore]
+  habitat: [Mountain]
+  capabilities: {overland: 8, swim: 3, high-jump: 1, long-jump: 2, power: 10}
+  specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}]
+  skills: {Athletics: 5d6+2, Acrobatics: 2d6, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
+  levelUpMoves: {1: [glint, leer], 6: [vacuum-wave], 9: [hone-claws], 12: [dragon-tail], 14: [metal-claw], 17: [focus-energy], 20: [slash], 22: [breaking-swipe], 25: [body-press], 28: [flash-cannon], 30: [dragon-pulse], 33: [hard-press], 36: [thunderbolt], 38: [aura-sphere], 41: [hyper-beam], 44: [dragon-dance], 46: [steel-beam], 49: [mirror-coat], 51: [outrage], Evo: [electro-shot]}
+  tmTutorMoves: [attract, body-slam, brick-break, confide, dark-pulse, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, earthquake, endure, facade, foul-play, frustration, giga-impact, gyro-ball, heavy-slam, hidden-power, iron-defense, iron-head, laser-focus, light-screen, metal-burst, metal-sound, meteor-beam, night-slash, protect, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, sleep-talk, smack-down, snarl, solar-beam, stealth-rock, steel-roller, stomping-tantrum, stone-edge, substitute, swagger, swords-dance, take-down, tera-blast, thunder, thunder-wave, toxic]
+  heartScaleMoves: [dragon-claw, laser-focus, metal-burst, rock-smash]
+
+- id: iron-crown
+  name: Iron Crown
+  types: [Steel, Psychic]
+  baseStats: {HP: 9, Attack: 7, Defense: 10, Special Attack: 12, Special Defense: 11, Speed: 10}
+  abilities: {basic: [quark-drive], advanced: [intimidate, inner-focus, justified], high: [supremacy]}
+  evolution: [{stage: 1, species: Iron Crown}]
+  height: 5’ 03'' / 1.6m
+  size: Medium
+  weight: 343.9 lbs. / 156.0kg
+  weightClass: 5
+  genderRatio: Genderless
+  eggGroups: []
+  diet: [Ergovore]
+  habitat: [Mountain, Urban]
+  capabilities: {overland: 7, swim: 5, high-jump: 4, long-jump: 4, power: 8}
+  specialCapabilities: [breathless, glow, {capability: mountable-x, value: 1}, {capability: naturewalk, terrains: [Urban]}, telekinetic]
+  skills: {Athletics: 4d6+3, Acrobatics: 5d6+3, Combat: 5d6+3, Stealth: 4d6, Perception: 4d6, Focus: 4d6+3}
+  levelUpMoves: {1: [leer, confusion], 4: [glint], 8: [thunder-shock], 12: [quick-guard], 16: [psyshock], 20: [iron-defense], 22: [flash-cannon], 24: [swift], 28: [volt-switch], 32: [tachyon-cutter], 34: [psychic], 36: [aura-sphere], 40: [hyper-beam], 44: [laser-focus], 46: [thunder], 48: [inferno], 50: [future-sight], 52: [steel-beam]}
+  tmTutorMoves: [agility, air-slash, attract, body-slam, brick-break, bulldoze, calm-mind, confide, dazzling-gleam, double-team, double-edge, dragon-pulse, electric-terrain, endure, expanding-force, facade, focus-blast, frustration, giga-impact, gravity, heavy-slam, hidden-power, iron-head, metal-burst, metal-claw, metal-sound, protect, psychic-noise, psycho-cut, rest, return, round, sacred-sword, scary-face, slash, sleep-talk, smart-strike, solar-blade, stored-power, substitute, supercell-slam, swagger, swords-dance, take-down, tera-blast, toxic, x-scissor, zen-headbutt]
+  heartScaleMoves: [electric-terrain, metal-burst, metal-claw, psycho-cut, sacred-sword, slash, smart-strike]
