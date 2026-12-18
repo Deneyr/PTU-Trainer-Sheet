@@ -21,8 +21,16 @@ test('the homebrew is checked, but not published while it is a draft', () => {
 
 test('the homebrew adds and changes Abilities, and removes none', () => {
   const added = homebrew.abilities.filter(item => item.source === 'homebrew'), changed = homebrew.abilities.filter(item => item.changedBy);
-  assert.deepEqual([added.length, changed.length, homebrew.abilities.length], [145, 153, published.abilities.length + 145]);
-  assert.ok(!homebrew.abilities.some(item => item.placeholder));
+  assert.deepEqual([added.length, changed.length, homebrew.abilities.length], [152, 153, published.abilities.length + 152]);
+  // Only the Abilities of the Mega Evolutions that the Pokédex adds are named without their rules.
+  assert.deepEqual(homebrew.abilities.filter(item => item.placeholder).map(item => item.id),
+    ['aura-guard', 'dragonize', 'eelevate', 'fire-mane', 'mega-sol', 'piercing-drill', 'spicy-spray']);
+});
+
+test('the second version of the reference corrects Abilities', () => {
+  assert.ok(find('abilities', 'corrosion').effect.endsWith('The user may Poison and Badly Poison Steel and Poison-Type Pokémon.'));
+  assert.equal(find('abilities', 'corrosion').dataNote, undefined);
+  assert.ok(find('abilities', 'quill-and-rock').effect.endsWith('\nQuill & Rock must be chosen as Squawkabilly’s level 20 Ability.'));
 });
 
 test('the keywords of a homebrew Ability are the ones printed in its text', () => {
@@ -57,9 +65,30 @@ test('Pickup gives Scavenger, which keeps the table of the book', () => {
 
 test('the homebrew adds and changes Moves, and removes none', () => {
   const added = homebrew.moves.filter(item => item.source === 'homebrew'), changed = homebrew.moves.filter(item => item.changedBy);
-  assert.deepEqual([added.length, changed.length, homebrew.moves.length], [239, 71, published.moves.length + 239]);
+  assert.deepEqual([added.length, changed.length, homebrew.moves.length], [239, 196, published.moves.length + 239]);
   // The notes in brackets of the reference ("Mould* [Hex]") aren't part of a name.
   for (const { id, name } of added) assert.doesNotMatch(name, /[*[\]]/, id);
+});
+
+test('the second version of the reference adds keywords and Capabilities to Moves', () => {
+  for (const id of ['healing', 'full-action']) assert.ok(find('moveKeywords', id).effect && !find('moveKeywords', id, published), id);
+  assert.deepEqual(find('moves', 'heal-pulse').keywords, ['Aura', 'Healing']);
+  assert.equal(find('moves', 'outrage').range, `${find('moves', 'outrage', published).range}, Reckless`);
+  assert.equal(find('moves', 'kinesis').range, '6, 1 Target, Swift Action, Trigger, Interrupt');
+  assert.equal(find('moves', 'mat-block').damageClass, 'Status');
+  // A Capability the GM may grant is only shown; one that is always granted is linked.
+  assert.equal(find('moves', 'aerial-ace').special, '(Optional) Grants Guster');
+  assert.equal(find('moves', 'aerial-ace').capabilities, undefined);
+  assert.equal(find('moves', 'fly').special, 'Grants Sky +3\n(Optional) Grants Guster');
+  assert.deepEqual(find('moves', 'fly').capabilityBonuses, { sky: 3 });
+  assert.deepEqual(find('moves', 'acid-spray').capabilities, [{ capability: 'intoxicator' }]);
+});
+
+test('the second version of the reference changes a Feature and items', () => {
+  assert.equal(find('features', 'rider-cavaliers-reprisal').trigger, 'An adjacent foe hits you or your Mount with an attack');
+  assert.equal(find('features', 'rider-cavaliers-reprisal', published).trigger, 'An adjacent foe hits your Mount with an attack');
+  assert.ok(find('features', 'researcher-fistful-of-force').effect.endsWith('in place of your Special Attack Stat to Judgment’s Damage.'));
+  assert.ok(find('items', 'energy-root').effect.endsWith('Energy Roots can be grown and harvested like Herbs, but are not Snack Items.'));
 });
 
 test('the text of a homebrew Move has no leftover of its source', () => {
@@ -363,7 +392,8 @@ test('the homebrew adds Books, Future Drugs, Sci-Fi Gear and Poké Ball Accessor
   assert.deepEqual(['books', 'future-drugs', 'sci-fi-gear', 'poke-ball-accessories'].map(count), [18, 12, 20, 4]);
   assert.ok(['books', 'future-drugs', 'sci-fi-gear', 'poke-ball-accessories'].every(id => !published.itemSections.some(section => section.id === id)));
   assert.ok(find('items', 'first-aid-manual').effect.includes('Rank 2 – Expert Medicine Education'), 'Medic names it');
-  assert.equal(find('items', 'combat-medics-primer').placeholder, true, 'the reference names it without its rules');
+  assert.equal(find('items', 'combat-medics-primer').placeholder, undefined, 'its second version gives its rules');
+  assert.ok(find('items', 'combat-medics-primer').effect.includes('» Rank 2 – Expert Medicine Education: Once per Scene'));
   assert.deepEqual(['poke-ball-cannon', 'lifting-frame'].map(id => find('items', id).twoHanded), [true, true]);
   for (const id of ['master-ball', 'shock-collar']) assert.equal(find('items', id).cost, find('items', id, published).cost, 'a price that the reference gets wrong stays as in the book');
 });
@@ -404,6 +434,14 @@ test('the homebrew adds the species of generations 7 to 9 and of Hisui, in the f
   // What a source doesn't print is left out, not made up.
   assert.equal(species('primarina').size, undefined);
   assert.deepEqual(species('quaxly').specialCapabilities.find(link => link.capability === 'naturewalk').terrains, ['Beach', 'Ocean']);
+  // Its second version: Mega Evolutions, with an Ability it names without its rules; a "Legendary" flag isn't a form.
+  assert.deepEqual(species('scovillain').forms, [{ name: 'Mega Evolution', ability: 'spicy-spray', statChanges: { Attack: 3, Defense: 2, 'Special Attack': 3, 'Special Defense': 2 } }]);
+  assert.deepEqual(species('magearna').forms.map(form => form.name), ['Mega Evolution']);
+  // A stage keeps the later stages that one of them lists through it, and no other branch.
+  assert.deepEqual(species('applin').evolution.map(step => step.species), ['Applin', 'Flapple', 'Appletun', 'Dipplin', 'Hydrapple']);
+  assert.deepEqual(species('flapple').evolution.map(step => step.species), ['Applin', 'Flapple']);
+  assert.deepEqual(species('duraludon').evolution.map(step => step.species), ['Duraludon', 'Archaludon']);
+  assert.equal(species('enamorus-therian-forme').species, 'Enamorus');
 });
 
 test('the entry of a homebrew species shows its forms, its Moves learned on evolving and its TM/Tutor list', () => {
@@ -452,14 +490,26 @@ test('the homebrew changes the species of the base version, and keeps the book w
   assert.equal(homebrew.species.filter(item => item.changedBy).length, 733);
   // Its Move lists, as they are.
   assert.deepEqual([species('bulbasaur').levelUpMoves['33'], species('bulbasaur', published).levelUpMoves['33']], [['power-whip'], ['synthesis']]);
-  // Its Abilities, Base Stats and Gender Ratios, and those of the core of the site.
+  // Its Abilities and Gender Ratios, and those of the core of the site. Its second version keeps the Base Stats of the book.
   assert.deepEqual(species('fletchling').abilities.basic, ['keen-eye', 'gale-wings']);
-  assert.equal(species('aegislash').baseStats.Defense, 14);
+  assert.deepEqual(species('aegislash').baseStats, species('aegislash', published).baseStats);
+  // The Mega Evolutions it adds come after those of the book.
+  assert.deepEqual(species('absol').forms.map(form => form.name), ['Mega Evolution', 'Mega Evolution Z']);
+  assert.deepEqual(species('absol').forms[0], species('absol', published).forms[0]);
+  assert.deepEqual(species('raichu').forms.map(form => [form.name, form.ability]), [['Mega Evolution X', 'electric-surge'], ['Mega Evolution Y', 'no-guard']]);
+  assert.deepEqual(species('staraptor').forms[0].types, ['Fighting', 'Flying']);
+  // Mew still learns every TM and Tutor Move, as the book says.
+  for (const field of ['tmMoves', 'tutorMoves']) assert.deepEqual(species('mew')[field], species('mew', published)[field], field);
   assert.deepEqual([species('tornadus-incarnate-forme').genderRatio, species('meowstic-m').genderRatio, species('staryu').genderRatio], [100, 100, 'Hermaphrodite']);
   // Evolutions to its new species and forms, and the Minimum Level of an evolution by item.
   assert.deepEqual(species('pikachu').evolution.map(step => [step.species, step.form, step.minLevel]), [['Pichu', undefined, undefined], ['Pikachu', undefined, 10], ['Raichu', undefined, 20], ['Raichu', 'Alola', 20]]);
   assert.deepEqual(species('eevee').evolution.find(step => step.species === 'Sylveon'), { stage: 2, species: 'Sylveon', minLevel: 20, condition: 'Moon Stone', item: 'moon-stone' });
   assert.deepEqual(species('girafarig').evolution[1], { stage: 2, species: 'Farigiraf', minLevel: 30 });
+  // Two last stages that the book prints as second ones.
+  for (const id of ['litwick', 'lampent', 'chandelure', 'axew', 'fraxure', 'haxorus']) {
+    assert.deepEqual(species(id).evolution.map(step => step.stage), [1, 2, 3], id);
+    assert.deepEqual(species(id, published).evolution.map(step => step.stage), [1, 2, 2], id);
+  }
   // What the reference loses stays as in the book.
   assert.equal(species('nidoran-f').skills.Combat, '3d6-1');
   assert.deepEqual(species('sandslash').abilities.high, species('sandslash', published).abilities.high);

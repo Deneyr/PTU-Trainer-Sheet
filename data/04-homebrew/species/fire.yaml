@@ -43,8 +43,8 @@
   skills: {Athletics: 6d6+3, Acrobatics: 4d6+1, Combat: 4d6, Stealth: 2d6+2, Perception: 4d6+2, Focus: 3d6+1}
   levelUpMoves: {1: [leer, tackle], 5: [ember, flamethrower], 9: [bite], 15: [fire-fang], 21: [rock-slide], 29: [crunch], 37: [double-edge], 47: [flare-blitz], 64: [raging-fury], Evo: [extreme-speed]}
   tmMoves: [aerial-ace, agility, body-slam, bulldoze, close-combat, crunch, dig, double-edge, dragon-pulse, endure, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, giga-impact, heat-crash, heat-wave, helping-hand, hyper-beam, hyper-voice, iron-head, outrage, overheat, power-gem, protect, psychic-fangs, rest, reversal, roar, rock-blast, rock-slide, rock-tomb, sandstorm, scary-face, scorching-sands, sleep-talk, smack-down, smart-strike, snarl, solar-beam, stealth-rock, stone-edge, substitute, sunny-day, take-down, temper-flare, tera-blast, thief, thunder-fang, wild-charge, will-o-wisp]
-  tutorMoves: [aerial-ace, agility, bulldoze, fire-fang, flame-wheel, flamethrower, giga-impact, helping-hand, howl, hyper-beam, iron-head, iron-tail, outrage, play-rough, rest, retaliate, reversal, roar, rock-slide, rock-smash, rock-throw, snarl, stone-edge, swift, take-down, thunder-fang, wild-charge]
-  heartScaleMoves: [agility, flame-wheel, helping-hand, howl, retaliate, reversal, roar, rock-throw, take-down]
+  tutorMoves: [aerial-ace, agility, bulldoze, crunch, ember, fire-fang, flame-wheel, flamethrower, flare-blitz, giga-impact, helping-hand, howl, hyper-beam, iron-head, iron-tail, outrage, play-rough, rest, retaliate, reversal, roar, rock-slide, rock-smash, rock-throw, snarl, stone-edge, swift, take-down, thunder-fang, wild-charge]
+  heartScaleMoves: [roar]
 
 - id: typhlosion-hisui
   name: Typhlosion Hisui
@@ -60,14 +60,14 @@
   genderRatio: 87.5
   eggGroups: [Field]
   diet: [Carnivore]
-  habitat: [Mountain, Wetland]
+  habitat: [Mountain, Wetlands]
   capabilities: {overland: 9, swim: 5, high-jump: 2, long-jump: 2, power: 6}
   specialCapabilities: [darkvision, dead-silent, firestarter, glow, {capability: naturewalk, terrains: [Wetlands]}]
   skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 5d6+3, Perception: 4d6+3, Focus: 4d6}
   levelUpMoves: {6: [ember], 13: [quick-attack], 20: [flame-wheel], 24: [defense-curl], 31: [swift], 35: [flame-charge], 43: [lava-plume, shadow-ball], 48: [flamethrower], 56: [inferno], 61: [rollout], 74: [overheat], Evo: [hex, infernal-parade]}
   tmMoves: [aerial-ace, blast-burn, body-slam, brick-break, bulldoze, burning-jealousy, calm-mind, confuse-ray, curse, dig, double-edge, earthquake, endeavor, endure, facade, fire-blast, fire-fang, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, focus-blast, focus-punch, giga-impact, gyro-ball, heat-wave, hex, hyper-beam, iron-head, low-kick, night-shade, overheat, play-rough, poltergeist, protect, rest, reversal, roar, rock-slide, shadow-ball, shadow-claw, sleep-talk, solar-beam, spite, stomping-tantrum, substitute, sunny-day, swift, take-down, temper-flare, tera-blast, thunder-punch, wild-charge, will-o-wisp, zen-headbutt]
   tutorMoves: [aerial-ace, bulldoze, calm-mind, double-edge, drain-punch, eruption, fire-punch, flamethrower, giga-impact, gyro-ball, hyper-beam, iron-tail, leer, mystical-fire, ominous-wind, rest, rock-slide, rock-smash, shadow-ball, shadow-claw, smokescreen, swift, tackle, thunder-punch, wild-charge]
-  heartScaleMoves: [double-edge, eruption, gyro-ball, leer, smokescreen, tackle]
+  heartScaleMoves: [double-edge, leer, tackle]
 
 - id: volcanion
   name: Volcanion
@@ -152,8 +152,8 @@
   skills: {Athletics: 5d6+3, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 3d6, Perception: 4d6, Focus: 3d6}
   levelUpMoves: {1: [ember, scratch], 4: [growl], 8: [lick], 9: [roar], 11: [leer], 12: [fury-swipes], 14: [fire-fang], 15: [bite], 16: [double-kick], 28: [swagger], 30: [scary-face], 38: [thrash], 44: [flamethrower], 55: [flare-blitz], 60: [outrage], 66: [cross-chop], Evo: [darkest-lariat]}
   tmMoves: [acrobatics, aerial-ace, assurance, attract, baton-pass, blast-burn, blaze-kick, body-slam, brick-break, brutal-swing, bulk-up, bulldoze, burning-jealousy, close-combat, confide, crunch, dark-pulse, darkest-lariat, double-edge, double-team, drain-punch, earthquake, embargo, endeavor, endure, facade, fire-blast, fire-fang, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-punch, frustration, giga-impact, heat-crash, heat-wave, helping-hand, hidden-power, hyper-beam, iron-head, knock-off, lash-out, leech-life, low-kick, low-sweep, mega-kick, mega-punch, nasty-plot, outrage, overheat, pay-day, protect, quash, rest, return, revenge, reversal, roar, round, scary-face, scorching-sands, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, substitute, sunny-day, superpower, swagger, swords-dance, take-down, taunt, temper-flare, tera-blast, thief, throat-chop, thunder-punch, torment, toxic, trailblaze, u-turn, will-o-wisp, work-up]
-  tutorMoves: [bind, blast-burn, bulk-up, burning-jealousy, covet, drain-punch, dual-chop, endeavor, fire-pledge, fire-punch, focus-punch, heat-wave, iron-head, knock-off, lash-out, low-kick, outrage, scorching-sands, snatch, snore, stomping-tantrum, superpower, throat-chop, thunder-punch]
-  heartScaleMoves: [bulk-up, throat-chop]
+  tutorMoves: [bind, blast-burn, bulk-up, burning-jealousy, covet, cross-chop, darkest-lariat, drain-punch, dual-chop, endeavor, fire-pledge, fire-punch, focus-punch, heat-wave, iron-head, knock-off, lash-out, low-kick, outrage, scorching-sands, snatch, snore, stomping-tantrum, superpower, throat-chop, thunder-punch]
+  heartScaleMoves: [bulk-up]
 
 - id: oricorio
   name: Oricorio
@@ -284,7 +284,7 @@
   skills: {Athletics: 5d6+1, Acrobatics: 5d6+1, Combat: 4d6+1, Stealth: 4d6, Perception: 5d6+1, Focus: 3d6+1}
   levelUpMoves: {1: [growl, tackle], 12: [double-kick], 19: [flame-charge], 24: [agility], 30: [headbutt], 38: [counter], 46: [bounce], 54: [double-edge], 62: [court-change], Evo: [pyro-ball]}
   tmMoves: [acrobatics, agility, ally-switch, assurance, attract, baton-pass, blast-burn, blaze-kick, bounce, bulk-up, burning-jealousy, coaching, double-edge, electro-ball, endure, facade, fire-blast, fire-fang, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-energy, giga-impact, gunk-shot, heat-wave, helping-hand, hyper-beam, iron-head, low-kick, low-sweep, mega-kick, mud-shot, mud-slap, overheat, protect, rest, revenge, reversal, round, scorching-sands, shadow-ball, sleep-talk, smack-down, snarl, snore, substitute, sunny-day, super-fang, swift, swords-dance, take-down, taunt, temper-flare, tera-blast, trailblaze, u-turn, weather-ball, will-o-wisp, work-up, zen-headbutt]
-  tutorMoves: [blast-burn, coaching, ember, feint, fire-pledge, quick-attack, scorching-sands]
+  tutorMoves: [blast-burn, coaching, ember, feint, fire-pledge, pyro-ball, quick-attack, scorching-sands, tackle]
   heartScaleMoves: [ember, feint, quick-attack]
 
 - id: sizzlipede
@@ -329,7 +329,7 @@
   levelUpMoves: {1: [ember, smokescreen], 15: [flame-wheel], 20: [bug-bite], 25: [coil], 32: [slam], 39: [fire-spin], 46: [crunch], 53: [fire-lash], 60: [lunge], 67: [burn-up]}
   tmMoves: [attract, brutal-swing, bug-buzz, crunch, endure, facade, fire-blast, fire-fang, fire-spin, flamethrower, flare-blitz, giga-impact, heat-crash, heat-wave, hyper-beam, leech-life, mystical-fire, overheat, power-whip, protect, rest, round, scald, sleep-talk, snore, solar-beam, substitute, sunny-day, thunder-fang, venoshock, will-o-wisp, x-scissor]
   tutorMoves: [bite, inferno, scorching-sands, skitter-smack, wrap]
-  heartScaleMoves: [bite, inferno, wrap]
+  heartScaleMoves: [bite, wrap]
 
 - id: fuecoco
   name: Fuecoco

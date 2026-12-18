@@ -65,8 +65,7 @@
   skills: {Athletics: 5d6+4, Acrobatics: 2d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6+2, Focus: 4d6}
   levelUpMoves: {1: [defense-curl, tackle], 3: [thunder-shock], 4: [charge], 6: [bide, rock-polish], 9: [rock-throw], 10: [steamroller], 12: [spark, stealth-rock], 15: [take-down], 18: [smack-down], 19: [self-destruct], 22: [thunder-punch], 23: [rock-slide], 34: [rock-blast], 39: [double-edge], 40: [discharge], 44: [explosion], 54: [stone-edge], 60: [heavy-slam]}
   tmMoves: [attract, body-press, body-slam, brick-break, brutal-swing, bulldoze, charge, charge-beam, confide, curse, dig, double-edge, double-team, earth-power, earthquake, echoed-voice, electric-terrain, electroweb, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-punch, frustration, giga-impact, gyro-ball, hard-press, headbutt, heavy-slam, hidden-power, hyper-beam, iron-defense, iron-head, meteor-beam, metronome, mud-shot, mud-slap, nature-power, protect, rest, return, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, seismic-toss, self-destruct, sleep-talk, smack-down, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, supercell-slam, superpower, swagger, take-down, tera-blast, thunder, thunder-punch, thunder-wave, thunderbolt, toxic, volt-switch, wild-charge]
-  tutorMoves: [ally-switch, block, earth-power, electroweb, fire-punch, focus-punch, iron-defense, iron-head, magnet-rise, mega-punch, shock-wave, snore, stealth-rock, stomping-tantrum, superpower, thunder-punch]
-  heartScaleMoves: [mega-punch]
+  tutorMoves: [ally-switch, block, earth-power, electroweb, fire-punch, focus-punch, heavy-slam, iron-defense, iron-head, magnet-rise, mega-punch, shock-wave, snore, stealth-rock, stomping-tantrum, superpower, tackle, thunder-punch]
 
 - id: rockruff
   name: Rockruff
@@ -110,8 +109,8 @@
   skills: {Athletics: 5d6+2, Acrobatics: 4d6, Combat: 3d6+2, Stealth: 4d6, Perception: 4d6, Focus: 3d6}
   levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 34: [rock-slide], 37: [scary-face], 40: [crunch], 45: [rock-climb], 48: [stone-edge], Evo: [accelerock, sucker-punch]}
   tmMoves: [agility, assurance, attract, body-slam, brick-break, bulk-up, bulldoze, charm, close-combat, confide, crunch, dig, double-edge, double-team, drill-run, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, frustration, giga-impact, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, mud-slap, play-rough, protect, psychic-fangs, rest, return, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swift, swords-dance, tail-slap, take-down, taunt, tera-blast, thunder-fang, toxic, trailblaze, zen-headbutt]
-  tutorMoves: [covet, double-team, drill-run, earth-power, endeavor, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, quick-attack, quick-guard, snore, stealth-rock, stomping-tantrum, zen-headbutt]
-  heartScaleMoves: [double-team, quick-attack, quick-guard]
+  tutorMoves: [accelerock, covet, double-team, drill-run, earth-power, endeavor, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, quick-attack, quick-guard, snore, stealth-rock, stomping-tantrum, sucker-punch, zen-headbutt]
+  heartScaleMoves: [double-team, quick-attack]
 
 - id: lycanroc-midnight
   name: Lycanroc Midnight
@@ -133,7 +132,7 @@
   skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 3d6, Perception: 3d6, Focus: 3d6}
   levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 34: [rock-slide], 37: [scary-face], 40: [crunch], 45: [rock-climb], 48: [stone-edge], Evo: [counter]}
   tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, charm, close-combat, confide, crunch, dig, double-edge, double-team, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, fire-punch, fling, focus-punch, foul-play, frustration, giga-impact, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, lash-out, low-sweep, mega-kick, mega-punch, mud-slap, outrage, payback, play-rough, protect, psychic-fangs, rest, return, revenge, reversal, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, throat-chop, thunder-fang, thunder-punch, toxic, trailblaze, upper-hand, uproar, zen-headbutt]
-  tutorMoves: [covet, double-team, dual-chop, earth-power, endeavor, endure, fire-punch, focus-punch, foul-play, hyper-voice, iron-defense, iron-head, iron-tail, laser-focus, lash-out, last-resort, outrage, reversal, snore, stealth-rock, stomping-tantrum, taunt, throat-chop, thunder-punch, uproar, zen-headbutt]
+  tutorMoves: [counter, covet, double-team, dual-chop, earth-power, endeavor, endure, fire-punch, focus-punch, foul-play, hyper-voice, iron-defense, iron-head, iron-tail, laser-focus, lash-out, last-resort, leer, outrage, reversal, sand-attack, snore, stealth-rock, stomping-tantrum, tackle, taunt, throat-chop, thunder-punch, uproar, zen-headbutt]
   heartScaleMoves: [double-team, endure, reversal, taunt]
 
 - id: lycanroc-dusk
@@ -156,8 +155,8 @@
   skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6+2, Stealth: 3d6, Perception: 4d6, Focus: 3d6}
   levelUpMoves: {1: [leer, tackle], 4: [sand-attack], 7: [bite], 12: [howl, rock-throw], 18: [odor-sleuth], 23: [rock-tomb], 26: [roar], 29: [stealth-rock], 34: [rock-slide], 37: [scary-face], 40: [crunch], 45: [rock-climb], 48: [stone-edge], Evo: [crush-claw, thrash]}
   tmMoves: [attract, brick-break, bulk-up, bulldoze, charm, close-combat, confide, crunch, dig, double-edge, double-team, drill-run, earth-power, echoed-voice, endeavor, endure, facade, fire-fang, focus-energy, frustration, giga-impact, helping-hand, hidden-power, hyper-voice, iron-defense, iron-head, iron-tail, outrage, play-rough, protect, psychic-fangs, rest, return, reversal, roar, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, sleep-talk, snarl, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, swagger, swords-dance, tail-slap, take-down, taunt, tera-blast, throat-chop, thunder-fang, toxic, trailblaze, work-up, zen-headbutt]
-  tutorMoves: [accelerock, counter, covet, double-team, drill-run, earth-power, endeavor, endure, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, outrage, quick-attack, quick-guard, reversal, snore, stealth-rock, stomping-tantrum, sucker-punch, taunt, zen-headbutt]
-  heartScaleMoves: [accelerock, counter, double-team, endure, quick-attack, quick-guard, reversal, sucker-punch, taunt]
+  tutorMoves: [accelerock, counter, covet, crush-claw, double-team, drill-run, earth-power, endeavor, endure, hyper-voice, iron-defense, iron-head, iron-tail, last-resort, outrage, quick-attack, quick-guard, reversal, sand-attack, snore, stealth-rock, stomping-tantrum, sucker-punch, taunt, thrash, zen-headbutt]
+  heartScaleMoves: [counter, double-team, quick-attack]
 
 - id: minior-meteor
   name: Minior Meteor
@@ -220,9 +219,9 @@
   capabilities: {overland: 3, swim: 5, levitate: 6, high-jump: 1, long-jump: 1, power: 2}
   specialCapabilities: [dead-silent, chilled]
   skills: {Athletics: 3d6+2, Acrobatics: 4d6, Combat: 2d6, Stealth: 5d6+1, Perception: 3d6, Focus: 4d6+2}
-  levelUpMoves: {1: [acid, constrict, guard-split, pound, power-split, tickle, wrap], 7: [clear-smog], 13: [psywave], 15: [acid-spray], 19: [headbutt], 23: [venoshock], 29: [toxic-spikes], 31: [safeguard], 37: [power-gem], 43: [mirror-coat], 45: [venom-drench], 55: [stealth-rock], 65: [wonder-room], 70: [head-smash]}
+  levelUpMoves: {1: [acid, constrict, pound, tickle, wrap], 7: [clear-smog], 13: [psywave], 15: [acid-spray], 19: [headbutt], 23: [venoshock], 25: [guard-split, power-split], 29: [toxic-spikes], 31: [safeguard], 37: [power-gem], 43: [mirror-coat], 45: [venom-drench], 55: [stealth-rock], 65: [wonder-room], 70: [head-smash]}
   tmMoves: [ally-switch, body-slam, brutal-swing, charge-beam, confide, cross-poison, dazzling-gleam, double-team, echoed-voice, endure, facade, foul-play, frustration, grass-knot, gunk-shot, hex, hidden-power, iron-head, light-screen, poison-jab, power-gem, protect, psychic, psyshock, reflect, rest, return, rock-slide, rock-tomb, round, safeguard, sandstorm, sleep-talk, sludge-bomb, sludge-wave, snore, stealth-rock, substitute, swagger, thunder, thunder-wave, thunderbolt, toxic, toxic-spikes, trick-room, venom-drench, venoshock, wonder-room, zen-headbutt]
-  tutorMoves: [ally-switch, bind, corrosive-gas, foul-play, gunk-shot, iron-head, knock-off, magic-coat, meteor-beam, pain-split, role-play, snore, spite, stealth-rock, telekinesis, wonder-room, worry-seed, zen-headbutt]
+  tutorMoves: [ally-switch, bind, corrosive-gas, foul-play, guard-split, gunk-shot, iron-head, knock-off, magic-coat, meteor-beam, pain-split, power-split, role-play, snore, spite, stealth-rock, telekinesis, wonder-room, worry-seed, zen-headbutt]
 
 - id: stakataka
   name: Stakataka
@@ -286,7 +285,7 @@
   skills: {Athletics: 4d6+1, Acrobatics: 2d6, Combat: 3d6, Stealth: 3d6, Perception: 3d6, Focus: 4d6}
   levelUpMoves: {1: [smokescreen, tackle], 15: [rock-polish], 20: [ancient-power], 27: [incinerate], 35: [stealth-rock], 41: [heat-crash], 48: [rock-blast], 55: [burn-up, stone-edge], Evo: [flame-charge]}
   tmMoves: [attract, body-press, body-slam, bulldoze, curse, dig, endure, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, gyro-ball, heat-crash, heat-wave, heavy-slam, high-horsepower, iron-defense, iron-head, meteor-beam, mud-slap, overheat, power-gem, protect, reflect, rest, rock-blast, rock-slide, rock-tomb, round, sand-tomb, sandstorm, scald, scorching-sands, self-destruct, sleep-talk, smack-down, snore, spikes, stealth-rock, stone-edge, substitute, sunny-day, take-down, temper-flare, tera-blast, will-o-wisp]
-  tutorMoves: [meteor-beam, rapid-spin, scorching-sands, smack-down]
+  tutorMoves: [flame-charge, meteor-beam, rapid-spin, scorching-sands, smack-down]
   heartScaleMoves: [rapid-spin, smack-down]
 
 - id: coalossal
@@ -308,7 +307,7 @@
   skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 3d6, Perception: 4d6, Focus: 5d6}
   levelUpMoves: {1: [smokescreen, tackle], 15: [rock-polish], 20: [ancient-power], 27: [incinerate], 37: [stealth-rock], 45: [heat-crash], 54: [rock-blast], 63: [burn-up, stone-edge], Evo: [tar-shot]}
   tmMoves: [attract, body-press, body-slam, bulldoze, curse, dig, earth-power, earthquake, endure, facade, fire-blast, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, giga-impact, gyro-ball, heat-crash, heat-wave, heavy-slam, high-horsepower, hyper-beam, iron-defense, iron-head, mega-kick, mega-punch, meteor-beam, overheat, power-gem, protect, reflect, rest, rock-blast, rock-slide, rock-tomb, round, sand-tomb, sandstorm, scald, scorching-sands, self-destruct, sleep-talk, smack-down, snore, solar-beam, spikes, stealth-rock, stone-edge, substitute, sunny-day, take-down, temper-flare, tera-blast, will-o-wisp]
-  tutorMoves: [flame-charge, meteor-beam, rapid-spin, scorching-sands, smack-down]
+  tutorMoves: [flame-charge, meteor-beam, rapid-spin, scorching-sands, smack-down, tackle, tar-shot]
   heartScaleMoves: [flame-charge, rapid-spin, smack-down]
 
 - id: stonjourner

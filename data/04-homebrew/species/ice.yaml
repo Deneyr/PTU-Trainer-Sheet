@@ -43,8 +43,8 @@
   skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6+1, Perception: 3d6+1, Focus: 3d6+1}
   levelUpMoves: {3: [bide, mist], 5: [powder-snow], 7: [ice-ball], 8: [ice-shard], 9: [rapid-spin, rollout], 11: [fury-cutter], 12: [swift], 14: [metal-claw], 16: [mirror-coat], 20: [fury-swipes], 23: [iron-defense], 24: [ice-punch], 26: [slash], 28: [swords-dance], 30: [iron-head], 34: [gyro-ball], 36: [blizzard], 42: [hail, snowscape], Evo: [icicle-spear]}
   tmMoves: [aerial-ace, agility, amnesia, attract, aurora-veil, avalanche, blizzard, body-slam, brick-break, bulldoze, confide, curse, dig, double-edge, double-team, drill-run, earthquake, endeavor, endure, facade, false-swipe, flash-cannon, fling, focus-blast, focus-punch, frost-breath, frustration, giga-impact, gyro-ball, hail, headbutt, hidden-power, hyper-beam, ice-beam, ice-punch, ice-spinner, icicle-spear, icy-wind, iron-defense, iron-head, iron-tail, knock-off, leech-life, low-kick, metal-claw, pin-missile, poison-jab, protect, rest, return, rock-slide, rock-tomb, round, safeguard, seismic-toss, shadow-claw, sleep-talk, snore, snowscape, spikes, stealth-rock, steel-beam, substitute, sunny-day, super-fang, swagger, swift, swords-dance, take-down, tera-blast, thief, throat-chop, toxic, triple-axel, work-up, x-scissor]
-  tutorMoves: [aqua-tail, bide, blizzard, counter, covet, drill-run, focus-punch, fury-cutter, fury-swipes, gyro-ball, hail, ice-ball, ice-punch, ice-shard, icicle-crash, icy-wind, iron-defense, iron-head, iron-tail, knock-off, metal-burst, metal-claw, mist, powder-snow, rapid-spin, rollout, slash, snore, stealth-rock, steel-beam, steel-roller, super-fang, swift, swords-dance, throat-chop, triple-axel, defense-curl, scratch]
-  heartScaleMoves: [bide, blizzard, counter, fury-cutter, fury-swipes, gyro-ball, hail, ice-ball, ice-shard, icicle-crash, iron-defense, iron-head, metal-burst, metal-claw, mist, powder-snow, rapid-spin, rollout, slash, swift, swords-dance, defense-curl, scratch]
+  tutorMoves: [aqua-tail, bide, blizzard, counter, covet, drill-run, focus-punch, fury-cutter, fury-swipes, gyro-ball, hail, ice-ball, ice-punch, ice-shard, icicle-crash, icicle-spear, icy-wind, iron-defense, iron-head, iron-tail, knock-off, metal-burst, metal-claw, mist, powder-snow, rapid-spin, rollout, slash, snore, stealth-rock, steel-beam, steel-roller, super-fang, swift, swords-dance, throat-chop, triple-axel, defense-curl, scratch]
+  heartScaleMoves: [bide, ice-ball, ice-shard, icicle-crash, metal-claw, mist, powder-snow, slash, swords-dance, defense-curl, scratch]
 
 - id: vulpix-alola
   name: Vulpix Alola
@@ -90,7 +90,7 @@
   levelUpMoves: {4: [disable], 7: [mist, roar], 8: [ice-shard], 9: [baby-doll-eyes], 12: [confuse-ray, spite], 15: [icy-wind], 17: [aurora-beam], 18: [payback], 21: [dazzling-gleam], 23: [feint-attack], 24: [ice-beam], 26: [hex], 28: [extrasensory], 31: [blizzard], 34: [safeguard], 36: [imprison], 44: [aurora-veil, grudge], 47: [captivate], 48: [freeze-dry, sheer-cold], Evo: [dazzling-gleam]}
   tmMoves: [agility, attract, aurora-veil, avalanche, baton-pass, blizzard, body-slam, calm-mind, charm, chilling-water, confide, confuse-ray, dark-pulse, dazzling-gleam, dig, disarming-voice, double-edge, double-team, draining-kiss, dream-eater, encore, endure, facade, fake-tears, foul-play, frost-breath, frustration, giga-impact, hail, headbutt, helping-hand, hex, hidden-power, hyper-beam, ice-beam, icicle-spear, icy-wind, imprison, iron-tail, misty-terrain, nasty-plot, pain-split, payback, play-rough, power-swap, protect, psych-up, psyshock, rain-dance, reflect, rest, return, roar, round, safeguard, sleep-talk, snore, snowscape, solar-beam, spite, stored-power, substitute, swagger, swift, tail-slap, take-down, tera-blast, toxic, triple-axel, weather-ball, wonder-room, zen-headbutt]
   tutorMoves: [aqua-tail, aurora-beam, aurora-veil, baby-doll-eyes, blizzard, calm-mind, confuse-ray, covet, dark-pulse, dazzling-gleam, disable, energy-ball, extrasensory, foul-play, giga-impact, grudge, heal-bell, hyper-beam, hypnosis, ice-beam, ice-fang, ice-shard, icy-wind, imprison, iron-tail, laser-focus, mist, nasty-plot, pain-split, rest, role-play, safeguard, sheer-cold, snore, spite, swift, triple-axel, wonder-room, zen-headbutt, powder-snow, tackle, tail-whip]
-  heartScaleMoves: [aurora-beam, aurora-veil, blizzard, confuse-ray, disable, extrasensory, grudge, hypnosis, ice-beam, ice-shard, icy-wind, imprison, mist, nasty-plot, safeguard, sheer-cold, spite, powder-snow, tackle, tail-whip]
+  heartScaleMoves: [blizzard, confuse-ray, disable, ice-beam, ice-shard, icy-wind, imprison, mist, safeguard, powder-snow, tackle, tail-whip]
 
 - id: darumaka-galar
   name: Darumaka Galar
@@ -134,7 +134,7 @@
   skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6, Stealth: 3d6+2, Perception: 3d6, Focus: 4d6+1}
   levelUpMoves: {1: [powder-snow, tackle], 12: [avalanche], 16: [work-up], 20: [ice-fang], 24: [headbutt], 28: [ice-punch], 32: [uproar], 38: [belly-drum], 44: [blizzard], 50: [thrash], 56: [superpower], Evo: [icicle-crash]}
   tmMoves: [attract, avalanche, blizzard, body-press, body-slam, brick-break, bulk-up, bulldoze, dig, earthquake, encore, endure, facade, fire-blast, fire-fang, fire-punch, fire-spin, flamethrower, flare-blitz, fling, focus-blast, focus-energy, giga-impact, grass-knot, gyro-ball, heat-wave, hyper-beam, ice-beam, ice-fang, ice-punch, iron-defense, iron-head, mega-kick, mega-punch, overheat, payback, protect, psychic, rest, reversal, rock-slide, rock-tomb, round, sleep-talk, snore, solar-beam, stone-edge, substitute, sunny-day, superpower, taunt, thief, u-turn, uproar, will-o-wisp, work-up, zen-headbutt]
-  tutorMoves: [bite, burning-jealousy, lash-out, taunt]
+  tutorMoves: [bite, burning-jealousy, icicle-crash, lash-out, taunt]
   heartScaleMoves: [bite, taunt]
   forms: [{name: Zen Mode, types: [Ice, Fire], baseStats: {HP: 11, Attack: 16, Defense: 6, Special Attack: 3, Special Defense: 6, Speed: 14}, capabilities: {overland: 9, swim: 3, high-jump: 1, long-jump: 2, power: 8}, specialCapabilities: [chilled, firestarter, forme-change, freezer, {capability: naturewalk, terrains: [Tundra, Mountain]}], skills: {Athletics: 5d6+2, Acrobatics: 3d6+1, Combat: 5d6+2, Stealth: 3d6+2, Perception: 3d6, Focus: 4d6+1}}]
 
@@ -158,7 +158,7 @@
   skills: {Athletics: 6d6+2, Acrobatics: 1d6, Combat: 4d6, Stealth: 3d6+1, Perception: 3d6, Focus: 4d6}
   levelUpMoves: {5: [powder-snow], 9: [curse, ice-shard], 12: [icy-wind], 15: [protect], 18: [avalanche], 21: [bite], 24: [ice-fang], 27: [iron-defense], 29: [earth-power], 30: [recover], 33: [crunch], 36: [take-down], 41: [blizzard], 46: [double-edge], 51: [stone-edge], 61: [mountain-gale], Evo: [rock-slide]}
   tmMoves: [avalanche, blizzard, body-press, body-slam, bulldoze, chilling-water, crunch, curse, dig, double-edge, earthquake, endure, facade, giga-impact, gyro-ball, hard-press, heavy-slam, high-horsepower, hyper-beam, ice-beam, ice-fang, ice-spinner, icicle-spear, icy-wind, iron-defense, iron-head, meteor-beam, protect, rain-dance, rest, rock-blast, rock-slide, rock-tomb, sandstorm, scary-face, sleep-talk, snowscape, stealth-rock, stomping-tantrum, stone-edge, substitute, take-down, tera-blast]
-  tutorMoves: [bulldoze, earth-power, flash-cannon, giga-impact, harden, high-horsepower, hyper-beam, ice-ball, ice-beam, ice-fang, icy-wind, iron-head, power-shift, rapid-spin, rest, rock-slide, rock-smash, stealth-rock, stone-edge, tackle, water-pulse, wide-guard]
+  tutorMoves: [bulldoze, earth-power, flash-cannon, giga-impact, harden, high-horsepower, hyper-beam, ice-ball, ice-beam, ice-fang, icy-wind, iron-head, powder-snow, power-shift, rapid-spin, rest, rock-slide, rock-smash, stealth-rock, stone-edge, tackle, water-pulse, wide-guard]
   heartScaleMoves: [harden, rapid-spin, tackle, wide-guard]
 
 - id: snom
@@ -202,7 +202,7 @@
   skills: {Athletics: 2d6, Acrobatics: 5d6, Combat: 2d6, Stealth: 4d6, Perception: 4d6, Focus: 3d6}
   levelUpMoves: {1: [powder-snow, struggle-bug], 4: [stun-spore], 8: [infestation], 12: [mist], 16: [defog], 21: [feather-dance], 24: [aurora-beam], 28: [hail, snowscape], 32: [bug-buzz], 36: [aurora-veil], 40: [blizzard], 44: [tailwind], 48: [wide-guard], 52: [quiver-dance], Evo: [icy-wind]}
   tmMoves: [acrobatics, air-slash, attract, avalanche, blizzard, bug-bite, bug-buzz, calm-mind, dazzling-gleam, endure, facade, feather-dance, giga-drain, giga-impact, hail, helping-hand, hurricane, hyper-beam, ice-beam, ice-spinner, icicle-spear, icy-wind, imprison, leech-life, light-screen, lunge, play-rough, pounce, protect, reflect, rest, round, safeguard, skitter-smack, sleep-talk, snore, snowscape, struggle-bug, substitute, swift, tailwind, take-down, tera-blast, triple-axel, u-turn, weather-ball]
-  tutorMoves: [attract, dual-wingbeat, helping-hand, skitter-smack, triple-axel]
+  tutorMoves: [attract, dual-wingbeat, helping-hand, icy-wind, skitter-smack, triple-axel]
   heartScaleMoves: [attract, helping-hand]
 
 - id: eiscue-ice-face

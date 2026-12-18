@@ -774,6 +774,14 @@ changes:
       - {skill: Occult Education, rank: Adept}
 
   - type: feature
+    id: researcher-fistful-of-force
+    set:
+      effect: >-
+        You may destroy the Shard to use the Move Judgment. Judgment’s Type must be one of the Types associated with the used
+        Shard. You may choose to add your Occult Education Rank tripled in place of your Special Attack Stat to Judgment’s
+        Damage.
+
+  - type: feature
     id: researcher-rainbow-light
     set:
       activation: 2 AP – Swift Action

@@ -43,8 +43,7 @@
   skills: {Athletics: 4d6+1, Acrobatics: 1d6, Combat: 3d6, Stealth: 2d6, Perception: 2d6, Focus: 3d6+2}
   levelUpMoves: {1: [poison-gas, pound], 4: [harden], 7: [bite], 12: [disable, minimize], 15: [acid-spray], 18: [poison-fang], 26: [fling, toxic], 29: [knock-off], 30: [screech], 32: [crunch], 40: [gunk-shot], 46: [acid-armor], 52: [belch], 57: [memento], 60: [sludge-bomb], Evo: [venom-drench]}
   tmMoves: [acid-spray, attract, body-slam, brick-break, brutal-swing, confide, crunch, curse, dark-pulse, dig, double-team, drain-punch, embargo, endure, explosion, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, focus-punch, foul-play, frustration, giga-drain, giga-impact, gunk-shot, haze, headbutt, helping-hand, hex, hidden-power, hyper-beam, ice-punch, imprison, infestation, knock-off, lash-out, mega-drain, metronome, mud-shot, mud-slap, pain-split, payback, poison-jab, protect, quash, rain-dance, rest, return, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, self-destruct, shadow-ball, sleep-talk, sludge-bomb, sludge-wave, snarl, spite, stone-edge, substitute, sunny-day, swagger, swift, take-down, taunt, tera-blast, thief, thunder, thunder-punch, thunderbolt, torment, toxic, venoshock, zen-headbutt]
-  tutorMoves: [block, fire-punch, focus-punch, gastro-acid, giga-drain, gunk-shot, haze, ice-punch, knock-off, moonblast, pain-split, recycle, shock-wave, snore, spite, thunder-punch]
-  heartScaleMoves: [haze, moonblast]
+  tutorMoves: [block, fire-punch, focus-punch, gastro-acid, giga-drain, gunk-shot, haze, ice-punch, knock-off, moonblast, pain-split, recycle, shock-wave, snore, spite, thunder-punch, venom-drench]
 
 - id: weezing-galar
   name: Weezing Galar
@@ -66,8 +65,8 @@
   skills: {Athletics: 3d6+1, Acrobatics: 2d6, Combat: 2d6, Stealth: 1d6, Perception: 2d6, Focus: 3d6}
   levelUpMoves: {12: [clear-smog], 16: [assurance], 20: [sludge], 24: [aromatherapy, fairy-wind], 28: [self-destruct], 32: [sludge-bomb], 38: [toxic], 44: [belch], 50: [explosion], 56: [memento], 62: [destiny-bond], 68: [misty-terrain], Evo: [double-hit]}
   tmMoves: [acid-spray, assurance, attract, body-slam, brutal-swing, curse, dark-pulse, dazzling-gleam, double-edge, endure, facade, fire-blast, flamethrower, giga-impact, gunk-shot, gyro-ball, haze, heat-wave, hyper-beam, misty-explosion, misty-terrain, overheat, pain-split, payback, play-rough, protect, psybeam, rain-dance, rest, round, scary-face, screech, self-destruct, shadow-ball, sleep-talk, sludge-bomb, sludge-wave, snore, spite, substitute, sunny-day, take-down, taunt, tera-blast, thief, thunder, thunderbolt, toxic, toxic-spikes, uproar, venom-drench, venoshock, will-o-wisp, wonder-room]
-  tutorMoves: [aromatic-mist, corrosive-gas, defog, haze, heat-wave, misty-explosion, poison-gas, smog, smokescreen, strange-steam, tackle]
-  heartScaleMoves: [aromatic-mist, defog, haze, heat-wave, poison-gas, smog, smokescreen, strange-steam, tackle]
+  tutorMoves: [aromatic-mist, corrosive-gas, defog, double-hit, haze, heat-wave, misty-explosion, poison-gas, smog, smokescreen, strange-steam, tackle]
+  heartScaleMoves: [aromatic-mist, haze, poison-gas, smog, smokescreen, tackle]
 
 - id: wooper-paldea
   name: Wooper Paldea
@@ -132,7 +131,7 @@
   skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 3d6+2, Stealth: 5d6, Perception: 4d6, Focus: 4d6}
   levelUpMoves: {1: [poison-sting], 5: [peck], 9: [bite], 13: [toxic-spikes], 15: [venoshock], 17: [wide-guard], 20: [recover], 21: [toxic], 25: [pin-missile], 29: [spike-cannon], 35: [liquidation], 37: [poison-jab], 42: [acid-spray, venom-drench], Evo: [baneful-bunker]}
   tmMoves: [acid-spray, attract, blizzard, body-slam, brine, chilling-water, confide, cross-poison, double-team, endure, facade, frost-breath, frustration, giga-impact, gunk-shot, hail, haze, hex, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-spinner, icy-wind, infestation, iron-defense, light-screen, liquidation, lunge, mud-shot, muddy-water, pain-split, payback, pin-missile, poison-jab, pounce, protect, rain-dance, rest, return, round, safeguard, scald, scary-face, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, substitute, surf, swagger, tera-blast, toxic, toxic-spikes, venom-drench, venoshock, water-pulse]
-  tutorMoves: [after-you, block, covet, gastro-acid, gunk-shot, icy-wind, iron-defense, knock-off, liquidation, magic-coat, pain-split, snatch, snore, spite, water-pulse]
+  tutorMoves: [after-you, baneful-bunker, block, covet, gastro-acid, gunk-shot, icy-wind, iron-defense, knock-off, liquidation, magic-coat, pain-split, snatch, snore, spite, water-pulse]
 
 - id: salandit
   name: Salandit
@@ -147,7 +146,7 @@
   genderRatio: 87.5
   eggGroups: [Dragon, Monster]
   diet: [Carnivore]
-  habitat: [Mountain, Plains]
+  habitat: [Mountain, Grassland]
   capabilities: {overland: 5, swim: 3, high-jump: 1, long-jump: 1, power: 3}
   specialCapabilities: [alluring, {capability: naturewalk, terrains: [Mountain]}, underdog]
   skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 4d6, Perception: 3d6, Focus: 2d6}
@@ -169,21 +168,21 @@
   genderRatio: 0
   eggGroups: [Dragon, Monster]
   diet: [Carnivore]
-  habitat: [Mountain, Plains]
+  habitat: [Mountain, Grassland]
   capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 4}
   specialCapabilities: [alluring, {capability: naturewalk, terrains: [Mountain]}, pack-mon]
   skills: {Athletics: 3d6+1, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6, Perception: 3d6, Focus: 4d6+2}
   levelUpMoves: {1: [poison-gas, scratch], 5: [ember], 8: [sweet-scent], 13: [dragon-rage], 15: [poison-fang], 16: [smog], 21: [double-slap], 24: [flame-burst], 25: [nasty-plot], 29: [toxic], 30: [incinerate], 37: [venoshock], 44: [dragon-pulse, flamethrower], 51: [venom-drench], Evo: [captivate, fire-lash]}
   tmMoves: [acid-spray, acrobatics, agility, attract, beat-up, body-slam, breaking-swipe, burning-jealousy, confide, cross-poison, double-team, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-fang, flame-charge, flamethrower, flare-blitz, fling, foul-play, frustration, giga-impact, gunk-shot, heat-wave, helping-hand, hidden-power, hyper-beam, hyper-voice, iron-tail, knock-off, leech-life, mud-slap, nasty-plot, overheat, payback, poison-jab, poison-tail, protect, rest, return, round, scale-shot, scary-face, shadow-claw, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snore, substitute, sunny-day, swagger, swift, take-down, taunt, temper-flare, tera-blast, thief, thunder-wave, torment, toxic, toxic-spikes, trailblaze, venom-drench, venoshock, will-o-wisp]
-  tutorMoves: [corrosive-gas, covet, disable, dragon-pulse, encore, endeavor, foul-play, gunk-shot, heat-wave, helping-hand, iron-tail, knock-off, laser-focus, pound, scale-shot, skitter-smack, snatch, snore, swagger, torment]
-  heartScaleMoves: [disable, encore, endeavor, knock-off, pound, swagger, torment]
+  tutorMoves: [captivate, corrosive-gas, covet, disable, dragon-pulse, ember, encore, endeavor, fire-lash, foul-play, gunk-shot, heat-wave, helping-hand, iron-tail, knock-off, laser-focus, poison-gas, pound, scale-shot, scratch, skitter-smack, snatch, snore, swagger, torment]
+  heartScaleMoves: [disable, pound]
 
 - id: poipole
   name: Poipole
   types: [Poison]
   baseStats: {HP: 7, Attack: 7, Defense: 7, Special Attack: 7, Special Defense: 7, Speed: 7}
   abilities: {basic: [beast-boost], advanced: [poison-point, poison-touch, hustle], high: [deadly-poison]}
-  evolution: [{stage: 1, species: Poipole}, {stage: 1, species: Naganadel, minLevel: 30, condition: Learn Dragon Pulse, move: dragon-pulse}]
+  evolution: [{stage: 1, species: Poipole}, {stage: 2, species: Naganadel, minLevel: 30, condition: Learn Dragon Pulse, move: dragon-pulse}]
   height: 2’ 0” / 0.6m
   size: Small
   weight: 4 lbs. / 1.8kg
@@ -195,7 +194,7 @@
   capabilities: {overland: 4, swim: 2, levitate: 5, high-jump: 1, long-jump: 1, power: 5}
   specialCapabilities: [underdog]
   skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 3d6+1, Stealth: 3d6+1, Perception: 3d6, Focus: 3d6}
-  levelUpMoves: {1: [acid, dragon-pulse, growl, helping-hand, peck], 7: [fury-attack], 13: [venoshock], 14: [fell-stinger], 19: [charm], 23: [venom-drench], 31: [nasty-plot], 37: [poison-jab], 41: [toxic], 56: [gastro-acid]}
+  levelUpMoves: {1: [acid, growl, helping-hand, peck], 7: [fury-attack], 13: [venoshock], 14: [fell-stinger], 19: [charm], 23: [venom-drench], 31: [nasty-plot], 37: [poison-jab], 41: [toxic], 56: [gastro-acid]}
   tmMoves: [charm, confide, dragon-pulse, echoed-voice, endure, facade, frustration, gunk-shot, helping-hand, hidden-power, iron-tail, nasty-plot, pin-missile, poison-jab, protect, rest, return, round, sleep-talk, sludge-bomb, sludge-wave, snore, substitute, toxic, toxic-spikes, uproar, venom-drench, venoshock]
   tutorMoves: [covet, dragon-pulse, gastro-acid, gunk-shot, helping-hand, iron-tail, signal-beam, snatch, snore, uproar]
 
@@ -204,7 +203,7 @@
   types: [Poison, Dragon]
   baseStats: {HP: 7, Attack: 7, Defense: 7, Special Attack: 13, Special Defense: 7, Speed: 12}
   abilities: {basic: [beast-boost], advanced: [poison-point, poison-touch, multiscale], high: [deadly-poison]}
-  evolution: [{stage: 1, species: Poipole}, {stage: 1, species: Naganadel, minLevel: 30, condition: Learn Dragon Pulse, move: dragon-pulse}]
+  evolution: [{stage: 1, species: Poipole}, {stage: 2, species: Naganadel, minLevel: 30, condition: Learn Dragon Pulse, move: dragon-pulse}]
   height: 11’ 10” / 3.6m
   size: Huge
   weight: 330.7 lbs. / 150kg
@@ -215,9 +214,9 @@
   habitat: [Ultra Space]
   capabilities: {overland: 2, swim: 2, sky: 7, high-jump: 1, long-jump: 1, power: 8}
   skills: {Athletics: 4d6, Acrobatics: 5d6+2, Combat: 4d6+1, Stealth: 4d6, Perception: 4d6, Focus: 3d6}
-  levelUpMoves: {1: [acid, air-slash, dragon-pulse, growl, helping-hand, peck], 7: [fury-attack], 13: [venoshock], 14: [fell-stinger], 19: [charm], 23: [venom-drench], 31: [nasty-plot], 37: [poison-jab], 41: [toxic], 56: [gastro-acid], 70: [dragon-rush], Evo: [air-cutter]}
+  levelUpMoves: {1: [acid, growl, helping-hand, peck], 7: [fury-attack], 13: [venoshock], 14: [fell-stinger], 19: [charm], 23: [venom-drench], 31: [nasty-plot], 37: [poison-jab], 41: [toxic], 53: [air-slash], 56: [gastro-acid], 61: [dragon-pulse], 70: [dragon-rush], Evo: [air-cutter]}
   tmMoves: [acrobatics, aerial-ace, air-slash, ally-switch, assurance, breaking-swipe, charm, confide, cross-poison, dark-pulse, double-team, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, echoed-voice, endure, facade, fire-blast, flamethrower, fly, frustration, giga-impact, gunk-shot, heat-wave, helping-hand, hex, hidden-power, hyper-beam, iron-tail, leech-life, nasty-plot, outrage, pin-missile, poison-jab, protect, rest, return, round, shadow-claw, sky-drop, sleep-talk, sludge-bomb, sludge-wave, smart-strike, snarl, snore, spikes, substitute, swift, thief, throat-chop, thunderbolt, toxic, toxic-spikes, u-turn, uproar, venom-drench, venoshock, x-scissor]
-  tutorMoves: [ally-switch, draco-meteor, dragon-pulse, dual-wingbeat, gastro-acid, gunk-shot, heat-wave, helping-hand, iron-tail, laser-focus, outrage, scale-shot, shock-wave, signal-beam, sky-attack, snatch, snore, tailwind, throat-chop, uproar]
+  tutorMoves: [air-cutter, air-slash, ally-switch, draco-meteor, dragon-pulse, dual-wingbeat, gastro-acid, gunk-shot, heat-wave, helping-hand, iron-tail, laser-focus, outrage, scale-shot, shock-wave, signal-beam, sky-attack, snatch, snore, tailwind, throat-chop, uproar]
 
 - id: eternatus
   name: Eternatus
@@ -365,6 +364,7 @@
   levelUpMoves: {1: [rock-throw, harden, poison-gas, smack-down], 7: [acid-spray], 10: [mud-shot], 12: [ancient-power], 15: [rock-polish], 18: [venoshock], 21: [stealth-rock], 24: [mirror-shot], 28: [sandstorm], 30: [self-destruct], 31: [clear-smog], 33: [power-gem], 35: [signal-beam], 37: [rock-slide], 40: [acid-armor], 43: [mirror-coat], 46: [sludge-wave], 50: [meteor-beam], Evo: [mortal-spin]}
   tmTutorMoves: [attract, charge-beam, confide, confuse-ray, corrosive-gas, dazzling-gleam, double-team, earth-power, endure, energy-ball, explosion, facade, flash-cannon, frustration, giga-impact, gunk-shot, hidden-power, hyper-beam, ingrain, iron-defense, light-screen, memento, protect, rain-dance, reflect, rest, return, rock-blast, rock-tomb, round, sand-tomb, sleep-talk, sludge-bomb, solar-beam, spikes, spiky-shield, steel-beam, stone-edge, substitute, sunny-day, swagger, tera-blast, toxic, toxic-spikes]
   heartScaleMoves: [spiky-shield, toxic, toxic-spikes]
+  forms: [{name: Mega Evolution, ability: adaptability, statChanges: {Attack: 4, Defense: 2, Special Attack: 2, Special Defense: 2, Speed: 2}}]
 
 - id: clodsire
   name: Clodsire

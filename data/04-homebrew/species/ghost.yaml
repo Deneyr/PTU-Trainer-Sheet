@@ -86,7 +86,7 @@
   levelUpMoves: {1: [astonish, copycat, scratch, splash, wood-hammer], 5: [double-team], 6: [shadow-sneak], 10: [baby-doll-eyes], 19: [mimic], 23: [feint-attack], 28: [charm], 30: [hone-claws], 32: [slash], 37: [shadow-claw], 46: [play-rough], 50: [pain-split]}
   tmMoves: [attract, beat-up, bulk-up, burning-jealousy, charge-beam, charm, confide, confuse-ray, curse, dark-pulse, dazzling-gleam, double-team, drain-punch, draining-kiss, dream-eater, embargo, endure, facade, fling, frustration, giga-drain, giga-impact, hex, hidden-power, hyper-beam, infestation, leech-life, light-screen, magic-room, misty-terrain, night-shade, pain-split, payback, phantom-force, play-rough, pounce, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, screech, shadow-ball, shadow-claw, sleep-talk, snore, spite, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, thief, thunder, thunder-wave, thunderbolt, toxic, trailblaze, trick, trick-room, will-o-wisp, work-up, x-scissor]
   eggMoves: [curse, destiny-bond, grudge, nightmare]
-  tutorMoves: [after-you, burning-jealousy, covet, drain-punch, giga-drain, last-resort, magic-room, pain-split, snatch, snore, spite, telekinesis, trick]
+  tutorMoves: [after-you, burning-jealousy, covet, drain-punch, giga-drain, last-resort, magic-room, pain-split, scratch, snatch, snore, spite, telekinesis, trick, wood-hammer]
 
 - id: dhelmise
   name: Dhelmise
@@ -105,9 +105,9 @@
   capabilities: {overland: 1, swim: 5, levitate: 4, high-jump: 1, long-jump: 0, power: 7}
   specialCapabilities: [darkvision, dead-silent, gilled]
   skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 3d6, Stealth: 3d6+1, Perception: 5d6, Focus: 4d6+2}
-  levelUpMoves: {1: [absorb, astonish, growth, rapid-spin, switcheroo], 5: [mega-drain], 8: [wrap], 14: [gyro-ball], 18: [metal-sound], 23: [giga-drain], 27: [whirlpool], 32: [anchor-shot], 36: [heavy-slam, shadow-ball], 40: [slam], 41: [energy-ball], 54: [phantom-force], 59: [power-whip]}
+  levelUpMoves: {1: [absorb, astonish, growth, rapid-spin], 5: [mega-drain], 8: [wrap], 14: [gyro-ball], 18: [metal-sound], 23: [giga-drain], 24: [switcheroo], 27: [whirlpool], 32: [anchor-shot], 36: [heavy-slam, shadow-ball], 40: [slam], 41: [energy-ball], 54: [phantom-force], 59: [power-whip]}
   tmMoves: [aerial-ace, ally-switch, assurance, attract, body-press, brick-break, brine, brutal-swing, bulldoze, confide, double-team, earthquake, embargo, endure, energy-ball, facade, flash-cannon, frustration, giga-drain, giga-impact, grass-knot, gyro-ball, heavy-slam, helping-hand, hex, hidden-power, hydro-pump, hyper-beam, iron-defense, iron-head, liquidation, muddy-water, payback, phantom-force, power-whip, protect, rain-dance, rest, return, rock-slide, round, shadow-ball, shadow-claw, sleep-talk, sludge-wave, snore, solar-beam, solar-blade, substitute, sunny-day, surf, swagger, swords-dance, thief, toxic, whirlpool]
-  tutorMoves: [ally-switch, block, giga-drain, grassy-glide, helping-hand, iron-defense, iron-head, knock-off, pain-split, poltergeist, role-play, snore, spite, steel-roller, synthesis, telekinesis]
+  tutorMoves: [ally-switch, block, giga-drain, grassy-glide, helping-hand, iron-defense, iron-head, knock-off, pain-split, poltergeist, role-play, snore, spite, steel-roller, switcheroo, synthesis, telekinesis]
 
 - id: sinistea
   name: Sinistea
@@ -150,7 +150,7 @@
   skills: {Athletics: 3d6, Acrobatics: 4d6, Combat: 2d6, Stealth: 5d6, Perception: 4d6, Focus: 4d6}
   levelUpMoves: {1: [astonish, withdraw], 18: [protect], 24: [sucker-punch], 30: [aromatherapy, sweet-scent], 36: [giga-drain], 42: [nasty-plot], 48: [shadow-ball], 54: [memento], 60: [shell-smash], 66: [curse], Evo: [teatime]}
   tmMoves: [ally-switch, baton-pass, calm-mind, confuse-ray, curse, dark-pulse, endure, facade, foul-play, giga-drain, giga-impact, hex, hyper-beam, imprison, light-screen, magical-leaf, metronome, nasty-plot, night-shade, pain-split, payback, phantom-force, poltergeist, protect, psybeam, psychic, psyshock, reflect, rest, round, self-destruct, shadow-ball, skill-swap, sleep-talk, snore, spite, stored-power, substitute, tera-blast, trick, trick-room, will-o-wisp, wonder-room]
-  tutorMoves: [aromatic-mist, mega-drain, poltergeist, strength-sap]
+  tutorMoves: [aromatic-mist, mega-drain, poltergeist, strength-sap, teatime]
   heartScaleMoves: [aromatic-mist, mega-drain, strength-sap]
 
 - id: cursola
@@ -173,7 +173,7 @@
   levelUpMoves: {1: [harden, tackle], 15: [spite], 20: [ancient-power], 25: [hex], 30: [curse], 35: [strength-sap], 40: [power-gem], 45: [night-shade], 50: [grudge], 55: [mirror-coat]}
   tmMoves: [amnesia, attract, blizzard, body-slam, brine, bulldoze, calm-mind, dig, earth-power, earthquake, endure, facade, giga-drain, giga-impact, hail, hex, hydro-pump, hyper-beam, ice-beam, icicle-spear, icy-wind, iron-defense, leech-life, light-screen, liquidation, pin-missile, power-gem, protect, psychic, rain-dance, reflect, rest, revenge, rock-blast, rock-slide, rock-tomb, round, safeguard, sandstorm, scald, screech, self-destruct, shadow-ball, sleep-talk, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, sunny-day, surf, throat-chop, whirlpool, will-o-wisp]
   tutorMoves: [astonish, burning-jealousy, disable, meteor-beam, perish-song, poltergeist]
-  heartScaleMoves: [astonish, disable, perish-song]
+  heartScaleMoves: [astonish, disable]
 
 - id: spectrier
   name: Spectrier

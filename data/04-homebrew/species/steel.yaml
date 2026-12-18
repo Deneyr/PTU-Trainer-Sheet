@@ -61,9 +61,9 @@
   capabilities: {overland: 6, swim: 3, sky: 10, high-jump: 1, long-jump: 1, power: 8}
   specialCapabilities: [firestarter]
   skills: {Athletics: 5d6+1, Acrobatics: 4d6+2, Combat: 3d6+3, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
-  levelUpMoves: {1: [absorb, air-slash, harden, ingrain, tackle, wide-guard], 7: [smack-down], 13: [mega-drain], 19: [leech-seed], 23: [metal-sound], 29: [iron-head], 30: [autotomize], 31: [giga-drain], 37: [flash-cannon], 47: [seed-bomb], 50: [iron-defense], 53: [skull-bash], 60: [heavy-slam], 65: [double-edge]}
+  levelUpMoves: {1: [absorb, harden, ingrain, tackle], 7: [smack-down], 10: [wide-guard], 13: [mega-drain], 19: [leech-seed], 23: [metal-sound], 29: [iron-head], 30: [autotomize], 31: [giga-drain], 37: [flash-cannon], 47: [seed-bomb], 50: [iron-defense], 53: [skull-bash], 60: [heavy-slam], 65: [double-edge]}
   tmMoves: [acrobatics, air-slash, body-slam, brutal-swing, bulldoze, confide, double-team, earthquake, endure, energy-ball, explosion, facade, fire-blast, flame-charge, flamethrower, flash-cannon, fly, frustration, giga-drain, giga-impact, grass-knot, gyro-ball, heavy-slam, hidden-power, hyper-beam, iron-defense, iron-head, megahorn, protect, rest, return, rock-slide, round, seed-bomb, self-destruct, sleep-talk, smack-down, smart-strike, snore, solar-beam, stomping-tantrum, stone-edge, substitute, superpower, swagger, toxic, zen-headbutt]
-  tutorMoves: [block, giga-drain, gravity, iron-defense, iron-head, magnet-rise, meteor-beam, seed-bomb, shock-wave, snore, steel-beam, steel-roller, stomping-tantrum, superpower, zen-headbutt]
+  tutorMoves: [air-slash, block, giga-drain, gravity, iron-defense, iron-head, magnet-rise, meteor-beam, seed-bomb, shock-wave, snore, steel-beam, steel-roller, stomping-tantrum, superpower, wide-guard, zen-headbutt]
 
 - id: magearna
   name: Magearna
@@ -82,9 +82,10 @@
   capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 6}
   specialCapabilities: [aura-reader, dead-silent, telepath]
   skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 4d6+1, Stealth: 4d6, Perception: 5d6+2, Focus: 5d6}
-  levelUpMoves: {1: [crafty-shield, defense-curl, gear-up, gyro-ball, helping-hand, iron-head, psybeam, shift-gear, sonic-boom], 9: [lucky-chant], 12: [rollout], 17: [aurora-beam], 18: [iron-defense], 24: [magnetic-flux], 25: [mirror-shot], 33: [mind-reader], 41: [flash-cannon], 42: [lock-on], 49: [fleur-cannon], 54: [trick], 65: [pain-split], 66: [aura-sphere], 73: [synchronoise], 84: [zap-cannon], 89: [heart-swap], 97: [trump-card]}
+  levelUpMoves: {1: [defense-curl, gyro-ball, helping-hand, psybeam, sonic-boom], 9: [lucky-chant], 12: [rollout], 17: [aurora-beam], 18: [iron-defense], 24: [gear-up, magnetic-flux], 25: [mirror-shot], 33: [mind-reader], 41: [flash-cannon], 42: [lock-on], 48: [shift-gear], 49: [fleur-cannon], 54: [crafty-shield, trick], 60: [iron-head], 65: [pain-split], 66: [aura-sphere], 73: [synchronoise], 84: [zap-cannon], 89: [heart-swap], 97: [trump-card]}
   tmMoves: [agility, aura-sphere, baton-pass, body-slam, brick-break, calm-mind, charge-beam, confide, confuse-ray, dazzling-gleam, disarming-voice, double-team, draining-kiss, echoed-voice, eerie-impulse, electro-ball, electroweb, embargo, encore, endure, energy-ball, explosion, facade, false-swipe, flash-cannon, focus-blast, frustration, giga-impact, grass-knot, gravity, guard-swap, gyro-ball, heavy-slam, helping-hand, hidden-power, hyper-beam, ice-beam, ice-spinner, imprison, iron-defense, iron-head, light-screen, metal-sound, misty-explosion, misty-terrain, pain-split, play-rough, power-swap, protect, psybeam, psychic, psyshock, reflect, rest, return, round, self-destruct, shadow-ball, skill-swap, sleep-talk, snore, snowscape, solar-beam, speed-swap, spikes, steel-beam, stored-power, substitute, sunny-day, swagger, swift, take-down, tera-blast, thunder-wave, thunderbolt, tri-attack, trick, trick-room, volt-switch, zen-headbutt]
-  tutorMoves: [after-you, heal-bell, helping-hand, iron-defense, iron-head, last-resort, magnet-rise, misty-explosion, pain-split, shock-wave, signal-beam, snore, steel-beam, steel-roller, zen-headbutt]
+  tutorMoves: [after-you, crafty-shield, gear-up, heal-bell, helping-hand, iron-defense, iron-head, last-resort, magnet-rise, misty-explosion, pain-split, shift-gear, shock-wave, signal-beam, snore, steel-beam, steel-roller, zen-headbutt]
+  forms: [{name: Mega Evolution, ability: soul-heart, statChanges: {Attack: 3, Special Attack: 4, Speed: 3}}]
 
 - id: meltan
   name: Meltan
@@ -126,7 +127,7 @@
   skills: {Athletics: 5d6, Acrobatics: 2d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
   levelUpMoves: {1: [harden, headbutt], 9: [tail-whip], 18: [thunder-wave], 27: [thunder-shock], 32: [acid-armor], 40: [flash-cannon], 48: [mega-punch], 56: [protect], 64: [discharge], 72: [double-iron-bash, dynamic-punch], 80: [superpower], 90: [hyper-beam], Evo: [thunder-punch]}
   tmMoves: [body-press, body-slam, brick-break, brutal-swing, darkest-lariat, earthquake, electric-terrain, endure, facade, flash-cannon, giga-impact, gyro-ball, headbutt, heavy-slam, high-horsepower, hyper-beam, ice-beam, ice-punch, iron-defense, iron-head, mega-kick, mega-punch, protect, rest, rock-slide, rock-tomb, round, self-destruct, sleep-talk, snore, solar-beam, substitute, superpower, thunder, thunder-punch, thunder-wave, thunderbolt, toxic]
-  tutorMoves: [steel-beam, steel-roller]
+  tutorMoves: [steel-beam, steel-roller, thunder-punch]
 
 - id: perrserker
   name: Perrserker
@@ -147,7 +148,7 @@
   skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 1d6, Perception: 4d6, Focus: 5d6}
   levelUpMoves: {1: [fake-out, growl], 12: [pay-day], 16: [metal-claw], 20: [taunt], 24: [swagger], 31: [fury-swipes], 36: [screech], 42: [slash], 48: [metal-sound], 54: [thrash], Evo: [iron-head]}
   tmMoves: [amnesia, assurance, attract, baton-pass, body-slam, brick-break, charm, chilling-water, close-combat, crunch, curse, dark-pulse, dig, double-edge, endeavor, endure, facade, fake-tears, false-swipe, fling, foul-play, giga-impact, gunk-shot, gyro-ball, heavy-slam, helping-hand, hyper-beam, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, lash-out, metal-claw, metal-sound, metronome, nasty-plot, pay-day, payback, play-rough, protect, rain-dance, rest, retaliate, round, screech, seed-bomb, shadow-ball, shadow-claw, sleep-talk, snore, spite, stealth-rock, steel-beam, substitute, sunny-day, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder, thunderbolt, trailblaze, u-turn, uproar, work-up, x-scissor]
-  tutorMoves: [hone-claws, iron-defense, lash-out, metal-burst, scratch, steel-beam]
+  tutorMoves: [growl, hone-claws, iron-defense, iron-head, lash-out, metal-burst, scratch, steel-beam]
   heartScaleMoves: [hone-claws, iron-defense, metal-burst, scratch]
 
 - id: cufant
@@ -191,7 +192,7 @@
   skills: {Athletics: 6d6+2, Acrobatics: 1d6, Combat: 4d6, Stealth: 1d6, Perception: 3d6, Focus: 5d6}
   levelUpMoves: {1: [growl, tackle], 15: [bulldoze], 20: [stomp], 25: [iron-defense], 30: [dig], 37: [strength], 44: [iron-head], 51: [play-rough], 58: [high-horsepower], 65: [superpower], Evo: [heavy-slam]}
   tmMoves: [attract, body-press, body-slam, brick-break, brutal-swing, bulldoze, curse, dig, double-edge, earth-power, earthquake, endeavor, endure, facade, flash-cannon, fling, giga-impact, hard-press, heat-crash, heavy-slam, high-horsepower, hyper-beam, iron-defense, iron-head, knock-off, mega-kick, mud-shot, outrage, payback, play-rough, power-whip, protect, rest, revenge, rock-blast, rock-slide, rock-tomb, round, sandstorm, scary-face, screech, sleep-talk, smack-down, snarl, snore, stealth-rock, steel-beam, stomping-tantrum, stone-edge, substitute, supercell-slam, superpower, take-down, taunt, tera-blast, work-up, zen-headbutt]
-  tutorMoves: [rock-smash, rollout, steel-beam, steel-roller]
+  tutorMoves: [heavy-slam, rock-smash, rollout, steel-beam, steel-roller]
   heartScaleMoves: [rock-smash, rollout]
 
 - id: duraludon
@@ -211,7 +212,7 @@
   capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 3, power: 8}
   specialCapabilities: [{capability: naturewalk, terrains: [Mountain]}]
   skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 4d6+2, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
-  levelUpMoves: {1: [leer, metal-claw], 6: [rock-smash], 12: [hone-claws], 18: [metal-sound], 24: [breaking-swipe], 30: [dragon-tail], 36: [iron-defense], 42: [focus-energy, laser-focus], 48: [dragon-claw], 54: [flash-cannon], 60: [metal-burst], 66: [hyper-beam]}
+  levelUpMoves: {1: [glint, leer], 6: [vacuum-wave], 9: [hone-claws], 12: [dragon-tail], 14: [metal-claw], 17: [focus-energy], 20: [slash], 22: [breaking-swipe], 25: [body-press], 28: [flash-cannon], 30: [dragon-pulse], 33: [hard-press], 36: [thunderbolt], 38: [aura-sphere], 41: [hyper-beam], 44: [dragon-dance], 46: [steel-beam], 49: [mirror-coat], 51: [outrage], Evo: [electro-shot]}
   tmMoves: [attract, body-press, body-slam, breaking-swipe, brick-break, dark-pulse, double-edge, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, endure, facade, flash-cannon, foul-play, giga-impact, gyro-ball, heavy-slam, hyper-beam, iron-defense, iron-head, light-screen, metal-claw, metal-sound, outrage, protect, reflect, rest, roar, rock-slide, rock-tomb, round, scary-face, screech, sleep-talk, snarl, snore, solar-beam, stealth-rock, steel-beam, stomping-tantrum, stone-edge, substitute, swords-dance, take-down, tera-blast, thunder, thunder-wave, thunderbolt]
   eggMoves: [mirror-coat, night-slash, slash]
   tutorMoves: [draco-meteor, steel-beam, steel-roller]
@@ -226,7 +227,7 @@
   size: Large
   weight: 683.4 lbs. / 310.0kg
   weightClass: 6
-  genderRatio: Genderless
+  genderRatio: 50
   eggGroups: []
   diet: [Terravore]
   habitat: [Mountain, Desert]

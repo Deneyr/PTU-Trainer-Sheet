@@ -41,9 +41,9 @@
   capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 4}
   specialCapabilities: [chilled, darkvision, dead-silent, freezer, {capability: naturewalk, terrains: [Tundra]}, stealth]
   skills: {Athletics: 3d6+1, Acrobatics: 4d6+2, Combat: 4d6, Stealth: 5d6+4, Perception: 3d6, Focus: 3d6+2}
-  levelUpMoves: {1: [leer, scratch], 6: [snarl], 11: [swift], 12: [shadow-sneak], 16: [curse], 20: [taunt], 24: [knock-off], 25: [slash], 28: [spite], 34: [agility], 40: [shadow-ball], 46: [bitter-malice], 52: [extrasensory, nasty-plot], 58: [foul-play], Evo: [shadow-claw]}
+  levelUpMoves: {1: [leer], 6: [snarl], 11: [swift], 12: [shadow-sneak], 16: [curse], 20: [taunt], 24: [knock-off], 25: [slash], 28: [spite], 34: [agility], 40: [shadow-ball], 46: [bitter-malice], 52: [extrasensory, nasty-plot], 58: [foul-play], Evo: [shadow-claw]}
   tmMoves: [aerial-ace, agility, body-slam, brick-break, burning-jealousy, calm-mind, confuse-ray, crunch, curse, dark-pulse, dig, endure, facade, fake-tears, flamethrower, fling, focus-blast, focus-punch, foul-play, giga-impact, grass-knot, helping-hand, hex, hyper-beam, hyper-voice, icy-wind, imprison, knock-off, lash-out, low-kick, low-sweep, nasty-plot, night-shade, pain-split, phantom-force, poltergeist, protect, psych-up, psychic, rain-dance, rest, roar, scary-face, shadow-ball, shadow-claw, skitter-smack, sleep-talk, sludge-bomb, snarl, snowscape, spite, substitute, swift, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, trick, u-turn, will-o-wisp]
-  tutorMoves: [aerial-ace, calm-mind, dark-pulse, flamethrower, giga-impact, hone-claws, hyper-beam, ominous-wind, rest, rock-smash, shadow-ball, shadow-claw, sludge-bomb, snarl, swift, torment, u-turn]
+  tutorMoves: [aerial-ace, calm-mind, dark-pulse, flamethrower, giga-impact, hone-claws, hyper-beam, ominous-wind, rest, rock-smash, scratch, shadow-ball, shadow-claw, sludge-bomb, snarl, swift, torment, u-turn]
   heartScaleMoves: [hone-claws, torment, u-turn]
 
 - id: braviary-hisui
@@ -67,7 +67,7 @@
   levelUpMoves: {11: [twister], 18: [tailwind], 24: [scary-face], 25: [roost], 30: [aerial-ace], 34: [double-edge], 36: [slash], 42: [whirlwind], 43: [brave-bird], 48: [crush-claw], 57: [air-slash], 64: [defog], 72: [thrash], 80: [hurricane], Evo: [esper-wing]}
   tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, body-slam, brave-bird, bulk-up, calm-mind, close-combat, confuse-ray, dazzling-gleam, double-edge, dual-wingbeat, endure, expanding-force, facade, feather-dance, fly, future-sight, giga-impact, heat-wave, helping-hand, hurricane, hyper-beam, hyper-voice, icy-wind, metal-claw, night-shade, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, rain-dance, rest, reversal, rock-slide, rock-tomb, scary-face, shadow-ball, shadow-claw, sleep-talk, snarl, stored-power, substitute, sunny-day, swift, tailwind, take-down, tera-blast, u-turn, vacuum-wave, zen-headbutt]
   tutorMoves: [aerial-ace, bulk-up, dazzling-gleam, giga-impact, hone-claws, hyper-beam, leer, mystical-fire, ominous-wind, peck, power-shift, psychic, quick-attack, rest, rock-slide, rock-smash, shadow-claw, sky-attack, superpower, swift, wing-attack, zen-headbutt]
-  heartScaleMoves: [hone-claws, leer, peck, quick-attack, sky-attack, superpower, wing-attack]
+  heartScaleMoves: [leer, peck, quick-attack, superpower, wing-attack]
 
 - id: pikipek
   name: Pikipek
@@ -132,7 +132,7 @@
   skills: {Athletics: 3d6+2, Acrobatics: 5d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6+2, Focus: 3d6+1}
   levelUpMoves: {1: [peck], 3: [growl], 7: [echoed-voice], 9: [rock-smash], 13: [supersonic], 16: [pluck], 21: [roost], 24: [fury-attack], 30: [screech], 34: [drill-peck], 40: [bullet-seed], 44: [feather-dance], 50: [hyper-voice], Evo: [beak-blast]}
   tmMoves: [acrobatics, aerial-ace, air-cutter, air-slash, attract, brave-bird, brick-break, bullet-seed, confide, double-team, dual-wingbeat, echoed-voice, encore, endeavor, endure, facade, feather-dance, flame-charge, flash-cannon, fly, frustration, giga-impact, gunk-shot, heat-wave, helping-hand, hidden-power, hurricane, hyper-beam, hyper-voice, knock-off, overheat, protect, psych-up, rest, return, rock-blast, roost, round, scary-face, seed-bomb, sleep-talk, smack-down, steel-wing, substitute, sunny-day, swagger, swift, swords-dance, tailwind, take-down, temper-flare, tera-blast, thief, throat-chop, toxic, u-turn, uproar, work-up]
-  tutorMoves: [defog, gunk-shot, heat-wave, hyper-voice, knock-off, rock-blast, seed-bomb, sky-attack, snore, tailwind, uproar]
+  tutorMoves: [beak-blast, defog, growl, gunk-shot, heat-wave, hyper-voice, knock-off, rock-blast, seed-bomb, sky-attack, snore, tailwind, uproar]
   heartScaleMoves: [rock-blast]
 
 - id: yungoos
@@ -281,10 +281,10 @@
   capabilities: {overland: 8, swim: 4, high-jump: 1, long-jump: 1, power: 8}
   specialCapabilities: [{capability: mountable-x, value: 1}, tracker]
   skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 5d6+1, Stealth: 2d6, Perception: 5d6+1, Focus: 4d6}
-  levelUpMoves: {1: [imprison, tackle], 5: [rage], 10: [pursuit], 15: [bite, double-hit], 20: [aerial-ace, metal-sound], 25: [crush-claw], 30: [air-slash, scary-face], 35: [tri-attack, x-scissor], 40: [take-down], 45: [crunch], 55: [double-edge], 60: [parting-shot], 65: [punishment], 70: [razor-wind], Evo: [multi-attack]}
+  levelUpMoves: {1: [tackle], 5: [rage], 10: [pursuit], 15: [bite, double-hit], 20: [aerial-ace, metal-sound], 25: [crush-claw], 30: [air-slash, scary-face], 35: [tri-attack, x-scissor], 40: [take-down], 45: [crunch], 55: [double-edge], 60: [parting-shot], 65: [punishment], 70: [razor-wind], Evo: [multi-attack]}
   tmMoves: [aerial-ace, air-slash, confide, crunch, double-team, dragon-claw, endure, explosion, facade, fire-fang, flame-charge, flamethrower, flash-cannon, frustration, giga-impact, hail, heat-wave, hidden-power, hyper-beam, hyper-voice, ice-beam, ice-fang, icy-wind, imprison, iron-defense, iron-head, outrage, payback, protect, psychic-fangs, rain-dance, rest, return, reversal, roar, rock-slide, round, sandstorm, scary-face, self-destruct, shadow-ball, shadow-claw, sleep-talk, snarl, snore, steel-wing, substitute, sunny-day, surf, swagger, swift, swords-dance, thunder-fang, thunder-wave, thunderbolt, toxic, tri-attack, u-turn, work-up, x-scissor, zen-headbutt]
-  tutorMoves: [defog, draco-meteor, explosion, fire-fang, fire-pledge, grass-pledge, heal-block, heat-wave, hyper-voice, ice-fang, icy-wind, iron-defense, iron-head, laser-focus, last-resort, magic-coat, outrage, poison-fang, signal-beam, snore, steel-beam, tailwind, terrain-pulse, thunder-fang, water-pledge, zen-headbutt]
-  heartScaleMoves: [explosion, fire-fang, heal-block, ice-fang, iron-head, poison-fang, thunder-fang]
+  tutorMoves: [defog, draco-meteor, explosion, fire-fang, fire-pledge, grass-pledge, heal-block, heat-wave, hyper-voice, ice-fang, icy-wind, imprison, iron-defense, iron-head, laser-focus, last-resort, magic-coat, multi-attack, outrage, poison-fang, signal-beam, snore, steel-beam, tailwind, terrain-pulse, thunder-fang, water-pledge, zen-headbutt]
+  heartScaleMoves: [fire-fang, ice-fang, thunder-fang]
 
 - id: komala
   name: Komala
@@ -329,6 +329,7 @@
   tmMoves: [amnesia, attract, blizzard, breaking-swipe, bulldoze, calm-mind, confide, double-team, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earthquake, echoed-voice, endure, energy-ball, facade, fire-blast, flamethrower, fling, fly, focus-blast, frustration, giga-impact, grass-knot, heat-wave, helping-hand, hidden-power, hurricane, hydro-pump, hyper-beam, hyper-voice, ice-beam, icy-wind, light-screen, nature-power, outrage, play-rough, protect, psych-up, rain-dance, rest, return, roar, rock-slide, roost, round, safeguard, shadow-ball, shadow-claw, sleep-talk, snarl, snore, solar-beam, steel-wing, stomping-tantrum, substitute, sunny-day, superpower, surf, swift, thunder, thunder-wave, thunderbolt, toxic, uproar, work-up]
   eggMoves: [dragon-rush, hurricane, mist, play-rough, razor-wind, tickle]
   tutorMoves: [block, defog, draco-meteor, dragon-pulse, endeavor, heat-wave, helping-hand, hyper-voice, icy-wind, lash-out, outrage, scale-shot, shock-wave, signal-beam, snore, stomping-tantrum, superpower, tailwind, uproar, water-pulse]
+  forms: [{name: Mega Evolution, ability: tough-claws, statChanges: {Attack: 3, Defense: 4, Special Attack: 1, Special Defense: 3}}]
 
 - id: skwovet
   name: Skwovet
@@ -369,7 +370,7 @@
   skills: {Athletics: 4d6, Acrobatics: 4d6, Combat: 3d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6}
   levelUpMoves: {1: [tackle, tail-whip], 15: [spit-up, stockpile, swallow], 20: [body-slam], 27: [rest], 34: [counter], 41: [bullet-seed], 48: [super-fang], 55: [belch], Evo: [covet]}
   tmMoves: [amnesia, assurance, attract, body-press, body-slam, brutal-swing, bulldoze, bullet-seed, crunch, curse, dig, double-edge, earthquake, endeavor, endure, facade, fire-fang, fling, giga-impact, gyro-ball, high-horsepower, hyper-beam, hyper-voice, ice-fang, iron-tail, knock-off, mud-shot, mud-slap, payback, protect, psychic-fangs, rain-dance, rest, round, seed-bomb, sleep-talk, snore, stomping-tantrum, substitute, sunny-day, super-fang, superpower, swords-dance, tail-slap, take-down, tera-blast, thief, thunder-fang, uproar, wild-charge]
-  tutorMoves: [bite, stuff-cheeks]
+  tutorMoves: [bite, covet, stuff-cheeks]
   heartScaleMoves: [bite, stuff-cheeks]
 
 - id: wooloo
@@ -451,14 +452,14 @@
   genderRatio: 50
   eggGroups: [Field]
   diet: [Omnivore]
-  habitat: [Cave, Mountain, Wetland]
+  habitat: [Cave, Mountain, Wetlands]
   capabilities: {overland: 7, swim: 4, high-jump: 2, long-jump: 2, power: 8}
   specialCapabilities: [groundshaper, {capability: mountable-x, value: 1}, {capability: naturewalk, terrains: [Wetlands]}, tracker]
   skills: {Athletics: 4d6+2, Acrobatics: 2d6, Combat: 5d6, Stealth: 2d6, Perception: 4d6, Focus: 1d6}
   levelUpMoves: {6: [baby-doll-eyes], 8: [fury-swipes], 11: [bulldoze], 13: [payback], 17: [sweet-scent], 22: [slash], 25: [play-nice], 29: [play-rough], 35: [scary-face], 41: [rest, snore], 43: [double-edge], 48: [high-horsepower], 56: [thrash], 64: [hammer-arm], Evo: [headlong-rush]}
   tmMoves: [aerial-ace, avalanche, body-press, body-slam, brick-break, bulk-up, bulldoze, charm, close-combat, crunch, curse, dig, double-edge, drain-punch, earth-power, earthquake, endure, facade, fake-tears, fire-punch, fling, focus-punch, giga-impact, gunk-shot, hard-press, heavy-slam, helping-hand, high-horsepower, hyper-beam, hyper-voice, ice-punch, low-kick, metal-claw, metronome, play-rough, protect, rain-dance, rest, roar, rock-slide, rock-tomb, scary-face, seed-bomb, shadow-claw, sleep-talk, smack-down, stomping-tantrum, stone-edge, substitute, sunny-day, supercell-slam, swift, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, thunder-punch, trailblaze, uproar, vacuum-wave]
   tutorMoves: [covet, fake-tears, leer, lick, scratch, tackle]
-  heartScaleMoves: [covet, fake-tears, leer, lick, scratch, tackle]
+  heartScaleMoves: [covet, leer, lick, scratch, tackle]
 
 - id: ursaluna-bloodmoon
   name: Ursaluna (Bloodmoon)
@@ -634,7 +635,7 @@
   types: [Normal]
   baseStats: {HP: 13, Attack: 10, Defense: 8, Special Attack: 9, Special Defense: 8, Speed: 6}
   abilities: {basic: [serene-grace, run-away], advanced: [rattled, thick-fat], high: [dig-away]}
-  evolution: [{stage: 1, species: Dudunsparce}, {stage: 2, species: Dudunsparce, minLevel: 30}]
+  evolution: [{stage: 1, species: Dunsparce}, {stage: 2, species: Dudunsparce, minLevel: 30}]
   height: 11’ 10” /3.6m
   size: Huge
   weight: 86.4 lbs. / 39.2kg

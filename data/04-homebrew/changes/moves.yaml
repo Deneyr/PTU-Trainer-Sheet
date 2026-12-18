@@ -305,3 +305,757 @@ changes:
     id: x-scissor
     set:
       keywords: [Slice]
+
+# Version 2 of the reference: keywords added to the Range of Moves, the Capabilities they grant (“(Optional)” when the GM chooses),
+# and the Class of Mat Block.
+  - type: move
+    id: fly
+    set:
+      special: |-
+        Grants Sky +3
+        (Optional) Grants Guster
+
+  - type: move
+    id: accelerock
+    set:
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: acid-spray
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: aerial-ace
+    set:
+      range: Melee, 1 Target, Slice
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: air-cutter
+    set:
+      range: Cone 2, Slice
+
+  - type: move
+    id: air-slash
+    set:
+      range: 6, 1 Target, Slice
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: ancient-power
+    set:
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: aqua-jet
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: aromatherapy
+    set:
+      range: Burst 1, Healing
+
+  - type: move
+    id: avalanche
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: barb-barrage
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: behemoth-blade
+    set:
+      range: Melee, 1 Target, Slice
+
+  - type: move
+    id: blaze-kick
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: bubble-beam
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: ceaseless-edge
+    set:
+      range: Melee, 1 Target, Slice
+
+  - type: move
+    id: charge-beam
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: chatter
+    set:
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: close-combat
+    set:
+      range: Melee, 1 Target, Dash, Reckless
+
+  - type: move
+    id: confusion
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: crabhammer
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: cross-poison
+    set:
+      range: Melee, Pass, Slice
+
+  - type: move
+    id: cut
+    set:
+      range: Melee, Pass, Slice
+
+  - type: move
+    id: dire-claw
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: disarming-voice
+    set:
+      range: Burst 1, Sonic
+
+  - type: move
+    id: draco-meteor
+    set:
+      range: 8, Ranged Blast 3, Smite, Reckless
+
+  - type: move
+    id: dragon-claw
+    set:
+      range: Melee, 1 Target, Slice
+
+  - type: move
+    id: dream-eater
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: drill-peck
+    set:
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: electroweb
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: extrasensory
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: fiery-dance
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: fiery-wrath
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: fire-fang
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: fire-lash
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: fire-pledge
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: fire-punch
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: flame-burst
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: flame-charge
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: flame-wheel
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: flamethrower
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: flip-turn
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: freeze-dry
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: freezing-glare
+    set:
+      special: (Optional) Grants Freezer (Optional) Grants Telekinetic
+
+  - type: move
+    id: fury-cutter
+    set:
+      range: Melee, 1 Target, Slice
+
+  - type: move
+    id: hammer-arm
+    set:
+      range: Melee, 1 Target, Reckless
+
+  - type: move
+    id: heal-bell
+    set:
+      range: Burst 3, Sonic, Healing
+
+  - type: move
+    id: heal-pulse
+    set:
+      range: 6, 1 Target, Aura, Healing
+
+  - type: move
+    id: healing-wish
+    set:
+      range: 6, 1 Target, Healing
+
+  - type: move
+    id: heart-stamp
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: heat-crash
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: high-jump-kick
+    set:
+      range: Melee, Dash, 1 Target, Reckless
+
+  - type: move
+    id: ice-ball
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: ice-beam
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: ice-fang
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: ice-hammer
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: ice-punch
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: ice-shard
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: icicle-crash
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: icicle-spear
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: jump-kick
+    set:
+      range: Melee, Dash, 1 Target, Reckless
+
+  - type: move
+    id: kinesis
+    set:
+      range: 6, 1 Target, Swift Action, Trigger, Interrupt
+
+  - type: move
+    id: leaf-blade
+    set:
+      range: Melee, Pass, Slice
+
+  - type: move
+    id: leaf-storm
+    set:
+      range: 8, Ranged Blast 3, Smite, Reckless
+
+  - type: move
+    id: liquidation
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: mat-block
+    set:
+      damageClass: Status
+
+  - type: move
+    id: metal-claw
+    set:
+      range: Melee, 1 Target, Spirit Surge, Slice
+
+  - type: move
+    id: mist-ball
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: moonlight
+    set:
+      range: Self, Healing
+
+  - type: move
+    id: mountain-gale
+    set:
+      special: (Optional) Grants Freezer
+
+  - type: move
+    id: mystical-fire
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: night-slash
+    set:
+      range: Melee, Pass, Slice
+
+  - type: move
+    id: nuzzle
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: octazooka
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: outrage
+    set:
+      range: Melee, all adjacent foes, Smite, Reckless
+
+  - type: move
+    id: overheat
+    set:
+      range: 8, Ranged Blast 3, Smite, Reckless
+
+  - type: move
+    id: peck
+    set:
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: petal-dance
+    set:
+      range: Melee, all adjacent foes, Smite, Reckless
+
+  - type: move
+    id: pluck
+    set:
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: poison-fang
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: poison-jab
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: poison-sting
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: poison-tail
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: power-gem
+    set:
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: psybeam
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psychic-fangs
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psycho-boost
+    set:
+      range: 8, Ranged Blast 3, Smite, Reckless
+
+  - type: move
+    id: psycho-cut
+    set:
+      range: 6, 1 Target, Slice
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psyshield-bash
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psyshock
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psystrike
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: razor-leaf
+    set:
+      range: Cone 2, Slice
+
+  - type: move
+    id: razor-shell
+    set:
+      range: Melee, 1 Target, Dash, Slice
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: razor-wind
+    set:
+      range: 10, 3 Targets, Set-Up, Slice
+
+  - type: move
+    id: recover
+    set:
+      range: Self, Healing
+
+  - type: move
+    id: rest
+    set:
+      range: Self, Healing
+
+  - type: move
+    id: rock-throw
+    set:
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: sacred-fire
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: sacred-sword
+    set:
+      range: Melee, 1 Target, Slice
+
+  - type: move
+    id: scald
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: secret-sword
+    set:
+      range: Melee, 1 Target, Slice
+
+  - type: move
+    id: shadow-claw
+    set:
+      range: Melee, Pass, Slice
+
+  - type: move
+    id: shell-side-arm
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: slack-off
+    set:
+      range: Self, Healing
+
+  - type: move
+    id: slash
+    set:
+      range: Melee, Pass, Slice
+
+  - type: move
+    id: sludge
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: sludge-bomb
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: smog
+    set:
+      special: Grants Intoxicator
+
+  - type: move
+    id: snipe-shot
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: solar-blade
+    set:
+      range: Melee, 1 Target, Set-Up, Slice
+
+  - type: move
+    id: spacial-rend
+    set:
+      range: 10, 1 Target, Slice
+
+  - type: move
+    id: spark
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: stone-axe
+    set:
+      range: Melee, 1 Target, Slice
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: stone-edge
+    set:
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: stored-power
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: superpower
+    set:
+      range: Melee, 1 Target, Dash, Reckless
+
+  - type: move
+    id: synthesis
+    set:
+      range: Self, Healing
+
+  - type: move
+    id: thrash
+    set:
+      range: Melee, all adjacent foes, Smite, Reckless
+
+  - type: move
+    id: thunder-fang
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: thunder-punch
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: thunderbolt
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: thunderous-kick
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: v-create
+    set:
+      range: Melee, 1 Target, Smite, Reckless
+
+  - type: move
+    id: volt-switch
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: water-pledge
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: water-pulse
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: water-shuriken
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: waterfall
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: wave-crash
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: whirlpool
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: wild-charge
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: wing-attack
+    set:
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: wish
+    set:
+      range: 15, 1 Target, Healing
+
+  - type: move
+    id: x-scissor
+    set:
+      range: Melee, 1 Target, Dash, Slice
+
+  - type: move
+    id: zen-headbutt
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: zing-zap
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: aqua-cutter
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: aqua-step
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: chilling-water
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: dual-wingbeat
+    set:
+      special: (Optional) Grants Guster
+
+  - type: move
+    id: flash-step
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: hydro-steam
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: jet-punch
+    set:
+      special: (Optional) Grants Fountain
+
+  - type: move
+    id: lumina-crash
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psy-kick
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: psyblade
+    set:
+      special: (Optional) Grants Telekinetic
+
+  - type: move
+    id: salt-cure
+    set:
+      special: (Optional) Grants Materializer
+
+  - type: move
+    id: surge
+    set:
+      special: (Optional) Grants Zapper
+
+  - type: move
+    id: torch-song
+    set:
+      special: (Optional) Grants Firestarter
+
+  - type: move
+    id: wave-dash
+    set:
+      special: (Optional) Grants Fountain

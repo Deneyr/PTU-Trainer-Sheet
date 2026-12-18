@@ -1,0 +1,7 @@
+# Items of the base version that the homebrew changes.
+
+changes:
+  - type: item
+    id: energy-root
+    set:
+      effect: Heals 70 Hit Points - Repulsive. Energy Roots can be grown and harvested like Herbs, but are not Snack Items.

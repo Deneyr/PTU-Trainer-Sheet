@@ -1,4 +1,4 @@
-# Only defined by the third version of the reference.
+# Keywords that the base version doesn’t have.
 
 - id: versatile
   name: Versatile
@@ -15,3 +15,11 @@
 - id: slick-hazards
   name: Slick Hazards
   effect: A Slick Hazard is a special type of Hazard. Any Pokémon or Trainer moving into a Slick Hazard is moved in a straight line, in the direction they entered, ignoring Movement Capabilities, until they are in a square that no longer contains a Slick Hazard, or they would be moved into a square they cannot enter. Foes must then end their Shift, and become Vulnerable for 1 full round. Slick Hazards affect larger Pokémon even if they are only partially standing on them. Foes standing on Slick Hazards may not Jump.
+
+- id: healing
+  name: Healing
+  effect: Moves with the Healing Keyword restore Hit Points or otherwise provide healing and may be affected by certain Abilities or effects, such as Triage.
+
+- id: full-action
+  name: Full Action
+  effect: A Move with the Full Action Keyword requires both the user’s Standard Action and Shift Action for the round.

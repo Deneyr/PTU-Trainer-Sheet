@@ -63,8 +63,8 @@
   skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 5d6, Stealth: 4d6, Perception: 5d6, Focus: 4d6}
   levelUpMoves: {1: [leer, peck], 12: [fury-attack], 16: [pluck], 22: [taunt], 28: [scary-face], 34: [drill-peck], 42: [swagger], 50: [brave-bird], Evo: [steel-wing]}
   tmMoves: [aerial-ace, agility, air-cutter, air-slash, assurance, attract, body-press, body-slam, brave-bird, bulk-up, curse, double-edge, dual-wingbeat, endure, facade, fake-tears, flash-cannon, fly, focus-energy, giga-impact, heavy-slam, hurricane, hyper-beam, iron-defense, iron-head, light-screen, metal-claw, metal-sound, nasty-plot, payback, protect, rain-dance, reflect, rest, retaliate, revenge, reversal, round, scary-face, screech, sleep-talk, snore, spite, steel-beam, steel-wing, substitute, sunny-day, swift, tailwind, take-down, taunt, tera-blast, thief, u-turn, work-up]
-  tutorMoves: [dual-wingbeat, hone-claws, iron-defense, metal-sound, power-trip, screech, steel-beam]
-  heartScaleMoves: [hone-claws, iron-defense, metal-sound, power-trip, screech]
+  tutorMoves: [dual-wingbeat, hone-claws, iron-defense, leer, metal-sound, peck, power-trip, screech, steel-beam, steel-wing]
+  heartScaleMoves: [hone-claws, iron-defense, metal-sound, power-trip]
 
 - id: cramorant
   name: Cramorant
@@ -83,10 +83,10 @@
   capabilities: {overland: 5, swim: 5, sky: 6, high-jump: 2, long-jump: 2, power: 3}
   specialCapabilities: [guster]
   skills: {Athletics: 3d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 3d6+2, Perception: 5d6, Focus: 2d6}
-  levelUpMoves: {1: [belch, peck, spit-up, stockpile, swallow], 7: [water-gun], 14: [fury-attack], 21: [pluck], 28: [dive], 35: [drill-peck], 42: [amnesia], 49: [thrash], 56: [hydro-pump]}
+  levelUpMoves: {1: [peck, spit-up, stockpile, swallow], 7: [water-gun], 14: [fury-attack], 21: [pluck], 28: [dive], 35: [drill-peck], 42: [amnesia], 49: [thrash], 56: [hydro-pump]}
   tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, amnesia, assurance, attract, blizzard, brave-bird, chilling-water, dive, dual-wingbeat, endeavor, endure, facade, feather-dance, fly, giga-impact, hurricane, hydro-pump, hyper-beam, ice-beam, icy-wind, liquidation, pounce, protect, rain-dance, rest, reversal, round, scald, sleep-talk, snore, steel-wing, substitute, superpower, surf, tailwind, take-down, tera-blast, thief, throat-chop, uproar, water-pulse, weather-ball, whirlpool]
   eggMoves: [aerial-ace, aqua-cutter, aqua-ring, belch, defog, feather-dance, roost]
-  tutorMoves: [dual-wingbeat]
+  tutorMoves: [belch, dual-wingbeat]
 
 - id: wattrel
   name: Wattrel
@@ -143,7 +143,7 @@
   genderRatio: 50
   eggGroups: []
   diet: [Carnivore]
-  habitat: [Beach, Mountain, Ocean, River]
+  habitat: [Beach, Mountain, Ocean, Freshwater]
   capabilities: {overland: 5, swim: 3, sky: 6, high-jump: 2, long-jump: 2, power: 6}
   skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 2d6, Stealth: 2d6, Perception: 5d6, Focus: 4d6}
   levelUpMoves: {1: [leer, peck, fling, memento, hone-claws], 7: [thief], 11: [rock-throw], 13: [wing-attack], 15: [whirlwind], 17: [knock-off], 20: [pluck], 23: [rock-tomb], 25: [torment], 28: [payback], 30: [dual-wingbeat], 33: [rock-blast], 36: [parting-shot], 40: [fly], 43: [assurance], 47: [rock-slide], 50: [sky-attack]}

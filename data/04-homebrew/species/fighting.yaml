@@ -177,6 +177,7 @@
   tmMoves: [amnesia, attract, avalanche, blizzard, body-press, body-slam, brick-break, brutal-swing, bulk-up, bulldoze, chilling-water, close-combat, coaching, confide, dig, double-team, drain-punch, earthquake, endeavor, endure, facade, fling, focus-blast, focus-punch, frost-breath, frustration, giga-impact, gunk-shot, hail, hard-press, helping-hand, hidden-power, hyper-beam, ice-beam, ice-punch, ice-spinner, icy-wind, iron-defense, iron-head, knock-off, liquidation, mud-shot, mud-slap, payback, protect, rain-dance, rest, return, reversal, rock-slide, rock-tomb, round, scald, scary-face, sleep-talk, snowscape, stomping-tantrum, stone-edge, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, thunder-punch, toxic, upper-hand, work-up, zen-headbutt]
   tutorMoves: [block, drain-punch, dual-chop, endeavor, focus-punch, ice-punch, icy-wind, iron-defense, iron-head, protect, snore, superpower, thunder-punch, zen-headbutt]
   heartScaleMoves: [protect]
+  forms: [{name: Mega Evolution, ability: iron-fist, statChanges: {Attack: 3, Defense: 5, Special Defense: 4, Speed: -1}}]
 
 - id: passimian
   name: Passimian
@@ -213,9 +214,9 @@
   capabilities: {overland: 6, swim: 3, high-jump: 1, long-jump: 1, power: 7}
   specialCapabilities: [darkvision, dead-silent, invisibility, phasing, shadow-meld, stealth]
   skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 5d6, Stealth: 5d6+3, Perception: 3d6, Focus: 4d6}
-  levelUpMoves: {1: [assurance, copycat, counter, drain-punch, feint, fire-punch, ice-punch, laser-focus, pursuit, shadow-sneak, thunder-punch], 5: [force-palm], 9: [role-play], 15: [rolling-kick], 18: [shadow-punch], 35: [jump-kick], 41: [psych-up], 45: [spectral-thief, sucker-punch], 50: [close-combat], 60: [endeavor]}
+  levelUpMoves: {1: [copycat, counter, drain-punch, feint, pursuit, shadow-sneak], 5: [force-palm], 9: [role-play], 15: [rolling-kick], 18: [shadow-punch], 35: [jump-kick], 36: [assurance], 41: [psych-up], 45: [spectral-thief, sucker-punch], 50: [close-combat], 60: [endeavor], 81: [laser-focus]}
   tmMoves: [acrobatics, agility, assurance, aura-sphere, blaze-kick, bounce, brick-break, bulk-up, calm-mind, close-combat, confide, double-team, drain-punch, echoed-voice, endure, facade, false-swipe, fire-punch, fling, focus-blast, foul-play, frustration, giga-impact, grass-knot, hex, hidden-power, hyper-beam, ice-punch, iron-head, low-kick, low-sweep, mega-kick, mega-punch, outrage, payback, phantom-force, poison-jab, protect, psych-up, rest, return, revenge, reversal, rock-slide, rock-tomb, round, shadow-ball, shadow-claw, sleep-talk, smack-down, snore, stone-edge, substitute, superpower, swagger, swift, thief, throat-chop, thunder-punch, toxic, will-o-wisp, work-up, zen-headbutt]
-  tutorMoves: [bounce, coaching, drain-punch, endeavor, fire-punch, focus-punch, foul-play, ice-punch, iron-head, knock-off, laser-focus, last-resort, low-kick, outrage, poltergeist, role-play, skitter-smack, snatch, snore, superpower, throat-chop, thunder-punch, zen-headbutt]
+  tutorMoves: [assurance, bounce, coaching, drain-punch, endeavor, fire-punch, focus-punch, foul-play, ice-punch, iron-head, knock-off, laser-focus, last-resort, low-kick, outrage, poltergeist, role-play, skitter-smack, snatch, snore, superpower, throat-chop, thunder-punch, zen-headbutt]
 
 - id: clobbopus
   name: Clobbopus
@@ -258,8 +259,8 @@
   skills: {Athletics: 4d6+3, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6, Focus: 4d6}
   levelUpMoves: {1: [leer, rock-smash], 15: [detect], 20: [brick-break], 25: [bulk-up], 30: [submission], 35: [taunt], 40: [reversal], 45: [superpower], 50: [topsy-turvy], Evo: [octolock]}
   tmMoves: [attract, body-slam, brick-break, brine, brutal-swing, bulk-up, close-combat, dig, dive, drain-punch, endure, facade, focus-blast, giga-impact, hydro-pump, hyper-beam, ice-punch, liquidation, mega-punch, mud-shot, muddy-water, payback, protect, rest, retaliate, revenge, reversal, round, scary-face, sleep-talk, snore, stomping-tantrum, substitute, superpower, surf, taunt, waterfall, whirlpool, work-up]
-  tutorMoves: [bind, coaching, feint, octazooka, skitter-smack]
-  heartScaleMoves: [bind, feint, octazooka]
+  tutorMoves: [bind, coaching, feint, octazooka, octolock, skitter-smack]
+  heartScaleMoves: [bind, feint]
 
 - id: sirfetchd
   name: Sirfetch'D
@@ -280,8 +281,8 @@
   skills: {Athletics: 5d6+1, Acrobatics: 3d6, Combat: 6d6+1, Stealth: 4d6, Perception: 5d6, Focus: 5d6+2}
   levelUpMoves: {1: [peck, sand-attack], 15: [rock-smash], 20: [brutal-swing], 25: [detect], 30: [knock-off], 35: [defog], 40: [brick-break], 45: [swords-dance], 50: [slam], 55: [leaf-blade], 60: [final-gambit], 65: [brave-bird], 70: [meteor-assault], Evo: [iron-defense]}
   tmMoves: [assurance, attract, body-slam, brave-bird, brick-break, brutal-swing, close-combat, endure, facade, focus-energy, helping-hand, iron-defense, leaf-blade, poison-jab, protect, rest, retaliate, revenge, round, sleep-talk, snore, solar-blade, steel-wing, substitute, sunny-day, superpower, swords-dance, throat-chop, work-up]
-  tutorMoves: [coaching, dual-wingbeat, first-impression, fury-cutter, grassy-glide, leer]
-  heartScaleMoves: [first-impression, fury-cutter, leer]
+  tutorMoves: [coaching, dual-wingbeat, first-impression, fury-cutter, grassy-glide, iron-defense, leer]
+  heartScaleMoves: [fury-cutter, leer]
 
 - id: falinks
   name: Falinks
@@ -303,12 +304,13 @@
   levelUpMoves: {1: [protect, tackle], 5: [rock-smash], 10: [focus-energy], 15: [headbutt], 20: [bulk-up], 25: [endure], 30: [reversal], 35: [first-impression], 40: [no-retreat], 45: [iron-defense], 50: [close-combat], 55: [megahorn], 60: [counter]}
   tmMoves: [agility, assurance, beat-up, body-press, body-slam, brick-break, bulk-up, close-combat, coaching, endeavor, endure, facade, false-swipe, focus-blast, focus-energy, giga-impact, helping-hand, high-horsepower, hyper-beam, iron-defense, iron-head, knock-off, lunge, megahorn, payback, poison-jab, protect, psych-up, rain-dance, rest, retaliate, revenge, reversal, rock-slide, rock-tomb, round, screech, sleep-talk, smart-strike, snore, substitute, sunny-day, superpower, swords-dance, take-down, tera-blast, throat-chop, trailblaze, upper-hand, uproar, zen-headbutt]
   tutorMoves: [coaching]
+  forms: [{name: Mega Evolution, ability: defiant, statChanges: {Attack: 4, Defense: 4, Special Defense: 1, Speed: 3}}]
 
 - id: zamazenta-hero-of-many-battles-forme
   name: Zamazenta Hero Of Many Battles Forme
   species: Zamazenta
   types: [Fighting]
-  baseStats: {HP: 9, Attack: 12, Defense: 14, Special Attack: 8, Special Defense: 14, Speed: 14}
+  baseStats: {HP: 9, Attack: 13, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 14}
   abilities: {basic: [dauntless-shield], advanced: [stamina, friend-guard, fade-away], high: [bulletproof]}
   evolution: [{stage: 1, species: Zamazenta}]
   height: 9’ 6” / 2.9m
@@ -322,15 +324,15 @@
   capabilities: {overland: 9, swim: 5, high-jump: 3, long-jump: 3, power: 9}
   specialCapabilities: [aura-reader, forme-change, invisibility, {capability: mountable-x, value: 2}, phasing, weapon-bond]
   skills: {Athletics: 5d6, Acrobatics: 4d6, Combat: 5d6, Stealth: 5d6, Perception: 4d6, Focus: 4d6}
-  levelUpMoves: {1: [bite, howl, metal-burst, metal-claw, quick-attack, wide-guard], 11: [slash], 22: [iron-defense], 33: [iron-head], 44: [laser-focus], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
+  levelUpMoves: {1: [bite, howl, metal-claw, quick-attack, wide-guard], 11: [slash], 22: [iron-defense], 33: [iron-head], 44: [laser-focus, metal-burst], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
   tmMoves: [agility, body-press, body-slam, brick-break, close-combat, coaching, crunch, dazzling-gleam, dig, endure, facade, fire-fang, flash-cannon, focus-blast, focus-energy, giga-impact, guard-swap, heavy-slam, helping-hand, hyper-beam, hyper-voice, ice-fang, imprison, iron-defense, iron-head, iron-tail, light-screen, metal-claw, payback, play-rough, power-swap, protect, psychic-fangs, rain-dance, reflect, rest, retaliate, revenge, reversal, roar, round, safeguard, sandstorm, scary-face, sleep-talk, snarl, snore, solar-beam, steel-beam, stone-edge, substitute, sunny-day, swift, tail-slap, take-down, tera-blast, thunder-fang, trailblaze, wild-charge, work-up]
-  tutorMoves: [coaching, steel-beam]
+  tutorMoves: [bite, coaching, metal-burst, steel-beam, wide-guard]
 
 - id: zamazenta-crowned-shield-forme
   name: Zamazenta Crowned Shield Forme
   species: Zamazenta
   types: [Fighting, Steel]
-  baseStats: {HP: 9, Attack: 12, Defense: 14, Special Attack: 8, Special Defense: 14, Speed: 14}
+  baseStats: {HP: 9, Attack: 13, Defense: 15, Special Attack: 8, Special Defense: 15, Speed: 14}
   abilities: {basic: [dauntless-shield], advanced: [stamina, friend-guard, sprint], high: [bulletproof]}
   evolution: [{stage: 1, species: Zamazenta}]
   height: 9’ 6” / 2.9m
@@ -344,9 +346,9 @@
   capabilities: {overland: 9, swim: 5, high-jump: 3, long-jump: 3, power: 11}
   specialCapabilities: [aura-pulse, aura-reader, forme-change, {capability: mountable-x, value: 2}, weapon-bond]
   skills: {Athletics: 6d6+2, Acrobatics: 4d6, Combat: 6d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+2}
-  levelUpMoves: {1: [bite, howl, metal-burst, metal-claw, quick-attack, wide-guard], 11: [slash], 22: [iron-defense], 33: [iron-head], 44: [laser-focus], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
+  levelUpMoves: {1: [bite, howl, metal-claw, quick-attack, wide-guard], 11: [slash], 22: [iron-defense], 33: [iron-head], 44: [laser-focus, metal-burst], 55: [crunch], 66: [moonblast], 77: [close-combat], 88: [giga-impact]}
   tmMoves: [agility, body-press, body-slam, brick-break, close-combat, crunch, dazzling-gleam, dig, endure, facade, fire-fang, flash-cannon, focus-blast, focus-energy, giga-impact, guard-swap, heavy-slam, helping-hand, hyper-beam, hyper-voice, ice-fang, imprison, iron-defense, iron-head, iron-tail, light-screen, metal-claw, payback, play-rough, power-swap, protect, psychic-fangs, rain-dance, reflect, rest, retaliate, revenge, reversal, roar, round, safeguard, sandstorm, scary-face, sleep-talk, snarl, snore, solar-beam, steel-beam, stone-edge, substitute, sunny-day, swift, tail-slap, take-down, tera-blast, thunder-fang, trailblaze, wild-charge, work-up]
-  tutorMoves: [coaching, steel-beam]
+  tutorMoves: [bite, coaching, metal-burst, steel-beam, wide-guard]
 
 - id: kubfu
   name: Kubfu
@@ -389,7 +391,7 @@
   skills: {Athletics: 5d6+1, Acrobatics: 4d6+1, Combat: 6d6, Stealth: 2d6+1, Perception: 4d6, Focus: 5d6}
   levelUpMoves: {1: [leer, rock-smash], 12: [aerial-ace], 16: [scary-face], 20: [headbutt], 24: [brick-break], 28: [detect], 32: [bulk-up], 36: [iron-head], 40: [dynamic-punch], 44: [counter], 48: [close-combat], 52: [focus-punch], Evo: [wicked-blow]}
   tmMoves: [acrobatics, aerial-ace, assurance, attract, aura-sphere, beat-up, body-press, body-slam, brick-break, bulk-up, close-combat, coaching, crunch, dark-pulse, darkest-lariat, dig, double-edge, drain-punch, endure, facade, false-swipe, fire-punch, fling, focus-blast, focus-energy, focus-punch, foul-play, giga-impact, helping-hand, ice-punch, iron-defense, iron-head, lash-out, low-kick, low-sweep, mega-kick, mega-punch, metal-claw, payback, poison-jab, protect, rest, retaliate, revenge, reversal, roar, rock-slide, rock-tomb, round, scary-face, sleep-talk, snarl, snore, stone-edge, substitute, superpower, swift, swords-dance, take-down, taunt, tera-blast, throat-chop, thunder-punch, trailblaze, u-turn, work-up, zen-headbutt]
-  tutorMoves: [coaching, endure, focus-energy, lash-out, sucker-punch]
+  tutorMoves: [coaching, endure, focus-energy, lash-out, sucker-punch, wicked-blow]
   heartScaleMoves: [endure, focus-energy, sucker-punch]
 
 - id: urshifu-rapid-strike-form
@@ -412,7 +414,7 @@
   skills: {Athletics: 5d6+1, Acrobatics: 4d6+1, Combat: 6d6, Stealth: 2d6+1, Perception: 4d6, Focus: 5d6}
   levelUpMoves: {1: [leer, rock-smash], 12: [aerial-ace], 16: [scary-face], 20: [headbutt], 24: [brick-break], 28: [detect], 32: [bulk-up], 36: [iron-head], 40: [dynamic-punch], 44: [counter], 48: [close-combat], 52: [focus-punch], Evo: [surging-strikes]}
   tmMoves: [acrobatics, aerial-ace, attract, aura-sphere, body-press, body-slam, brick-break, brine, bulk-up, chilling-water, close-combat, coaching, dig, dive, double-edge, drain-punch, endure, facade, false-swipe, fire-punch, fling, focus-blast, focus-energy, focus-punch, giga-impact, helping-hand, ice-punch, ice-spinner, iron-defense, iron-head, liquidation, low-kick, low-sweep, mega-kick, mega-punch, poison-jab, protect, rain-dance, rest, retaliate, revenge, reversal, rock-slide, rock-tomb, round, scald, scary-face, sleep-talk, snore, stone-edge, substitute, superpower, swift, swords-dance, take-down, taunt, tera-blast, thunder-punch, trailblaze, u-turn, waterfall, whirlpool, work-up, zen-headbutt]
-  tutorMoves: [aqua-jet, coaching, endure, focus-energy]
+  tutorMoves: [aqua-jet, coaching, endure, focus-energy, surging-strikes]
   heartScaleMoves: [aqua-jet, endure, focus-energy]
 
 - id: sneasler

@@ -66,7 +66,6 @@ The reference names them, but gives no rules for them. Each is a placeholder in 
 - **Pokébots** and their Parts (Engineer Research Field), **Augmentations** (Upgrader Research Field), **Cap Cannon** and its ammunition (Capsule Science).
 - **Poké Ball Modifications** (Poké Ball Mods): not even their names.
 - **I Am Error** (Glitch Bender): its chart of Status Afflictions.
-- **Combat Medic’s Primer**, which Medic and Front Line Healer use: the reference names it without its rules.
 - **Study Points** (Bookworm, Researcher): 2, plus 1 for each other General Research Feature. They replace the Action Points Drained to study Books.
 
 ## Equipped gear: what remains

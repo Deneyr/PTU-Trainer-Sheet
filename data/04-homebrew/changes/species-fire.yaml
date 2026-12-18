@@ -23,8 +23,8 @@ changes:
     set:
       levelUpMoves: {1: [scratch], 4: [growl], 7: [ember], 9: [smokescreen], 12: [dragon-breath], 17: [dragon-rage], 19: [fire-fang], 20: [fury-swipes], 21: [scary-face], 24: [slash], 30: [flamethrower], 32: [flame-burst], 33: [fire-spin], 54: [inferno], 59: [heat-wave], 62: [flare-blitz], Evo: [air-slash, wing-attack]}
       tmMoves: [acrobatics, aerial-ace, air-cutter, air-slash, attract, beat-up, blast-burn, blaze-kick, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, captivate, confide, crunch, cut, defog, dig, double-edge, double-team, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earthquake, echoed-voice, endure, facade, false-swipe, fire-blast, fire-fang, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, fly, focus-blast, focus-punch, frustration, giga-impact, headbutt, heat-crash, heat-wave, helping-hand, hidden-power, hone-claws, hurricane, hyper-beam, incinerate, iron-tail, mega-kick, mega-punch, mystical-fire, natural-gift, outrage, overheat, power-up-punch, protect, reflect, rest, return, roar, rock-slide, rock-smash, rock-tomb, roost, round, sandstorm, scary-face, scorching-sands, secret-power, seismic-toss, shadow-claw, sky-drop, sleep-talk, snore, solar-beam, steel-wing, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, temper-flare, tera-blast, thunder-punch, toxic, weather-ball, will-o-wisp, work-up]
-      tutorMoves: [air-cutter, blast-burn, counter, crunch, defog, dragon-claw, dragon-pulse, dual-wingbeat, fire-pledge, fire-punch, focus-punch, fury-cutter, headbutt, heat-wave, iron-tail, mud-slap, ominous-wind, outrage, roost, scale-shot, scorching-sands, shadow-claw, sleep-talk, snore, swift, tailwind, thunder-punch, twister]
-      heartScaleMoves: [counter, crunch, dragon-claw, shadow-claw]
+      tutorMoves: [air-cutter, air-slash, blast-burn, counter, crunch, defog, dragon-claw, dragon-pulse, dual-wingbeat, ember, fire-pledge, fire-punch, flare-blitz, focus-punch, fury-cutter, growl, headbutt, heat-wave, iron-tail, mud-slap, ominous-wind, outrage, roost, scale-shot, scorching-sands, scratch, shadow-claw, sleep-talk, snore, swift, tailwind, thunder-punch, twister, wing-attack]
+      heartScaleMoves: [dragon-claw]
 
   - type: species
     id: cyndaquil
@@ -48,7 +48,7 @@ changes:
     set:
       levelUpMoves: {1: [leer, tackle], 4: [smokescreen], 10: [ember], 13: [quick-attack], 20: [flame-wheel], 24: [defense-curl], 31: [swift], 35: [flame-charge, lava-plume], 42: [flamethrower], 46: [rollout], 53: [double-edge], 56: [inferno], 57: [eruption], 74: [burn-up, overheat]}
       tmMoves: [aerial-ace, attract, blast-burn, body-slam, brick-break, bulldoze, burning-jealousy, calm-mind, captivate, confide, confuse-ray, curse, cut, dig, double-edge, double-team, earthquake, endeavor, endure, facade, fire-blast, fire-fang, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-punch, frustration, giga-impact, gyro-ball, heat-wave, helping-hand, hex, hidden-power, hyper-beam, incinerate, iron-head, low-kick, natural-gift, nature-power, night-shade, overheat, play-rough, poltergeist, power-up-punch, protect, rest, return, reversal, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scorching-sands, secret-power, shadow-ball, shadow-claw, sleep-talk, solar-beam, spite, stomping-tantrum, strength, substitute, sunny-day, swagger, swift, take-down, temper-flare, tera-blast, throat-chop, thunder-punch, toxic, wild-charge, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [blast-burn, covet, fire-pledge, fire-punch, focus-punch, fury-cutter, gyro-ball, headbutt, heat-wave, laser-focus, low-kick, mud-slap, rollout, sleep-talk, snore, stomping-tantrum, swift, throat-chop, thunder-punch]
+      tutorMoves: [blast-burn, covet, double-edge, ember, eruption, fire-pledge, fire-punch, focus-punch, fury-cutter, gyro-ball, headbutt, heat-wave, laser-focus, leer, low-kick, mud-slap, rollout, sleep-talk, snore, stomping-tantrum, swift, tackle, throat-chop, thunder-punch]
 
   - type: species
     id: torchic
@@ -63,16 +63,16 @@ changes:
     set:
       levelUpMoves: {1: [growl, scratch], 5: [ember], 7: [focus-energy], 9: [flame-charge], 10: [sand-attack], 12: [detect], 14: [peck], 20: [aerial-ace], 25: [quick-attack, slash], 28: [bulk-up], 30: [bounce], 40: [blaze-kick], 43: [mirror-move], 50: [reversal, sky-uppercut], 54: [flare-blitz], Evo: [double-kick]}
       tmMoves: [aerial-ace, agility, assurance, attract, baton-pass, blaze-kick, body-slam, bounce, brick-break, bulk-up, captivate, close-combat, coaching, confide, curse, cut, dig, double-edge, double-team, echoed-voice, endure, facade, feather-dance, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-energy, focus-punch, frustration, heat-wave, helping-hand, hidden-power, hone-claws, incinerate, low-kick, low-sweep, mega-kick, mega-punch, natural-gift, overheat, poison-jab, power-up-punch, protect, rest, return, revenge, reversal, rock-slide, rock-smash, rock-tomb, round, secret-power, shadow-claw, sleep-talk, snore, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, temper-flare, tera-blast, thief, thunder-punch, toxic, uproar, vacuum-wave, will-o-wisp, work-up]
-      tutorMoves: [bounce, coaching, defog, dual-chop, feather-dance, fire-pledge, fire-punch, flamethrower, focus-punch, fury-cutter, headbutt, heat-wave, helping-hand, last-resort, low-kick, mud-slap, sleep-talk, snore, swift, thunder-punch, vacuum-wave]
-      heartScaleMoves: [feather-dance, flamethrower]
+      tutorMoves: [bounce, coaching, defog, double-kick, dual-chop, ember, feather-dance, fire-pledge, fire-punch, flamethrower, focus-punch, fury-cutter, headbutt, heat-wave, helping-hand, last-resort, low-kick, mud-slap, sleep-talk, snore, swift, thunder-punch, vacuum-wave]
+      heartScaleMoves: [flamethrower]
 
   - type: species
     id: blaziken
     set:
       levelUpMoves: {1: [growl, scratch], 5: [ember], 7: [focus-energy], 9: [flame-charge], 10: [sand-attack], 12: [detect], 14: [peck], 16: [double-kick], 20: [aerial-ace], 25: [quick-attack, slash], 28: [bulk-up], 30: [bounce], 49: [brave-bird, reversal], 56: [flare-blitz], 57: [sky-uppercut], Evo: [blaze-kick]}
       tmMoves: [acrobatics, aerial-ace, agility, assurance, attract, aura-sphere, baton-pass, blast-burn, blaze-kick, body-slam, bounce, brave-bird, brick-break, bulk-up, bulldoze, captivate, close-combat, coaching, confide, curse, cut, dig, double-edge, double-team, earthquake, echoed-voice, endure, facade, feather-dance, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-energy, focus-punch, frustration, giga-impact, heat-crash, heat-wave, helping-hand, hidden-power, hone-claws, hyper-beam, incinerate, knock-off, low-kick, low-sweep, mega-kick, mega-punch, mud-slap, natural-gift, overheat, poison-jab, power-up-punch, protect, rest, return, revenge, reversal, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scorching-sands, secret-power, shadow-claw, sleep-talk, snore, solar-beam, stone-edge, strength, substitute, sunny-day, superpower, swagger, swift, swords-dance, take-down, temper-flare, tera-blast, thief, thunder-punch, toxic, u-turn, upper-hand, uproar, vacuum-wave, will-o-wisp, work-up]
-      tutorMoves: [blast-burn, bounce, close-combat, coaching, defog, dual-chop, feather-dance, fire-pledge, fire-punch, flamethrower, focus-punch, fury-cutter, headbutt, heat-wave, helping-hand, high-jump-kick, knock-off, laser-focus, last-resort, low-kick, mud-slap, role-play, scorching-sands, sleep-talk, snore, superpower, swift, thunder-punch, vacuum-wave]
-      heartScaleMoves: [close-combat, feather-dance, fire-punch, flamethrower, high-jump-kick]
+      tutorMoves: [blast-burn, blaze-kick, bounce, brave-bird, close-combat, coaching, defog, double-kick, dual-chop, ember, feather-dance, fire-pledge, fire-punch, flamethrower, flare-blitz, focus-punch, fury-cutter, headbutt, heat-wave, helping-hand, high-jump-kick, knock-off, laser-focus, last-resort, low-kick, mud-slap, role-play, scorching-sands, sleep-talk, snore, superpower, swift, thunder-punch, vacuum-wave]
+      heartScaleMoves: [flamethrower]
 
   - type: species
     id: chimchar
@@ -87,16 +87,15 @@ changes:
     set:
       levelUpMoves: {1: [leer, scratch, tackle], 7: [ember], 9: [taunt], 11: [swift], 12: [power-up-punch], 16: [fury-swipes], 19: [flame-wheel], 25: [nasty-plot], 26: [feint], 29: [torment], 34: [flamethrower], 36: [close-combat], 39: [fire-spin], 43: [double-edge], 46: [acrobatics, slack-off], 49: [flare-blitz], Evo: [mach-punch]}
       tmMoves: [acrobatics, aerial-ace, agility, attract, brick-break, bulk-up, burning-jealousy, captivate, close-combat, confide, cut, dig, double-edge, double-team, drain-punch, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-punch, frustration, grass-knot, gunk-shot, heat-wave, helping-hand, hidden-power, hone-claws, incinerate, iron-tail, knock-off, lash-out, low-kick, low-sweep, metronome, mud-slap, nasty-plot, natural-gift, overheat, poison-jab, power-up-punch, protect, psych-up, rest, retaliate, return, reversal, rock-climb, rock-slide, rock-smash, rock-tomb, round, secret-power, shadow-claw, sleep-talk, smack-down, stealth-rock, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, taunt, temper-flare, tera-blast, thief, thunder-punch, torment, toxic, u-turn, upper-hand, uproar, vacuum-wave, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [covet, dual-chop, endeavor, facade, fire-pledge, fire-punch, focus-punch, gunk-shot, headbutt, heat-wave, helping-hand, iron-tail, low-kick, mud-slap, role-play, rollout, sleep-talk, snore, stealth-rock, swift, thunder-punch, vacuum-wave]
-      heartScaleMoves: [facade]
+      tutorMoves: [covet, dual-chop, ember, endeavor, facade, fire-pledge, fire-punch, flamethrower, focus-punch, gunk-shot, headbutt, heat-wave, helping-hand, iron-tail, low-kick, mud-slap, role-play, rollout, sleep-talk, snore, stealth-rock, swift, thunder-punch, vacuum-wave]
 
   - type: species
     id: infernape
     set:
       levelUpMoves: {1: [leer, scratch, tackle], 7: [ember], 9: [taunt], 11: [swift], 12: [power-up-punch], 14: [mach-punch], 16: [fury-swipes], 19: [flame-wheel], 25: [nasty-plot], 26: [feint], 29: [punishment, torment, u-turn], 34: [flamethrower], 42: [fire-spin], 43: [double-edge], 47: [flare-blitz], 52: [acrobatics], 53: [calm-mind], 65: [raging-fury], Evo: [close-combat]}
       tmMoves: [acrobatics, aerial-ace, agility, attract, aura-sphere, blast-burn, body-slam, brick-break, bulk-up, bulldoze, burning-jealousy, calm-mind, captivate, close-combat, coaching, confide, cut, dig, double-edge, double-team, drain-punch, earthquake, encore, endeavor, endure, facade, fake-tears, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-punch, frustration, giga-impact, grass-knot, gunk-shot, heat-wave, helping-hand, hidden-power, hone-claws, hyper-beam, incinerate, iron-tail, knock-off, lash-out, low-kick, low-sweep, metronome, mud-slap, nasty-plot, natural-gift, overheat, poison-jab, power-up-punch, protect, psych-up, rest, retaliate, return, reversal, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scary-face, scorching-sands, secret-power, shadow-claw, sleep-talk, smack-down, solar-beam, stealth-rock, stone-edge, strength, substitute, sunny-day, swagger, swift, swords-dance, take-down, taunt, temper-flare, tera-blast, thief, throat-chop, thunder-punch, torment, toxic, u-turn, upper-hand, uproar, vacuum-wave, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [blast-burn, covet, dual-chop, endeavor, facade, fire-pledge, fire-punch, focus-punch, gunk-shot, headbutt, heat-wave, helping-hand, iron-tail, laser-focus, low-kick, mud-slap, role-play, rollout, slack-off, sleep-talk, snore, stealth-rock, swift, thunder-punch, vacuum-wave]
-      heartScaleMoves: [facade, slack-off]
+      tutorMoves: [blast-burn, close-combat, covet, dual-chop, ember, endeavor, facade, fire-pledge, fire-punch, flamethrower, flare-blitz, focus-punch, gunk-shot, headbutt, heat-wave, helping-hand, iron-tail, laser-focus, leer, low-kick, mach-punch, mud-slap, nasty-plot, role-play, rollout, slack-off, sleep-talk, snore, stealth-rock, swift, thunder-punch, vacuum-wave]
+      heartScaleMoves: [slack-off]
 
   - type: species
     id: tepig
@@ -111,7 +110,7 @@ changes:
     set:
       levelUpMoves: {1: [tackle], 3: [tail-whip], 7: [ember], 9: [odor-sleuth], 13: [defense-curl], 15: [flame-charge], 20: [smog], 23: [rollout], 28: [take-down], 31: [heat-crash], 36: [assurance], 39: [flamethrower], 44: [head-smash], 47: [roar], 52: [flare-blitz], Evo: [arm-thrust]}
       tmMoves: [attract, body-slam, brick-break, bulk-up, bulldoze, close-combat, coaching, confide, curse, dig, double-edge, double-team, drain-punch, echoed-voice, endeavor, endure, facade, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-punch, frustration, grass-knot, gyro-ball, heat-crash, heat-wave, heavy-slam, helping-hand, hidden-power, high-horsepower, incinerate, knock-off, low-kick, low-sweep, mud-slap, overheat, poison-jab, power-up-punch, protect, rest, return, reversal, roar, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, sleep-talk, solar-beam, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, take-down, taunt, temper-flare, tera-blast, thunder-punch, toxic, trailblaze, wild-charge, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [covet, endeavor, endure, fire-pledge, fire-punch, focus-punch, heat-wave, helping-hand, iron-tail, low-kick, sleep-talk, snore, stomping-tantrum, superpower, thunder-punch, zen-headbutt]
+      tutorMoves: [arm-thrust, covet, endeavor, endure, fire-pledge, fire-punch, focus-punch, heat-wave, helping-hand, iron-tail, low-kick, sleep-talk, snore, stomping-tantrum, superpower, thunder-punch, zen-headbutt]
       heartScaleMoves: [endure]
 
   - type: species
@@ -119,7 +118,9 @@ changes:
     set:
       levelUpMoves: {1: [tackle], 3: [tail-whip], 7: [ember], 9: [odor-sleuth], 13: [defense-curl], 15: [flame-charge], 17: [arm-thrust], 20: [smog], 23: [rollout], 28: [take-down], 31: [heat-crash], 38: [assurance], 43: [flamethrower], 50: [head-smash], 55: [roar], 62: [flare-blitz]}
       tmMoves: [attract, blast-burn, body-press, body-slam, brick-break, bulk-up, bulldoze, close-combat, coaching, confide, curse, dig, double-edge, double-team, drain-punch, earthquake, echoed-voice, endeavor, endure, facade, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-punch, frustration, giga-impact, grass-knot, gyro-ball, hard-press, heat-crash, heat-wave, heavy-slam, helping-hand, hidden-power, high-horsepower, hyper-beam, incinerate, iron-head, knock-off, low-kick, low-sweep, mud-slap, overheat, poison-jab, power-up-punch, protect, rest, return, reversal, roar, rock-slide, rock-smash, rock-tomb, round, scald, scary-face, secret-power, sleep-talk, smack-down, solar-beam, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, take-down, taunt, temper-flare, tera-blast, thunder-punch, toxic, trailblaze, wild-charge, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [blast-burn, block, covet, endeavor, fire-pledge, fire-punch, focus-punch, hammer-arm, heat-wave, helping-hand, iron-head, iron-tail, low-kick, sleep-talk, snore, stomping-tantrum, superpower, thunder-punch, zen-headbutt]
+      tutorMoves: [arm-thrust, blast-burn, block, covet, endeavor, fire-pledge, fire-punch, focus-punch, hammer-arm, heat-wave, helping-hand, iron-head, iron-tail, low-kick, sleep-talk, snore, stomping-tantrum, superpower, thunder-punch, zen-headbutt]
+      forms: [{name: Mega Evolution, ability: mold-breaker, statChanges: {Attack: 3, Defense: 1, Special Attack: 1, Special Defense: 5, Speed: 1}}]
+    unset: [heartScaleMoves]
 
   - type: species
     id: fennekin
@@ -140,8 +141,9 @@ changes:
     set:
       levelUpMoves: {1: [scratch, tail-whip], 5: [ember], 11: [howl], 14: [flame-charge], 18: [psybeam], 22: [fire-spin], 27: [lucky-chant], 28: [light-screen], 34: [psyshock], 42: [flamethrower], 47: [will-o-wisp], 51: [psychic], 55: [sunny-day], 58: [magic-room], 61: [fire-blast], 69: [future-sight], Evo: [mystical-fire]}
       tmMoves: [agility, attract, blast-burn, burning-jealousy, calm-mind, charm, confide, confuse-ray, cut, dazzling-gleam, double-team, dream-eater, echoed-voice, embargo, encore, endure, expanding-force, facade, fire-blast, fire-pledge, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, focus-blast, foul-play, frustration, future-sight, giga-impact, grass-knot, heat-wave, helping-hand, hex, hidden-power, hyper-beam, hyper-voice, imprison, incinerate, light-screen, low-kick, metronome, mud-shot, mud-slap, nasty-plot, night-shade, overheat, power-up-punch, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, rain-dance, reflect, rest, return, round, safeguard, scorching-sands, secret-power, shadow-ball, skill-swap, sleep-talk, solar-beam, stored-power, substitute, sunny-day, swagger, swift, take-down, tera-blast, thief, thunder-punch, toxic, trick, trick-room, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [ally-switch, blast-burn, covet, fire-pledge, fire-punch, foul-play, heat-wave, iron-tail, laser-focus, low-kick, magic-coat, magic-room, recycle, role-play, shadow-ball, shock-wave, signal-beam, skill-swap, snatch, snore, switcheroo, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
-      heartScaleMoves: [role-play, shadow-ball, switcheroo]
+      tutorMoves: [ally-switch, blast-burn, covet, fire-pledge, fire-punch, foul-play, future-sight, heat-wave, howl, iron-tail, laser-focus, low-kick, magic-coat, magic-room, mystical-fire, recycle, role-play, shadow-ball, shock-wave, signal-beam, skill-swap, snatch, snore, switcheroo, telekinesis, thunder-punch, trick, wonder-room, zen-headbutt]
+      heartScaleMoves: [shadow-ball, switcheroo]
+      forms: [{name: Mega Evolution, ability: levitate, statChanges: {Special Attack: 5, Special Defense: 3, Speed: 3}}]
 
   - type: species
     id: magby
@@ -164,6 +166,7 @@ changes:
       levelUpMoves: {1: [leer], 5: [ember], 6: [tackle], 8: [smokescreen], 12: [clear-smog, feint-attack], 15: [fire-spin], 16: [flame-wheel], 18: [poison-gas], 20: [confuse-ray], 22: [flame-burst], 24: [scary-face], 28: [fire-punch], 34: [lava-plume], 40: [low-kick], 42: [sunny-day], 43: [flamethrower], 55: [fire-blast], 62: [hyper-beam]}
       tmMoves: [acid-spray, attract, body-slam, brick-break, bulldoze, burning-jealousy, captivate, confide, confuse-ray, curse, double-edge, double-team, earthquake, endure, facade, fire-blast, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-energy, focus-punch, frustration, giga-impact, heat-crash, heat-wave, helping-hand, hidden-power, hyper-beam, hyper-voice, incinerate, iron-tail, knock-off, low-kick, low-sweep, mega-kick, mega-punch, metronome, mystical-fire, natural-gift, overheat, poison-jab, power-swap, power-up-punch, protect, psychic, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scary-face, scorching-sands, screech, secret-power, sleep-talk, snore, solar-beam, stomping-tantrum, strength, substitute, sunny-day, swagger, take-down, taunt, temper-flare, tera-blast, thief, thunder-punch, thunderbolt, torment, toxic, uproar, weather-ball, will-o-wisp]
       tutorMoves: [burning-jealousy, covet, dual-chop, fire-punch, focus-punch, headbutt, heat-wave, helping-hand, iron-tail, low-kick, mud-slap, scorching-sands, sleep-talk, smog, snore, stomping-tantrum, thunder-punch]
+      heartScaleMoves: [smog]
 
   - type: species
     id: vulpix
@@ -178,8 +181,8 @@ changes:
     set:
       levelUpMoves: {1: [ember, tackle, tail-whip], 5: [quick-attack], 9: [nasty-plot], 15: [flame-wheel], 21: [hex], 29: [extrasensory], 37: [flamethrower], 47: [fire-blast]}
       tmMoves: [agility, attract, baton-pass, body-slam, burning-jealousy, calm-mind, captivate, charm, confide, confuse-ray, dark-pulse, dig, double-edge, double-team, dream-eater, encore, endure, energy-ball, facade, fake-tears, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, foul-play, frustration, giga-impact, headbutt, heat-wave, helping-hand, hex, hidden-power, hyper-beam, imprison, incinerate, iron-tail, mystical-fire, nasty-plot, natural-gift, night-shade, overheat, pain-split, payback, power-swap, protect, psych-up, psyshock, reflect, rest, return, roar, round, safeguard, scorching-sands, secret-power, shadow-ball, sleep-talk, snarl, snore, solar-beam, spite, stored-power, substitute, sunny-day, swagger, swift, tail-slap, take-down, tera-blast, toxic, weather-ball, will-o-wisp, zen-headbutt]
-      tutorMoves: [baby-doll-eyes, burning-jealousy, calm-mind, confuse-ray, covet, dark-pulse, disable, energy-ball, fire-spin, flamethrower, foul-play, giga-impact, grudge, headbutt, heat-wave, hyper-beam, hypnosis, imprison, incinerate, inferno, iron-tail, laser-focus, mystical-fire, ominous-wind, pain-split, rest, role-play, safeguard, scorching-sands, shadow-ball, sleep-talk, snore, spite, swift, will-o-wisp, zen-headbutt]
-      heartScaleMoves: [confuse-ray, disable, fire-spin, grudge, hypnosis, imprison, incinerate, inferno, safeguard, spite, will-o-wisp]
+      tutorMoves: [baby-doll-eyes, burning-jealousy, calm-mind, confuse-ray, covet, dark-pulse, disable, ember, energy-ball, extrasensory, fire-blast, fire-spin, flamethrower, foul-play, giga-impact, grudge, headbutt, heat-wave, hyper-beam, hypnosis, imprison, incinerate, inferno, iron-tail, laser-focus, mystical-fire, nasty-plot, ominous-wind, pain-split, quick-attack, rest, role-play, safeguard, scorching-sands, shadow-ball, sleep-talk, snore, spite, swift, will-o-wisp, zen-headbutt]
+      heartScaleMoves: [confuse-ray, disable, safeguard, spite, will-o-wisp]
 
   - type: species
     id: growlithe
@@ -194,8 +197,8 @@ changes:
     set:
       levelUpMoves: {4: [howl], 5: [flamethrower], 10: [helping-hand, odor-sleuth], 12: [flame-wheel], 14: [take-down], 17: [flamethrower], 19: [reversal], 20: [agility], 21: [fire-fang], 24: [heat-wave], 28: [crunch, flame-burst, retaliate], 31: [outrage], 35: [play-rough], 38: [flare-blitz], Evo: [extreme-speed]}
       tmMoves: [aerial-ace, agility, attract, body-slam, bulldoze, captivate, charm, close-combat, confide, crunch, curse, dig, double-edge, double-team, dragon-pulse, endure, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, frustration, giga-impact, headbutt, heat-crash, heat-wave, helping-hand, hidden-power, hyper-beam, hyper-voice, incinerate, iron-head, iron-tail, natural-gift, outrage, overheat, play-rough, protect, psychic-fangs, reflect, rest, retaliate, return, reversal, roar, rock-climb, rock-smash, round, safeguard, scary-face, scorching-sands, secret-power, sleep-talk, snarl, snore, solar-beam, strength, substitute, sunny-day, superpower, swagger, swift, take-down, teleport, temper-flare, tera-blast, thief, thunder-fang, toxic, wild-charge, will-o-wisp]
-      tutorMoves: [agility, burn-up, covet, crunch, double-edge, dragon-pulse, fire-fang, flame-wheel, flare-blitz, headbutt, heat-wave, helping-hand, howl, iron-head, iron-tail, laser-focus, mud-slap, odor-sleuth, outrage, play-rough, retaliate, reversal, scorching-sands, sleep-talk, snore, swift, take-down, thunder-fang, bite, ember, leer, roar]
-      heartScaleMoves: [agility, burn-up, crunch, double-edge, fire-fang, flame-wheel, flare-blitz, helping-hand, howl, odor-sleuth, play-rough, retaliate, reversal, take-down, thunder-fang, bite, ember, leer, roar]
+      tutorMoves: [agility, bite, burn-up, covet, crunch, double-edge, dragon-pulse, ember, extreme-speed, fire-fang, flame-wheel, flamethrower, flare-blitz, headbutt, heat-wave, helping-hand, howl, iron-head, iron-tail, laser-focus, leer, mud-slap, odor-sleuth, outrage, play-rough, retaliate, reversal, roar, scorching-sands, sleep-talk, snore, swift, take-down, thunder-fang]
+      heartScaleMoves: [fire-fang, flame-wheel, howl, odor-sleuth, retaliate, reversal, take-down]
 
   - type: species
     id: ponyta
@@ -210,8 +213,8 @@ changes:
     set:
       levelUpMoves: {1: [tackle], 4: [tail-whip], 5: [ember], 7: [growl], 9: [double-hit], 10: [quick-attack], 13: [flame-wheel], 15: [double-kick, flame-charge], 17: [stomp], 20: [agility], 21: [hypnosis], 24: [fire-spin], 28: [take-down], 29: [fire-blast], 33: [inferno], 37: [double-edge], 45: [bounce], 47: [flare-blitz], Evo: [fury-attack, smart-strike]}
       tmMoves: [agility, ally-switch, attract, baton-pass, body-slam, bounce, captivate, charm, confide, double-team, drill-run, echoed-voice, endure, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, frustration, giga-impact, headbutt, heat-wave, hidden-power, high-horsepower, hyper-beam, incinerate, iron-tail, low-kick, megahorn, mystical-fire, natural-gift, overheat, pay-day, play-rough, poison-jab, protect, reflect, rest, return, round, secret-power, sleep-talk, smart-strike, snore, solar-beam, solar-blade, strength, substitute, sunny-day, swagger, swift, swords-dance, throat-chop, toxic, wild-charge, will-o-wisp]
-      tutorMoves: [ally-switch, bounce, drill-run, headbutt, heat-wave, horn-drill, iron-tail, low-kick, megahorn, poison-jab, scorching-sands, sleep-talk, snore, swift, throat-chop]
-      heartScaleMoves: [horn-drill, megahorn, poison-jab]
+      tutorMoves: [ally-switch, bounce, drill-run, ember, fury-attack, growl, headbutt, heat-wave, horn-drill, hypnosis, iron-tail, low-kick, megahorn, poison-jab, scorching-sands, sleep-talk, smart-strike, snore, swift, tackle, throat-chop]
+    unset: [heartScaleMoves]
 
   - type: species
     id: slugma
@@ -225,8 +228,7 @@ changes:
     set:
       levelUpMoves: {1: [smog, yawn], 5: [ember], 8: [rock-throw], 13: [harden], 15: [incinerate], 19: [recover], 20: [clear-smog], 22: [ancient-power], 23: [flame-burst], 29: [rock-slide], 31: [amnesia], 34: [lava-plume], 43: [body-slam], 54: [flamethrower], 58: [earth-power], Evo: [shell-smash]}
       tmMoves: [amnesia, attract, body-slam, bulldoze, burning-jealousy, captivate, confide, curse, double-team, earth-power, earthquake, endure, explosion, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, frustration, giga-impact, gyro-ball, heat-crash, heat-wave, hidden-power, hyper-beam, incinerate, infestation, iron-defense, light-screen, mud-shot, mud-slap, natural-gift, nature-power, overheat, pain-split, power-gem, protect, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, scorching-sands, secret-power, sleep-talk, smack-down, solar-beam, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, take-down, temper-flare, tera-blast, toxic, will-o-wisp]
-      tutorMoves: [after-you, ancient-power, earth-power, heat-wave, iron-defense, mud-slap, pain-split, rollout, sleep-talk, snore, stealth-rock, stomping-tantrum]
-      baseStats: {HP: 6, Attack: 5, Defense: 12, Special Attack: 9, Special Defense: 8, Speed: 3}
+      tutorMoves: [after-you, ancient-power, earth-power, ember, heat-wave, iron-defense, mud-slap, pain-split, rollout, shell-smash, sleep-talk, snore, stealth-rock, stomping-tantrum]
     unset: [heartScaleMoves]
 
   - type: species
@@ -242,8 +244,8 @@ changes:
     set:
       levelUpMoves: {1: [growl, tackle], 5: [ember], 8: [focus-energy, magnitude], 12: [bulldoze], 15: [flame-burst, flame-wheel, incinerate], 19: [amnesia], 21: [take-down], 22: [lava-plume], 26: [earth-power], 29: [curse], 39: [yawn], 46: [earthquake], 52: [eruption], 59: [fissure], Evo: [rock-slide]}
       tmMoves: [amnesia, attract, body-press, body-slam, bulldoze, captivate, charm, confide, curse, dig, double-edge, double-team, earth-power, earthquake, echoed-voice, endeavor, endure, explosion, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash-cannon, frustration, giga-impact, heat-crash, heat-wave, heavy-slam, helping-hand, hidden-power, high-horsepower, hyper-beam, incinerate, iron-head, lash-out, mud-shot, mud-slap, natural-gift, nature-power, overheat, protect, rain-dance, rest, return, roar, rock-polish, rock-slide, rock-smash, rock-tomb, round, sandstorm, scary-face, scorching-sands, secret-power, sleep-talk, smack-down, solar-beam, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, take-down, temper-flare, tera-blast, toxic, trailblaze, will-o-wisp, zen-headbutt]
-      tutorMoves: [after-you, double-edge, earth-power, flamethrower, headbutt, heat-wave, iron-head, mud-slap, rollout, sleep-talk, snore, stealth-rock, stomping-tantrum]
-      heartScaleMoves: [double-edge, flamethrower]
+      tutorMoves: [after-you, double-edge, earth-power, ember, eruption, fissure, flamethrower, growl, headbutt, heat-wave, iron-head, mud-slap, rock-slide, rollout, sleep-talk, snore, stealth-rock, stomping-tantrum, tackle]
+    unset: [heartScaleMoves]
 
   - type: species
     id: darumaka
@@ -258,7 +260,7 @@ changes:
     set:
       levelUpMoves: {1: [ember, tackle], 3: [rollout], 6: [incinerate], 9: [rage], 11: [fire-fang], 14: [headbutt], 16: [work-up], 17: [swagger], 19: [facade], 22: [fire-punch], 27: [thrash], 30: [belly-drum], 32: [uproar], 33: [flare-blitz], 39: [taunt], 47: [superpower], 54: [overheat], Evo: [hammer-arm]}
       tmMoves: [attract, body-press, body-slam, brick-break, bulk-up, bulldoze, confide, dig, double-team, earthquake, encore, endure, facade, fire-blast, fire-fang, fire-punch, fire-spin, flame-charge, flamethrower, flare-blitz, fling, focus-blast, focus-energy, frustration, future-sight, giga-impact, grass-knot, guard-swap, gyro-ball, heat-wave, hidden-power, hyper-beam, incinerate, iron-defense, iron-head, mega-kick, mega-punch, mystical-fire, overheat, payback, power-swap, power-up-punch, protect, psychic, rest, return, reversal, roar, rock-slide, rock-smash, rock-tomb, round, secret-power, sleep-talk, smack-down, snore, solar-beam, stone-edge, strength, substitute, sunny-day, superpower, swagger, taunt, thief, torment, toxic, trick, u-turn, uproar, will-o-wisp, work-up, zen-headbutt]
-      tutorMoves: [bite, burning-jealousy, endeavor, expanding-force, fire-punch, focus-punch, heat-wave, laser-focus, lash-out, sleep-talk, snatch, snore, superpower, uproar, zen-headbutt]
+      tutorMoves: [bite, burning-jealousy, endeavor, expanding-force, fire-punch, focus-punch, hammer-arm, heat-wave, laser-focus, lash-out, sleep-talk, snatch, snore, superpower, uproar, zen-headbutt]
       heartScaleMoves: [bite]
 
   - type: species
@@ -274,7 +276,9 @@ changes:
     set:
       levelUpMoves: {1: [leer, tackle], 5: [ember], 8: [work-up], 11: [headbutt], 15: [noble-roar], 20: [take-down], 23: [fire-fang], 28: [endeavor], 33: [echoed-voice], 38: [flamethrower], 42: [crunch], 48: [hyper-voice], 51: [incinerate], 57: [overheat]}
       tmMoves: [acrobatics, attract, body-slam, bulldoze, burning-jealousy, confide, crunch, dark-pulse, dig, double-edge, double-team, echoed-voice, endeavor, endure, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, frustration, giga-impact, heat-wave, helping-hand, hidden-power, hyper-beam, hyper-voice, incinerate, mud-slap, overheat, payback, protect, psychic-fangs, rain-dance, rest, retaliate, return, roar, rock-smash, round, secret-power, sleep-talk, snarl, solar-beam, strength, substitute, sunny-day, swagger, swift, take-down, taunt, temper-flare, tera-blast, thief, thunder-fang, toxic, trailblaze, wild-charge, will-o-wisp, work-up]
+      tutorMoves: [bounce, endeavor, heat-wave, helping-hand, hyper-beam, hyper-voice, iron-tail, snatch, snore, tackle]
       genderRatio: 12.5
+      forms: [{name: Mega Evolution, ability: fire-mane, statChanges: {Attack: 2, Defense: 2, Special Attack: 2, Special Defense: 2, Speed: 2}}]
 
   - type: species
     id: pansear
@@ -294,42 +298,43 @@ changes:
   - type: species
     id: torkoal
     set:
-      levelUpMoves: {1: [ember, flail, heat-wave, inferno, protect, shell-smash, smog], 4: [withdraw], 8: [rapid-spin], 12: [curse, smokescreen], 13: [fire-spin], 16: [clear-smog], 18: [flame-wheel], 25: [lava-plume], 27: [body-slam], 28: [flamethrower], 36: [iron-defense], 40: [amnesia], 64: [eruption]}
+      levelUpMoves: {1: [ember, flail, protect, shell-smash, smog], 4: [withdraw], 8: [rapid-spin], 12: [curse, smokescreen], 13: [fire-spin], 16: [clear-smog], 18: [flame-wheel], 25: [lava-plume], 27: [body-slam], 28: [flamethrower], 36: [iron-defense], 40: [amnesia], 45: [heat-wave], 50: [inferno], 64: [eruption]}
       tmMoves: [amnesia, attract, body-press, body-slam, bulldoze, burning-jealousy, captivate, confide, curse, double-edge, double-team, earth-power, earthquake, endure, explosion, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, frustration, giga-impact, gyro-ball, heat-crash, heat-wave, heavy-slam, helping-hand, hidden-power, hyper-beam, incinerate, iron-defense, iron-tail, natural-gift, nature-power, overheat, protect, rest, return, rock-slide, rock-smash, rock-tomb, round, sandstorm, scorching-sands, secret-power, self-destruct, sleep-talk, sludge-bomb, snore, solar-beam, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, swagger, take-down, temper-flare, tera-blast, toxic, weather-ball, will-o-wisp, zen-headbutt]
       eggMoves: [ancient-power, clear-smog, earthquake, endure, eruption, fissure, flail, flame-burst, skull-bash, sleep-talk, superpower, yawn]
-      tutorMoves: [after-you, burning-jealousy, earth-power, headbutt, heat-wave, iron-defense, iron-tail, mud-slap, rollout, scorching-sands, sleep-talk, snore, stealth-rock, stomping-tantrum, superpower]
+      tutorMoves: [after-you, burning-jealousy, earth-power, headbutt, heat-wave, inferno, iron-defense, iron-tail, mud-slap, rollout, scorching-sands, sleep-talk, snore, stealth-rock, stomping-tantrum, superpower]
     unset: [heartScaleMoves]
 
   - type: species
     id: heatmor
     set:
-      levelUpMoves: {1: [hone-claws, incinerate, inferno, lick, tackle], 5: [fury-swipes], 6: [odor-sleuth], 11: [bind], 15: [bug-bite], 16: [fire-spin], 20: [spit-up, stockpile, swallow], 25: [slash], 26: [snatch], 31: [flame-burst], 35: [fire-lash], 44: [amnesia], 47: [flamethrower], 60: [flare-blitz]}
+      levelUpMoves: {1: [hone-claws, incinerate, lick, tackle], 5: [fury-swipes], 6: [odor-sleuth], 11: [bind], 15: [bug-bite], 16: [fire-spin], 20: [spit-up, stockpile, swallow], 25: [slash], 26: [snatch], 31: [flame-burst], 35: [fire-lash], 44: [amnesia], 47: [flamethrower], 55: [inferno], 60: [flare-blitz]}
       tmMoves: [aerial-ace, amnesia, attract, body-slam, brutal-swing, confide, cut, dig, double-team, drain-punch, endure, facade, fire-blast, fire-punch, fire-spin, flamethrower, flare-blitz, fling, focus-blast, frustration, giga-drain, giga-impact, heat-wave, hidden-power, hone-claws, incinerate, low-kick, overheat, power-up-punch, protect, rain-dance, rest, return, rock-smash, rock-tomb, round, secret-power, shadow-claw, sleep-talk, snore, solar-beam, stomping-tantrum, substitute, sunny-day, superpower, swagger, taunt, thief, throat-chop, thunder-punch, toxic, will-o-wisp]
-      tutorMoves: [bind, bug-bite, burning-jealousy, fire-punch, focus-punch, gastro-acid, giga-drain, heat-wave, knock-off, low-kick, recycle, scorching-sands, sleep-talk, snatch, snore, stomping-tantrum, superpower, throat-chop, thunder-punch]
+      tutorMoves: [bind, bug-bite, burning-jealousy, fire-punch, focus-punch, gastro-acid, giga-drain, heat-wave, inferno, knock-off, low-kick, recycle, scorching-sands, sleep-talk, snatch, snore, stomping-tantrum, superpower, throat-chop, thunder-punch]
     unset: [heartScaleMoves]
 
   - type: species
     id: heatran
     set:
-      levelUpMoves: {1: [ancient-power, earth-power, ember, fire-spin, heat-wave, iron-head, leer, magma-storm], 6: [iron-defense, metal-claw], 17: [fire-fang], 24: [scary-face], 25: [metal-sound], 33: [crunch], 42: [lava-plume], 66: [stone-edge]}
+      levelUpMoves: {1: [ancient-power, earth-power, ember, fire-spin, iron-head, leer], 6: [iron-defense, metal-claw], 17: [fire-fang], 24: [scary-face], 25: [metal-sound], 33: [crunch], 42: [lava-plume], 60: [heat-wave], 66: [stone-edge], 72: [magma-storm]}
       tmMoves: [attract, body-press, body-slam, bulldoze, burning-jealousy, captivate, confide, crunch, dark-pulse, dig, double-team, dragon-pulse, earth-power, earthquake, endure, explosion, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, flash-cannon, frustration, giga-impact, hard-press, heat-crash, heat-wave, heavy-slam, hidden-power, hyper-beam, incinerate, iron-defense, iron-head, lunge, metal-claw, metal-sound, natural-gift, nature-power, overheat, payback, pounce, power-gem, protect, rest, return, roar, rock-blast, rock-climb, rock-slide, rock-smash, rock-tomb, round, sandstorm, scary-face, scorching-sands, secret-power, self-destruct, sleep-talk, snore, solar-beam, stealth-rock, steel-beam, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, take-down, taunt, tera-blast, torment, toxic, uproar, will-o-wisp]
-      tutorMoves: [ancient-power, bug-bite, burning-jealousy, dark-pulse, dragon-pulse, earth-power, headbutt, heat-wave, iron-defense, iron-head, mud-slap, scorching-sands, sleep-talk, snore, stealth-rock, steel-beam, steel-roller, stomping-tantrum, uproar]
+      tutorMoves: [ancient-power, bug-bite, burning-jealousy, dark-pulse, dragon-pulse, earth-power, headbutt, heat-wave, iron-defense, iron-head, magma-storm, mud-slap, scorching-sands, sleep-talk, snore, stealth-rock, steel-beam, steel-roller, stomping-tantrum, uproar]
+      forms: [{name: Mega Evolution, ability: earth-eater, statChanges: {Attack: 3, Special Attack: 5, Special Defense: 4, Speed: -1}}]
     unset: [heartScaleMoves]
 
   - type: species
     id: moltres
     set:
-      levelUpMoves: {1: [ember, gust, heat-wave, hurricane, leer, roost, sky-attack, wing-attack], 8: [fire-spin], 10: [safeguard], 15: [agility], 22: [endure], 24: [air-slash], 25: [ancient-power], 30: [incinerate], 32: [flamethrower], 50: [sunny-day], 64: [solar-beam], 65: [burn-up, overheat]}
+      levelUpMoves: {1: [ember, gust, heat-wave, leer, sky-attack, wing-attack], 8: [fire-spin], 10: [safeguard], 15: [agility], 22: [endure], 24: [air-slash], 25: [ancient-power], 30: [incinerate], 32: [flamethrower], 40: [roost], 50: [sunny-day], 55: [hurricane], 64: [solar-beam], 65: [burn-up, overheat]}
       tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, brave-bird, burning-jealousy, confide, defog, double-edge, double-team, dual-wingbeat, endure, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, fly, frustration, giga-impact, headbutt, heat-wave, helping-hand, hidden-power, hurricane, hyper-beam, incinerate, mystical-fire, natural-gift, overheat, pluck, protect, rain-dance, reflect, rest, return, roar, rock-smash, roost, round, safeguard, sandstorm, scorching-sands, secret-power, sky-drop, sleep-talk, snore, solar-beam, steel-wing, substitute, sunny-day, swagger, swift, tailwind, take-down, temper-flare, tera-blast, toxic, u-turn, weather-ball, will-o-wisp]
-      tutorMoves: [air-cutter, ancient-power, burning-jealousy, defog, dual-wingbeat, heat-wave, laser-focus, mud-slap, ominous-wind, roost, scorching-sands, sky-attack, sleep-talk, snore, swift, tailwind, twister]
+      tutorMoves: [air-cutter, ancient-power, burning-jealousy, defog, dual-wingbeat, heat-wave, hurricane, laser-focus, mud-slap, ominous-wind, roost, scorching-sands, sky-attack, sleep-talk, snore, swift, tailwind, twister]
 
   - type: species
     id: entei
     set:
-      levelUpMoves: {1: [bite, ember, eruption, extrasensory, extreme-speed, lava-plume, leer, sacred-fire, smokescreen, stomp], 6: [flame-wheel], 15: [roar], 18: [calm-mind], 22: [fire-spin], 30: [fire-fang], 36: [flamethrower, scary-face], 42: [crunch], 43: [swagger], 66: [sunny-day], 71: [fire-blast]}
+      levelUpMoves: {1: [bite, ember, extrasensory, lava-plume, leer, sacred-fire, smokescreen, stomp], 6: [flame-wheel], 15: [roar], 18: [calm-mind], 22: [fire-spin], 30: [fire-fang], 36: [flamethrower, scary-face], 42: [crunch], 43: [swagger], 66: [sunny-day], 71: [fire-blast], 78: [eruption]}
       tmMoves: [agility, body-slam, bulldoze, calm-mind, confide, crunch, cut, dig, double-edge, double-team, endure, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, giga-impact, heat-wave, helping-hand, hidden-power, hyper-beam, incinerate, iron-head, iron-tail, natural-gift, overheat, protect, psych-up, quash, rain-dance, reflect, rest, return, reversal, roar, rock-climb, rock-smash, round, sandstorm, scary-face, scorching-sands, secret-power, shadow-ball, sleep-talk, snarl, snore, solar-beam, stomping-tantrum, stone-edge, strength, substitute, sunny-day, swagger, swift, take-down, tera-blast, toxic, trailblaze, weather-ball, will-o-wisp]
       eggMoves: [extreme-speed, sacred-fire]
-      tutorMoves: [headbutt, heat-wave, iron-head, iron-tail, laser-focus, mud-slap, scorching-sands, sleep-talk, snore, stomping-tantrum, swift]
+      tutorMoves: [ember, eruption, extreme-speed, headbutt, heat-wave, iron-head, iron-tail, laser-focus, mud-slap, sacred-fire, scorching-sands, sleep-talk, snore, stomping-tantrum, swift]
     unset: [heartScaleMoves]
 
   - type: species

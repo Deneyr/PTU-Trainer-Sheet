@@ -16,23 +16,23 @@ changes:
     set:
       levelUpMoves: {1: [supersonic, tackle], 5: [absorb, leech-life], 11: [gust], 12: [double-team], 13: [bite], 16: [wing-attack], 18: [agility], 23: [air-cutter], 27: [roost], 28: [whirlwind], 31: [razor-wind], 32: [super-fang], 35: [tailwind], 36: [air-slash], 40: [screech], 56: [hurricane], 62: [boomburst], Evo: [dragon-pulse]}
       tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, attract, body-slam, breaking-swipe, brick-break, confide, cut, dark-pulse, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, dream-eater, dual-wingbeat, echoed-voice, endure, facade, flamethrower, fly, focus-blast, frustration, giga-impact, heat-wave, hidden-power, hone-claws, hurricane, hyper-beam, hyper-voice, iron-tail, leech-life, outrage, protect, psychic, psychic-noise, rest, return, roost, round, scary-face, screech, secret-power, shadow-ball, shadow-claw, sleep-talk, snore, solar-beam, steel-wing, substitute, sunny-day, super-fang, swagger, swift, tailwind, take-down, taunt, tera-blast, thief, torment, toxic, u-turn, uproar, water-pulse, wild-charge, x-scissor]
-      tutorMoves: [defog, draco-meteor, dragon-pulse, dual-wingbeat, heat-wave, hyper-voice, iron-tail, laser-focus, moonlight, outrage, sky-attack, snatch, snore, super-fang, tailwind, uproar, water-pulse]
+      tutorMoves: [boomburst, defog, draco-meteor, dragon-pulse, dual-wingbeat, gust, heat-wave, hurricane, hyper-voice, iron-tail, laser-focus, moonlight, outrage, sky-attack, snatch, snore, super-fang, tailwind, uproar, water-pulse]
       heartScaleMoves: [moonlight]
 
   - type: species
     id: tornadus-incarnate-forme
     set:
-      levelUpMoves: {1: [astonish, gust, hammer-arm, hurricane, swagger, tackle, tailwind, thrash, uproar], 5: [leer], 11: [twister], 13: [bite, revenge], 19: [air-cutter], 22: [nasty-plot], 25: [agility, extrasensory], 35: [air-slash], 40: [crunch], 55: [rain-dance], 67: [dark-pulse], 77: [bleakwind-storm]}
+      levelUpMoves: {1: [astonish, gust, swagger, tackle, tailwind, uproar], 5: [leer], 11: [twister], 13: [bite, revenge], 19: [air-cutter], 22: [nasty-plot], 25: [agility, extrasensory], 35: [air-slash], 40: [crunch], 55: [hammer-arm, rain-dance], 61: [hurricane], 67: [dark-pulse], 70: [thrash], 77: [bleakwind-storm]}
       tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, assurance, attract, body-slam, brick-break, brutal-swing, bulk-up, chilling-water, confide, crunch, dark-pulse, double-team, embargo, endure, facade, fling, fly, focus-blast, foul-play, frustration, giga-impact, grass-knot, heat-wave, hidden-power, hurricane, hyper-beam, icy-wind, incinerate, iron-tail, knock-off, lash-out, metronome, nasty-plot, payback, protect, psychic, rain-dance, rest, return, revenge, reversal, rock-smash, round, sandstorm, scary-face, secret-power, sky-drop, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, snowscape, strength, substitute, sunny-day, superpower, swagger, tailwind, take-down, taunt, tera-blast, thief, torment, toxic, u-turn, uproar, weather-ball]
-      tutorMoves: [dark-pulse, defog, foul-play, heat-wave, icy-wind, iron-tail, knock-off, lash-out, role-play, sleep-talk, snore, superpower, tailwind, uproar]
+      tutorMoves: [dark-pulse, defog, foul-play, hammer-arm, heat-wave, hurricane, icy-wind, iron-tail, knock-off, lash-out, role-play, sleep-talk, snore, superpower, tailwind, thrash, uproar]
       genderRatio: 100
     unset: [heartScaleMoves]
 
   - type: species
     id: tornadus-therian-forme
     set:
-      levelUpMoves: {1: [astonish, gust, hammer-arm, hurricane, swagger, tailwind, thrash, uproar], 5: [leer], 7: [bite], 13: [revenge], 19: [air-cutter], 25: [agility, extrasensory], 35: [air-slash], 40: [crunch], 55: [rain-dance], 67: [dark-pulse], 77: [bleakwind-storm]}
+      levelUpMoves: {1: [astonish, gust, swagger, tailwind, uproar], 5: [leer], 7: [bite], 13: [revenge], 19: [air-cutter], 25: [agility, extrasensory], 35: [air-slash], 40: [crunch], 55: [hammer-arm, rain-dance], 61: [hurricane], 67: [dark-pulse], 70: [thrash], 77: [bleakwind-storm]}
       tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, assurance, attract, body-slam, brick-break, brutal-swing, bulk-up, chilling-water, confide, crunch, dark-pulse, double-team, embargo, endure, facade, fling, fly, focus-blast, foul-play, frustration, giga-impact, grass-knot, heat-wave, hidden-power, hurricane, hyper-beam, icy-wind, incinerate, iron-tail, knock-off, lash-out, metronome, nasty-plot, payback, protect, psychic, rain-dance, rest, return, revenge, reversal, rock-smash, round, sandstorm, scary-face, secret-power, sky-drop, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, snowscape, strength, substitute, sunny-day, superpower, swagger, tailwind, take-down, taunt, tera-blast, thief, torment, toxic, u-turn, uproar, weather-ball]
-      tutorMoves: [dark-pulse, defog, foul-play, heat-wave, icy-wind, iron-tail, knock-off, lash-out, role-play, sleep-talk, snore, superpower, tailwind, uproar]
+      tutorMoves: [dark-pulse, defog, foul-play, hammer-arm, heat-wave, hurricane, icy-wind, iron-tail, knock-off, lash-out, role-play, sleep-talk, snore, superpower, tailwind, thrash, uproar]
       genderRatio: 100
     unset: [heartScaleMoves]

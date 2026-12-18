@@ -12,6 +12,10 @@
     Dhelmise has an Anchor token on the field, which occupies one square as if it is Medium sized but is otherwise ignored for cover and targeting. Dhelmise cannot move or be moved more than 3 meters away from its Anchor, willingly or otherwise. The Anchor token itself cannot be pushed, pulled, or moved against Dhelmise’s will in any way. Dhelmise may shift their Anchor Token as a Swift Action, moving it to any open space within 3 meters of itself.
     Bonus: When the user Shifts the Anchor, it may immediately afterwards originate a damaging attack from its Anchor if it has the appropriate action available, giving that attack the following properties: the attack’s range changes to “Melee, 1 Target”, the attack deals +2d6 damage, and the attack’s Class changes to Physical if it wasn’t already.
 
+- id: aura-guard
+  name: Aura Guard
+  placeholder: true
+
 - id: ball-fetch
   name: Ball Fetch
   activation: Scene – Free Action, Reaction
@@ -59,8 +63,7 @@
 - id: corrosion
   name: Corrosion
   activation: Static
-  effect: The user’s Poison-Type attacks are resisted one step less, and deal damage to Immune targets as if they were doubly resisted. The user may Poison and Poisons Steel and Poison-Type Pokémon.
-  dataNote: "“Poison and Poisons” is what its source prints: a word may be missing."
+  effect: The user’s Poison-Type attacks are resisted one step less, and deal damage to Immune targets as if they were doubly resisted. The user may Poison and Badly Poison Steel and Poison-Type Pokémon.
 
 - id: cotton-down
   name: Cotton Down
@@ -100,11 +103,19 @@
   trigger: The user is hit by a Damaging Move.
   effect: The triggering attack instead misses and has no effect. The user then gains +1 CS in a Stat of their choice. Defensive.
 
+- id: dragonize
+  name: Dragonize
+  placeholder: true
+
 - id: dragons-maw
   name: Dragon’s Maw
   activation: Scene x2 – Free Action
   trigger: The user hits with a damaging Dragon-Type Move
   effect: One target hit by the attack becomes one stage more vulnerable to the attack (applied after all other modifiers). Immune targets are treated as initially double-resistant for the purposes of this Ability, and may be damaged normally.
+
+- id: eelevate
+  name: Eelevate
+  placeholder: true
 
 - id: electric-surge
   name: Electric Surge
@@ -118,6 +129,10 @@
   effect: |-
     When the user’s Hit Points drop below half their maximum, their trainer may immediately recall the user and send out another Pokémon as a Free Action. If the user hasn’t taken their turn yet, their replacement may act this round. Defensive.
     Bonus: The user is immune to being Trapped.
+
+- id: fire-mane
+  name: Fire Mane
+  placeholder: true
 
 - id: flavorful-aroma
   name: Flavorful Aroma
@@ -222,6 +237,10 @@
   activation: Static
   effect: The user may use damaging attacks as if they had a range of “8, 1 Target” instead of their usual range.
 
+- id: mega-sol
+  name: Mega Sol
+  placeholder: true
+
 - id: merciless
   name: Merciless
   activation: Static
@@ -298,6 +317,10 @@
   keywords: [Defensive]
   trigger: The user is hit with a Melee attack
   effect: The triggering creature and the user each receive a Perish Count of 3. At the beginning of each of the target’s turns, their Perish count is lowered by 1. Once a Perish Count reaches 0, set the Pokémon’s Hit Points to 0. A Perish Count disappears if a target returns to their Poké Ball, Takes a Breather, or is knocked out. Perish Body never causes Massive Damage. Defensive.
+
+- id: piercing-drill
+  name: Piercing Drill
+  placeholder: true
 
 - id: power-construct
   name: Power Construct
@@ -443,6 +466,10 @@
   activation: Scene x2 – Free Action
   trigger: A combatant in the encounter Faints
   effect: The user receives +2 Special Attack Combat Stages and gains a tick of Temporary Hit Points.
+
+- id: spicy-spray
+  name: Spicy Spray
+  placeholder: true
 
 - id: splendorous-rider
   name: Splendorous Rider
@@ -783,6 +810,7 @@
     - Color: Blue, Advanced: Pack Hunt, High: Defiant
     - Color: Yellow, Advanced: Vicious, High: Reckless
     - Color: White, Advanced: Teamwork, High: Ambush
+    Quill & Rock must be chosen as Squawkabilly’s level 20 Ability.
 
 - id: rockabilly
   name: Rockabilly

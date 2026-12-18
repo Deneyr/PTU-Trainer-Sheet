@@ -23,8 +23,8 @@ changes:
     set:
       levelUpMoves: {1: [tackle], 4: [tail-whip], 7: [bubble, water-gun], 9: [rapid-spin], 10: [withdraw], 12: [bite], 15: [water-pulse], 20: [protect], 25: [rain-dance], 30: [aqua-tail], 33: [bubble-beam], 35: [shell-smash], 39: [skull-bash], 42: [iron-defense], 49: [hydro-pump], 54: [headbutt], 56: [wave-crash], Evo: [flash-cannon]}
       tmMoves: [attract, aura-sphere, avalanche, blizzard, body-press, body-slam, brick-break, brine, bulldoze, captivate, chilling-water, confide, crunch, dark-pulse, dig, dive, double-edge, double-team, dragon-pulse, dragon-tail, earthquake, endure, facade, false-swipe, flash-cannon, fling, flip-turn, focus-blast, focus-punch, frustration, giga-impact, gyro-ball, hail, haze, headbutt, helping-hand, hidden-power, hydro-cannon, hydro-pump, hyper-beam, ice-beam, ice-punch, ice-spinner, icy-wind, iron-defense, iron-tail, liquidation, mega-kick, mega-punch, mud-shot, muddy-water, natural-gift, outrage, power-up-punch, protect, rain-dance, reflect, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scald, scary-face, secret-power, seismic-toss, sleep-talk, smack-down, snore, strength, substitute, surf, swagger, take-down, tera-blast, toxic, water-pledge, water-pulse, waterfall, weather-ball, whirlpool, work-up, zen-headbutt]
-      tutorMoves: [aqua-jet, aqua-tail, dive, dragon-pulse, fake-out, flip-turn, focus-punch, headbutt, hydro-cannon, ice-punch, icy-wind, iron-defense, iron-tail, liquidation, mud-slap, outrage, rollout, signal-beam, sleep-talk, snore, terrain-pulse, water-pledge, water-pulse, zen-headbutt]
-      heartScaleMoves: [aqua-jet, fake-out]
+      tutorMoves: [aqua-jet, aqua-tail, dive, dragon-pulse, fake-out, flash-cannon, flip-turn, focus-punch, headbutt, hydro-cannon, ice-punch, icy-wind, iron-defense, iron-tail, liquidation, mud-slap, outrage, rollout, signal-beam, sleep-talk, snore, terrain-pulse, water-pledge, water-pulse, zen-headbutt]
+    unset: [heartScaleMoves]
 
   - type: species
     id: totodile
@@ -46,7 +46,8 @@ changes:
     set:
       levelUpMoves: {1: [leer, scratch], 6: [water-gun], 8: [mud-slap, rage], 13: [bite], 15: [scary-face], 21: [ice-fang], 24: [flail, thrash], 30: [agility], 32: [crunch], 37: [chip-away, low-kick, slash], 44: [screech], 50: [aqua-tail], 58: [superpower], 63: [hydro-pump]}
       tmMoves: [aerial-ace, agility, attract, avalanche, blizzard, body-slam, breaking-swipe, brick-break, bulldoze, captivate, chilling-water, confide, crunch, curse, cut, dig, dive, double-edge, double-team, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earthquake, endeavor, endure, facade, fake-tears, fling, flip-turn, focus-blast, focus-punch, frustration, giga-impact, hail, helping-hand, hidden-power, hone-claws, hydro-cannon, hydro-pump, hyper-beam, ice-beam, ice-fang, ice-punch, icy-wind, iron-tail, lash-out, liquidation, low-kick, metal-claw, mud-slap, muddy-water, natural-gift, outrage, power-up-punch, protect, psychic-fangs, rain-dance, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scald, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, spite, stomping-tantrum, strength, substitute, surf, swagger, swords-dance, take-down, tera-blast, thief, toxic, trailblaze, uproar, water-pledge, water-pulse, waterfall, whirlpool, work-up]
-      tutorMoves: [ancient-power, aqua-tail, block, dive, dragon-pulse, focus-punch, fury-cutter, headbutt, hydro-cannon, ice-punch, icy-wind, iron-tail, liquidation, low-kick, mud-slap, outrage, sleep-talk, snore, spite, superpower, uproar, water-pledge, water-pulse]
+      tutorMoves: [agility, ancient-power, aqua-tail, block, dive, dragon-pulse, focus-punch, fury-cutter, headbutt, hydro-cannon, ice-punch, icy-wind, iron-tail, liquidation, low-kick, mud-slap, outrage, sleep-talk, snore, spite, superpower, uproar, water-pledge, water-pulse]
+      forms: [{name: Mega Evolution, types: [Water, Dragon], ability: dragonize, statChanges: {Attack: 6, Defense: 3, Special Attack: 1, Special Defense: 1}}]
 
   - type: species
     id: mudkip
@@ -61,7 +62,7 @@ changes:
     set:
       levelUpMoves: {1: [growl, tackle], 4: [water-gun], 6: [mud-slap], 9: [rock-throw], 12: [foresight, protect], 15: [bide, supersonic], 20: [water-pulse], 22: [mud-bomb], 25: [rock-slide], 30: [take-down], 35: [amnesia], 37: [muddy-water], 45: [screech], 46: [earthquake], 50: [endeavor], 55: [hydro-pump], Evo: [mud-shot]}
       tmMoves: [amnesia, attract, avalanche, blizzard, body-slam, brick-break, bulldoze, captivate, chilling-water, confide, curse, dig, dive, double-edge, double-team, earth-power, earthquake, echoed-voice, endeavor, endure, facade, fling, focus-punch, frustration, hail, helping-hand, hidden-power, hydro-pump, ice-beam, ice-punch, icy-wind, iron-tail, liquidation, low-kick, mega-kick, mega-punch, mud-shot, mud-slap, muddy-water, natural-gift, power-up-punch, protect, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, sand-tomb, scald, screech, secret-power, sleep-talk, sludge-wave, snore, stealth-rock, strength, substitute, superpower, surf, swagger, take-down, tera-blast, toxic, uproar, water-pledge, water-pulse, waterfall, whirlpool, work-up]
-      tutorMoves: [ancient-power, aqua-tail, dive, earth-power, endeavor, headbutt, ice-punch, icy-wind, iron-tail, low-kick, mud-slap, rock-smash, rollout, sleep-talk, snore, stealth-rock, superpower, surf, uproar, water-pledge, water-pulse]
+      tutorMoves: [ancient-power, aqua-tail, dive, earth-power, earthquake, endeavor, growl, headbutt, ice-punch, icy-wind, iron-tail, low-kick, mud-shot, mud-slap, rock-smash, rollout, sleep-talk, snore, stealth-rock, superpower, surf, uproar, water-pledge, water-pulse]
       heartScaleMoves: [rock-smash, surf]
 
   - type: species
@@ -69,7 +70,7 @@ changes:
     set:
       levelUpMoves: {1: [growl, tackle], 4: [water-gun], 6: [mud-slap], 9: [rock-throw], 12: [foresight, protect], 15: [bide, supersonic], 16: [mud-shot], 20: [water-pulse], 22: [mud-bomb], 25: [rock-slide], 30: [take-down], 35: [amnesia], 39: [muddy-water], 49: [screech], 51: [earthquake], 56: [endeavor], 63: [hammer-arm, hydro-pump]}
       tmMoves: [amnesia, attract, avalanche, blizzard, body-press, body-slam, brick-break, bulk-up, bulldoze, captivate, chilling-water, confide, curse, darkest-lariat, dig, dive, double-edge, double-team, earth-power, earthquake, echoed-voice, endeavor, endure, facade, fling, flip-turn, focus-blast, focus-punch, frustration, giga-impact, hail, hard-press, helping-hand, hidden-power, high-horsepower, hydro-cannon, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, iron-tail, knock-off, liquidation, low-kick, mega-kick, mega-punch, mud-shot, mud-slap, muddy-water, natural-gift, outrage, poison-jab, power-up-punch, protect, rain-dance, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, sand-tomb, scald, scary-face, screech, secret-power, sleep-talk, sludge-wave, smack-down, snore, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, superpower, surf, swagger, take-down, tera-blast, toxic, uproar, water-pledge, water-pulse, waterfall, weather-ball, whirlpool, work-up]
-      tutorMoves: [ancient-power, aqua-tail, dive, earth-power, endeavor, flip-turn, focus-punch, headbutt, hydro-cannon, ice-punch, icy-wind, iron-tail, low-kick, mud-slap, outrage, rock-smash, rollout, sleep-talk, snore, stealth-rock, stomping-tantrum, superpower, surf, uproar, water-pledge, water-pulse]
+      tutorMoves: [ancient-power, aqua-tail, dive, earth-power, earthquake, endeavor, flip-turn, focus-punch, growl, hammer-arm, headbutt, hydro-cannon, ice-punch, icy-wind, iron-tail, low-kick, mud-shot, mud-slap, outrage, rock-smash, rollout, sleep-talk, snore, stealth-rock, stomping-tantrum, superpower, surf, uproar, water-pledge, water-pulse]
       heartScaleMoves: [rock-smash, surf]
 
   - type: species
@@ -94,8 +95,7 @@ changes:
     set:
       levelUpMoves: {1: [pound, tackle], 4: [growl], 8: [bubble, water-gun], 11: [aerial-ace, swords-dance], 15: [peck], 16: [metal-claw], 18: [water-pulse], 19: [bubble-beam, swagger], 25: [roost], 28: [fury-attack], 33: [brine], 34: [liquidation], 39: [whirlpool], 43: [double-edge], 46: [mist], 52: [drill-peck], 59: [hydro-pump], 66: [wave-crash], Evo: [aqua-jet, flash-cannon]}
       tmMoves: [aerial-ace, agility, air-cutter, air-slash, attract, avalanche, blizzard, body-slam, brick-break, brine, bulldoze, captivate, charm, chilling-water, confide, cut, defog, dig, disarming-voice, dive, double-edge, double-team, dual-wingbeat, earthquake, echoed-voice, endure, facade, false-swipe, feather-dance, flash-cannon, fling, flip-turn, frustration, giga-impact, grass-knot, hail, haze, helping-hand, hidden-power, hone-claws, hydro-cannon, hydro-pump, hyper-beam, ice-beam, ice-spinner, icy-wind, iron-defense, knock-off, lash-out, liquidation, metal-claw, metal-sound, mud-slap, natural-gift, pluck, protect, psych-up, quash, rain-dance, rest, return, roar, rock-climb, rock-slide, rock-smash, rock-tomb, round, scald, scary-face, secret-power, shadow-claw, sleep-talk, snowscape, stealth-rock, steel-beam, steel-wing, strength, substitute, surf, swagger, swift, swords-dance, take-down, tera-blast, throat-chop, toxic, triple-axel, uproar, vacuum-wave, water-pledge, water-pulse, waterfall, weather-ball, whirlpool, work-up]
-      tutorMoves: [charm, covet, defog, dive, fury-cutter, headbutt, hydro-cannon, icy-wind, iron-defense, knock-off, laser-focus, liquidation, mud-slap, signal-beam, sleep-talk, snore, stealth-rock, throat-chop, water-pledge, water-pulse]
-      heartScaleMoves: [charm]
+      tutorMoves: [aqua-jet, charm, covet, defog, dive, fury-cutter, headbutt, hydro-cannon, icy-wind, iron-defense, knock-off, laser-focus, liquidation, mud-slap, signal-beam, sleep-talk, snore, stealth-rock, throat-chop, water-pledge, water-pulse]
       abilities: {basic: [confidence, torrent], advanced: [pride, competitive], high: [{options: [swift-swim, defiant]}]}
 
   - type: species
@@ -121,8 +121,8 @@ changes:
     set:
       levelUpMoves: {1: [tackle], 5: [tail-whip], 7: [water-gun], 11: [water-sport], 13: [focus-energy], 17: [razor-shell], 20: [fury-cutter], 25: [water-pulse], 28: [revenge], 29: [aerial-ace], 33: [aqua-jet], 38: [encore], 45: [aqua-tail], 50: [retaliate], 57: [swords-dance], 62: [hydro-pump], Evo: [slash]}
       tmMoves: [aerial-ace, air-slash, attract, avalanche, blizzard, body-slam, brick-break, bulldoze, chilling-water, confide, cut, dark-pulse, dig, dive, double-team, dragon-tail, drill-run, encore, endure, facade, false-swipe, fling, flip-turn, frustration, giga-impact, grass-knot, hail, helping-hand, hidden-power, hydro-cannon, hydro-pump, hyper-beam, ice-beam, icy-wind, knock-off, lash-out, liquidation, protect, rain-dance, rest, retaliate, return, rock-smash, round, scald, scary-face, secret-power, sleep-talk, smart-strike, snarl, snowscape, strength, substitute, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, thief, throat-chop, toxic, upper-hand, vacuum-wave, water-pledge, water-pulse, waterfall, whirlpool, work-up, x-scissor]
-      tutorMoves: [aqua-tail, block, covet, helping-hand, hydro-cannon, icy-wind, iron-tail, knock-off, liquidation, megahorn, sleep-talk, snore, soak, superpower, water-pledge, water-pulse]
-      heartScaleMoves: [megahorn, soak]
+      tutorMoves: [aqua-tail, block, covet, helping-hand, hydro-cannon, icy-wind, iron-tail, knock-off, liquidation, megahorn, slash, sleep-talk, snore, soak, superpower, water-pledge, water-pulse]
+      heartScaleMoves: [soak]
 
   - type: species
     id: froakie
@@ -144,8 +144,9 @@ changes:
     set:
       levelUpMoves: {1: [growl, pound], 5: [bubble], 8: [quick-attack], 10: [lick], 14: [water-pulse], 19: [smokescreen], 23: [shadow-sneak], 28: [spikes], 33: [aerial-ace, feint-attack], 42: [substitute], 49: [extrasensory], 52: [double-team], 56: [haze], 60: [hydro-pump], 70: [night-slash], Evo: [water-shuriken]}
       tmMoves: [acrobatics, aerial-ace, attract, blizzard, brick-break, brutal-swing, chilling-water, confide, cut, dark-pulse, dig, dive, double-team, echoed-voice, endure, facade, false-swipe, fling, frustration, giga-impact, grass-knot, gunk-shot, haze, helping-hand, hidden-power, hydro-cannon, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, liquidation, low-kick, low-sweep, mud-shot, mud-slap, power-up-punch, protect, rain-dance, rest, return, rock-slide, rock-smash, rock-tomb, round, scald, secret-power, sleep-talk, sludge-wave, smack-down, snowscape, spikes, strength, substitute, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, thief, toxic, toxic-spikes, trailblaze, u-turn, upper-hand, water-pledge, water-pulse, waterfall, weather-ball, work-up]
-      tutorMoves: [bounce, gunk-shot, hydro-cannon, ice-punch, icy-wind, low-kick, mat-block, role-play, snatch, snore, spite, water-gun, water-pledge, water-pulse]
+      tutorMoves: [bounce, gunk-shot, haze, hydro-cannon, ice-punch, icy-wind, low-kick, mat-block, night-slash, role-play, snatch, snore, spite, water-gun, water-pledge, water-pulse, water-shuriken]
       heartScaleMoves: [mat-block, role-play, water-gun]
+      forms: [{name: Mega Evolution, ability: protean, statChanges: {Attack: 3, Defense: 1, Special Attack: 3, Special Defense: 1, Speed: 2}}]
 
   - type: species
     id: lotad
@@ -159,7 +160,7 @@ changes:
     set:
       levelUpMoves: {1: [astonish], 3: [growl], 5: [absorb], 7: [nature-power], 9: [bubble, mist], 11: [fake-out], 12: [fury-swipes, mega-drain], 19: [water-sport], 24: [bubble-beam], 27: [zen-headbutt], 30: [leech-seed], 32: [uproar], 36: [giga-drain, knock-off], 43: [hydro-pump, rain-dance], 57: [energy-ball]}
       tmMoves: [attract, blizzard, body-slam, brick-break, bullet-seed, captivate, chilling-water, confide, disarming-voice, dive, double-edge, double-team, drain-punch, echoed-voice, encore, endure, energy-ball, facade, fire-punch, flash, fling, frustration, giga-drain, grass-knot, grassy-glide, grassy-terrain, hail, hidden-power, hone-claws, hydro-pump, hyper-voice, ice-beam, ice-punch, icy-wind, knock-off, magical-leaf, mega-kick, mega-punch, metronome, mud-shot, muddy-water, natural-gift, nature-power, power-up-punch, protect, rain-dance, rest, return, rock-smash, round, scald, secret-power, seed-bomb, sleep-talk, snore, solar-beam, strength, substitute, sunny-day, surf, swagger, swords-dance, take-down, tera-blast, thief, thunder-punch, toxic, trailblaze, uproar, water-pulse, waterfall, weather-ball, whirlpool, zen-headbutt]
-      tutorMoves: [dive, drain-punch, fire-punch, flail, giga-drain, grassy-glide, headbutt, hyper-voice, ice-punch, icy-wind, knock-off, mud-slap, seed-bomb, sleep-talk, snore, synthesis, teeter-dance, thunder-punch, uproar, water-gun, water-pulse, zen-headbutt]
+      tutorMoves: [absorb, astonish, dive, drain-punch, fake-out, fire-punch, flail, giga-drain, grassy-glide, growl, headbutt, hyper-voice, ice-punch, icy-wind, knock-off, mud-slap, seed-bomb, sleep-talk, snore, synthesis, teeter-dance, thunder-punch, uproar, water-gun, water-pulse, zen-headbutt]
       heartScaleMoves: [flail, teeter-dance, water-gun]
 
   - type: species
@@ -167,8 +168,8 @@ changes:
     set:
       levelUpMoves: {3: [growl], 5: [absorb], 7: [nature-power], 9: [bubble, mist], 11: [fake-out], 12: [fury-swipes, mega-drain], 19: [water-sport], 24: [bubble-beam], 27: [zen-headbutt], 30: [leech-seed], 32: [uproar], 36: [giga-drain, knock-off], 43: [hydro-pump, rain-dance], 57: [energy-ball]}
       tmMoves: [amnesia, attract, blizzard, body-slam, brick-break, bullet-seed, captivate, chilling-water, confide, disarming-voice, dive, double-edge, double-team, drain-punch, echoed-voice, encore, endure, energy-ball, facade, fire-punch, flash, fling, focus-blast, focus-punch, frustration, giga-drain, giga-impact, grass-knot, grassy-glide, grassy-terrain, hail, hidden-power, hone-claws, hydro-pump, hyper-beam, hyper-voice, ice-beam, ice-punch, ice-spinner, icy-wind, knock-off, leaf-storm, magical-leaf, mega-kick, mega-punch, metronome, mud-shot, muddy-water, natural-gift, nature-power, power-up-punch, protect, rain-dance, rest, return, rock-climb, rock-smash, round, scald, secret-power, seed-bomb, sleep-talk, snore, solar-beam, strength, substitute, sunny-day, surf, swagger, swift, swords-dance, take-down, tera-blast, thief, thunder-punch, toxic, trailblaze, uproar, water-pulse, waterfall, weather-ball, whirlpool, zen-headbutt]
-      tutorMoves: [absorb, bubble-beam, dive, drain-punch, energy-ball, fake-out, fire-punch, flail, focus-punch, fury-swipes, giga-drain, grassy-glide, growl, headbutt, hydro-pump, hyper-voice, ice-punch, icy-wind, knock-off, mega-drain, mist, mud-slap, nature-power, rain-dance, seed-bomb, sleep-talk, snore, synthesis, teeter-dance, thunder-punch, uproar, water-gun, water-pulse, zen-headbutt, astonish]
-      heartScaleMoves: [absorb, bubble-beam, energy-ball, fake-out, flail, fury-swipes, giga-drain, growl, hydro-pump, knock-off, mega-drain, mist, nature-power, rain-dance, teeter-dance, water-gun, zen-headbutt, astonish]
+      tutorMoves: [absorb, astonish, bubble-beam, dive, drain-punch, energy-ball, fake-out, fire-punch, flail, focus-punch, fury-swipes, giga-drain, grassy-glide, growl, headbutt, hydro-pump, hyper-voice, ice-punch, icy-wind, knock-off, mega-drain, mist, mud-slap, nature-power, rain-dance, seed-bomb, sleep-talk, snore, synthesis, teeter-dance, thunder-punch, uproar, water-gun, water-pulse, zen-headbutt]
+      heartScaleMoves: [absorb, bubble-beam, fake-out, growl, mega-drain, nature-power, rain-dance, teeter-dance, water-gun, zen-headbutt]
 
   - type: species
     id: poliwag
@@ -190,16 +191,16 @@ changes:
     set:
       levelUpMoves: {4: [pound], 5: [bubble, water-gun], 8: [hypnosis], 15: [double-slap], 18: [bubble-beam, rain-dance], 21: [body-slam], 30: [low-kick], 32: [mud-shot], 37: [belly-drum], 40: [earth-power], 43: [mind-reader, wake-up-slap], 48: [hydro-pump], 53: [circle-throw, mud-bomb], 57: [superpower], 66: [double-edge], Evo: [dynamic-punch, submission]}
       tmMoves: [amnesia, attract, baton-pass, blizzard, body-slam, brick-break, bulk-up, bulldoze, captivate, chilling-water, close-combat, coaching, confide, darkest-lariat, dig, dive, double-edge, double-team, drain-punch, earth-power, earthquake, encore, endeavor, endure, facade, fling, focus-blast, focus-punch, frustration, giga-impact, hail, haze, headbutt, helping-hand, hidden-power, high-horsepower, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, knock-off, liquidation, low-kick, low-sweep, mega-kick, mega-punch, metronome, mud-shot, mud-slap, muddy-water, natural-gift, payback, poison-jab, power-up-punch, protect, psych-up, psychic, rain-dance, rest, return, reversal, rock-climb, rock-slide, rock-smash, rock-tomb, round, scald, scary-face, secret-power, seismic-toss, sleep-talk, snore, strength, substitute, superpower, surf, swagger, swift, take-down, taunt, tera-blast, thief, throat-chop, toxic, upper-hand, vacuum-wave, water-pulse, waterfall, weather-ball, whirlpool, work-up]
-      tutorMoves: [belly-drum, body-slam, bubble, bubble-beam, bulk-up, coaching, dive, double-edge, double-slap, dual-chop, earth-power, endeavor, focus-punch, haze, headbutt, helping-hand, hydro-pump, hypnosis, ice-punch, icy-wind, mist, mud-shot, mud-slap, pound, rain-dance, sleep-talk, snore, throat-chop, vacuum-wave, water-gun, water-pulse, water-sport]
-      heartScaleMoves: [belly-drum, body-slam, bubble, bubble-beam, bulk-up, double-edge, double-slap, earth-power, haze, hydro-pump, hypnosis, mist, mud-shot, pound, rain-dance, water-gun, water-sport]
+      tutorMoves: [belly-drum, body-slam, bubble, bubble-beam, bulk-up, circle-throw, coaching, dive, double-edge, double-slap, dual-chop, dynamic-punch, earth-power, endeavor, focus-punch, haze, headbutt, helping-hand, hydro-pump, hypnosis, ice-punch, icy-wind, mind-reader, mist, mud-shot, mud-slap, pound, rain-dance, sleep-talk, snore, submission, throat-chop, vacuum-wave, water-gun, water-pulse, water-sport]
+      heartScaleMoves: [body-slam, bubble, bubble-beam, double-slap, hypnosis, mud-shot, pound, rain-dance, water-gun, water-sport]
 
   - type: species
     id: politoed
     set:
-      levelUpMoves: {4: [pound], 5: [bubble, water-gun], 8: [hypnosis], 15: [double-slap], 18: [bubble-beam, rain-dance], 21: [body-slam], 27: [swagger], 30: [low-kick], 32: [mud-shot], 37: [belly-drum], 40: [earth-power], 43: [wake-up-slap], 48: [hydro-pump, hyper-voice], 53: [mud-bomb], 66: [double-edge], Evo: [bounce]}
+      levelUpMoves: {27: [swagger], 48: [hyper-voice], Evo: [bounce]}
       tmMoves: [amnesia, attract, blizzard, body-slam, bounce, brick-break, bulldoze, captivate, chilling-water, confide, dig, dive, double-edge, double-team, earth-power, earthquake, echoed-voice, encore, endeavor, endure, facade, fling, focus-blast, focus-punch, frustration, giga-impact, hail, haze, helping-hand, hidden-power, hydro-pump, hyper-beam, hyper-voice, ice-beam, ice-punch, icy-wind, liquidation, low-kick, low-sweep, mega-kick, mega-punch, metronome, mud-shot, mud-slap, muddy-water, natural-gift, payback, power-up-punch, protect, psych-up, psychic, rain-dance, rest, return, rock-smash, round, scald, screech, secret-power, sleep-talk, snore, strength, substitute, surf, swagger, swift, take-down, tera-blast, thief, toxic, uproar, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [belly-drum, body-slam, bounce, bubble-beam, dive, double-edge, double-slap, earth-power, endeavor, focus-punch, headbutt, helping-hand, hydro-pump, hyper-voice, hypnosis, ice-punch, icy-wind, mud-shot, mud-slap, perish-song, pound, rain-dance, sleep-talk, snore, water-gun, water-pulse, water-sport]
-      heartScaleMoves: [belly-drum, body-slam, bubble-beam, double-edge, double-slap, earth-power, hydro-pump, hypnosis, mud-shot, perish-song, pound, rain-dance, water-gun, water-sport]
+      tutorMoves: [belly-drum, body-slam, bounce, bubble-beam, dive, double-edge, double-slap, earth-power, endeavor, focus-punch, headbutt, helping-hand, hydro-pump, hyper-voice, hypnosis, ice-punch, icy-wind, mud-shot, mud-slap, perish-song, pound, rain-dance, sleep-talk, snore, swagger, water-gun, water-pulse]
+      heartScaleMoves: [belly-drum, bubble-beam, double-slap, hydro-pump, hypnosis, mud-shot, perish-song, pound, rain-dance, water-gun]
 
   - type: species
     id: tympole
@@ -222,8 +223,7 @@ changes:
     set:
       levelUpMoves: {1: [bubble, growl], 5: [supersonic], 9: [round], 12: [bubble-beam, mud-shot], 20: [aqua-ring], 23: [uproar], 24: [flail], 28: [muddy-water], 33: [rain-dance], 46: [hyper-voice], 49: [echoed-voice], 53: [hydro-pump], Evo: [acid, drain-punch]}
       tmMoves: [attract, bounce, brick-break, bulldoze, confide, dig, dive, double-team, drain-punch, earth-power, earthquake, echoed-voice, endure, facade, fling, focus-blast, frustration, giga-impact, grass-knot, hail, hidden-power, hydro-pump, hyper-beam, hyper-voice, ice-punch, icy-wind, infestation, liquidation, low-kick, mega-kick, mega-punch, mud-shot, muddy-water, payback, poison-jab, power-up-punch, power-whip, protect, rain-dance, rest, return, rock-slide, rock-smash, rock-tomb, round, scald, screech, secret-power, sleep-talk, sludge-bomb, sludge-wave, snore, stealth-rock, stomping-tantrum, strength, substitute, surf, swagger, toxic, uproar, venom-drench, venoshock, weather-ball]
-      tutorMoves: [after-you, bounce, drain-punch, earth-power, endeavor, focus-punch, gastro-acid, hyper-voice, ice-punch, icy-wind, knock-off, low-kick, sleep-talk, snore, stealth-rock, stomping-tantrum, uproar, water-pulse]
-      heartScaleMoves: [gastro-acid]
+      tutorMoves: [acid, after-you, bounce, drain-punch, earth-power, endeavor, focus-punch, gastro-acid, hyper-voice, ice-punch, icy-wind, knock-off, low-kick, sleep-talk, snore, stealth-rock, stomping-tantrum, uproar, water-pulse]
 
   - type: species
     id: horsea
@@ -238,15 +238,15 @@ changes:
     set:
       levelUpMoves: {4: [smokescreen], 8: [leer], 9: [water-gun], 11: [bubble], 14: [focus-energy], 17: [twister], 18: [bubble-beam], 20: [dragon-breath], 23: [agility], 27: [waterfall], 30: [brine], 37: [laser-focus, water-pulse], 40: [hydro-pump], 42: [dragon-pulse], 48: [dragon-dance], 65: [rain-dance]}
       tmMoves: [agility, attract, blizzard, bounce, brine, captivate, chilling-water, confide, dive, double-team, dragon-dance, dragon-pulse, endure, facade, flash-cannon, flip-turn, focus-energy, frustration, giga-impact, hail, headbutt, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, liquidation, muddy-water, natural-gift, outrage, protect, rain-dance, rest, return, round, scald, scale-shot, scary-face, secret-power, sleep-talk, snore, snowscape, substitute, surf, swagger, swift, tera-blast, toxic, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [bounce, clear-smog, disable, dive, dragon-pulse, flip-turn, headbutt, icy-wind, laser-focus, outrage, scale-shot, signal-beam, sleep-talk, snore, swift, twister, water-pulse]
-      heartScaleMoves: [clear-smog, disable]
+      tutorMoves: [bounce, clear-smog, disable, dive, dragon-pulse, flip-turn, headbutt, hydro-pump, icy-wind, laser-focus, outrage, scale-shot, signal-beam, sleep-talk, snore, swift, twister, water-pulse]
+    unset: [heartScaleMoves]
 
   - type: species
     id: kingdra
     set:
       levelUpMoves: {4: [smokescreen], 8: [leer], 11: [bubble, water-gun], 14: [focus-energy], 17: [twister], 18: [bubble-beam], 20: [dragon-breath], 23: [agility], 30: [brine], 37: [laser-focus, water-pulse], 40: [hydro-pump], 44: [dragon-pulse], 48: [dragon-dance], 65: [rain-dance], 72: [wave-crash]}
       tmMoves: [agility, attract, blizzard, body-slam, bounce, breaking-swipe, brine, captivate, chilling-water, confide, dive, double-edge, double-team, draco-meteor, dragon-dance, dragon-pulse, endure, facade, flash-cannon, flip-turn, focus-energy, frustration, giga-impact, hail, hidden-power, hurricane, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-head, liquidation, muddy-water, natural-gift, outrage, protect, quash, rain-dance, rest, return, round, scald, scale-shot, scary-face, secret-power, sleep-talk, snore, snowscape, substitute, surf, swagger, swift, take-down, tera-blast, toxic, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [bounce, dive, draco-meteor, dragon-pulse, flip-turn, headbutt, icy-wind, iron-head, laser-focus, outrage, scale-shot, signal-beam, sleep-talk, snore, swift, twister, water-pulse, whirlpool, yawn]
+      tutorMoves: [bounce, dive, draco-meteor, dragon-pulse, flip-turn, headbutt, hydro-pump, icy-wind, iron-head, laser-focus, leer, outrage, scale-shot, signal-beam, sleep-talk, smokescreen, snore, swift, twister, water-gun, water-pulse, whirlpool, yawn]
       heartScaleMoves: [whirlpool, yawn]
 
   - type: species
@@ -261,7 +261,7 @@ changes:
     set:
       levelUpMoves: {1: [iron-defense, water-gun, whirlpool], 5: [screech], 6: [bite], 9: [scary-face], 11: [feint-attack, rain-dance], 14: [water-pulse], 16: [ice-fang], 19: [brine], 23: [sucker-punch], 26: [dive], 29: [baton-pass], 34: [crunch], 39: [aqua-tail], 45: [coil], 50: [hydro-pump]}
       tmMoves: [attract, blizzard, brine, captivate, confide, dive, double-team, endure, facade, frustration, giga-impact, hail, hidden-power, hyper-beam, ice-beam, infestation, natural-gift, protect, rain-dance, rest, return, rock-tomb, round, scald, secret-power, sleep-talk, snatch, substitute, surf, swagger, toxic, water-pulse, waterfall, whirlpool]
-      tutorMoves: [aqua-tail, bind, bounce, dive, icy-wind, mud-slap, shell-smash, sleep-talk, snatch, snore, sucker-punch, super-fang, swift, water-pulse]
+      tutorMoves: [aqua-tail, bind, bite, bounce, dive, icy-wind, mud-slap, shell-smash, sleep-talk, snatch, snore, sucker-punch, super-fang, swift, water-pulse]
       heartScaleMoves: [shell-smash]
 
   - type: species
@@ -269,7 +269,7 @@ changes:
     set:
       levelUpMoves: {1: [iron-defense, water-gun, whirlpool], 5: [rain-dance, water-sport], 6: [confusion], 9: [agility], 11: [draining-kiss], 14: [water-pulse], 16: [amnesia], 19: [aqua-ring], 23: [captivate, safeguard], 26: [dive], 29: [baton-pass], 34: [psychic], 39: [aqua-tail], 45: [coil], 50: [hydro-pump]}
       tmMoves: [attract, blizzard, brine, captivate, confide, dive, double-team, endure, facade, frustration, giga-impact, hail, hidden-power, hyper-beam, ice-beam, infestation, natural-gift, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, scald, secret-power, shadow-ball, sleep-talk, substitute, surf, swagger, toxic, water-pulse, waterfall, whirlpool]
-      tutorMoves: [aqua-tail, bind, bounce, dive, icy-wind, mud-slap, shell-smash, signal-beam, sleep-talk, snore, swift, water-pulse]
+      tutorMoves: [aqua-tail, bind, bounce, confusion, dive, icy-wind, mud-slap, shell-smash, signal-beam, sleep-talk, snore, swift, water-pulse]
       heartScaleMoves: [shell-smash]
 
   - type: species
@@ -284,15 +284,15 @@ changes:
     set:
       levelUpMoves: {1: [curse, tackle], 5: [growl], 9: [water-gun, yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [rest, surf], 33: [slack-off], 36: [psychic], 41: [psych-up], 46: [rain-dance], 51: [heal-pulse], Evo: [withdraw]}
       tmMoves: [aerial-ace, amnesia, attract, avalanche, blizzard, body-press, body-slam, brick-break, brine, bulldoze, calm-mind, captivate, chilling-water, confide, curse, dig, dive, double-team, drain-punch, dream-eater, earthquake, echoed-voice, endure, expanding-force, facade, fire-blast, flamethrower, flash, fling, focus-blast, focus-punch, foul-play, frustration, future-sight, giga-impact, grass-knot, hail, headbutt, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, imprison, incinerate, iron-defense, iron-tail, light-screen, liquidation, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, natural-gift, pay-day, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, rain-dance, razor-shell, recycle, reflect, rest, return, rock-smash, round, safeguard, scald, secret-power, seismic-toss, shadow-ball, skill-swap, sleep-talk, snore, snowscape, stored-power, strength, substitute, sunny-day, surf, swagger, swift, take-down, telekinesis, teleport, tera-blast, thunder-wave, toxic, tri-attack, trick, trick-room, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
-      tutorMoves: [after-you, aqua-tail, block, dive, drain-punch, expanding-force, focus-punch, foul-play, fury-cutter, headbutt, ice-punch, icy-wind, iron-defense, iron-tail, magic-coat, mud-slap, recycle, signal-beam, skill-swap, sleep-talk, snore, stomp, swift, telekinesis, trick, water-pulse, wonder-room, zen-headbutt]
-      heartScaleMoves: [stomp]
+      tutorMoves: [after-you, aqua-tail, block, curse, dive, drain-punch, expanding-force, focus-punch, foul-play, fury-cutter, headbutt, heal-pulse, ice-punch, icy-wind, iron-defense, iron-tail, magic-coat, mud-slap, recycle, signal-beam, skill-swap, sleep-talk, snore, stomp, swift, telekinesis, trick, water-pulse, withdraw, wonder-room, zen-headbutt]
+    unset: [heartScaleMoves]
 
   - type: species
     id: slowking
     set:
       levelUpMoves: {1: [curse, tackle], 5: [growl], 9: [water-gun, yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [surf], 33: [slack-off], 36: [nasty-plot, psychic], 39: [psych-up], 41: [swagger], 42: [rain-dance], 45: [heal-pulse], 49: [trump-card]}
       tmMoves: [amnesia, attract, avalanche, blizzard, body-slam, brick-break, brine, bulldoze, calm-mind, captivate, chilling-water, confide, curse, dig, dive, double-team, dragon-tail, drain-punch, dream-eater, earthquake, echoed-voice, endure, expanding-force, facade, fire-blast, fire-punch, flamethrower, flash, fling, focus-blast, focus-punch, foul-play, frustration, future-sight, giga-impact, grass-knot, hail, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, imprison, incinerate, iron-defense, iron-tail, light-screen, liquidation, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, natural-gift, pay-day, power-gem, power-up-punch, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, quash, rain-dance, razor-shell, recycle, reflect, rest, return, rock-slide, rock-smash, rock-tomb, round, safeguard, scald, secret-power, shadow-ball, skill-swap, sleep-talk, snore, snowscape, stored-power, strength, substitute, sunny-day, surf, swagger, swift, take-down, telekinesis, tera-blast, thunder-punch, thunder-wave, toxic, tri-attack, trick, trick-room, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
-      tutorMoves: [after-you, ally-switch, aqua-tail, block, dive, drain-punch, expanding-force, focus-punch, foul-play, fury-cutter, headbutt, hidden-power, ice-punch, icy-wind, iron-defense, iron-tail, laser-focus, magic-coat, mud-slap, power-gem, recycle, signal-beam, skill-swap, sleep-talk, snore, swift, telekinesis, trick, water-pulse, wonder-room, zen-headbutt]
+      tutorMoves: [after-you, ally-switch, aqua-tail, block, curse, dive, drain-punch, expanding-force, focus-punch, foul-play, fury-cutter, growl, headbutt, heal-pulse, hidden-power, ice-punch, icy-wind, iron-defense, iron-tail, laser-focus, magic-coat, mud-slap, nasty-plot, power-gem, recycle, signal-beam, skill-swap, sleep-talk, snore, swagger, swift, tackle, telekinesis, trick, water-pulse, wonder-room, zen-headbutt]
       heartScaleMoves: [hidden-power, power-gem]
 
   - type: species
@@ -308,8 +308,8 @@ changes:
     set:
       levelUpMoves: {1: [peck, tail-whip, water-sport], 4: [supersonic], 8: [horn-attack], 10: [quick-attack], 13: [flail], 16: [water-pulse], 20: [agility, fury-attack], 21: [aqua-ring], 24: [waterfall], 39: [horn-drill], 44: [soak], 50: [megahorn]}
       tmMoves: [agility, attract, blizzard, body-slam, bounce, captivate, confide, dive, double-team, drill-run, endure, facade, frustration, giga-impact, hail, headbutt, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, megahorn, mud-shot, muddy-water, natural-gift, poison-jab, protect, rain-dance, rest, return, round, scald, secret-power, sleep-talk, smart-strike, snore, substitute, surf, swagger, swift, swords-dance, throat-chop, toxic, water-pulse, waterfall, whirlpool]
-      tutorMoves: [aqua-tail, bounce, dive, drill-run, flip-turn, fury-cutter, icy-wind, knock-off, mud-slap, poison-jab, psybeam, scale-shot, signal-beam, skull-bash, sleep-talk, snore, swift, throat-chop, water-pulse]
-      heartScaleMoves: [poison-jab, psybeam, skull-bash]
+      tutorMoves: [aqua-tail, bounce, dive, drill-run, flip-turn, fury-cutter, icy-wind, knock-off, megahorn, mud-slap, poison-jab, psybeam, scale-shot, signal-beam, skull-bash, sleep-talk, snore, swift, throat-chop, water-pulse]
+    unset: [heartScaleMoves]
 
   - type: species
     id: barboach
@@ -323,7 +323,7 @@ changes:
     set:
       levelUpMoves: {1: [mud-slap], 6: [mud-sport, water-sport], 9: [water-gun], 12: [water-pulse], 13: [mud-bomb], 15: [amnesia], 20: [magnitude], 24: [aqua-tail], 25: [rest, snore], 30: [zen-headbutt], 33: [muddy-water], 34: [earthquake], 43: [earth-power], 45: [future-sight], 52: [fissure], Evo: [thrash]}
       tmMoves: [amnesia, attract, blizzard, body-slam, bounce, bulldoze, captivate, chilling-water, confide, curse, dive, double-edge, double-team, dragon-dance, earth-power, earthquake, endure, facade, frustration, future-sight, giga-impact, hail, helping-hand, hidden-power, high-horsepower, hydro-pump, hyper-beam, ice-beam, icy-wind, liquidation, mud-shot, mud-slap, muddy-water, natural-gift, outrage, protect, rain-dance, rest, return, rock-slide, rock-smash, rock-tomb, round, sand-tomb, sandstorm, scald, scary-face, secret-power, sleep-talk, snore, spikes, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, surf, swagger, swift, take-down, tera-blast, toxic, uproar, water-pulse, waterfall, weather-ball, whirlpool, zen-headbutt]
-      tutorMoves: [aqua-tail, belch, bounce, dive, earth-power, headbutt, icy-wind, mud-slap, sleep-talk, snore, stomping-tantrum, tickle, water-pulse, zen-headbutt]
+      tutorMoves: [aqua-tail, belch, bounce, dive, earth-power, headbutt, icy-wind, mud-slap, rest, sleep-talk, snore, stomping-tantrum, thrash, tickle, water-gun, water-pulse, zen-headbutt]
       heartScaleMoves: [belch, tickle]
 
   - type: species
@@ -339,7 +339,7 @@ changes:
     set:
       levelUpMoves: {1: [bubble, pound], 6: [water-gun], 10: [attract], 13: [rain-dance], 17: [gust], 22: [water-pulse], 25: [air-slash], 26: [captivate, flail], 29: [safeguard], 34: [roost], 35: [aqua-ring], 42: [whirlpool], 43: [hydro-pump], 48: [u-turn], 53: [bounce], 59: [silver-wind, tailwind], 66: [soak]}
       tmMoves: [acrobatics, agility, air-cutter, air-slash, alluring-voice, attract, blizzard, brine, captivate, charm, chilling-water, confide, confuse-ray, dazzling-gleam, defog, dive, double-team, encore, endure, facade, flash, flip-turn, frustration, giga-impact, hail, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, natural-gift, payback, protect, psybeam, psych-up, rain-dance, rest, return, round, safeguard, scald, secret-power, silver-wind, sleep-talk, substitute, surf, swagger, swift, tailwind, take-down, tera-blast, thief, toxic, u-turn, water-pulse, waterfall, whirlpool]
-      tutorMoves: [air-cutter, aqua-tail, bounce, defog, dive, icy-wind, ominous-wind, signal-beam, sleep-talk, snore, swift, tailwind, twister, water-pulse]
+      tutorMoves: [air-cutter, aqua-tail, attract, bounce, defog, dive, icy-wind, ominous-wind, signal-beam, sleep-talk, snore, soak, swift, tailwind, twister, water-pulse]
     unset: [heartScaleMoves]
 
   - type: species
@@ -355,8 +355,8 @@ changes:
     set:
       levelUpMoves: {1: [supersonic], 6: [thunder-wave], 9: [electro-ball, flail], 12: [bubble, bubble-beam, water-gun], 16: [confuse-ray], 20: [spark], 23: [take-down], 24: [charge], 29: [signal-beam], 30: [discharge], 36: [aqua-ring], 51: [hydro-pump], 54: [ion-deluge], Evo: [spit-up, stockpile, swallow]}
       tmMoves: [agility, amnesia, attract, blizzard, bounce, brine, captivate, charge, charge-beam, chilling-water, confide, confuse-ray, curse, dazzling-gleam, dive, double-edge, double-team, eerie-impulse, electric-terrain, electro-ball, electroweb, endure, facade, flash, flip-turn, frustration, giga-impact, hail, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, liquidation, muddy-water, natural-gift, protect, psybeam, rain-dance, rest, return, round, scald, screech, secret-power, shock-wave, sleep-talk, snore, substitute, surf, swagger, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, volt-switch, water-pulse, waterfall, whirlpool, wild-charge]
-      tutorMoves: [aqua-tail, bounce, dive, eerie-impulse, heal-bell, icy-wind, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, spotlight, sucker-punch, water-pulse]
-      heartScaleMoves: [eerie-impulse, spotlight]
+      tutorMoves: [aqua-tail, bounce, dive, eerie-impulse, electro-ball, heal-bell, icy-wind, rising-voltage, shock-wave, signal-beam, sleep-talk, snore, spit-up, spotlight, stockpile, sucker-punch, swallow, water-pulse]
+      heartScaleMoves: [eerie-impulse]
 
   - type: species
     id: carvanha
@@ -371,8 +371,8 @@ changes:
     set:
       levelUpMoves: {1: [leer], 4: [rage], 8: [focus-energy], 11: [aqua-jet, scary-face], 15: [assurance], 16: [bite, ice-fang], 18: [screech], 21: [swagger], 28: [crunch], 34: [poison-fang], 40: [agility, taunt], 46: [liquidation], 50: [skull-bash], 52: [take-down], 56: [night-slash], Evo: [slash]}
       tmMoves: [agility, assurance, attract, avalanche, blizzard, bounce, brine, bulldoze, captivate, close-combat, confide, crunch, dark-pulse, dive, double-team, earthquake, endure, facade, focus-energy, frustration, giga-impact, hail, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-fang, icy-wind, liquidation, natural-gift, payback, poison-jab, protect, psychic-fangs, rain-dance, rest, retaliate, return, roar, rock-smash, rock-tomb, round, scald, scary-face, screech, secret-power, sleep-talk, snarl, snore, strength, substitute, surf, swagger, swift, taunt, thief, torment, toxic, uproar, water-pulse, waterfall, whirlpool, zen-headbutt]
-      tutorMoves: [ancient-power, bounce, dark-pulse, dive, feint, flip-turn, fury-cutter, icy-wind, liquidation, mud-slap, scale-shot, sleep-talk, snore, spite, super-fang, swift, uproar, water-pulse, zen-headbutt]
-      heartScaleMoves: [feint]
+      tutorMoves: [ancient-power, aqua-jet, bounce, dark-pulse, dive, feint, flip-turn, focus-energy, fury-cutter, icy-wind, liquidation, mud-slap, night-slash, scale-shot, slash, sleep-talk, snore, spite, super-fang, swift, uproar, water-pulse, zen-headbutt]
+    unset: [heartScaleMoves]
 
   - type: species
     id: wingull
@@ -381,14 +381,16 @@ changes:
       tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, attract, blizzard, brave-bird, brine, captivate, chilling-water, confide, defog, double-team, dual-wingbeat, echoed-voice, endure, facade, feather-dance, fly, frustration, hail, helping-hand, hidden-power, hurricane, hydro-pump, ice-beam, icy-wind, knock-off, liquidation, muddy-water, natural-gift, pluck, protect, rain-dance, rest, return, roost, round, scald, secret-power, shock-wave, sleep-talk, snore, snowscape, steel-wing, substitute, surf, swagger, swift, tailwind, take-down, tera-blast, thief, toxic, u-turn, uproar, water-pulse, waterfall, whirlpool]
       eggMoves: [aerial-ace, agility, air-cutter, aqua-ring, brine, gust, knock-off, mist, roost, soak, twister, water-sport, wide-guard]
       tutorMoves: [air-cutter, defog, dual-wingbeat, icy-wind, knock-off, liquidation, mud-slap, ominous-wind, roost, shock-wave, sky-attack, sleep-talk, snore, swift, tailwind, twister, uproar, water-pulse]
+      abilities: {basic: [keen-eye, drizzle], advanced: [gluttony, rain-dish, lunchbox], high: [dodge]}
 
   - type: species
     id: pelipper
     set:
       levelUpMoves: {1: [growl, water-gun], 5: [supersonic], 8: [wing-attack], 12: [mist], 15: [water-pulse], 19: [payback], 22: [brine, roost], 28: [fling, spit-up, stockpile, swallow], 44: [tailwind], 50: [hydro-pump], 55: [hurricane], Evo: [protect]}
       tmMoves: [acrobatics, aerial-ace, agility, air-cutter, air-slash, attract, blizzard, body-slam, brave-bird, brine, captivate, chilling-water, confide, defog, double-team, dual-wingbeat, echoed-voice, endure, facade, feather-dance, fling, fly, frustration, giga-impact, gunk-shot, hail, helping-hand, hidden-power, hurricane, hydro-pump, hyper-beam, ice-beam, icy-wind, knock-off, liquidation, muddy-water, natural-gift, payback, pluck, protect, rain-dance, rest, return, roost, round, scald, secret-power, seed-bomb, shock-wave, sky-drop, sleep-talk, snore, snowscape, steel-wing, substitute, surf, swagger, swift, tailwind, take-down, tera-blast, thief, toxic, u-turn, uproar, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [agility, air-cutter, air-slash, defog, dual-wingbeat, gunk-shot, icy-wind, knock-off, liquidation, mud-slap, ominous-wind, quick-attack, roost, seed-bomb, shock-wave, sky-attack, sleep-talk, snore, soak, swift, tailwind, twister, uproar, water-pulse, water-sport]
-      heartScaleMoves: [agility, air-slash, quick-attack, soak, water-sport]
+      tutorMoves: [agility, air-cutter, air-slash, defog, dual-wingbeat, growl, gunk-shot, hurricane, hydro-pump, icy-wind, knock-off, liquidation, mud-slap, ominous-wind, protect, quick-attack, roost, seed-bomb, shock-wave, sky-attack, sleep-talk, snore, soak, supersonic, swift, tailwind, twister, uproar, water-gun, water-pulse, water-sport]
+      heartScaleMoves: [agility, quick-attack, soak, water-sport]
+      abilities: {basic: [keen-eye, drizzle], advanced: [gluttony, rain-dish, lunchbox], high: [big-swallow]}
 
   - type: species
     id: ducklett
@@ -416,8 +418,8 @@ changes:
     set:
       levelUpMoves: {1: [poison-sting, water-gun], 4: [constrict, supersonic], 6: [bubble], 10: [acid], 13: [toxic-spikes], 16: [water-pulse], 18: [bubble-beam], 19: [wrap], 20: [screech], 22: [acid-spray], 26: [barrier], 27: [surf], 28: [hex], 32: [poison-jab], 34: [acid-armor], 36: [brine], 48: [sludge-wave], 49: [hydro-pump], 55: [wring-out]}
       tmMoves: [acid-spray, attract, blizzard, brine, brutal-swing, captivate, chilling-water, confide, confuse-ray, cross-poison, cut, dazzling-gleam, dive, double-team, endure, facade, flip-turn, frustration, giga-drain, giga-impact, gunk-shot, hail, haze, headbutt, hex, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, infestation, knock-off, liquidation, mega-drain, mud-shot, muddy-water, natural-gift, payback, poison-jab, pounce, protect, rain-dance, reflect, rest, return, round, safeguard, scald, scary-face, screech, secret-power, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, snore, substitute, surf, swagger, swift, swords-dance, tera-blast, thief, throat-chop, toxic, toxic-spikes, venom-drench, venoshock, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [bind, corrosive-gas, dive, giga-drain, haze, icy-wind, knock-off, magic-coat, mirror-coat, reflect-type, sleep-talk, snore, water-pulse]
-      heartScaleMoves: [haze, mirror-coat, reflect-type]
+      tutorMoves: [acid, bind, corrosive-gas, dive, giga-drain, haze, icy-wind, knock-off, magic-coat, mirror-coat, reflect-type, sleep-talk, snore, water-pulse, wrap, wring-out]
+      heartScaleMoves: [reflect-type]
 
   - type: species
     id: frillish
@@ -432,8 +434,8 @@ changes:
     set:
       levelUpMoves: {1: [bubble, water-gun, water-sport], 5: [absorb], 9: [night-shade], 12: [water-pulse], 13: [bubble-beam], 16: [rain-dance], 17: [recover], 20: [hex], 24: [brine], 27: [ominous-wind], 32: [shadow-ball], 36: [whirlpool], 43: [hydro-pump], 48: [destiny-bond], 54: [water-spout], 61: [wring-out]}
       tmMoves: [attract, blizzard, brine, confide, dark-pulse, dazzling-gleam, dive, double-team, dream-eater, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, hail, hex, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, imprison, muddy-water, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, scald, secret-power, shadow-ball, sleep-talk, sludge-bomb, sludge-wave, snore, substitute, surf, swagger, taunt, toxic, trick, trick-room, waterfall, whirlpool, will-o-wisp]
-      tutorMoves: [acid-armor, bind, dark-pulse, giga-drain, icy-wind, magic-coat, pain-split, poison-sting, poltergeist, shock-wave, sleep-talk, snore, spite, trick, water-pulse]
-      heartScaleMoves: [acid-armor, poison-sting]
+      tutorMoves: [acid-armor, bind, dark-pulse, giga-drain, icy-wind, magic-coat, pain-split, poison-sting, poltergeist, shock-wave, sleep-talk, snore, spite, trick, water-pulse, water-spout, wring-out]
+      heartScaleMoves: [poison-sting]
 
   - type: species
     id: shellder
@@ -449,8 +451,8 @@ changes:
     set:
       levelUpMoves: {4: [withdraw], 5: [razor-shell], 8: [ice-shard, supersonic], 9: [leer], 13: [icicle-spear], 16: [protect, whirlpool], 22: [clamp], 24: [aurora-beam], 28: [spikes], 32: [razor-shell], 36: [ice-beam, iron-defense], 40: [shell-smash], 44: [brine], 45: [hydro-pump], 50: [icicle-crash], Evo: [icicle-spear, spike-cannon]}
       tmMoves: [attract, avalanche, blizzard, body-slam, brine, captivate, chilling-water, confide, dive, double-team, drill-run, endure, explosion, facade, frost-breath, frustration, giga-impact, hail, headbutt, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-spinner, icicle-spear, icy-wind, iron-defense, light-screen, liquidation, mud-shot, natural-gift, payback, pin-missile, poison-jab, protect, rain-dance, razor-shell, reflect, rest, return, rock-blast, round, scary-face, screech, secret-power, self-destruct, sleep-talk, smart-strike, snore, snowscape, spikes, substitute, surf, swagger, swift, take-down, teleport, tera-blast, torment, toxic, toxic-spikes, tri-attack, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [aurora-beam, barrier, dive, hydro-pump, ice-beam, ice-shard, icy-wind, iron-defense, leer, liquidation, protect, shell-smash, signal-beam, sleep-talk, snore, steel-roller, supersonic, swift, toxic-spikes, twineedle, water-pulse, whirlpool, withdraw, tackle, water-gun]
-      heartScaleMoves: [aurora-beam, barrier, hydro-pump, ice-beam, ice-shard, iron-defense, leer, protect, shell-smash, supersonic, toxic-spikes, twineedle, whirlpool, withdraw, tackle, water-gun]
+      tutorMoves: [aurora-beam, barrier, dive, hydro-pump, ice-beam, ice-shard, icicle-crash, icicle-spear, icy-wind, iron-defense, leer, liquidation, protect, razor-shell, shell-smash, signal-beam, sleep-talk, snore, spike-cannon, spikes, steel-roller, supersonic, swift, tackle, toxic-spikes, twineedle, water-pulse, whirlpool, withdraw, water-gun]
+      heartScaleMoves: [aurora-beam, ice-shard, leer, protect, supersonic, toxic-spikes, whirlpool, withdraw, water-gun]
       evolution: [{stage: 1, species: Shellder}, {stage: 2, species: Cloyster, minLevel: 20, condition: Water Stone, item: water-stone}]
 
   - type: species
@@ -466,8 +468,7 @@ changes:
     set:
       levelUpMoves: {1: [bubble, mud-sport, water-gun], 5: [vice-grip], 9: [leer], 11: [harden], 12: [mud-shot], 15: [bubble-beam], 16: [protect], 21: [metal-claw], 23: [stomp], 31: [flail], 36: [razor-shell], 37: [guillotine, slam], 41: [crabhammer], 48: [swords-dance], 51: [brine]}
       tmMoves: [agility, ally-switch, amnesia, attract, blizzard, body-slam, brick-break, brine, brutal-swing, captivate, confide, cut, dig, dive, double-team, endure, facade, false-swipe, fling, frustration, giga-impact, hail, headbutt, hidden-power, high-horsepower, hone-claws, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-defense, liquidation, mud-shot, natural-gift, protect, quash, rain-dance, razor-shell, rest, return, rock-slide, rock-smash, rock-tomb, round, scald, secret-power, sleep-talk, snore, stomping-tantrum, strength, substitute, superpower, surf, swagger, swords-dance, thief, toxic, water-pulse, whirlpool, x-scissor]
-      tutorMoves: [agility, ally-switch, amnesia, ancient-power, dive, fury-cutter, hammer-arm, icy-wind, iron-defense, knock-off, liquidation, mud-slap, sleep-talk, snore, stomping-tantrum, superpower, water-pulse, wide-guard]
-      heartScaleMoves: [agility, amnesia, hammer-arm, wide-guard]
+      tutorMoves: [agility, ally-switch, amnesia, ancient-power, dive, fury-cutter, hammer-arm, harden, icy-wind, iron-defense, knock-off, liquidation, mud-slap, sleep-talk, snore, stomping-tantrum, superpower, water-pulse, wide-guard]
 
   - type: species
     id: corphish
@@ -482,7 +483,7 @@ changes:
     set:
       levelUpMoves: {1: [bubble, water-gun], 5: [harden], 7: [vice-grip], 10: [leer], 12: [bubble-beam], 16: [knock-off], 17: [protect], 20: [double-hit], 26: [night-slash], 32: [razor-shell], 34: [taunt], 40: [swords-dance], 43: [crunch], 44: [crabhammer], 54: [guillotine], 58: [endeavor], Evo: [swift]}
       tmMoves: [aerial-ace, attract, avalanche, blizzard, body-slam, brick-break, captivate, chilling-water, close-combat, confide, crunch, cut, dark-pulse, dig, dive, double-edge, double-team, dragon-dance, endeavor, endure, facade, false-swipe, fling, frustration, giga-impact, hail, hard-press, hidden-power, hone-claws, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-defense, knock-off, lash-out, liquidation, metal-claw, mud-shot, muddy-water, nasty-plot, natural-gift, nature-power, payback, protect, rain-dance, razor-shell, rest, retaliate, return, revenge, rock-slide, rock-smash, rock-tomb, round, scald, scary-face, secret-power, sleep-talk, sludge-bomb, sludge-wave, snarl, snore, spite, strength, substitute, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, thief, toxic, water-pulse, waterfall, whirlpool, x-scissor]
-      tutorMoves: [ancient-power, dark-pulse, dive, endeavor, fury-cutter, icy-wind, iron-defense, knock-off, lash-out, liquidation, mud-slap, sleep-talk, snore, spite, superpower, swift, water-pulse]
+      tutorMoves: [ancient-power, dark-pulse, dive, endeavor, fury-cutter, guillotine, harden, icy-wind, iron-defense, knock-off, lash-out, liquidation, mud-slap, sleep-talk, snore, spite, superpower, swift, water-pulse]
     unset: [heartScaleMoves]
 
   - type: species
@@ -497,8 +498,9 @@ changes:
     set:
       levelUpMoves: {4: [psywave, water-gun], 7: [rapid-spin], 8: [confuse-ray], 10: [recover], 13: [swift], 15: [camouflage], 16: [minimize], 18: [bubble-beam], 22: [confuse-ray], 24: [gyro-ball, psybeam], 28: [brine], 31: [light-screen], 35: [reflect-type], 36: [power-gem, psychic], 44: [surf], 45: [hydro-pump], 48: [cosmic-power]}
       tmMoves: [agility, ally-switch, avalanche, blizzard, brine, confide, cosmic-power, dazzling-gleam, dive, double-team, dream-eater, endure, facade, flash, flash-cannon, frustration, giga-impact, grass-knot, gyro-ball, hail, headbutt, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, light-screen, natural-gift, power-gem, protect, psych-up, psychic, psycho-cut, psyshock, rain-dance, recycle, reflect, rest, return, round, scald, secret-power, skill-swap, sleep-talk, snore, substitute, surf, swagger, swift, telekinesis, teleport, thunder, thunder-wave, thunderbolt, toxic, tri-attack, trick, trick-room, water-pulse, waterfall, whirlpool, wonder-room]
-      tutorMoves: [ally-switch, brine, cosmic-power, dive, expanding-force, flip-turn, gravity, hydro-pump, icy-wind, light-screen, magic-coat, meteor-beam, minimize, pain-split, power-gem, psybeam, psychic, psywave, rapid-spin, recover, recycle, rollout, signal-beam, skill-swap, sleep-talk, snore, spotlight, surf, swift, telekinesis, trick, twister, water-gun, water-pulse, wonder-room, harden, tackle]
-      heartScaleMoves: [brine, cosmic-power, hydro-pump, light-screen, minimize, power-gem, psybeam, psychic, psywave, rapid-spin, recover, spotlight, surf, swift, water-gun, harden, tackle]
+      tutorMoves: [ally-switch, brine, confuse-ray, cosmic-power, dive, expanding-force, flip-turn, gravity, harden, hydro-pump, icy-wind, light-screen, magic-coat, meteor-beam, minimize, pain-split, power-gem, psybeam, psychic, psywave, rapid-spin, recover, recycle, rollout, signal-beam, skill-swap, sleep-talk, snore, spotlight, surf, swift, telekinesis, trick, twister, water-gun, water-pulse, wonder-room, tackle]
+      heartScaleMoves: [psywave, rapid-spin, recover, surf, swift, water-gun, tackle]
+      forms: [{name: Mega Evolution, ability: huge-power, statChanges: {Attack: 7, Defense: 2, Special Attack: 3, Special Defense: 2, Speed: 1}}]
 
   - type: species
     id: psyduck
@@ -512,8 +514,8 @@ changes:
     set:
       levelUpMoves: {1: [bubble, scratch, water-sport], 4: [tail-whip], 7: [water-gun], 9: [fury-swipes], 10: [confusion], 11: [disable], 12: [water-pulse], 18: [hypnosis, zen-headbutt], 21: [screech], 24: [aqua-tail], 27: [psybeam, soak], 30: [psych-up], 36: [amnesia], 40: [hydro-pump], 42: [surf], 45: [wonder-room]}
       tmMoves: [aerial-ace, amnesia, attract, blizzard, body-slam, brick-break, brine, calm-mind, captivate, chilling-water, confide, confuse-ray, dig, dive, double-edge, double-team, encore, endeavor, endure, facade, flash, fling, flip-turn, focus-blast, focus-punch, frustration, future-sight, giga-impact, grass-knot, hail, haze, headbutt, helping-hand, hidden-power, hone-claws, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, iron-tail, knock-off, light-screen, liquidation, low-kick, low-sweep, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, natural-gift, pay-day, power-gem, power-up-punch, protect, psybeam, psych-up, psychic, psychic-noise, psyshock, rain-dance, rest, return, rock-climb, rock-smash, round, scald, screech, secret-power, seismic-toss, shadow-claw, skill-swap, sleep-talk, snore, strength, substitute, surf, swagger, swift, take-down, taunt, telekinesis, tera-blast, thief, toxic, trailblaze, vacuum-wave, water-pulse, waterfall, whirlpool, wonder-room, zen-headbutt]
-      tutorMoves: [aqua-jet, aqua-tail, dive, encore, flip-turn, focus-punch, fury-cutter, headbutt, ice-punch, icy-wind, iron-tail, laser-focus, liquidation, low-kick, me-first, mud-slap, role-play, signal-beam, sleep-talk, snore, swift, telekinesis, water-pulse, wonder-room, worry-seed, yawn, zen-headbutt]
-      heartScaleMoves: [aqua-jet, encore, me-first, yawn]
+      tutorMoves: [aqua-jet, aqua-tail, dive, encore, flip-turn, focus-punch, fury-cutter, headbutt, ice-punch, icy-wind, iron-tail, laser-focus, liquidation, low-kick, me-first, mud-slap, role-play, scratch, signal-beam, sleep-talk, snore, swift, telekinesis, water-pulse, wonder-room, worry-seed, yawn, zen-headbutt]
+      heartScaleMoves: [aqua-jet]
 
   - type: species
     id: wooper
@@ -543,8 +545,8 @@ changes:
     set:
       levelUpMoves: {1: [headbutt], 3: [growl], 7: [bubble-beam, signal-beam], 8: [encore], 11: [icy-wind], 12: [aqua-jet], 15: [ice-shard], 20: [rest], 23: [aqua-ring], 26: [aurora-beam], 32: [waterfall], 33: [brine], 37: [take-down], 41: [dive], 43: [aqua-tail], 47: [ice-beam], 51: [safeguard], 62: [double-edge], 65: [hail, snowscape], Evo: [sheer-cold]}
       tmMoves: [alluring-voice, attract, avalanche, blizzard, body-slam, brine, captivate, charm, chilling-water, confide, curse, dive, double-edge, double-team, drill-run, echoed-voice, encore, endeavor, endure, facade, fling, flip-turn, frost-breath, frustration, giga-impact, hail, haze, headbutt, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-spinner, icicle-spear, icy-wind, iron-tail, knock-off, liquidation, megahorn, muddy-water, natural-gift, pay-day, play-rough, protect, rain-dance, rest, return, round, safeguard, secret-power, sleep-talk, smart-strike, snowscape, substitute, surf, swagger, take-down, tera-blast, thief, toxic, triple-axel, uproar, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [aqua-tail, dive, drill-run, fake-out, headbutt, horn-drill, icy-wind, iron-tail, liquidation, signal-beam, sleep-talk, snore, water-gun, water-pulse]
-      heartScaleMoves: [fake-out, horn-drill, water-gun]
+      tutorMoves: [aqua-tail, bubble-beam, dive, drill-run, fake-out, growl, headbutt, horn-drill, icy-wind, iron-tail, liquidation, sheer-cold, signal-beam, sleep-talk, snore, water-gun, water-pulse]
+      heartScaleMoves: [water-gun]
 
   - type: species
     id: shellos
@@ -574,7 +576,7 @@ changes:
     set:
       levelUpMoves: {1: [sonic-boom, tackle], 3: [quick-attack], 4: [growl], 6: [water-gun], 7: [tail-whip, water-sport], 10: [pursuit], 15: [swift], 18: [bite, water-pulse], 21: [aqua-jet], 26: [crunch], 29: [agility, double-hit], 35: [whirlpool], 41: [liquidation, razor-wind, waterfall], 46: [aqua-tail], 57: [hydro-pump], 62: [wave-crash]}
       tmMoves: [agility, attract, baton-pass, blizzard, body-slam, brick-break, brine, bulk-up, captivate, chilling-water, confide, crunch, dig, dive, double-edge, double-team, echoed-voice, endure, facade, fling, flip-turn, focus-blast, focus-punch, frustration, giga-impact, hail, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-fang, ice-punch, ice-spinner, icy-wind, iron-tail, liquidation, low-kick, low-sweep, metronome, mud-slap, muddy-water, natural-gift, payback, power-up-punch, protect, rain-dance, rest, return, roar, rock-smash, rock-tomb, round, scald, scary-face, secret-power, sleep-talk, snarl, strength, substitute, surf, swagger, swift, take-down, taunt, tera-blast, thief, torment, toxic, water-pulse, waterfall, whirlpool]
-      tutorMoves: [aqua-tail, dive, focus-punch, headbutt, helping-hand, ice-fang, ice-punch, icy-wind, iron-tail, liquidation, low-kick, mud-slap, sleep-talk, snore, soak, swift, water-pulse]
+      tutorMoves: [aqua-tail, crunch, dive, focus-punch, growl, headbutt, helping-hand, ice-fang, ice-punch, icy-wind, iron-tail, liquidation, low-kick, mud-slap, sleep-talk, snore, soak, swift, water-pulse]
       heartScaleMoves: [ice-fang, soak]
       abilities: {basic: [vanguard, swift-swim], advanced: [speed-boost, water-veil], high: [accelerate]}
 
@@ -589,10 +591,10 @@ changes:
   - type: species
     id: octillery
     set:
-      levelUpMoves: {1: [bubble, helping-hand, water-gun], 6: [acid-spray, constrict], 10: [psybeam], 11: [charge-beam], 14: [aurora-beam], 18: [bubble-beam, water-pulse], 22: [focus-energy], 24: [lock-on], 25: [ice-beam], 28: [wring-out], 29: [bullet-seed], 34: [hydro-pump, signal-beam], 43: [hyper-beam], 48: [soak], Evo: [octazooka]}
+      levelUpMoves: {1: [bubble, water-gun], 6: [acid-spray, constrict], 10: [psybeam], 11: [charge-beam], 14: [aurora-beam], 18: [bubble-beam, water-pulse], 22: [focus-energy], 24: [lock-on], 25: [ice-beam], 28: [wring-out], 29: [bullet-seed], 34: [hydro-pump, signal-beam], 43: [hyper-beam], 48: [soak], Evo: [octazooka]}
       tmMoves: [assurance, attract, blizzard, bounce, brine, bullet-seed, captivate, charge-beam, confide, dive, double-team, endure, energy-ball, facade, fire-blast, flamethrower, flash-cannon, focus-energy, frustration, giga-impact, gunk-shot, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, incinerate, liquidation, mud-shot, natural-gift, payback, protect, psychic, rain-dance, rest, return, rock-blast, round, scald, screech, secret-power, seed-bomb, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, substitute, sunny-day, surf, swagger, swift, thief, thunder-wave, toxic, water-pulse, waterfall, whirlpool]
-      tutorMoves: [bind, bounce, dive, gunk-shot, icy-wind, mud-slap, rock-blast, seed-bomb, signal-beam, skitter-smack, sleep-talk, snore, string-shot, swift, water-pulse, wrap]
-      heartScaleMoves: [gunk-shot, rock-blast, wrap]
+      tutorMoves: [bind, bounce, dive, focus-energy, gunk-shot, helping-hand, icy-wind, mud-slap, octazooka, rock-blast, seed-bomb, signal-beam, skitter-smack, sleep-talk, snore, string-shot, swift, water-pulse, wrap]
+      heartScaleMoves: [rock-blast, wrap]
 
   - type: species
     id: mantyke
@@ -607,8 +609,8 @@ changes:
     set:
       levelUpMoves: {1: [tackle, water-gun], 3: [supersonic], 5: [bubble], 7: [bubble-beam], 9: [aerial-ace], 11: [confuse-ray], 12: [water-pulse], 13: [headbutt], 14: [wing-attack], 16: [wide-guard], 19: [agility], 21: [air-slash], 27: [take-down], 29: [roost], 36: [aqua-ring], 37: [hydro-pump], 40: [bounce], 47: [double-edge]}
       tmMoves: [acrobatics, aerial-ace, agility, air-slash, amnesia, assurance, attract, blizzard, body-press, body-slam, bounce, brine, bulldoze, bullet-seed, captivate, confide, defog, dive, double-team, earthquake, endure, facade, frustration, giga-impact, gunk-shot, hail, helping-hand, hidden-power, hurricane, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-head, liquidation, natural-gift, protect, rain-dance, rest, return, rock-blast, rock-slide, rock-tomb, roost, round, scald, secret-power, seed-bomb, sleep-talk, snore, substitute, surf, swagger, swift, toxic, water-pulse, waterfall, whirlpool]
-      tutorMoves: [air-cutter, aqua-tail, bounce, bullet-seed, defog, dive, dual-wingbeat, gunk-shot, headbutt, helping-hand, icy-wind, iron-head, liquidation, mud-slap, psybeam, seed-bomb, signal-beam, sleep-talk, snore, string-shot, swift, tailwind, water-pulse]
-      baseStats: {HP: 8, Attack: 4, Defense: 7, Special Attack: 8, Special Defense: 14, Speed: 7}
+      tutorMoves: [air-cutter, aqua-tail, bounce, bullet-seed, defog, dive, dual-wingbeat, gunk-shot, headbutt, helping-hand, icy-wind, iron-head, liquidation, mud-slap, psybeam, roost, seed-bomb, signal-beam, sleep-talk, snore, string-shot, swift, tailwind, water-pulse]
+    unset: [heartScaleMoves]
 
   - type: species
     id: magikarp
@@ -621,7 +623,7 @@ changes:
     set:
       levelUpMoves: {1: [splash], 4: [whirlpool], 6: [leer], 8: [ice-fang], 11: [dragon-rage], 12: [brine], 15: [focus-energy], 16: [bind, scary-face], 21: [rage, waterfall], 24: [crunch, twister], 26: [dragon-tail], 28: [rain-dance], 30: [aqua-tail], 36: [dragon-dance], 40: [hydro-pump], 41: [outrage], 44: [hurricane], 47: [hyper-beam], 48: [thrash], Evo: [bite, water-pulse]}
       tmMoves: [attract, avalanche, blizzard, body-slam, bounce, brine, brutal-swing, bulldoze, captivate, chilling-water, confide, crunch, dark-pulse, dive, double-edge, double-team, dragon-cheer, dragon-dance, dragon-pulse, dragon-tail, earthquake, endeavor, endure, facade, fire-blast, flamethrower, frustration, giga-impact, hail, headbutt, helping-hand, hidden-power, hurricane, hydro-pump, hyper-beam, ice-beam, ice-fang, icy-wind, incinerate, iron-head, iron-tail, lash-out, muddy-water, natural-gift, outrage, payback, power-whip, protect, rain-dance, reflect, rest, return, roar, rock-smash, round, sandstorm, scald, scale-shot, scary-face, secret-power, sleep-talk, snore, spite, stone-edge, strength, substitute, sunny-day, surf, swagger, take-down, taunt, temper-flare, tera-blast, thunder, thunder-wave, thunderbolt, torment, toxic, uproar, water-pulse, waterfall, whirlpool]
-      tutorMoves: [aqua-tail, bounce, dark-pulse, dive, dragon-pulse, flail, headbutt, icy-wind, iron-head, iron-tail, lash-out, outrage, scale-shot, sleep-talk, snore, spite, tackle, twister, uproar, water-pulse]
+      tutorMoves: [aqua-tail, bite, bounce, dark-pulse, dive, dragon-pulse, flail, headbutt, icy-wind, iron-head, iron-tail, lash-out, outrage, scale-shot, sleep-talk, snore, spite, tackle, twister, uproar, water-pulse]
       heartScaleMoves: [flail, tackle]
 
   - type: species
@@ -637,7 +639,7 @@ changes:
     set:
       levelUpMoves: {1: [splash], 4: [disarming-voice, water-sport], 7: [refresh], 8: [twister], 12: [aqua-ring], 16: [attract], 20: [life-dew], 21: [captivate, recover], 24: [dragon-tail], 29: [aqua-tail], 33: [rain-dance], 36: [safeguard], 37: [hydro-pump], 40: [surf], 41: [coil], Evo: [water-pulse]}
       tmMoves: [alluring-voice, attract, avalanche, blizzard, body-slam, breaking-swipe, brine, brutal-swing, bulldoze, captivate, chilling-water, confide, confuse-ray, disarming-voice, dive, double-edge, double-team, dragon-cheer, dragon-dance, dragon-pulse, dragon-tail, draining-kiss, endure, facade, flip-turn, frustration, giga-impact, hail, haze, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, imprison, iron-head, iron-tail, light-screen, mud-shot, muddy-water, natural-gift, protect, psych-up, rain-dance, rest, return, round, safeguard, scald, scale-shot, secret-power, skitter-smack, sleep-talk, snore, substitute, surf, swagger, swift, take-down, tera-blast, toxic, triple-axel, water-pulse, waterfall, weather-ball, whirlpool]
-      tutorMoves: [aqua-tail, bind, dive, dragon-pulse, flail, flip-turn, icy-wind, iron-head, iron-tail, laser-focus, magic-coat, mud-slap, scale-shot, skitter-smack, sleep-talk, snore, swift, tackle, triple-axel, twister, water-gun, water-pulse, wrap]
+      tutorMoves: [aqua-tail, bind, dive, dragon-pulse, flail, flip-turn, icy-wind, iron-head, iron-tail, laser-focus, magic-coat, mud-slap, scale-shot, skitter-smack, sleep-talk, snore, splash, swift, tackle, triple-axel, twister, water-gun, water-pulse, wrap]
       heartScaleMoves: [flail, tackle, water-gun, wrap]
 
   - type: species
@@ -653,7 +655,7 @@ changes:
     set:
       levelUpMoves: {1: [splash], 4: [growl], 7: [water-gun], 10: [rollout], 13: [whirlpool], 15: [mist], 16: [astonish], 18: [water-pulse], 21: [heavy-slam], 24: [brine], 25: [rest], 30: [dive], 33: [bounce, water-spout], 36: [body-slam], 37: [amnesia], 49: [hydro-pump]}
       tmMoves: [amnesia, attract, avalanche, blizzard, body-press, body-slam, bounce, brine, bulldoze, captivate, confide, dive, double-team, earthquake, echoed-voice, endure, facade, frustration, giga-impact, hail, heavy-slam, hidden-power, hydro-pump, hyper-beam, hyper-voice, ice-beam, icy-wind, iron-head, liquidation, natural-gift, protect, rain-dance, rest, return, roar, rock-smash, rock-tomb, round, scald, secret-power, self-destruct, sleep-talk, snore, strength, substitute, surf, swagger, toxic, water-pulse, waterfall, weather-ball, whirlpool, zen-headbutt]
-      tutorMoves: [block, bounce, dive, headbutt, hyper-voice, icy-wind, iron-head, liquidation, noble-roar, rollout, sleep-talk, snore, soak, steel-roller, water-pulse, zen-headbutt]
+      tutorMoves: [astonish, block, bounce, dive, growl, headbutt, heavy-slam, hyper-voice, icy-wind, iron-head, liquidation, noble-roar, rollout, sleep-talk, snore, soak, steel-roller, water-pulse, zen-headbutt]
       heartScaleMoves: [noble-roar, soak]
 
   - type: species
@@ -669,7 +671,7 @@ changes:
     set:
       levelUpMoves: {1: [splash, water-gun], 7: [water-sport], 9: [vice-grip], 12: [bubble], 15: [aqua-jet], 16: [flail], 20: [bubble-beam, smack-down], 25: [hone-claws, swords-dance], 30: [crabhammer, water-pulse], 49: [bounce], 53: [muddy-water], 57: [dark-pulse], 63: [dragon-pulse], Evo: [aura-sphere]}
       tmMoves: [attract, aura-sphere, blizzard, body-slam, bounce, chilling-water, confide, cut, dark-pulse, dive, double-team, dragon-pulse, endure, facade, flash-cannon, flip-turn, focus-blast, frustration, giga-impact, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-tail, liquidation, mud-shot, mud-slap, muddy-water, pounce, protect, rain-dance, rest, return, rock-slide, round, scald, scary-face, secret-power, shadow-ball, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, substitute, surf, swagger, swords-dance, take-down, tera-blast, thief, toxic, u-turn, venoshock, water-pulse, waterfall, weather-ball]
-      tutorMoves: [aqua-tail, bounce, dragon-pulse, flip-turn, heal-pulse, helping-hand, icy-wind, iron-tail, laser-focus, liquidation, snore, terrain-pulse, water-pulse]
+      tutorMoves: [aqua-tail, aura-sphere, bounce, dark-pulse, dragon-pulse, flip-turn, heal-pulse, helping-hand, icy-wind, iron-tail, laser-focus, liquidation, snore, splash, terrain-pulse, water-gun, water-pulse]
       heartScaleMoves: [heal-pulse]
 
   - type: species
@@ -689,28 +691,29 @@ changes:
   - type: species
     id: qwilfish
     set:
-      levelUpMoves: {1: [destiny-bond, fell-stinger, hydro-pump, poison-sting, spikes, tackle, water-gun], 4: [harden], 9: [minimize], 13: [bubble], 17: [rollout], 21: [toxic-spikes], 24: [brine], 25: [spit-up, stockpile], 28: [poison-jab, revenge], 32: [pin-missile], 41: [take-down], 44: [toxic], 45: [aqua-tail], 52: [acupressure]}
+      levelUpMoves: {1: [poison-sting, spikes, tackle, water-gun], 4: [harden], 9: [minimize], 12: [fell-stinger], 13: [bubble], 17: [rollout], 21: [toxic-spikes], 24: [brine], 25: [spit-up, stockpile], 28: [poison-jab, revenge], 32: [pin-missile], 41: [take-down], 44: [toxic], 45: [aqua-tail], 52: [acupressure], 53: [destiny-bond], 57: [hydro-pump]}
       tmMoves: [acid-spray, agility, assurance, attract, blizzard, bounce, brine, captivate, chilling-water, confide, crunch, curse, dive, double-edge, double-team, endure, explosion, facade, flip-turn, frustration, giga-impact, gunk-shot, gyro-ball, hail, haze, hex, hidden-power, hydro-pump, ice-beam, icy-wind, liquidation, mud-shot, natural-gift, pain-split, payback, pin-missile, poison-jab, poison-tail, protect, rain-dance, rest, return, revenge, reversal, round, scald, scale-shot, scary-face, secret-power, self-destruct, shadow-ball, shock-wave, sleep-talk, sludge-bomb, sludge-wave, snore, spikes, spite, substitute, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, throat-chop, thunder-wave, toxic, toxic-spikes, venom-drench, venoshock, water-pulse, waterfall, whirlpool]
       eggMoves: [acid-spray, aqua-jet, astonish, barb-barrage, brine, bubble-beam, flail, haze, poison-jab, self-destruct, signal-beam, supersonic, water-pulse]
-      tutorMoves: [aqua-tail, bounce, dive, headbutt, icy-wind, liquidation, pain-split, rollout, scale-shot, shock-wave, signal-beam, sleep-talk, snore, steel-roller, swift, throat-chop, water-pulse]
+      tutorMoves: [aqua-tail, bounce, destiny-bond, dive, fell-stinger, headbutt, hydro-pump, icy-wind, liquidation, pain-split, rollout, scale-shot, shock-wave, signal-beam, sleep-talk, snore, steel-roller, swift, throat-chop, water-pulse]
     unset: [heartScaleMoves]
 
   - type: species
     id: basculin
     set:
-      levelUpMoves: {1: [flail, tackle, tail-whip, thrash, water-gun], 3: [uproar], 5: [headbutt], 7: [bite], 9: [aqua-jet], 11: [chip-away], 14: [take-down], 17: [crunch], 20: [aqua-tail, scary-face], 23: [soak], 26: [double-edge], 38: [final-gambit], 44: [wave-crash], 46: [head-smash]}
+      levelUpMoves: {1: [flail, tackle, tail-whip, water-gun], 3: [uproar], 5: [headbutt], 7: [bite], 9: [aqua-jet], 11: [chip-away], 14: [take-down], 17: [crunch], 20: [aqua-tail, scary-face], 23: [soak], 26: [double-edge], 38: [final-gambit], 42: [thrash], 44: [wave-crash], 46: [head-smash]}
       tmMoves: [agility, assurance, attract, blizzard, bounce, brine, chilling-water, confide, crunch, cut, dive, double-edge, double-team, endeavor, endure, facade, flip-turn, frustration, giga-impact, hail, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-fang, icy-wind, liquidation, mud-shot, muddy-water, protect, psychic-fangs, rain-dance, rest, return, revenge, reversal, round, scald, scale-shot, scary-face, secret-power, sleep-talk, snore, snowscape, substitute, superpower, surf, swagger, swift, take-down, taunt, tera-blast, toxic, uproar, water-pulse, waterfall, whirlpool, zen-headbutt]
       eggMoves: [agility, brine, bubble-beam, endeavor, head-smash, mud-shot, muddy-water, rage, revenge, swift, whirlpool]
-      tutorMoves: [aqua-tail, bounce, endeavor, flip-turn, icy-wind, liquidation, scale-shot, sleep-talk, snore, superpower, uproar, zen-headbutt]
+      tutorMoves: [aqua-tail, bounce, endeavor, flip-turn, icy-wind, liquidation, scale-shot, sleep-talk, snore, superpower, thrash, uproar, zen-headbutt]
+      abilities: {basic: [torrent], advanced: [water-absorb, {options: [reckless, rock-head, rattled], note: "Reckless: Red; Rock Head: Blue; Rattled: White"}, swift-swim], high: [mold-breaker]}
       evolution: [{stage: 1, species: Basculin}, {stage: 2, species: Basculegion, form: Male, minLevel: 25}, {stage: 2, species: Basculegion, form: Female, minLevel: 25}]
     unset: [heartScaleMoves]
 
   - type: species
     id: relicanth
     set:
-      levelUpMoves: {1: [ancient-power, flail, harden, head-smash, hydro-pump, mud-sport, tackle, water-gun], 15: [rock-tomb, yawn], 20: [dive], 25: [take-down], 30: [aqua-tail], 35: [rest], 50: [double-edge]}
+      levelUpMoves: {1: [ancient-power, harden, mud-sport, tackle, water-gun], 15: [rock-tomb, yawn], 20: [dive], 25: [take-down], 30: [aqua-tail], 35: [rest], 40: [flail], 45: [hydro-pump], 50: [double-edge], 55: [head-smash]}
       tmMoves: [amnesia, attract, blizzard, body-press, body-slam, bounce, brine, bulldoze, calm-mind, captivate, confide, dive, double-team, earth-power, earthquake, endure, facade, frustration, giga-impact, hail, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-defense, liquidation, mud-shot, muddy-water, natural-gift, protect, psych-up, rain-dance, rest, return, rock-blast, rock-polish, rock-slide, rock-smash, rock-tomb, round, safeguard, sandstorm, scald, secret-power, sleep-talk, smack-down, snore, stealth-rock, stomping-tantrum, stone-edge, substitute, surf, swagger, toxic, water-pulse, waterfall, whirlpool, zen-headbutt]
-      tutorMoves: [ancient-power, aqua-tail, bounce, dive, earth-power, headbutt, icy-wind, meteor-beam, mud-slap, scale-shot, sleep-talk, snore, stealth-rock, stomping-tantrum, water-pulse, zen-headbutt]
+      tutorMoves: [ancient-power, aqua-tail, bounce, dive, earth-power, flail, head-smash, headbutt, hydro-pump, icy-wind, meteor-beam, mud-slap, scale-shot, sleep-talk, snore, stealth-rock, stomping-tantrum, water-pulse, zen-headbutt]
     unset: [heartScaleMoves]
 
   - type: species
@@ -731,10 +734,10 @@ changes:
   - type: species
     id: alomomola
     set:
-      levelUpMoves: {1: [healing-wish, helping-hand, hydro-pump, play-nice, pound, water-sport, wide-guard], 5: [aqua-ring], 9: [aqua-jet], 13: [double-slap], 17: [heal-pulse], 21: [protect], 25: [water-pulse], 29: [wake-up-slap], 33: [soak], 37: [wish], 41: [brine], 45: [safeguard], 49: [whirlpool]}
+      levelUpMoves: {1: [healing-wish, helping-hand, play-nice, pound, water-sport, wide-guard], 5: [aqua-ring], 9: [aqua-jet], 13: [double-slap], 17: [heal-pulse], 21: [protect], 25: [water-pulse], 29: [wake-up-slap], 33: [soak], 37: [wish], 41: [brine], 45: [safeguard], 49: [whirlpool], 55: [hydro-pump]}
       tmMoves: [acrobatics, alluring-voice, attract, baton-pass, blizzard, body-slam, calm-mind, chilling-water, confide, dive, double-team, endure, facade, flip-turn, frustration, giga-impact, hail, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, light-screen, liquidation, misty-terrain, pain-split, play-rough, protect, psych-up, psychic, rain-dance, rest, return, round, safeguard, scald, scale-shot, secret-power, shadow-ball, skill-swap, sleep-talk, snowscape, substitute, surf, swagger, take-down, tera-blast, toxic, water-pulse, waterfall, whirlpool, zen-headbutt]
       eggMoves: [bounce, endure, mirror-coat, mist, pain-split, refresh, tickle]
-      tutorMoves: [bounce, helping-hand, icy-wind, knock-off, liquidation, magic-coat, pain-split, sleep-talk, snore, water-pulse]
+      tutorMoves: [bounce, helping-hand, hydro-pump, icy-wind, knock-off, liquidation, magic-coat, pain-split, play-nice, sleep-talk, snore, water-pulse, wide-guard]
     unset: [heartScaleMoves]
 
   - type: species
@@ -764,10 +767,10 @@ changes:
   - type: species
     id: suicune
     set:
-      levelUpMoves: {1: [bite, bubble-beam, extrasensory, extreme-speed, gust, hydro-pump, leer, mist, rain-dance, sheer-cold, tailwind, water-gun], 6: [water-pulse], 18: [calm-mind], 24: [roar], 29: [aurora-beam], 30: [ice-fang], 42: [crunch], 43: [mirror-coat], 54: [surf], 78: [blizzard]}
+      levelUpMoves: {1: [bite, bubble-beam, extrasensory, gust, leer, mist, rain-dance, sheer-cold, tailwind, water-gun], 6: [water-pulse], 18: [calm-mind], 24: [roar], 29: [aurora-beam], 30: [ice-fang], 42: [crunch], 43: [mirror-coat], 54: [surf], 71: [hydro-pump], 78: [blizzard]}
       tmMoves: [agility, air-slash, avalanche, blizzard, body-slam, brine, bulldoze, calm-mind, chilling-water, confide, crunch, cut, dig, dive, double-edge, double-team, endure, facade, frustration, giga-impact, hail, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, ice-fang, icy-wind, iron-head, iron-tail, liquidation, natural-gift, protect, psych-up, quash, rain-dance, reflect, rest, return, roar, rock-climb, rock-smash, round, sandstorm, scald, secret-power, shadow-ball, sleep-talk, snarl, snore, snowscape, substitute, sunny-day, surf, swagger, swift, tailwind, take-down, tera-blast, toxic, trailblaze, water-pulse, waterfall, weather-ball, whirlpool]
       eggMoves: [extreme-speed, sheer-cold]
-      tutorMoves: [dive, headbutt, icy-wind, iron-head, iron-tail, laser-focus, mud-slap, ominous-wind, signal-beam, sleep-talk, snore, swift, tailwind, water-pulse]
+      tutorMoves: [dive, extreme-speed, gust, headbutt, hydro-pump, icy-wind, iron-head, iron-tail, laser-focus, mud-slap, ominous-wind, sheer-cold, signal-beam, sleep-talk, snore, swift, tailwind, water-pulse]
     unset: [heartScaleMoves]
 
   - type: species
@@ -775,7 +778,7 @@ changes:
     set:
       levelUpMoves: {1: [aqua-jet, bubble-beam, double-kick, helping-hand, leer, secret-sword, work-up], 14: [quick-guard], 19: [take-down], 28: [retaliate], 35: [aqua-tail], 43: [sacred-sword], 49: [swords-dance], 63: [hydro-pump], 70: [close-combat]}
       tmMoves: [aerial-ace, air-slash, aura-sphere, baton-pass, bounce, brick-break, calm-mind, chilling-water, close-combat, coaching, confide, cut, double-edge, double-team, endure, facade, false-swipe, flip-turn, focus-blast, frustration, giga-impact, hail, helping-hand, hidden-power, hydro-pump, hyper-beam, icy-wind, liquidation, low-kick, megahorn, muddy-water, pain-split, poison-jab, protect, psych-up, rain-dance, reflect, rest, retaliate, return, revenge, reversal, roar, rock-smash, round, safeguard, scald, secret-power, sleep-talk, smart-strike, snore, stone-edge, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, upper-hand, vacuum-wave, water-pulse, work-up, x-scissor]
-      tutorMoves: [aqua-tail, bounce, coaching, covet, endeavor, flip-turn, helping-hand, icy-wind, last-resort, liquidation, low-kick, secret-sword, sleep-talk, snore, superpower, water-pulse]
+      tutorMoves: [aqua-tail, bounce, coaching, covet, endeavor, flip-turn, helping-hand, icy-wind, last-resort, leer, liquidation, low-kick, secret-sword, sleep-talk, snore, superpower, water-pulse]
       abilities: {basic: [justified], advanced: [sprint, sharpness, discipline], high: [courage]}
 
   - type: species
@@ -797,7 +800,7 @@ changes:
     set:
       levelUpMoves: {1: [ancient-power, body-slam, origin-pulse, scary-face, water-pulse], 9: [aqua-tail], 18: [calm-mind], 20: [muddy-water], 30: [aqua-ring], 35: [ice-beam], 45: [hydro-pump, sheer-cold], 50: [rest, water-spout], 65: [double-edge]}
       tmMoves: [avalanche, blizzard, body-slam, brick-break, brine, bulldoze, calm-mind, chilling-water, confide, dive, double-edge, double-team, earthquake, endure, facade, frustration, giga-impact, hail, heavy-slam, helping-hand, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-head, liquidation, muddy-water, natural-gift, protect, psych-up, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, safeguard, scald, scary-face, secret-power, shock-wave, sleep-talk, snore, strength, substitute, surf, swagger, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, uproar, water-pulse, waterfall, whirlpool]
-      tutorMoves: [ancient-power, aqua-tail, block, dive, headbutt, icy-wind, iron-head, liquidation, mud-slap, shock-wave, signal-beam, sleep-talk, snore, swift, uproar, water-pulse]
+      tutorMoves: [ancient-power, aqua-tail, block, body-slam, dive, headbutt, icy-wind, iron-head, liquidation, mud-slap, shock-wave, signal-beam, sleep-talk, snore, swift, uproar, water-pulse]
 
   - type: species
     id: palkia

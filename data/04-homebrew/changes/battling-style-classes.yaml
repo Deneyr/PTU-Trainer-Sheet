@@ -224,6 +224,7 @@ changes:
   - type: feature
     id: rider-cavaliers-reprisal
     set:
+      trigger: An adjacent foe hits you or your Mount with an attack
       effect: You or your Mount (whichever was not hit by the triggering attack) may make a Struggle Attack against the triggering foe as a Free Action.
 
   - type: feature

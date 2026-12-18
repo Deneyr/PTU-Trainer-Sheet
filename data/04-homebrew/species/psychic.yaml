@@ -41,10 +41,10 @@
   capabilities: {overland: 10, swim: 4, high-jump: 2, long-jump: 3, power: 6}
   specialCapabilities: [{capability: mountable-x, value: 2}, {capability: naturewalk, terrains: [Forest]}, telekinetic, telepath]
   skills: {Athletics: 4d6+4, Acrobatics: 4d6+2, Combat: 2d6, Stealth: 2d6, Perception: 5d6+2, Focus: 6d6+2}
-  levelUpMoves: {1: [growl, tackle], 15: [fairy-wind], 20: [agility], 25: [psybeam], 30: [stomp], 35: [heal-pulse], 43: [take-down], 49: [dazzling-gleam], 56: [psychic], 63: [healing-wish], Evo: [psycho-cut]}
+  levelUpMoves: {1: [growl], 15: [fairy-wind], 20: [agility], 25: [psybeam], 30: [stomp], 35: [heal-pulse], 43: [take-down], 49: [dazzling-gleam], 56: [psychic], 63: [healing-wish], Evo: [psycho-cut]}
   tmMoves: [agility, ally-switch, attract, baton-pass, body-slam, bounce, calm-mind, charm, dazzling-gleam, drill-run, endure, facade, future-sight, giga-impact, high-horsepower, hyper-beam, imprison, iron-tail, low-kick, magic-room, megahorn, misty-terrain, mystical-fire, pay-day, play-rough, protect, psychic, psychic-terrain, psycho-cut, rest, round, sleep-talk, smart-strike, snore, stored-power, substitute, swift, swords-dance, throat-chop, trick-room, wild-charge, wonder-room, zen-headbutt]
-  tutorMoves: [confusion, expanding-force, megahorn, quick-attack, tail-whip]
-  heartScaleMoves: [confusion, megahorn, quick-attack, tail-whip]
+  tutorMoves: [confusion, expanding-force, megahorn, psycho-cut, quick-attack, tackle, tail-whip]
+  heartScaleMoves: [confusion, quick-attack, tail-whip]
 
 - id: slowpoke-galar
   name: Slowpoke Galar
@@ -89,7 +89,7 @@
   skills: {Athletics: 4d6+1, Acrobatics: 1d6+1, Combat: 3d6, Stealth: 1d6, Perception: 1d6, Focus: 5d6+2}
   levelUpMoves: {1: [curse, tackle], 9: [yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [surf], 33: [slack-off], 36: [psychic], 39: [psych-up], 42: [rain-dance], 45: [heal-pulse], Evo: [shell-side-arm]}
   tmMoves: [acid-spray, amnesia, attract, avalanche, blizzard, body-press, body-slam, brick-break, brine, brutal-swing, bulldoze, calm-mind, chilling-water, curse, dig, dive, double-edge, drain-punch, earthquake, endure, expanding-force, facade, fire-blast, flamethrower, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, gunk-shot, hail, haze, helping-hand, hydro-pump, hyper-beam, ice-beam, ice-fang, ice-punch, icy-wind, imprison, iron-defense, iron-tail, light-screen, liquidation, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, pay-day, poison-jab, power-gem, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, rain-dance, razor-shell, rest, rock-blast, round, safeguard, sandstorm, scald, scary-face, shadow-ball, skill-swap, sleep-talk, sludge-bomb, sludge-wave, smack-down, snore, snowscape, stored-power, substitute, sunny-day, surf, swift, take-down, tera-blast, thunder-wave, toxic, tri-attack, trick, trick-room, venoshock, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
-  tutorMoves: [acid, expanding-force, growl, withdraw]
+  tutorMoves: [acid, expanding-force, growl, shell-side-arm, tackle, withdraw]
   heartScaleMoves: [acid, growl, withdraw]
 
 - id: mr-mime-galar
@@ -113,7 +113,7 @@
   levelUpMoves: {12: [confusion], 16: [ally-switch], 20: [icy-wind], 24: [double-kick], 28: [psybeam], 32: [hypnosis], 36: [mirror-coat], 40: [sucker-punch], 44: [freeze-dry], 48: [psychic], 52: [teeter-dance]}
   tmMoves: [ally-switch, attract, avalanche, baton-pass, blizzard, body-slam, brick-break, calm-mind, charm, dazzling-gleam, drain-punch, encore, endure, energy-ball, facade, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, guard-swap, hail, helping-hand, hyper-beam, ice-beam, ice-punch, icicle-spear, icy-wind, iron-defense, light-screen, magic-room, mega-kick, mega-punch, metronome, misty-terrain, nasty-plot, payback, power-swap, protect, psychic, psychic-terrain, psyshock, rain-dance, reflect, rest, round, safeguard, screech, shadow-ball, skill-swap, sleep-talk, snore, solar-beam, stomping-tantrum, stored-power, substitute, sunny-day, taunt, thief, thunder, thunder-wave, thunderbolt, trick, trick-room, uproar, wonder-room, zen-headbutt]
   tutorMoves: [baton-pass, copycat, dazzling-gleam, encore, expanding-force, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard, triple-axel]
-  heartScaleMoves: [baton-pass, copycat, dazzling-gleam, encore, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard]
+  heartScaleMoves: [baton-pass, ice-shard, pound, rapid-spin]
 
 - id: articuno-galar
   name: Articuno Galar
@@ -157,8 +157,8 @@
   skills: {Athletics: 3d6, Acrobatics: 2d6, Combat: 3d6, Stealth: 2d6, Perception: 5d6+2, Focus: 4d6}
   levelUpMoves: {1: [curse, tackle], 9: [yawn], 12: [confusion], 15: [disable], 18: [water-pulse], 21: [headbutt], 24: [zen-headbutt], 27: [amnesia], 30: [surf], 33: [slack-off], 36: [psychic], 39: [psych-up], 42: [rain-dance], 45: [heal-pulse], Evo: [eerie-spell]}
   tmMoves: [acid-spray, amnesia, attract, avalanche, blizzard, body-slam, brick-break, brine, bulldoze, calm-mind, chilling-water, curse, dig, dive, drain-punch, earthquake, endure, expanding-force, facade, fire-blast, fire-punch, flamethrower, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, gunk-shot, hail, hex, hydro-pump, hyper-beam, ice-beam, ice-punch, icy-wind, imprison, iron-defense, iron-tail, light-screen, liquidation, low-sweep, mega-kick, mega-punch, metronome, mud-shot, muddy-water, nasty-plot, pay-day, poison-jab, power-gem, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psyshock, rain-dance, razor-shell, rest, round, safeguard, scald, scary-face, shadow-ball, skill-swap, sleep-talk, sludge-bomb, sludge-wave, snarl, snore, stomping-tantrum, stored-power, substitute, sunny-day, surf, swift, take-down, taunt, tera-blast, thunder-punch, thunder-wave, toxic, toxic-spikes, tri-attack, trick, trick-room, venom-drench, venoshock, water-pulse, waterfall, weather-ball, whirlpool, wonder-room, zen-headbutt]
-  tutorMoves: [acid, expanding-force, growl, nasty-plot, power-gem, swagger]
-  heartScaleMoves: [acid, growl, nasty-plot, power-gem, swagger]
+  tutorMoves: [acid, curse, eerie-spell, expanding-force, growl, nasty-plot, power-gem, swagger]
+  heartScaleMoves: [acid, growl, swagger]
 
 - id: tapu-lele
   name: Tapu Lele
@@ -177,9 +177,9 @@
   capabilities: {overland: 4, swim: 5, sky: 8, high-jump: 2, long-jump: 2, power: 4}
   specialCapabilities: [aura-reader, telekinetic]
   skills: {Athletics: 2d6, Acrobatics: 5d6+2, Combat: 3d6, Stealth: 4d6, Perception: 4d6+2, Focus: 5d6+1}
-  levelUpMoves: {1: [aromatherapy, aromatic-mist, astonish, confusion, draining-kiss, mean-look, psychic-terrain, withdraw], 8: [psywave], 14: [psybeam], 20: [sweet-scent], 25: [flatter], 26: [skill-swap], 32: [psyshock], 38: [tickle], 40: [extrasensory], 43: [natures-madness], 58: [moonblast]}
+  levelUpMoves: {1: [astonish, confusion, draining-kiss, withdraw], 8: [psywave], 10: [aromatherapy], 14: [psybeam], 20: [sweet-scent], 25: [flatter], 26: [skill-swap], 30: [aromatic-mist], 32: [psyshock], 38: [tickle], 40: [extrasensory], 43: [natures-madness], 50: [mean-look], 58: [moonblast], 75: [psychic-terrain]}
   tmMoves: [ally-switch, calm-mind, charge-beam, charm, confide, dazzling-gleam, double-team, draining-kiss, echoed-voice, endure, energy-ball, facade, fling, focus-blast, frustration, future-sight, giga-impact, grass-knot, guard-swap, hidden-power, hyper-beam, iron-defense, light-screen, magic-room, nature-power, play-rough, power-swap, protect, psych-up, psychic, psychic-terrain, psycho-cut, psyshock, reflect, rest, return, round, safeguard, shadow-ball, skill-swap, sleep-talk, snore, speed-swap, stored-power, substitute, sunny-day, swagger, taunt, thief, thunder, thunderbolt, torment, toxic, wonder-room]
-  tutorMoves: [ally-switch, gravity, iron-defense, magic-coat, magic-room, skill-swap, snore, telekinesis, wonder-room]
+  tutorMoves: [ally-switch, aromatherapy, aromatic-mist, gravity, iron-defense, magic-coat, magic-room, mean-look, psychic-terrain, skill-swap, snore, telekinesis, wonder-room]
 
 - id: cosmog
   name: Cosmog
@@ -239,7 +239,7 @@
   skills: {Athletics: 5d6+4, Acrobatics: 4d6, Combat: 5d6, Stealth: 3d6, Perception: 4d6+2, Focus: 4d6+3}
   levelUpMoves: {1: [teleport], 7: [iron-head], 13: [metal-sound], 19: [zen-headbutt], 23: [flash-cannon], 31: [morning-sun], 37: [crunch], 43: [metal-burst], 47: [solar-beam], 56: [wild-charge], 59: [noble-roar], 61: [flare-blitz], 67: [wide-guard], 73: [giga-impact], Evo: [sunsteel-strike]}
   tmMoves: [agility, body-slam, bulldoze, calm-mind, close-combat, confide, cosmic-power, crunch, double-edge, double-team, earthquake, endeavor, endure, expanding-force, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash-cannon, focus-blast, frustration, future-sight, giga-impact, gyro-ball, heat-crash, heavy-slam, helping-hand, hidden-power, hyper-beam, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, light-screen, metal-claw, metal-sound, meteor-beam, mystical-fire, outrage, protect, psych-up, psychic, psychic-fangs, psyshock, reflect, rest, return, roar, rock-slide, rock-tomb, round, safeguard, scary-face, sleep-talk, snarl, snore, solar-beam, steel-beam, stone-edge, substitute, sunny-day, superpower, swagger, swift, take-down, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trick-room, wild-charge, work-up, zen-headbutt]
-  tutorMoves: [cosmic-power, endeavor, expanding-force, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, last-resort, metal-claw, meteor-beam, outrage, shock-wave, snore, steel-beam, steel-roller, superpower, wake-up-slap, zen-headbutt]
+  tutorMoves: [cosmic-power, endeavor, expanding-force, hyper-voice, iron-defense, iron-head, iron-tail, knock-off, last-resort, metal-claw, meteor-beam, outrage, shock-wave, snore, steel-beam, steel-roller, sunsteel-strike, superpower, wake-up-slap, zen-headbutt]
   heartScaleMoves: [cosmic-power, metal-claw, wake-up-slap]
 
 - id: lunala
@@ -261,7 +261,7 @@
   skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 4d6, Stealth: 5d6+4, Perception: 4d6+3, Focus: 5d6}
   levelUpMoves: {1: [teleport], 7: [night-shade], 13: [confuse-ray], 19: [air-slash], 23: [shadow-ball], 31: [moonlight], 37: [night-daze], 43: [magic-coat], 47: [moonblast], 49: [psychic], 59: [dream-eater], 61: [phantom-force], 67: [wide-guard], 73: [hyper-beam], Evo: [moongeist-beam]}
   tmMoves: [acrobatics, aerial-ace, agility, air-slash, blizzard, calm-mind, charge-beam, confide, confuse-ray, cosmic-power, dazzling-gleam, double-team, dream-eater, dual-wingbeat, endure, expanding-force, facade, fly, focus-blast, frustration, future-sight, giga-impact, heat-wave, helping-hand, hex, hidden-power, hyper-beam, ice-beam, icy-wind, light-screen, magic-room, meteor-beam, night-shade, phantom-force, poltergeist, protect, psych-up, psychic, psycho-cut, psyshock, rain-dance, reflect, rest, return, roar, roost, round, safeguard, scary-face, shadow-ball, shadow-claw, sky-drop, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, swift, tailwind, tera-blast, thunder, thunder-wave, thunderbolt, toxic, trick, trick-room, will-o-wisp, wonder-room, work-up]
-  tutorMoves: [confusion, cosmic-power, defog, dual-wingbeat, expanding-force, heat-wave, hypnosis, icy-wind, magic-coat, magic-room, meteor-beam, poltergeist, shock-wave, signal-beam, sky-attack, snore, spite, tailwind, telekinesis, trick, wonder-room]
+  tutorMoves: [confusion, cosmic-power, defog, dual-wingbeat, expanding-force, heat-wave, hypnosis, icy-wind, magic-coat, magic-room, meteor-beam, moongeist-beam, poltergeist, shock-wave, signal-beam, sky-attack, snore, spite, tailwind, telekinesis, trick, wonder-room]
   heartScaleMoves: [confusion, cosmic-power, hypnosis]
 
 - id: necrozma
@@ -283,7 +283,7 @@
   skills: {Athletics: 4d6, Acrobatics: 4d6+1, Combat: 3d6, Stealth: 5d6+2, Perception: 4d6, Focus: 5d6}
   levelUpMoves: {1: [charge-beam, confusion, gravity, metal-claw, mirror-shot, moonlight, morning-sun], 7: [slash], 8: [stealth-rock], 13: [stored-power], 19: [rock-blast], 23: [night-slash], 32: [psycho-cut], 43: [power-gem], 47: [autotomize], 50: [photon-geyser], 56: [iron-defense], 67: [wring-out], 73: [prismatic-laser]}
   tmMoves: [aerial-ace, ally-switch, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, calm-mind, charge-beam, confide, cosmic-power, dark-pulse, double-team, dragon-dance, dragon-pulse, earth-power, earthquake, embargo, endure, expanding-force, facade, flash-cannon, fling, frustration, future-sight, giga-impact, gravity, gyro-ball, heat-wave, hidden-power, hyper-beam, hyper-voice, imprison, iron-defense, iron-head, knock-off, light-screen, metal-claw, meteor-beam, outrage, power-gem, protect, psychic, psychic-fangs, psycho-cut, psyshock, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, smart-strike, snore, solar-beam, stealth-rock, stone-edge, stored-power, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, thunder-wave, toxic, trick-room, x-scissor]
-  tutorMoves: [ally-switch, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
+  tutorMoves: [ally-switch, confusion, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, moonlight, morning-sun, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
 
 - id: necrozma-dusk-mane
   name: Necrozma Dusk Mane
@@ -305,7 +305,7 @@
   skills: {Athletics: 6d6+4, Acrobatics: 5d6, Combat: 6d6, Stealth: 4d6, Perception: 5d6+2, Focus: 5d6}
   levelUpMoves: {1: [charge-beam, confusion, gravity, metal-claw, mirror-shot, moonlight, morning-sun], 7: [slash], 8: [stealth-rock], 13: [stored-power], 19: [rock-blast], 23: [night-slash], 32: [psycho-cut], 43: [power-gem], 47: [autotomize], 50: [photon-geyser], 56: [iron-defense], 67: [wring-out], 73: [prismatic-laser]}
   tmMoves: [aerial-ace, ally-switch, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, calm-mind, charge-beam, confide, cosmic-power, dark-pulse, double-team, dragon-dance, dragon-pulse, earth-power, earthquake, embargo, endure, expanding-force, facade, flash-cannon, fling, frustration, future-sight, giga-impact, gravity, gyro-ball, heat-wave, hidden-power, hyper-beam, hyper-voice, imprison, iron-defense, iron-head, knock-off, light-screen, metal-claw, meteor-beam, outrage, power-gem, protect, psychic, psychic-fangs, psycho-cut, psyshock, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, smart-strike, snore, solar-beam, stealth-rock, stone-edge, stored-power, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, thunder-wave, toxic, trick-room, x-scissor]
-  tutorMoves: [ally-switch, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
+  tutorMoves: [ally-switch, confusion, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, moonlight, morning-sun, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
   forms: [{name: Ultra Burst, types: [Psychic, Dragon], ability: neuroforce, statChanges: {Attack: 1, Defense: -3, Special Attack: 6, Special Defense: -1, Speed: 5}}]
   note: "Ultra Burst: its Advanced Ability 1 becomes Illuminate, and it gains Glow."
 
@@ -329,7 +329,7 @@
   skills: {Athletics: 4d6, Acrobatics: 6d6+2, Combat: 5d6, Stealth: 6d6+4, Perception: 5d6+3, Focus: 5d6}
   levelUpMoves: {1: [charge-beam, confusion, gravity, metal-claw, mirror-shot, moonlight, morning-sun], 7: [slash], 8: [stealth-rock], 13: [stored-power], 19: [rock-blast], 23: [night-slash], 32: [psycho-cut], 43: [power-gem], 47: [autotomize], 50: [photon-geyser], 56: [iron-defense], 66: [prismatic-laser], 67: [wring-out]}
   tmMoves: [aerial-ace, ally-switch, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, calm-mind, charge-beam, confide, cosmic-power, dark-pulse, double-team, dragon-dance, dragon-pulse, earth-power, earthquake, embargo, endure, expanding-force, facade, flash-cannon, fling, frustration, future-sight, giga-impact, gravity, gyro-ball, heat-wave, hidden-power, hyper-beam, hyper-voice, imprison, iron-defense, iron-head, knock-off, light-screen, metal-claw, meteor-beam, outrage, power-gem, protect, psychic, psychic-fangs, psycho-cut, psyshock, reflect, rest, return, rock-blast, rock-polish, rock-slide, rock-tomb, round, sandstorm, scary-face, shadow-claw, sleep-talk, smart-strike, snore, solar-beam, stealth-rock, stone-edge, stored-power, substitute, sunny-day, swagger, swift, swords-dance, tera-blast, thief, thunder-wave, toxic, trick-room, x-scissor]
-  tutorMoves: [ally-switch, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
+  tutorMoves: [ally-switch, confusion, dragon-pulse, earth-power, expanding-force, gravity, heat-wave, hyper-voice, iron-defense, iron-head, knock-off, magnet-rise, meteor-beam, moonlight, morning-sun, outrage, recycle, shock-wave, signal-beam, snore, stealth-rock, telekinesis]
   forms: [{name: Ultra Burst, types: [Psychic, Dragon], ability: neuroforce, statChanges: {Attack: 6, Defense: -1, Special Attack: 1, Special Defense: -3, Speed: 5}}]
   note: "Ultra Burst: its Advanced Ability 1 becomes Illuminate, and it gains Glow."
 
@@ -374,7 +374,7 @@
   skills: {Athletics: 3d6, Acrobatics: 3d6, Combat: 3d6, Stealth: 4d6, Perception: 4d6, Focus: 5d6}
   levelUpMoves: {1: [confusion, play-nice], 15: [aromatherapy, aromatic-mist], 20: [psybeam], 25: [heal-pulse], 30: [dazzling-gleam], 37: [calm-mind], 44: [psychic], 51: [healing-wish], Evo: [brutal-swing]}
   tmMoves: [attract, baton-pass, brutal-swing, calm-mind, charm, dark-pulse, dazzling-gleam, disarming-voice, draining-kiss, endure, expanding-force, facade, future-sight, giga-drain, helping-hand, imprison, light-screen, magical-leaf, metronome, misty-terrain, mystical-fire, play-rough, protect, psybeam, psych-up, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, skill-swap, sleep-talk, snore, stored-power, substitute, swift, tera-blast, thunder-wave, trick, trick-room]
-  tutorMoves: [disarming-voice, expanding-force, life-dew]
+  tutorMoves: [brutal-swing, disarming-voice, expanding-force, life-dew]
   heartScaleMoves: [disarming-voice, life-dew]
 
 - id: hatterene
@@ -396,7 +396,7 @@
   skills: {Athletics: 4d6, Acrobatics: 3d6, Combat: 4d6, Stealth: 5d6, Perception: 4d6, Focus: 6d6}
   levelUpMoves: {1: [confusion, play-nice], 15: [aromatherapy, aromatic-mist], 20: [psybeam], 25: [heal-pulse], 30: [dazzling-gleam], 37: [calm-mind], 46: [psychic], 55: [healing-wish], 64: [magic-powder], Evo: [psycho-cut]}
   tmMoves: [agility, attract, baton-pass, brutal-swing, calm-mind, charm, dark-pulse, dazzling-gleam, disarming-voice, draining-kiss, endure, expanding-force, facade, future-sight, giga-drain, giga-impact, gravity, guard-swap, helping-hand, hyper-beam, imprison, light-screen, magic-room, magical-leaf, metronome, misty-explosion, misty-terrain, mystical-fire, pain-split, play-rough, power-swap, power-whip, protect, psybeam, psych-up, psychic, psychic-noise, psychic-terrain, psycho-cut, psyshock, reflect, rest, round, safeguard, shadow-ball, shadow-claw, skill-swap, sleep-talk, snore, stored-power, substitute, swift, swords-dance, tera-blast, thunder-wave, trick, trick-room, wonder-room]
-  tutorMoves: [brutal-swing, disarming-voice, expanding-force, life-dew, misty-explosion]
+  tutorMoves: [brutal-swing, confusion, disarming-voice, expanding-force, life-dew, misty-explosion, psycho-cut]
   heartScaleMoves: [brutal-swing, disarming-voice, life-dew]
 
 - id: mr-rime
@@ -419,7 +419,7 @@
   levelUpMoves: {12: [confusion], 16: [ally-switch], 20: [icy-wind], 24: [double-kick], 28: [psybeam], 32: [hypnosis], 36: [mirror-coat], 40: [sucker-punch], 44: [freeze-dry], 48: [psychic], 52: [teeter-dance]}
   tmMoves: [ally-switch, attract, avalanche, baton-pass, blizzard, body-slam, brick-break, calm-mind, charm, dazzling-gleam, drain-punch, encore, endure, energy-ball, facade, fake-tears, fling, focus-blast, foul-play, future-sight, giga-impact, grass-knot, guard-swap, hail, helping-hand, hyper-beam, ice-beam, ice-punch, icicle-spear, icy-wind, iron-defense, light-screen, magic-room, mega-kick, mega-punch, metronome, misty-terrain, nasty-plot, payback, power-swap, protect, psychic, psychic-terrain, psyshock, rain-dance, reflect, rest, round, safeguard, screech, shadow-ball, skill-swap, sleep-talk, snore, solar-beam, stomping-tantrum, stored-power, substitute, sunny-day, taunt, thief, thunder, thunder-wave, thunderbolt, trick, trick-room, uproar, wonder-room, zen-headbutt]
   tutorMoves: [after-you, baton-pass, block, copycat, dazzling-gleam, encore, expanding-force, fake-tears, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard, slack-off, triple-axel]
-  heartScaleMoves: [after-you, baton-pass, block, copycat, dazzling-gleam, encore, fake-tears, ice-shard, light-screen, mimic, misty-terrain, pound, protect, rapid-spin, recycle, reflect, role-play, safeguard, slack-off]
+  heartScaleMoves: [baton-pass, ice-shard, pound, rapid-spin]
 
 - id: indeedee-male
   name: Indeedee Male
@@ -506,9 +506,9 @@
   capabilities: {overland: 9, swim: 8, high-jump: 2, long-jump: 4, power: 6}
   specialCapabilities: [as-one, {capability: naturewalk, terrains: [Ocean, Taiga, Tundra]}, premonition, sprouter, telekinetic, telepath]
   skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+1}
-  levelUpMoves: {1: [avalanche, confusion, double-edge, double-kick, glacial-lance, growth, icicle-crash, iron-defense, mega-drain, mist, pound, stomp, swords-dance, tackle, tail-whip, take-down, taunt, thrash, torment], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
+  levelUpMoves: {1: [confusion, double-kick, growth, mega-drain, mist, pound, tackle, take-down], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain, psychic-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
   tmMoves: [agility, ally-switch, assurance, avalanche, baton-pass, blizzard, body-press, body-slam, bulldoze, bullet-seed, calm-mind, close-combat, crunch, draining-kiss, encore, endure, energy-ball, facade, future-sight, giga-drain, giga-impact, grass-knot, grassy-terrain, guard-swap, hail, heavy-slam, helping-hand, high-horsepower, hyper-beam, ice-beam, icicle-spear, icy-wind, imprison, iron-defense, leaf-storm, light-screen, magic-room, magical-leaf, megahorn, metronome, mud-shot, outrage, pay-day, payback, pollen-puff, power-swap, protect, psybeam, psychic, psychic-terrain, psyshock, reflect, rest, round, safeguard, scary-face, seed-bomb, skill-swap, sleep-talk, smart-strike, snarl, snore, snowscape, solar-beam, solar-blade, speed-swap, stomping-tantrum, stored-power, substitute, sunny-day, superpower, swift, swords-dance, take-down, taunt, tera-blast, throat-chop, trailblaze, tri-attack, trick, trick-room, uproar, wonder-room, zen-headbutt]
-  tutorMoves: [expanding-force, lash-out]
+  tutorMoves: [avalanche, confusion, double-edge, double-kick, expanding-force, glacial-lance, growth, icicle-crash, iron-defense, lash-out, mega-drain, mist, pound, stomp, swords-dance, tackle, tail-whip, take-down, taunt, thrash, torment]
 
 - id: calyrex-shadow-rider
   name: Calyrex Shadow Rider
@@ -528,9 +528,9 @@
   capabilities: {overland: 9, swim: 4, levitate: 8, high-jump: 2, long-jump: 4, power: 6}
   specialCapabilities: [as-one, premonition, sprouter, telekinetic, telepath]
   skills: {Athletics: 3d6, Acrobatics: 5d6+2, Combat: 5d6, Stealth: 3d6, Perception: 4d6, Focus: 4d6+1}
-  levelUpMoves: {1: [agility, astral-barrage, confuse-ray, confusion, disable, double-edge, double-kick, growth, haze, hex, mega-drain, nasty-plot, pound, shadow-ball, stomp, tackle, tail-whip, take-down, thrash], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain, psychic-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
+  levelUpMoves: {1: [confusion, double-edge, growth, mega-drain, pound, tail-whip, thrash], 8: [life-dew], 16: [giga-drain], 24: [psyshock], 32: [helping-hand], 40: [aromatherapy, grassy-terrain, psychic-terrain], 48: [energy-ball], 56: [psychic], 64: [leech-seed], 72: [heal-pulse], 80: [solar-beam], 88: [future-sight]}
   tmMoves: [agility, ally-switch, assurance, baton-pass, body-slam, bulldoze, bullet-seed, calm-mind, confuse-ray, crunch, dark-pulse, draining-kiss, encore, endure, energy-ball, facade, foul-play, future-sight, giga-drain, giga-impact, grass-knot, grassy-terrain, guard-swap, helping-hand, hex, hyper-beam, imprison, leaf-storm, light-screen, magic-room, magical-leaf, metronome, mud-shot, nasty-plot, night-shade, pay-day, payback, phantom-force, pollen-puff, power-swap, protect, psybeam, psychic, psychic-terrain, psycho-cut, psyshock, reflect, rest, round, safeguard, scary-face, seed-bomb, shadow-ball, skill-swap, sleep-talk, snarl, snore, solar-beam, solar-blade, speed-swap, stomping-tantrum, stored-power, substitute, sunny-day, swift, take-down, taunt, tera-blast, tri-attack, trick, trick-room, uproar, will-o-wisp, wonder-room, zen-headbutt]
-  tutorMoves: [expanding-force, lash-out]
+  tutorMoves: [agility, astral-barrage, confuse-ray, confusion, disable, double-edge, double-kick, expanding-force, growth, haze, hex, lash-out, mega-drain, nasty-plot, shadow-ball, stomp, tackle, tail-whip, take-down, thrash]
 
 - id: flittle
   name: Flittle

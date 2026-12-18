@@ -21,7 +21,7 @@
   levelUpMoves: {6: [acid-spray], 11: [acid-armor], 15: [protect], 20: [flail], 25: [water-pulse], 30: [rain-dance], 35: [dragon-pulse], 43: [curse, hydro-pump], 49: [iron-head], 56: [muddy-water], Evo: [shelter]}
   tmMoves: [acid-spray, blizzard, body-slam, charm, chilling-water, curse, draco-meteor, dragon-pulse, endure, facade, flash-cannon, gyro-ball, heavy-slam, ice-beam, ice-spinner, iron-head, mud-shot, muddy-water, outrage, protect, rain-dance, rest, rock-slide, rock-tomb, sandstorm, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, steel-beam, substitute, sunny-day, take-down, tera-blast, thunder, thunderbolt, water-pulse]
   tutorMoves: [absorb, bubble, draco-meteor, dragon-breath, ice-beam, iron-head, iron-tail, outrage, rest, rock-slide, sludge-bomb, steel-beam, tackle, thunderbolt, water-gun, water-pulse]
-  heartScaleMoves: [absorb, bubble, dragon-breath, tackle, water-gun]
+  heartScaleMoves: [absorb, bubble, dragon-breath, water-gun]
 
 - id: goodra-hisui
   name: Goodra Hisui
@@ -43,8 +43,8 @@
   skills: {Athletics: 5d6+2, Acrobatics: 3d6, Combat: 4d6, Stealth: 2d6, Perception: 4d6, Focus: 4d6+2}
   levelUpMoves: {6: [acid-spray], 11: [acid-armor], 15: [protect], 20: [flail], 25: [water-pulse], 30: [rain-dance], 34: [shelter], 35: [dragon-pulse], 43: [curse, hydro-pump], 49: [body-slam, iron-head], 58: [muddy-water], 67: [heavy-slam], Evo: [iron-tail]}
   tmMoves: [acid-spray, blizzard, body-press, body-slam, breaking-swipe, bulldoze, charm, chilling-water, curse, draco-meteor, dragon-cheer, dragon-claw, dragon-pulse, dragon-tail, earthquake, endure, facade, fire-blast, fire-punch, flamethrower, flash-cannon, giga-impact, gyro-ball, heavy-slam, hydro-pump, hyper-beam, ice-beam, ice-spinner, iron-head, knock-off, lash-out, mud-shot, muddy-water, outrage, protect, rain-dance, rest, rock-slide, rock-tomb, sandstorm, scary-face, skitter-smack, sleep-talk, sludge-bomb, sludge-wave, steel-beam, stomping-tantrum, substitute, sunny-day, surf, take-down, tera-blast, thunder, thunder-punch, thunderbolt, water-pulse, weather-ball]
-  tutorMoves: [absorb, bubble, bulldoze, draco-meteor, dragon-breath, feint, fire-punch, flamethrower, giga-impact, hyper-beam, ice-beam, iron-head, iron-tail, outrage, rest, rock-slide, rock-smash, sludge-bomb, steel-beam, tackle, tearful-look, thunder-punch, thunderbolt, water-gun, water-pulse]
-  heartScaleMoves: [absorb, bubble, dragon-breath, feint, tackle, tearful-look, water-gun]
+  tutorMoves: [absorb, acid-spray, bubble, bulldoze, draco-meteor, dragon-breath, feint, fire-punch, flamethrower, giga-impact, hyper-beam, ice-beam, iron-head, iron-tail, outrage, rest, rock-slide, rock-smash, shelter, sludge-bomb, steel-beam, tackle, tearful-look, thunder-punch, thunderbolt, water-gun, water-pulse]
+  heartScaleMoves: [absorb, bubble, dragon-breath, tackle, water-gun]
 
 - id: zygarde-10-forme
   name: Zygarde 10% Forme
@@ -64,9 +64,9 @@
   capabilities: {overland: 9, swim: 6, burrow: 3, high-jump: 3, long-jump: 3, power: 5}
   specialCapabilities: [darkvision, forme-change, groundshaper, tremorsense, zygarde-cells]
   skills: {Athletics: 4d6+2, Acrobatics: 4d6, Combat: 3d6, Stealth: 5d6+2, Perception: 4d6+2, Focus: 3d6}
-  levelUpMoves: {1: [bind, bite, bulldoze, core-enforcer, dragon-breath, glare, thousand-arrows, thousand-waves], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil], 80: [outrage]}
+  levelUpMoves: {1: [bind, bite, bulldoze, dragon-breath, glare], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil], 80: [outrage]}
   tmMoves: [body-slam, breaking-swipe, brick-break, bulldoze, confide, crunch, dig, double-team, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, focus-blast, frustration, giga-impact, grass-knot, hidden-power, high-horsepower, hyper-beam, hyper-voice, iron-tail, outrage, payback, protect, rest, retaliate, return, reversal, rock-slide, round, safeguard, sandstorm, sleep-talk, sludge-wave, snore, stomping-tantrum, stone-edge, substitute, sunny-day, superpower, swagger, swift, toxic, zen-headbutt]
-  tutorMoves: [dragon-dance, extreme-speed, thousand-arrows, thousand-waves, bind, block, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]
+  tutorMoves: [dragon-dance, extreme-speed, thousand-arrows, thousand-waves, bind, block, core-enforcer, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]
   note: "The Zygarde Cube teaches it Dragon Dance, Extreme Speed, Thousand Arrows, Thousand Waves: they are with its Tutor Moves."
 
 - id: zygarde-50-forme
@@ -87,9 +87,9 @@
   capabilities: {overland: 7, swim: 5, burrow: 9, high-jump: 2, long-jump: 2, power: 9}
   specialCapabilities: [darkvision, forme-change, groundshaper, {capability: mountable-x, value: 4}, tremorsense, zygarde-cells]
   skills: {Athletics: 4d6+2, Acrobatics: 3d6, Combat: 4d6, Stealth: 4d6+2, Perception: 6d6+2, Focus: 5d6}
-  levelUpMoves: {1: [bind, bite, bulldoze, core-enforcer, dragon-breath, glare, thousand-arrows, thousand-waves], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil], 80: [outrage]}
+  levelUpMoves: {1: [bind, bite, bulldoze, dragon-breath, glare], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil], 80: [outrage]}
   tmMoves: [body-slam, breaking-swipe, brick-break, bulldoze, confide, crunch, dig, double-team, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, focus-blast, frustration, giga-impact, grass-knot, hidden-power, high-horsepower, hyper-beam, hyper-voice, iron-tail, outrage, payback, protect, rest, retaliate, return, reversal, rock-slide, round, safeguard, sandstorm, sleep-talk, sludge-wave, snore, stomping-tantrum, stone-edge, substitute, sunny-day, superpower, swagger, swift, toxic, zen-headbutt]
-  tutorMoves: [dragon-dance, extreme-speed, thousand-arrows, thousand-waves, bind, block, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]
+  tutorMoves: [dragon-dance, extreme-speed, thousand-arrows, thousand-waves, bind, block, core-enforcer, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]
   note: "The Zygarde Cube teaches it Dragon Dance, Extreme Speed, Thousand Arrows, Thousand Waves: they are with its Tutor Moves."
 
 - id: zygarde-complete-forme
@@ -110,9 +110,10 @@
   capabilities: {overland: 8, swim: 6, burrow: 3, high-jump: 3, long-jump: 3, power: 16}
   specialCapabilities: [darkvision, forme-change, groundshaper, reach, tremorsense, zygarde-cells]
   skills: {Athletics: 6d6+2, Acrobatics: 3d6, Combat: 6d6, Stealth: 3d6+2, Perception: 6d6+2, Focus: 5d6}
-  levelUpMoves: {1: [bind, bite, bulldoze, core-enforcer, dragon-breath, glare, thousand-arrows, thousand-waves], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil], 80: [outrage]}
+  levelUpMoves: {1: [bind, bite, bulldoze, dragon-breath, glare], 5: [safeguard], 8: [haze], 10: [dig], 26: [lands-wrath], 32: [crunch], 35: [sandstorm], 40: [dragon-pulse], 55: [earthquake], 59: [camouflage], 72: [coil], 80: [outrage]}
   tmMoves: [body-slam, breaking-swipe, brick-break, bulldoze, confide, crunch, dig, double-team, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, focus-blast, frustration, giga-impact, grass-knot, hidden-power, high-horsepower, hyper-beam, hyper-voice, iron-tail, outrage, payback, protect, rest, retaliate, return, reversal, rock-slide, round, safeguard, sandstorm, sleep-talk, sludge-wave, snore, stomping-tantrum, stone-edge, substitute, sunny-day, superpower, swagger, swift, toxic, zen-headbutt]
-  tutorMoves: [dragon-dance, extreme-speed, thousand-arrows, thousand-waves, bind, block, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]
+  tutorMoves: [dragon-dance, extreme-speed, thousand-arrows, thousand-waves, bind, block, core-enforcer, draco-meteor, dragon-pulse, earth-power, hyper-voice, iron-tail, outrage, pain-split, scale-shot, scorching-sands, shock-wave, skitter-smack, snore, spite, stomping-tantrum, superpower, zen-headbutt]
+  forms: [{name: Mega Evolution, ability: aura-break, statChanges: {HP: 11, Attack: -3, Defense: -3, Special Attack: 14, Special Defense: -1, Speed: 1}}]
   note: "The Zygarde Cube teaches it Dragon Dance, Extreme Speed, Thousand Arrows, Thousand Waves: they are with its Tutor Moves."
 
 - id: jangmo-o
@@ -156,8 +157,7 @@
   skills: {Athletics: 4d6+1, Acrobatics: 3d6, Combat: 4d6+2, Stealth: 2d6, Perception: 3d6, Focus: 3d6+1}
   levelUpMoves: {1: [tackle], 5: [leer], 9: [bide], 12: [scary-face], 13: [protect], 16: [headbutt], 17: [dragon-tail], 20: [work-up], 24: [screech], 28: [iron-defense], 32: [dragon-claw], 38: [noble-roar], 44: [dragon-dance], 50: [outrage], 56: [close-combat], Evo: [sky-uppercut]}
   tmMoves: [aerial-ace, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulk-up, bulldoze, close-combat, coaching, confide, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, drain-punch, earthquake, echoed-voice, endure, facade, false-swipe, fling, focus-blast, focus-punch, frustration, hidden-power, iron-defense, iron-head, iron-tail, low-kick, mega-kick, mega-punch, metal-claw, outrage, payback, protect, rest, return, reversal, roar, rock-slide, rock-tomb, round, safeguard, sandstorm, scale-shot, scary-face, screech, shadow-claw, sleep-talk, snore, substitute, sunny-day, swagger, swords-dance, take-down, taunt, tera-blast, throat-chop, toxic, upper-hand, uproar, vacuum-wave, work-up, x-scissor]
-  tutorMoves: [aqua-tail, autotomize, coaching, draco-meteor, dragon-pulse, drain-punch, dual-chop, iron-defense, iron-head, iron-tail, low-kick, outrage, scale-shot, snore, uproar]
-  heartScaleMoves: [autotomize]
+  tutorMoves: [aqua-tail, autotomize, coaching, draco-meteor, dragon-pulse, drain-punch, dual-chop, iron-defense, iron-head, iron-tail, low-kick, outrage, scale-shot, sky-uppercut, snore, uproar]
 
 - id: kommo-o
   name: Kommo-O
@@ -178,8 +178,7 @@
   skills: {Athletics: 5d6+3, Acrobatics: 3d6, Combat: 5d6+3, Stealth: 1d6, Perception: 4d6, Focus: 4d6+1}
   levelUpMoves: {1: [tackle], 5: [leer], 9: [bide], 12: [scary-face], 13: [protect], 16: [headbutt], 17: [dragon-tail], 20: [work-up], 24: [screech], 28: [iron-defense], 32: [dragon-claw], 38: [noble-roar], 44: [dragon-dance], 52: [outrage], 60: [close-combat], 68: [clangorous-soul], 76: [boomburst], Evo: [clanging-scales]}
   tmMoves: [aerial-ace, attract, aura-sphere, body-press, body-slam, breaking-swipe, brick-break, brutal-swing, bulk-up, bulldoze, close-combat, coaching, confide, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, drain-punch, earthquake, echoed-voice, endeavor, endure, facade, false-swipe, fire-punch, flamethrower, flash-cannon, fling, focus-blast, focus-punch, frustration, giga-impact, helping-hand, hidden-power, hyper-beam, hyper-voice, ice-punch, iron-defense, iron-head, iron-tail, low-kick, mega-kick, mega-punch, metal-claw, metal-sound, outrage, payback, poison-jab, protect, rain-dance, rest, return, revenge, reversal, roar, rock-polish, rock-slide, rock-tomb, round, safeguard, sandstorm, scale-shot, scary-face, screech, shadow-claw, sleep-talk, snore, stealth-rock, stomping-tantrum, substitute, sunny-day, superpower, swagger, swords-dance, take-down, taunt, tera-blast, throat-chop, thunder-punch, toxic, upper-hand, uproar, vacuum-wave, work-up, x-scissor]
-  tutorMoves: [aqua-tail, autotomize, belly-drum, coaching, draco-meteor, dragon-pulse, drain-punch, dual-chop, endeavor, fire-punch, focus-punch, hyper-voice, ice-punch, iron-defense, iron-head, iron-tail, laser-focus, low-kick, outrage, scale-shot, shock-wave, sky-uppercut, snore, stealth-rock, stomping-tantrum, superpower, thunder-punch, uproar, water-pulse]
-  heartScaleMoves: [autotomize, belly-drum, sky-uppercut]
+  tutorMoves: [aqua-tail, autotomize, belly-drum, clanging-scales, coaching, draco-meteor, dragon-pulse, drain-punch, dual-chop, endeavor, fire-punch, focus-punch, hyper-voice, ice-punch, iron-defense, iron-head, iron-tail, laser-focus, low-kick, outrage, scale-shot, shock-wave, sky-uppercut, snore, stealth-rock, stomping-tantrum, superpower, thunder-punch, uproar, water-pulse]
 
 - id: dreepy
   name: Dreepy
@@ -222,7 +221,7 @@
   skills: {Athletics: 3d6, Acrobatics: 5d6, Combat: 2d6, Stealth: 5d6, Perception: 3d6, Focus: 3d6}
   levelUpMoves: {1: [astonish, bite, infestation, quick-attack], 6: [lock-on], 12: [assurance], 18: [hex], 24: [agility], 30: [double-hit], 36: [u-turn], 42: [dragon-dance], 48: [phantom-force], 54: [take-down], 61: [dragon-rush], 66: [double-edge], 72: [last-resort], Evo: [dragon-pulse]}
   tmMoves: [acrobatics, agility, ally-switch, assurance, attract, baton-pass, beat-up, breaking-swipe, brine, curse, dive, double-edge, draco-meteor, dragon-cheer, dragon-dance, dragon-pulse, dragon-tail, endure, facade, fire-blast, flamethrower, helping-hand, hex, hydro-pump, light-screen, night-shade, outrage, phantom-force, pounce, protect, psychic-fangs, reflect, rest, round, scald, shadow-ball, sleep-talk, snore, steel-wing, substitute, sunny-day, surf, swift, take-down, tera-blast, thief, thunder, thunder-wave, thunderbolt, u-turn, will-o-wisp]
-  tutorMoves: [draco-meteor]
+  tutorMoves: [draco-meteor, dragon-pulse]
 
 - id: dragapult
   name: Dragapult
@@ -243,8 +242,8 @@
   skills: {Athletics: 4d6, Acrobatics: 6d6, Combat: 4d6, Stealth: 6d6, Perception: 4d6, Focus: 4d6}
   levelUpMoves: {1: [astonish, bite, infestation, quick-attack], 6: [lock-on], 12: [assurance], 18: [hex], 24: [agility], 30: [double-hit], 36: [u-turn], 42: [dragon-dance], 48: [phantom-force], 54: [take-down], 63: [dragon-rush], 70: [double-edge], 78: [last-resort], Evo: [dragon-darts]}
   tmMoves: [acrobatics, agility, ally-switch, assurance, attract, baton-pass, beat-up, body-slam, breaking-swipe, brine, curse, dive, double-edge, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endure, facade, fire-blast, flamethrower, fly, giga-impact, helping-hand, hex, hydro-pump, hyper-beam, light-screen, night-shade, outrage, phantom-force, pounce, protect, psychic-fangs, reflect, rest, round, scald, shadow-ball, sleep-talk, snore, solar-beam, steel-wing, substitute, sunny-day, surf, swift, take-down, tera-blast, thief, thunder, thunder-wave, thunderbolt, tri-attack, u-turn, will-o-wisp]
-  tutorMoves: [draco-meteor, dragon-breath, sucker-punch]
-  heartScaleMoves: [dragon-breath, sucker-punch]
+  tutorMoves: [bite, draco-meteor, dragon-breath, dragon-darts, sucker-punch]
+  heartScaleMoves: [dragon-breath]
 
 - id: regidrago
   name: Regidrago
@@ -307,6 +306,7 @@
   levelUpMoves: {1: [water-gun, splash, harden], 4: [helping-hand], 8: [dragon-breath], 11: [water-pulse], 14: [mud-shot], 17: [twister], 20: [snarl], 23: [brine], 25: [mud-bomb], 28: [soak], 30: [taunt], 33: [dragon-pulse], 35: [dark-pulse], 36: [memento], 38: [muddy-water], 40: [nasty-plot], 44: [mirror-coat], 48: [foul-play], 53: [hydro-pump]}
   tmTutorMoves: [attract, aura-sphere, baton-pass, calm-mind, chilling-water, confide, counter, double-team, draco-meteor, dragon-cheer, dragon-dance, endure, facade, fake-tears, focus-blast, frustration, giga-impact, hidden-power, hyper-beam, ice-beam, icy-wind, lunge, mud-slap, outrage, protect, psychic, psych-up, psyshock, rain-dance, rapid-spin, rest, return, round, scald, scale-shot, sleep-talk, substitute, sucker-punch, surf, swagger, swift, take-down, tera-blast, toxic, whirlpool]
   heartScaleMoves: [chilling-water, icy-wind]
+  forms: [{name: Mega Evolution, statChanges: {Attack: 4, Defense: 3, Special Attack: 2, Special Defense: 3, Speed: 1}}]
 
 - id: frigibax
   name: Frigibax
@@ -370,6 +370,7 @@
   levelUpMoves: {1: [ice-shard, tackle, leer], 4: [metal-claw], 7: [roar], 10: [dragon-tail], 13: [focus-energy], 15: [bite], 18: [hone-claws], 22: [ice-fang], 25: [breaking-swipe], 28: [iron-head], 30: [dragon-claw], 33: [icicle-crash], 36: [crunch], 40: [take-down], 43: [mountain-gale], 47: [snowscape], 51: [iron-tail], 53: [outrage], 55: [sheer-cold], Evo: [glaive-rush]}
   tmTutorMoves: [aerial-ace, aqua-tail, attract, avalanche, blizzard, body-press, body-slam, brick-break, bulldoze, confide, dig, double-team, double-edge, draco-meteor, dragon-breath, dragon-cheer, dragon-dance, dragon-pulse, dragon-rage, dragon-rush, earthquake, endure, facade, false-swipe, freeze-dry, frost-breath, frustration, giga-impact, heavy-slam, helping-hand, hidden-power, hyper-beam, ice-beam, icicle-spear, icy-wind, lash-out, protect, rain-dance, rest, return, round, scale-shot, scary-face, sleep-talk, stomping-tantrum, substitute, swagger, swords-dance, tera-blast, thunder-fang, toxic, triple-axel, zen-headbutt]
   heartScaleMoves: [bulldoze, dragon-breath, heavy-slam, ice-beam, icy-wind]
+  forms: [{name: Mega Evolution, ability: thermal-exchange, statChanges: {Attack: 3, Defense: 3, Special Attack: 3, Special Defense: 2}}]
 
 - id: roaring-moon
   name: Roaring Moon
