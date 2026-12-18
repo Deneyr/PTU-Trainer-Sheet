@@ -32,9 +32,9 @@ function dataWith(t, files = PATCH, draft = false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ptu-version-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.cpSync(path.join(root, 'data'), dir, { recursive: true });
-  // Right after the published versions: a draft can't come before it.
-  const trunk = path.join(dir, 'trunk.yaml'), published = fs.readFileSync(trunk, 'utf8').split(/^(?=- id:)/m).filter(entry => !/draft: true/.test(entry)).join('');
-  fs.writeFileSync(trunk, `${published}\n- {id: patched, name: Patched rules, packs: [99-test]${draft ? ', draft: true' : ''}}\n`);
+  // Right after the first version, so that no later one changes what the patch does.
+  const trunk = path.join(dir, 'trunk.yaml'), first = fs.readFileSync(trunk, 'utf8').split(/^(?=- id:)/m).filter(entry => !/^- id: (?!base$)/m.test(entry)).join('');
+  fs.writeFileSync(trunk, `${first}\n- {id: patched, name: Patched rules, packs: [99-test]${draft ? ', draft: true' : ''}}\n`);
   fs.mkdirSync(path.join(dir, '99-test'));
   for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, '99-test', name), text);
   return dir;
@@ -58,7 +58,7 @@ test('a patch adds, changes and removes elements without touching the first vers
   const { versions, ...first } = published, { versions: baseVersions, ...current } = base;
   assert.ok(JSON.stringify(first) === JSON.stringify(current), 'the first version is as before');
   assert.equal(baseVersions[0].changes, undefined);
-  assert.deepEqual(versions.map(version => version.id), [...baseVersions.map(version => version.id), 'patched']);
+  assert.deepEqual(versions.map(version => version.id), [baseVersions[0].id, 'patched']);
 
   const patched = catalogAt(published, 'patched');
   assert.equal(catalogAt(published, 'base'), published);

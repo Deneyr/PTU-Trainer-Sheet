@@ -1,22 +1,32 @@
 'use strict';
 
-// The homebrew version is a draft: these tests read it without publishing it.
+// The homebrew version, as the sheet reads it. `published` is the base version.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { trainer } = require('./helpers/prerequisites.js');
 const { loadCatalog } = require('../scripts/build-catalog.js');
-const { catalogAt } = globalThis.PTUVersionEngine;
+const { catalogAt, startingVersion } = globalThis.PTUVersionEngine;
 
-const published = loadCatalog(), drafts = loadCatalog(undefined, { drafts: true }), homebrew = catalogAt(drafts, 'homebrew');
+const published = loadCatalog(), homebrew = catalogAt(published, 'homebrew');
 const window = {};
 vm.runInNewContext(fs.readFileSync('capability-engine.js', 'utf8'), { window });
 const find = (kind, id, catalog = homebrew) => catalog[kind].find(item => item.id === id);
 
-test('the homebrew is checked, but not published while it is a draft', () => {
-  assert.deepEqual(published.versions.map(version => version.id), ['base']);
-  assert.deepEqual(drafts.versions.map(version => version.id), ['base', 'homebrew']);
+test('the homebrew is published after the base version, which an existing save keeps', () => {
+  assert.deepEqual(published.versions.map(version => version.id), ['base', 'homebrew']);
+  assert.equal(catalogAt(published, 'base'), published);
+  assert.equal(startingVersion(published, { name: 'Old save' }, ''), 'base');
+});
+
+test('a source without pages shows none', () => {
+  const app = fs.readFileSync('app.js', 'utf8');
+  const pageReference = vm.runInNewContext(`${app.match(/function pageReference.*/)[0]};pageReference`, { sourceName: id => id });
+  assert.equal(pageReference({ source: 'homebrew' }), 'homebrew');
+  assert.equal(pageReference({ source: 'core', sourcePage: '75' }), 'core · p. 75');
+  assert.equal(find('classes', 'backpacker').classFeaturePage, undefined);
+  assert.ok(app.includes('pageReference({source:item.source,sourcePage:item.classFeaturePage})'), 'the panel of a Class uses it');
 });
 
 test('the homebrew adds and changes Abilities, and removes none', () => {

@@ -1,3 +1,8 @@
+## v0.4.160
+- Added the Homebrew rules version: community rules on top of Core 1.05 + Game of Throhs. Choose it for a Trainer with the RULES button. Existing Trainers keep their version.
+- It adds the Classes Backpacker, Medic and Glitch Bender, 385 species (generations 7 to 9 and Hisui), and new Abilities, Moves, Features, Edges and items. It also changes many rules of the books: the entry of each one says so.
+- Elements that the Homebrew only names, such as Pokébots and Augmentations, say that their rules are missing. Its changes to Confusion and Suppressed aren't in yet.
+
 ## v0.4.159
 - The 36 elements that the Pokédex names without rules are completed, so the base version stands on its own: 30 Abilities, Hyperspace Hole, Forme Change, Leaf Crafter and Prism Scale. Hyperspace Fury, which the entry of Hoopa names, is added. Their rules say where they come from.
 - Wormadam has Adaptability instead of “Adaptation”, and Zorua and Zoroark no longer have “Illusory Disguise”, which no source explains: they keep Illusionist.

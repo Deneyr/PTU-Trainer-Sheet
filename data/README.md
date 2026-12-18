@@ -36,7 +36,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
 03-pokedex/                 Same layout, and the species
   species/<type>.yaml       Families whose first stage has this first Type
   changes.yaml              New items of sections that exist
-04-homebrew/                Community rules, being written (draft). Its source has no pages
+04-homebrew/                Community rules. Their source has no pages
 <patch>/                    Same layout, with only the files it needs, and changes.yaml.
                             A large patch splits it into changes/<kind>.yaml
 ```
