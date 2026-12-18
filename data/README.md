@@ -31,6 +31,8 @@ coverage.yaml               What is transcribed on each page of the books, and w
   poke-edges.yaml           Poké Edges, with the rules they share and their categories (optional)
   capabilities.yaml         Basic and Special Capabilities, by group (optional)
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
+  natures.yaml              Stat raised and lowered by each Nature, in the order of the book (optional)
+  experience-chart.yaml     Total Experience needed for each Pokémon Level, 1 to 100 (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
 03-pokedex/                 Same layout, and the species
@@ -68,7 +70,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
 - **An Ability** has the `keywords` printed in its effect, such as `Defensive`. `connection` is the Move of the keyword Connection. `evasionBonus` adds to the Evasion of a Trainer who has it. Ids are only unique among Abilities, or among Moves, so a link always says `ability:` or `move:`.
 - **A Move** has the printed lines. `ac` is left out when the book says None, and `damageBase` is a number or the printed text (`See Effect`). Its `keywords` come from the `range`: only write those printed elsewhere, such as `[Vortex]`. `capabilityBonuses` are those of its `special` that the sheet tracks. Weapon Moves have a `weaponRank`, a `limitation` and `weaponSuggestions`, and `arcane: true` for those of Arcane Weapons. `dataNote` says where the book contradicts itself.
 - **An item** belongs to the section of its file, which gives the rules printed once for all of them, and the inventory `category`. An item can have its own `category`, and a `group` such as Tier 1 Berries.
-  `cost` is the printed price, left out when there is none. `slots` are the Equipment slots a Trainer can use for it, and `twoHanded: true` takes both hands. `held: true` marks a Held Item.
+  `cost` is the printed price, left out when there is none. `slots` are the Equipment slots a Trainer can use for it, and `twoHanded: true` takes both hands. `held: true` marks a Held Item. `baseStat` is the Base Stat that a Vitamin raises by 1.
   `variants` lists its kinds, such as `[Red, Orange]` or `{name: Old Rod, cost: 1000}`, or is `Type`, `Stat`, `Contest Stat` or `Species`. `aliases` are other printed names.
   `note: treat` shows a footnote written once in the `notes` of the section. `also` holds what another section prints about the same item.
   A weapon has a `weaponType` and its `weaponMoves` by Combat Rank; `arcane: true` marks an Arcane Weapon.

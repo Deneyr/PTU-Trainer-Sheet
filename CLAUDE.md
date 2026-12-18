@@ -28,14 +28,14 @@ Node 20+. On this Windows machine, `git` and `python` are not on PATH.
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the ten engines → inline `#pokemonPartyData` JSON → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the eleven engines → `app.js`
 
 | File | Role |
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `data/coverage.yaml` | Inventory of every page of the books: transcribed, applied, missing (and what it waits for) or no rule. `tests/coverage.test.js` checks it |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 396 `abilities`, 5 `abilityKeywords`, 648 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 41 `rules` (reference rules), 21 `itemSections`, 430 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 87 `capabilities`, `capabilityGroups`, `damageChart`, 735 `species`, `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 396 `abilities`, 5 `abilityKeywords`, 648 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 41 `rules` (reference rules), 21 `itemSections`, 430 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 87 `capabilities`, `capabilityGroups`, `damageChart`, 36 `natures`, `experienceChart`, 735 `species`, `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
@@ -47,6 +47,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
+| `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, and the places of the roster (party and storage) |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
@@ -74,7 +75,8 @@ Values that must not be confused:
 - **Picked elements** (Elite Trainer, Capture and Trickster Techniques, Dilettante…) are ordinary entries of `state.features` or `state.edges` with `grantedBy` (Feature id) and `pick`. Every calculation sees them, but they use no slot and don't count as Class Features. `pickSources()` lists what is open, and `prunePicks()` drops those whose source is gone: call it after removing or lowering an acquisition. A source with a `scope` is made in one entry of a `[Branch]` Class (Researcher's Field Feature).
 - **Abilities and Moves of the Trainer** are derived by `trainerAbilities()` and `trainerMoves()`, never stored: the options chosen in a `choice` with `of: ability` or `of: move`, the `ability` of a chosen option (Embrace, Oath), and the `ability` and `move` links in `grants`. `state.trainerMoves` only holds what is entered by hand, such as weapon Moves. `elementsOf(kind, item)` also returns the ones meant for a Pokémon (`pokemon`) or for a time (`temporary`), which only appear in the rules.
 - **Capabilities** are derived too. Those with a figure (`value` in the catalogue) come from `trainerCapabilities()`; the Special ones from `trainerSpecialCapabilities()`, with their sources and the terrains of Naturewalk. Abilities, Moves and items list theirs in a `capabilities` field, because their ids are only unique in their own list; Features and Edges use `grants`.
-- **Species** are only read for now, from the Pokédex search of the party tab. Their entry links to the rules of what it names: rules opened from other rules get a BACK button (`rulesTrail`).
+- **Pokémon:** `state.pokemon` holds the records (format at the top of `pokemon-engine.js`), and `state.pokemonParty` and `state.pokemonStorage` the places, by id. Every place that shows one goes through `pokemonView()`. `damage` is stored rather than the current Hit Points, and the Level is derived from `experience`. Change them with `updatePokemon()` or `movePokemon()`, which normalise, render and save. Loyalty starts at 2, from 0 to 6, and the player enters the Nature freely or rolls it (decided by the user).
+- **Species** open from the Pokédex search of the party tab. Their entry links to the rules of what it names: rules opened from other rules get a BACK button (`rulesTrail`).
 - **Placeholders** (`placeholder: true`) are elements a book names without their rules. They keep links valid until a later version completes them; `sourceLine()` says so on the sheet. The base version has none left (decided by the user: it must stand on its own). Those the Pokédex only names took their rules from the homebrew reference, and have `rulesSource: community`.
 - **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate.
 - **Gear cards** are the player's own design: name, description, socket and Stat bonuses. `itemId`, `itemVariant` and `weapon` (`{type, arcane, moves}`) are optional, and a name alone never links a card. `equipmentEffects()` sums the `equipped` effects of the linked items worn, and `weaponMoves()` derives the Moves of equipped Weapons.
@@ -92,9 +94,9 @@ Every prerequisite is a structured condition in the element's `relations` block 
 
 Validation is advisory: the sheet reports over- or under-spending rather than blocking most edits.
 
-### Pokémon party is a prototype
+### Pokémon tab: work in progress
 
-The party tab is driven by demo data embedded in `index.html`. Moves between party and storage live in memory only: they are not in `state`, not saved and not exported. The demo numbers don't follow PTU formulas, so don't use them as a reference.
+Plan agreed with the user, in seven lots. Done: 1 (data, engine, save) and 2 (creation and Stats). Next: 3 Abilities and Moves; 4 levelling and evolution; 5 Tutor Points, Poké Edges and Skill Backgrounds; 6 links with the Trainer (prerequisites about Pokémon, Features that change them); 7 training, breeding, captures, Mega Evolution and the variants of GoT. Combat stays apart. The look follows `documentation/party-tab-reference.png` (local), with the storage beside the party (chosen by the user). Until lot 3 the tab lists the Moves and Abilities the species can have.
 
 ## Pitfalls
 

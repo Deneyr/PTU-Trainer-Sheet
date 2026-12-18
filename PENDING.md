@@ -26,6 +26,10 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 ## Once Pokémon are tracked
 
+- **Vitamins** (Core p. 299): those that raise a Base Stat are applied, and more than 5 is reported. Heart Booster (2 Tutor Points), PP Up (Frequency of a Move), Stat Suppressant and Rare Candy aren't recorded.
+- **Skills** (Core p. 201): those of the species are shown. Skill Backgrounds and the social or Education Skills the GM assigns aren't recorded.
+- **Flavors** liked and disliked, from the Nature (Core p. 200), aren't shown.
+- **Held Items** are recorded by name: their effects on the Pokémon aren't applied.
 - **Connection** (Ability keyword, Core p. 310): the Ability teaches its Move, which can't be forgotten. Done for Trainers.
 - **Moves a Pokémon uses through a Feature**, marked `pokemon` in `grants`: Beautiful Ballet and the other Contest Features (Core pp. 115–117), Fairy Lights (Core p. 122), Parfumier, while the Incense is held (Core p. 137).
 - **Foiling Foliage** (Type Ace, Core p. 124): one known Grass-Type Status Move of a Pokémon takes no Move Slot.

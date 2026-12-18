@@ -85,8 +85,9 @@ const FIELDS = {
   item: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
-    note: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
+    note: 'string', baseStat: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
+  nature: { id: 'string!', name: 'string!', raise: 'string!', lower: 'string!' },
   // species: the name shared by the entries of its other forms or genders, when it isn't its own.
   species: {
     id: 'string!', name: 'string!', species: 'string', types: 'array!', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string', size: 'string', weight: 'string',
@@ -190,7 +191,7 @@ function loadVersion(dataDir, count) {
 
   const versions = readList('version', 'trunk.yaml');
   const packDirs = versions.slice(0, count).flatMap(({ record }) => record.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {}, species = [];
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {}, natures = [], experienceChart = {}, species = [];
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -249,7 +250,10 @@ function loadVersion(dataDir, count) {
     for (const name of fs.existsSync(speciesDir) ? fs.readdirSync(speciesDir).sort() : []) {
       for (const { record, file } of readList('species', `${dir}/species/${name}`)) species.push({ file, record: { ...record, source } });
     }
-    if (fs.existsSync(path.join(dataDir, dir, 'damage-chart.yaml'))) Object.assign(damageChart, read(`${dir}/damage-chart.yaml`));
+    for (const [name, chart] of [['damage-chart', damageChart], ['experience-chart', experienceChart]]) {
+      if (fs.existsSync(path.join(dataDir, dir, `${name}.yaml`))) Object.assign(chart, read(`${dir}/${name}.yaml`));
+    }
+    natures.push(...readOptional('nature', `${dir}/natures.yaml`));
     const classDir = path.join(dataDir, dir, 'classes'), listed = pack.classes || [];
     for (const name of fs.existsSync(classDir) ? fs.readdirSync(classDir) : []) {
       if (!listed.includes(name.replace(/\.yaml$/, ''))) report(`${dir}/classes/${name}`, 'is not listed in pack.yaml');
@@ -442,6 +446,13 @@ function loadVersion(dataDir, count) {
   checkReference();
   checkItems();
   checkSpecies();
+  checkPokemonCharts();
+  // Both are optional, but a chart without a Level or with a Nature the sheet can't read is a mistake.
+  function checkPokemonCharts() {
+    for (const { record, file } of natures) if (![record.raise, record.lower].every(stat => STATS.includes(stat))) report(`${file} › ${record.id}`, 'unknown Stat');
+    const needed = Object.values(experienceChart);
+    if (needed.length && (!sameList(Object.keys(experienceChart), Array.from({ length: 100 }, (_, index) => String(index + 1))) || needed.some((value, index) => !Number.isInteger(value) || (index ? value <= needed[index - 1] : value !== 0)))) report('experience-chart.yaml', 'must list Levels 1 to 100, with more Experience for each one');
+  }
   function checkItems() {
     const sections = ids(itemSections), knownMove = linkTo(ids(moves), 'move');
     for (const { record, file } of itemSections) {
@@ -452,7 +463,7 @@ function loadVersion(dataDir, count) {
       const where = `${file} › ${record.id}`, { category, slots = [], weaponType, weaponMoves = {}, variants = [], aliases = [], also, twoHanded } = record;
       const checks = [[ITEM_CATEGORIES.includes(category), 'category'], [slots.every(slot => SLOTS.includes(slot)), 'slots'], [!twoHanded || slots.join() === 'Main Hand', 'twoHanded'],
         [weaponType === undefined || WEAPON_TYPES.includes(weaponType), 'weaponType'], [Object.keys(weaponMoves).every(rank => weaponType && RANKS.includes(rank)), 'weaponMoves'],
-        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
+        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [record.baseStat === undefined || STATS.includes(record.baseStat), 'baseStat'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
         [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote, record.placeholder].some(value => value !== undefined), 'effect']];
       for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
       for (const move of [...Object.values(weaponMoves), ...(record.move === undefined ? [] : [record.move])]) { const problem = knownMove(move); if (problem) report(where, problem); }
@@ -760,7 +771,7 @@ function loadVersion(dataDir, count) {
   return { versions: records(versions), catalog: {
     schemaVersion: 1, game: 'Pokémon Tabletop United', edition: '1.05', sources,
     classes: records(classes), edges: records(edges), features: records(features), grantedFeatures: records(grantedFeatures),
-    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), skills: records(skills), rules: records(rules), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, species: records(species), relations, classFeatureTrees
+    abilities: records(abilities), abilityKeywords: records(abilityKeywords), moves: records(moves), moveKeywords: records(moveKeywords), rangeKeywords: records(rangeKeywords).map(({ pattern, ...keyword }) => keyword), skills: records(skills), rules: records(rules), itemSections: records(itemSections), items: records(items), pokeEdges: records(pokeEdges), pokeEdgeRules, capabilities: records(capabilities), capabilityGroups, damageChart, natures: records(natures), experienceChart, species: records(species), relations, classFeatureTrees
   } };
 }
 

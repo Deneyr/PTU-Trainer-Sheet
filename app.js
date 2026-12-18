@@ -1,6 +1,7 @@
 const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
 const SKILLS=[['Acrobatics','Body'],['Athletics','Body'],['Combat','Body'],['Intimidate','Body'],['Stealth','Body'],['Survival','Body'],['General Education','Mind'],['Medicine Education','Mind'],['Occult Education','Mind'],['Pokémon Education','Mind'],['Technology Education','Mind'],['Guile','Mind'],['Perception','Mind'],['Charm','Spirit'],['Command','Spirit'],['Focus','Spirit'],['Intuition','Spirit']];
 const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
+const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK','Special Defense':'SP. DEF',Speed:'SPD'};
 const EQUIPMENT_SLOTS=[
  {id:'head',label:'Head',x:50,y:15,side:'left',accent:'#f2c98e'},
  {id:'body',label:'Body',x:50,y:36,side:'right',accent:'#e5b678'},
@@ -10,12 +11,12 @@ const EQUIPMENT_SLOTS=[
  {id:'feet',label:'Feet',x:28,y:94,side:'left',accent:'#e9bd7d'}
 ];
 const EQUIPMENT_SILHOUETTES=[
- {id:'trainer-a',label:'Trainer silhouette A',src:'assets/equipment/trainer-silhouette-a.png'},
- {id:'trainer-b',label:'Trainer silhouette B',src:'assets/equipment/trainer-silhouette-b.png'}
+ {id:'trainer-a',label:'Trainer silhouette A',src:'assets/equipment/trainer-silhouette-a.webp'},
+ {id:'trainer-b',label:'Trainer silhouette B',src:'assets/equipment/trainer-silhouette-b.webp'}
 ];
 const EQUIPMENT_CARD_ACCENTS=['#f2c98e','#e5b678','#d9a66f','#efc88e','#d8ae79','#e9bd7d'];
 const INVENTORY_CATEGORIES=[{id:'pokeballs',label:'Poké Balls',icon:'◉'},{id:'medicine',label:'Medicine',icon:'✚'},{id:'food',label:'Food',icon:'❖'},{id:'battle',label:'Battle',icon:'✦'},{id:'tms',label:'TMs & HMs',icon:'◎'},{id:'resources',label:'Resources',icon:'◆'},{id:'keyItems',label:'Key Items',icon:'◈'}];
-const state={level:1,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
+const state={level:1,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],pokemon:[],pokemonParty:[],pokemonStorage:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
 let activeInventoryCategory=INVENTORY_CATEGORIES[0].id;
 let equipmentLayoutEditing=false;
 let selectedEquipmentSlotId=null;
@@ -26,6 +27,9 @@ const TRAINER_KEY='ptu-trainer-sheet-v1';
 const DEFAULT_RULES_KEY='ptu-default-rules-v1';
 // Every rules version. window.PTU_CATALOG is the one of the Trainer: see useRules().
 const rulesCatalog=window.PTU_CATALOG;
+// One visit in 100 shows the shiny logo instead of the one in index.html.
+const SHINY_LOGO={src:'assets/logo/logo-shiny.webp',odds:1/100};
+function drawLogo(random=Math.random){if(random()<SHINY_LOGO.odds)$('siteLogo').src=SHINY_LOGO.src;}
 const WALLPAPER_KEY='ptu-trainer-wallpaper-v1';
 const wallpaperCatalog=Array.isArray(window.PTU_BACKGROUNDS)?window.PTU_BACKGROUNDS:[];
 const defaultWallpaper=wallpaperCatalog.find(item=>item.default===true)||null;
@@ -56,7 +60,12 @@ function renderWallpaperCatalog(query=''){
  if(empty){empty.hidden=matches.length>0;empty.textContent=wallpaperCatalog.length?'NO MATCHING BACKGROUNDS':'NO BACKGROUNDS IN THE LIBRARY YET';}
  applyWallpaper();
 }
-function loadWallpaper(){try{const saved=JSON.parse(localStorage.getItem(WALLPAPER_KEY)||'null');if(saved&&typeof saved==='object'){const dataUrl=typeof saved.dataUrl==='string'?saved.dataUrl:'';const imagePath=typeof saved.imagePath==='string'?saved.imagePath:'';wallpaper={dataUrl,imagePath:(dataUrl||imagePath)?imagePath:defaultWallpaperPath,opacity:Number.isFinite(Number(saved.opacity))?Number(saved.opacity):80};}}catch{wallpaper={dataUrl:'',imagePath:defaultWallpaperPath,opacity:80};}applyWallpaper();}
+// Path of a saved bundled wallpaper: its file may have changed format since. One that is gone gives way to the default.
+function bundledWallpaperPath(path){
+ const stem=value=>String(value||'').replace(/\.[^./]+$/,'');
+ return (wallpaperCatalog.find(item=>item.src===path)||wallpaperCatalog.find(item=>stem(item.src)===stem(path)))?.src||defaultWallpaperPath;
+}
+function loadWallpaper(){try{const saved=JSON.parse(localStorage.getItem(WALLPAPER_KEY)||'null');if(saved&&typeof saved==='object'){const dataUrl=typeof saved.dataUrl==='string'?saved.dataUrl:'';const imagePath=typeof saved.imagePath==='string'?saved.imagePath:'';wallpaper={dataUrl,imagePath:dataUrl?'':bundledWallpaperPath(imagePath),opacity:Number.isFinite(Number(saved.opacity))?Number(saved.opacity):80};}}catch{wallpaper={dataUrl:'',imagePath:defaultWallpaperPath,opacity:80};}applyWallpaper();}
 // Resizes and compresses an image in the browser so that it fits in localStorage. Returns '' after telling the user why it failed.
 async function compressImage(file,maxWidth,maxHeight){
  if(!file)return '';
@@ -219,20 +228,14 @@ function renderStats(){
  const box=$('statMilestoneControls');if(box)box.innerHTML=milestoneHtml;
  $('statsValidation').innerHTML=(used!==budget?`<div class="validation-item">${used>budget?`${used-budget} point(s) over budget`:`${budget-used} additional points unallocated`}.</div>`:'')+(freeExcess?`<div class="validation-item">The ${allocation.attack} Stat points of your milestones must go to Attack or Special Attack: ${freeExcess} point(s) too many are spent on the other Stats.</div>`:'')+STAT_NAMES.filter(n=>allocatedStatExtra(n)>limits[n]||allocatedStatExtra(n)<0).map(n=>`<div class="validation-item">${esc(n)}: allocation is outside the current per-stat limit of ${limits[n]} additional points.</div>`).join('')+milestoneChoices().filter(m=>!state.statMilestones?.[m.level]).map(m=>`<div class="validation-item">Choose the Level ${m.level} Trainer milestone bonus.</div>`).join('');
 }
-function renderRadar(){
- const names=['HP','ATT','DEF','SP. ATK','SP. DEF','SPD'],keys=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
- const cx=120,cy=108,r=76,angle=i=>-Math.PI/2+i*Math.PI/3,point=(i,scale)=>[cx+Math.cos(angle(i))*r*scale,cy+Math.sin(angle(i))*r*scale];
- const polygon=scale=>names.map((_,i)=>point(i,scale).map(v=>v.toFixed(1)).join(',')).join(' ');
- const effective=effectiveStats();const highest=Math.max(1,...keys.map(k=>Number(effective[k])||0));
- const values=keys.map(k=>Math.max(0,Number(effective[k])||0)/highest);
- const valuePoints=values.map((v,i)=>point(i,v).map(v=>v.toFixed(1)).join(',')).join(' ');
- let svg='<svg viewBox="0 0 240 220" role="img" aria-label="Combat stats radar chart">';
- [1,.75,.5,.25].forEach(scale=>svg+=`<polygon class="radar-grid" points="${polygon(scale)}"/>`);
- names.forEach((n,i)=>{let p=point(i,1),lp=point(i,1.19);svg+=`<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}"/><text class="radar-label" x="${lp[0]}" y="${lp[1]}" text-anchor="middle" dominant-baseline="middle">${n}</text>`});
- svg+=`<polygon class="radar-value" points="${valuePoints}"/>`;
- values.forEach((v,i)=>{let p=point(i,v);svg+=`<circle class="radar-dot" cx="${p[0]}" cy="${p[1]}" r="2.5"/>`});
- svg+='</svg>';$('statRadar').innerHTML=svg;
+// Radar of the six Stats, scaled on the highest one. entries: [{label, value}]
+function radarMarkup(entries,title){
+ const cx=120,cy=108,r=76,angle=i=>-Math.PI/2+i*2*Math.PI/entries.length,point=(i,scale)=>[cx+Math.cos(angle(i))*r*scale,cy+Math.sin(angle(i))*r*scale].map(v=>v.toFixed(1));
+ const highest=Math.max(1,...entries.map(entry=>entry.value)),share=entries.map(entry=>Math.max(0,entry.value)/highest),polygon=scale=>entries.map((_,i)=>point(i,scale(i)).join(',')).join(' ');
+ const axes=entries.map(({label},i)=>{const [x,y]=point(i,1),[labelX,labelY]=point(i,1.19);return `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/><text class="radar-label" x="${labelX}" y="${labelY}" text-anchor="middle" dominant-baseline="middle">${esc(label)}</text>`;}).join('');
+ return `<svg viewBox="0 0 240 220" role="img" aria-label="${esc(title)}">${[1,.75,.5,.25].map(scale=>`<polygon class="radar-grid" points="${polygon(()=>scale)}"/>`).join('')}${axes}<polygon class="radar-value" points="${polygon(i=>share[i])}"/>${share.map((scale,i)=>{const [x,y]=point(i,scale);return `<circle class="radar-dot" cx="${x}" cy="${y}" r="2.5"/>`;}).join('')}</svg>`;
 }
+function renderRadar(){const effective=effectiveStats();$('statRadar').innerHTML=radarMarkup(STAT_NAMES.map(stat=>({label:STAT_LABELS[stat],value:Number(effective[stat])||0})),'Combat stats radar chart');}
 function trainerCapabilities(){
  const owned=new Set(state.edges.map(entry=>String(entry?.name||'').toLowerCase()));
  return window.PTUCapabilityEngine.calculate(effectRanks(),[...catalogFor('edges').filter(item=>owned.has(item.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature),...trainerAbilities().keys(),...trainerMoves().keys(),equipmentEffects()],trainerEvasion(effectiveStats()));
@@ -941,15 +944,16 @@ function pokeEdgeRulesMarkup(edge){
 }
 // A link that opens the rules of an element, with a detail printed after its name.
 function elementLink(kind,id,detail=''){const element=listElement(kind,{id});return `<button type="button" class="feature-rules-link" data-${kind}-rules="${esc(id)}">${esc(element.name)}</button>${detail!==''?` ${esc(detail)}`:''}`;}
+// An Ability or a Special Capability of a species, as its entry prints it.
+function speciesAbilityLink(entry){return typeof entry==='string'?elementLink('ability',entry):entry.options?entry.options.map(speciesAbilityLink).join(' / ')+(entry.note?` (${esc(entry.note)})`:''):elementLink('ability',entry.ability,`(${entry.choice})`);}
+function specialCapabilityLink(link){return typeof link==='string'?elementLink('capability',link):elementLink('capability',link.capability,link.terrains?`(${link.terrains.join(', ')})`:link.value??`(${link.note})`);}
 // Figures, Capabilities and Skills of a species, or what one of its forms has of its own.
 function speciesBodyMarkup({types,baseStats,statChanges,ability,abilities,size,height,weight,weightClass,capabilities={},capabilityNotes={},specialCapabilities=[],skills}){
  const line=(label,html)=>html?`<div class="feature-rules-line"><dt>${label}</dt><dd>${html}</dd></div>`:'',list=(label,values={},signed=false)=>rulesLine(label,Object.entries(values).map(([name,value])=>`${name} ${signed&&value>0?'+':''}${value}`).join(' · '));
- const slot=entry=>typeof entry==='string'?elementLink('ability',entry):entry.options?entry.options.map(slot).join(' / ')+(entry.note?` (${esc(entry.note)})`:''):elementLink('ability',entry.ability,`(${entry.choice})`);
- const special=link=>typeof link==='string'?elementLink('capability',link):elementLink('capability',link.capability,link.terrains?`(${link.terrains.join(', ')})`:link.value??`(${link.note})`);
  const figures=Object.entries(capabilities).map(([id,value])=>elementLink('capability',id,value+(capabilityNotes[id]?` (${capabilityNotes[id]})`:'')));
  return rulesLine('TYPE',types?.join(' / '))+list('BASE STATS',baseStats)+list('STAT CHANGES',statChanges,true)+line('ABILITY',ability&&elementLink('ability',ability))
-  +Object.entries(abilities||{}).map(([tier,entries])=>line(`${tier.toUpperCase()} ABILITIES`,entries.map(slot).join(' · '))).join('')
-  +rulesLine('SIZE',[size,height,weight,weightClass&&`Weight Class ${weightClass}`].filter(Boolean).join(' · '))+line('CAPABILITIES',[...figures,...specialCapabilities.map(special)].join(' · '))+list('SKILLS',skills);
+  +Object.entries(abilities||{}).map(([tier,entries])=>line(`${tier.toUpperCase()} ABILITIES`,entries.map(speciesAbilityLink).join(' · '))).join('')
+  +rulesLine('SIZE',[size,height,weight,weightClass&&`Weight Class ${weightClass}`].filter(Boolean).join(' · '))+line('CAPABILITIES',[...figures,...specialCapabilities.map(specialCapabilityLink)].join(' · '))+list('SKILLS',skills);
 }
 // The entry of a species. Its Abilities, Moves, Capabilities and relatives open their own rules.
 function speciesRulesMarkup(species){
@@ -1016,8 +1020,7 @@ function openElementRules(kind,id){
  openRules(`<section class="feature-rules"><h3>${esc(element.name)}</h3>${sources.length?`<p class="feature-rules-tags">Given by ${esc(sources.join(', '))}</p>`:''}${ELEMENT_KINDS[kind].rules(element)}</section>`);
 }
 
-// A species is found by the name of its entry, or by the one its forms share.
-function openSpecies(name){const list=catalogFor('species'),found=list.find(entry=>sameName(entry.name,name))||list.find(entry=>sameName(entry.species,name));if(found)openElementRules('species',found.id);return Boolean(found);}
+function openSpecies(name){const found=findSpecies(name);if(found)openElementRules('species',found.id);return Boolean(found);}
 function renderPokedexSearch(){
  const species=catalogFor('species');$('pokedexCount').textContent=`${species.length} ENTRIES`;
  if(!$('speciesNames').options.length)$('speciesNames').innerHTML=species.map(({name,types})=>`<option value="${esc(name)}">${esc(types.join(' / '))}</option>`).join('');
@@ -1626,7 +1629,7 @@ function renderTrainerMoves(){
  if(!$('moveNames').options.length)$('moveNames').innerHTML=catalogFor('moves').filter(move=>!move.placeholder).map(move=>`<option value="${esc(move.name)}"></option>`).join('');
  const {learned:own,written:other}=knownMoves();$('knownMoveNames').innerHTML=[...own,...other].map(move=>`<option value="${esc(move.name)}"></option>`).join('');
 }
-function render(){ $('levelDisplay').textContent=String(state.level).padStart(2,'0');renderProgressionCounts();$('experience').value=state.experience||0;$('experienceDisplay').textContent=`${state.experience||0} / 10 XP`;$('xpFill').style.width=`${Math.max(0,Math.min(10,Number(state.experience)||0))*10}%`;renderSkills();renderStats();renderDerived();['classes','edges','features'].forEach(t=>renderEntries(t));$('money').value=state.money??5000;renderProfile();renderEquipment();renderPokedexSearch();} 
+function render(){ $('levelDisplay').textContent=String(state.level).padStart(2,'0');renderProgressionCounts();$('experience').value=state.experience||0;$('experienceDisplay').textContent=`${state.experience||0} / 10 XP`;$('xpFill').style.width=`${Math.max(0,Math.min(10,Number(state.experience)||0))*10}%`;renderSkills();renderStats();renderDerived();['classes','edges','features'].forEach(t=>renderEntries(t));$('money').value=state.money??5000;renderProfile();renderEquipment();renderPokedexSearch();renderPokemonParty();} 
 let saveFailureReported=false;
 function save(){
  TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))state[k]=$(k).value});state.experience=+$('experience').value;state.money=+$('money').value;renderProfile();
@@ -1645,6 +1648,7 @@ function applyTrainerData(data){
  normalizeTrainerProgression();
  if(!data.rulesVersion)normalizeGrantedPicks();
  const pendingEquipmentMigrations=normalizeEquipmentState();
+ normalizePokemonRoster();
  TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))$(k).value=state[k]??''});
  render();
  if(pendingEquipmentMigrations)alert(`${pendingEquipmentMigrations} legacy equipment entr${pendingEquipmentMigrations===1?'y was':'ies were'} preserved but could not be migrated because the equipment-card limit was reached. Delete some cards and reload to retry.`);
@@ -2014,276 +2018,289 @@ $('wallpaperIntensity').addEventListener('input',e=>{wallpaper.opacity=Number(e.
 $('wallpaperReset').addEventListener('click',()=>{wallpaper={dataUrl:'',imagePath:defaultWallpaperPath,opacity:80};applyWallpaper();localStorage.removeItem(WALLPAPER_KEY);});
 renderWallpaperCatalog();
 loadWallpaper();
+drawLogo();
 
-const pokemonParty=JSON.parse($('pokemonPartyData').textContent);
-const pokemonById=new Map(pokemonParty.pokemon.map(pokemon=>[pokemon.id,pokemon]));
-let selectedPartyPokemonId=pokemonParty.selectedPokemonId;
-const pokemonStorageCapacity=Math.max(1,Math.floor(Number(pokemonParty.storageCapacity)||30));
+// The Pokémon of the Trainer. state.pokemon holds the records, and state.pokemonParty and state.pokemonStorage the places, by id.
+const pokemonEngine=window.PTUPokemonEngine;
+const STORAGE_BOX_SIZE=30;
+let selectedPokemonId='';
 let selectedStorageBoxIndex=0;
-function pokemonStorageBoxCount(){return Math.max(1,Math.ceil(pokemonParty.storage.length/pokemonStorageCapacity));}
-function pokemonStorageBoxLabel(index){return index===0?pokemonParty.storageBox:`BOX ${index+1}`;}
+function pokemonRoster(){return {pokemon:state.pokemon,party:state.pokemonParty,storage:state.pokemonStorage};}
+function setPokemonRoster({pokemon,party,storage}){state.pokemon=pokemon;state.pokemonParty=party;state.pokemonStorage=storage;}
+function normalizePokemonRoster(){setPokemonRoster(pokemonEngine.normalizeRoster(pokemonRoster()));}
+function pokemonById(id){return state.pokemon.find(pokemon=>pokemon.id===id);}
+function selectedPokemon(){return pokemonById(selectedPokemonId)||pokemonById(state.pokemonParty[0])||state.pokemon[0];}
+function natureLabel(nature){
+ const changes=Object.entries(pokemonEngine.natureChanges(nature)).map(([stat,amount])=>`${amount>0?'+':'−'}${STAT_LABELS[stat]}`);
+ return `${nature.name} (${changes.join(', ')||'neutral'})`;
+}
+// Everything the sheet shows about a Pokémon, from its record. A species that only another rules version has is still shown, and flagged.
+function pokemonView(pokemon){
+ const link={id:pokemon.speciesId,name:pokemon.speciesName},current=listElement('species',link),species=current||window.PTUVersionEngine.findElement(rulesCatalog,['species'],link);
+ const nature=catalogFor('natures').find(entry=>entry.id===pokemon.nature),progress=pokemonEngine.progress(window.PTU_CATALOG.experienceChart,pokemon.experience),{level}=progress;
+ const raised={};for(const [id,count] of Object.entries(pokemon.vitamins)){const stat=listElement('item',{id})?.baseStat;if(stat)raised[stat]=(raised[stat]||0)+count;}
+ const stats=pokemonEngine.stats({baseStats:species?.baseStats,nature,raised,statPoints:pokemon.statPoints}),totals=Object.fromEntries(STAT_NAMES.map(name=>[name,stats[name].total]));
+ const maxHp=pokemonEngine.hitPoints(level,totals.HP),name=species?.name||pokemon.speciesName;
+ return {
+  pokemon,species,name,outOfRules:!current,types:species?.types||[],nature,progress,level,stats,totals,maxHp,
+  hp:pokemonEngine.currentHitPoints(maxHp,pokemon),hpLimit:pokemonEngine.injuredHitPoints(maxHp,pokemon.injuries),evasion:pokemonEngine.evasion(totals),
+  points:pokemonEngine.statPoints(level),used:STAT_NAMES.reduce((sum,stat)=>sum+stats[stat].added,0)
+ };
+}
+function typeClass(type){return `type-${esc(type||'Normal').toLowerCase()}`;}
+function typeIcon(type){return `<svg class="type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#type-icon-${esc(type||'Normal').toLowerCase()}"/></svg>`;}
+function pokemonTypeTag(type){return `<span class="pokemon-type-tag ${typeClass(type)}">${esc(type)}</span>`;}
+function genderMark({gender}){return gender?` <i class="gender-mark is-${gender.toLowerCase()}" role="img" aria-label="${gender}">${gender==='Male'?'♂':'♀'}</i>`:'';}
+function shinyMark({shiny}){return shiny?' <i class="shiny-mark" role="img" aria-label="Shiny">✦</i>':'';}
+
+function pokemonStorageBoxCount(){return Math.max(1,Math.ceil(state.pokemonStorage.length/STORAGE_BOX_SIZE));}
 function renderPokemonStorage(){
  const boxCount=pokemonStorageBoxCount();
  selectedStorageBoxIndex=Math.min(selectedStorageBoxIndex,boxCount-1);
- const boxLabel=pokemonStorageBoxLabel(selectedStorageBoxIndex);
- const storageStart=selectedStorageBoxIndex*pokemonStorageCapacity;
- const boxPokemon=pokemonParty.storage.slice(storageStart,storageStart+pokemonStorageCapacity);
+ const label=`BOX ${selectedStorageBoxIndex+1}`,start=selectedStorageBoxIndex*STORAGE_BOX_SIZE,box=state.pokemonStorage.slice(start,start+STORAGE_BOX_SIZE),selectedId=selectedPokemon()?.id;
+ $('pokemonStorageTabs').hidden=boxCount<2;
  $('pokemonStorageTabs').innerHTML=Array.from({length:boxCount},(_,index)=>{
-  const label=pokemonStorageBoxLabel(index),selected=index===selectedStorageBoxIndex;
-  return `<button class="pokemon-storage-tab ${selected?'is-active':''}" type="button" role="tab" id="pokemonStorageTab-${index}" aria-selected="${selected}" aria-controls="pokemonStorageList" tabindex="${selected?'0':'-1'}" data-storage-box="${index}">${esc(label)}</button>`;
+  const selected=index===selectedStorageBoxIndex;
+  return `<button class="pokemon-storage-tab ${selected?'is-active':''}" type="button" role="tab" id="pokemonStorageTab-${index}" aria-selected="${selected}" aria-controls="pokemonStorageList" tabindex="${selected?'0':'-1'}" data-storage-box="${index}">BOX ${index+1}</button>`;
  }).join('');
  $('pokemonStorageList').setAttribute('aria-labelledby',`pokemonStorageTab-${selectedStorageBoxIndex}`);
- $('pokemonStorageList').dataset.storageDropBox=String(selectedStorageBoxIndex);
- $('storageBoxName').textContent=boxLabel;
- $('storageSummary').textContent=`${boxPokemon.length} / ${pokemonStorageCapacity}`;
- $('storageCount').textContent=`${boxPokemon.length} / ${pokemonStorageCapacity} (${boxLabel})`;
- $('pokemonStorageList').innerHTML=boxPokemon.map((id,index)=>{
-  const pokemon=pokemonById.get(id);
-  if(!pokemon)return '';
-  return `<button class="pokemon-storage-entry" type="button" draggable="true" data-drag-storage-pokemon="${esc(pokemon.id)}" data-storage-pokemon-slot="${storageStart+index}" data-select-party-pokemon="${esc(pokemon.id)}" aria-label="Drag ${esc(pokemon.name)} to the party, or click to inspect, level ${pokemon.level}"><span class="storage-mon-mark" aria-hidden="true">${esc(pokemon.name.slice(0,1))}</span><strong>${esc(pokemon.name)}</strong><small>Lv.${esc(pokemon.level)}</small></button>`;
- }).join('')||'<p class="pokemon-storage-empty">No Pokémon currently listed in this box.</p>';
+ $('storageBoxName').textContent=label;
+ $('storageSummary').textContent=`${box.length} / ${STORAGE_BOX_SIZE}`;
+ $('storageCount').textContent=`${box.length} / ${STORAGE_BOX_SIZE} (${label})`;
+ $('pokemonStorageList').innerHTML=box.map((id,index)=>{
+  const view=pokemonView(pokemonById(id)),name=view.pokemon.nickname||view.name;
+  return `<button class="pokemon-storage-entry ${id===selectedId?'is-selected':''}" type="button" draggable="true" data-drag-pokemon="${esc(id)}" data-storage-slot="${start+index}" data-select-pokemon="${esc(id)}" data-focus-key="storage-${esc(id)}" aria-pressed="${id===selectedId}" aria-label="Select ${esc(name)}, ${esc(view.name)}, level ${view.level}"><span class="storage-mon-mark ${typeClass(view.types[0])}">${typeIcon(view.types[0])}</span><strong>${esc(name)}${shinyMark(view.pokemon)}</strong><small>Lv.${view.level}</small></button>`;
+ }).join('')||'<p class="pokemon-storage-empty">No Pokémon in this box. Drop one here to store it.</p>';
 }
-function pokemonTypeTag(type){return `<span class="pokemon-type-tag type-${esc(type).toLowerCase()}">${esc(type)}</span>`;}
-function pokemonDisplayName(pokemon){return pokemon.name.toLowerCase().replace(/\b[a-z]/g,letter=>letter.toUpperCase());}
 function renderHudParty(){
- const capacity=pokemonParty.partyLimit;
- const slots=Array.from({length:capacity},(_,index)=>pokemonById.get(pokemonParty.activeParty[index])||null);
- const active=slots.filter(Boolean);
- $('hudPartyCount').textContent=String(active.length);
- $('hudPartyList').innerHTML=slots.map((pokemon,index)=>{
-  if(!pokemon)return `<button class="hud-party-card is-empty" type="button" data-add-from-storage aria-label="Add a Pokémon from storage to party slot ${index+1}" ${pokemonParty.storage.length&&active.length<capacity?'':'disabled'}><span class="hud-party-art is-empty" aria-hidden="true">＋</span><span class="hud-party-copy"><strong>EMPTY SLOT</strong><small>ADD POKÉMON</small></span></button>`;
-  const name=pokemonDisplayName(pokemon);
-  return `<button class="hud-party-card ${pokemon.id===selectedPartyPokemonId?'is-selected':''}" type="button" data-hud-party-pokemon="${esc(pokemon.id)}" aria-pressed="${pokemon.id===selectedPartyPokemonId}" aria-label="Select ${esc(name)}, level ${esc(pokemon.level)}"><span class="hud-party-art type-${esc(pokemon.types[0]).toLowerCase()}" aria-hidden="true">${esc(name.slice(0,1))}</span><span class="hud-party-copy"><strong>${esc(name)}</strong><small>Lv. ${esc(pokemon.level)}</small><span class="hud-party-tags">${pokemon.types.map(pokemonTypeTag).join('')}</span></span></button>`;
- }).join('')||'<p class="hud-party-empty">No Pokémon in the active party.</p>';
+ const selectedId=selectedPokemon()?.id;
+ $('hudPartyCount').textContent=String(state.pokemonParty.length);
+ $('hudPartyList').innerHTML=Array.from({length:pokemonEngine.PARTY_LIMIT},(_,index)=>{
+  const pokemon=pokemonById(state.pokemonParty[index]);
+  if(!pokemon)return `<button class="hud-party-card is-empty" type="button" ${emptySlotAction()} aria-label="Add a Pokémon to party slot ${index+1}"><span class="hud-party-art is-empty" aria-hidden="true">＋</span><span class="hud-party-copy"><strong>EMPTY SLOT</strong><small>${state.pokemonStorage.length?'ADD FROM STORAGE':'NEW POKÉMON'}</small></span></button>`;
+  const {name,level,types,hp,hpLimit}=pokemonView(pokemon),label=pokemon.nickname||name,selected=pokemon.id===selectedId;
+  return `<button class="hud-party-card ${selected?'is-selected':''}" type="button" data-select-pokemon="${esc(pokemon.id)}" aria-pressed="${selected}" aria-label="Select ${esc(label)}, level ${level}"><span class="hud-party-art ${typeClass(types[0])}">${typeIcon(types[0])}</span><span class="hud-party-copy"><strong>${esc(label)}</strong><small>Lv. ${level} · HP ${hp}/${hpLimit}</small><span class="hud-party-tags">${types.map(pokemonTypeTag).join('')}</span></span></button>`;
+ }).join('');
 }
-function addPartyPokemonFromStorage(){
- if(!pokemonParty.storage.length||pokemonParty.activeParty.length>=pokemonParty.partyLimit)return;
- const storageIndex=selectedStorageBoxIndex*pokemonStorageCapacity;
- const addedId=pokemonParty.storage[storageIndex];
- if(!pokemonById.has(addedId))return;
- pokemonParty.storage.splice(storageIndex,1);
- pokemonParty.activeParty.push(addedId);
- pokemonParty.capturedCount=pokemonParty.storage.length;
- selectedPartyPokemonId=addedId;
- renderPokemonParty();
+// An empty place takes the first Pokémon of the box shown, or opens the creation of a new one.
+function emptySlotAction(){return state.pokemonStorage.length?'data-add-from-storage':'data-new-pokemon';}
+function addPartyPokemonFromStorage(){movePokemon(state.pokemonStorage[selectedStorageBoxIndex*STORAGE_BOX_SIZE]||state.pokemonStorage[0],'party',state.pokemonParty.length);}
+function movePokemon(id,list,index){
+ const roster=pokemonEngine.move(pokemonRoster(),id,list,index);if(!roster)return false;
+ setPokemonRoster(roster);selectedPokemonId=id;
+ const stored=state.pokemonStorage.indexOf(id);if(stored>=0)selectedStorageBoxIndex=Math.floor(stored/STORAGE_BOX_SIZE);
+ renderPokemonParty();save();return true;
 }
-function pokemonStorageDropIndex(boxIndex){
- if(!Number.isInteger(boxIndex)||boxIndex<0||boxIndex>=pokemonStorageBoxCount())return null;
- const boxStart=boxIndex*pokemonStorageCapacity;
- const boxLength=Math.max(0,Math.min(pokemonStorageCapacity,pokemonParty.storage.length-boxStart));
- if(boxLength<pokemonStorageCapacity)return boxStart+boxLength;
- return pokemonParty.storage.length;
+function updatePokemon(id,changes){
+ state.pokemon=pokemonEngine.normalizeRoster({...pokemonRoster(),pokemon:state.pokemon.map(pokemon=>pokemon.id===id?{...pokemon,...changes}:pokemon)}).pokemon;
+ renderPokemonParty();save();
 }
-function movePokemonFromStorageToParty(pokemonId,slotIndex){
- const storageIndex=pokemonParty.storage.indexOf(pokemonId);
- if(storageIndex<0||!Number.isInteger(slotIndex)||slotIndex<0||slotIndex>=pokemonParty.partyLimit)return false;
- const displacedPokemonId=pokemonParty.activeParty[slotIndex];
- if(displacedPokemonId){
-  pokemonParty.storage[storageIndex]=displacedPokemonId;
-  pokemonParty.activeParty[slotIndex]=pokemonId;
- }else{
-  if(slotIndex!==pokemonParty.activeParty.length||pokemonParty.activeParty.length>=pokemonParty.partyLimit)return false;
-  pokemonParty.storage.splice(storageIndex,1);
-  pokemonParty.activeParty.push(pokemonId);
- }
- pokemonParty.capturedCount=pokemonParty.storage.length;
- selectedPartyPokemonId=pokemonId;
- renderPokemonParty();
- return true;
-}
-function movePokemonFromPartyToStorage(pokemonId,boxIndex){
- const partyIndex=pokemonParty.activeParty.indexOf(pokemonId);
- const storageIndex=pokemonStorageDropIndex(boxIndex);
- if(partyIndex<0||storageIndex===null)return false;
- pokemonParty.activeParty.splice(partyIndex,1);
- pokemonParty.storage.splice(storageIndex,0,pokemonId);
- pokemonParty.capturedCount=pokemonParty.storage.length;
- if(selectedPartyPokemonId===pokemonId&&pokemonParty.activeParty.length){
-  selectedPartyPokemonId=pokemonParty.activeParty[Math.min(partyIndex,pokemonParty.activeParty.length-1)];
- }
- selectedStorageBoxIndex=Math.min(Math.floor(storageIndex/pokemonStorageCapacity),pokemonStorageBoxCount()-1);
- renderPokemonParty();
- return true;
-}
-function swapPokemonInParty(pokemonId,slotIndex){
- const sourceIndex=pokemonParty.activeParty.indexOf(pokemonId);
- const targetId=pokemonParty.activeParty[slotIndex];
- if(sourceIndex<0||!Number.isInteger(slotIndex)||slotIndex<0||slotIndex>=pokemonParty.activeParty.length||!targetId||targetId===pokemonId)return false;
- pokemonParty.activeParty[sourceIndex]=targetId;
- pokemonParty.activeParty[slotIndex]=pokemonId;
- renderPokemonParty();
- return true;
-}
-function swapPokemonInStorage(pokemonId,storageIndex){
- const sourceIndex=pokemonParty.storage.indexOf(pokemonId);
- const targetId=pokemonParty.storage[storageIndex];
- if(sourceIndex<0||!Number.isInteger(storageIndex)||storageIndex<0||storageIndex>=pokemonParty.storage.length||!targetId||targetId===pokemonId)return false;
- pokemonParty.storage[sourceIndex]=targetId;
- pokemonParty.storage[storageIndex]=pokemonId;
- renderPokemonParty();
- return true;
-}
+function selectPokemon(id){if(pokemonById(id)){selectedPokemonId=id;renderPokemonParty();}}
+// A click replaces the controls of the tab: the one in use keeps the focus.
 function renderPokemonParty(){
- const selected=pokemonById.get(selectedPartyPokemonId)||pokemonById.get(pokemonParty.activeParty[0]);
- if(!selected)return;
- selectedPartyPokemonId=selected.id;
- const active=pokemonParty.activeParty;
- const capacity=pokemonParty.partyLimit;
- const activeCount=active.length;
- $('partyCount').textContent=`${activeCount} / ${capacity} POKÉMON`;
- $('partyDeckCount').textContent=`(${activeCount} / ${capacity})`;
- $('selectedPokemonName').textContent=selected.name;
- $('dossierPokemonName').textContent=selected.name;
- $('partyDeckSlots').innerHTML=Array.from({length:capacity},(_,index)=>{
-  const pokemonId=active[index],pokemon=pokemonById.get(pokemonId);
-  if(!pokemon)return `<button class="party-deck-slot is-empty" type="button" data-party-drop-slot="${index}" data-add-from-storage aria-label="Drop a Pokémon from storage here, or click to add one to party slot ${index+1}"><span class="party-empty-plus">＋</span><span class="party-empty-copy">DROP FROM STORAGE</span></button>`;
-  const name=pokemonDisplayName(pokemon);
-  return `<button class="party-deck-slot ${pokemon.id===selected.id?'is-selected':''}" type="button" draggable="true" data-drag-party-pokemon="${esc(pokemon.id)}" data-party-drop-slot="${index}" data-select-party-pokemon="${esc(pokemon.id)}" aria-pressed="${pokemon.id===selected.id}" aria-label="Drag ${esc(name)} to storage, or click to select, level ${esc(pokemon.level)}"><span class="party-slot-art" aria-hidden="true">${esc(name.slice(0,1))}</span><span class="party-slot-copy"><strong>${esc(name)}</strong><small>Lv. ${esc(pokemon.level)} · ${esc(pokemon.gender)} · ${esc(pokemon.nickname)}</small><small>HP: ${esc(pokemon.hp)}/${esc(pokemon.maxHp)} · Held: ${esc(pokemon.heldItem)}</small><span class="party-slot-tags">${pokemon.types.map(pokemonTypeTag).join('')}</span></span><span class="party-capture-mark" aria-hidden="true">●</span></button>`;
- }).join('');
- const statNames=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
- const statValues=statNames.map(name=>Number(selected.stats?.[name])||0);
- const radarPoints=statValues.map((value,index)=>{
-  const angle=(Math.PI*2*index/statNames.length)-Math.PI/2,radius=18+Math.max(0,Math.min(1,value/20))*33;
-  return `${(65+Math.cos(angle)*radius).toFixed(1)},${(65+Math.sin(angle)*radius).toFixed(1)}`;
- }).join(' ');
- const radarAxes=statNames.map((name,index)=>{
-  const angle=(Math.PI*2*index/statNames.length)-Math.PI/2,x=65+Math.cos(angle)*57,y=65+Math.sin(angle)*57;
-  const labelX=65+Math.cos(angle)*69,labelY=65+Math.sin(angle)*69;
-  return `<line x1="65" y1="65" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}">${esc(name==='Special Attack'?'Sp.Atk':name==='Special Defense'?'Sp.Def':name)}</text>`;
- }).join('');
- $('pokemonDossier').innerHTML=`<div class="pokemon-profile-main"><div class="pokemon-art-placeholder" role="img" aria-label="Placeholder for ${esc(selected.name)} splash art"><span class="pokemon-art-glow" aria-hidden="true"></span><span class="pokemon-art-mark" aria-hidden="true">${esc(selected.name.slice(0,1))}</span><small>POKÉMON ARTWORK<br>PLACEHOLDER</small></div><div class="pokemon-profile-info"><h3>${esc(selected.name)}</h3><strong class="pokemon-profile-subtitle">(${esc(selected.nickname.toUpperCase())}) · LV. ${esc(selected.level)}</strong><span class="pokemon-species-line">${esc(selected.species||'Pokémon')}</span><div class="pokemon-profile-facts"><span>Type: ${selected.types.map(pokemonTypeTag).join(' ')}</span><span>Nature: ${esc(selected.nature)} · Ability: ${esc(selected.ability)}</span><span>HP: ${esc(selected.hp)} / ${esc(selected.maxHp)} · Injuries: ${esc(selected.injuries)} / 5 · Held Item: ${esc(selected.heldItem)}</span></div></div><div class="pokemon-stat-visual"><svg class="pokemon-stat-radar" viewBox="0 0 130 130" role="img" aria-label="Base stat profile for ${esc(selected.name)}"><g class="pokemon-radar-grid"><polygon points="65,48 79.7,56.5 79.7,73.5 65,82 50.3,73.5 50.3,56.5"/><polygon points="65,31 94.4,48 94.4,82 65,99 35.6,82 35.6,48"/><polygon points="65,14 109.2,39.5 109.2,90.5 65,116 20.8,90.5 20.8,39.5"/></g><g class="pokemon-radar-axes">${radarAxes}</g><polygon class="pokemon-radar-value" points="${radarPoints}"/></svg></div><div class="pokemon-stat-bars">${statNames.map((name,index)=>`<div class="pokemon-stat-row"><strong>${esc(name==='Special Attack'?'SP. ATK':name==='Special Defense'?'SP. DEF':name.toUpperCase())}:</strong><span><i style="--stat-level:${Math.max(4,Math.min(100,statValues[index]*5))}%"></i></span><b>${esc(statValues[index])}</b></div>`).join('')}</div></div><div class="pokemon-derived"><h3>DERIVED CAPABILITIES (PTU MANUAL RULES)</h3><p>${selected.capabilities.map(esc).join(' &nbsp;|&nbsp; ')}</p></div>`;
- $('pokemonMoveGrid').innerHTML=selected.moves.map((move,index)=>`<article class="pokemon-move-card"><span class="pokemon-move-icon type-${esc(move.type).toLowerCase()}" aria-hidden="true">${esc(move.icon||'✦')}</span><div><strong>${index+1}. [${esc(move.name)}]</strong> · ${esc(move.type)} · ${esc(move.category)} · ${esc(move.range)}<small>${esc(move.accuracy)} · ${esc(move.description)}</small></div></article>`).join('')+'<article class="pokemon-move-card is-empty"><span aria-hidden="true">＋</span><div><strong>[+ EMPTY MOVE SLOT]</strong><small>(Learnable / Tutor ready)</small></div></article>';
- renderPokemonStorage();
- $('pokemonAbilitiesContent').innerHTML=`<p><strong>Ability:</strong> ${esc(selected.ability)}</p>`;
- $('pokemonSkillsContent').innerHTML=`<p><strong>Capabilities:</strong> ${selected.intrinsicCapabilities.map(esc).join(', ')}.</p><p><strong>Skills:</strong> ${selected.skills.map(esc).join(', ')}.</p>`;
- renderHudParty();
+ const key=document.activeElement?.dataset?.focusKey,selected=selectedPokemon(),view=selected&&pokemonView(selected);
+ selectedPokemonId=selected?.id||'';
+ const title=view?(selected.nickname||view.name).toUpperCase():'NONE',count=`${state.pokemonParty.length} / ${pokemonEngine.PARTY_LIMIT}`;
+ $('partyCount').textContent=`${count} POKÉMON`;$('partyDeckCount').textContent=`(${count})`;
+ $('selectedPokemonName').textContent=title;$('dossierPokemonName').textContent=view?title:'';
+ $('partyDeckSlots').innerHTML=Array.from({length:pokemonEngine.PARTY_LIMIT},(_,index)=>partySlotMarkup(pokemonById(state.pokemonParty[index]),index)).join('');
+ $('partyManagement').classList.toggle('has-pokemon',Boolean(view));
+ $('pokemonDossier').innerHTML=view?dossierMarkup(view):'<div class="pokemon-empty"><strong>No Pokémon yet</strong><p>Choose a species in the Pokédex search, or start from an empty form.</p><button type="button" class="pokemon-action is-primary" data-new-pokemon>＋ NEW POKÉMON</button></div>';
+ $('pokemonMoveGrid').innerHTML=view?levelUpMovesMarkup(view):'';$('pokemonMovesNote').textContent=view?`LEVEL ${view.level} AND BELOW`:'';
+ $('pokemonAbilitiesContent').innerHTML=view?speciesAbilitiesMarkup(view):'';
+ $('pokemonSkillsContent').innerHTML=view?speciesSkillsMarkup(view):'';
+ renderPokemonStorage();renderHudParty();
+ if(key)document.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
+}
+function partySlotMarkup(pokemon,index){
+ if(!pokemon)return `<button class="party-deck-slot is-empty" type="button" data-party-slot="${index}" ${emptySlotAction()} aria-label="Add a Pokémon to party slot ${index+1}, or drop one here"><span class="party-empty-plus" aria-hidden="true">＋</span><span class="party-empty-copy">[${state.pokemonStorage.length?'+ ADD FROM STORAGE':'+ NEW POKÉMON'}]</span></button>`;
+ const {name,level,types,hp,hpLimit,progress}=pokemonView(pokemon),selected=pokemon.id===selectedPokemon().id,experience=progress.next===null?'MAX':`${pokemon.experience}/${progress.next}`;
+ return `<button class="party-deck-slot ${selected?'is-selected':''}" type="button" draggable="true" data-drag-pokemon="${esc(pokemon.id)}" data-party-slot="${index}" data-select-pokemon="${esc(pokemon.id)}" data-focus-key="party-${esc(pokemon.id)}" aria-pressed="${selected}" aria-label="Select ${esc(pokemon.nickname||name)}, ${esc(name)}, level ${level}"><span class="party-slot-art ${typeClass(types[0])}">${typeIcon(types[0])}</span><span class="party-slot-copy"><strong>${esc(name)}</strong><small class="party-slot-level">Lv. ${level}${genderMark(pokemon)}${shinyMark(pokemon)}</small>${pokemon.nickname?`<small>${esc(pokemon.nickname)}</small>`:''}<small>HP ${hp}/${hpLimit}</small><small>Exp ${experience}</small></span><span class="party-slot-foot"><span class="party-slot-tags">${types.map(pokemonTypeTag).join('')}</span><small>Held: ${esc(pokemon.heldItem||'None')}</small></span><span class="party-capture-mark" aria-hidden="true"></span></button>`;
+}
+// A value kept between two limits, with its marks and its buttons.
+function pokemonCounterMarkup(key,label,value,max){
+ const step=(delta,text)=>`<button type="button" data-pokemon-counter="${key}" data-delta="${delta}" data-focus-key="${key}${delta}" aria-label="${text} ${label}" ${value+delta<0||value+delta>max?'disabled':''}>${delta<0?'−':'＋'}</button>`;
+ return `<div class="pokemon-counter is-${key}"><span>${label}: <strong>${value} / ${max}</strong></span><span class="counter-pips" aria-hidden="true">${Array.from({length:max},(_,index)=>`<i class="${index<value?'is-on':''}"></i>`).join('')}</span><span class="counter-steps">${step(-1,'Lower')}${step(1,'Raise')}</span></div>`;
+}
+function dossierMarkup(view){
+ const {pokemon,species,name,types,nature,progress,level,hp,maxHp,hpLimit,stats,evasion}=view,held=window.PTUItemEngine.findItem(catalogFor('items'),pokemon.heldItem),inParty=state.pokemonParty.includes(pokemon.id);
+ const percent=value=>`${Math.max(0,Math.min(100,value*100)).toFixed(1)}%`,fact=(label,html)=>`<span>${label}: ${html}</span>`,note=text=>`<div class="validation-item">${text}</div>`;
+ const size=species?[species.size,species.height,species.weight].filter(Boolean).join(' · '):'',highest=Math.max(15,...STAT_NAMES.map(stat=>stats[stat].total));
+ const statRow=stat=>{
+  const {base,added,total}=stats[stat],change=pokemonEngine.natureChanges(nature)[stat]||0,key=stat.toLowerCase().replace(' ','-'),label=stat.toUpperCase().replace('SPECIAL','SP.');
+  const step=(delta,verb,disabled)=>`<button type="button" data-pokemon-stat="${stat}" data-delta="${delta}" data-focus-key="${key}${delta}" aria-label="${verb} one point ${delta>0?'to':'from'} ${stat}" ${disabled?'disabled':''}>${delta<0?'−':'＋'}</button>`;
+  return `<div class="pokemon-stat-row stat-${key}"><strong>${label}${change?`<i class="nature-mark ${change>0?'is-up':'is-down'}" role="img" aria-label="${change>0?'Raised':'Lowered'} by its Nature">${change>0?'▲':'▼'}</i>`:''}</strong>${step(-1,'Remove',!added)}<span class="pokemon-stat-bar" aria-hidden="true"><i style="width:${percent(base/highest)}"></i><i class="is-added" style="width:${percent(added/highest)}"></i></span>${step(1,'Add',view.used>=view.points)}<b>${total}</b><small>${base}${added?` + ${added}`:''}</small></div>`;
+ };
+ return `<div class="pokemon-profile ${typeClass(types[0])}">
+ <div class="pokemon-art" role="img" aria-label="${esc(name)}, ${esc(types.join(' and '))} Type">${typeIcon(types[0])}${types[1]?`<span class="pokemon-art-second ${typeClass(types[1])}">${typeIcon(types[1])}</span>`:''}${pokemon.shiny?'<span class="pokemon-art-shiny">✦ SHINY</span>':''}<small>${esc(name)}</small></div>
+ <div class="pokemon-profile-info">
+  <div class="pokemon-profile-head"><div><h3>${esc(name)}${genderMark(pokemon)}</h3><strong class="pokemon-profile-subtitle">${pokemon.nickname?`(${esc(pokemon.nickname)}) · `:''}LV. ${level}</strong>${size?`<span class="pokemon-species-line">${esc(size)}</span>`:''}</div>
+  <div class="pokemon-actions">${species?`<button type="button" class="pokemon-action" data-pokemon-entry>ENTRY</button>`:''}<button type="button" class="pokemon-action" data-edit-pokemon data-focus-key="edit">EDIT</button><button type="button" class="pokemon-action" data-store-pokemon data-focus-key="store" ${!inParty&&state.pokemonParty.length>=pokemonEngine.PARTY_LIMIT?'disabled':''}>${inParty?'TO STORAGE':'TO PARTY'}</button><button type="button" class="pokemon-action is-danger" data-release-pokemon>RELEASE</button></div></div>
+  <div class="pokemon-profile-facts">${fact('Type',types.map(pokemonTypeTag).join(' ')||'—')}${fact('Nature',`<strong>${nature?esc(natureLabel(nature)):'—'}</strong>`)}${fact('Held Item',held?`<button type="button" class="feature-rules-link" data-item-rules="${esc(pokemon.heldItem)}">${esc(pokemon.heldItem)}</button>`:`<strong>${esc(pokemon.heldItem||'None')}</strong>`)}</div>
+  <div class="pokemon-vitals">
+   <label class="pokemon-vital is-hp"><span>HP <span class="vital-value"><input type="number" inputmode="numeric" data-pokemon-value="hp" data-focus-key="hp" value="${hp}" max="${hpLimit}" aria-label="Current Hit Points"> / ${hpLimit}${hpLimit<maxHp?` <small>of ${maxHp}</small>`:''}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(hp/maxHp)}"></i><i class="is-injury" style="width:${percent(1-hpLimit/maxHp)}"></i></span></label>
+   <label class="pokemon-vital is-experience"><span>EXP <span class="vital-value"><input type="number" inputmode="numeric" min="0" data-pokemon-value="experience" data-focus-key="experience" value="${pokemon.experience}" aria-label="Total Experience">${progress.next===null?' MAX':` / ${progress.next}`}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(progress.ratio)}"></i></span></label>
+   ${pokemonCounterMarkup('injuries','Injuries',pokemon.injuries,pokemonEngine.MAX_INJURIES)}${pokemonCounterMarkup('loyalty','Loyalty',pokemon.loyalty,pokemonEngine.LOYALTY.max)}
+  </div>
+ </div>
+ <div class="pokemon-stat-visual">${radarMarkup(STAT_NAMES.map(stat=>({label:STAT_LABELS[stat],value:stats[stat].total})),`Stats of ${name}`)}</div>
+ <div class="pokemon-stat-bars">${STAT_NAMES.map(statRow).join('')}<p class="pokemon-stat-points ${view.used>view.points?'is-over':''}">STAT POINTS <strong>${view.used} / ${view.points}</strong></p></div>
+ </div>
+ <div class="validation">${pokemonProblems(view).map(text=>note(esc(text))).join('')}</div>
+ ${species?`<div class="pokemon-derived"><h4>DERIVED CAPABILITIES</h4><p>${[...Object.entries(species.capabilities).map(([id,value])=>`${elementLink('capability',id)}: <strong>${esc(value)}${species.capabilityNotes?.[id]?` (${esc(species.capabilityNotes[id])})`:''}</strong>`),...(species.weightClass?[`Weight Class: <strong>${esc(species.weightClass)}</strong>`]:[]),...Object.entries({Physical:evasion.physical,Special:evasion.special,Speed:evasion.speed}).map(([label,value])=>`${label} Evasion: <strong>+${value}</strong>`)].map(text=>`<span>${text}</span>`).join('')}</p></div>`:''}
+ ${pokemon.notes?`<div class="pokemon-derived"><h4>NOTES</h4><p class="pokemon-notes">${esc(pokemon.notes)}</p></div>`:''}`;
+}
+// What doesn't follow the rules. The sheet reports it and changes nothing.
+function pokemonProblems({pokemon,name,species,outOfRules,stats,points,used}){
+ const vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0);
+ return [
+  outOfRules&&(species?`${name} isn't in the rules of this Trainer (${rulesVersionName(state.rulesVersion)}). Its entry comes from another version.`:`${name} isn't in any rules version of this site: its Base Stats are unknown.`),
+  species&&!pokemon.nature&&'Choose a Nature with EDIT.',
+  used>points?`${used-points} Stat point(s) over budget.`:used<points&&`${points-used} Stat point(s) to spend.`,
+  ...pokemonEngine.relationProblems(stats).map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`),
+  vitamins>pokemonEngine.VITAMIN_LIMIT&&`${vitamins} Vitamins used. Only ${pokemonEngine.VITAMIN_LIMIT} have an effect, or 7 with Dietician (Core pp. 131, 299).`
+ ].filter(Boolean);
+}
+// Moves the species learns by itself up to this Level, the latest first.
+function levelUpMovesMarkup({species,level}){
+ const learned=Object.entries(species?.levelUpMoves||{}).filter(([at])=>at==='Evo'||Number(at)<=level).sort(([a],[b])=>(Number(b)||0)-(Number(a)||0)).flatMap(([at,ids])=>ids.map(id=>({at,move:listElement('move',{id})}))).filter(({move})=>move);
+ return learned.map(({at,move})=>{
+  const dice=window.PTU_CATALOG.damageChart[move.damageBase]?.dice;
+  return `<article class="pokemon-move-card ${typeClass(move.type)}">${typeIcon(move.type)}<div><p><strong>${elementLink('move',move.id)}</strong> ${esc([move.type,move.damageClass,move.frequency].filter(Boolean).join(' · '))}</p><small>${esc([at==='Evo'?'On Evolution':`Level ${at}`,move.ac&&`AC ${move.ac}`,move.damageBase&&`DB ${move.damageBase}${dice?` (${dice})`:''}`,move.range].filter(Boolean).join(' · '))}</small></div></article>`;
+ }).join('')||'<p class="pokemon-panel-empty">This species learns no Move by itself at this Level.</p>';
+}
+function speciesAbilitiesMarkup({species,level}){
+ const slots=pokemonEngine.abilitySlots(level);
+ return `<p>At Level ${level}: <strong>${slots} ${slots>1?'Abilities':'Ability'}</strong></p>${Object.entries(species?.abilities||{}).filter(([,entries])=>entries.length).map(([tier,entries])=>`<p><span>${tier.toUpperCase()}</span> ${entries.map(speciesAbilityLink).join(' · ')}</p>`).join('')}`;
+}
+function speciesSkillsMarkup({species}){
+ if(!species)return '';
+ return `${species.specialCapabilities?.length?`<p><span>CAPABILITIES</span> ${species.specialCapabilities.map(specialCapabilityLink).join(' · ')}</p>`:''}<div class="pokemon-skill-list">${Object.entries(species.skills).map(([skill,roll])=>`<div><span>${esc(skill)}</span><b>${esc(roll)}</b></div>`).join('')}</div>`;
 }
 function selectPokemonStorageBox(index){
  if(!Number.isInteger(index)||index<0||index>=pokemonStorageBoxCount())return false;
- selectedStorageBoxIndex=index;
- renderPokemonStorage();
- return true;
+ selectedStorageBoxIndex=index;renderPokemonStorage();return true;
 }
-let activePokemonDrag=null;
-function pokemonDropTargetFor(element){
- if(!(element instanceof Element))return null;
- const target=element.closest('[data-party-drop-slot],[data-storage-pokemon-slot],[data-storage-drop-box],[data-storage-box]');
- return activePokemonDrag?.source==='party'&&target?.hasAttribute('data-storage-pokemon-slot')
-  ?target.closest('[data-storage-drop-box]')
-  :target;
+
+// The form that creates a Pokémon, or changes the one whose id it holds.
+let editedPokemonId=null;
+const pokemonDialog=$('pokemonDialog');
+const pokemonForm=$('pokemonForm');
+// A species is found by the name of its entry, or by the one its forms share.
+function findSpecies(name){const list=catalogFor('species');return list.find(entry=>sameName(entry.name,name))||list.find(entry=>sameName(entry.species,name));}
+// The species of the form. One that only another rules version has keeps its name in the field.
+function editedSpecies(){const kept=pokemonById(editedPokemonId),name=pokemonForm.elements.species.value;return findSpecies(name)||(kept&&sameName(name,kept.speciesName)?pokemonView(kept).species:undefined);}
+function openPokemonForm(pokemon,speciesName=''){
+ editedPokemonId=pokemon?.id??null;pokemonForm.reset();
+ const fields=pokemonForm.elements,chart=window.PTU_CATALOG.experienceChart,experience=pokemon?.experience??0;
+ $('pokemonDialogTitle').textContent=pokemon?`Edit ${pokemon.nickname||pokemonView(pokemon).name}`:'New Pokémon';
+ fields.nature.innerHTML=`<option value="">Choose a Nature…</option>${catalogFor('natures').map(nature=>`<option value="${esc(nature.id)}">${esc(natureLabel(nature))}</option>`).join('')}`;
+ $('pokemonVitamins').innerHTML=catalogFor('items').filter(item=>item.baseStat).map(item=>`<label class="equipment-editor-field"><span>${esc(item.name)} · ${esc(STAT_LABELS[item.baseStat])}</span><input type="number" inputmode="numeric" min="0" max="99" data-vitamin="${esc(item.id)}" value="${Number(pokemon?.vitamins[item.id])||0}"></label>`).join('');
+ Object.entries({species:pokemon?pokemonView(pokemon).name:speciesName,nickname:pokemon?.nickname??'',level:pokemonEngine.levelFor(chart,experience),experience,nature:pokemon?.nature??'',loyalty:pokemon?.loyalty??pokemonEngine.LOYALTY.start,heldItem:pokemon?.heldItem??'',notes:pokemon?.notes??''}).forEach(([name,value])=>{fields[name].value=value;});
+ fields.shiny.checked=Boolean(pokemon?.shiny);renderPokemonGenders(pokemon?.gender);fields.species.setCustomValidity('');
+ pokemonDialog.showModal();(pokemon||speciesName?fields.nickname:fields.species).focus();
 }
-function canDropPokemon(target){
- if(!activePokemonDrag||!target)return false;
- if(activePokemonDrag.source==='storage'&&target.hasAttribute('data-storage-pokemon-slot')){
-  const sourceIndex=pokemonParty.storage.indexOf(activePokemonDrag.id);
-  const targetIndex=Number(target.dataset.storagePokemonSlot);
-  return sourceIndex>=0&&Number.isInteger(targetIndex)&&targetIndex>=0&&targetIndex<pokemonParty.storage.length&&sourceIndex!==targetIndex;
- }
- if(activePokemonDrag.source==='storage'&&target.hasAttribute('data-party-drop-slot')){
-  const slotIndex=Number(target.dataset.partyDropSlot);
-  return pokemonParty.storage.includes(activePokemonDrag.id)
-   &&Number.isInteger(slotIndex)
-   &&slotIndex>=0
-   &&slotIndex<pokemonParty.partyLimit
-   &&(slotIndex<pokemonParty.activeParty.length
-    ||slotIndex===pokemonParty.activeParty.length&&pokemonParty.activeParty.length<pokemonParty.partyLimit);
- }
- if(activePokemonDrag.source==='party'){
- if(target.hasAttribute('data-party-drop-slot')){
-  const slotIndex=Number(target.dataset.partyDropSlot);
-  const sourceIndex=pokemonParty.activeParty.indexOf(activePokemonDrag.id);
-  return sourceIndex>=0&&Number.isInteger(slotIndex)&&slotIndex>=0&&slotIndex<pokemonParty.activeParty.length&&pokemonParty.activeParty[slotIndex]!==activePokemonDrag.id;
- }
-  const boxIndex=Number(target.dataset.storageDropBox??target.dataset.storageBox);
-  return pokemonParty.activeParty.includes(activePokemonDrag.id)&&pokemonStorageDropIndex(boxIndex)!==null;
- }
- return false;
+// Only the genders the species can have.
+function renderPokemonGenders(chosen=pokemonForm.elements.gender.value){
+ const ratio=editedSpecies()?.genderRatio,genders=pokemonEngine.genders(ratio),field=pokemonForm.elements.gender;
+ field.innerHTML=`<option value="">${genders.length?'Unknown':esc(ratio)}</option>${genders.map(gender=>`<option ${gender===chosen?'selected':''}>${gender}</option>`).join('')}`;
+ field.disabled=!genders.length;
 }
-function clearPokemonDropTargets(){
- pokemonPartyView.querySelectorAll('.is-pokemon-drop-target').forEach(target=>target.classList.remove('is-pokemon-drop-target'));
-}
-const hudPartyList=$('hudPartyList');
-hudPartyList.addEventListener('click',event=>{
- const target=event.target instanceof Element?event.target.closest('button'):null;
- if(!target)return;
- if(target.dataset.hudPartyPokemon&&pokemonById.has(target.dataset.hudPartyPokemon)){
-  selectedPartyPokemonId=target.dataset.hudPartyPokemon;
-  renderHudParty();
- }else if(target.hasAttribute('data-add-from-storage'))addPartyPokemonFromStorage();
+pokemonForm.addEventListener('input',event=>{
+ const {name,value}=event.target,fields=pokemonForm.elements,chart=window.PTU_CATALOG.experienceChart;
+ if(name==='level'&&value)fields.experience.value=pokemonEngine.experienceFor(chart,value);
+ if(name==='experience')fields.level.value=pokemonEngine.levelFor(chart,Number(value)||0);
+ if(name==='species'){fields.species.setCustomValidity('');renderPokemonGenders();}
 });
+pokemonForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const fields=pokemonForm.elements,species=editedSpecies();
+ if(!species){fields.species.setCustomValidity('No entry of the Pokédex has this name.');fields.species.reportValidity();return;}
+ const values={
+  speciesId:species.id,speciesName:species.name,gender:fields.gender.value,shiny:fields.shiny.checked,
+  ...Object.fromEntries(['nickname','nature','experience','loyalty','heldItem','notes'].map(name=>[name,fields[name].value.trim()])),
+  vitamins:Object.fromEntries([...pokemonForm.querySelectorAll('[data-vitamin]')].map(field=>[field.dataset.vitamin,field.value]))
+ };
+ if(editedPokemonId){
+  // Vitamins that don't raise a Base Stat aren't in the form.
+  const {id,vitamins}=pokemonById(editedPokemonId);updatePokemon(id,{...values,vitamins:{...vitamins,...values.vitamins}});
+ }else{setPokemonRoster(pokemonEngine.add(pokemonRoster(),values));selectedPokemonId=state.pokemon.at(-1).id;renderPokemonParty();save();}
+ pokemonDialog.close();
+});
+pokemonDialog.addEventListener('click',event=>{
+ if(event.target===pokemonDialog||event.target.closest('[data-close-pokemon-form]'))pokemonDialog.close();
+ if(event.target.closest('[data-roll-nature]'))pokemonForm.elements.nature.value=pokemonEngine.rollNature(catalogFor('natures')).id;
+});
+
+// Where a dragged Pokémon would go. One of the party dropped on a box joins its end; inside the storage, two Pokémon swap.
+let draggedPokemonId=null;
+function pokemonDropTarget(element){
+ const target=element instanceof Element?element.closest('[data-party-slot],[data-storage-slot],[data-storage-drop-box],[data-storage-box]'):null;
+ if(!target||!draggedPokemonId)return null;
+ if(target.dataset.partySlot!==undefined)return {target,list:'party',index:Number(target.dataset.partySlot)};
+ if(target.dataset.storageSlot!==undefined&&state.pokemonStorage.includes(draggedPokemonId))return {target,list:'storage',index:Number(target.dataset.storageSlot)};
+ return {target:target.closest('[data-storage-drop-box]')||target,list:'storage',index:state.pokemonStorage.length};
+}
+function allowedPokemonDrop(element){const place=pokemonDropTarget(element);return place&&pokemonEngine.move(pokemonRoster(),draggedPokemonId,place.list,place.index)?place:null;}
+function markPokemonDropTarget(target){
+ pokemonPartyView.querySelectorAll('.is-pokemon-drop-target').forEach(other=>{if(other!==target)other.classList.remove('is-pokemon-drop-target');});
+ target?.classList.add('is-pokemon-drop-target');
+}
 const pokemonPartyView=$('partyManagement');
-pokemonPartyView.addEventListener('click',event=>{
- const target=event.target instanceof Element?event.target.closest('button'):null;
- if(!target)return;
- if(target.dataset.storageBox!==undefined){
-  if(selectPokemonStorageBox(Number(target.dataset.storageBox)))$(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();
-  return;
- }
- if(target.dataset.selectPartyPokemon){
-  if(pokemonById.has(target.dataset.selectPartyPokemon)){selectedPartyPokemonId=target.dataset.selectPartyPokemon;renderPokemonParty();}
-  return;
- }
- if(target.hasAttribute('data-add-from-storage'))addPartyPokemonFromStorage();
+for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('click',event=>{
+ const button=event.target instanceof Element?event.target.closest('button'):null,pokemon=selectedPokemon();
+ if(!button)return;
+ const {dataset}=button;
+ if(dataset.selectPokemon)selectPokemon(dataset.selectPokemon);
+ else if('addFromStorage' in dataset)addPartyPokemonFromStorage();
+ else if('newPokemon' in dataset)openPokemonForm(null,findSpecies($('pokedexName').value)?.name||'');
+ else if(dataset.storageBox!==undefined){if(selectPokemonStorageBox(Number(dataset.storageBox)))$(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();}
+ else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
+ else if('editPokemon' in dataset)openPokemonForm(pokemon);
+ else if('storePokemon' in dataset){const list=state.pokemonParty.includes(pokemon.id)?'storage':'party';movePokemon(pokemon.id,list,pokemonRoster()[list].length);}
+ else if('releasePokemon' in dataset){if(confirm(`Release ${pokemon.nickname||pokemonView(pokemon).name}? Its record is deleted.`)){setPokemonRoster(pokemonEngine.release(pokemonRoster(),pokemon.id));renderPokemonParty();save();}}
+ else if(dataset.pokemonStat){
+  const stat=dataset.pokemonStat,{used,points}=pokemonView(pokemon),delta=Number(dataset.delta),added=(pokemon.statPoints[stat]||0)+delta;
+  if(added>=0&&(delta<0||used<points))updatePokemon(pokemon.id,{statPoints:{...pokemon.statPoints,[stat]:added}});
+ }else if(dataset.pokemonCounter)changePokemonCounter(pokemon,dataset.pokemonCounter,Number(dataset.delta));
+});
+// An Injury lowers the Hit Points to its new limit, and healing it doesn't give them back (Core p. 250).
+function changePokemonCounter(pokemon,key,delta){
+ const value=pokemon[key]+delta,{maxHp}=pokemonView(pokemon);
+ updatePokemon(pokemon.id,{[key]:value,...(key==='injuries'&&{damage:Math.max(pokemon.damage,maxHp-pokemonEngine.injuredHitPoints(maxHp,Math.max(pokemon.injuries,value)))})});
+}
+pokemonPartyView.addEventListener('change',event=>{
+ const key=event.target.dataset.pokemonValue,pokemon=selectedPokemon(),value=Number(event.target.value);if(!key)return;
+ if(event.target.value===''||!Number.isFinite(value)){renderPokemonParty();return;}
+ if(key==='experience')updatePokemon(pokemon.id,{experience:value});
+ else{const {maxHp,hpLimit}=pokemonView(pokemon);updatePokemon(pokemon.id,{damage:maxHp-Math.min(hpLimit,Math.floor(value))});}
 });
 pokemonPartyView.addEventListener('keydown',event=>{
  const target=event.target instanceof Element?event.target.closest('[data-storage-box]'):null;
  if(!target)return;
- const count=pokemonStorageBoxCount();
- let next=Number(target.dataset.storageBox);
- if(event.key==='ArrowRight')next=(next+1)%count;
- else if(event.key==='ArrowLeft')next=(next-1+count)%count;
- else if(event.key==='Home')next=0;
- else if(event.key==='End')next=count-1;
- else return;
- event.preventDefault();
- selectPokemonStorageBox(next);
- $(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();
+ const count=pokemonStorageBoxCount(),current=Number(target.dataset.storageBox),next={ArrowRight:(current+1)%count,ArrowLeft:(current-1+count)%count,Home:0,End:count-1}[event.key];
+ if(next===undefined)return;
+ event.preventDefault();selectPokemonStorageBox(next);$(`pokemonStorageTab-${next}`).focus();
 });
 pokemonPartyView.addEventListener('dragstart',event=>{
- const source=event.target instanceof Element?event.target.closest('[data-drag-storage-pokemon],[data-drag-party-pokemon]'):null;
+ const source=event.target instanceof Element?event.target.closest('[data-drag-pokemon]'):null;
  if(!source)return;
- const isStorageSource=source.dataset.dragStoragePokemon!==undefined;
- const pokemonId=isStorageSource?source.dataset.dragStoragePokemon:source.dataset.dragPartyPokemon;
- if(!pokemonById.has(pokemonId)){event.preventDefault();return;}
- activePokemonDrag={id:pokemonId,source:isStorageSource?'storage':'party'};
- event.dataTransfer.effectAllowed='move';
- event.dataTransfer.setData('text/plain',pokemonId);
+ draggedPokemonId=source.dataset.dragPokemon;
+ event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',draggedPokemonId);
  source.classList.add('is-dragging');
 });
 pokemonPartyView.addEventListener('dragend',()=>{
- activePokemonDrag=null;
+ draggedPokemonId=null;markPokemonDropTarget(null);
  pokemonPartyView.querySelectorAll('.is-dragging').forEach(source=>source.classList.remove('is-dragging'));
- clearPokemonDropTargets();
 });
 pokemonPartyView.addEventListener('dragover',event=>{
- const target=pokemonDropTargetFor(event.target);
- const canDrop=canDropPokemon(target);
- pokemonPartyView.querySelectorAll('.is-pokemon-drop-target').forEach(dropTarget=>{
-  if(dropTarget!==target)dropTarget.classList.remove('is-pokemon-drop-target');
- });
- if(!canDrop){target?.classList.remove('is-pokemon-drop-target');return;}
- event.preventDefault();
- event.dataTransfer.dropEffect='move';
- target.classList.add('is-pokemon-drop-target');
+ const place=allowedPokemonDrop(event.target);markPokemonDropTarget(place?.target);
+ if(place){event.preventDefault();event.dataTransfer.dropEffect='move';}
 });
-pokemonPartyView.addEventListener('dragleave',event=>{
- const target=pokemonDropTargetFor(event.target);
- if(target&&!target.contains(event.relatedTarget))target.classList.remove('is-pokemon-drop-target');
-});
+pokemonPartyView.addEventListener('dragleave',event=>{if(!pokemonPartyView.contains(event.relatedTarget))markPokemonDropTarget(null);});
 pokemonPartyView.addEventListener('drop',event=>{
- const target=pokemonDropTargetFor(event.target);
- if(!canDropPokemon(target))return;
- event.preventDefault();
- if(activePokemonDrag.source==='storage'){
-  if(target.hasAttribute('data-storage-pokemon-slot'))swapPokemonInStorage(activePokemonDrag.id,Number(target.dataset.storagePokemonSlot));
-  else movePokemonFromStorageToParty(activePokemonDrag.id,Number(target.dataset.partyDropSlot));
- }else if(target.hasAttribute('data-party-drop-slot')){
-  swapPokemonInParty(activePokemonDrag.id,Number(target.dataset.partyDropSlot));
- }else{
-  const boxIndex=Number(target.dataset.storageDropBox??target.dataset.storageBox);
-  movePokemonFromPartyToStorage(activePokemonDrag.id,boxIndex);
- }
- clearPokemonDropTargets();
+ const place=allowedPokemonDrop(event.target);if(!place)return;
+ event.preventDefault();movePokemon(draggedPokemonId,place.list,place.index);
 });
 function activateTab(tab){
  const allowed=['trainerHud','equipmentMoves','partyManagement','trainerClasses','skillsAndEdges','itemsGear'];

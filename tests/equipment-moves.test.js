@@ -26,8 +26,8 @@ test('equipment socket locations are centralized and all configured slots render
 });
 
 test('equipment silhouettes are bundled, selectable in edit mode, and persisted',()=>{
- for(const name of ['trainer-silhouette-a.png','trainer-silhouette-b.png'])assert.ok(fs.existsSync(`assets/equipment/${name}`),`missing ${name}`);
- assert.match(html,/id="equipmentSilhouette" src="assets\/equipment\/trainer-silhouette-a\.png"/);
+ for(const name of ['trainer-silhouette-a.webp','trainer-silhouette-b.webp'])assert.ok(fs.existsSync(`assets/equipment/${name}`),`missing ${name}`);
+ assert.match(html,/id="equipmentSilhouette" src="assets\/equipment\/trainer-silhouette-a\.webp"/);
  assert.match(html,/id="equipmentSilhouetteChoices"[^>]*hidden/);
  assert.match(app,/const EQUIPMENT_SILHOUETTES=\[/);
  assert.match(app,/silhouetteId=EQUIPMENT_SILHOUETTES\.some/);

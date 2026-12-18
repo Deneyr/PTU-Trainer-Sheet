@@ -19,36 +19,42 @@ items:
   - id: hp-up
     name: HP Up
     cost: 4900
+    baseStat: HP
     effect: Raise the user’s HP Base Stat 1.
     sourcePage: "299"
 
   - id: protein
     name: Protein
     cost: 4900
+    baseStat: Attack
     effect: Raise the user’s Attack Base Stat 1.
     sourcePage: "299"
 
   - id: iron
     name: Iron
     cost: 4900
+    baseStat: Defense
     effect: Raise the user’s Defense Base Stat 1.
     sourcePage: "299"
 
   - id: calcium
     name: Calcium
     cost: 4900
+    baseStat: Special Attack
     effect: Raise the user’s Special Attack Base Stat 1.
     sourcePage: "299"
 
   - id: zinc
     name: Zinc
     cost: 4900
+    baseStat: Special Defense
     effect: Raise the user’s Special Defense Base Stat 1.
     sourcePage: "299"
 
   - id: carbos
     name: Carbos
     cost: 4900
+    baseStat: Speed
     effect: Raise the user’s Speed Base Stat 1.
     sourcePage: "299"
 

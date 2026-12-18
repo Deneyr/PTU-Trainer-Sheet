@@ -5,12 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#071a22" />
   <title>Pokémon Tabletop United // Trainer Profile</title>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="type-icon-normal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></symbol>
+    <symbol id="type-icon-fire" viewBox="0 0 24 24"><path d="M13.5 2c.6 4-4 5.8-4.3 10 0 1.2.3 2 .8 2.8C8.7 14.3 8 13.2 7.9 11.6 6 13 5 14.8 5 16.6 5 20 8.2 22 12 22s7-2.1 7-5.8c0-3.7-2.3-5-3-8-.5 1.3-1 2-1.9 2.6C15 7.5 15.2 4.4 13.5 2z"/></symbol>
+    <symbol id="type-icon-water" viewBox="0 0 24 24"><path d="M12 2c4 5.4 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7.6 7-13z"/></symbol>
+    <symbol id="type-icon-grass" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.5 3C9 3 4 8 4 14c0 1.8.5 3.3 1.3 4.4L3 20.9 4.4 22l2.3-2.6c1.1.4 2.3.6 3.5.6C17.5 20 20.5 13 20.5 3zM7 17c1.6-4.6 4.8-7.7 9-9.7-3.2 3-5.8 6-7.2 10.1z"/></symbol>
+    <symbol id="type-icon-electric" viewBox="0 0 24 24"><path d="M14.5 2 5 13.4h5.6L8.8 22 19 10h-6.2z"/></symbol>
+    <symbol id="type-icon-ice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.2 4.2 12 7l2.8-2.8M9.2 19.8 12 17l2.8 2.8"/></symbol>
+    <symbol id="type-icon-fighting" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.5 9.5a2 2 0 0 1 3.2-1.6V6.8a2 2 0 0 1 3.7-1 2 2 0 0 1 3.6.7 2 2 0 0 1 4 .8v7.2A6.5 6.5 0 0 1 12.5 21h-1.8a6.2 6.2 0 0 1-6.2-6.2zM8 12.2v1.7h5.3c1.5 0 2.2-.9 2.2-2v-.7H9z"/></symbol>
+    <symbol id="type-icon-poison" viewBox="0 0 24 24"><circle cx="9" cy="14" r="6.5"/><circle cx="17.5" cy="7" r="3.5"/><circle cx="19" cy="16.5" r="2.2"/></symbol>
+    <symbol id="type-icon-ground" viewBox="0 0 24 24"><path d="M6 5h15l-2.5 4H3.5zM4.5 11h16L18 15H2zM6 17h15l-2.5 4H3.5z"/></symbol>
+    <symbol id="type-icon-flying" viewBox="0 0 24 24"><path d="M2 5c7.5 1 14 2 20 0-.8 4.3-3.5 6.5-7 7.2 1.3.2 2.4.1 3.5-.2-1.7 2.9-4.2 4-7 3.9.9.5 1.8.6 3 .5C11.5 19.5 6 18 4.9 12 4.4 9 3.5 7 2 5z"/></symbol>
+    <symbol id="type-icon-psychic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 5c-6 0-9 5-10 7 1 2 4 7 10 7s9-5 10-7c-1-2-4-7-10-7zm0 2.8a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4zm0 2.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z"/></symbol>
+    <symbol id="type-icon-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4.8" ry="7"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 3.5 11 7M15.5 3.5 13 7M3.5 9.5 7 11.5M20.5 9.5 17 11.5M2.5 15H7M21.5 15H17M4.5 20.5 8 18M19.5 20.5 16 18"/></symbol>
+    <symbol id="type-icon-rock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 4h7l6 7-3 9.5H6L3 11zm1 3.2L5.8 11.5 9 17l3.2-6z"/></symbol>
+    <symbol id="type-icon-ghost" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5A7.5 7.5 0 0 0 4.5 10v11.5L7 19.4l2.5 2.1 2.5-2.1 2.5 2.1 2.5-2.1 2.5 2.1V10A7.5 7.5 0 0 0 12 2.5zM9.2 8.7a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zm5.6 0a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z"/></symbol>
+    <symbol id="type-icon-dragon" viewBox="0 0 24 24"><path d="M12 2c1 4.2 3.4 5.4 8.5 5-2.2 2-2.4 4.2-1 7.3-2.9-1-4.5-.2-5.4 2L12 22l-2.1-5.7c-.9-2.2-2.5-3-5.4-2 1.4-3.1 1.2-5.3-1-7.3 5.1.4 7.5-.8 8.5-5z"/></symbol>
+    <symbol id="type-icon-dark" viewBox="0 0 24 24"><path d="M15.5 3a9.5 9.5 0 1 0 5.7 12.7A8.2 8.2 0 0 1 15.5 3z"/></symbol>
+    <symbol id="type-icon-steel" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 4h9L21 12l-4.5 8h-9L3 12zM12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z"/></symbol>
+    <symbol id="type-icon-fairy" viewBox="0 0 24 24"><path d="M10.5 4c.9 5.3 2.4 6.8 7.5 8.3-5.1 1.5-6.6 3-7.5 8.2-.9-5.2-2.4-6.7-7.5-8.2 5.1-1.5 6.6-3 7.5-8.3zM18.5 2.5c.4 2.1 1 2.8 3 3.5-2 .7-2.6 1.4-3 3.5-.4-2.1-1-2.8-3-3.5 2-.7 2.6-1.4 3-3.5z"/></symbol>
+  </svg>
   <header class="topbar">
     <div class="brand">
-      <div class="pokeball-logo" aria-hidden="true"><span></span></div>
+      <img class="site-logo" id="siteLogo" src="assets/logo/logo.webp" alt="" width="48" height="48">
       <div class="brand-title">POKÉMON TABLETOP UNITED <i>//</i> TRAINER PROFILE</div>
     </div>
     <div class="top-actions">
@@ -19,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.160</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.162</span>
     </div>
   </header>
   <main class="shell">
@@ -109,7 +130,7 @@
       <section class="panel party-panel hud-party-roster" id="hudPartyRoster" data-tab-panel="trainerHud" aria-label="Trainer party roster">
         <div class="section-head">
           <div><div class="eyebrow">TRAINER COMPANIONS</div><h2>Party Roster</h2></div>
-          <span class="roster-capacity"><strong id="hudPartyCount">3</strong> / 6</span>
+          <span class="roster-capacity"><strong id="hudPartyCount">0</strong> / 6</span>
         </div>
         <div class="hud-party-list" id="hudPartyList"></div>
       </section>
@@ -128,7 +149,7 @@
           <svg class="equipment-connectors" id="equipmentConnectors" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
           <div class="equipment-slot-column" id="equipmentLeftSlots" aria-label="Head, main hand, and feet equipment"></div>
           <div class="equipment-silhouette-wrap" id="equipmentSilhouetteWrap">
-            <img class="equipment-silhouette" id="equipmentSilhouette" src="assets/equipment/trainer-silhouette-a.png" alt="Trainer silhouette A">
+            <img class="equipment-silhouette" id="equipmentSilhouette" src="assets/equipment/trainer-silhouette-a.webp" alt="Trainer silhouette A">
             <div class="equipment-sockets" id="equipmentSockets" aria-label="Equipment connection points"></div>
           </div>
           <div class="equipment-slot-column" id="equipmentRightSlots" aria-label="Body, off-hand, and accessory equipment"></div>
@@ -159,35 +180,38 @@
       </div>
 
       <section class="pokemon-party-view" id="partyManagement" data-tab-panel="partyManagement" aria-label="Pokémons & Party">
-        <form class="edge-add-control" id="pokedexSearch" novalidate>
-          <label for="pokedexName">POKÉDEX · <span id="pokedexCount"></span></label>
-          <input id="pokedexName" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"><datalist id="speciesNames"></datalist>
-          <button class="add-btn" type="submit">OPEN ENTRY</button>
-        </form>
-        <div class="pokemon-party-status">
-          <span>ACTIVE PARTY: <strong id="partyCount">3 / 6 POKÉMON</strong></span><i></i>
-          <span>CAPTURED STORAGE: <strong id="storageCount">6 / 30 (BOX 1: WILDS)</strong></span><i></i>
-          <span>SELECTED: <strong id="selectedPokemonName">CYNDAQUIL</strong></span>
+        <div class="pokemon-party-bar">
+          <div class="pokemon-party-status">
+            <span>ACTIVE PARTY: <strong id="partyCount">0 / 6 POKÉMON</strong></span>
+            <span>STORAGE: <strong id="storageCount">0 / 30 (BOX 1)</strong></span>
+            <span>SELECTED: <strong id="selectedPokemonName">NONE</strong></span>
+          </div>
+          <form class="pokedex-search" id="pokedexSearch" novalidate>
+            <label for="pokedexName">POKÉDEX · <span id="pokedexCount"></span></label>
+            <input id="pokedexName" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"><datalist id="speciesNames"></datalist>
+            <button class="pokemon-action" type="submit">OPEN ENTRY</button>
+            <button class="pokemon-action is-primary" type="button" data-new-pokemon>＋ NEW POKÉMON</button>
+          </form>
         </div>
         <div class="pokemon-party-top">
           <section class="pokemon-party-card party-deck" aria-labelledby="partyDeckTitle">
-            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(3 / 6)</span></h2>
+            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(0 / 6)</span></h2>
             <div class="party-deck-slots" id="partyDeckSlots"></div>
           </section>
           <section class="pokemon-party-card pokemon-storage" aria-labelledby="pokemonStorageTitle">
-            <h2 class="pokemon-card-title" id="pokemonStorageTitle">CAPTURED STORAGE (<span id="storageBoxName">BOX 1: WILDS</span> · <span id="storageSummary">6 / 30</span>)</h2>
+            <h2 class="pokemon-card-title" id="pokemonStorageTitle">CAPTURED STORAGE <small><span id="storageBoxName">BOX 1</span> · <span id="storageSummary">0 / 30</span></small></h2>
             <div class="pokemon-storage-tabs" id="pokemonStorageTabs" role="tablist" aria-label="Storage boxes"></div>
-            <div class="pokemon-storage-list" id="pokemonStorageList" role="tabpanel"></div>
+            <div class="pokemon-storage-list" id="pokemonStorageList" role="tabpanel" data-storage-drop-box></div>
           </section>
         </div>
         <div class="pokemon-party-columns">
           <section class="pokemon-party-card pokemon-dossier" aria-labelledby="pokemonDossierTitle">
-            <h2 class="pokemon-card-title" id="pokemonDossierTitle">SELECTED POKÉMON DOSSIER: <span id="dossierPokemonName">CYNDAQUIL</span></h2>
+            <h2 class="pokemon-card-title" id="pokemonDossierTitle">SELECTED POKÉMON DOSSIER <span id="dossierPokemonName"></span></h2>
             <div class="pokemon-dossier-body" id="pokemonDossier"></div>
           </section>
           <div class="pokemon-party-right">
             <section class="pokemon-party-card pokemon-moves" aria-labelledby="pokemonMovesTitle">
-              <h2 class="pokemon-card-title" id="pokemonMovesTitle">ACTIVE MOVES & CAPABILITIES (PTU SYSTEM)</h2>
+              <h2 class="pokemon-card-title" id="pokemonMovesTitle">LEVEL-UP MOVES <small id="pokemonMovesNote"></small></h2>
               <div class="pokemon-move-grid" id="pokemonMoveGrid"></div>
             </section>
             <div class="pokemon-party-bottom">
@@ -204,7 +228,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.160</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.162</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -227,6 +251,31 @@
       </section>
       <p class="equipment-editor-error" id="equipmentEditorError" role="alert" hidden></p>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-equipment-editor>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE EQUIPMENT</button></footer>
+    </form>
+  </dialog>
+  <dialog id="pokemonDialog" class="equipment-card-dialog" aria-labelledby="pokemonDialogTitle">
+    <form id="pokemonForm" class="equipment-card-form" novalidate>
+      <header class="equipment-card-form-head">
+        <div><span class="eyebrow">POKÉMON RECORD</span><h2 id="pokemonDialogTitle">New Pokémon</h2></div>
+        <button class="equipment-card-form-close" type="button" data-close-pokemon-form aria-label="Close the Pokémon form">×</button>
+      </header>
+      <div class="pokemon-form-grid">
+        <label class="equipment-editor-field"><span>SPECIES</span><input name="species" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"></label>
+        <label class="equipment-editor-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
+        <label class="equipment-editor-field"><span>LEVEL</span><input name="level" type="number" inputmode="numeric" min="1" max="100"></label>
+        <label class="equipment-editor-field"><span>TOTAL EXPERIENCE</span><input name="experience" type="number" inputmode="numeric" min="0"></label>
+        <div class="equipment-editor-field"><label for="pokemonNature">NATURE</label><span class="pokemon-nature-field"><select name="nature" id="pokemonNature"></select><button type="button" class="pokemon-action" data-roll-nature>ROLL 2D6</button></span></div>
+        <label class="equipment-editor-field"><span>GENDER</span><select name="gender"></select></label>
+        <label class="equipment-editor-field"><span>HELD ITEM</span><input name="heldItem" type="text" list="itemNames" maxlength="60" autocomplete="off"></label>
+        <label class="equipment-editor-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6"></label>
+      </div>
+      <label class="pokemon-shiny-field"><input name="shiny" type="checkbox"> Shiny</label>
+      <section class="equipment-editor-bonus-section" aria-labelledby="pokemonVitaminsTitle">
+        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">BASE STATS · 5 PER POKÉMON</span><h3 id="pokemonVitaminsTitle">Vitamins used</h3></div></div>
+        <div class="pokemon-vitamins" id="pokemonVitamins"></div>
+      </section>
+      <label class="equipment-editor-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+      <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-pokemon-form>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE POKÉMON</button></footer>
     </form>
   </dialog>
   <dialog id="featureRulesDialog" class="wallpaper-dialog feature-rules-dialog" aria-labelledby="featureRulesTitle">
@@ -257,103 +306,7 @@
   <script src="specialization-engine.js"></script>
   <script src="feature-engine.js"></script>
   <script src="item-engine.js"></script>
-  <script type="application/json" id="pokemonPartyData">
-  {
-    "partyLimit": 6,
-    "storageCapacity": 30,
-    "capturedCount": 6,
-    "storageBox": "BOX 1: WILDS",
-    "activeParty": ["cyndaquil", "bellsprout", "geodude"],
-    "selectedPokemonId": "cyndaquil",
-    "pokemon": [
-      {
-        "id": "cyndaquil", "name": "CYNDAQUIL", "nickname": "Ignis", "species": "Fire Mouse Pokémon", "level": 14, "gender": "♂",
-        "types": ["FIRE"], "nature": "Brave (+ATK, -SPD)", "ability": "Blaze", "heldItem": "Charcoal",
-        "hp": 48, "maxHp": 48, "injuries": 0, "captureRate": 5,
-        "stats": {"HP": 48, "Attack": 14, "Defense": 9, "Special Attack": 12, "Special Defense": 10, "Speed": 11},
-        "capabilities": ["Overland Speed: 5", "Swim Speed: 2", "Power: 2", "High Jump: 1m", "Long Jump: 1m", "Size: Small (0.5m)", "Weight Class: 1 (7.9 kg)", "Evasion: Physical +1", "Special +1", "Speed +1"],
-        "intrinsicCapabilities": ["Fire Starter", "Heatsink", "Underdog", "Scent Tracker"],
-        "skills": ["Combat [Novice]", "Perception [Novice]", "Athletics [Novice]", "Stealth [Adept]"],
-        "moves": [
-          {"name": "TACKLE", "type": "Normal", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 4 (1d8+6)", "description": "Melee · Standard. Basic strike.", "icon": "◉"},
-          {"name": "QUICK ATTACK", "type": "Normal", "category": "Physical", "range": "EOT", "accuracy": "AC 2 · DB 4 (1d8+6)", "description": "Melee · Priority +1. Fast strike.", "icon": "⚔"},
-          {"name": "EMBER", "type": "Fire", "category": "Special", "range": "At-Will", "accuracy": "AC 2 · DB 4 (1d8+6)", "description": "Range 4 · Burn 18%. Small flames.", "icon": "♨"},
-          {"name": "FLAME WHEEL", "type": "Fire", "category": "Physical", "range": "Scene", "accuracy": "AC 2 · DB 6 (2d6+8)", "description": "Pass-Through · Burn 19%. Spin attack.", "icon": "◉"},
-          {"name": "SMOKESCREEN", "type": "Normal", "category": "Status", "range": "EOT", "accuracy": "AC 2 · Range 4, 1 Target.", "description": "Blinds area, -2 Accuracy.", "icon": "☷"}
-        ]
-      },
-      {
-        "id": "bellsprout", "name": "BELLSPROUT", "nickname": "Bellsprout", "species": "Flower Pokémon", "level": 10, "gender": "♀",
-        "types": ["GRASS", "POISON"], "nature": "Mild", "ability": "Chlorophyll", "heldItem": "Miracle Seed",
-        "hp": 36, "maxHp": 36, "injuries": 0, "captureRate": 4,
-        "stats": {"HP": 36, "Attack": 10, "Defense": 7, "Special Attack": 11, "Special Defense": 8, "Speed": 9},
-        "capabilities": ["Overland Speed: 3", "Swim Speed: 1", "Power: 1", "High Jump: 0m", "Long Jump: 1m", "Size: Small"],
-        "intrinsicCapabilities": ["Photosynthesis", "Vine Grip"],
-        "skills": ["Stealth [Novice]", "Perception [Novice]"],
-        "moves": [{"name": "VINE WHIP", "type": "Grass", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Melee · Pull 1.", "icon": "❧"}, {"name": "ACID", "type": "Poison", "category": "Special", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Range 4 · Special Defense down.", "icon": "◉"}]
-      },
-      {
-        "id": "geodude", "name": "GEODUDE", "nickname": "Pebble", "species": "Rock Pokémon", "level": 8, "gender": "♂",
-        "types": ["ROCK", "GROUND"], "nature": "Hardy", "ability": "Sturdy", "heldItem": "None",
-        "hp": 32, "maxHp": 32, "injuries": 0, "captureRate": 3,
-        "stats": {"HP": 32, "Attack": 11, "Defense": 12, "Special Attack": 6, "Special Defense": 7, "Speed": 5},
-        "capabilities": ["Overland Speed: 2", "Swim Speed: 0", "Power: 3", "High Jump: 0m", "Long Jump: 0m", "Size: Small"],
-        "intrinsicCapabilities": ["Rock Climber", "Sinker"],
-        "skills": ["Athletics [Novice]", "Combat [Novice]"],
-        "moves": [{"name": "ROCK THROW", "type": "Rock", "category": "Physical", "range": "At-Will", "accuracy": "AC 3 · DB 5", "description": "Range 6 · Rock hit.", "icon": "◆"}, {"name": "DEFENSE CURL", "type": "Normal", "category": "Status", "range": "EOT", "accuracy": "AC 2", "description": "Raises Defense.", "icon": "◉"}]
-      },
-      {
-        "id": "rattata", "name": "RATTATA", "nickname": "Dash", "species": "Mouse Pokémon", "level": 6, "gender": "♀",
-        "types": ["NORMAL"], "nature": "Hasty", "ability": "Run Away", "heldItem": "None",
-        "hp": 24, "maxHp": 24, "injuries": 0, "captureRate": 2,
-        "stats": {"HP": 24, "Attack": 8, "Defense": 6, "Special Attack": 5, "Special Defense": 6, "Speed": 10},
-        "capabilities": ["Overland Speed: 5", "Power: 1", "Size: Small"], "intrinsicCapabilities": ["Scent Tracker"], "skills": ["Athletics [Novice]"],
-        "moves": [{"name": "QUICK ATTACK", "type": "Normal", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 3", "description": "Priority +1.", "icon": "⚔"}]
-      },
-      {
-        "id": "zubat", "name": "ZUBAT", "nickname": "Echo", "species": "Bat Pokémon", "level": 5, "gender": "♂",
-        "types": ["POISON", "FLYING"], "nature": "Timid", "ability": "Inner Focus", "heldItem": "None",
-        "hp": 20, "maxHp": 20, "injuries": 0, "captureRate": 2,
-        "stats": {"HP": 20, "Attack": 6, "Defense": 5, "Special Attack": 6, "Special Defense": 5, "Speed": 9},
-        "capabilities": ["Overland Speed: 3", "Sky Speed: 4", "Power: 1"], "intrinsicCapabilities": ["Darkvision", "Stealth"], "skills": ["Perception [Novice]"],
-        "moves": [{"name": "BITE", "type": "Dark", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Melee · Flinch.", "icon": "◉"}]
-      },
-      {
-        "id": "caterpie", "name": "CATERPIE", "nickname": "Sprout", "species": "Worm Pokémon", "level": 4, "gender": "♀",
-        "types": ["BUG"], "nature": "Gentle", "ability": "Shield Dust", "heldItem": "None",
-        "hp": 18, "maxHp": 18, "injuries": 0, "captureRate": 2,
-        "stats": {"HP": 18, "Attack": 4, "Defense": 5, "Special Attack": 4, "Special Defense": 5, "Speed": 6},
-        "capabilities": ["Overland Speed: 2", "Power: 1", "Size: Small"], "intrinsicCapabilities": ["Threaded"], "skills": ["Stealth [Novice]"],
-        "moves": [{"name": "STRING SHOT", "type": "Bug", "category": "Status", "range": "At-Will", "accuracy": "AC 2 · Range 4", "description": "Lowers Speed.", "icon": "☷"}]
-      },
-      {
-        "id": "sandshrew", "name": "SANDSHREW", "nickname": "Dune", "species": "Mouse Pokémon", "level": 8, "gender": "♂",
-        "types": ["GROUND"], "nature": "Impish", "ability": "Sand Veil", "heldItem": "None",
-        "hp": 30, "maxHp": 30, "injuries": 0, "captureRate": 3,
-        "stats": {"HP": 30, "Attack": 10, "Defense": 11, "Special Attack": 5, "Special Defense": 7, "Speed": 6},
-        "capabilities": ["Overland Speed: 3", "Power: 2", "Size: Small"], "intrinsicCapabilities": ["Burrower"], "skills": ["Athletics [Novice]"],
-        "moves": [{"name": "SCRATCH", "type": "Normal", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 3", "description": "Melee strike.", "icon": "⚔"}]
-      },
-      {
-        "id": "spearow", "name": "SPEAROW", "nickname": "Kite", "species": "Tiny Bird Pokémon", "level": 7, "gender": "♀",
-        "types": ["NORMAL", "FLYING"], "nature": "Rash", "ability": "Keen Eye", "heldItem": "None",
-        "hp": 26, "maxHp": 26, "injuries": 0, "captureRate": 3,
-        "stats": {"HP": 26, "Attack": 9, "Defense": 6, "Special Attack": 7, "Special Defense": 6, "Speed": 9},
-        "capabilities": ["Overland Speed: 3", "Sky Speed: 4", "Power: 1"], "intrinsicCapabilities": ["Flight"], "skills": ["Perception [Novice]"],
-        "moves": [{"name": "PECK", "type": "Flying", "category": "Physical", "range": "At-Will", "accuracy": "AC 2 · DB 3", "description": "Melee strike.", "icon": "➶"}]
-      },
-      {
-        "id": "poliwag", "name": "POLIWAG", "nickname": "Ripple", "species": "Tadpole Pokémon", "level": 9, "gender": "♂",
-        "types": ["WATER"], "nature": "Calm", "ability": "Water Absorb", "heldItem": "None",
-        "hp": 34, "maxHp": 34, "injuries": 0, "captureRate": 3,
-        "stats": {"HP": 34, "Attack": 7, "Defense": 7, "Special Attack": 8, "Special Defense": 8, "Speed": 10},
-        "capabilities": ["Overland Speed: 3", "Swim Speed: 5", "Power: 1"], "intrinsicCapabilities": ["Amphibious"], "skills": ["Athletics [Novice]"],
-        "moves": [{"name": "BUBBLE", "type": "Water", "category": "Special", "range": "At-Will", "accuracy": "AC 2 · DB 4", "description": "Range 4 · Speed down.", "icon": "≈"}]
-      }
-    ],
-    "storage": ["rattata", "zubat", "caterpie", "sandshrew", "spearow", "poliwag"]
-  }
-  </script>
+  <script src="pokemon-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

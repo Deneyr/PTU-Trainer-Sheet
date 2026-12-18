@@ -1,108 +1,114 @@
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
+'use strict';
 
-const html=fs.readFileSync('index.html','utf8');
-const app=fs.readFileSync('app.js','utf8');
-const css=fs.readFileSync('styles.css','utf8');
-const json=html.match(/<script type="application\/json" id="pokemonPartyData">([\s\S]*?)<\/script>/);
-assert.ok(json,'sample Pokémon data is embedded as JSON');
-const data=JSON.parse(json[1]);
+// The Pokémons & Party tab. Its rules are tested in pokemon-engine.test.js.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { catalog } = require('./helpers/prerequisites.js');
 
-test('Pokémon & Party navigation follows Equipment & Moves and owns an isolated panel',()=>{
- const equipment=html.indexOf('href="#equipmentMoves"');
- const party=html.indexOf('href="#partyManagement"');
- const classes=html.indexOf('href="#trainerClasses"');
- assert.ok(equipment>=0&&equipment<party&&party<classes);
- assert.match(html,/<section class="pokemon-party-view" id="partyManagement" data-tab-panel="partyManagement"/);
- assert.match(html,/<section class="panel party-panel hud-party-roster" id="hudPartyRoster" data-tab-panel="trainerHud"/);
- assert.doesNotMatch(html,/id="trainerHud" data-tab-panel="[^"]*partyManagement/);
- assert.match(app,/if\(tab==='partyManagement'\)renderPokemonParty\(\)/);
+globalThis.window = globalThis;
+for (const engine of ['pokemon', 'version', 'item']) require(`../${engine}-engine.js`);
+const html = fs.readFileSync('index.html', 'utf8');
+const app = fs.readFileSync('app.js', 'utf8');
+const css = fs.readFileSync('styles.css', 'utf8');
+const TYPES = [...new Set(catalog.moves.map(move => move.type))];
+const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
+const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
+
+// The part of app.js that turns a record into what is shown, without a page.
+function sheet(records, rulesVersion = 'base') {
+  const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
+  const source = [line('catalogFor'), line('sameName'), line('listElement'), line('elementLink'), line('speciesAbilityLink'), line('specialCapabilityLink'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('),
+    'normalizePokemonRoster();({state,pokemonView,pokemonProblems,partySlotMarkup,dossierMarkup,levelUpMovesMarkup,speciesAbilitiesMarkup,speciesSkillsMarkup})'].join('\n');
+  return vm.runInNewContext(source, {
+    window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine }, rulesCatalog: catalog,
+    STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
+    esc: text => String(text ?? '').replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`), rulesVersionName: id => id,
+    state: { rulesVersion, pokemon: records, pokemonParty: records.map(record => record.id), pokemonStorage: [] }
+  });
+}
+const cyndaquil = { id: 'a', speciesId: 'cyndaquil', speciesName: 'Cyndaquil', nickname: 'Ignis', gender: 'Male', nature: 'brave', experience: 193, statPoints: { Attack: 5, HP: 2 }, vitamins: { protein: 1 }, heldItem: 'Charcoal' };
+
+test('the Pokémons & Party tab follows Equipment & Moves and has its own panel', () => {
+  const [equipment, party, classes] = ['#equipmentMoves', '#partyManagement', '#trainerClasses'].map(target => html.indexOf(`href="${target}"`));
+  assert.ok(equipment >= 0 && equipment < party && party < classes);
+  assert.match(html, /<section class="pokemon-party-view" id="partyManagement" data-tab-panel="partyManagement"/);
+  assert.match(html, /id="hudPartyRoster" data-tab-panel="trainerHud"/);
+  assert.match(app, /if\(tab==='partyManagement'\)renderPokemonParty\(\)/);
+  assert.ok(html.indexOf('party-deck') < html.indexOf('pokemon-storage'), 'the storage is beside the party');
 });
 
-test('sample JSON maintains valid active/storage references and dossier data',()=>{
- const pokemonById=new Map(data.pokemon.map(pokemon=>[pokemon.id,pokemon]));
- assert.equal(data.partyLimit,6);
- assert.equal(data.activeParty.length,3);
- assert.equal(data.capturedCount,data.storage.length);
- assert.ok(data.activeParty.every(id=>pokemonById.has(id)));
- assert.ok(data.storage.every(id=>pokemonById.has(id)));
- assert.ok(pokemonById.has(data.selectedPokemonId));
- for(const pokemon of data.pokemon){
-  assert.ok(pokemon.stats&&pokemon.types.length&&pokemon.moves.length,pokemon.id);
-  assert.ok(Array.isArray(pokemon.capabilities)&&Array.isArray(pokemon.intrinsicCapabilities)&&Array.isArray(pokemon.skills),pokemon.id);
- }
+test('the demo Pokémon are gone, and the Pokémon are saved with the Trainer', () => {
+  assert.doesNotMatch(html, /pokemonPartyData/);
+  assert.match(app, /pokemon:\[\],pokemonParty:\[\],pokemonStorage:\[\]/);
+  assert.match(between('function applyTrainerData(', 'function preferredRules('), /normalizePokemonRoster\(\);[\s\S]*render\(\);/);
+  assert.match(line('render'), /renderPokemonParty\(\);/);
+  assert.match(between('function movePokemon(', 'function updatePokemon('), /save\(\)/);
+  assert.match(between('function updatePokemon(', 'function selectPokemon('), /save\(\)/);
 });
 
-test('party deck and storage share a row, with the selected Pokémon ability in its former panel slot',()=>{
- const topRow=html.match(/<div class="pokemon-party-top">([\s\S]*?)<\/div>\s*<div class="pokemon-party-columns">/)?.[1]||'';
- assert.ok(topRow.indexOf('party-deck')>=0&&topRow.indexOf('party-deck')<topRow.indexOf('pokemon-storage'));
- assert.equal((html.match(/class="pokemon-party-card pokemon-storage"/g)||[]).length,1);
- assert.match(html,/<section class="pokemon-party-card pokemon-abilities"[\s\S]*?id="pokemonAbilitiesContent"/);
- assert.match(app,/\$\('pokemonAbilitiesContent'\)\.innerHTML=`<p><strong>Ability:<\/strong> \$\{esc\(selected\.ability\)\}<\/p>`/);
- assert.match(css,/\.pokemon-party-top\{display:grid;grid-template-columns:minmax\(0,2fr\) minmax\(0,1fr\)/);
- assert.match(css,/@media\(max-width:700px\)[\s\S]*?\.pokemon-party-top\{grid-template-columns:minmax\(0,1fr\)\}/);
+test('a record gives the level, the Stats and the Hit Points', () => {
+  const { state, pokemonView, pokemonProblems } = sheet([cyndaquil]), view = pokemonView(state.pokemon[0]);
+  // Base Stats 4, 5, 4, 6, 5, 7. Brave: +2 Attack and -2 Speed. Protein: +1 Attack.
+  assert.equal(view.level, 14);
+  assert.deepEqual({ ...view.totals }, { HP: 6, Attack: 13, Defense: 4, 'Special Attack': 6, 'Special Defense': 5, Speed: 5 });
+  assert.equal(view.maxHp, 14 + 6 * 3 + 10);
+  assert.deepEqual([view.used, view.points], [7, 24]);
+  const problems = [...pokemonProblems(view)];
+  assert.ok(problems.includes('17 Stat point(s) to spend.'));
+  assert.ok(problems.includes('Base Relations: Special Attack must stay higher than HP (Core p. 198).'));
+  assert.ok(!problems.some(text => /Nature|Vitamins|rules of this Trainer/.test(text)));
 });
 
-test('radar stat vertices are capped to the outer ring inside its 130-unit view box',()=>{
- assert.match(app,/radius=18\+Math\.max\(0,Math\.min\(1,value\/20\)\)\*33/);
+test('a species of another rules version is kept, shown and flagged', () => {
+  const added = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew').species.find(entry => !catalog.species.some(({ id }) => id === entry.id));
+  const { state, pokemonView, pokemonProblems } = sheet([{ id: 'a', speciesId: added.id, speciesName: added.name }]), view = pokemonView(state.pokemon[0]);
+  assert.equal(view.outOfRules, true);
+  assert.equal(view.stats.HP.base, added.baseStats.HP);
+  assert.match(pokemonProblems(view)[0], /isn't in the rules of this Trainer/);
+  const unknown = sheet([{ id: 'b', speciesId: 'from-a-later-site', speciesName: 'Newmon' }]), page = unknown.dossierMarkup(unknown.pokemonView(unknown.state.pokemon[0]));
+  assert.match(page, /Newmon/);
+  assert.match(page, /isn&#39;t in any rules version of this site/);
 });
 
-test('storage grows by capacity-sized accessible tabs and shows only the selected box',()=>{
- assert.match(html,/<div class="pokemon-storage-tabs" id="pokemonStorageTabs" role="tablist"/);
- assert.match(app,/function pokemonStorageBoxCount\(\)\{return Math\.max\(1,Math\.ceil\(pokemonParty\.storage\.length\/pokemonStorageCapacity\)\);\}/);
- assert.match(app,/pokemonParty\.storage\.slice\(storageStart,storageStart\+pokemonStorageCapacity\)/);
- assert.match(app,/role="tab" id="pokemonStorageTab-\$\{index\}" aria-selected="\$\{selected\}"/);
- assert.match(app,/data-storage-box/);
- assert.match(app,/event\.key==='ArrowRight'[\s\S]*event\.key==='ArrowLeft'/);
- assert.match(app,/const storageIndex=selectedStorageBoxIndex\*pokemonStorageCapacity/);
- assert.match(css,/\.pokemon-storage-tabs\{display:flex/);
+test('every species can be shown in the dossier, in both rules versions', () => {
+  for (const { id } of catalog.versions) {
+    const records = globalThis.PTUVersionEngine.catalogAt(catalog, id).species.map((entry, index) => ({ id: `p${index}`, speciesId: entry.id, speciesName: entry.name, experience: 20555 }));
+    const page = sheet(records, id);
+    for (const pokemon of page.state.pokemon) {
+      const view = page.pokemonView(pokemon), markup = [page.dossierMarkup(view), page.levelUpMovesMarkup(view), page.speciesAbilitiesMarkup(view), page.speciesSkillsMarkup(view), page.partySlotMarkup(pokemon, 0)].join('');
+      assert.doesNotMatch(markup, /undefined|NaN|\[object|null/, `${id}: ${pokemon.speciesName}`);
+    }
+  }
 });
 
-test('party and storage cards move by drag-and-drop, swapping occupied party slots',()=>{
- assert.match(app,/draggable="true" data-drag-storage-pokemon="\$\{esc\(pokemon\.id\)\}"/);
- assert.match(app,/draggable="true" data-drag-party-pokemon="\$\{esc\(pokemon\.id\)\}"/);
- assert.match(app,/data-party-drop-slot="\$\{index\}"/);
- assert.match(app,/pokemonStorageList'\)\.dataset\.storageDropBox=String\(selectedStorageBoxIndex\)/);
- assert.match(app,/function movePokemonFromStorageToParty\(pokemonId,slotIndex\)/);
- assert.match(app,/pokemonParty\.storage\[storageIndex\]=displacedPokemonId/);
- assert.match(app,/pokemonParty\.activeParty\[slotIndex\]=pokemonId/);
- assert.match(app,/function movePokemonFromPartyToStorage\(pokemonId,boxIndex\)/);
- assert.match(app,/pokemonParty\.activeParty\.splice\(partyIndex,1\)/);
- assert.match(app,/pokemonParty\.storage\.splice\(storageIndex,0,pokemonId\)/);
- assert.match(app,/pokemonPartyView\.addEventListener\('dragstart'/);
- assert.match(app,/pokemonPartyView\.addEventListener\('dragover'/);
- assert.match(app,/pokemonPartyView\.addEventListener\('drop'/);
- assert.match(css,/\.party-deck-slot\.is-pokemon-drop-target/);
- assert.match(css,/\.pokemon-storage-list\.is-pokemon-drop-target/);
+test('what the player types is escaped', () => {
+  const { state, pokemonView, dossierMarkup, partySlotMarkup } = sheet([{ ...cyndaquil, nickname: '<img src=x>', heldItem: '"><u>', notes: '<script>' }]);
+  assert.doesNotMatch(dossierMarkup(pokemonView(state.pokemon[0])) + partySlotMarkup(state.pokemon[0], 0), /<img|<u>|<script/);
 });
 
-test('dragging onto another Pokémon in the party or storage swaps their positions',()=>{
- assert.match(app,/data-storage-pokemon-slot="\$\{storageStart\+index\}"/);
- assert.match(app,/function swapPokemonInParty\(pokemonId,slotIndex\)/);
- assert.match(app,/pokemonParty\.activeParty\[sourceIndex\]=targetId;[\s\S]*pokemonParty\.activeParty\[slotIndex\]=pokemonId/);
- assert.match(app,/function swapPokemonInStorage\(pokemonId,storageIndex\)/);
- assert.match(app,/pokemonParty\.storage\[sourceIndex\]=targetId;[\s\S]*pokemonParty\.storage\[storageIndex\]=pokemonId/);
- assert.match(app,/target\.closest\('\[data-storage-drop-box\]'\)/);
- assert.match(app,/swapPokemonInStorage\(activePokemonDrag\.id,Number\(target\.dataset\.storagePokemonSlot\)\)/);
- assert.match(app,/swapPokemonInParty\(activePokemonDrag\.id,Number\(target\.dataset\.partyDropSlot\)\)/);
- assert.match(css,/\.pokemon-storage-entry\.is-pokemon-drop-target/);
+test('the Moves listed are those learned by the Level, the latest first', () => {
+  const { state, pokemonView, levelUpMovesMarkup } = sheet([cyndaquil]);
+  assert.deepEqual([...levelUpMovesMarkup(pokemonView(state.pokemon[0])).matchAll(/Level (\d+)/g)].map(match => Number(match[1])), [13, 10, 6, 1, 1]);
 });
 
-test('party interactions are scoped to this tab and layout reflows for tablet and mobile widths',()=>{
- assert.match(app,/pokemonPartyView\.addEventListener\('click'/);
- assert.match(app,/const slots=Array\.from\(\{length:capacity\},\(_,index\)=>pokemonById\.get\(pokemonParty\.activeParty\[index\]\)\|\|null\)/);
- assert.match(app,/class="hud-party-card is-empty"[\s\S]*EMPTY SLOT/);
- assert.doesNotMatch(app,/hud-party-active">ACTIVE<\/span>/);
- assert.match(app,/hudPartyList\.addEventListener\('click'/);
- assert.match(app,/function addPartyPokemonFromStorage\(\)/);
- assert.match(app,/data-add-from-storage/);
- assert.match(css,/\.dashboard\[data-active-tab="trainerHud"\] \.hud-party-roster/);
- assert.match(css,/\.dashboard\[data-active-tab="trainerHud"\] \.hud-party-copy>strong\{font-size:14px/);
- assert.match(css,/@media\(max-width:900px\)\{\s*\.dashboard\[data-active-tab="trainerHud"\]\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
- assert.match(css,/@media\(max-width:700px\)\{\s*\.dashboard\[data-active-tab="trainerHud"\]\{grid-template-columns:minmax\(0,1fr\)\}[\s\S]*?\.dashboard\[data-active-tab="trainerHud"\] \.hud-party-roster,[\s\S]*?grid-column:1;grid-row:auto;/);
- assert.match(css,/\.pokemon-move-card small\{font-size:10px/);
- assert.match(css,/\.pokemon-party-columns\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/);
- assert.match(css,/@media\(max-width:1100px\)[\s\S]*\.pokemon-party-columns\{grid-template-columns:minmax\(0,1fr\)\}/);
- assert.match(css,/@media\(max-width:700px\)[\s\S]*\.pokemon-move-grid\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+test('each Type has its emblem and its colours', () => {
+  assert.equal(TYPES.length, 18);
+  for (const type of TYPES) {
+    assert.ok(html.includes(`<symbol id="type-icon-${type.toLowerCase()}"`), type);
+    assert.match(css, new RegExp(`\\.type-${type.toLowerCase()}\\{--type:#[0-9a-f]{6};--type-edge:#[0-9a-f]{6}\\}`), type);
+  }
+});
+
+test('Pokémon can be moved by buttons as well as by dragging', () => {
+  for (const action of ['data-add-from-storage', 'data-store-pokemon', 'data-new-pokemon', 'data-release-pokemon']) assert.ok(app.includes(action), action);
+  for (const name of ['dragstart', 'dragover', 'drop', 'dragend']) assert.ok(app.includes(`pokemonPartyView.addEventListener('${name}'`), name);
+  assert.match(html, /id="pokemonStorageList" role="tabpanel" data-storage-drop-box/);
+});
+
+test('the layout goes from two columns to one', () => {
+  assert.match(css, /\.pokemon-party-top\{display:grid;grid-template-columns:minmax\(0,2\.35fr\) minmax\(0,1fr\)/);
+  assert.match(css, /@media\(max-width:1250px\)\{\s*\.party-deck-slots\{grid-template-columns:repeat\(3[\s\S]*?\.pokemon-party-columns\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /@media\(max-width:700px\)\{[\s\S]*?\.pokemon-party-top,\.pokemon-party-bottom,\.pokemon-move-grid\{grid-template-columns:minmax\(0,1fr\)\}/);
 });

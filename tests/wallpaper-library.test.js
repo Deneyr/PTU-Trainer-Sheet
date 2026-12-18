@@ -36,14 +36,23 @@ test('bundled background paths persist while personal image import remains compa
 
 
 test('manifest default wallpaper is used on first launch and reset', () => {
-  assert.match(manifest, /src:\s*'assets\/backgrounds\/background\.png'/);
+  assert.match(manifest, /src:\s*'assets\/backgrounds\/background\.webp'/);
   assert.match(manifest, /default:\s*true/);
   assert.match(js, /find\(item=>item\.default===true\)/);
   assert.match(js, /imagePath:defaultWallpaperPath,opacity:80/);
-  assert.match(js, /imagePath:\(dataUrl\|\|imagePath\)\?imagePath:defaultWallpaperPath/);
+  assert.match(js, /imagePath:dataUrl\?'':bundledWallpaperPath\(imagePath\)/);
 });
 
 test('wallpaper reset restores the bundled default without overwriting existing saved choices', () => {
   assert.match(js, /wallpaper=\{dataUrl:'',imagePath:defaultWallpaperPath,opacity:80\}/);
   assert.match(js, /localStorage\.removeItem\(WALLPAPER_KEY\)/);
+});
+
+test('a saved wallpaper follows its file when the format changes', () => {
+  const source = js.slice(js.indexOf('function bundledWallpaperPath('), js.indexOf('function loadWallpaper('));
+  const pathOf = new Function('wallpaperCatalog', 'defaultWallpaperPath', `${source}return bundledWallpaperPath;`)(
+    [{ src: 'assets/backgrounds/background.webp' }, { src: 'assets/backgrounds/aurora.webp' }], 'assets/backgrounds/background.webp');
+  assert.equal(pathOf('assets/backgrounds/aurora.png'), 'assets/backgrounds/aurora.webp');
+  assert.equal(pathOf('assets/backgrounds/aurora.webp'), 'assets/backgrounds/aurora.webp');
+  for (const gone of ['assets/backgrounds/gone.png', '']) assert.equal(pathOf(gone), 'assets/backgrounds/background.webp');
 });

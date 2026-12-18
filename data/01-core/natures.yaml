@@ -1,0 +1,39 @@
+# Pokémon Tabletop United 1.05 Core: Pokémon Nature Chart (p. 199), in its order.
+# A Nature that raises and lowers the same Stat is neutral.
+
+- {id: cuddly, name: Cuddly, raise: HP, lower: Attack}
+- {id: distracted, name: Distracted, raise: HP, lower: Defense}
+- {id: proud, name: Proud, raise: HP, lower: Special Attack}
+- {id: decisive, name: Decisive, raise: HP, lower: Special Defense}
+- {id: patient, name: Patient, raise: HP, lower: Speed}
+- {id: desperate, name: Desperate, raise: Attack, lower: HP}
+- {id: lonely, name: Lonely, raise: Attack, lower: Defense}
+- {id: adamant, name: Adamant, raise: Attack, lower: Special Attack}
+- {id: naughty, name: Naughty, raise: Attack, lower: Special Defense}
+- {id: brave, name: Brave, raise: Attack, lower: Speed}
+- {id: stark, name: Stark, raise: Defense, lower: HP}
+- {id: bold, name: Bold, raise: Defense, lower: Attack}
+- {id: impish, name: Impish, raise: Defense, lower: Special Attack}
+- {id: lax, name: Lax, raise: Defense, lower: Special Defense}
+- {id: relaxed, name: Relaxed, raise: Defense, lower: Speed}
+- {id: curious, name: Curious, raise: Special Attack, lower: HP}
+- {id: modest, name: Modest, raise: Special Attack, lower: Attack}
+- {id: mild, name: Mild, raise: Special Attack, lower: Defense}
+- {id: rash, name: Rash, raise: Special Attack, lower: Special Defense}
+- {id: quiet, name: Quiet, raise: Special Attack, lower: Speed}
+- {id: dreamy, name: Dreamy, raise: Special Defense, lower: HP}
+- {id: calm, name: Calm, raise: Special Defense, lower: Attack}
+- {id: gentle, name: Gentle, raise: Special Defense, lower: Defense}
+- {id: careful, name: Careful, raise: Special Defense, lower: Special Attack}
+- {id: sassy, name: Sassy, raise: Special Defense, lower: Speed}
+- {id: skittish, name: Skittish, raise: Speed, lower: HP}
+- {id: timid, name: Timid, raise: Speed, lower: Attack}
+- {id: hasty, name: Hasty, raise: Speed, lower: Defense}
+- {id: jolly, name: Jolly, raise: Speed, lower: Special Attack}
+- {id: naive, name: Naive, raise: Speed, lower: Special Defense}
+- {id: composed, name: Composed, raise: HP, lower: HP}
+- {id: hardy, name: Hardy, raise: Attack, lower: Attack}
+- {id: docile, name: Docile, raise: Defense, lower: Defense}
+- {id: bashful, name: Bashful, raise: Special Attack, lower: Special Attack}
+- {id: quirky, name: Quirky, raise: Special Defense, lower: Special Defense}
+- {id: serious, name: Serious, raise: Speed, lower: Speed}

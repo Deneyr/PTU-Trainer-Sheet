@@ -1,3 +1,14 @@
+## v0.4.162
+- The Pokémons & Party tab now holds your own Pokémon. Add one with NEW POKÉMON or from a species of the Pokédex search: they are saved, exported and imported with the Trainer. The six demo Pokémon are gone.
+- The sheet works out the Level from the Experience, the Stats from the species, Nature, Vitamins and Stat points, then the Hit Points, Evasion and Capabilities. It reports Stat points left to spend and broken Base Relations.
+- Loyalty goes from 0 to 6 and starts at 2. Injuries lower the maximum Hit Points.
+- The tab has a new look, with an emblem and a colour for each of the 18 Types. The party, the storage and the Trainer tab show the same Pokémon.
+- Choosing the Abilities and the Moves of a Pokémon comes next: the tab lists those its species can have.
+
+## v0.4.161
+- The site has its own logo, also shown in the browser tab. Once in a hundred visits, the one on the page is shiny.
+- The bundled images are WebP files: they are four times lighter, and a saved wallpaper still works.
+
 ## v0.4.160
 - Added the Homebrew rules version: community rules on top of Core 1.05 + Game of Throhs. Choose it for a Trainer with the RULES button. Existing Trainers keep their version.
 - It adds the Classes Backpacker, Medic and Glitch Bender, 385 species (generations 7 to 9 and Hisui), and new Abilities, Moves, Features, Edges and items. It also changes many rules of the books: the entry of each one says so.

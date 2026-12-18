@@ -40,11 +40,13 @@
     - { pages: 174–175, topic: Supernatural Classes, status: transcribed }
     - { pages: 176–195, topic: "Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath, Warper", status: transcribed }
     - { pages: 196–197, topic: "Pokémon introduction, reading a Pokédex entry", status: none }
-    - { pages: 198–203, topic: "Managing Pokémon: Stats, Natures, Abilities, Moves, Skills, levels, evolution, training, Experience Chart", status: missing, until: pokemon }
+    - { pages: 198–199, topic: "Managing Pokémon: Stats, Natures, Base Relations, Hit Points", status: applied, where: "pokemon-engine.js, data/01-core/natures.yaml" }
+    - { pages: 200–202, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills, levels, Tutor Points, evolution, training", status: missing, until: pokemon, also: the Vitamins are added after the Nature by pokemon-engine.js }
+    - { pages: 203, topic: Pokémon Experience Chart, status: applied, where: "pokemon-engine.js, data/01-core/experience-chart.yaml" }
     - { pages: 204–205, topic: Poké Edges, status: transcribed }
     - { pages: 206, topic: Mega Evolution, status: missing, until: pokemon }
     - { pages: 207–209, topic: Sample Pokémon builds, status: none }
-    - { pages: 210–215, topic: "Loyalty, breeding, captures, Pokémon Disposition", status: missing, until: pokemon }
+    - { pages: 210–215, topic: "Loyalty, breeding, captures, Pokémon Disposition", status: missing, until: pokemon, also: the Loyalty Rank is recorded on the sheet }
     - { pages: 216, topic: Pokémon Fossils, status: missing, until: pokemon, also: the item table is transcribed }
     - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: missing, until: pokemon }
     - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: transcribed, also: the number of Action Points is applied by app.js }
