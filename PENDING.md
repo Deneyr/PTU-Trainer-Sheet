@@ -30,7 +30,10 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Skills** (Core p. 201): those of the species are shown. Skill Backgrounds and the social or Education Skills the GM assigns aren't recorded.
 - **Flavors** liked and disliked, from the Nature (Core p. 200), aren't shown.
 - **Held Items** are recorded by name: their effects on the Pokémon aren't applied.
-- **Connection** (Ability keyword, Core p. 310): the Ability teaches its Move, which can't be forgotten. Done for Trainers.
+- **Connection** (Ability keyword, Core p. 310): the Move takes a place and can't be forgotten. Advanced Connection (Poké Edge) frees that place.
+- **Limits on Moves and Abilities** (Core p. 200): 6 Moves, 3 of them taught. Guidance (+1 Move) and Lifelong Learning (4 taught, Core p. 88) aren't applied, nor the Tutor Point of a TM (Core p. 300). A Move or an Ability that a Feature gives is added by hand as “Other source”. One taught by a Feature for Tutor Points should count as taught.
+- **Inheritance Moves** (Core p. 213): one at Level 20 and every 10 Levels. The sheet offers every Egg Move of the species at any Level.
+- **Levitate** (Ability, Core p. 322): a Levitate Speed of 4, or +2 to the existing one. The figures of the species are shown as printed.
 - **Moves a Pokémon uses through a Feature**, marked `pokemon` in `grants`: Beautiful Ballet and the other Contest Features (Core pp. 115–117), Fairy Lights (Core p. 122), Parfumier, while the Incense is held (Core p. 137).
 - **Foiling Foliage** (Type Ace, Core p. 124): one known Grass-Type Status Move of a Pokémon takes no Move Slot.
 - **Awareness** (Enduring Soul, Core p. 99): `3 Pokémon with a Defensive Ability`. Count the Pokémon with an Ability that has the keyword Defensive.
@@ -55,7 +58,6 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 - **Mixed Power** (homebrew Poké Edge) gives Twisted Power to the Pokémon, marked `pokemon` in `grants`.
 - **Homebrew Features that change Pokémon**: Enduring Soul (+1 HP Base Stat, and +1 more every 10 Levels), Shrug Off (Walk It Off, as an Ability), Flexible Preparations (10 Stat Points and a Move for the day), Innovation (no Move Slot), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All counts Collector Stacks. Primordial Power gives Solid Rock or Mountain Peak for 2 Tutor Points, once per Pokémon. Pusher gives +25% Experience, This One’s Special changes a hatching Pokémon, and Re-Balancing costs no Tutor Point. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
-- **Intoxicator** (homebrew Capability): a Pokémon that learns one of the Moves it lists gains it.
 
 ## Homebrew prerequisites left to the Game Master
 
@@ -99,13 +101,13 @@ The sheet lists the Capabilities that the Trainer has for good. These are only s
 - **Gather Unown** (Rune Master, GoT p. 51): used as a level 20 Pokémon.
 - **Re-Breather** (Core p. 293): Gilled, for up to an hour.
 - **Figures that depend on a Rank**: lifting and range of Telekinetic, range of Telepath, speed of Wallclimber (Core pp. 308–309).
-- **Levitate** (Ability, Core p. 322) adds 2 to an existing Levitate Speed: only a Pokémon can have one.
 
 ## Once combat is modelled
 
 - **Homebrew Abilities** that change Stats or Evasion all the time, such as Abominable (+5 Base HP): only `evasionBonus` is applied.
 - **Homebrew Edges** that depend on the situation: Arcane Weapon Focus, Basic Runes, Fast Hands, Hawkeye, Opportunist, Saw That Coming, Shock Resistance, Through The Pain, You Can Do Better, and the bonus of Grace.
 - **Homebrew Features** that depend on the situation: Combat Medic, Speed Demon (Speed Tokens), Strike There!, and the conditions Cheered and Excited, which change (Cheers, Bring it On!), Crystal Resonance (a Shard held in hand), Profile Archive and the Basic Fashion Items. Sage costs 0 to 2 AP depending on how it is used. Natural Selection uses the Damage Class chosen. Enduring Soul gives Temporary Hit Points at the start of each Scene. The cost of Coordinator goes up by 1 AP at each use of the day. Silent Assassin adds half the Intimidate or Occult Education Rank to Stealth Checks. Call to Adventure (+1d6 for AP spent on a Skill Check) and Handyman (Survival for items) depend on the roll.
+- **STAB** (Core p. 236) is shown on the Moves of a Pokémon from its Types only. Abilities and Features that give it for other Moves, or change the Damage Base, aren't applied. The attacking Stat isn't added to the dice either.
 - **Homebrew Status Afflictions**: Confusion and Suppressed change. Add both changes to the patch when the Afflictions of the base are transcribed.
 
 - **Evasion from Moves and effects** (Core p. 234): it goes from -6 to +6, applies to every type of Evasion and is cleared with Combat Stages. Add it in `trainerEvasion()`, which already applies the +9 limit on all sources together.

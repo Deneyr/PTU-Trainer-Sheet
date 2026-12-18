@@ -19,8 +19,8 @@ const line = name => app.split('\n').find(text => text.startsWith(`function ${na
 // The part of app.js that turns a record into what is shown, without a page.
 function sheet(records, rulesVersion = 'base') {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
-  const source = [line('catalogFor'), line('sameName'), line('listElement'), line('elementLink'), line('speciesAbilityLink'), line('specialCapabilityLink'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('),
-    'normalizePokemonRoster();({state,pokemonView,pokemonProblems,partySlotMarkup,dossierMarkup,levelUpMovesMarkup,speciesAbilitiesMarkup,speciesSkillsMarkup})'].join('\n');
+  const source = [line('catalogFor'), line('sameName'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), line('evolutionEntries'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function learnListMarkup(', 'function toggleLearned('),
+    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,learnListMarkup})'].join('\n');
   return vm.runInNewContext(source, {
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine }, rulesCatalog: catalog,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
@@ -77,7 +77,8 @@ test('every species can be shown in the dossier, in both rules versions', () => 
     const records = globalThis.PTUVersionEngine.catalogAt(catalog, id).species.map((entry, index) => ({ id: `p${index}`, speciesId: entry.id, speciesName: entry.name, experience: 20555 }));
     const page = sheet(records, id);
     for (const pokemon of page.state.pokemon) {
-      const view = page.pokemonView(pokemon), markup = [page.dossierMarkup(view), page.levelUpMovesMarkup(view), page.speciesAbilitiesMarkup(view), page.speciesSkillsMarkup(view), page.partySlotMarkup(pokemon, 0)].join('');
+      const view = page.pokemonView(pokemon), learning = page.pokemonLearning(view);
+      const markup = [page.dossierMarkup(view), page.pokemonMovesMarkup(view, learning), page.pokemonAbilitiesMarkup(view, learning), page.pokemonSkillsMarkup(view, learning), page.learnListMarkup('move', view, learning), page.learnListMarkup('ability', view, learning), page.partySlotMarkup(pokemon, 0)].join('');
       assert.doesNotMatch(markup, /undefined|NaN|\[object|null/, `${id}: ${pokemon.speciesName}`);
     }
   }
@@ -88,9 +89,70 @@ test('what the player types is escaped', () => {
   assert.doesNotMatch(dossierMarkup(pokemonView(state.pokemon[0])) + partySlotMarkup(state.pokemon[0], 0), /<img|<u>|<script/);
 });
 
-test('the Moves listed are those learned by the Level, the latest first', () => {
-  const { state, pokemonView, levelUpMovesMarkup } = sheet([cyndaquil]);
-  assert.deepEqual([...levelUpMovesMarkup(pokemonView(state.pokemon[0])).matchAll(/Level (\d+)/g)].map(match => Number(match[1])), [13, 10, 6, 1, 1]);
+const link = id => ({ id, name: id });
+const shown = (record, version) => { const page = sheet([record], version), view = page.pokemonView(page.state.pokemon[0]); return { ...page, view, learning: page.pokemonLearning(view), problems: [...page.pokemonProblems(view)] }; };
+
+test('the cards of the Moves give their figures, with STAB, and where they come from', () => {
+  const { view, learning, pokemonMovesMarkup } = shown({ ...cyndaquil, moves: [link('ember'), link('dig'), link('pound')] }), markup = pokemonMovesMarkup(view, learning);
+  assert.match(markup, /Ember[\s\S]*?DB 6 \(2d6\+8\) with STAB[\s\S]*?Level 10/);
+  assert.match(markup, /Dig[\s\S]*?TM\/HM/);
+  assert.match(markup, /Pound[\s\S]*?Other source/);
+  assert.equal(markup.match(/EMPTY MOVE SLOT/g).length, 3);
+  assert.doesNotMatch(markup, /data-learn-latest/);
+  const empty = shown(cyndaquil);
+  assert.match(empty.pokemonMovesMarkup(empty.view, empty.learning), /data-learn-latest/);
+});
+
+test('an evolved Pokémon may have kept the Moves of its earlier stages', () => {
+  const { view, learning, pokemonMovesMarkup } = shown({ id: 'a', speciesId: 'charizard', speciesName: 'Charizard', experience: 5000, moves: [link('dragon-dance')] });
+  assert.equal(learning.moves.taught, 0);
+  assert.match(pokemonMovesMarkup(view, learning), /Egg Move \(Charmander\)/);
+});
+
+test('too many Moves, too many taught ones and Moves learned later are reported', () => {
+  const { problems } = shown({ ...cyndaquil, moves: ['tackle', 'leer', 'dig', 'facade', 'rest', 'return', 'flamethrower'].map(link) });
+  assert.ok(problems.some(text => text.startsWith('7 Moves known: the limit is 6')));
+  assert.ok(problems.some(text => /^5 Moves from TMs and Tutors: the limit is 3/.test(text)), problems.join('\n'));
+  assert.ok(shown({ ...cyndaquil, moves: [link('flame-charge'), link('eruption')] }).problems.some(text => /is learned at Level \d+: it must come from another effect/.test(text)));
+});
+
+test('Abilities: the ones to choose, the slot of each one and their effects', () => {
+  const none = shown(cyndaquil);
+  assert.ok(none.problems.includes('1 Ability to choose at Level 14.'));
+  assert.match(none.pokemonAbilitiesMarkup(none.view, none.learning), /CHOOSE AN ABILITY <small>Basic<\/small>/);
+  const { view, problems, dossierMarkup } = shown({ ...cyndaquil, abilities: [link('instinct'), link('blaze')] });
+  assert.ok(!problems.some(text => /Ability to choose/.test(text)));
+  assert.equal(view.evasion.speed, 1 + 2, 'Instinct adds 2 to every Evasion');
+  assert.match(dossierMarkup(view), /Abilities: [\s\S]*Instinct[\s\S]*Blaze/);
+});
+
+test('an Ability with Connection teaches its Move, and Moves and Abilities add their Capabilities', () => {
+  const { view, learning, pokemonMovesMarkup, pokemonSkillsMarkup, learnListMarkup } = shown({ id: 'a', speciesId: 'cyndaquil', speciesName: 'Cyndaquil', abilities: [link('silk-threads'), link('magnet-pull')] });
+  assert.deepEqual([...learning.moves.entries].map(({ id, ability }) => [id, ability]), [['string-shot', 'Silk Threads']]);
+  assert.match(pokemonMovesMarkup(view, learning), /By Silk Threads/);
+  assert.doesNotMatch(pokemonMovesMarkup(view, learning), /data-forget/, "it can't be forgotten");
+  assert.match(learnListMarkup('move', view, learning), /BY Silk Threads/);
+  const capabilities = pokemonSkillsMarkup(view, learning);
+  assert.match(capabilities, /Threaded<\/button> \(String Shot\)/);
+  assert.match(capabilities, /Magnetic<\/button> \(Magnet Pull\)/);
+});
+
+test('the list to choose from holds the Moves of the species, and a search finds the others', () => {
+  const { view, learning, learnListMarkup } = shown({ ...cyndaquil, moves: [link('ember')] }), all = learnListMarkup('move', view, learning);
+  assert.match(all, /data-learn-id="ember"[^>]*aria-pressed="true"/);
+  assert.doesNotMatch(all, /data-learn-id="surf"/);
+  assert.match(learnListMarkup('move', view, learning, 'surf'), /Other Moves of the rules[\s\S]*data-learn-id="surf"/);
+  assert.match(learnListMarkup('move', view, learning, '<nothing>'), /Nothing has this name/);
+  const abilities = learnListMarkup('ability', view, learning);
+  assert.match(abilities, /Advanced Abilities <small>\d+ · from Level 20/);
+});
+
+test('what only another rules version has is kept, flagged and without effect', () => {
+  const homebrew = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew'), added = homebrew.abilities.find(entry => entry.connection && !catalog.abilities.some(({ id }) => id === entry.id));
+  const { learning, problems, view, pokemonAbilitiesMarkup } = shown({ ...cyndaquil, abilities: [link(added.id)], moves: [{ id: '', name: 'Made Up' }] });
+  assert.deepEqual([...learning.moves.entries].map(({ name }) => name), ['Made Up']);
+  assert.ok(problems.includes(`Not in the rules of this Trainer (base): ${added.name}, Made Up.`));
+  assert.match(pokemonAbilitiesMarkup(view, learning), new RegExp(added.name));
 });
 
 test('each Type has its emblem and its colours', () => {

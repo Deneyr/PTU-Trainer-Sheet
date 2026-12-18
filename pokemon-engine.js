@@ -1,13 +1,14 @@
-/* PTU Pokémon (Core pp. 198-203): level, Stats, Hit Points and the places of a Trainer's Pokémon.
+/* PTU Pokémon (Core pp. 198-203): level, Stats, Hit Points, Abilities, Moves and the places of a Trainer's Pokémon.
  * A Pokémon only stores what its Trainer or the GM chooses:
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
- *    vitamins: {item id: number used}, loyalty, heldItem, notes, damage, injuries}
+ *    vitamins: {item id: number used}, loyalty, heldItem, notes, damage, injuries,
+ *    abilities: [{id, name, choice}], moves: [{id, name}]}
  * A roster is {pokemon: [those records], party: [ids], storage: [ids]}: each Pokémon is in one of the two lists.
  */
 (function(root){
   'use strict';
   const STATS=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
-  const MAX_LEVEL=100,PARTY_LIMIT=6,VITAMIN_LIMIT=5,MAX_INJURIES=10;
+  const MAX_LEVEL=100,PARTY_LIMIT=6,VITAMIN_LIMIT=5,MAX_INJURIES=10,MOVE_LIMIT=6,TAUGHT_LIMIT=3;
   // A caught Pokémon usually starts at 2 (Core p. 210).
   const LOYALTY={min:0,max:6,start:2};
   const GENDERS=['','Male','Female'];
@@ -34,9 +35,9 @@
   // A Pokémon can't be healed above this with its Injuries (Core p. 250).
   function injuredHitPoints(max,injuries){return Math.max(0,Math.floor(max*(MAX_INJURIES-injuries)/MAX_INJURIES));}
   function currentHitPoints(max,{damage=0,injuries=0}){return Math.min(injuredHitPoints(max,injuries),max-damage);}
-  // Every 5 points give +1, up to +6 (Core p. 234).
-  function evasion(stats){
-    const of=name=>Math.max(0,Math.min(6,Math.floor(stats[name]/5)));
+  // Every 5 points give +1, up to +6. Abilities such as Instinct add to it, up to +9 from all sources (Core p. 234).
+  function evasion(stats,bonus=0){
+    const of=name=>Math.max(0,Math.min(9,Math.min(6,Math.floor(stats[name]/5))+bonus));
     return {physical:of('Defense'),special:of('Special Defense'),speed:of('Speed')};
   }
 
@@ -69,6 +70,62 @@
     return GENDERS.filter(gender=>gender==='Male'?ratio!==0:gender&&ratio!==100);
   }
 
+  // Level at which each tier of Abilities opens: one more Ability each time, of this tier or of a lower one (Core p. 200).
+  const ABILITY_TIERS={basic:1,advanced:20,high:40};
+  const sameAbility=(a,b)=>a.id===b.id&&(a.choice||'')===(b.choice||'');
+  // Every Ability a species can have, as {id, choice, tier, note}. Its entry may let choose between two in the same place.
+  function abilityOptions(abilities={}){
+    const read=(entry,tier,note='')=>typeof entry==='string'?[{id:entry,choice:'',tier,note}]:entry.options?entry.options.flatMap(option=>read(option,tier,entry.note)):[{id:entry.ability,choice:entry.choice||'',tier,note}];
+    const all=Object.keys(ABILITY_TIERS).flatMap(tier=>(abilities[tier]||[]).flatMap(entry=>read(entry,tier)));
+    return all.filter((option,index)=>all.findIndex(other=>sameAbility(other,option))===index);
+  }
+  /* Gives each known Ability of the species a slot of its Level. Those that don't fit one must come from a Feature or another effect.
+   * An Ability outside the lists of the species has no tier and uses no slot. */
+  function abilityPlan(options,known,level){
+    const tiers=Object.keys(ABILITY_TIERS),free=tiers.slice(0,abilitySlots(level)),entries=known.map(ability=>({...ability,tier:options.find(option=>sameAbility(option,ability))?.tier||'',fits:true}));
+    for(const tier of tiers)for(const entry of entries.filter(other=>other.tier===tier)){
+      const slot=free.findIndex(opened=>tiers.indexOf(opened)>=tiers.indexOf(tier));
+      if(slot<0)entry.fits=false;else free.splice(slot,1);
+    }
+    return {entries,open:free};
+  }
+
+  /* Where a Pokémon learns a Move, the best way first. Moves learned by Level, Egg Moves and Heart Scale Moves, marked (N), are natural;
+   * those of TMs and Tutors are taught (Core p. 200). `later` is a Level it hasn't reached. */
+  const MOVE_GROUPS=['level','egg','heartScale','tm','tutor','tmTutor','later'],TAUGHT=['tm','tutor','tmTutor'];
+  const MOVE_LISTS={egg:'eggMoves',heartScale:'heartScaleMoves',tm:'tmMoves',tutor:'tutorMoves',tmTutor:'tmTutorMoves'};
+  /* family: the species, then those it evolved from, whose Moves it may have kept.
+   * Returns a Map: Move id → {group, at, species}, where `at` is the Level, or Evo for a Move learned on evolving. */
+  function moveSources(family,level){
+    const sources=new Map(),add=(id,source)=>{const known=sources.get(id);if(!known||MOVE_GROUPS.indexOf(source.group)<MOVE_GROUPS.indexOf(known.group))sources.set(id,source);};
+    for(const species of family){
+      for(const [at,ids] of Object.entries(species.levelUpMoves||{}))for(const id of ids)add(id,{group:at==='Evo'||Number(at)<=level?'level':'later',at,species:species.name});
+      for(const [group,list] of Object.entries(MOVE_LISTS))for(const id of species[list]||[])add(id,{group,species:species.name});
+    }
+    return sources;
+  }
+  /* The Moves of a Pokémon with where each one comes from. `connected` holds those that an Ability with Connection teaches, as {id, name, ability}:
+   * they take a place and can't be forgotten (Core p. 310). */
+  function movePlan(sources,known,connected=[]){
+    const entries=[...connected,...known.filter(move=>!connected.some(other=>other.id===move.id))].map(move=>({...move,...(!move.ability&&sources.get(move.id))}));
+    return {entries,taught:entries.filter(({group})=>TAUGHT.includes(group)).length};
+  }
+  // The last Moves learned by Level, the latest first.
+  function latestMoves(sources,count){
+    const level=({at})=>at==='Evo'?0:Number(at);
+    return [...sources].filter(([,{group}])=>group==='level').sort(([,a],[,b])=>level(b)-level(a)).slice(0,count).map(([id])=>id);
+  }
+  // A damaging Move of the Type of its user has +2 Damage Base (Core p. 236). Some Moves have no fixed Damage Base.
+  function damageBase(move,types){
+    const fixed=typeof move.damageBase==='number',stab=fixed&&types.includes(move.type);
+    return {value:stab?move.damageBase+2:move.damageBase,stab};
+  }
+
+  // Links to elements of the catalogue, each one once. The name is kept for a version that doesn't have the id.
+  function normalizeLinks(saved,fields){
+    const links=(Array.isArray(saved)?saved:[]).filter(isObject).map(link=>Object.fromEntries(fields.map(field=>[field,text(link[field])]))).filter(({id,name})=>id||name),key=link=>JSON.stringify([link.id||link.name,link.choice||'']);
+    return links.filter((link,index)=>links.findIndex(other=>key(other)===key(link))===index);
+  }
   function normalizePokemon(saved,id){
     const counts=(source,limit)=>Object.fromEntries(Object.entries(isObject(source)?source:{}).map(([key,value])=>[key,whole(value,0,limit)]).filter(([,value])=>value));
     return {
@@ -78,7 +135,8 @@
       statPoints:Object.fromEntries(Object.entries(counts(saved.statPoints,MAX_LEVEL*2)).filter(([name])=>STATS.includes(name))),
       vitamins:counts(saved.vitamins,99),
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),
-      damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES)
+      damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
+      abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name'])
     };
   }
   function nextId(pokemon){return `pokemon-${1+Math.max(0,...pokemon.map(({id})=>Number(/^pokemon-(\d+)$/.exec(id)?.[1])||0))}`;}
@@ -116,8 +174,9 @@
     return {...roster,[from]:roster[from].filter(other=>other!==id),[list]:[...roster[list],id]};
   }
   root.PTUPokemonEngine=Object.freeze({
-    STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,LOYALTY:Object.freeze(LOYALTY),
+    STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
+    sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

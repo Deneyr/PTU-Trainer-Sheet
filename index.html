@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.162</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.163</span>
     </div>
   </header>
   <main class="shell">
@@ -211,12 +211,12 @@
           </section>
           <div class="pokemon-party-right">
             <section class="pokemon-party-card pokemon-moves" aria-labelledby="pokemonMovesTitle">
-              <h2 class="pokemon-card-title" id="pokemonMovesTitle">LEVEL-UP MOVES <small id="pokemonMovesNote"></small></h2>
+              <h2 class="pokemon-card-title" id="pokemonMovesTitle">MOVES <small id="pokemonMovesNote"></small><button type="button" class="pokemon-action" data-learn="move" data-focus-key="learn-moves">CHOOSE MOVES</button></h2>
               <div class="pokemon-move-grid" id="pokemonMoveGrid"></div>
             </section>
             <div class="pokemon-party-bottom">
               <section class="pokemon-party-card pokemon-abilities" aria-labelledby="pokemonAbilitiesTitle">
-                <h2 class="pokemon-card-title" id="pokemonAbilitiesTitle">ABILITIES</h2>
+                <h2 class="pokemon-card-title" id="pokemonAbilitiesTitle">ABILITIES <button type="button" class="pokemon-action" data-learn="ability" data-focus-key="learn-abilities">CHOOSE</button></h2>
                 <div class="pokemon-abilities-content" id="pokemonAbilitiesContent"></div>
               </section>
               <section class="pokemon-party-card pokemon-skills" aria-labelledby="pokemonSkillsTitle">
@@ -228,7 +228,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.162</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.163</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -277,6 +277,16 @@
       <label class="equipment-editor-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-pokemon-form>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE POKÉMON</button></footer>
     </form>
+  </dialog>
+  <dialog id="learnDialog" class="equipment-card-dialog learn-dialog" aria-labelledby="learnTitle">
+    <div class="learn-body">
+      <header class="equipment-card-form-head">
+        <div><span class="eyebrow" id="learnEyebrow">MOVES</span><h2 id="learnTitle"></h2></div>
+        <button class="equipment-card-form-close" type="button" data-close-learn aria-label="Close the list">×</button>
+      </header>
+      <label class="equipment-editor-field"><span id="learnCount" aria-live="polite"></span><input id="learnSearch" type="search" autocomplete="off" aria-label="Search"><small>A search also finds what isn't in the lists of the species, for what a Feature or the Game Master gives.</small></label>
+      <div class="learn-list" id="learnList"></div>
+    </div>
   </dialog>
   <dialog id="featureRulesDialog" class="wallpaper-dialog feature-rules-dialog" aria-labelledby="featureRulesTitle">
     <form method="dialog" class="wallpaper-dialog-head"><span class="eyebrow" id="featureRulesTitle">RULES</span><button type="button" class="ghost feature-rules-back" id="featureRulesBack" hidden>‹ BACK</button><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>

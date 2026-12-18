@@ -955,12 +955,14 @@ function speciesBodyMarkup({types,baseStats,statChanges,ability,abilities,size,h
   +Object.entries(abilities||{}).map(([tier,entries])=>line(`${tier.toUpperCase()} ABILITIES`,entries.map(speciesAbilityLink).join(' · '))).join('')
   +rulesLine('SIZE',[size,height,weight,weightClass&&`Weight Class ${weightClass}`].filter(Boolean).join(' · '))+line('CAPABILITIES',[...figures,...specialCapabilities.map(specialCapabilityLink)].join(' · '))+list('SKILLS',skills);
 }
+// The entries of the Pokédex that a step of an evolution names: one form, or each of them when the step doesn't say which.
+function evolutionEntries(step){const all=catalogFor('species').filter(entry=>(entry.species||entry.name)===step.species),exact=all.filter(entry=>entry.name===[step.species,step.form].filter(Boolean).join(' '));return step.form||exact.length?exact:all;}
 // The entry of a species. Its Abilities, Moves, Capabilities and relatives open their own rules.
 function speciesRulesMarkup(species){
  const {genderRatio,levelUpMoves={},signatureMoves=[],heartScaleMoves=[],forms=[]}=species,nameOf=entry=>entry.species||entry.name,others=name=>catalogFor('species').filter(entry=>nameOf(entry)===name&&entry!==species);
  const moveEntry=(id,level)=>`<li>${level?`<small>${level==='Evo'?'On Evolution':`Level ${esc(level)}`}</small> `:''}${elementLink('move',id)} <small>${esc([listElement('move',{id}).type,level?signatureMoves.includes(id)&&'signature':heartScaleMoves.includes(id)&&'Heart Scale'].filter(Boolean).join(' · '))}</small></li>`;
  const moveList=(title,items,open='')=>items.length?`<details class="rules-entry" ${open}><summary>${title} <small>${items.length}</small></summary><ul class="feature-rules-list">${items.join('')}</ul></details>`:'';
- const relatives=others(nameOf(species)),evolution=species.evolution.map(step=>{const named=[step.species,step.form].filter(Boolean).join(' '),all=catalogFor('species').filter(entry=>nameOf(entry)===step.species),exact=all.filter(entry=>entry.name===named),found=step.form||exact.length?exact:all,own=found.includes(species)||(!found.length&&step.species===nameOf(species));return `<li>${step.stage} · ${own||!found.length?`<strong>${esc(named)}</strong>`:found.map(entry=>elementLink('species',entry.id)).join(' / ')} <small>${esc([step.minLevel&&`Level ${step.minLevel}`,step.condition].filter(Boolean).join(' · '))}</small>${step.item?` <small>(${elementLink('item',step.item)})</small>`:''}</li>`;}).join('');
+ const relatives=others(nameOf(species)),evolution=species.evolution.map(step=>{const named=[step.species,step.form].filter(Boolean).join(' '),found=evolutionEntries(step),own=found.includes(species)||(!found.length&&step.species===nameOf(species));return `<li>${step.stage} · ${own||!found.length?`<strong>${esc(named)}</strong>`:found.map(entry=>elementLink('species',entry.id)).join(' / ')} <small>${esc([step.minLevel&&`Level ${step.minLevel}`,step.condition].filter(Boolean).join(' · '))}</small>${step.item?` <small>(${elementLink('item',step.item)})</small>`:''}</li>`;}).join('');
  const gender=typeof genderRatio==='number'?`${genderRatio}% male · ${100-genderRatio}% female`:genderRatio;
  return `<dl>${speciesBodyMarkup(species)}${rulesLine('GENDER RATIO',gender)}${rulesLine('EGG GROUPS',species.eggGroups.join(' · '))}${rulesLine('AVERAGE HATCH RATE',species.hatchDays&&`${species.hatchDays} days`)}${rulesLine('DIET',species.diet.join(' · '))}${rulesLine('HABITAT',species.habitat.join(' · '))}${rulesLine('NOTE',species.note)}${rulesLine('SOURCE NOTE',species.dataNote)}</dl>
  <h4>Evolution</h4><ul class="feature-rules-list is-steps">${evolution}</ul>${relatives.length?`<h4>Other forms</h4><ul class="feature-rules-list">${relatives.map(entry=>`<li>${elementLink('species',entry.id)}</li>`).join('')}</ul>`:''}
@@ -2034,18 +2036,40 @@ function natureLabel(nature){
  const changes=Object.entries(pokemonEngine.natureChanges(nature)).map(([stat,amount])=>`${amount>0?'+':'−'}${STAT_LABELS[stat]}`);
  return `${nature.name} (${changes.join(', ')||'neutral'})`;
 }
+// The Abilities and Moves of a record with their rules. One that only another rules version has is still shown, and flagged.
+function learnedElements(kind,links){
+ return links.map(link=>{const current=listElement(kind,link);return {...link,element:current||window.PTUVersionEngine.findElement(rulesCatalog,[kind==='move'?'moves':'abilities'],link),outOfRules:!current};});
+}
 // Everything the sheet shows about a Pokémon, from its record. A species that only another rules version has is still shown, and flagged.
 function pokemonView(pokemon){
  const link={id:pokemon.speciesId,name:pokemon.speciesName},current=listElement('species',link),species=current||window.PTUVersionEngine.findElement(rulesCatalog,['species'],link);
  const nature=catalogFor('natures').find(entry=>entry.id===pokemon.nature),progress=pokemonEngine.progress(window.PTU_CATALOG.experienceChart,pokemon.experience),{level}=progress;
  const raised={};for(const [id,count] of Object.entries(pokemon.vitamins)){const stat=listElement('item',{id})?.baseStat;if(stat)raised[stat]=(raised[stat]||0)+count;}
  const stats=pokemonEngine.stats({baseStats:species?.baseStats,nature,raised,statPoints:pokemon.statPoints}),totals=Object.fromEntries(STAT_NAMES.map(name=>[name,stats[name].total]));
- const maxHp=pokemonEngine.hitPoints(level,totals.HP),name=species?.name||pokemon.speciesName;
+ const maxHp=pokemonEngine.hitPoints(level,totals.HP),name=species?.name||pokemon.speciesName,abilities=learnedElements('ability',pokemon.abilities);
  return {
-  pokemon,species,name,outOfRules:!current,types:species?.types||[],nature,progress,level,stats,totals,maxHp,
-  hp:pokemonEngine.currentHitPoints(maxHp,pokemon),hpLimit:pokemonEngine.injuredHitPoints(maxHp,pokemon.injuries),evasion:pokemonEngine.evasion(totals),
+  pokemon,abilities,species,name,outOfRules:!current,types:species?.types||[],nature,progress,level,stats,totals,maxHp,
+  hp:pokemonEngine.currentHitPoints(maxHp,pokemon),hpLimit:pokemonEngine.injuredHitPoints(maxHp,pokemon.injuries),evasion:pokemonEngine.evasion(totals,abilities.reduce((sum,{element,outOfRules})=>sum+(!outOfRules&&element.evasionBonus||0),0)),
   points:pokemonEngine.statPoints(level),used:STAT_NAMES.reduce((sum,stat)=>sum+stats[stat].added,0)
  };
+}
+// What a Pokémon can learn and what it knows. Only worked out for the one shown.
+function pokemonLearning(view){
+ const {pokemon,species,level,abilities}=view,stage=species?.evolution.find(step=>evolutionEntries(step).includes(species))?.stage||0,earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
+ const sources=pokemonEngine.moveSources(species?[species,...earlier]:[],level),options=pokemonEngine.abilityOptions(species?.abilities);
+ const connected=abilities.filter(({element,outOfRules})=>!outOfRules&&element.connection).map(({element})=>{const move=listElement('move',{name:element.connection});return {id:move.id,name:move.name,ability:element.name};});
+ const moves=pokemonEngine.movePlan(sources,pokemon.moves,connected.filter((move,index)=>connected.findIndex(({id})=>id===move.id)===index));
+ return {sources,options,moves:{...moves,entries:learnedElements('move',moves.entries)},abilities:pokemonEngine.abilityPlan(options,abilities,level)};
+}
+// Where a Move comes from, for its card and for the list of those to learn.
+function moveOrigin({group,at,species,ability},view){
+ const label={level:at==='Evo'?'On Evolution':`Level ${at}`,later:`Level ${at}`,egg:'Egg Move',heartScale:'Heart Scale Move',tm:'TM/HM',tutor:'Tutor',tmTutor:'TM/Tutor'}[group];
+ return ability?`By ${ability}`:label?label+(species!==view.species?.name?` (${species})`:''):'Other source';
+}
+// Figures of a Move used by a Pokémon of these Types.
+function pokemonMoveLine(move,types){
+ const {value,stab}=pokemonEngine.damageBase(move,types),dice=window.PTU_CATALOG.damageChart[value]?.dice;
+ return [move.ac&&`AC ${move.ac}`,value&&`DB ${value}${dice?` (${dice})`:''}${stab?' with STAB':''}`,move.range].filter(Boolean).join(' · ');
 }
 function typeClass(type){return `type-${esc(type||'Normal').toLowerCase()}`;}
 function typeIcon(type){return `<svg class="type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#type-icon-${esc(type||'Normal').toLowerCase()}"/></svg>`;}
@@ -2098,17 +2122,17 @@ function updatePokemon(id,changes){
 function selectPokemon(id){if(pokemonById(id)){selectedPokemonId=id;renderPokemonParty();}}
 // A click replaces the controls of the tab: the one in use keeps the focus.
 function renderPokemonParty(){
- const key=document.activeElement?.dataset?.focusKey,selected=selectedPokemon(),view=selected&&pokemonView(selected);
+ const key=document.activeElement?.dataset?.focusKey,selected=selectedPokemon(),view=selected&&pokemonView(selected),learning=view&&pokemonLearning(view);
  selectedPokemonId=selected?.id||'';
  const title=view?(selected.nickname||view.name).toUpperCase():'NONE',count=`${state.pokemonParty.length} / ${pokemonEngine.PARTY_LIMIT}`;
  $('partyCount').textContent=`${count} POKÉMON`;$('partyDeckCount').textContent=`(${count})`;
  $('selectedPokemonName').textContent=title;$('dossierPokemonName').textContent=view?title:'';
  $('partyDeckSlots').innerHTML=Array.from({length:pokemonEngine.PARTY_LIMIT},(_,index)=>partySlotMarkup(pokemonById(state.pokemonParty[index]),index)).join('');
  $('partyManagement').classList.toggle('has-pokemon',Boolean(view));
- $('pokemonDossier').innerHTML=view?dossierMarkup(view):'<div class="pokemon-empty"><strong>No Pokémon yet</strong><p>Choose a species in the Pokédex search, or start from an empty form.</p><button type="button" class="pokemon-action is-primary" data-new-pokemon>＋ NEW POKÉMON</button></div>';
- $('pokemonMoveGrid').innerHTML=view?levelUpMovesMarkup(view):'';$('pokemonMovesNote').textContent=view?`LEVEL ${view.level} AND BELOW`:'';
- $('pokemonAbilitiesContent').innerHTML=view?speciesAbilitiesMarkup(view):'';
- $('pokemonSkillsContent').innerHTML=view?speciesSkillsMarkup(view):'';
+ $('pokemonDossier').innerHTML=view?dossierMarkup(view,learning):'<div class="pokemon-empty"><strong>No Pokémon yet</strong><p>Choose a species in the Pokédex search, or start from an empty form.</p><button type="button" class="pokemon-action is-primary" data-new-pokemon>＋ NEW POKÉMON</button></div>';
+ $('pokemonMoveGrid').innerHTML=view?pokemonMovesMarkup(view,learning):'';$('pokemonMovesNote').textContent=view?`${learning.moves.entries.length} / ${pokemonEngine.MOVE_LIMIT} · TM/TUTOR ${learning.moves.taught} / ${pokemonEngine.TAUGHT_LIMIT}`:'';
+ $('pokemonAbilitiesContent').innerHTML=view?pokemonAbilitiesMarkup(view,learning):'';
+ $('pokemonSkillsContent').innerHTML=view?pokemonSkillsMarkup(view,learning):'';
  renderPokemonStorage();renderHudParty();
  if(key)document.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
@@ -2122,7 +2146,7 @@ function pokemonCounterMarkup(key,label,value,max){
  const step=(delta,text)=>`<button type="button" data-pokemon-counter="${key}" data-delta="${delta}" data-focus-key="${key}${delta}" aria-label="${text} ${label}" ${value+delta<0||value+delta>max?'disabled':''}>${delta<0?'−':'＋'}</button>`;
  return `<div class="pokemon-counter is-${key}"><span>${label}: <strong>${value} / ${max}</strong></span><span class="counter-pips" aria-hidden="true">${Array.from({length:max},(_,index)=>`<i class="${index<value?'is-on':''}"></i>`).join('')}</span><span class="counter-steps">${step(-1,'Lower')}${step(1,'Raise')}</span></div>`;
 }
-function dossierMarkup(view){
+function dossierMarkup(view,learning){
  const {pokemon,species,name,types,nature,progress,level,hp,maxHp,hpLimit,stats,evasion}=view,held=window.PTUItemEngine.findItem(catalogFor('items'),pokemon.heldItem),inParty=state.pokemonParty.includes(pokemon.id);
  const percent=value=>`${Math.max(0,Math.min(100,value*100)).toFixed(1)}%`,fact=(label,html)=>`<span>${label}: ${html}</span>`,note=text=>`<div class="validation-item">${text}</div>`;
  const size=species?[species.size,species.height,species.weight].filter(Boolean).join(' · '):'',highest=Math.max(15,...STAT_NAMES.map(stat=>stats[stat].total));
@@ -2136,7 +2160,7 @@ function dossierMarkup(view){
  <div class="pokemon-profile-info">
   <div class="pokemon-profile-head"><div><h3>${esc(name)}${genderMark(pokemon)}</h3><strong class="pokemon-profile-subtitle">${pokemon.nickname?`(${esc(pokemon.nickname)}) · `:''}LV. ${level}</strong>${size?`<span class="pokemon-species-line">${esc(size)}</span>`:''}</div>
   <div class="pokemon-actions">${species?`<button type="button" class="pokemon-action" data-pokemon-entry>ENTRY</button>`:''}<button type="button" class="pokemon-action" data-edit-pokemon data-focus-key="edit">EDIT</button><button type="button" class="pokemon-action" data-store-pokemon data-focus-key="store" ${!inParty&&state.pokemonParty.length>=pokemonEngine.PARTY_LIMIT?'disabled':''}>${inParty?'TO STORAGE':'TO PARTY'}</button><button type="button" class="pokemon-action is-danger" data-release-pokemon>RELEASE</button></div></div>
-  <div class="pokemon-profile-facts">${fact('Type',types.map(pokemonTypeTag).join(' ')||'—')}${fact('Nature',`<strong>${nature?esc(natureLabel(nature)):'—'}</strong>`)}${fact('Held Item',held?`<button type="button" class="feature-rules-link" data-item-rules="${esc(pokemon.heldItem)}">${esc(pokemon.heldItem)}</button>`:`<strong>${esc(pokemon.heldItem||'None')}</strong>`)}</div>
+  <div class="pokemon-profile-facts">${fact('Type',types.map(pokemonTypeTag).join(' ')||'—')}${fact(view.abilities.length>1?'Abilities':'Ability',`<strong>${view.abilities.map(ability=>learnedLink('ability',ability)).join(', ')||'—'}</strong>`)}${fact('Nature',`<strong>${nature?esc(natureLabel(nature)):'—'}</strong>`)}${fact('Held Item',held?`<button type="button" class="feature-rules-link" data-item-rules="${esc(pokemon.heldItem)}">${esc(pokemon.heldItem)}</button>`:`<strong>${esc(pokemon.heldItem||'None')}</strong>`)}</div>
   <div class="pokemon-vitals">
    <label class="pokemon-vital is-hp"><span>HP <span class="vital-value"><input type="number" inputmode="numeric" data-pokemon-value="hp" data-focus-key="hp" value="${hp}" max="${hpLimit}" aria-label="Current Hit Points"> / ${hpLimit}${hpLimit<maxHp?` <small>of ${maxHp}</small>`:''}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(hp/maxHp)}"></i><i class="is-injury" style="width:${percent(1-hpLimit/maxHp)}"></i></span></label>
    <label class="pokemon-vital is-experience"><span>EXP <span class="vital-value"><input type="number" inputmode="numeric" min="0" data-pokemon-value="experience" data-focus-key="experience" value="${pokemon.experience}" aria-label="Total Experience">${progress.next===null?' MAX':` / ${progress.next}`}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(progress.ratio)}"></i></span></label>
@@ -2146,36 +2170,51 @@ function dossierMarkup(view){
  <div class="pokemon-stat-visual">${radarMarkup(STAT_NAMES.map(stat=>({label:STAT_LABELS[stat],value:stats[stat].total})),`Stats of ${name}`)}</div>
  <div class="pokemon-stat-bars">${STAT_NAMES.map(statRow).join('')}<p class="pokemon-stat-points ${view.used>view.points?'is-over':''}">STAT POINTS <strong>${view.used} / ${view.points}</strong></p></div>
  </div>
- <div class="validation">${pokemonProblems(view).map(text=>note(esc(text))).join('')}</div>
+ <div class="validation">${pokemonProblems(view,learning).map(text=>note(esc(text))).join('')}</div>
  ${species?`<div class="pokemon-derived"><h4>DERIVED CAPABILITIES</h4><p>${[...Object.entries(species.capabilities).map(([id,value])=>`${elementLink('capability',id)}: <strong>${esc(value)}${species.capabilityNotes?.[id]?` (${esc(species.capabilityNotes[id])})`:''}</strong>`),...(species.weightClass?[`Weight Class: <strong>${esc(species.weightClass)}</strong>`]:[]),...Object.entries({Physical:evasion.physical,Special:evasion.special,Speed:evasion.speed}).map(([label,value])=>`${label} Evasion: <strong>+${value}</strong>`)].map(text=>`<span>${text}</span>`).join('')}</p></div>`:''}
  ${pokemon.notes?`<div class="pokemon-derived"><h4>NOTES</h4><p class="pokemon-notes">${esc(pokemon.notes)}</p></div>`:''}`;
 }
 // What doesn't follow the rules. The sheet reports it and changes nothing.
-function pokemonProblems({pokemon,name,species,outOfRules,stats,points,used}){
- const vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0);
+function pokemonProblems({pokemon,name,species,outOfRules,stats,points,used,level},{moves,abilities}){
+ const missing=[...abilities.entries,...moves.entries].filter(entry=>entry.outOfRules).map(entry=>entry.element?.name||entry.name),tooEarly=moves.entries.filter(({group})=>group==='later'),vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0);
  return [
   outOfRules&&(species?`${name} isn't in the rules of this Trainer (${rulesVersionName(state.rulesVersion)}). Its entry comes from another version.`:`${name} isn't in any rules version of this site: its Base Stats are unknown.`),
   species&&!pokemon.nature&&'Choose a Nature with EDIT.',
   used>points?`${used-points} Stat point(s) over budget.`:used<points&&`${points-used} Stat point(s) to spend.`,
   ...pokemonEngine.relationProblems(stats).map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`),
-  vitamins>pokemonEngine.VITAMIN_LIMIT&&`${vitamins} Vitamins used. Only ${pokemonEngine.VITAMIN_LIMIT} have an effect, or 7 with Dietician (Core pp. 131, 299).`
+  vitamins>pokemonEngine.VITAMIN_LIMIT&&`${vitamins} Vitamins used. Only ${pokemonEngine.VITAMIN_LIMIT} have an effect, or 7 with Dietician (Core pp. 131, 299).`,
+  species&&abilities.open.length>0&&`${abilities.open.length} ${abilities.open.length>1?'Abilities':'Ability'} to choose at Level ${level}.`,
+  ...abilities.entries.filter(({fits})=>!fits).map(entry=>`${abilityName(entry)} has no free Ability slot at Level ${level}: the first is Basic, the one of Level 20 can be Advanced, and the one of Level 40 can be High (Core p. 200). It must come from a Feature or another effect.`),
+  moves.entries.length>pokemonEngine.MOVE_LIMIT&&`${moves.entries.length} Moves known: the limit is ${pokemonEngine.MOVE_LIMIT}, unless an Ability or a Feature raises it (Core p. 200).`,
+  moves.taught>pokemonEngine.TAUGHT_LIMIT&&`${moves.taught} Moves from TMs and Tutors: the limit is ${pokemonEngine.TAUGHT_LIMIT}, unless a Feature raises it (Core p. 200).`,
+  ...tooEarly.map(({element,at})=>`${element.name} is learned at Level ${at}: it must come from another effect.`),
+  missing.length>0&&`Not in the rules of this Trainer (${rulesVersionName(state.rulesVersion)}): ${missing.join(', ')}.`
  ].filter(Boolean);
 }
-// Moves the species learns by itself up to this Level, the latest first.
-function levelUpMovesMarkup({species,level}){
- const learned=Object.entries(species?.levelUpMoves||{}).filter(([at])=>at==='Evo'||Number(at)<=level).sort(([a],[b])=>(Number(b)||0)-(Number(a)||0)).flatMap(([at,ids])=>ids.map(id=>({at,move:listElement('move',{id})}))).filter(({move})=>move);
- return learned.map(({at,move})=>{
-  const dice=window.PTU_CATALOG.damageChart[move.damageBase]?.dice;
-  return `<article class="pokemon-move-card ${typeClass(move.type)}">${typeIcon(move.type)}<div><p><strong>${elementLink('move',move.id)}</strong> ${esc([move.type,move.damageClass,move.frequency].filter(Boolean).join(' · '))}</p><small>${esc([at==='Evo'?'On Evolution':`Level ${at}`,move.ac&&`AC ${move.ac}`,move.damageBase&&`DB ${move.damageBase}${dice?` (${dice})`:''}`,move.range].filter(Boolean).join(' · '))}</small></div></article>`;
- }).join('')||'<p class="pokemon-panel-empty">This species learns no Move by itself at this Level.</p>';
+function abilityName({element,name,choice}){return (element?.name||name)+(choice?` (${choice})`:'');}
+// The name of an Ability or a Move, with its rules when this Trainer has them.
+function learnedLink(kind,entry){return entry.outOfRules?esc(abilityName(entry)):elementLink(kind,entry.element.id,entry.choice?`(${entry.choice})`:'');}
+function forgetButton(kind,entry){const name=abilityName(entry);return `<button type="button" class="pokemon-forget" data-forget="${kind}" data-learn-id="${esc(entry.id)}" data-learn-name="${esc(entry.name)}" data-learn-choice="${esc(entry.choice||'')}" aria-label="Remove ${esc(name)}" title="Remove ${esc(name)}">×</button>`;}
+function pokemonMovesMarkup(view,{moves,sources}){
+ const cards=moves.entries.map(entry=>{
+  const {element}=entry;
+  return `<article class="pokemon-move-card ${typeClass(element?.type)}">${typeIcon(element?.type)}<div><p><strong>${learnedLink('move',entry)}</strong> ${esc([element?.type,element?.damageClass,element?.frequency].filter(Boolean).join(' · '))}</p><small>${esc(element?pokemonMoveLine(element,view.types):'')}</small><small class="pokemon-move-origin">${esc(moveOrigin(entry,view))}</small></div>${entry.ability?'':forgetButton('move',entry)}</article>`;
+ });
+ const free=pokemonEngine.MOVE_LIMIT-cards.length,slot=index=>`<button type="button" class="pokemon-learn-slot" data-learn="move" data-focus-key="learn-move-${index}"><span aria-hidden="true">＋</span> EMPTY MOVE SLOT</button>`;
+ const latest=!pokemonEngine.latestMoves(sources,1).length||moves.entries.length?'':'<button type="button" class="pokemon-action pokemon-learn-latest" data-learn-latest>＋ ADD THE LAST MOVES LEARNED BY LEVEL</button>';
+ return latest+cards.join('')+Array.from({length:Math.max(0,free)},(_,index)=>slot(index)).join('');
 }
-function speciesAbilitiesMarkup({species,level}){
- const slots=pokemonEngine.abilitySlots(level);
- return `<p>At Level ${level}: <strong>${slots} ${slots>1?'Abilities':'Ability'}</strong></p>${Object.entries(species?.abilities||{}).filter(([,entries])=>entries.length).map(([tier,entries])=>`<p><span>${tier.toUpperCase()}</span> ${entries.map(speciesAbilityLink).join(' · ')}</p>`).join('')}`;
+function pokemonAbilitiesMarkup(view,{abilities}){
+ const tier={basic:'Basic',advanced:'Advanced',high:'High'},opened={basic:'Basic',advanced:'Basic or Advanced',high:'Basic, Advanced or High'};
+ return abilities.entries.map(entry=>`<article class="pokemon-ability-card"><p><strong>${learnedLink('ability',entry)}</strong> ${esc([tier[entry.tier]||'Other source',entry.element?.activation].filter(Boolean).join(' · '))}</p><small>${esc(entry.element?.effect||'')}</small>${forgetButton('ability',entry)}</article>`).join('')
+  +abilities.open.map((slot,index)=>`<button type="button" class="pokemon-learn-slot" data-learn="ability" data-focus-key="learn-ability-${index}"><span aria-hidden="true">＋</span> CHOOSE AN ABILITY <small>${opened[slot]}</small></button>`).join('');
 }
-function speciesSkillsMarkup({species}){
- if(!species)return '';
- return `${species.specialCapabilities?.length?`<p><span>CAPABILITIES</span> ${species.specialCapabilities.map(specialCapabilityLink).join(' · ')}</p>`:''}<div class="pokemon-skill-list">${Object.entries(species.skills).map(([skill,roll])=>`<div><span>${esc(skill)}</span><b>${esc(roll)}</b></div>`).join('')}</div>`;
+// The Special Capabilities of the species, then those that its Abilities and Moves add for good.
+function pokemonSkillsMarkup({species,abilities},{moves}){
+ const own=(species?.specialCapabilities||[]),ids=new Set(own.map(link=>link.capability||link)),added=new Map();
+ for(const {element,outOfRules} of [...abilities,...moves.entries])if(!outOfRules)for(const {capability,temporary} of element.capabilities||[])if(!temporary&&!ids.has(capability))added.set(capability,[...(added.get(capability)||[]),element.name]);
+ const links=[...own.map(specialCapabilityLink),...[...added].map(([id,names])=>elementLink('capability',id,`(${names.join(', ')})`))];
+ return `${links.length?`<p><span>CAPABILITIES</span> ${links.join(' · ')}</p>`:''}${species?`<div class="pokemon-skill-list">${Object.entries(species.skills).map(([skill,roll])=>`<div><span>${esc(skill)}</span><b>${esc(roll)}</b></div>`).join('')}</div>`:''}`;
 }
 function selectPokemonStorageBox(index){
  if(!Number.isInteger(index)||index<0||index>=pokemonStorageBoxCount())return false;
@@ -2232,6 +2271,53 @@ pokemonDialog.addEventListener('click',event=>{
  if(event.target.closest('[data-roll-nature]'))pokemonForm.elements.nature.value=pokemonEngine.rollNature(catalogFor('natures')).id;
 });
 
+// The list of Abilities or Moves to choose from. It stays open, and each choice is saved at once.
+let learnKind='move';
+const learnDialog=$('learnDialog');
+const LEARN_TITLES={level:'Learned by Level',egg:'Egg Moves',heartScale:'Heart Scale Moves · natural',tm:'TM/HM Moves · taught',tutor:'Tutor Moves · taught',tmTutor:'TM/Tutor Moves · taught',later:'Later Levels',basic:'Basic Abilities',advanced:'Advanced Abilities',high:'High Abilities'};
+function openLearnDialog(kind){
+ learnKind=kind;$('learnSearch').value='';$('learnEyebrow').textContent=kind==='move'?'MOVES':'ABILITIES';$('learnSearch').placeholder=kind==='move'?'Name, Type or class…':'Name or keyword…';
+ renderLearnDialog();$('learnList').scrollTop=0;learnDialog.showModal();
+}
+function renderLearnDialog(){
+ const pokemon=selectedPokemon(),view=pokemonView(pokemon),learning=pokemonLearning(view),list=$('learnList'),top=list.scrollTop;
+ $('learnTitle').textContent=pokemon.nickname||view.name;
+ $('learnCount').textContent=learnKind==='move'?`${learning.moves.entries.length} / ${pokemonEngine.MOVE_LIMIT} Moves, ${learning.moves.taught} / ${pokemonEngine.TAUGHT_LIMIT} from TMs and Tutors`:`${view.abilities.length} known, ${learning.abilities.open.length} to choose at Level ${view.level}`;
+ list.innerHTML=learnListMarkup(learnKind,view,learning,$('learnSearch').value);list.scrollTop=top;
+}
+// What is known from another source comes first. The rest of the catalogue only answers a search.
+function learnListMarkup(kind,view,{sources,options,moves,abilities},search=''){
+ const isMove=kind==='move',known=isMove?moves.entries:abilities.entries,same=isMove?(a,b)=>a.id===b.id:pokemonEngine.sameAbility,query=search.trim().toLowerCase();
+ const matches=({element})=>!query||[element?.name,element?.type,element?.damageClass,...(element?.keywords||[])].some(value=>String(value||'').toLowerCase().includes(query));
+ const offered=learnedElements(kind,isMove?[...sources].map(([id,source])=>({id,...source})):options.map(option=>({...option,group:option.tier})));
+ const others=known.filter(entry=>!offered.some(option=>same(option,entry))),rest=query.length>1?catalogFor(isMove?'moves':'abilities').map(element=>({id:element.id,element})).filter(entry=>!offered.some(({id})=>id===entry.id)&&!others.some(({id})=>id===entry.id)):[];
+ const row=entry=>{
+  const {element,id,note}=entry,own=known.find(other=>same(other,entry)),name=element?.name||entry.name;
+  const detail=isMove?[element?.type,element?.damageClass,element?.frequency]:[element?.activation,note],line=isMove?element&&pokemonMoveLine(element,view.types):element?.effect;
+  return `<li class="learn-row ${isMove?typeClass(element?.type):''} ${own?'is-known':''}">${isMove?typeIcon(element?.type):''}<div><p><strong>${learnedLink(kind,entry)}</strong> ${esc([entry.group==='level'||entry.group==='later'||entry.species&&entry.species!==view.species?.name?moveOrigin(entry,view):'',...detail].filter(Boolean).join(' · '))}</p><small>${esc(line||'')}</small></div>${own?.ability?`<span class="learn-fixed">BY ${esc(own.ability)}</span>`:`<button type="button" class="pokemon-action ${own?'is-primary':''}" data-learn-toggle data-learn-id="${esc(id)}" data-learn-name="${esc(name)}" data-learn-choice="${esc(entry.choice||'')}" data-focus-key="learn-${esc(id+(entry.choice||''))}" aria-pressed="${Boolean(own)}" aria-label="${esc(abilityName({...entry,name}))}">${own?'✓ KNOWN':'＋ LEARN'}</button>`}</li>`;
+ };
+ const section=(title,entries,note='')=>{const shown=entries.filter(matches);return shown.length?`<h3>${esc(title)} <small>${esc([shown.length,note].filter(Boolean).join(' · '))}</small></h3><ul>${shown.map(row).join('')}</ul>`:'';};
+ const groups=isMove?pokemonEngine.MOVE_GROUPS:Object.keys(pokemonEngine.ABILITY_TIERS),opens=group=>!isMove&&view.level<pokemonEngine.ABILITY_TIERS[group]?`from Level ${pokemonEngine.ABILITY_TIERS[group]}`:'';
+ const ofGroup=group=>{const entries=offered.filter(entry=>entry.group===group);return group==='level'||group==='later'?entries.sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0)):entries;};
+ return section('From another source',others)+groups.map(group=>section(LEARN_TITLES[group],ofGroup(group),opens(group))).join('')+section(isMove?'Other Moves of the rules':'Other Abilities of the rules',rest,'not in the lists of this species')||'<p class="pokemon-panel-empty">Nothing has this name.</p>';
+}
+function toggleLearned(pokemon,kind,link){
+ const field=kind==='move'?'moves':'abilities',same=entry=>(link.id?entry.id===link.id:entry.name===link.name)&&(entry.choice||'')===(link.choice||''),list=pokemon[field];
+ updatePokemon(pokemon.id,{[field]:list.some(same)?list.filter(entry=>!same(entry)):[...list,link]});
+}
+function learnLatestMoves(pokemon){
+ const {sources,moves}=pokemonLearning(pokemonView(pokemon)),known=new Set(moves.entries.map(({id})=>id)),fresh=pokemonEngine.latestMoves(sources,Infinity).filter(id=>!known.has(id)).slice(0,Math.max(0,pokemonEngine.MOVE_LIMIT-known.size));
+ updatePokemon(pokemon.id,{moves:[...pokemon.moves,...fresh.map(id=>({id,name:listElement('move',{id}).name}))]});
+}
+$('learnSearch').addEventListener('input',()=>{renderLearnDialog();$('learnList').scrollTop=0;});
+learnDialog.addEventListener('click',event=>{
+ if(event.target===learnDialog||event.target.closest('[data-close-learn]'))learnDialog.close();
+ const button=event.target.closest('[data-learn-toggle]');if(!button)return;
+ const {learnId:id,learnName:name,learnChoice:choice,focusKey}=button.dataset;
+ toggleLearned(selectedPokemon(),learnKind,{id,name,choice});renderLearnDialog();
+ (learnDialog.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)||$('learnSearch')).focus({preventScroll:true});
+});
+
 // Where a dragged Pokémon would go. One of the party dropped on a box joins its end; inside the storage, two Pokémon swap.
 let draggedPokemonId=null;
 function pokemonDropTarget(element){
@@ -2256,6 +2342,9 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if('newPokemon' in dataset)openPokemonForm(null,findSpecies($('pokedexName').value)?.name||'');
  else if(dataset.storageBox!==undefined){if(selectPokemonStorageBox(Number(dataset.storageBox)))$(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();}
  else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
+ else if(dataset.learn)openLearnDialog(dataset.learn);
+ else if('learnLatest' in dataset)learnLatestMoves(pokemon);
+ else if(dataset.forget)toggleLearned(pokemon,dataset.forget,{id:dataset.learnId,name:dataset.learnName,choice:dataset.learnChoice});
  else if('editPokemon' in dataset)openPokemonForm(pokemon);
  else if('storePokemon' in dataset){const list=state.pokemonParty.includes(pokemon.id)?'storage':'party';movePokemon(pokemon.id,list,pokemonRoster()[list].length);}
  else if('releasePokemon' in dataset){if(confirm(`Release ${pokemon.nickname||pokemonView(pokemon).name}? Its record is deleted.`)){setPokemonRoster(pokemonEngine.release(pokemonRoster(),pokemon.id));renderPokemonParty();save();}}

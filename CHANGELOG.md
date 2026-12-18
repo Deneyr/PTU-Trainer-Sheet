@@ -1,3 +1,10 @@
+## v0.4.163
+- Choose the Abilities and the Moves of each Pokémon from the lists of its species. Moves are sorted by how it learns them: by Level, as an Egg Move, as a Heart Scale Move, from a TM or from a Tutor. An evolved Pokémon also has the lists of its earlier stages.
+- A search in the same window finds every other Ability or Move of the rules, for what a Feature or the Game Master gives.
+- Move cards give the Damage Base with STAB, the dice, the range and where the Move comes from.
+- The sheet reports more than 6 Moves, more than 3 from TMs and Tutors, Moves learned at a later Level, and Abilities without a slot at this Level.
+- An Ability with Connection teaches its Move. Abilities and Moves add their Capabilities, and Abilities such as Instinct raise Evasion.
+
 ## v0.4.162
 - The Pokémons & Party tab now holds your own Pokémon. Add one with NEW POKÉMON or from a species of the Pokédex search: they are saved, exported and imported with the Trainer. The six demo Pokémon are gone.
 - The sheet works out the Level from the Experience, the Stats from the species, Nature, Vitamins and Stat points, then the Hit Points, Evasion and Capabilities. It reports Stat points left to spend and broken Base Relations.

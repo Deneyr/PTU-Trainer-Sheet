@@ -1,6 +1,6 @@
 'use strict';
 
-// Level, Stats, Hit Points and places of the Pokémon (Core pp. 198-203).
+// Level, Stats, Hit Points, Abilities, Moves and places of the Pokémon (Core pp. 198-203).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { catalog } = require('./helpers/prerequisites.js');
@@ -72,6 +72,62 @@ test('Abilities, Evasion and Injuries', () => {
   assert.equal(engine.currentHitPoints(50, { damage: 60, injuries: 3 }), -10, 'Hit Points can go under 0');
 });
 
+test('Evasion from Abilities adds to the +6 of Stats, up to +9 (Core p. 234)', () => {
+  assert.deepEqual(engine.evasion({ Defense: 10, 'Special Defense': 45, Speed: 0 }, 2), { physical: 4, special: 8, speed: 2 });
+  assert.equal(engine.evasion({ Defense: 45, 'Special Defense': 0, Speed: 0 }, 5).physical, 9);
+});
+
+// One Ability at Level 1, Basic; a second at 20, Basic or Advanced; a third at 40, of any kind (Core p. 200).
+test('each Ability of the species needs a slot of its Level', () => {
+  const options = engine.abilityOptions(species('Charmander').abilities), known = (...ids) => ids.map(id => ({ id, choice: '' }));
+  const plan = (level, ...ids) => { const { entries, open } = engine.abilityPlan(options, known(...ids), level); return [entries.filter(({ fits }) => !fits).map(({ id }) => id), open]; };
+  assert.deepEqual(options.map(({ id, tier }) => `${id}:${tier}`), ['blaze:basic', 'rattled:basic', 'solar-power:advanced', 'courage:advanced', 'dodge:high']);
+  assert.deepEqual(plan(1), [[], ['basic']]);
+  assert.deepEqual(plan(19, 'courage'), [['courage'], ['basic']]);
+  assert.deepEqual(plan(20, 'courage'), [[], ['basic']]);
+  assert.deepEqual(plan(20, 'courage', 'solar-power'), [['solar-power'], ['basic']], 'the first one must be Basic');
+  assert.deepEqual(plan(39, 'blaze', 'dodge'), [['dodge'], ['advanced']]);
+  for (const ids of [['blaze', 'rattled', 'dodge'], ['dodge', 'courage', 'blaze'], ['blaze', 'courage', 'solar-power']]) assert.deepEqual(plan(40, ...ids), [[], []], ids.join());
+  assert.deepEqual(plan(100, 'blaze', 'rattled', 'courage', 'dodge'), [['dodge'], []], 'no more than three');
+  assert.deepEqual(plan(1, 'blaze', 'levitate'), [[], []], 'one given by something else uses no slot');
+});
+
+test('Abilities with a choice, or two in the same place, are separate options', () => {
+  assert.ok(engine.abilityOptions(species('Umbreon').abilities).some(({ id, choice }) => id === 'type-aura' && choice === 'Dark'));
+  const unfezant = Object.values(species('Unfezant').abilities).flat().find(entry => entry.options);
+  assert.deepEqual(engine.abilityOptions({ basic: [unfezant] }).map(({ id, note }) => [id, note]), [...unfezant.options].map(id => [id, unfezant.note]));
+});
+
+test('a Move comes from the best list that teaches it at this Level (Core p. 200)', () => {
+  const at = (level, id, family = [species('Charmander')]) => engine.moveSources(family, level).get(id);
+  assert.equal(at(36, 'flamethrower').group, 'tm', 'taught until it can be learned by Level');
+  assert.deepEqual(at(37, 'flamethrower'), { group: 'level', at: '37', species: 'Charmander' });
+  assert.equal(at(1, 'inferno').group, 'later');
+  assert.equal(at(1, 'swords-dance').group, 'egg', 'an Egg Move is natural even if a TM teaches it');
+  for (const entry of catalog.species) for (const id of entry.heartScaleMoves || []) assert.ok(['level', 'egg', 'heartScale'].includes(at(1, id, [entry]).group), `${entry.name}: ${id}`);
+  assert.equal(at(1, 'egg-of-nothing'), undefined);
+  // Only the first stage prints its Egg Moves: what it evolved from counts too.
+  assert.notEqual(at(40, 'dragon-dance', [species('Charizard')])?.group, 'egg');
+  assert.deepEqual(at(40, 'dragon-dance', [species('Charizard'), species('Charmeleon'), species('Charmander')]), { group: 'egg', species: 'Charmander' });
+});
+
+test('taught Moves are counted apart, and the Move of a Connection takes a place once', () => {
+  const sources = engine.moveSources([species('Charmander')], 14), plan = (moves, connected) => engine.movePlan(sources, moves.map(id => ({ id })), connected);
+  assert.equal(plan(['ember', 'dig', 'body-slam', 'swords-dance']).taught, 2);
+  const { entries, taught } = plan(['ember', 'dig'], [{ id: 'dig', name: 'Dig', ability: 'Dig Away' }]);
+  assert.deepEqual([entries.map(({ id }) => id), taught], [['dig', 'ember'], 0]);
+  assert.deepEqual(engine.latestMoves(sources, 3), ['smokescreen', 'ember', 'growl']);
+});
+
+test('a damaging Move of the Type of its user has +2 Damage Base (Core p. 236)', () => {
+  const move = name => catalog.moves.find(entry => entry.name === name);
+  assert.deepEqual(engine.damageBase(move('Ember'), ['Fire']), { value: move('Ember').damageBase + 2, stab: true });
+  assert.deepEqual(engine.damageBase(move('Ember'), ['Water']), { value: move('Ember').damageBase, stab: false });
+  assert.equal(engine.damageBase(move('Growl'), ['Normal']).stab, false);
+  assert.deepEqual(engine.damageBase(move('Dragon Rage'), ['Dragon']), { value: 'Special', stab: false });
+  for (const { damageBase } of catalog.moves) if (typeof damageBase === 'number') assert.ok(catalog.damageChart[damageBase + 2], String(damageBase));
+});
+
 test('a species offers the genders it can have', () => {
   assert.deepEqual([87.5, 100, 0, 'Genderless', undefined].map(ratio => [...engine.genders(ratio)]), [['Male', 'Female'], ['Male'], ['Female'], [], ['Male', 'Female']]);
 });
@@ -119,6 +175,10 @@ test('saved or imported data is repaired: one id and one place for each Pokémon
   const [{ loyalty, injuries, experience, statPoints: points, gender, shiny }] = pokemon;
   assert.deepEqual({ loyalty, injuries, experience, points, gender, shiny }, { loyalty: 6, injuries: 0, experience: 12, points: { HP: 3 }, gender: '', shiny: false });
   assert.deepEqual(engine.normalizeRoster({ pokemon: 'x', party: 3 }), { pokemon: [], party: [], storage: [] });
+  const [learned] = engine.normalizeRoster({ pokemon: [{ speciesId: 'mew', moves: [{ id: 'pound', name: 'Pound', extra: 1 }, { id: 'pound' }, {}, null, 3], abilities: [{ id: 'type-aura', choice: 'Fire' }, { id: 'type-aura', choice: 'Ice' }] }] }).pokemon;
+  assert.deepEqual(learned.moves, [{ id: 'pound', name: 'Pound' }]);
+  assert.deepEqual(learned.abilities.map(({ choice }) => choice), ['Fire', 'Ice']);
+  assert.deepEqual([pokemon[0].moves, pokemon[0].abilities], [[], []], 'older saves have none');
   const full = engine.normalizeRoster({ pokemon: 'abcdefgh'.split('').map(id => ({ id, speciesId: 'eevee' })), party: 'abcdefgh'.split('') });
   assert.deepEqual([full.party.length, full.storage], [6, ['g', 'h']]);
 });
