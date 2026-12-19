@@ -1,3 +1,9 @@
+## v0.4.180
+- Pokémons & Party: the names, nicknames and held items of the party and the storage are never cut off.
+- On a tablet, the storage goes under the party: both take the whole width.
+- The smallest texts of this tab are larger, and its links to the rules easier to press with a finger.
+- The Weight Class of a Pokémon opens its table (Core p. 342).
+
 ## v0.4.179
 - Equipment & Moves: the bonuses of the gear, the notes and the buttons are easier to read, and the sockets easier to press with a finger.
 - The panels of Equipment & Moves and of Pokémons & Party go to the edge of the screen: an empty column took some of their room.

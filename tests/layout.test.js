@@ -16,7 +16,7 @@ const ROUNDING = 1;
 // Just above each width where the layout changes: this is where it has the least room.
 const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
 // Tabs whose styles are rebuilt: what can be read and pressed there is checked element by element.
-const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment };
+const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment, party: TABS.party };
 
 test('the page in a browser', { skip }, async t => {
   const site = await openSite(path.resolve(__dirname, '..'));
@@ -94,20 +94,24 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('nothing is cut off in the rebuilt tabs, and their text is large enough', async () => {
     const problems = [];
-    // A long name of a Pokémon ends with an ellipsis: it is the only text that may.
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
     const brokenWord = `[...document.querySelectorAll('.derived-group-title')].filter(element=>{const range=document.createRange();range.selectNodeContents(element);return range.getClientRects().length>1;}).map(element=>element.textContent)`;
+    // A word that goes on the next line in its middle: its own lines are more than one.
+    const brokenName = `[...document.querySelectorAll('.party-slot-copy strong')].filter(element=>{const text=element.firstChild;return [...text.data.matchAll(/\\S+/g)].some(({0:word,index})=>{
+      const range=document.createRange();range.setStart(text,index);range.setEnd(text,index+word.length);return new Set([...range.getClientRects()].map(line=>line.top)).size>1;});}).map(element=>element.textContent)`;
     const hiddenTabs = `[...document.querySelectorAll('.system-nav a')].filter(link=>{const {left,right}=link.getBoundingClientRect();return left<0||right>innerWidth;}).map(link=>link.textContent)`;
     // Both parts of a line of the Skill Matrix must stay apart.
     const touching = `[...document.querySelectorAll('.skill-row')].filter(row=>row.querySelector('.feature-rules-link').getBoundingClientRect().right>row.querySelector('.skill-dice').getBoundingClientRect().left).map(row=>row.textContent.trim())`;
     for (const [tabName, tab] of Object.entries(REBUILT_TABS)) for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) {
       await open(tab, width);
-      for (const [what, search] of Object.entries({ cut, small, brokenWord, hiddenTabs, touching })) {
+      for (const [what, search] of Object.entries({ cut, small, brokenWord, brokenName, hiddenTabs, touching })) {
         for (const text of await site.run(search)) problems.push(`${what} in ${tabName} at ${width}: ${text}`);
       }
+      // The profile isn't in the party tab.
+      if (tab === TABS.party) continue;
       const [symbol, name] = await places('.avatar-symbol', '.portrait-name-input');
       if (!below(symbol, name)) problems.push(`the + is over the name at ${width}`);
     }
@@ -132,6 +136,8 @@ test('the page in a browser', { skip }, async t => {
     const rules = selector => site.run(`document.querySelector('${selector}').click();(text=>{$('featureRulesDialog').close();return text;})($('featureRulesContent').textContent)`);
     assert.match(await rules('[data-move-keyword-rules="weight-class"]'), /55 – 110 lbs/);
     assert.match(await rules('.skill-row.has-check-bonus [data-skill-rules]'), /YOUR TRAINER.*\dd6\+\d+\. \+\d+ from acquired Edges/);
+    await open('partyManagement', 390);
+    assert.match(await rules('.pokemon-derived [data-move-keyword-rules="weight-class"]'), /110 – 220 lbs/);
   });
 
   await t.test('the headings of the Trainer tab look the same', async () => {

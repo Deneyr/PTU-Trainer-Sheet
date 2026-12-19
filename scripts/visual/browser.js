@@ -176,15 +176,29 @@ async function openSite(folder) {
       await run('window.resized');
       await settle();
     }
+    // Makes the window as high as the page. Some parts follow the height of the window, so the page can grow once with it.
+    async function showWholePage() {
+      for (let pass = 0; pass < 2; pass++) {
+        const [width, height, pageHeight] = await run('[innerWidth, innerHeight, document.documentElement.scrollHeight]');
+        if (pageHeight !== height) await resize(width, pageHeight);
+      }
+    }
     async function screenshot({ full = false, isExpected = () => false } = {}) {
+      if (!full) return stablePicture(isExpected);
+      const [width, height] = await run('[innerWidth, innerHeight]');
+      // Chrome has an option to go beyond the window, but it draws the page again for each picture, and often misses some parts.
+      await showWholePage();
+      const picture = await stablePicture(isExpected);
+      await resize(width, height);
+      return picture;
+    }
+    // Two identical pictures in a row mean that nothing is missing.
+    async function stablePicture(isExpected) {
       await picturesReady();
       await settle();
-      const [width, height] = full ? await run('[innerWidth, document.documentElement.scrollHeight]') : [];
-      const options = full ? { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 } } : {};
-      // Chrome can photograph a long page before all its parts are drawn. Two identical pictures in a row mean that nothing is missing.
       let previous;
       for (let attempt = 0; attempt < SCREENSHOT_TRIES; attempt++) {
-        const { data } = await send('Page.captureScreenshot', options);
+        const { data } = await send('Page.captureScreenshot');
         const picture = Buffer.from(data, 'base64');
         if (data === previous || isExpected(picture)) return picture;
         previous = data;

@@ -62,7 +62,6 @@ input,textarea,select{background:var(--slate-21)!important;border:1px solid var(
 .panel:before{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid color-mix(in srgb,var(--teal-89) 10%,transparent)}
 .section-head{position:relative}.section-head:after{content:"";position:absolute;left:0;bottom:-1px;width:62px;height:2px;background:var(--teal-87);box-shadow:0 0 8px var(--teal-87)}.section-code{border:0;}
 .skill-cat{display:none}.dice{color:var(--teal-87);text-align:center}.active-features-panel .section-head h2,.edges-panel .section-head h2{font-size:16px}.compact-list .entry-card{background:var(--slate-29);border:1px solid var(--teal-50);border-radius:3px;padding:5px;margin:4px 0}.compact-list .entry-row{grid-template-columns:minmax(0,1fr) 34px 20px;gap:3px;margin:0}.compact-list .entry-row input{background:var(--slate-21)!important;border-color:var(--teal-50)!important;padding:5px;}.compact-list .entry-row button{padding:2px;font-size:10px}.compact-list .entry-detail{font-size:8px;color:var(--slate-78);margin-top:4px}.compact-list .entry-detail p{margin:3px 0}.add-btn{width:100%;font:7px var(--mono)}.edges-panel .compact-list .entry-card{margin:3px 0}.catalog-count{display:block;font:7px var(--mono);margin-top:5px}.validation:not(:empty),.group-validation:not(:empty){background:var(--violet-31);border-color:var(--red-67);color:var(--red-82);margin-top:4px}.note{margin:7px 0 0}
-.party-panel .section-head{margin-bottom:7px}
 .device-status{flex-wrap:wrap}
 
 /* v0.4.12 — tab organization and cleaner ROTOM-OS composition */
@@ -73,7 +72,7 @@ input,textarea,select{background:var(--slate-21)!important;border:1px solid var(
 .section-head h2{letter-spacing:.4px;text-transform:uppercase;}
 .section-head .eyebrow{letter-spacing:1.2px;}
 .section-code{padding:3px 5px;border-color:var(--teal-50)}
-.active-features-panel,.edges-panel,.party-panel{grid-row:auto}
+.active-features-panel,.edges-panel{grid-row:auto}
 .dice{font:9px var(--mono)}
 .entry-row{grid-template-columns:minmax(0,1fr) 42px 23px;gap:4px}
 .entry-detail{padding:5px 2px 1px;}
@@ -94,11 +93,8 @@ button,.ghost,.primary{font:600 9px var(--mono);letter-spacing:.35px;border:1px 
 .card-title{height:28px;display:flex;align-items:center;padding:0 12px;background:var(--slate-44);border-bottom:1px solid var(--slate-54);color:var(--slate-96);font:700 15px var(--display);letter-spacing:.2px;text-transform:uppercase}
 .validation{margin:0;padding:0 8px;color:var(--red-82);font:8px/1.35 var(--mono)}.validation:not(:empty){border-left:2px solid var(--red-67);background:var(--red-36);}.validation-item{margin:2px 0;color:var(--red-87)}
 .active-features-panel,.edges-panel{grid-column:1/-1;padding:13px;background:var(--slate-35)}.active-features-panel .section-head,.edges-panel .section-head{margin-bottom:9px}.section-head{display:flex;justify-content:space-between;align-items:center;padding:0 0 8px;border-bottom:1px solid var(--slate-54)}.section-head h2{margin:0;color:var(--slate-96)}.section-head .eyebrow{font:8px var(--mono);color:var(--slate-78)}.entry-card{margin:0 0 7px;padding:8px;background:var(--slate-39);border:1px solid var(--slate-54);border-radius:4px}.entry-row input{background:var(--slate-29);border:1px solid var(--slate-54);color:var(--slate-96);padding:7px}.entry-row button{padding:4px 7px}.entry-detail{color:var(--slate-84);}.entry-detail>span{color:var(--amber-80)}.add-btn{background:transparent!important;border:1px dashed var(--slate-73)!important;color:var(--amber-80)!important;border-radius:3px;padding:8px;font-size:8px}.catalog-count,.note{color:var(--slate-78);}.edges-panel{grid-column:1/-1}
-.party-panel{grid-column:4;grid-row:1/span 2;display:flex;flex-direction:column;gap:8px;overflow:visible}.slot-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0}.slot-copy strong{color:var(--slate-96)}.party-panel .note{border:1px solid var(--slate-54);border-radius:4px;}
 .system-footer{display:flex;align-items:center;gap:12px;margin-top:0;letter-spacing:.2px}.device-status{font:8px var(--mono);color:var(--slate-78)}
-@media(max-width:1250px){.party-panel{grid-column:1/-1;grid-row:auto}}
-@media(max-width:900px){.party-panel{grid-column:1/-1}}
-@media(max-width:620px){.dashboard,.dashboard[data-active-tab="trainerClasses"],.dashboard[data-active-tab="skillsAndEdges"]{gap:10px;padding-top:10px}.party-panel,.active-features-panel,.edges-panel{grid-column:1;grid-row:auto}.system-footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.dashboard,.dashboard[data-active-tab="trainerClasses"],.dashboard[data-active-tab="skillsAndEdges"]{gap:10px;padding-top:10px}.active-features-panel,.edges-panel{grid-column:1;grid-row:auto}.system-footer{align-items:flex-start;flex-direction:column}}
 
 .dashboard[data-active-tab="skillsAndEdges"] .skills-panel{grid-column:1/-1;grid-row:auto}.dashboard[data-active-tab="trainerClasses"] .active-features-panel{grid-column:1/-1;grid-row:auto}
 
@@ -126,14 +122,9 @@ html,body{font-family:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',san
 .section-code,.eyebrow{font:500 10px 'PTURobotoCondensed',sans-serif;letter-spacing:.25px;color:var(--slate-89)}
 
 .validation:not(:empty),.group-validation:not(:empty){font:10px 'PTURobotoCondensed',sans-serif;line-height:1.3;padding:6px 8px}
-.slot-copy{gap:3px}
-.slot-copy strong{font:700 14px 'PTURobotoCondensed',sans-serif}
-.slot-copy small{font:10px 'PTURobotoCondensed',sans-serif;color:var(--slate-84)}
-.party-panel .note{font:10px/1.35 'PTURobotoCondensed',sans-serif;padding:7px 8px;background:var(--slate-35);border-color:var(--slate-54)}
 .system-footer{font:11px 'PTURobotoCondensed',sans-serif;color:var(--slate-89);}
 /* The HUD should show the character at a glance; detailed editing stays in its own tabs. */
 .dashboard[data-active-tab="trainerHud"] .catalog-count{display:none}
-.dashboard[data-active-tab="trainerHud"] .party-panel .note{font-size:9px}
 /* Keep editing controls comfortable in the dedicated tabs too. */
 .dashboard[data-active-tab="trainerClasses"] .entry-row input,
 .dashboard[data-active-tab="skillsAndEdges"] .entry-row input{font:12px 'PTURobotoCondensed',sans-serif;padding:7px 8px}
@@ -147,15 +138,12 @@ html,body{font-family:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',san
 .device-status{margin-left:auto}
 
 /* v0.4.18 — secondary tabs use the main ROTOM-OS panel language */
-.classes-build-panel,.general-features-panel,.edges-panel,.party-panel{border-radius:4px;padding:13px 14px}
+.classes-build-panel,.general-features-panel,.edges-panel{border-radius:4px;padding:13px 14px}
 .classes-build-panel .section-head,.general-features-panel .section-head,.edges-panel .section-head{align-items:center;margin:0 0 10px;padding:0 0 7px;}
 .classes-build-panel .section-head h2,.general-features-panel .section-head h2,.edges-panel .section-head h2{font:600 19px var(--display);text-transform:uppercase;margin:2px 0 0;}
 .classes-build-panel .section-code,.general-features-panel .section-code,.edges-panel .section-code{font:8px var(--mono);}
 .dashboard[data-active-tab="skillsAndEdges"] .edges-panel{width:100%}
-.dashboard[data-active-tab="partyManagement"] .party-panel{display:flex;flex-direction:column;gap:10px}
-.dashboard[data-active-tab="partyManagement"] .party-slot{background:var(--slate-29);border:1px solid var(--teal-55);border-radius:4px;min-height:88px;padding:10px}
-.dashboard[data-active-tab="partyManagement"] .party-panel .note{background:var(--teal-26);border:1px solid var(--teal-50);border-radius:3px;padding:9px;color:var(--slate-78)}
-@media(max-width:620px){.classes-build-panel,.general-features-panel,.edges-panel,.party-panel{padding:10px}}
+@media(max-width:620px){.classes-build-panel,.general-features-panel,.edges-panel{padding:10px}}
 
 /* v0.4.19 — unified, readable build cards for Classes, Features and Edges */
 .classes-build-panel,.general-features-panel,.edges-panel{padding:16px 17px;}
@@ -392,8 +380,6 @@ html,body{font-family:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',san
 }
 .dashboard[data-active-tab="skillsAndEdges"] .identity-panel{grid-column:1;grid-row:1;display:flex}
 .dashboard[data-active-tab="skillsAndEdges"] .edges-panel{min-width:0}
-.dashboard[data-active-tab="partyManagement"] .identity-panel{grid-column:1;grid-row:1;display:flex}
-.dashboard[data-active-tab="partyManagement"] .party-panel{grid-column:2;grid-row:1;min-width:0}
 .dashboard[data-active-tab="itemsGear"]{grid-template-columns:minmax(245px,.78fr) minmax(0,2.58fr);gap:13px;align-items:start}
 .dashboard[data-active-tab="itemsGear"] .identity-panel{grid-column:1;grid-row:1;display:flex}
 
@@ -414,20 +400,20 @@ html,body{font-family:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',san
  
  
  
- .dashboard[data-active-tab="skillsAndEdges"],.dashboard[data-active-tab="partyManagement"],.dashboard[data-active-tab="itemsGear"]{grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr)}
+ .dashboard[data-active-tab="skillsAndEdges"],.dashboard[data-active-tab="itemsGear"]{grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr)}
  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:450px;min-height:450px}
 }
 @media(max-width:900px){
- .dashboard[data-active-tab="trainerClasses"],.dashboard[data-active-tab="skillsAndEdges"],.dashboard[data-active-tab="partyManagement"],.dashboard[data-active-tab="itemsGear"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .dashboard[data-active-tab="trainerClasses"] .identity-panel,.dashboard[data-active-tab="skillsAndEdges"] .identity-panel,.dashboard[data-active-tab="partyManagement"] .identity-panel,.dashboard[data-active-tab="itemsGear"] .identity-panel{grid-column:1;grid-row:1;position:static}
- .dashboard[data-active-tab="trainerClasses"] .classes-build-panel,.dashboard[data-active-tab="skillsAndEdges"] .edges-panel,.dashboard[data-active-tab="partyManagement"] .party-panel{grid-column:2;grid-row:1}
+ .dashboard[data-active-tab="trainerClasses"],.dashboard[data-active-tab="skillsAndEdges"],.dashboard[data-active-tab="itemsGear"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .dashboard[data-active-tab="trainerClasses"] .identity-panel,.dashboard[data-active-tab="skillsAndEdges"] .identity-panel,.dashboard[data-active-tab="itemsGear"] .identity-panel{grid-column:1;grid-row:1;position:static}
+ .dashboard[data-active-tab="trainerClasses"] .classes-build-panel,.dashboard[data-active-tab="skillsAndEdges"] .edges-panel{grid-column:2;grid-row:1}
  
  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:420px;min-height:420px}
 }
 @media(max-width:620px){
- .dashboard[data-active-tab="trainerClasses"],.dashboard[data-active-tab="skillsAndEdges"],.dashboard[data-active-tab="partyManagement"],.dashboard[data-active-tab="itemsGear"]{grid-template-columns:1fr}
- .dashboard[data-active-tab="trainerClasses"] .identity-panel,.dashboard[data-active-tab="skillsAndEdges"] .identity-panel,.dashboard[data-active-tab="partyManagement"] .identity-panel,.dashboard[data-active-tab="itemsGear"] .identity-panel{grid-column:1;grid-row:auto;position:static}
- .dashboard[data-active-tab="trainerClasses"] .classes-build-panel,.dashboard[data-active-tab="trainerClasses"] .general-features-panel,.dashboard[data-active-tab="skillsAndEdges"] .edges-panel,.dashboard[data-active-tab="partyManagement"] .party-panel{grid-column:1;grid-row:auto}
+ .dashboard[data-active-tab="trainerClasses"],.dashboard[data-active-tab="skillsAndEdges"],.dashboard[data-active-tab="itemsGear"]{grid-template-columns:1fr}
+ .dashboard[data-active-tab="trainerClasses"] .identity-panel,.dashboard[data-active-tab="skillsAndEdges"] .identity-panel,.dashboard[data-active-tab="itemsGear"] .identity-panel{grid-column:1;grid-row:auto;position:static}
+ .dashboard[data-active-tab="trainerClasses"] .classes-build-panel,.dashboard[data-active-tab="trainerClasses"] .general-features-panel,.dashboard[data-active-tab="skillsAndEdges"] .edges-panel{grid-column:1;grid-row:auto}
  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:390px;min-height:390px}
  
 }
@@ -857,10 +843,10 @@ html,body{font-family:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',san
 
 /* v0.4.61 — unified game-HUD panels for Edge categories, Party Roster and Inventory */
 .edges-panel{background:linear-gradient(150deg,var(--slate-35) 0%,var(--slate-29) 58%,var(--slate-29) 100%);border:1px solid var(--slate-54);box-shadow:inset 0 1px var(--white-a10),0 12px 30px var(--black-a35)}
-.edges-panel>.section-head,.party-panel>.section-head{padding-bottom:13px;border-bottom:1px solid var(--slate-54)}
-.edges-panel .section-head h2,.party-panel .section-head h2{font-family:var(--display);font-size:clamp(23px,2.1vw,30px);letter-spacing:.5px;text-transform:uppercase;text-shadow:0 2px 8px var(--black-a50)}
-.edges-panel .section-head .eyebrow,.party-panel .section-head .eyebrow{color:var(--amber-75);letter-spacing:1.6px}
-.edges-panel .section-code,.party-panel .section-code{background:linear-gradient(135deg,var(--slate-44),var(--slate-35));border:1px solid var(--amber-57);border-radius:5px;padding:6px 9px;color:var(--amber-84);box-shadow:inset 0 1px var(--white-a10)}
+.edges-panel>.section-head{padding-bottom:13px;border-bottom:1px solid var(--slate-54)}
+.edges-panel .section-head h2{font-family:var(--display);font-size:clamp(23px,2.1vw,30px);letter-spacing:.5px;text-transform:uppercase;text-shadow:0 2px 8px var(--black-a50)}
+.edges-panel .section-head .eyebrow{color:var(--amber-75);letter-spacing:1.6px}
+.edges-panel .section-code{background:linear-gradient(135deg,var(--slate-44),var(--slate-35));border:1px solid var(--amber-57);border-radius:5px;padding:6px 9px;color:var(--amber-84);box-shadow:inset 0 1px var(--white-a10)}
 #edgesList{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .edge-category-panel{--edge-accent:#d9b77e;min-width:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--edge-accent) 60%,var(--slate-54));border-radius:11px;background:linear-gradient(145deg,var(--slate-39) 0%,var(--slate-35) 54%,var(--slate-29) 100%);box-shadow:inset 0 1px var(--white-a10),0 8px 18px var(--black-a25);transition:border-color .18s ease,box-shadow .18s ease}
 .edge-category-panel:hover{border-color:var(--edge-accent);box-shadow:inset 0 1px var(--white-a15),0 10px 22px var(--black-a35),0 0 15px color-mix(in srgb,var(--edge-accent) 15%,transparent)}
@@ -880,21 +866,12 @@ html,body{font-family:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',san
 .edges-panel>.add-btn:hover{border-color:var(--amber-84);background:linear-gradient(110deg,var(--amber-51),var(--slate-44) 65%,var(--slate-39));box-shadow:0 0 14px color-mix(in srgb,var(--amber-80) 20%,transparent)}
 
 /* Party roster: six game-style roster bays, still visual placeholders only. */
-.party-panel{background:linear-gradient(150deg,var(--slate-35),var(--slate-29) 62%,var(--slate-29));border:1px solid var(--slate-54);box-shadow:inset 0 1px var(--white-a10),0 12px 30px var(--black-a35)}
 .roster-capacity{margin-left:auto;padding:5px 8px;border:1px solid var(--slate-59);border-radius:4px;color:var(--amber-84);background:var(--slate-29);font:700 9px var(--mono);letter-spacing:.7px}
-.party-slot{position:relative;border:1px solid var(--amber-57);background:linear-gradient(145deg,var(--slate-39),var(--slate-35) 58%,var(--slate-29));box-shadow:inset 0 1px var(--white-a10),0 6px 14px var(--black-a25);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.party-slot:hover{transform:translateY(-2px);border-color:var(--amber-75);box-shadow:inset 0 1px var(--white-a15),0 10px 20px var(--black-a35),0 0 14px color-mix(in srgb,var(--amber-75) 15%,transparent)}
-.party-slot .slot-copy{display:flex;flex-direction:column;min-width:0}.party-slot .slot-copy strong{font:800 11px var(--display);color:var(--slate-96)}.party-slot .slot-copy small{font:8px var(--mono);color:var(--slate-78)}
-.party-panel>.note{border-left:2px solid var(--amber-70);background:linear-gradient(90deg,color-mix(in srgb,var(--amber-38) 35%,transparent),transparent);color:var(--slate-78);font:9px/1.5 Inter,Arial,sans-serif}
 
 /* Inventory: matching equipment console and readable multiline data cards. */
 @media(max-width:900px){#edgesList{grid-template-columns:1fr}}
 
 /* v0.4.62 — streamlined Party Roster and functional Skill Edge rank boosts */
-.party-slot{display:grid;grid-template-columns:28px 42px minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;gap:10px;min-height:58px;padding:7px 11px;border-radius:8px}
-.party-slot .slot-copy{grid-column:3;grid-row:1;gap:0}
-.party-slot .slot-copy strong{font-size:10px;letter-spacing:.8px}
-.party-panel>.note{margin-top:9px;padding:7px 10px;}
 .skill-edge-target{display:flex;align-items:center;gap:9px;margin:9px 0;padding:7px 9px;border:1px solid var(--amber-57);border-radius:6px;background:linear-gradient(100deg,var(--amber-38),var(--slate-35))}
 .skill-edge-target select{min-width:0;flex:1;padding:6px 8px;border:1px solid var(--slate-59);border-radius:4px;background:var(--slate-29);color:var(--amber-96);font:10px Inter,Arial,sans-serif}
 .skill-edge-invalid{margin-top:7px;padding:6px 8px;border-left:2px solid var(--red-67);background:var(--red-36);color:var(--red-92);font:9px/1.4 Inter,Arial,sans-serif}
@@ -1130,7 +1107,7 @@ button,.ghost,.primary{font-size:13px}
 .skill-edge-kicker,.skill-edge-title small,.skill-edge-footer,.skill-edge-chain>header small,.skill-edge-chain-stepno,.skill-edge-subhead,.skill-edge-target>span,.skill-edge-double-target label>span,.edge-add-control>label,.edge-category-heading small,.edge-category-count{font-size:12px!important;line-height:1.4}
 .skill-edge-summary,.skill-edge-invalid,.skill-edge-entry .validation-item{font-size:13px!important;line-height:1.5}
 .skill-edge-chain>header strong{font-size:13px!important}
-.roster-capacity,.party-slot .slot-copy small,.party-panel>.note{font-size:12px!important;line-height:1.45}
+.roster-capacity{font-size:12px!important;line-height:1.45}
 .stat-feature-choice>span,.class-choice small{font-size:12px!important;line-height:1.45}
 /* Wallpaper controls and footer copy. */
 .wallpaper-preview,.wallpaper-upload,.wallpaper-intensity,.wallpaper-search,.wallpaper-card small,.wallpaper-gallery-empty{font-size:12px!important;line-height:1.45}
@@ -1141,7 +1118,7 @@ button,.ghost,.primary{font-size:13px}
  
  
  .tree-legend{justify-content:flex-start}
- .party-slot .slot-copy small{font-size:11px!important}
+ 
 }
 
 /* v0.4.113 — clearer Skill rank labels and restrained class-card accent. */
@@ -1168,47 +1145,36 @@ button,.ghost,.primary{font-size:13px}
 
 /* v0.4.123 — apply the two named panel styles consistently across secondary tabs. */
 /* panelStyle1: Classes & Class Features outer shell. */
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel,
-.dashboard[data-active-tab="partyManagement"] .party-panel{
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel{
   
   
   
   padding:12px;overflow:hidden;
 }
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head,
-.dashboard[data-active-tab="partyManagement"] .party-panel .section-head{
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head{
   margin-bottom:12px;padding-bottom:9px;
 }
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head h2,
-.dashboard[data-active-tab="partyManagement"] .party-panel .section-head h2{
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head h2{
   font:700 23px/1.05 var(--display);letter-spacing:.35px;
 }
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head .eyebrow,
-.dashboard[data-active-tab="partyManagement"] .party-panel .section-head .eyebrow{color:var(--slate-73)}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head .eyebrow{color:var(--slate-73)}
 /* panelStyle2: the Trainer HUD Party Roster matches Combat Stats and Skill Matrix. */
 /* Shared active-team header and completion marker. */
-.dashboard[data-active-tab="partyManagement"] .party-panel .party-slot{border-color:var(--slate-48)}
-.dashboard[data-active-tab="partyManagement"] .party-panel>.note{border-left:2px solid var(--amber-75);background:var(--slate-29);color:var(--slate-78)}
 
 /* v0.4.126 — make the three secondary panels match the current Classes & Class Features shell exactly. */
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel,
-.dashboard[data-active-tab="partyManagement"] .party-panel{
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel{
   background:linear-gradient(180deg,var(--slate-35) 0%,var(--slate-35) 100%) !important;
   border:1px solid var(--slate-54) !important;
   border-radius:9px !important;
   box-shadow:0 3px 8px color-mix(in srgb,var(--slate-21) 30%,transparent),inset 0 1px var(--white-a07) !important;
   color:var(--slate-96);
 }
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head,
-.dashboard[data-active-tab="partyManagement"] .party-panel .section-head{
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head{
   border-bottom:1px solid var(--slate-54) !important;
 }
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head h2,
-.dashboard[data-active-tab="partyManagement"] .party-panel .section-head h2{color:var(--slate-96) !important}
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .eyebrow,
-.dashboard[data-active-tab="partyManagement"] .party-panel .eyebrow{color:var(--slate-78) !important}
-.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-code,
-.dashboard[data-active-tab="partyManagement"] .party-panel .section-code{
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-head h2{color:var(--slate-96) !important}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .eyebrow{color:var(--slate-78) !important}
+.dashboard[data-active-tab="skillsAndEdges"] .edges-panel .section-code{
   color:var(--slate-84) !important;border-color:var(--slate-54) !important;background:var(--slate-35) !important;
 }
 
@@ -1747,17 +1713,6 @@ button,.ghost,.primary{font-size:13px}
   .dashboard[data-active-tab="itemsGear"] .identity-panel,
   .dashboard[data-active-tab="itemsGear"] .inventory-workspace{grid-column:1;grid-row:auto}
 }
-/* Keep the new party workspace independent of legacy party-tab layout rules. */
-.dashboard[data-active-tab="partyManagement"]{
-  grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;
-}
-.dashboard[data-active-tab="partyManagement"] .pokemon-party-view{grid-column:1}
-@media(max-width:700px){
-  .dashboard[data-active-tab="partyManagement"]{
-    grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px;
-  }
-}
-
 /* Colours of the 18 Types: --type for the surface, --type-edge for its border and light. */
 .type-bug{--scenery:url(assets/types/bug.webp);--panel-scenery:url(assets/types/panel/bug.webp);--type:#6f8a34;--type-edge:#a9c45c}.type-dark{--scenery:url(assets/types/dark.webp);--panel-scenery:url(assets/types/panel/dark.webp);--type:#4c4650;--type-edge:#8f8595}.type-dragon{--scenery:url(assets/types/dragon.webp);--panel-scenery:url(assets/types/panel/dragon.webp);--type:#5450ae;--type-edge:#918df0}
 .type-electric{--scenery:url(assets/types/electric.webp);--panel-scenery:url(assets/types/panel/electric.webp);--type:#a8841f;--type-edge:#f1cd55}.type-fairy{--scenery:url(assets/types/fairy.webp);--panel-scenery:url(assets/types/panel/fairy.webp);--type:#a95f88;--type-edge:#eba5c9}.type-fighting{--scenery:url(assets/types/fighting.webp);--panel-scenery:url(assets/types/panel/fighting.webp);--type:#9b423c;--type-edge:#dd827a}
@@ -1767,10 +1722,12 @@ button,.ghost,.primary{font-size:13px}
 .type-rock{--scenery:url(assets/types/rock.webp);--panel-scenery:url(assets/types/panel/rock.webp);--type:#857147;--type-edge:#c9b47d}.type-steel{--scenery:url(assets/types/steel.webp);--panel-scenery:url(assets/types/panel/steel.webp);--type:#5d7784;--type-edge:#a3bfcc}.type-water{--scenery:url(assets/types/water.webp);--panel-scenery:url(assets/types/panel/water.webp);--type:#3a74ae;--type-edge:#7fb8ec}
 .icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .type-icon{display:block;width:1em;height:1em;fill:currentColor;filter:drop-shadow(0 1px 2px var(--black-a50))}
-.pokemon-type-tag{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--type-edge,var(--slate-73));border-radius:4px;background:var(--type,var(--slate-54));color:var(--white);font:700 10px/1.3 var(--display);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.pokemon-type-tag{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--type-edge,var(--slate-73));border-radius:4px;background:var(--type,var(--slate-54));color:var(--white);font:700 11px/1.3 var(--display);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
 .gender-mark,.shiny-mark{font-family:Arial,sans-serif;font-style:normal;font-weight:700}.gender-mark.is-male{color:var(--blue-75)}.gender-mark.is-female{color:var(--red-77)}.shiny-mark{color:var(--amber-92)}
 
-/* Pokémon party workspace. */
+/* ==== Pokémons & Party ====
+   The whole width of the page: the profile of the Trainer isn't in this tab. Its buttons and lists also serve the windows of the Pokémon. */
+.dashboard[data-active-tab="partyManagement"]{grid-template-columns:minmax(0,1fr)}
 .pokemon-party-view{display:grid;gap:12px;color:var(--slate-96)}
 .pokemon-party-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
 .pokemon-party-status{display:flex;flex-wrap:wrap;gap:4px 0;color:var(--slate-84);font:13px/1.3 var(--display);letter-spacing:.3px}
@@ -1797,19 +1754,21 @@ button,.ghost,.primary{font-size:13px}
 
 /* Active party: six cards. */
 .party-deck-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:9px}
-.party-deck-slot{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:1fr auto;align-items:start;gap:6px 8px;min-width:0;min-height:134px;padding:8px;background:linear-gradient(145deg,var(--slate-44),var(--slate-35));border:1px solid var(--slate-54);border-radius:8px;color:var(--slate-96);letter-spacing:0;text-align:left;text-transform:none}
+/* The picture gives up some width when the longest word of the name needs it. */
+.party-deck-slot{position:relative;display:grid;grid-template-columns:minmax(34px,46px) minmax(min-content,1fr);grid-template-rows:1fr auto;align-items:start;gap:6px;min-width:0;min-height:134px;padding:8px;background:linear-gradient(145deg,var(--slate-44),var(--slate-35));border:1px solid var(--slate-54);border-radius:8px;color:var(--slate-96);letter-spacing:0;text-align:left;text-transform:none}
 .party-deck-slot:hover{border-color:var(--amber-77);color:var(--white)}
 .party-deck-slot.is-selected{border-color:var(--amber-77);background:linear-gradient(145deg,var(--amber-45),var(--slate-35));box-shadow:0 0 0 1px var(--amber-77),0 0 14px color-mix(in srgb,var(--amber-72) 40%,transparent)}
-.party-deck-slot.is-selected:before{content:"SELECTED";position:absolute;z-index:1;left:-1px;top:-1px;padding:2px 7px;background:var(--amber-77);color:var(--slate-35);border-radius:7px 0 7px 0;font:700 10px/1.1 var(--display);letter-spacing:.4px}
+.party-deck-slot.is-selected:before{content:"SELECTED";position:absolute;z-index:1;left:-1px;top:-1px;padding:2px 7px;background:var(--amber-77);color:var(--slate-35);border-radius:7px 0 7px 0;font:700 11px/1.1 var(--display);letter-spacing:.4px}
 .party-deck-slot:focus-visible,.pokemon-storage-entry:focus-visible,.pokemon-storage-tab:focus-visible,.pokemon-action:focus-visible,.pokemon-dossier button:focus-visible{outline:2px solid var(--amber-88);outline-offset:2px}
-.party-slot-art{position:relative;display:grid;place-items:center;align-self:center;width:46px;height:54px;border:1px solid var(--type-edge);border-radius:8px;background:radial-gradient(circle at 50% 38%,var(--type-edge) -25%,var(--type) 45%,var(--slate-35) 125%);box-shadow:inset 0 1px var(--white-a20),0 3px 8px color-mix(in srgb,var(--slate-21) 40%,transparent);color:var(--white);font-size:29px}
+.party-slot-art{position:relative;display:grid;place-items:center;align-self:center;width:100%;height:54px;border:1px solid var(--type-edge);border-radius:8px;background:radial-gradient(circle at 50% 38%,var(--type-edge) -25%,var(--type) 45%,var(--slate-35) 125%);box-shadow:inset 0 1px var(--white-a20),0 3px 8px color-mix(in srgb,var(--slate-21) 40%,transparent);color:var(--white);font-size:29px}
 .party-slot-copy{display:grid;gap:1px;min-width:0}
-.party-slot-copy strong{overflow:hidden;color:var(--white);font:700 14px/1.15 var(--display);text-overflow:ellipsis;white-space:nowrap}
-.party-slot-copy small,.party-slot-foot small{overflow:hidden;color:var(--slate-96);font:12px/1.25 var(--display);text-overflow:ellipsis;white-space:nowrap}
+/* A long name goes on the next line: cut, the forms and variants of a species would look the same. */
+.party-slot-copy strong{color:var(--white);font:700 13px/1.15 var(--display);overflow-wrap:break-word}
+.party-slot-copy small,.party-slot-foot small{color:var(--slate-96);font:12px/1.25 var(--display);overflow-wrap:anywhere}
 .party-slot-copy .party-slot-level{color:var(--slate-96);font-weight:700}
 .party-slot-foot small{color:var(--white)}
 .party-slot-foot{display:grid;grid-column:1/-1;gap:4px;min-width:0;padding-right:18px}
-.party-slot-tags{display:flex;gap:4px}
+.party-slot-tags{display:flex;flex-wrap:wrap;gap:4px}
 .party-capture-mark{position:absolute;right:7px;bottom:7px;width:15px;height:15px;border:1px solid var(--slate-96);border-radius:50%;background:radial-gradient(circle,var(--slate-96) 0 2px,var(--slate-29) 2.5px 3.5px,transparent 4px),linear-gradient(var(--red-67) 0 43%,var(--slate-29) 43% 57%,var(--slate-96) 57%)}
 .party-deck-slot.is-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed var(--slate-59);background:var(--slate-35);color:var(--slate-84);text-align:center}
 .party-empty-plus{font:500 34px/1 var(--display)}
@@ -1825,11 +1784,11 @@ button,.ghost,.primary{font-size:13px}
 .pokemon-storage-tabs[hidden]{display:none}
 .pokemon-storage-tab{flex:none;min-height:26px;padding:4px 10px;border:1px solid var(--slate-54);border-radius:5px;background:var(--slate-39);color:var(--slate-84);font:700 12px/1.2 var(--display)}
 .pokemon-storage-tab.is-active{border-color:var(--amber-77);background:var(--slate-48);color:var(--white)}
-.pokemon-storage-list{display:grid;flex:1 1 0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:5px;min-height:136px;max-height:330px;margin:4px;padding:5px;overflow-y:auto;border-radius:6px}
+.pokemon-storage-list{display:grid;flex:1 1 0;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));grid-auto-rows:min-content;gap:5px;min-height:136px;max-height:330px;margin:4px;padding:5px;overflow-y:auto;border-radius:6px}
 .pokemon-storage-entry{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;min-height:32px;padding:1px 8px 1px 2px;background:var(--slate-39);border:1px solid var(--slate-54);border-radius:5px;color:var(--slate-96);letter-spacing:0;text-align:left;text-transform:none}
 .pokemon-storage-entry:hover{border-color:var(--amber-77);color:var(--white)}
 .pokemon-storage-entry.is-selected{border-color:var(--amber-77);background:var(--slate-44)}
-.pokemon-storage-entry strong{overflow:hidden;font:600 14px/1.2 var(--display);text-overflow:ellipsis;white-space:nowrap}
+.pokemon-storage-entry strong{font:600 14px/1.2 var(--display);overflow-wrap:anywhere}
 .pokemon-storage-entry small{color:var(--slate-96);font:12px/1.2 var(--display);white-space:nowrap}
 .storage-mon-mark{display:grid;place-items:center;overflow:hidden;width:28px;height:28px;border:1px solid var(--type-edge);border-radius:5px;background:var(--type);color:var(--white);font-size:15px}
 .pokemon-storage-empty,.pokemon-panel-empty{grid-column:1/-1;margin:0;padding:4px;color:var(--slate-84);font:14px/1.45 var(--display)}
@@ -1868,7 +1827,7 @@ button,.ghost,.primary{font-size:13px}
 .scene-form .is-met{color:var(--green-84)}.scene-form .is-unmet{color:var(--red-82)}
 .scene-form label{flex:1 0 100%;color:var(--slate-96)}.scene-form select{max-width:100%;height:30px;padding:3px 8px;border:1px solid var(--slate-54);border-radius:4px;background:var(--slate-29);color:var(--white);font:14px var(--display)}
 .form-mark{display:inline-block;padding:2px 6px;border-radius:4px;background:var(--violet-54);color:var(--white);font:normal 700 11px/1.2 var(--display);letter-spacing:.4px;text-transform:uppercase;vertical-align:middle}
-.party-slot-art .form-mark{position:absolute;left:50%;bottom:-6px;padding:2px 5px;width:max-content;max-width:52px;font-size:10px;text-align:center;transform:translateX(-50%)}
+.party-slot-art .form-mark{position:absolute;left:50%;bottom:-6px;padding:2px 5px;width:max-content;max-width:52px;font-size:11px;text-align:center;transform:translateX(-50%)}
 .pokemon-profile-facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 0;border:solid var(--slate-54);border-width:1px 0;color:var(--slate-89);font:14px/1.4 var(--display)}
 .pokemon-profile-facts>span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
 .pokemon-profile-facts strong,.pokemon-profile-facts .feature-rules-link{color:var(--white);font-weight:700}
@@ -1900,7 +1859,7 @@ button,.ghost,.primary{font-size:13px}
 .pokemon-stat-row strong{color:var(--slate-96);font:700 13px/1.1 var(--display);white-space:nowrap}
 .pokemon-stat-row>b{color:var(--white);font:700 17px/1 var(--display);text-align:right}
 .pokemon-stat-row>small{color:var(--slate-78);font:12px/1 var(--display);white-space:nowrap}
-.nature-mark{margin-left:3px;font-size:9px;font-style:normal;vertical-align:1px}.nature-mark.is-up{color:var(--amber-84)}.nature-mark.is-down{color:var(--blue-79)}
+.nature-mark{margin-left:3px;font-size:11px;font-style:normal;vertical-align:1px}.nature-mark.is-up{color:var(--amber-84)}.nature-mark.is-down{color:var(--blue-79)}
 .pokemon-stat-bar{--stat:#5fb981;display:flex;height:10px;overflow:hidden;border:1px solid var(--slate-54);border-radius:6px;background:var(--slate-29)}
 .pokemon-stat-bar i{background:color-mix(in srgb,var(--stat) 68%,var(--slate-29))}
 .pokemon-stat-bar .is-added{background:var(--stat)}.pokemon-stat-bar .is-changed{background:var(--amber-96)}
@@ -2046,17 +2005,23 @@ button,.ghost,.primary{font-size:13px}
   .pokemon-party-top{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
   .pokemon-party-columns{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:900px){
+  .pokemon-party-top{grid-template-columns:minmax(0,1fr)}
+  .pokemon-storage-list{flex:none;min-height:0}
+}
 @media(max-width:700px){
   .pokemon-party-view{gap:10px}
   .pokedex-search{flex:1 1 100%;flex-wrap:wrap}
   .pokedex-search label{flex:1 0 100%}
   .pokedex-search input{flex:1 1 100%}
   .pokedex-search .pokemon-action{flex:1 1 auto;min-height:32px}
-  .pokemon-party-top,.pokemon-party-bottom,.pokemon-move-grid,.poke-edges-content,.poke-edge-taken{grid-template-columns:minmax(0,1fr)}
+  .pokemon-party-bottom,.pokemon-move-grid,.poke-edges-content,.poke-edge-taken{grid-template-columns:minmax(0,1fr)}
   .party-deck-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px}
   .pokemon-profile{grid-template-columns:minmax(0,1fr)}
   .pokemon-art{min-height:170px;font-size:84px}
-  .pokemon-storage-list{flex:none;min-height:0}
+  /* Room for a finger between two lines of links. */
+  .pokemon-derived p{row-gap:6px}
+  .pokemon-skills-content p{line-height:1.9}
   .counter-steps button,.pokemon-stat-row button{width:28px;height:28px}
   .pokemon-stat-row{grid-template-columns:66px 28px minmax(24px,1fr) 28px 24px 54px}
 }
@@ -2069,10 +2034,6 @@ button,.ghost,.primary{font-size:13px}
   .egg-row{flex-wrap:wrap}.egg-row>div{flex-basis:170px}.egg-actions{display:flex;flex:1 0 100%;justify-content:flex-end}
   .training-percent,.training-fields,.capture-rolls{grid-template-columns:minmax(0,1fr)}.training-row{flex-wrap:wrap;justify-content:flex-end}.training-row>label{flex-basis:150px}
 }
-
-/* Trainer HUD party cards use the shared Pokémon model and compact reference-card layout. */
-
-/* Readability and visual polish for both Pokémon roster surfaces. */
 
 /* Feature Ranks and full rules. */
 .feature-rank{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--display);color:var(--amber-88);white-space:nowrap}
