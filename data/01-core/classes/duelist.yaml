@@ -78,6 +78,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 1, choice: {label: Ability, of: grant}}
     effect: Your Pokémon loses 2 Tutor Points and gains your choice of the Exploit or Tolerance Ability. You may only target
       a Pokémon once with Effective Methods.
     sourcePage: "96"

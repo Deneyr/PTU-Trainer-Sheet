@@ -187,6 +187,7 @@ changes:
     id: rune-master-rune-master
     set:
       effect: You learn the Move Hidden Power. You gain an additional instance of Hidden Power when you have 3 Rune Master Features, and another when you have 5, to a total of 3 instances. Whenever you use Hidden Power, it may be either Physical or Special, adding the appropriate Attack Stat.
+    unset: [onPokemon]
 
   - type: feature
     id: rune-master-hidden-power
@@ -216,6 +217,7 @@ changes:
   - type: feature
     id: rune-master-glyph
     set:
+      onPokemon: {always: true, species: unown}
       activation: At-Will – Special
       effect: |-
         As an Extended Action, you may set a Cleanse Tag against any flat surface, turning it into a Glyph. Glyphs have HP equal to your Level, and no other stats. Glyphs last until they are destroyed or intentionally deactivated. You may have a number of active Glyphs equal to your Occult Education Rank. When setting a Glyph, you may have the Glyphs be either visible or invisible, as you prefer. At any time, as a Standard Action, you may Channel any Glyph you have set down. This causes the Glyph to become visible if it was not. While you are channeling a Glyph, you are able to see through the Glyph, listen through it, and project your voice through it. Alternatively, you may pay 1 AP to set a Glyph as a Swift Action.

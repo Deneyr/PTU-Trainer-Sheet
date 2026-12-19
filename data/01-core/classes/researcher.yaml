@@ -113,6 +113,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: Your Pokémon loses 2 Tutor Points and gains the Forewarn Ability.
     sourcePage: "140"
     specialization: General Research Field
@@ -489,6 +490,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokemon with at least 2 Tutor Point
+    onPokemon: {tutorPoints: 2, freeFromLevelUp: true, choice: {label: Move, of: learn, from: [level, later, heartScale, tm, tutor, tmTutor], options: [hail, rain-dance, sandstorm, sunny-day]}}
     effect: >-
       Your Pokemon loses 2 Tutor Points, and learns your choice of Hail, Rain Dance, Sandstorm, or Sunny Day. The target
       must be able to learn the chosen Move through Level-Up, TM, or Tutor Moves. If the target has the chosen Move in their
@@ -578,6 +580,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: A Fossil you are reviving
+    onPokemon: {tutorPoints: 2, times: 1, abilitySlots: 1}
     effect: >-
       The resulting Pokémon is born with 2 fewer Tutor Points, and gains its second Basic Ability. If it has only has one
       Basic Ability, it gains one of its Advanced Abilities, chosen by the GM. This Feature does not affect how the Pokémon
@@ -626,6 +629,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Fossil Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 1, freeFromLevelUp: true, choice: {label: Move, of: learn, options: [ancient-power]}}
     effect: >-
       The target loses 2 Tutor Points and learns Ancient Power. If the target has Ancient Power in its Level-Up List,
       Ancient Heritage costs no Tutor Points. As a static effect, whenever your Pokémon use Ancient Power, its activated
@@ -643,6 +647,7 @@ features:
     tags: []
     activation: Daily x2 – Extended Action
     target: Your Fossil Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 2, choice: {label: Move, of: learn, from: [egg, heartScale, tutor, tmTutor]}, natural: [egg]}
     effect: >-
       The target loses 2 Tutor Points and learns any Move from its Egg Move or Tutor Move List. Genetic Memory may target a
       Pokémon only twice: once with a Tutor Move and once with an Egg Move. Egg Moves tutored this way do not count against
@@ -659,6 +664,7 @@ features:
     name: Pusher
     tags: []
     activation: Static
+    onPokemon: {always: true}
     effect: >-
       Your Pokémon gain the Basic Ranged Attacks, Aura Pulse, Enticing Bait, Extended Invisibility, Far Reading, Precise
       Threadings, Seismometer, TK Mastery, and Trail Sniffer Poke Edges automatically if they qualify for them, without
@@ -716,6 +722,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: A Pokémon with 2 Tutor Points
+    onPokemon: {tutorPoints: 2, times: 1, choice: {label: Base Stats, of: baseStats, spreads: [[6, 1], [2, 2], [1, 3]]}}
     effect: >-
       The target loses 2 Tutor Points, and gains one of the following: +1 to all Base Stats, +2 to two different Base Stats,
       or +3 to a single Base Stat. The target then redistributes their Stat Points. A Pokémon may be targeted by

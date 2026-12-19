@@ -52,14 +52,14 @@ relations:
   requires:
     - any:
         - all:
-            - manual: 2 different Pokémon of the chosen Type
+            - {ownedPokemon: 2, type: chosen}
             - specializationSkill: Novice
         - all:
             - {edge: elemental-connection, choice: specialization}
-            - manual: 1 Pokémon of the chosen Type
+            - {ownedPokemon: 1, type: chosen}
             - specializationSkill: Novice
   grants:
-    - {ability: type-strategist, pokemon: true}
+    - {ability: type-strategist, detail: chosen, pokemon: true}
     - {ability: swarm, choice: Bug, pokemon: true}
     - {ability: dark-art, choice: Dark, pokemon: true}
     - {ability: pure-blooded, choice: Dragon, pokemon: true}
@@ -84,6 +84,7 @@ features:
     tags: [Class, Branch]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining.
+    onPokemon: {tutorPoints: 2, times: 1, choice: {label: Ability, of: grant}}
     effect: >-
       The target loses 2 Tutor Points and learns the Last Chance or Type Strategist Ability for your Chosen Type. You may
       target a Pokémon only once with Type Ace.
@@ -132,6 +133,7 @@ features:
     tags: [Branch]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 1 Tutor Point.
+    onPokemon: {tutorPoints: 1, onlyOne: true, choice: {label: Move, of: known}, changesMoveType: true}
     effect: >-
       The target loses 1 Tutor Point. Pick a Move in the target’s Move List. The picked move is now permanently of your
       Chosen Type, and may have different effects. See the Types Changes section (page 468) for more information and
@@ -769,6 +771,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with a Grass-Type Status Move
+    onPokemon: {lastOnly: true, choice: {label: Move, of: known, type: Grass, damageClass: Status}, freesMove: true}
     effect: >-
       Pick a Grass-Type Status-Class Move known by the target. The chosen Move no longer takes up a Move Slot. A Pokémon may
       have only one Move bypass the Move Limit at a time; if a new Move is chosen for a Pokémon, the previous Move loses
@@ -971,6 +974,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Normal-Type Pokémon with Last Chance or Normal Strategist
+    onPokemon: {times: 1, choice: {label: Ability, of: grant}}
     effect: >-
       Your Pokémon gains the Last Chance or Normal Strategist Ability, whichever one they do not already have. Extra
       Ordinary can target a Pokémon only once.
@@ -983,7 +987,7 @@ features:
         - specialization: Normal
       grants:
         - {ability: last-chance, pokemon: true}
-        - {ability: type-strategist, pokemon: true}
+        - {ability: type-strategist, detail: Normal, pokemon: true}
 
   - id: type-ace-plainly-perfect
     name: Plainly Perfect

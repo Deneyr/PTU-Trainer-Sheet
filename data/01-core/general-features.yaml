@@ -56,6 +56,7 @@
   category: Pokémon Raising and Battling
   tags: []
   activation: Static
+  onPokemon: {always: true, chosenFamily: true, baseStats: 1}
   effect: >-
     When you take Species Savant, choose a single Evolutionary Family. Your Pokémon of your Chosen Evolutionary Family have
     each of their Base Stats increased by +1.
@@ -65,13 +66,14 @@
   prerequisites: 3 different individual Pokémon of the same evolutionary line
   relations:
     requires:
-      - manual: 3 different individual Pokémon of the same evolutionary line
+      - {ownedPokemon: 3, sameFamily: true}
 
 - id: tutoring
   name: Tutoring
   category: Pokémon Raising and Battling
   tags: []
   activation: One-Time Use x3 – Extended Action
+  onPokemon: {tutorPoints: 2, choice: {label: Move, of: learn, from: [level, later, egg, heartScale, tm, tutor, tmTutor]}}
   effect: >-
     When activating this Feature, select a Move known either by yourself or by 3 Pokémon you own. This Move is Mastered. As
     an Extended Action, you may have Pokémon spend 2 Tutor Points to learn a Move you have Mastered. Pokémon targeted this
@@ -87,7 +89,7 @@
   relations:
     requires:
       - {skill: General Education, rank: Novice}
-      - manual: Special (See Effect)
+      - any: [{knownMoves: 1}, {ownedPokemon: 3, sameMove: true}]
 
 - id: agility-training
   name: Agility Training

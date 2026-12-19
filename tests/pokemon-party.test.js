@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const { catalog } = require('./helpers/prerequisites.js');
 
 globalThis.window = globalThis;
-for (const engine of ['pokemon', 'version', 'item', 'prerequisite']) require(`../${engine}-engine.js`);
+for (const engine of ['pokemon', 'version', 'item', 'prerequisite', 'specialization']) require(`../${engine}-engine.js`);
 const html = fs.readFileSync('index.html', 'utf8');
 const app = fs.readFileSync('app.js', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
@@ -16,17 +16,20 @@ const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
 
-// The part of app.js that turns a record into what is shown, without a page.
-function sheet(records, rulesVersion = 'base', trainer = {}) {
+// The part of app.js that turns a record into what is shown, without a page. trainer: Capabilities by name.
+// owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
+function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {} } = {}) {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
-  const source = [line('catalogFor'), line('sameName'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
+  const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
+    'function refreshPrerequisiteViews(){}',
     'function updatePokemon(id,changes){Object.assign(state.pokemon.find(pokemon=>pokemon.id===id),changes);normalizePokemonRoster();}',
-    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon})'].join('\n');
+    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse})'].join('\n');
   return vm.runInNewContext(source, {
-    window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine }, selectedPokemon: () => records[0], trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
+    window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, selectedPokemon: () => records[0], trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
+    acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
     esc: text => String(text ?? '').replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`), rulesVersionName: id => id,
-    state: { rulesVersion, pokemon: records, pokemonParty: records.map(record => record.id), pokemonStorage: [] }
+    state: { rulesVersion, classes, edges, features: features.map(featureId => ({ featureId })), pokemon: records, pokemonParty: records.map(record => record.id), pokemonStorage: [] }
   });
 }
 const cyndaquil = { id: 'a', speciesId: 'cyndaquil', speciesName: 'Cyndaquil', nickname: 'Ignis', gender: 'Male', nature: 'brave', experience: 193, statPoints: { Attack: 5, HP: 2 }, vitamins: { protein: 1 }, heldItem: 'Charcoal' };
@@ -91,7 +94,7 @@ test('what the player types is escaped', () => {
 });
 
 const link = id => ({ id, name: id });
-const shown = (record, version, trainer) => { const page = sheet([record], version, trainer), view = page.pokemonView(page.state.pokemon[0]); return { ...page, view, learning: page.pokemonLearning(view), problems: [...page.pokemonProblems(view)] }; };
+const shown = (record, version, trainer, owner) => { const page = sheet([record], version, trainer, owner), view = page.pokemonView(page.state.pokemon[0]); return { ...page, view, learning: page.pokemonLearning(view), problems: [...page.pokemonProblems(view)] }; };
 
 test('the cards of the Moves give their figures, with STAB, and where they come from', () => {
   const { view, learning, pokemonMovesMarkup } = shown({ ...cyndaquil, moves: [link('ember'), link('dig'), link('pound')] }), markup = pokemonMovesMarkup(view, learning);
@@ -214,7 +217,7 @@ const edge = (id, more) => ({ id, name: id, ...more });
 test('the Tutor Points count the Level, Heart Booster, Poké Edges, TMs and Features', () => {
   const { learning, view, pokeEdgesMarkup, problems } = shown({ ...cyndaquil, vitamins: { 'heart-booster': 1 }, moves: [link('dig')], pokeEdges: [edge('attack-conflict'), edge('capability-training', { granted: true })], otherPoints: 1 });
   // Level 14: 1 + 2, and 2 from Heart Booster. Spent: 1 Poké Edge, 1 TM and 1 by a Feature. The other Poké Edge is free.
-  assert.deepEqual({ ...learning.tutor }, { total: 5, edges: 1, tm: 1, other: 1, left: 2 });
+  assert.deepEqual({ ...learning.tutor }, { total: 5, edges: 1, tm: 1, features: 0, other: 1, left: 2 });
   assert.match(pokeEdgesMarkup(view, learning), /Poké Edges <strong>1<\/strong>/);
   assert.ok(!problems.some(text => /Tutor Point\(s\) over/.test(text)));
   const two = shown({ ...cyndaquil, vitamins: { 'heart-booster': 2 } });
@@ -307,4 +310,141 @@ test('the form has the Skill Background and the Skills of the Game Master', () =
   const { learning, problems } = shown({ ...cyndaquil, skills: { Charm: '4d6+3' }, background: { name: 'Performer', raised: ['Charm'], lowered: ['Athletics', 'Focus'] } }), roll = name => learning.skills.find(skill => skill.name === name).roll;
   assert.equal(roll('Charm'), '5d6+3');
   assert.ok(problems.some(text => /raise and lower the same number of Skills \(1 raised, 2 lowered\)/.test(text)));
+});
+
+const use = (id, choice = '', choice2 = '') => ({ id, name: id, choice, choice2 });
+const charizard = { id: 'a', speciesId: 'charizard', speciesName: 'Charizard', experience: 20555 };
+
+test('the Features that always apply change every Pokémon of the Trainer', () => {
+  const plain = shown(charizard), level = plain.view.level, by = (features, owner, version, record = charizard) => shown(record, version, {}, { features, ...owner });
+  const ace = by(['stat-ace-stat-ace'], { classes: [{ name: 'Stat Ace', choice: 'Speed' }] });
+  assert.equal(ace.view.stats.Speed.base, plain.view.stats.Speed.base + 1 + Math.floor(level / 10));
+  assert.equal(ace.view.stats.Attack.base, plain.view.stats.Attack.base);
+  assert.equal(by(['stat-ace-stat-ace'], { classes: [] }).view.stats.Speed.base, plain.view.stats.Speed.base, 'nothing before the Stat is chosen');
+  const limits = by(['guidance-mentor', 'lifelong-learning-mentor']).learning.moves;
+  assert.deepEqual([limits.limit, limits.taughtLimit], [7, 4]);
+  const vitamins = { ...charizard, vitamins: { protein: 5, carbos: 2 } };
+  assert.ok(shown(vitamins).problems.some(text => /Vitamins used\. Only 5/.test(text)));
+  assert.ok(!by(['dietician-chef'], {}, 'base', vitamins).problems.some(text => /Vitamins used/.test(text)));
+  assert.ok(by(['rune-master-rune-master'], {}, 'base', { id: 'a', speciesId: 'unown', speciesName: 'Unown' }).learning.capabilities.added.has('letter-press'));
+  assert.ok(!by(['rune-master-rune-master']).learning.capabilities.added.has('letter-press'));
+  assert.match(ace.featureUsesMarkup(ace.view, ace.learning), /Always applied: [\s\S]*Stat Ace/);
+});
+
+test('a Stat raised by Stat Ace or Enduring Soul may go above the others', () => {
+  const heavy = { ...charizard, statPoints: { HP: 60 } }, over = /must stay higher than HP/;
+  assert.ok(shown(heavy).problems.some(text => over.test(text)));
+  assert.ok(!shown(heavy, 'base', {}, { features: ['enduring-soul-enduring-soul'] }).problems.some(text => over.test(text)));
+  const homebrew = shown(heavy, 'homebrew', {}, { features: ['enduring-soul-enduring-soul'] });
+  assert.deepEqual([...homebrew.view.applied.inflated], [], 'the homebrew raises the Base Stat instead');
+  assert.equal(homebrew.view.stats.HP.base, shown(heavy, 'homebrew').view.stats.HP.base + 1 + Math.floor(homebrew.view.level / 10));
+});
+
+test('Species Savant concerns the chosen family only', () => {
+  const base = record => shown(record).view.stats.HP.base, savant = record => sheet([record], 'base', {}, { features: ['species-savant'] });
+  for (const [choice, gain] of [['Charmander line', 1], ['Squirtle', 0]]) {
+    const page = savant(charizard); page.state.features = [{ featureId: 'species-savant', choice }];
+    assert.equal(page.pokemonView(page.state.pokemon[0]).stats.HP.base, base(charizard) + gain, choice);
+  }
+});
+
+test('Pusher gives its Poké Edges to those who qualify, for free', () => {
+  const { learning, view, pokeEdgesMarkup } = shown({ id: 'a', speciesId: 'lucario', speciesName: 'Lucario', experience: 20555 }, 'base', { 'Aura Pulse': true }, { features: ['researcher-pusher'] });
+  assert.ok([...learning.automaticEdges].some(({ element }) => element.id === 'aura-pulse-poke-edge'));
+  assert.equal(learning.tutor.edges, 0);
+  assert.match(pokeEdgesMarkup(view, learning), /Aura Pulse[\s\S]*By Pusher/);
+  assert.equal(shown(charizard).learning.automaticEdges.length, 0);
+});
+
+test('a Feature used on a Pokémon spends or gives Tutor Points', () => {
+  const features = list => shown({ ...charizard, features: list, moves: [link('ember')] });
+  const top = features(Array(4).fill(use('top-percentage-ace-trainer'))), plain = shown(charizard);
+  assert.equal(top.learning.tutor.total, plain.learning.tutor.total + 4);
+  assert.equal(top.view.stats.HP.base, plain.view.stats.HP.base + 1);
+  assert.equal(features(Array(3).fill(use('top-percentage-ace-trainer'))).view.stats.HP.base, plain.view.stats.HP.base);
+  assert.ok(features(Array(5).fill(use('top-percentage-ace-trainer'))).problems.includes('Top Percentage can be used 4 times on a Pokémon.'));
+  const ability = features([use('cheerleader-cheer-brigade')]);
+  assert.ok(ability.view.abilities.some(({ id, source }) => id === 'friend-guard' && source === 'Cheer Brigade'));
+  assert.equal(ability.learning.tutor.features, 2);
+  // Signature Technique: 2 Tutor Points, 1 back when replaced or forgotten (Core p. 75).
+  assert.equal(features([use('signature-technique-ace-trainer', 'ember', 'Guided Strike'), use('signature-technique-ace-trainer', 'ember', 'Guided Strike')]).learning.tutor.features, 3);
+  assert.equal(features([use('signature-technique-ace-trainer', 'dig', 'Guided Strike')]).learning.tutor.features, 1);
+  assert.ok(features([use('signature-technique-ace-trainer')]).problems.includes('Signature Technique: choose its Move.'));
+});
+
+test('a Move taught by a Feature counts as taught, unless it is natural', () => {
+  const taught = (feature, move, record = cyndaquil) => shown({ ...record, moves: [link(move)], features: [use(feature, move)] }).learning;
+  const tutored = taught('archive-tutor-chronicler', 'dig');
+  assert.deepEqual([tutored.moves.taught, tutored.tutor.tm, tutored.tutor.features], [1, 0, 2], 'paid with the Feature, not as a TM');
+  assert.equal(taught('mentor-mentor', 'flame-wheel').moves.taught, 0, 'Mentor says its Moves are natural');
+  const egg = catalog.species.find(({ id }) => id === 'cyndaquil').eggMoves[0];
+  assert.equal(taught('egg-tutor-mentor', egg).moves.taught, 1);
+  assert.equal(taught('researcher-genetic-memory', egg).moves.taught, 0);
+  assert.match((() => { const page = shown({ ...cyndaquil, moves: [link('dig')], features: [use('archive-tutor-chronicler', 'dig')] }); return page.pokemonMovesMarkup(page.view, page.learning); })(), /Dig[\s\S]*By Archive Tutor/);
+});
+
+test('Mentor opens the Level-Up Moves up to the Level plus the Ranks of the Mentor Skills', () => {
+  const element = catalog.features.find(({ id }) => id === 'mentor-mentor'), options = ranks => { const page = shown(cyndaquil, 'base', {}, { ranks }); return [...page.featureUseOptions({ element, chosen: ['Charm', 'Guile'] }, page.view, page.learning)].map(({ value }) => value); };
+  const moves = catalog.species.find(({ id }) => id === 'cyndaquil').levelUpMoves, between = (from, to) => Object.entries(moves).filter(([at]) => Number(at) > from && Number(at) <= to).flatMap(([, list]) => list);
+  const added = between(14, 24);
+  assert.ok(added.length);
+  const high = options({ Charm: 5, Guile: 5 }), low = options({ Charm: 1, Guile: 1 });
+  for (const move of added) assert.ok(high.includes(move), move);
+  assert.ok(added.some(move => !low.includes(move)));
+});
+
+test('Features can change the Types, a Move and its place', () => {
+  const record = { ...charizard, moves: [link('ember')] }, synced = shown({ ...record, features: [use('type-sync', 'Dragon|Flying')] });
+  assert.deepEqual([...synced.view.types], ['Fire', 'Dragon']);
+  assert.deepEqual([...shown({ ...record, features: [use('type-sync', 'Dragon')] }).view.types], ['Fire', 'Flying', 'Dragon']);
+  const moved = shown({ ...record, features: [use('type-ace-move-sync', 'ember')] }, 'base', {}, { classes: [{ name: 'Type Ace', choice: 'Water' }] });
+  assert.equal(moved.learning.moves.entries.find(({ id }) => id === 'ember').element.type, 'Water');
+  const leaf = { id: 'a', speciesId: 'bulbasaur', speciesName: 'Bulbasaur', experience: 5000, moves: [link('leech-seed')] };
+  assert.equal(shown(leaf).learning.moves.count, 1);
+  assert.equal(shown({ ...leaf, features: [use('type-ace-foiling-foliage', 'leech-seed')] }).learning.moves.count, 0);
+  const created = version => shown({ ...record, features: [use('innovation-coordinator', 'Star <b>Dance')] }, version);
+  assert.deepEqual([created('base').learning.moves.count, created('homebrew').learning.moves.count], [2, 1]);
+  assert.doesNotMatch(created('base').pokemonMovesMarkup(created('base').view, created('base').learning), /<b>/);
+});
+
+test('Re-Balancing offers its three spreads', () => {
+  const page = shown({ ...charizard, features: [use('researcher-re-balancing', 'Attack+2,Speed+2')] }), plain = shown(charizard).view.stats, element = catalog.features.find(({ id }) => id === 'researcher-re-balancing');
+  assert.equal(page.view.stats.Attack.base, plain.Attack.base + 2);
+  assert.equal(page.featureUseOptions({ element, chosen: [] }, page.view, page.learning).length, 1 + 15 + 6);
+});
+
+test('using, changing and removing a Feature keeps its Move in step', () => {
+  const page = sheet([{ ...cyndaquil, moves: [link('tackle')] }], 'base', {}, { features: ['archive-tutor-chronicler'] }), pokemon = () => page.state.pokemon[0], moves = () => [...pokemon().moves].map(({ id }) => id);
+  assert.equal(page.clickFeatureUse({ dataset: { useFeature: 'archive-tutor-chronicler' } }, pokemon()), true);
+  page.changeFeatureUse({ dataset: { useChoice: '0' }, value: 'dig' });
+  assert.deepEqual(moves(), ['tackle', 'dig']);
+  page.changeFeatureUse({ dataset: { useChoice: '0' }, value: 'flame-wheel' });
+  assert.deepEqual(moves(), ['tackle', 'flame-wheel']);
+  page.clickFeatureUse({ dataset: { useRemove: '0' } }, pokemon());
+  assert.deepEqual([moves(), pokemon().features.length], [['tackle'], 0]);
+  assert.equal(page.clickFeatureUse({ dataset: { learn: 'move' } }, pokemon()), false);
+});
+
+test('the list of Features starts with those of the Trainer, and one of other rules has no effect', () => {
+  const page = shown(charizard, 'base', {}, { features: ['cheerleader-cheer-brigade', 'guidance-mentor'] }), markup = page.featureListMarkup(page.view, page.learning);
+  assert.match(markup, /Your Features <small>1<\/small>[\s\S]*Cheer Brigade[\s\S]*Features of other Trainers/);
+  assert.doesNotMatch(markup, /data-use-feature="guidance-mentor"/);
+  const strange = shown({ ...charizard, features: [use('researcher-primordial-power', 'solid-rock')] });
+  assert.equal(strange.learning.tutor.features, 0);
+  assert.match(strange.featureUsesMarkup(strange.view, strange.learning), /Not in these rules/);
+  assert.ok(strange.problems.some(text => /Primordial Power/.test(text)));
+});
+
+test('the prerequisites about Pokémon read the party, without what the Class itself changes', () => {
+  const page = sheet([charizard], 'base', {}, { features: ['stat-ace-stat-ace'], classes: [{ name: 'Stat Ace', choice: 'Speed' }] }), facts = item => page.ownedPokemonFacts(item)[0], plain = shown(charizard).view.totals.Speed;
+  assert.equal(facts({ id: 'stat-ace' }).totals.Speed, plain);
+  assert.ok(facts({ id: 'type-ace' }).totals.Speed > plain);
+  assert.equal(facts({ id: 'x' }).family, 'Charmander');
+  assert.match(between('function updatePokemon(', 'function selectPokemon('), /refreshPrerequisiteViews\(\)/);
+});
+
+test('the list of species shows their names, in alphabetical order', () => {
+  const page = { pokedexCount: {}, speciesNames: { options: [] } };
+  vm.runInNewContext(between('function renderPokedexSearch(', '\n}') + '\n}renderPokedexSearch();', { $: id => page[id], catalogFor: () => [{ name: 'Zubat', types: ['Poison', 'Flying'] }, { name: 'Abra', types: ['Psychic'] }], esc: String });
+  assert.equal(page.speciesNames.innerHTML, '<option value="Abra"></option><option value="Zubat"></option>');
 });

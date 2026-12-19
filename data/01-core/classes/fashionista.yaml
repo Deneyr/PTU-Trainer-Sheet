@@ -107,6 +107,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: >-
       The target loses 2 Tutor Points and then becomes chic. Chic Pokémon gain two extra Held Item slots with which they can
       carry Held Items. However, the items in these slots have no effect and are not treated as equipped. As a Swift Action

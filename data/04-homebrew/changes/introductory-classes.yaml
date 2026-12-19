@@ -159,6 +159,7 @@ changes:
   - type: feature
     id: innovation-coordinator
     set:
+      onPokemon: {tutorPoints: 1, lastOnly: true, choice: {label: name of the Move, of: text}, createsMove: true, freesMove: true}
       details:
         - title: Innovation Moves
           text: |-

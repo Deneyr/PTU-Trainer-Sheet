@@ -54,6 +54,7 @@ changes:
   - type: feature
     id: cheerleader-cheerleader
     set:
+      onPokemon: {tutorPoints: 2, times: 1}
       activation: At-Will – Extended Action
       target: Your Pokémon with at least 2 Tutor Points remaining
       effect: Your Pokémon loses 2 Tutor Points and gains the Friend Guard Ability.
@@ -70,6 +71,7 @@ changes:
   - type: feature
     id: cheerleader-inspirational-support
     set:
+      onPokemon: {tutorPoints: 2, times: 1}
       activation: At-Will – Extended Action
       target: Your Pokémon with at least 2 Tutor Points remaining
       effect: |-
@@ -109,6 +111,7 @@ changes:
   - type: feature
     id: enduring-soul-enduring-soul
     set:
+      onPokemon: {always: true, stat: HP, statBonus: 1, statPerTenLevels: 1}
       tags: [Class, +HP]
       effect: Your Pokémon have their HP Base Stat increased by +1, and by +1 more for every 10 Levels they have. You and your Pokémon begin each Scene with Temporary HP equal to the higher of your Athletics or Focus Ranks.
 
@@ -130,6 +133,7 @@ changes:
   - type: feature
     id: enduring-soul-shrug-off
     set:
+      onPokemon: {tutorPoints: 2, times: 1}
       tags: [+HP, Gift]
       activation: At-Will – Extended Action
       target: Your Pokémon with at least 2 Tutor Points remaining

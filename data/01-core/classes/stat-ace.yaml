@@ -43,16 +43,17 @@ relations:
                 # "If using Style Expert to qualify for Stat Ace, your Chosen Stat must be the Stat that correlates to your
                 # Chosen Contest Stat" (p. 112).
                 - matchingSpecialization: style-expert
-            - manual: 1 Pokémon with the chosen stat of 15 or more
+            - {ownedPokemon: 1, withStat: chosen, min: 15}
             - {skill: [Command, Focus], rank: Novice}
         - all:
-            - manual: 3 Pokémon with the chosen stat at 20 or higher
+            - {ownedPokemon: 3, withStat: chosen, min: 20}
             - {skill: [Command, Focus], rank: Novice}
 features:
   - id: stat-ace-stat-ace
     name: Stat Ace
     tags: [Class, Branch]
     activation: Static
+    onPokemon: {always: true, stat: chosen, statBonus: 1, statPerTenLevels: 1, ignoresRelations: true}
     effect: >-
       Your Pokémon have their Chosen Base Stat increased by +1, and by +1 more for every 10 Levels they have (for example, a
       Level 20 Pokémon would have your Chosen Stat’s base value increased by +3). Additionally, your Pokémon may ignore Base
@@ -85,6 +86,7 @@ features:
     tags: [Branch]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 1 Tutor Point
+    onPokemon: {tutorPoints: 1, choice: {label: Move, of: grant}}
     effect: >-
       Your Pokémon loses 1 Tutor Point, and learns a Move based on your Chosen Stat, even if your Pokémon cannot normally
       learn this Move:

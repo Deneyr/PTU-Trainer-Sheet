@@ -99,6 +99,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
+    onPokemon: {tutorPoints: 2, choice: {label: name of the Move, of: text}, createsMove: true}
     effect: >-
       The target loses 2 Tutor Point and learns a Dance Move created by yourself. Choreographer may target a Pokémon
       multiple times.
@@ -134,6 +135,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
+    onPokemon: {tutorPoints: 2, times: 1, choice: {label: Ability, of: grant}}
     effect: >-
       The target loses 2 Tutor Points and gains your choice of Spinning Dance or Own Tempo. Dance Practice may target a
       Pokémon only once.

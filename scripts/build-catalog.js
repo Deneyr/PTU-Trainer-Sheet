@@ -23,7 +23,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilityTotals: 'object', capabilityPerEvasion: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -129,7 +129,8 @@ const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Dail
 // Extra fields of each condition kind. `!` marks a required field.
 const CONDITION_FIELDS = {
   feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
-  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!', except: 'array' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' }
+  classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!', except: 'array' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' },
+  ownedPokemon: { type: 'string', withStat: 'string', min: 'number', species: 'string', withKeyword: 'string', sameFamily: 'boolean', sameMove: 'boolean' }
 };
 
 const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
@@ -411,6 +412,7 @@ function loadVersion(dataDir, index) {
     pokeEdge: linkTo(ids(pokeEdges), 'Poké Edge'), investedStat: oneOf(STATS, 'Stat'), abilityKeyword: linkTo(new Set(abilityKeywords.map(({ record }) => record.name)), 'keyword'),
     capability: value => [].concat(value).map(linkTo(new Set(capabilities.map(({ record }) => record.name)), 'Capability')).find(Boolean) || null,
     trainerCapability: value => VALUES.capability(value),
+    ownedPokemon: value => Number.isInteger(value) && value > 0 ? null : 'ownedPokemon must be a whole number',
     manual: value => typeof value === 'string' ? null : 'manual must be text'
   };
   function checkCondition(condition, where) {
@@ -429,6 +431,11 @@ function loadVersion(dataDir, index) {
     }
     if (['skill', 'chosenOption'].includes(kind) && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
     if (kind === 'chosenOption') checkChosenOption(condition, where);
+    if (kind === 'ownedPokemon') {
+      const { type, withStat: stat, min, species: speciesId, withKeyword: abilityKeyword } = condition;
+      if ((type !== undefined && type !== 'chosen' && !TYPES.includes(type)) || (stat !== undefined && stat !== 'chosen' && !STATS.includes(stat)) || (stat === undefined) !== (min === undefined)) report(where, 'invalid ownedPokemon');
+      for (const problem of [speciesId !== undefined && linkTo(ids(species), 'species')(speciesId), abilityKeyword !== undefined && VALUES.abilityKeyword(abilityKeyword)]) if (problem) report(where, problem);
+    }
     if (kind === 'taggedFeatures' && [].concat(condition.except || []).some(id => VALUES.feature(id))) report(where, 'unknown Feature in "except"');
     if (kind === 'knownMoves' && ((condition.frequency || []).some(value => !['Scene', 'Daily'].includes(value)) || ![undefined, 'chosen'].includes(condition.type))) report(where, 'invalid knownMoves');
   }
@@ -441,6 +448,25 @@ function loadVersion(dataDir, index) {
   function checkConditions(list, where) {
     if (!Array.isArray(list) || !list.length) { report(where, 'conditions must be a non-empty list'); return; }
     list.forEach(condition => checkCondition(condition, where));
+  }
+
+  // What a Feature does to Pokémon: see "Features and Pokémon" in data/README.md.
+  const positive = value => Number.isInteger(value) && value > 0, isTrue = value => value === true, MOVE_SOURCES = ['level', 'later', 'egg', 'heartScale', 'tm', 'tutor', 'tmTutor'];
+  const listOf = check => value => Array.isArray(value) && value.length > 0 && value.every(check), knownId = list => { const known = ids(list); return value => known.has(value); };
+  const ON_POKEMON = {
+    always: isTrue, species: knownId(species), chosenFamily: isTrue,
+    tutorPoints: positive, givesTutorPoints: positive, refund: positive, freeFromLevelUp: isTrue, times: positive, lastOnly: isTrue, onlyOne: isTrue,
+    choice: 'object', modification: isTrue, natural: value => value === true || listOf(name => MOVE_SOURCES.includes(name))(value), createsMove: isTrue, freesMove: isTrue, changesMoveType: isTrue,
+    baseStats: positive, baseStatsAfter: positive, stat: value => value === 'chosen' || STATS.includes(value), statBonus: positive, statPerTenLevels: positive, ignoresRelations: isTrue,
+    moveLimit: positive, taughtLimit: positive, vitaminLimit: positive, abilitySlots: positive
+  };
+  const ON_POKEMON_CHOICE = { label: value => typeof value === 'string', of: value => ['grant', 'learn', 'known', 'text', 'type', 'baseStats'].includes(value), from: listOf(name => MOVE_SOURCES.includes(name)), options: listOf(knownId(moves)), aheadByChosenSkills: isTrue, type: value => TYPES.includes(value), damageClass: value => DAMAGE_CLASSES.includes(value), spreads: listOf(listOf(positive)) };
+  for (const { record, file } of everything) {
+    if (!record.onPokemon) continue;
+    const where = `${file} › ${record.id} › onPokemon`, { choice, always } = record.onPokemon;
+    for (const [key, value] of Object.entries(record.onPokemon)) if (key === 'choice' ? !value?.label || !value.of : !ON_POKEMON[key]?.(value)) report(where, `invalid "${key}"`);
+    for (const [key, value] of Object.entries(choice || {})) if (!ON_POKEMON_CHOICE[key]?.(value)) report(where, `invalid "${key}" in "choice"`);
+    if (always && ['tutorPoints', 'givesTutorPoints', 'times', 'choice'].some(key => record.onPokemon[key] !== undefined)) report(where, 'an effect that is always there has no cost, limit or choice');
   }
 
   const moveNames = new Set(moves.map(({ record }) => record.name));
@@ -638,16 +664,17 @@ function loadVersion(dataDir, index) {
   // A grant is {feature: id}, with `ifQualified: true` when its prerequisites must be met, or {byChoice: {option: id}}
   // when it depends on the choice made with the Class. {ability: id}, {move: id} and {capability: id} give an Ability, a Move or a Capability to the
   // Trainer: `choice` names the Class option it needs, `rank` the Rank of the Feature, `pokemon: true` gives it to a Pokémon
-  // instead, and `temporary: true` only for a time. {pokeEdge: id} gives a Poké Edge to a Pokémon.
+  // instead, and `temporary: true` only for a time. `detail` is the Type of an Ability such as Type Strategist, or `chosen` for
+  // the Class option. {pokeEdge: id} gives a Poké Edge to a Pokémon.
   const grantedIds = ids(grantedFeatures), choices = new Map(classes.map(({ record }) => [record.id, (record.choice?.options || []).map(option => option.name)]));
   const grantable = linkTo(new Set([...featureIds, ...grantedIds]), 'feature');
   const elementIds = { ability: ids(abilities), move: ids(moves), capability: ids(capabilities) }, elementNames = { ability: new Set(abilities.map(({ record }) => record.name)), move: moveNames };
-  function checkElementGrant(kind, { [kind]: id, choice, rank = 1, terrains, pokemon, temporary, ...unknown }, where, options, ranks) {
+  function checkElementGrant(kind, { [kind]: id, choice, rank = 1, terrains, pokemon, temporary, detail, ...unknown }, where, options, ranks) {
     const problem = linkTo(elementIds[kind], kind)(id) || (!Number.isInteger(rank) || rank < 1 || rank > ranks ? `has no Rank ${rank}` : null) || (choice !== undefined && linkTo(new Set(options), 'choice')(choice));
     if (problem) report(where, problem);
     // terrains: chosen, those chosen with the Class.
     if (!terrainsAreValid(id, terrains === 'chosen' ? options : terrains)) report(where, `invalid terrains of "${id}"`);
-    if (Object.keys(unknown).length || [pokemon, temporary].some(flag => ![undefined, true].includes(flag))) report(where, `invalid grant of "${id}"`);
+    if (Object.keys(unknown).length || [pokemon, temporary].some(flag => ![undefined, true].includes(flag)) || (detail !== undefined && (kind !== 'ability' || !pokemon || (detail === 'chosen' ? !options.length : !TYPES.includes(detail))))) report(where, `invalid grant of "${id}"`);
   }
   // What an element lets its owner make: {item: id}, with its `cost`. `rank` is the Rank of the Feature it needs, `choice` the
   // Class option, and `skill` with `skillRank` a Skill Rank.

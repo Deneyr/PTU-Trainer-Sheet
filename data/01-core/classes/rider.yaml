@@ -46,6 +46,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: The target loses 2 Tutor Points and gains the Run Up Ability.
     sourcePage: "103"
     prerequisites: Rider

@@ -62,6 +62,7 @@
   tags: []
   activation: Special – Extended Action
   target: Your Pokémon
+  onPokemon: {times: 1, choice: {label: Type, of: type}}
   effect: >-
     The Target gains the Type of your Elemental Connection as an additional Type, or has one of their Types replaced by that
     Type. See the Type Changes section (page 436) for more information and suggestions. A Pokémon may be targeted by Type

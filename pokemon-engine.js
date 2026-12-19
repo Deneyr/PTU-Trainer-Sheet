@@ -3,7 +3,8 @@
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
  *    vitamins: {item id: number used}, loyalty, heldItem, notes, damage, injuries,
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
- *    tmPoints and otherPoints: Tutor Points spent on TMs and by Features, skills: {Skill the GM assigned: roll},
+ *    features: [{id, name, choice, choice2}], the Features used on it,
+ *    tmPoints and otherPoints: Tutor Points spent on TMs and in any other way, skills: {Skill the GM assigned: roll},
  *    background: {name, raised: [Skills], lowered: [Skills]}}
  * A roster is {pokemon: [those records], party: [ids], storage: [ids]}: each Pokémon is in one of the two lists.
  */
@@ -60,10 +61,11 @@
     }));
   }
   /* Base Relations Rule (Core p. 198): a Stat with a higher base must stay higher. Equal ones are free.
-   * `freed` holds the Stats that don't need to stay higher any more (Attack Conflict, Core p. 204).
+   * `freed` holds the Stats that don't need to stay higher any more (Attack Conflict, Core p. 204), and `inflated` those that
+   * may go above the others (Stat Ace, Core p. 112).
    * Returns each pair that breaks it, as {higher, lower}. */
-  function relationProblems(values,freed=[]){
-    return STATS.filter(higher=>!freed.includes(higher)).flatMap(higher=>STATS.filter(lower=>values[higher].base>values[lower].base&&values[higher].total<=values[lower].total).map(lower=>({higher,lower})));
+  function relationProblems(values,freed=[],inflated=[]){
+    return STATS.filter(higher=>!freed.includes(higher)).flatMap(higher=>STATS.filter(lower=>!inflated.includes(lower)&&values[higher].base>values[lower].base&&values[higher].total<=values[lower].total).map(lower=>({higher,lower})));
   }
   // Rolling 2d6 for the raised and the lowered Stat gives each of the 36 Natures the same chance (Core p. 199).
   function rollNature(natures,random=Math.random){return natures[Math.floor(random()*natures.length)];}
@@ -114,10 +116,16 @@
     return sources;
   }
   /* The Moves of a Pokémon with where each one comes from. `connected` holds those that an Ability with Connection teaches, as {id, name, ability, free}:
-   * they can't be forgotten, and take a place unless they are free (Core pp. 204, 310). `count` is the number of places taken. */
-  function movePlan(sources,known,connected=[]){
-    const entries=[...connected,...known.filter(move=>!connected.some(other=>other.id===move.id))].map(move=>({...move,...(!move.ability&&sources.get(move.id))}));
-    return {entries,count:entries.filter(({free})=>!free).length,taught:entries.filter(({group})=>TAUGHT.includes(group)).length};
+   * they can't be forgotten, and take a place unless they are free (Core pp. 204, 310). `count` is the number of places taken.
+   * `lessons` holds the Moves a Feature taught: Map id → {feature, natural}. A Feature that asks for Tutor Points is a Tutor, until the
+   * Pokémon can learn the Move naturally (Core p. 200). `free`: other Moves without a place. */
+  function movePlan(sources,known,connected=[],lessons=new Map(),free=[]){
+    const entries=[...connected,...known.filter(move=>!connected.some(other=>other.id===move.id))].map(move=>{
+      if(move.ability)return move;
+      const source=sources.get(move.id),lesson=lessons.get(move.id),natural=source&&['level','heartScale'].includes(source.group)||lesson?.natural;
+      return {...move,...source,...(free.includes(move.id)&&{free:true}),...(lesson&&{feature:lesson.feature}),taught:lesson?!natural:TAUGHT.includes(source?.group)};
+    });
+    return {entries,count:entries.filter(({free:without})=>!without).length,taught:entries.filter(({taught})=>taught).length};
   }
   // The last Moves learned by Level, the latest first.
   function latestMoves(sources,count){
@@ -183,6 +191,45 @@
     }
     return effects;
   }
+  /* The Features used on a Pokémon, from the `onPokemon` of each one, with what each use costs and whether it still has an effect.
+   * uses: [{element, choice}]. knows(id): whether it knows a Move. levelUp: Set of the Moves its species learns by Level. */
+  function featureUses(uses,{knows=()=>true,levelUp=new Set()}={}){
+    return uses.map((use,index)=>{
+      const rules=use.element.onPokemon,move=['learn','known'].includes(rules.choice?.of)&&use.choice,replaced=rules.lastOnly&&uses.slice(index+1).some(({element})=>element.id===use.element.id),forgotten=Boolean(move)&&!knows(move);
+      const cost=rules.freeFromLevelUp&&levelUp.has(move)?0:(rules.tutorPoints||0)-(replaced||forgotten?rules.refund||0:0);
+      return {...use,active:!replaced&&!forgotten,forgotten,cost,gives:rules.givesTutorPoints||0};
+    });
+  }
+  /* What Features change on a Pokémon. list: [{element, choice, chosen}], those always there and the active uses. `chosen` holds the options
+   * chosen with the Class of the Feature. */
+  function featureEffects(list,level){
+    const effects={stats:Object.fromEntries(STATS.map(stat=>[stat,0])),inflated:[],moveLimit:0,taughtLimit:0,vitaminLimit:0,abilitySlots:0,freeMoves:[],moveTypes:{},types:[]};
+    list.forEach(({element,choice='',chosen=[]},index)=>{
+      const rules=element.onPokemon,nth=list.slice(0,index+1).filter(other=>other.element.id===element.id).length;
+      if(rules.baseStats&&(!rules.baseStatsAfter||nth===rules.baseStatsAfter))for(const stat of STATS)effects.stats[stat]+=rules.baseStats;
+      for(const stat of rules.stat==='chosen'?chosen:rules.stat?[rules.stat]:[]){
+        if(!(stat in effects.stats))continue;
+        effects.stats[stat]+=(rules.statBonus||0)+(rules.statPerTenLevels||0)*Math.floor(level/10);
+        if(rules.ignoresRelations)effects.inflated.push(stat);
+      }
+      if(rules.choice?.of==='baseStats')for(const [stat,amount] of parseSpread(choice))effects.stats[stat]+=amount;
+      for(const key of ['moveLimit','taughtLimit','vitaminLimit','abilitySlots'])effects[key]+=rules[key]||0;
+      if(rules.freesMove&&rules.choice?.of==='known'&&choice)effects.freeMoves.push(choice);
+      if(rules.changesMoveType&&choice&&chosen.length)effects.moveTypes[choice]=chosen[0];
+      if(rules.choice?.of==='type'&&choice){const [type,replaced='']=choice.split('|');effects.types.push({type,replaced});}
+    });
+    return effects;
+  }
+  // Types of a Pokémon once Features added or replaced some (Type Sync, GoT p. 47).
+  function changeTypes(types,changes){
+    return changes.reduce((list,{type,replaced})=>[...new Set(list.includes(replaced)?list.map(own=>own===replaced?type:own):[...list,type])],types);
+  }
+  // Ways to raise Base Stats, such as +2 to two of them. spreads: [[number of Stats, amount]]. A value reads "Attack+2,Speed+2".
+  function spreadOptions(spreads){
+    const pick=(count,from=0)=>count?STATS.slice(from).flatMap((stat,index)=>pick(count-1,from+index+1).map(rest=>[stat,...rest])):[[]];
+    return spreads.flatMap(([count,amount])=>pick(count).map(stats=>({value:stats.map(stat=>`${stat}+${amount}`).join(','),label:count===STATS.length?`+${amount} to every Base Stat`:`+${amount} ${stats.join(`, +${amount} `)}`})));
+  }
+  function parseSpread(value){return value.split(',').map(part=>part.split('+')).filter(([stat,amount])=>STATS.includes(stat)&&Number(amount)>0).map(([stat,amount])=>[stat,Number(amount)]);}
   // Level-Up Stat points outside the Stats a Mixed Sweeper can raise: the ones it gives can't go there.
   function misplacedPoints(points,spent,{points:given,stats}){
     const outside=STATS.filter(stat=>!stats.includes(stat)).reduce((sum,stat)=>sum+(spent[stat]||0),0);
@@ -215,10 +262,11 @@
     return without.length?`this Pokémon has no ${without.join(' or ')} Skill`:'';
   }
   /* Tutor Points of a Pokémon (Core pp. 202, 300). A Move forgotten for another TM Move costs nothing more, so `tmPoints` keeps the most it
-   * ever knew. `otherPoints` is under 0 when Features gave more than they cost. */
-  function tutorLedger(level,{tmPoints,otherPoints},{given=0,edges=[],tmMoves=0}){
-    const total=tutorPoints(level)+given,spent=edges.reduce((sum,{element,rank=1,granted})=>sum+(granted||!element?0:element.tutorPoints*rank),0),tm=Math.max(tmPoints,tmMoves);
-    return {total,edges:spent,tm,other:otherPoints,left:total-spent-tm-otherPoints};
+   * ever knew. `uses` are those of featureUses(). `otherPoints` is what
+   * the player enters, under 0 for points gained. */
+  function tutorLedger(level,{tmPoints,otherPoints},{given=0,edges=[],tmMoves=0,uses=[]}){
+    const total=tutorPoints(level)+given+uses.reduce((sum,{gives})=>sum+gives,0),features=uses.reduce((sum,{cost})=>sum+cost,0),spent=edges.reduce((sum,{element,rank=1,granted})=>sum+(granted||!element?0:element.tutorPoints*rank),0),tm=Math.max(tmPoints,tmMoves);
+    return {total,edges:spent,tm,features,other:otherPoints,left:total-spent-tm-features-otherPoints};
   }
 
   // Links to elements of the catalogue, each one once. The name is kept for a version that doesn't have the id.
@@ -229,6 +277,10 @@
   // A Poké Edge can be taken several times, with another choice: two that look the same are kept, and reported.
   function normalizeEdges(saved){
     return (Array.isArray(saved)?saved:[]).filter(entry=>isObject(entry)&&(text(entry.id)||text(entry.name))).map(entry=>({id:text(entry.id),name:text(entry.name),rank:whole(entry.rank,1,9),choice:text(entry.choice),species:text(entry.species),granted:entry.granted===true}));
+  }
+  // A Feature can be used several times on a Pokémon.
+  function normalizeUses(saved){
+    return (Array.isArray(saved)?saved:[]).filter(use=>isObject(use)&&(text(use.id)||text(use.name))).map(use=>Object.fromEntries(['id','name','choice','choice2'].map(field=>[field,text(use[field])])));
   }
   function normalizePokemon(saved,id){
     const names=list=>(Array.isArray(list)?list:[]).filter(name=>typeof name==='string'&&name),background=isObject(saved.background)?saved.background:{};
@@ -242,7 +294,7 @@
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
-      pokeEdges:normalizeEdges(saved.pokeEdges),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
+      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
       skills:Object.fromEntries(Object.entries(isObject(saved.skills)?saved.skills:{}).filter(([,roll])=>SKILL_ROLL.test(roll))),
       background:{name:text(background.name),raised:names(background.raised).slice(0,3),lowered:names(background.lowered).slice(0,3)}
     };
@@ -285,7 +337,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
-    edgeEffects,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
+    edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

@@ -73,6 +73,7 @@ features:
     tags: []
     activation: Daily – Extended Action
     target: A Pokémon with 2 Tutor Points.
+    onPokemon: {tutorPoints: 2, choice: {label: Move, of: learn, from: [level, later, heartScale, tm, tutor, tmTutor]}}
     effect: >-
       Select a Record in your Technique Archive that is of a Move that the target can learn by Level Up, TM or by Move
       Tutor. The target learns the Move and loses 2 Tutor Points. You can target someone else’s Pokémon only once with

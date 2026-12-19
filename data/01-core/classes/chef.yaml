@@ -68,6 +68,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: The target loses 2 Tutor Points and gains the Gluttony Ability.
     sourcePage: "131"
     prerequisites: Chef
@@ -124,6 +125,7 @@ features:
     name: Dietician
     tags: []
     activation: Static
+    onPokemon: {always: true, vitaminLimit: 2}
     effect: Your Pokemon can benefit from a maximum of 7 Vitamins.
     sourcePage: "131"
     prerequisites: Chef, Expert Intuition

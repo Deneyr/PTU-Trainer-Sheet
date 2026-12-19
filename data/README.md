@@ -107,7 +107,7 @@ The `relations` block holds an element's links to other elements. The build publ
 - `requires` is a list of conditions that must all be met.
 - `requiresByRank` replaces it for a `Ranked X` Feature, with one list per Rank. A Rank also needs the conditions of the Ranks before it.
 - `grants` lists the Features the element gives: `feature: id`, or `byChoice: {Guts: id, ...}` when it depends on the Class `choice`. Add `ifQualified: true` when the element is only gained once its own prerequisites are met.
-  `ability: id` gives an Ability and `move: id` a Move. Add `choice: Fire` when it depends on the Class `choice`, `rank: 2` when it needs that Rank of the Feature, `pokemon: true` when a Pokémon gains it instead of the Trainer, and `temporary: true` when it is only for a time. What the options of a `choice` already offer isn't repeated here.
+  `ability: id` gives an Ability and `move: id` a Move. Add `choice: Fire` when it depends on the Class `choice`, `rank: 2` when it needs that Rank of the Feature, `pokemon: true` when a Pokémon gains it instead of the Trainer, and `temporary: true` when it is only for a time. `detail: Normal` is the Type of an Ability such as Type Strategist, or `detail: chosen` for the Type chosen with the Class. What the options of a `choice` already offer isn't repeated here.
   `capability: id` gives a Capability, with the same marks. Naturewalk also needs its `terrains`, or `terrains: chosen` for those chosen with the Class.
   `pokeEdge: id` gives a Poké Edge to a Pokémon. Without `ifQualified: true`, its prerequisites are ignored.
 - `crafts` lists the items the element lets its owner make: `item: id`, with the crafting `cost`. Add `rank: 2` for a Rank of the Feature, `choice: Charm` for a Class option, or `skill: Intuition` and `skillRank: Adept` for a Skill Rank.
@@ -133,6 +133,7 @@ relations:
 | `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant. `except: [ids]` leaves some out |
 | `chosenOption: mentor` | One of the options chosen with the Class. Add `is: Charm` for a given one, `count: 2` for several, or `rank: Expert` for a minimum Rank when they are Skills |
 | `knownMoves: 2` | Has learned that many Moves. Add `frequency: [Scene, Daily]`, or `type: chosen` for Moves of the Type chosen with the element |
+| `ownedPokemon: 3` | Owns that many Pokémon, in the party or in the storage. Add `type`, `withStat` with `min` (both accept `chosen`, for the option of the Class), `species: unown` or `withKeyword: Defensive` for an Ability keyword. With `sameFamily: true` or `sameMove: true`, they must share an evolutionary line or a Move. It stays in manual review while no Pokémon is recorded |
 | `stat: Speed`, `min: 20` | Has the Stat total |
 | `specialization: Bug` | Specialization of the `[Branch]` Class the element belongs to |
 | `specializationSkill: Adept` | One of the `skills` of that specialization at this Rank |
@@ -140,6 +141,30 @@ relations:
 | `pokemonLevel: 20`, `pokeEdge: id`, `capability: [Firestarter, Zapper]` (one of them), `trainerCapability: Aura Pulse`, `abilityKeyword: Connection`, `investedStat: Attack` with `min: 5` | Only for Poké Edges: they are about the Pokémon, or its Trainer. Left to manual review without a Pokémon to check, and when the Trainer only has the Capability for a time |
 | `any: [...]`, `all: [...]` | Groups conditions |
 | `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
+
+## Features and Pokémon
+
+`onPokemon` on a Feature says what it changes for good on the record of a Pokémon. The sheet reads it: no code is written for a given Feature. Effects for a time, or in combat, stay in `effect`.
+
+With `always: true`, it applies to every Pokémon of the Trainer, and nothing is stored. `species: unown` keeps it to one species, and `chosenFamily: true` to the evolutionary line typed with the Feature. Its `grants` with `pokemon: true` or `pokeEdge` are given too.
+
+Without `always`, the player uses it on one Pokémon, which keeps a record of each use:
+
+| Field | Meaning |
+|---|---|
+| `tutorPoints: 2`, `givesTutorPoints: 3` | Tutor Points spent or gained |
+| `freeFromLevelUp: true` | No cost when the Move is on the Level-Up list |
+| `times: 1` | Uses allowed on one Pokémon |
+| `lastOnly: true` | Only the latest use has an effect. `refund: 1` gives Tutor Points back for the others, and for a forgotten Move |
+| `onlyOne: true` | One at a time: the earlier Move must be forgotten first |
+| `choice: {label, of}` | What to choose. `of: grant` is one of its `grants` with `pokemon: true`; `learn` a Move to learn; `known` a known Move; `text` free text; `type` the Type of Elemental Connection, added or replacing one; `baseStats` one of the `spreads`, written `[number of Stats, amount]` |
+| `choice.from`, `choice.options` | Sources of the Moves to learn (`level`, `later`, `egg`, `heartScale`, `tm`, `tutor`, `tmTutor`), and the only Moves allowed |
+| `choice.aheadByChosenSkills: true` | Level-Up Moves up to the Level plus the Ranks of the Skills chosen with the Class |
+| `choice.type`, `choice.damageClass` | Which known Moves can be chosen |
+| `natural: true` or `[egg]` | The Move learned doesn't count as taught, or not from these sources |
+| `createsMove`, `freesMove`, `changesMoveType`, `modification` | The Move is a new one, takes no Move Slot, becomes of the chosen Type, or gets one of the modifications in `details` |
+
+Effects, for both kinds: `baseStats: 1` for each Base Stat (`baseStatsAfter: 4` for the fourth use only), `stat` (`chosen` or a name) with `statBonus`, `statPerTenLevels` and `ignoresRelations`, `moveLimit`, `taughtLimit`, `vitaminLimit` and `abilitySlots`. A use without a `choice` gives the only Ability of its `grants` with `pokemon: true`.
 
 ## Picks
 

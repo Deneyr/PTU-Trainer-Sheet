@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.166</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.167</span>
     </div>
   </header>
   <main class="shell">
@@ -228,11 +228,15 @@
               <h2 class="pokemon-card-title" id="pokeEdgesTitle">POKÉ EDGES <small id="pokeEdgesNote"></small><button type="button" class="pokemon-action" data-learn="pokeEdge" data-focus-key="learn-edges">CHOOSE</button></h2>
               <div class="poke-edges-content" id="pokeEdgesContent"></div>
             </section>
+            <section class="pokemon-party-card" aria-labelledby="pokemonFeaturesTitle">
+              <h2 class="pokemon-card-title" id="pokemonFeaturesTitle">TRAINER FEATURES <button type="button" class="pokemon-action" data-learn="feature" data-focus-key="learn-features">CHOOSE</button></h2>
+              <div class="poke-edges-content" id="pokemonFeaturesContent"></div>
+            </section>
           </div>
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.166</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.167</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">

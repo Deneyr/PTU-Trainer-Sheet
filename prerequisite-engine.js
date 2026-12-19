@@ -102,7 +102,7 @@
     knownMoves:({knownMoves:count,frequency,type},context)=>{
       const {learned,written}=context.knownMoves(),chosen=context.ownChoices||[],wanted=frequency?.join(' or ');
       const fits=move=>!frequency||frequency.some(name=>move.frequency.startsWith(name)),own=learned.filter(fits),open=written.filter(move=>!move.frequency||fits(move));
-      const label=owned=>`${count} known ${wanted?`${wanted} `:''}Moves${type?` of ${chosen.length?'each chosen':'one'} Type`:''} (${owned}/${count})`;
+      const label=owned=>`${count} known ${wanted?`${wanted} `:''}Move${count>1?'s':''}${type?` of ${chosen.length?'each chosen':'one'} Type`:''} (${owned}/${count})`;
       if(!type)return own.length>=count?met():own.length+open.length>=count?review(label(own.length)):unmet(label(own.length));
       const types=chosen.length?chosen:unique([...own,...open].map(move=>move.type).filter(Boolean)),tally=(list,name)=>list.filter(move=>move.type===name).length;
       const known=types.map(name=>tally(own,name)),possible=types.map(name=>tally(own,name)+open.filter(move=>!move.type||move.type===name).length);
@@ -110,6 +110,18 @@
       return pass(known)?met():pass(possible)||open.filter(move=>!move.type).length>=count?review(label(best)):unmet(label(best));
     },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
+    /* Pokémon of the Trainer, in the party or in the storage. With sameFamily or sameMove, they must share it. 'chosen' is the option
+     * chosen with the Class. Until one is recorded on the sheet, nothing is confirmed. */
+    ownedPokemon:({ownedPokemon:count,type,withStat:stat,min,species,withKeyword:abilityKeyword,sameFamily,sameMove},context)=>{
+      const chosen=context.specialization?.options[0]?.name,resolve=value=>value==='chosen'?chosen:value,wantedType=resolve(type),wantedStat=resolve(stat);
+      const what=[type&&`of the ${wantedType||'chosen'} Type`,stat&&`with ${wantedStat||'the chosen Stat'} at ${min} or more`,abilityKeyword&&`with a ${abilityKeyword} Ability`,sameFamily&&'of the same evolutionary line',sameMove&&'that know the same Move'].filter(Boolean).join(' '),list=context.ownedPokemon?.();
+      const label=owned=>`${count} ${species?context.speciesName?.(species)||species:'Pokémon'}${what?` ${what}`:''}${owned===undefined?'':` (${owned}/${count})`}`;
+      if(!list||(type&&!wantedType)||(stat&&!wantedStat))return review(label());
+      const fits=list.filter(pokemon=>(!type||pokemon.types.includes(wantedType))&&(!stat||pokemon.totals[wantedStat]>=min)&&(!species||pokemon.speciesId===species)&&(!abilityKeyword||pokemon.abilityKeywords.includes(abilityKeyword)));
+      const most=keys=>{const tally=new Map();for(const key of keys)if(key)tally.set(key,(tally.get(key)||0)+1);return Math.max(0,...tally.values());};
+      const owned=sameFamily?most(fits.map(({family})=>family)):sameMove?most(fits.flatMap(({moves})=>[...new Set(moves)])):fits.length;
+      return owned>=count?met():unmet(label(owned));
+    },
     // Conditions on a Pokémon, for its Poké Edges (Core pp. 204–205). context.pokemon describes it: without one, nothing can be said.
     pokemonLevel:({pokemonLevel},{pokemon})=>judge(pokemon,`Pokémon Level ${pokemonLevel}`,()=>pokemon.level>=pokemonLevel),
     pokeEdge:({pokeEdge},{pokemon})=>judge(pokemon,`Poké Edge ${pokemon?.edgeName(pokeEdge)||pokeEdge}`,()=>pokemon.hasEdge(pokeEdge)),

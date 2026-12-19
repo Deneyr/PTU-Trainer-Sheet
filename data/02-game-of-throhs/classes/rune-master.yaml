@@ -26,7 +26,7 @@ classFeaturePages: 51-52
 prerequisites: Own 2 Unown, Novice Occult Education
 relations:
   requires:
-    - manual: Own 2 Unown
+    - {ownedPokemon: 2, species: unown}
     - {skill: Occult Education, rank: Novice}
   grants:
     - capability: gather-unown
@@ -36,6 +36,7 @@ features:
     name: Rune Master
     tags: [Class, +Attack or Special Attack]
     activation: Static
+    onPokemon: {always: true, species: unown}
     effect: >-
       You gain the Gather Unown capability, and your Unown gain the Letter Press Capability. When using Gather Unown, you
       are treated as a level 20 Pokémon.

@@ -499,6 +499,7 @@ function prereqStatus(item,context={}){
  const evaluation=prerequisiteContext(cls,scope,context.ownedIds);
  evaluation.ownChoices=item?.choice&&entry?classChoiceOptions(item,entry).map(option=>option.name):[];
  if(waive==='skills')evaluation.skillRank=()=>ranks.length;
+ evaluation.ownedPokemon=()=>state.pokemon?.length?ownedPokemonFacts(item):undefined;evaluation.speciesName=id=>catalogFor('species').find(species=>species.id===id)?.name;
  return evaluate({all:conditions},evaluation);
 }
 // Whether a Feature gives another one, directly or as an option.
@@ -1036,7 +1037,8 @@ function openElementRules(kind,id){
 function openSpecies(name){const found=findSpecies(name);if(found)openElementRules('species',found.id);return Boolean(found);}
 function renderPokedexSearch(){
  const species=catalogFor('species');$('pokedexCount').textContent=`${species.length} ENTRIES`;
- if(!$('speciesNames').options.length)$('speciesNames').innerHTML=species.map(({name,types})=>`<option value="${esc(name)}">${esc(types.join(' / '))}</option>`).join('');
+ // Names only: some browsers show the text of an option instead of its value.
+ if(!$('speciesNames').options.length)$('speciesNames').innerHTML=species.map(({name})=>name).sort((a,b)=>a.localeCompare(b)).map(name=>`<option value="${esc(name)}"></option>`).join('');
 }
 
 function renderProfile(){
@@ -2051,33 +2053,80 @@ function natureLabel(nature){
 function learnedElements(kind,links){
  return links.map(link=>{const current=listElement(kind,link);return {...link,element:current||window.PTUVersionEngine.findElement(rulesCatalog,[{move:'moves',ability:'abilities',pokeEdge:'pokeEdges'}[kind]],link),outOfRules:!current};});
 }
+// Options chosen on the sheet with the Class of a Feature, or with the Feature itself.
+function chosenWith(item){
+ const cls=catalogFor('classes').find(entry=>entry.id===item.classId);
+ return cls?state.classes.filter(entry=>classOf(entry)?.id===cls.id).flatMap(entry=>classChoiceOptions(cls,entry)).map(option=>option.name):state.features.filter(entry=>featureOf(entry)?.id===item.id).map(entry=>entry.choice).filter(Boolean);
+}
+// The Features of the Trainer that always change their Pokémon: [{element, chosen}].
+function alwaysOnPokemon(owned=ownedFeatureIds()){return [...owned].map(listFeature).filter(item=>item?.onPokemon?.always).map(element=>({element,chosen:chosenWith(element)}));}
+// What identifies an evolutionary line: the first species of it.
+function familyOf(species){return species?.evolution?.find(step=>step.stage===1)?.species||species?.species||species?.name;}
+function inChosenFamily(species,chosen){
+ const names=[species?.name,species?.species,...(species?.evolution||[]).map(step=>step.species)].filter(Boolean).map(name=>name.toLowerCase());
+ return chosen.some(text=>names.some(name=>` ${text.toLowerCase().replace(/[,/()]/g,' ')} `.includes(` ${name} `)));
+}
+function concernsSpecies({element:{onPokemon:rules},chosen},species){return (!rules.species||rules.species===species?.id)&&(!rules.chosenFamily||inChosenFamily(species,chosen));}
+// Abilities, Moves and Capabilities that a Feature gives to a Pokémon for good. With a [Branch] Class, only those of the chosen options.
+function pokemonGrants(item,chosen=[]){return (window.PTU_CATALOG.relations.grants[item.id]||[]).filter(grant=>grant.pokemon&&!grant.temporary&&(!grant.choice||!chosen.length||chosen.includes(grant.choice)));}
+// The Ability a use of a Feature gives, as {id, name, choice, source}: the one chosen, or the only one.
+function grantedAbility({element,choice}){
+ const abilities=pokemonGrants(element).filter(grant=>grant.ability),[id,detail='']=choice?choice.split('|'):element.onPokemon.choice?[]:[abilities[0]?.ability];
+ return abilities.some(grant=>grant.ability===id)?[{id,name:'',choice:detail,source:element.name}]:[];
+}
+// The Pokémon of the Trainer as their prerequisites see them, without what the judged element or its Class changes: it can't qualify itself.
+function ownedPokemonFacts(item){
+ const always=alwaysOnPokemon(acquiredFeatureIds()).filter(({element})=>element.id!==item?.id&&element.classId!==item?.id);
+ return state.pokemon.map(pokemon=>{
+  const {types,totals,species,abilities}=pokemonView(pokemon,always);
+  return {types,totals,speciesId:species?.id,family:familyOf(species),moves:pokemon.moves.map(move=>move.id||move.name),abilityKeywords:abilities.flatMap(({element,outOfRules})=>!outOfRules&&element.keywords||[])};
+ });
+}
 // Everything the sheet shows about a Pokémon, from its record. A species that only another rules version has is still shown, and flagged.
-function pokemonView(pokemon){
+function pokemonView(pokemon,always=alwaysOnPokemon()){
  const link={id:pokemon.speciesId,name:pokemon.speciesName},current=listElement('species',link),species=current||window.PTUVersionEngine.findElement(rulesCatalog,['species'],link);
  const nature=catalogFor('natures').find(entry=>entry.id===pokemon.nature),progress=pokemonEngine.progress(window.PTU_CATALOG.experienceChart,pokemon.experience),{level}=progress;
  const edges=learnedElements('pokeEdge',pokemon.pokeEdges),ruled=edges.filter(edge=>!edge.outOfRules),effects=pokemonEngine.edgeEffects(ruled,species?.baseStats);
- const given=ruled.flatMap(({element})=>(window.PTU_CATALOG.relations.grants[element.id]||[]).filter(grant=>grant.ability).map(grant=>({id:grant.ability,name:'',source:element.name}))).filter(({id})=>!pokemon.abilities.some(own=>own.id===id)),abilities=learnedElements('ability',[...pokemon.abilities,...given]);
- const raised=Object.fromEntries(STAT_NAMES.map(stat=>[stat,effects.baseStats]));for(const [id,count] of Object.entries(pokemon.vitamins)){const stat=listElement('item',{id})?.baseStat;if(stat)raised[stat]=(raised[stat]||0)+count;}
+ const uses=pokemon.features.map(use=>{const item=listFeature(use.id);return {...use,element:item||window.PTUVersionEngine.findElement(rulesCatalog,['features','grantedFeatures'],use),chosen:item?chosenWith(item):[],outOfRules:!item?.onPokemon};});
+ const useResults=pokemonEngine.featureUses(uses.filter(use=>!use.outOfRules),{knows:id=>pokemon.moves.some(move=>move.id===id),levelUp:new Set(Object.values(species?.levelUpMoves||{}).flat())}),constant=always.filter(entry=>concernsSpecies(entry,species)),applied=pokemonEngine.featureEffects([...constant,...useResults.filter(use=>use.active)],level);
+ const given=ruled.flatMap(({element})=>(window.PTU_CATALOG.relations.grants[element.id]||[]).filter(grant=>grant.ability).map(grant=>({id:grant.ability,name:'',source:element.name}))).concat(useResults.flatMap(grantedAbility)).filter((ability,index,list)=>![...pokemon.abilities,...list.slice(0,index)].some(own=>own.id===ability.id&&(own.choice||'')===(ability.choice||''))),abilities=learnedElements('ability',[...pokemon.abilities,...given]);
+ const raised=Object.fromEntries(STAT_NAMES.map(stat=>[stat,effects.baseStats+applied.stats[stat]]));for(const [id,count] of Object.entries(pokemon.vitamins)){const stat=listElement('item',{id})?.baseStat;if(stat)raised[stat]=(raised[stat]||0)+count;}
  const stats=pokemonEngine.stats({baseStats:species?.baseStats,nature,raised,statPoints:pokemon.statPoints}),totals=Object.fromEntries(STAT_NAMES.map(name=>[name,stats[name].total]));
  const maxHp=pokemonEngine.hitPoints(level,totals.HP),name=species?.name||pokemon.speciesName;
  return {
-  pokemon,edges,effects,abilities,species,name,outOfRules:!current,types:species?.types||[],nature,progress,level,stats,totals,maxHp,
+  pokemon,edges,effects,uses,useResults,constant,applied,abilities,species,name,outOfRules:!current,types:pokemonEngine.changeTypes(species?.types||[],applied.types),nature,progress,level,stats,totals,maxHp,
   hp:pokemonEngine.currentHitPoints(maxHp,pokemon),hpLimit:pokemonEngine.injuredHitPoints(maxHp,pokemon.injuries),evasion:pokemonEngine.evasion(totals,abilities.reduce((sum,{element,outOfRules})=>sum+(!outOfRules&&element.evasionBonus||0),0)),
   points:pokemonEngine.statPoints(level)+effects.statPoints,used:STAT_NAMES.reduce((sum,stat)=>sum+stats[stat].added,0)
  };
 }
 // What a Pokémon can learn and what it knows. Only worked out for the one shown.
 function pokemonLearning(view){
- const {pokemon,species,level,abilities,effects,edges}=view,stage=speciesStage(species),earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
+ const {pokemon,species,level,abilities,effects,edges,useResults,applied}=view,stage=speciesStage(species),earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
  const sources=pokemonEngine.moveSources(species?[species,...earlier,...lessonLists(effects.lessons)]:[],level),options=pokemonEngine.abilityOptions(species?.abilities);
  const connected=abilities.filter(({element,outOfRules})=>!outOfRules&&element.connection).map(({element})=>{const move=listElement('move',{name:element.connection});return {id:move.id,name:move.name,ability:element.name,free:effects.freeConnections.includes(element.id)};});
- const moves=pokemonEngine.movePlan(sources,pokemon.moves,connected.filter((move,index)=>connected.findIndex(({id})=>id===move.id)===index));
- const entries=learnedElements('move',moves.entries),boosters=Object.entries(pokemon.vitamins).reduce((sum,[id,count])=>sum+(count&&listElement('item',{id})?.tutorPoints||0),0);
- return {
-  sources,options,moves:{...moves,entries},abilities:pokemonEngine.abilityPlan(options,abilities,level,effects.abilitySlots),capabilities:pokemonCapabilities(view,entries),
+ const moves=pokemonEngine.movePlan(sources,pokemon.moves,connected.filter((move,index)=>connected.findIndex(({id})=>id===move.id)===index),featureLessons(useResults,sources),applied.freeMoves);
+ const entries=learnedElements('move',moves.entries).map(entry=>entry.element&&applied.moveTypes[entry.id]?{...entry,element:{...entry.element,type:applied.moveTypes[entry.id]}}:entry),created=useResults.filter(({element,active,choice})=>element.onPokemon.createsMove&&active&&choice),boosters=Object.entries(pokemon.vitamins).reduce((sum,[id,count])=>sum+(count&&listElement('item',{id})?.tutorPoints||0),0);
+ const learning={
+  sources,options,moves:{...moves,entries,created,count:moves.count+created.filter(({element})=>!element.onPokemon.freesMove).length,taught:moves.taught+created.length,limit:pokemonEngine.MOVE_LIMIT+applied.moveLimit,taughtLimit:pokemonEngine.TAUGHT_LIMIT+applied.taughtLimit},
+  abilities:pokemonEngine.abilityPlan(options,abilities,level,effects.abilitySlots+applied.abilitySlots),capabilities:pokemonCapabilities(view,entries),
   skills:pokemonEngine.skillRolls(species?.skills,pokemon.skills,pokemon.background,effects.skills),
-  tutor:pokemonEngine.tutorLedger(level,pokemon,{given:boosters,edges,tmMoves:entries.filter(({group})=>group==='tm'||group==='tmTutor').length})
+  tutor:pokemonEngine.tutorLedger(level,pokemon,{given:boosters,edges,uses:useResults,tmMoves:tmMovesKnown(entries)})
  };
+ return {...learning,automaticEdges:automaticEdges(view,learning)};
+}
+// The Moves known that come from a TM. One taught by a Feature was paid with it.
+function tmMovesKnown(entries){return entries.filter(({group,feature})=>!feature&&(group==='tm'||group==='tmTutor')).length;}
+// The Moves that Features taught: Map id → {feature, natural}.
+function featureLessons(used,sources){
+ return new Map(used.filter(use=>use.active&&taughtMove(use)).map(use=>{const {natural}=use.element.onPokemon,id=taughtMove(use);return [id,{feature:use.element.name,natural:Array.isArray(natural)?natural.includes(sources.get(id)?.group):Boolean(natural)}];}));
+}
+// The Move that a use of a Feature teaches, if it does.
+function taughtMove({element,choice}){const of=element?.onPokemon?.choice?.of;return of==='learn'||(of==='grant'&&pokemonGrants(element).some(({move})=>move===choice))?choice:'';}
+// The Poké Edges that a Feature of the Trainer gives to each Pokémon that qualifies (Pusher, Core p. 147), with their Capabilities.
+function automaticEdges(view,learning){
+ return view.constant.flatMap(({element:{id,name}})=>(window.PTU_CATALOG.relations.grants[id]||[]).filter(grant=>grant.pokeEdge&&grant.ifQualified).map(grant=>({element:listElement('pokeEdge',{id:grant.pokeEdge}),source:name})))
+  .filter(({element})=>!view.edges.some(edge=>edge.id===element.id)&&pokeEdgeStatus(element,1,view,learning).ok)
+  .map(entry=>{for(const {capability} of window.PTU_CATALOG.relations.grants[entry.element.id]||[])if(capability)learning.capabilities.added.set(capability,[entry.element.name]);return entry;});
 }
 // Underdog's Lessons opens one Move of a Final Evolution as if learned by Level, and its TM and Tutor lists (Core p. 205).
 function lessonLists(lessons){
@@ -2087,18 +2136,19 @@ function lessonLists(lessons){
  }).filter(Boolean);
 }
 // Capabilities of a Pokémon. figures: {id: value}. special: the links its species prints, and added: Map of the others → what gives them for good.
-function pokemonCapabilities({species,abilities,effects,edges},moves){
+function pokemonCapabilities({species,abilities,effects,edges,constant},moves){
  const owned=[...abilities,...moves].filter(({outOfRules})=>!outOfRules).map(({element})=>element),special=species?.specialCapabilities||[],printed=new Set(special.map(link=>link.capability||link)),added=new Map();
  const give=(id,source)=>{if(!printed.has(id))added.set(id,[...(added.get(id)||[]),source]);};
  for(const element of owned)for(const {capability,temporary} of element.capabilities||[])if(!temporary)give(capability,element.name);
  for(const {element,outOfRules} of edges)if(!outOfRules)for(const {capability} of window.PTU_CATALOG.relations.grants[element.id]||[])if(capability)give(capability,element.name);
+ for(const {element} of constant)for(const {capability} of pokemonGrants(element))if(capability)give(capability,element.name);
  const ids=Object.fromEntries(catalogFor('capabilities').filter(({value})=>value).map(({id,value})=>[value,id]));
  return {figures:pokemonEngine.capabilityFigures(species?.capabilities,owned,ids,effects.capabilities),special,added};
 }
 // Where a Move comes from, for its card and for the list of those to learn.
-function moveOrigin({group,at,species,ability},view){
+function moveOrigin({group,at,species,ability,feature},view){
  const label={level:at==='Evo'?'On Evolution':`Level ${at}`,later:`Level ${at}`,egg:'Egg Move',heartScale:'Heart Scale Move',tm:'TM/HM',tutor:'Tutor',tmTutor:'TM/Tutor'}[group];
- return ability?`By ${ability}`:label?label+(species!==view.species?.name?` (${species})`:''):'Other source';
+ return ability||feature?`By ${ability||feature}`:label?label+(species!==view.species?.name?` (${species})`:''):'Other source';
 }
 // Figures of a Move used by a Pokémon of these Types.
 function pokemonMoveLine(move,{types,effects}){
@@ -2148,14 +2198,14 @@ function movePokemon(id,list,index){
  const roster=pokemonEngine.move(pokemonRoster(),id,list,index);if(!roster)return false;
  setPokemonRoster(roster);selectedPokemonId=id;
  const stored=state.pokemonStorage.indexOf(id);if(stored>=0)selectedStorageBoxIndex=Math.floor(stored/STORAGE_BOX_SIZE);
- renderPokemonParty();save();return true;
+ renderPokemonParty();refreshPrerequisiteViews();save();return true;
 }
 // The Tutor Points paid for TM Moves stay paid once a Move is forgotten or becomes natural. Trying Moves in the open list costs nothing more.
 function updatePokemon(id,changes){
  const current=pokemonById(id),tmPoints=learnDialog.open?learnPaid:pokemonLearning(pokemonView(current)).tutor.tm;
  changes={tmPoints,...changes};
  state.pokemon=pokemonEngine.normalizeRoster({...pokemonRoster(),pokemon:state.pokemon.map(pokemon=>pokemon.id===id?{...pokemon,...changes}:pokemon)}).pokemon;
- renderPokemonParty();save();
+ renderPokemonParty();refreshPrerequisiteViews();save();
 }
 function selectPokemon(id){if(pokemonById(id)){selectedPokemonId=id;renderPokemonParty();}}
 // A click replaces the controls of the tab: the one in use keeps the focus.
@@ -2168,10 +2218,11 @@ function renderPokemonParty(){
  $('partyDeckSlots').innerHTML=Array.from({length:pokemonEngine.PARTY_LIMIT},(_,index)=>partySlotMarkup(pokemonById(state.pokemonParty[index]),index)).join('');
  $('partyManagement').classList.toggle('has-pokemon',Boolean(view));
  $('pokemonDossier').innerHTML=view?dossierMarkup(view,learning):'<div class="pokemon-empty"><strong>No Pokémon yet</strong><p>Choose a species in the Pokédex search, or start from an empty form.</p><button type="button" class="pokemon-action is-primary" data-new-pokemon>＋ NEW POKÉMON</button></div>';
- $('pokemonMoveGrid').innerHTML=view?pokemonMovesMarkup(view,learning):'';$('pokemonMovesNote').textContent=view?`${learning.moves.count} / ${pokemonEngine.MOVE_LIMIT} · TM/TUTOR ${learning.moves.taught} / ${pokemonEngine.TAUGHT_LIMIT}`:'';
+ $('pokemonMoveGrid').innerHTML=view?pokemonMovesMarkup(view,learning):'';$('pokemonMovesNote').textContent=view?`${learning.moves.count} / ${learning.moves.limit} · TM/TUTOR ${learning.moves.taught} / ${learning.moves.taughtLimit}`:'';
  $('pokemonAbilitiesContent').innerHTML=view?pokemonAbilitiesMarkup(view,learning):'';
  $('pokemonSkillsContent').innerHTML=view?pokemonSkillsMarkup(view,learning):'';
  $('pokeEdgesContent').innerHTML=view?pokeEdgesMarkup(view,learning):'';$('pokeEdgesNote').textContent=view?`${learning.tutor.left} / ${learning.tutor.total} TUTOR POINTS LEFT`:'';
+ $('pokemonFeaturesContent').innerHTML=view?featureUsesMarkup(view,learning):'';
  renderPokemonStorage();renderHudParty();
  if(key)document.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
@@ -2215,24 +2266,25 @@ function dossierMarkup(view,learning){
 }
 // What doesn't follow the rules. The sheet reports it and changes nothing.
 function pokemonProblems(view,learning){
- const {pokemon,name,species,outOfRules,stats,points,used,level,effects,edges}=view,{moves,abilities,skills,tutor}=learning;
+ const {pokemon,name,species,outOfRules,stats,points,used,level,effects,edges,applied,uses}=view,{moves,abilities,skills,tutor}=learning;
  const background=pokemonEngine.backgroundProblem(pokemon.background,skills.map(skill=>skill.name)),misplaced=pokemonEngine.misplacedPoints(points,pokemon.statPoints,effects.restricted);
- const missing=[...edges,...abilities.entries,...moves.entries].filter(entry=>entry.outOfRules).map(entry=>entry.element?.name||entry.name),tooEarly=moves.entries.filter(({group})=>group==='later'),vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0);
+ const missing=[...uses,...edges,...abilities.entries,...moves.entries].filter(entry=>entry.outOfRules).map(entry=>entry.element?.name||entry.name),tooEarly=moves.entries.filter(({group,feature})=>group==='later'&&!feature),vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0);
  return [
   outOfRules&&(species?`${name} isn't in the rules of this Trainer (${rulesVersionName(state.rulesVersion)}). Its entry comes from another version.`:`${name} isn't in any rules version of this site: its Base Stats are unknown.`),
   species&&!pokemon.nature&&'Choose a Nature with EDIT.',
   used>points?`${used-points} Stat point(s) over budget.`:used<points&&`${points-used} Stat point(s) to spend.`,
-  ...pokemonEngine.relationProblems(stats,effects.freed).map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`),
+  ...pokemonEngine.relationProblems(stats,effects.freed,applied.inflated).map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`),
   misplaced>0&&`${misplaced} Stat point(s) too many outside ${effects.restricted.stats.join(', ')}: those of Mixed Sweeper only go there (Core p. 204).`,
   background&&`Skill Background: ${background} (Core p. 201).`,
   tutor.left<0&&`${-tutor.left} Tutor Point(s) over budget.`,
   ...pokeEdgeProblems(view,learning),
+  ...featureUseProblems(view),
   ...catalogFor('items').filter(item=>item.tutorPoints&&pokemon.vitamins[item.id]>1).map(item=>`${item.name}: use only one per Pokémon (Core p. ${item.sourcePage}).`),
-  vitamins>pokemonEngine.VITAMIN_LIMIT&&`${vitamins} Vitamins used. Only ${pokemonEngine.VITAMIN_LIMIT} have an effect, or 7 with Dietician (Core pp. 131, 299).`,
+  vitamins>pokemonEngine.VITAMIN_LIMIT+applied.vitaminLimit&&`${vitamins} Vitamins used. Only ${pokemonEngine.VITAMIN_LIMIT+applied.vitaminLimit} have an effect (Core p. 299).`,
   species&&abilities.open.length>0&&`${abilities.open.length} ${abilities.open.length>1?'Abilities':'Ability'} to choose at Level ${level}.`,
   ...abilities.entries.filter(({fits})=>!fits).map(entry=>`${abilityName(entry)} has no free Ability slot at Level ${level}: the first is Basic, the one of Level 20 can be Advanced, and the one of Level 40 can be High (Core p. 200). It must come from a Feature or another effect.`),
-  moves.count>pokemonEngine.MOVE_LIMIT&&`${moves.count} Moves known: the limit is ${pokemonEngine.MOVE_LIMIT}, unless an Ability or a Feature raises it (Core p. 200).`,
-  moves.taught>pokemonEngine.TAUGHT_LIMIT&&`${moves.taught} Moves from TMs and Tutors: the limit is ${pokemonEngine.TAUGHT_LIMIT}, unless a Feature raises it (Core p. 200).`,
+  moves.count>moves.limit&&`${moves.count} Moves known: the limit is ${moves.limit}, unless an Ability or a Feature raises it (Core p. 200).`,
+  moves.taught>moves.taughtLimit&&`${moves.taught} Moves from TMs and Tutors: the limit is ${moves.taughtLimit}, unless a Feature raises it (Core p. 200).`,
   ...tooEarly.map(({element,at})=>`${element.name} is learned at Level ${at}: it must come from another effect.`),
   missing.length>0&&`Not in the rules of this Trainer (${rulesVersionName(state.rulesVersion)}): ${missing.join(', ')}.`
  ].filter(Boolean);
@@ -2246,8 +2298,9 @@ function pokemonMovesMarkup(view,{moves,sources}){
   const {element}=entry;
   return `<article class="pokemon-move-card ${typeClass(element?.type)}">${typeIcon(element?.type)}<div><p><strong>${learnedLink('move',entry)}</strong> ${esc([element?.type,element?.damageClass,element?.frequency].filter(Boolean).join(' · '))}</p><small>${esc(element?pokemonMoveLine(element,view):'')}</small><small class="pokemon-move-origin">${esc(moveOrigin(entry,view))}</small></div>${entry.ability?'':forgetButton('move',entry)}</article>`;
  });
- const free=pokemonEngine.MOVE_LIMIT-moves.count,slot=index=>`<button type="button" class="pokemon-learn-slot" data-learn="move" data-focus-key="learn-move-${index}"><span aria-hidden="true">＋</span> EMPTY MOVE SLOT</button>`;
+ const free=moves.limit-moves.count,slot=index=>`<button type="button" class="pokemon-learn-slot" data-learn="move" data-focus-key="learn-move-${index}"><span aria-hidden="true">＋</span> EMPTY MOVE SLOT</button>`;
  const latest=!pokemonEngine.latestMoves(sources,1).length||moves.entries.length?'':'<button type="button" class="pokemon-action pokemon-learn-latest" data-learn-latest>＋ ADD THE LAST MOVES LEARNED BY LEVEL</button>';
+ cards.push(...moves.created.map(({choice,element})=>`<article class="pokemon-move-card"><div><p><strong>${esc(choice)}</strong></p><small class="pokemon-move-origin">By ${esc(element.name)}</small></div></article>`));
  return latest+cards.join('')+Array.from({length:Math.max(0,free)},(_,index)=>slot(index)).join('');
 }
 function pokemonAbilitiesMarkup(view,{abilities}){
@@ -2319,7 +2372,7 @@ pokemonForm.addEventListener('submit',event=>{
  if(editedPokemonId){
   // Vitamins that don't raise a Base Stat aren't in the form.
   const {id,vitamins}=pokemonById(editedPokemonId);updatePokemon(id,{...values,vitamins:{...vitamins,...values.vitamins}});
- }else{setPokemonRoster(pokemonEngine.add(pokemonRoster(),values));selectedPokemonId=state.pokemon.at(-1).id;renderPokemonParty();save();}
+ }else{setPokemonRoster(pokemonEngine.add(pokemonRoster(),values));selectedPokemonId=state.pokemon.at(-1).id;renderPokemonParty();refreshPrerequisiteViews();save();}
  pokemonDialog.close();
 });
 pokemonDialog.addEventListener('click',event=>{
@@ -2333,15 +2386,16 @@ const learnDialog=$('learnDialog');
 const LEARN_TITLES={level:'Learned by Level',egg:'Egg Moves',heartScale:'Heart Scale Moves · natural',tm:'TM/HM Moves · taught',tutor:'Tutor Moves · taught',tmTutor:'TM/Tutor Moves · taught',later:'Later Levels',basic:'Basic Abilities',advanced:'Advanced Abilities',high:'High Abilities'};
 function openLearnDialog(kind){
  learnKind=kind;learnPaid=pokemonLearning(pokemonView(selectedPokemon())).tutor.tm;
- const [title,placeholder]={move:['MOVES','Name, Type or class…'],ability:['ABILITIES','Name or keyword…'],pokeEdge:['POKÉ EDGES','Name or rules…']}[kind];
- $('learnSearch').value='';$('learnEyebrow').textContent=title;$('learnSearch').placeholder=placeholder;$('learnHint').hidden=kind==='pokeEdge';
+ const [title,placeholder]={move:['MOVES','Name, Type or class…'],ability:['ABILITIES','Name or keyword…'],pokeEdge:['POKÉ EDGES','Name or rules…'],feature:['FEATURES','Name, Class or rules…']}[kind];
+ $('learnSearch').value='';$('learnEyebrow').textContent=title;$('learnSearch').placeholder=placeholder;$('learnHint').hidden=['pokeEdge','feature'].includes(kind);
  renderLearnDialog();$('learnList').scrollTop=0;learnDialog.showModal();
 }
 function renderLearnDialog(){
  const pokemon=selectedPokemon(),view=pokemonView(pokemon),learning=pokemonLearning(view),list=$('learnList'),top=list.scrollTop;
  $('learnTitle').textContent=pokemon.nickname||view.name;
- $('learnCount').textContent=learnKind==='move'?`${learning.moves.count} / ${pokemonEngine.MOVE_LIMIT} Moves, ${learning.moves.taught} / ${pokemonEngine.TAUGHT_LIMIT} from TMs and Tutors`:learnKind==='pokeEdge'?`${learning.tutor.left} of ${learning.tutor.total} Tutor Points left`:`${view.abilities.length} known, ${learning.abilities.open.length} to choose at Level ${view.level}`;
- list.innerHTML=(learnKind==='pokeEdge'?edgeListMarkup(view,learning,$('learnSearch').value):learnListMarkup(learnKind,view,learning,$('learnSearch').value));list.scrollTop=top;
+ $('learnCount').textContent=learnKind==='move'?`${learning.moves.count} / ${learning.moves.limit} Moves, ${learning.moves.taught} / ${learning.moves.taughtLimit} from TMs and Tutors`:['pokeEdge','feature'].includes(learnKind)?`${learning.tutor.left} of ${learning.tutor.total} Tutor Points left`:`${view.abilities.length} known, ${learning.abilities.open.length} to choose at Level ${view.level}`;
+ const search=$('learnSearch').value;
+ list.innerHTML=learnKind==='pokeEdge'?edgeListMarkup(view,learning,search):learnKind==='feature'?featureListMarkup(view,learning,search):learnListMarkup(learnKind,view,learning,search);list.scrollTop=top;
 }
 function sameLearned(kind){return kind==='move'?(a,b)=>a.id===b.id:pokemonEngine.sameAbility;}
 // One Ability or Move to choose, with the button that adds or removes it.
@@ -2414,8 +2468,8 @@ function pokeEdgeCardMarkup(edge,index,view,learning){
 }
 function pokeEdgesMarkup(view,learning){
  const {tutor}=learning,counter=(key,label,value,min)=>`<span class="tutor-counter">${label} <strong>${value}</strong><span class="counter-steps"><button type="button" data-tutor-step="${key}" data-delta="-1" data-focus-key="${key}-1" aria-label="Lower ${label}" ${value<=min?'disabled':''}>−</button><button type="button" data-tutor-step="${key}" data-delta="1" data-focus-key="${key}1" aria-label="Raise ${label}">＋</button></span></span>`;
- const tmKnown=learning.moves.entries.filter(({group})=>group==='tm'||group==='tmTutor').length;
- return `<div class="tutor-ledger"><span>Poké Edges <strong>${tutor.edges}</strong></span>${counter('tmPoints','TM Moves',tutor.tm,tmKnown)}${counter('otherPoints','Features',tutor.other,-99)}</div>${view.edges.map((edge,index)=>pokeEdgeCardMarkup(edge,index,view,learning)).join('')}<button type="button" class="pokemon-learn-slot" data-learn="pokeEdge" data-focus-key="learn-edge-slot"><span aria-hidden="true">＋</span> TAKE A POKÉ EDGE</button>`;
+ const tmKnown=tmMovesKnown(learning.moves.entries);
+ return `<div class="tutor-ledger"><span>Poké Edges <strong>${tutor.edges}</strong></span><span>Features <strong>${tutor.features}</strong></span>${counter('tmPoints','TM Moves',tutor.tm,tmKnown)}${counter('otherPoints','Other',tutor.other,-99)}</div>${view.edges.map((edge,index)=>pokeEdgeCardMarkup(edge,index,view,learning)).join('')}${learning.automaticEdges.map(({element,source})=>`<article class="pokemon-ability-card"><p><strong>${elementLink('pokeEdge',element.id)}</strong> ${esc(`By ${source}`)}</p><small>${esc(element.effect)}</small></article>`).join('')}<button type="button" class="pokemon-learn-slot" data-learn="pokeEdge" data-focus-key="learn-edge-slot"><span aria-hidden="true">＋</span> TAKE A POKÉ EDGE</button>`;
 }
 function edgeListMarkup(view,learning,search=''){
  const query=search.trim().toLowerCase(),shown=catalogFor('pokeEdges').filter(edge=>!query||`${edge.name} ${edge.effect} ${edge.prerequisites}`.toLowerCase().includes(query));
@@ -2444,12 +2498,95 @@ function changePokeEdge({dataset,value,checked}){
  updatePokemon(pokemon.id,{pokeEdges:pokemon.pokeEdges.map((entry,place)=>place===index?{...entry,...change}:entry),...(move&&{moves:[...pokemon.moves,{id:move.id,name:move.name}]})});
  return true;
 }
+// What can be chosen when a Feature is used on a Pokémon: [{value, label}].
+function featureUseOptions({element,chosen},view,{sources,moves}){
+ const {choice}=element.onPokemon,nameOf=id=>listElement('move',{id}).name;
+ switch(choice?.of){
+  case 'grant':return pokemonGrants(element,chosen).flatMap(grant=>{
+   if(grant.move)return [{value:grant.move,label:nameOf(grant.move)}];
+   const {name}=listElement('ability',{id:grant.ability}),classOptions=catalogFor('classes').find(({id})=>id===element.classId)?.choice?.options.map(option=>option.name);
+   const details=grant.detail==='chosen'?(chosen.length?chosen:classOptions):grant.detail?[grant.detail]:[];
+   return details.length?details.map(detail=>({value:`${grant.ability}|${detail}`,label:`${name} (${detail})`})):[{value:grant.ability,label:name}];
+  });
+  case 'learn':{
+   const ahead=choice.aheadByChosenSkills?view.level+chosen.reduce((sum,name)=>sum+rank(name),0):0;
+   return [...sources].filter(([id,{group,at}])=>(!choice.options||choice.options.includes(id))&&(!choice.from||choice.from.includes(group)||(group==='later'&&Number(at)<=ahead))).map(([id,source])=>({value:id,label:`${nameOf(id)} (${moveOrigin(source,view)})`})).concat(choice.from?[]:choice.options.filter(id=>!sources.has(id)).map(id=>({value:id,label:nameOf(id)}))).sort((a,b)=>a.label.localeCompare(b.label));
+  }
+  case 'known':return moves.entries.filter(({element:move,outOfRules,ability})=>!outOfRules&&!ability&&(!choice.type||move.type===choice.type)&&(!choice.damageClass||move.damageClass===choice.damageClass)).map(({element:move})=>({value:move.id,label:move.name}));
+  case 'baseStats':return pokemonEngine.spreadOptions(choice.spreads);
+  case 'type':{
+   const own=view.species?.types||[],types=connectionTypes();
+   return types.flatMap(type=>[{value:type,label:`${type} added`},...own.filter(other=>other!==type).map(other=>({value:`${type}|${other}`,label:`${type} instead of ${other}`}))]);
+  }
+  default:return [];
+ }
+}
+// The Type of Elemental Connection on the sheet, or every Type until it is chosen.
+function connectionTypes(){const edge=state.edges.find(entry=>sameName(entry.name,'Elemental Connection')),type=edge?.type||edge?.choice;return type?[type]:[...new Set(catalogFor('moves').map(move=>move.type))].sort();}
+// Names of the modifications listed by the Feature, such as those of Signature Technique (Core p. 76).
+function modificationOptions(element){return (element.details||[]).flatMap(({title,items=[]})=>items.map(({name})=>({value:name,label:`${name} (${title})`})));}
+function featureUseProblems({useResults:used}){
+ return used.flatMap(({element,choice,choice2,forgotten},index)=>{
+  const {name,onPokemon:rules}=element,same=used.filter(use=>use.element.id===element.id),nth=used.slice(0,index).filter(use=>use.element.id===element.id).length;
+  return [
+   rules.choice&&!choice&&`${name}: choose its ${rules.choice.label}.`,
+   rules.modification&&!choice2&&!forgotten&&`${name}: choose its modification.`,
+   rules.times&&nth===rules.times&&`${name} can be used ${rules.times===1?'once':`${rules.times} times`} on a Pokémon.`,
+   rules.onlyOne&&nth===1&&same.filter(use=>use.active).length>1&&`${name}: only one at a time. The earlier Move must be forgotten.`
+  ];
+ }).filter(Boolean);
+}
+// A field to choose one of these options, with the chosen one even when it is no longer offered.
+function useSelect(key,index,label,options,value,kept){
+ return `<select data-${key}="${index}" data-focus-key="${key}-${index}" aria-label="${esc(label)}"><option value="">Choose: ${esc(label)}…</option>${value&&!options.some(option=>option.value===value)?`<option value="${esc(value)}" selected>${esc(kept)}</option>`:''}${options.map(option=>`<option value="${esc(option.value)}" ${option.value===value?'selected':''}>${esc(option.label)}</option>`).join('')}</select>`;
+}
+function tutorCost(rules){return rules.givesTutorPoints?`+${rules.givesTutorPoints} TP`:rules.tutorPoints?`${rules.tutorPoints} TP`:'Free';}
+function featureUseMarkup(use,index,view,learning){
+ const {element,outOfRules,choice,choice2}=use,name=element?.name||use.name,rules=outOfRules?{}:element.onPokemon,asked=rules.choice,result=outOfRules?null:view.useResults[view.uses.slice(0,index).filter(other=>!other.outOfRules).length];
+ const field=!asked?'':asked.of==='text'?`<input type="text" maxlength="60" data-use-choice="${index}" data-focus-key="use-choice-${index}" aria-label="${esc(`${asked.label} of ${name}`)}" placeholder="${esc(asked.label)}" value="${esc(choice)}">`:useSelect('use-choice',index,asked.label,featureUseOptions(use,view,learning),choice,listElement('move',{id:choice})?.name||choice.replace('|',' · '));
+ const note=!result||result.active?'':result.forgotten?'Forgotten: no effect any more.':'Replaced by a later use.';
+ return `<article class="pokemon-ability-card poke-edge-card"><p><strong>${outOfRules?esc(name):`<button type="button" class="feature-rules-link" data-feature-rules="${esc(element.id)}">${esc(name)}</button>`}</strong> ${esc(outOfRules?'Not in these rules':result.gives?`+${result.gives} TP`:result.cost?`${result.cost} TP`:'Free')}</p>${field}${rules.modification?useSelect('use-detail',index,'modification',modificationOptions(element),choice2,choice2):''}<small>${esc(element?.effect||'')}</small>${note?`<small class="is-review">${note}</small>`:''}<button type="button" class="pokemon-forget" data-use-remove="${index}" aria-label="Remove ${esc(name)}" title="Remove ${esc(name)}">×</button></article>`;
+}
+function featureUsesMarkup(view,learning){
+ const always=view.constant.map(({element})=>`<button type="button" class="feature-rules-link" data-feature-rules="${esc(element.id)}">${esc(element.name)}</button>`).join(' · ');
+ return `${always?`<div class="tutor-ledger"><span>Always applied: ${always}</span></div>`:''}${view.uses.map((use,index)=>featureUseMarkup(use,index,view,learning)).join('')}<button type="button" class="pokemon-learn-slot" data-learn="feature" data-focus-key="learn-feature-slot"><span aria-hidden="true">＋</span> USE A FEATURE</button>`;
+}
+// The Features to use on a Pokémon: those of the Trainer, then the others, that another Trainer may use.
+function featureListMarkup(view,learning,search=''){
+ const query=search.trim().toLowerCase(),owned=ownedFeatureIds(),usable=[...catalogFor('features'),...catalogFor('grantedFeatures')].filter(item=>item.onPokemon&&!item.onPokemon.always&&(!query||`${item.name} ${item.className||''} ${item.effect}`.toLowerCase().includes(query))).sort((a,b)=>a.name.localeCompare(b.name));
+ const row=item=>{
+  const times=view.uses.filter(({id})=>id===item.id).length,{times:limit}=item.onPokemon;
+  return `<li class="learn-row ${times?'is-known':''}"><div><p><strong><button type="button" class="feature-rules-link" data-feature-rules="${esc(item.id)}">${esc(item.name)}</button></strong> ${esc([tutorCost(item.onPokemon),item.className,limit&&(limit===1?'once':`up to ${limit} times`),item.target].filter(Boolean).join(' · '))}</p><small>${esc(item.effect)}</small></div>${limit&&times>=limit?'<span class="learn-fixed">USED</span>':`<button type="button" class="pokemon-action" data-use-feature="${esc(item.id)}" data-focus-key="use-${esc(item.id)}" aria-label="Use ${esc(item.name)}">＋ USE</button>`}</li>`;
+ };
+ const section=(title,list)=>list.length?`<h3>${title} <small>${list.length}</small></h3><ul>${list.map(row).join('')}</ul>`:'',used=view.uses.map((use,index)=>featureUseMarkup(use,index,view,learning)).join('');
+ return (used?`<h3>Used <small>${view.uses.length}</small></h3><div class="poke-edge-taken">${used}</div>`:'')+(section('Your Features',usable.filter(({id})=>owned.has(id)))+section('Features of other Trainers',usable.filter(({id})=>!owned.has(id)))||'<p class="pokemon-panel-empty">Nothing has this name.</p>');
+}
+// Records the uses of Features. The Move that one teaches is learned with it, and forgotten when the use is removed or changed.
+function setFeatureUses(pokemon,features){
+ const taught=list=>list.map(use=>taughtMove({...use,element:listFeature(use.id)})).filter(Boolean),before=taught(pokemon.features),after=taught(features);
+ const kept=pokemon.moves.filter(({id})=>!before.includes(id)||after.includes(id)),added=after.filter(id=>!before.includes(id)&&!kept.some(move=>move.id===id));
+ updatePokemon(pokemon.id,{features,moves:[...kept,...added.map(id=>({id,name:listElement('move',{id}).name}))]});
+}
+function clickFeatureUse({dataset},pokemon){
+ if(dataset.useFeature){
+  const element=listFeature(dataset.useFeature),view=pokemonView(pokemon),options=element.onPokemon.choice?featureUseOptions({element,chosen:chosenWith(element)},view,pokemonLearning(view)):[];
+  setFeatureUses(pokemon,[...pokemon.features,{id:element.id,name:element.name,choice:options.length===1?options[0].value:'',choice2:''}]);
+ }else if(dataset.useRemove)setFeatureUses(pokemon,pokemon.features.filter((_,index)=>index!==Number(dataset.useRemove)));
+ else return false;
+ return true;
+}
+function changeFeatureUse({dataset,value}){
+ const field=dataset.useChoice!==undefined?'choice':dataset.useDetail!==undefined?'choice2':'';if(!field)return false;
+ const pokemon=selectedPokemon(),index=Number(dataset.useChoice??dataset.useDetail);
+ setFeatureUses(pokemon,pokemon.features.map((use,place)=>place===index?{...use,[field]:value.trim()}:use));
+ return true;
+}
 function toggleLearned(pokemon,kind,link){
  const field=kind==='move'?'moves':'abilities',same=entry=>(link.id?entry.id===link.id:entry.name===link.name)&&(entry.choice||'')===(link.choice||''),list=pokemon[field];
  updatePokemon(pokemon.id,{[field]:list.some(same)?list.filter(entry=>!same(entry)):[...list,link]});
 }
 function learnLatestMoves(pokemon){
- const {sources,moves}=pokemonLearning(pokemonView(pokemon)),known=new Set(moves.entries.map(({id})=>id)),fresh=pokemonEngine.latestMoves(sources,Infinity).filter(id=>!known.has(id)).slice(0,Math.max(0,pokemonEngine.MOVE_LIMIT-moves.count));
+ const {sources,moves}=pokemonLearning(pokemonView(pokemon)),known=new Set(moves.entries.map(({id})=>id)),fresh=pokemonEngine.latestMoves(sources,Infinity).filter(id=>!known.has(id)).slice(0,Math.max(0,moves.limit-moves.count));
  updatePokemon(pokemon.id,{moves:[...pokemon.moves,...fresh.map(id=>({id,name:listElement('move',{id}).name}))]});
 }
 $('learnSearch').addEventListener('input',()=>{renderLearnDialog();$('learnList').scrollTop=0;});
@@ -2457,9 +2594,9 @@ learnDialog.addEventListener('click',event=>{
  if(event.target===learnDialog||event.target.closest('[data-close-learn]'))learnDialog.close();
  const button=event.target.closest('button');if(!button)return;
  if('learnToggle' in button.dataset)chooseLearned(button,learnKind,learnDialog,renderLearnDialog);
- else if(clickPokeEdge(button,selectedPokemon()))renderLearnDialog();
+ else if(clickPokeEdge(button,selectedPokemon())||clickFeatureUse(button,selectedPokemon()))renderLearnDialog();
 });
-learnDialog.addEventListener('change',event=>{if(changePokeEdge(event.target))renderLearnDialog();});
+learnDialog.addEventListener('change',event=>{if(changePokeEdge(event.target)||changeFeatureUse(event.target))renderLearnDialog();});
 // The button of a row adds or removes it, and keeps the focus once its list is drawn again.
 function chooseLearned(button,kind,dialog,refresh){
  const {learnId:id,learnName:name,learnChoice:choice,focusKey}=button.dataset;
@@ -2486,7 +2623,7 @@ function gainExperience(pokemon,amount){
 function growthMarkup(view,learning,from){
  const {pokemon,level,progress,species}=view,gains=pokemonEngine.levelGains(species,from,level),plural=(count,name)=>`+${count} ${name}${count>1?'s':''}`;
  const moves=learnedElements('move',gains.moves),evolutions=nextEvolutions(species),known=learning.moves.entries;
- const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${pokemonEngine.MOVE_LIMIT} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
+ const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${learning.moves.limit} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
  const ready=({minLevel=0,move})=>!view.effects.stopsEvolution&&minLevel<=level&&(!move||known.some(({id})=>id===move));
  return `<form class="growth-experience" data-growth-experience><p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${progress.next===null?' MAX':` / ${progress.next}`}</strong></p><label class="equipment-editor-field"><span>EXPERIENCE GAINED</span><input name="amount" type="number" inputmode="numeric" step="1" required></label><button type="submit" class="pokemon-action is-primary">ADD</button></form>${gained}
  <section><h3>EVOLUTION</h3>${view.effects.stopsEvolution&&evolutions.length?`<p class="growth-stopped">With ${esc(view.effects.stopsEvolution)}, it may no longer undergo Evolution (Core p. 204).</p>`:''}${evolutions.map(({step,species:next},index)=>`<article class="growth-evolution ${typeClass(next.types[0])}">${typeIcon(next.types[0])}<div><p><strong>${elementLink('species',next.id)}</strong> ${next.types.map(pokemonTypeTag).join(' ')}</p><small>${evolutionNeeds(step,view,known).join(' · ')||'No condition'}</small></div><button type="button" class="pokemon-action ${ready(step)?'is-primary':''}" data-evolve="${index}" aria-label="Evolve into ${esc(next.name)}">EVOLVE…</button></article>`).join('')||'<p class="pokemon-panel-empty">This species has no further evolution.</p>'}</section>`;
@@ -2510,7 +2647,7 @@ function evolutionMarkup(view,{moves},{step,species:next}){
  <h3>BASE STATS</h3><dl class="growth-stats">${STAT_NAMES.map(stat=>`<div><dt>${STAT_LABELS[stat]}</dt><dd>${stats[stat].base} → <strong>${after.stats[stat].base}</strong></dd></div>`).join('')}</dl>
  ${view.used?`<label class="pokemon-check-field"><input name="restat" type="checkbox" checked> Take back the ${view.used} Stat Points spent, to spread them again</label>`:''}
  <h3>ABILITIES</h3>${changes?`<ul class="growth-abilities">${changes}</ul>`:'<p class="pokemon-panel-empty">No Ability chosen yet.</p>'}
- <h3>MOVES TO LEARN NOW <small>${moves.count} / ${pokemonEngine.MOVE_LIMIT} known</small></h3>${offered.map(entry=>`<label class="pokemon-check-field"><input type="checkbox" name="move" value="${esc(entry.id)}"> ${esc(entry.element.name)} <small>${esc([moveOrigin(entry,after),entry.element.type,entry.element.damageClass].filter(Boolean).join(' · '))}</small></label>`).join('')||'<p class="pokemon-panel-empty">None.</p>'}${offered.length&&!step.minLevel?'<p class="pokemon-panel-empty">This evolution has no minimum Level: the Game Master says which of these it can learn.</p>':''}
+ <h3>MOVES TO LEARN NOW <small>${moves.count} / ${moves.limit} known</small></h3>${offered.map(entry=>`<label class="pokemon-check-field"><input type="checkbox" name="move" value="${esc(entry.id)}"> ${esc(entry.element.name)} <small>${esc([moveOrigin(entry,after),entry.element.type,entry.element.damageClass].filter(Boolean).join(' · '))}</small></label>`).join('')||'<p class="pokemon-panel-empty">None.</p>'}${offered.length&&!step.minLevel?'<p class="pokemon-panel-empty">This evolution has no minimum Level: the Game Master says which of these it can learn.</p>':''}
  <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-growth-back>BACK</button><button type="submit" class="equipment-editor-save">EVOLVE</button></footer></form>`;
 }
 function evolvePokemon(pokemon,{species:next},{restat,abilityPlaces,moves}){
@@ -2564,14 +2701,14 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if('newPokemon' in dataset)openPokemonForm(null,findSpecies($('pokedexName').value)?.name||'');
  else if(dataset.storageBox!==undefined){if(selectPokemonStorageBox(Number(dataset.storageBox)))$(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();}
  else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
- else if(clickPokeEdge(button,pokemon))return;
+ else if(clickPokeEdge(button,pokemon)||clickFeatureUse(button,pokemon))return;
  else if('grow' in dataset)openGrowthDialog();
  else if(dataset.learn)openLearnDialog(dataset.learn);
  else if('learnLatest' in dataset)learnLatestMoves(pokemon);
  else if(dataset.forget)toggleLearned(pokemon,dataset.forget,{id:dataset.learnId,name:dataset.learnName,choice:dataset.learnChoice});
  else if('editPokemon' in dataset)openPokemonForm(pokemon);
  else if('storePokemon' in dataset){const list=state.pokemonParty.includes(pokemon.id)?'storage':'party';movePokemon(pokemon.id,list,pokemonRoster()[list].length);}
- else if('releasePokemon' in dataset){if(confirm(`Release ${pokemon.nickname||pokemonView(pokemon).name}? Its record is deleted.`)){setPokemonRoster(pokemonEngine.release(pokemonRoster(),pokemon.id));renderPokemonParty();save();}}
+ else if('releasePokemon' in dataset){if(confirm(`Release ${pokemon.nickname||pokemonView(pokemon).name}? Its record is deleted.`)){setPokemonRoster(pokemonEngine.release(pokemonRoster(),pokemon.id));renderPokemonParty();refreshPrerequisiteViews();save();}}
  else if(dataset.pokemonStat){
   const stat=dataset.pokemonStat,{used,points}=pokemonView(pokemon),delta=Number(dataset.delta),added=(pokemon.statPoints[stat]||0)+delta;
   if(added>=0&&(delta<0||used<points))updatePokemon(pokemon.id,{statPoints:{...pokemon.statPoints,[stat]:added}});
@@ -2583,7 +2720,7 @@ function changePokemonCounter(pokemon,key,delta){
  updatePokemon(pokemon.id,{[key]:value,...(key==='injuries'&&{damage:Math.max(pokemon.damage,maxHp-pokemonEngine.injuredHitPoints(maxHp,Math.max(pokemon.injuries,value)))})});
 }
 pokemonPartyView.addEventListener('change',event=>{
- if(changePokeEdge(event.target))return;
+ if(changePokeEdge(event.target)||changeFeatureUse(event.target))return;
  const key=event.target.dataset.pokemonValue,pokemon=selectedPokemon(),value=Number(event.target.value);if(!key)return;
  if(event.target.value===''||!Number.isFinite(value)){renderPokemonParty();return;}
  if(key==='experience')gainExperience(pokemon,value-pokemon.experience);

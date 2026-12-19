@@ -60,3 +60,20 @@ test('featureLinks keeps the AND/OR grouping', () => {
   assert.deepEqual(featureLinks({ all: [{ feature: 'one' }, { any: [{ feature: 'two' }, { feature: 'three', rank: 2 }] }] }),
     [{ id: 'one', rank: null, operator: 'AND' }, { id: 'two', rank: null, operator: 'OR' }, { id: 'three', rank: 2, operator: 'OR' }]);
 });
+
+test('conditions on the Pokémon of the Trainer count those on the sheet', () => {
+  const outcome = result => result.ok ? 'ok' : result.unknown || result.review?.length ? 'unknown' : 'invalid';
+  const fact = more => ({ types: ['Fire'], totals: { Speed: 15 }, speciesId: 'cyndaquil', family: 'Cyndaquil', moves: ['ember'], abilityKeywords: [], ...more });
+  const judge = (condition, pokemon, chosen) => outcome(evaluate(condition, { ownedPokemon: () => pokemon, specialization: chosen && { options: [{ name: chosen }] } }));
+  assert.equal(judge({ ownedPokemon: 1, type: 'chosen' }, [fact()], 'Fire'), 'ok');
+  assert.equal(judge({ ownedPokemon: 2, type: 'chosen' }, [fact(), fact({ types: ['Water'] })], 'Fire'), 'invalid');
+  assert.equal(judge({ ownedPokemon: 1, type: 'chosen' }, [fact()]), 'unknown', 'no Type chosen yet');
+  assert.equal(judge({ ownedPokemon: 1, withStat: 'chosen', min: 15 }, [fact()], 'Speed'), 'ok');
+  assert.equal(judge({ ownedPokemon: 1, withStat: 'chosen', min: 16 }, [fact()], 'Speed'), 'invalid');
+  assert.equal(judge({ ownedPokemon: 1, species: 'unown' }, [fact({ speciesId: 'unown' })]), 'ok');
+  assert.equal(judge({ ownedPokemon: 1, withKeyword: 'Defensive' }, [fact()]), 'invalid');
+  assert.equal(judge({ ownedPokemon: 2, sameFamily: true }, [fact(), fact({ speciesId: 'quilava' })]), 'ok');
+  assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'dig'] }), fact({ moves: ['dig'] })]), 'ok');
+  assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'ember'] }), fact({ moves: ['dig'] })]), 'invalid');
+  assert.equal(judge({ ownedPokemon: 1 }, undefined), 'unknown', 'no Pokémon on the sheet');
+});

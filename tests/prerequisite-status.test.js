@@ -40,7 +40,7 @@ test('an Elemental Connection must have the required Type', () => {
 test('untracked conditions stay in manual review, beside confirmed ones', () => {
   const ready = trainer({ skills: { 'Occult Education': 'Novice' } }).check('rune-master');
   assert.equal(state(ready), 'unknown');
-  assert.deepEqual([...ready.review], ['Own 2 Unown']);
+  assert.deepEqual([...ready.review], ['2 Unown']);
   const unready = trainer().check('rune-master');
   assert.equal(state(unready), 'invalid');
   assert.deepEqual([...unready.missing], ['Novice Occult Education']);

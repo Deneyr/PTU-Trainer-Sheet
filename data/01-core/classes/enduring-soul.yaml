@@ -33,6 +33,7 @@ features:
     name: Enduring Soul
     tags: [Class]
     activation: Static
+    onPokemon: {always: true, stat: HP, ignoresRelations: true}
     effect: You may add to your Pokémon’s HP stat when they level up, ignoring Base Relation, and you do not need to
       “correct” Stats due to this inflated HP.
     sourcePage: "99"
@@ -86,7 +87,7 @@ features:
     relations:
       requires:
         - feature: enduring-soul-enduring-soul
-        - manual: 3 Pokémon with a Defensive Ability
+        - {ownedPokemon: 3, withKeyword: Defensive}
 
   - id: enduring-soul-not-yet
     name: Not Yet!
@@ -108,6 +109,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: The target loses 2 Tutor Points, and gains the Vigor Ability.
     sourcePage: "99"
     prerequisites: Shrug Off, Master Athletics or Focus

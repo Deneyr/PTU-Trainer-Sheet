@@ -50,6 +50,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
+    onPokemon: {tutorPoints: 2, times: 1, choice: {label: Ability, of: grant}}
     effect: >-
       The target loses 2 Tutor Points, and gains the Pack Hunt or Teamwork Ability. You may target a Pokémon with Pack
       Tactics only once.

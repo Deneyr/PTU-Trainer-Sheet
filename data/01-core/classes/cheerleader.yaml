@@ -62,6 +62,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points remaining
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: Your Pokémon loses 2 Tutor Points and gains the Friend Guard Ability.
     sourcePage: "93"
     prerequisites: Cheerleader

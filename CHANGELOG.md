@@ -1,3 +1,11 @@
+## v0.4.167
+- The Trainer's Features now change their Pokémon. Those that always apply do so by themselves: Stat Ace, Enduring Soul, Species Savant, Guidance, Lifelong Learning, Dietician, Pusher and Rune Master.
+- A new Trainer Features card on each Pokémon records the ones used on it, such as Mentor, Move Tutor, Cheer Brigade, Top Percentage, Type Sync or Re-Balancing, yours or those of another Trainer. The sheet applies their Tutor Points, limits, Moves, Abilities, Base Stats and Types.
+- A Move taught by a Feature counts among the three taught Moves, unless the Feature says it is natural.
+- The prerequisites about your Pokémon are checked from the party and the storage: Stat Ace, Type Ace, Awareness, Species Savant, Tutoring and Rune Master. They stay in manual review while no Pokémon is recorded.
+- Tutor Points entered by hand under “Features” are now under “Other”.
+- The list of species to choose from shows the names, in alphabetical order. Some browsers only showed the Types.
+
 ## v0.4.166
 - A rules version can now start from any version of the trunk instead of the last one. Such custom versions are listed apart in RULES, and don't see each other. RULES names the creator of the one in use. None is published yet.
 - `data/README.md` explains step by step how to write one.

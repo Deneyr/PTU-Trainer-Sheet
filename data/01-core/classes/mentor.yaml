@@ -44,6 +44,7 @@ features:
     tags: [Class]
     activation: Daily x3 – Extended Action
     target: A Pokémon with at least 1 Tutor Point remaining
+    onPokemon: {tutorPoints: 1, choice: {label: Move, of: learn, from: [level, heartScale], aheadByChosenSkills: true}, natural: true}
     effect: The target loses 1 Tutor Point, and then learns a move from its tutor list marked with a (N), or any move on its
       level-up list learned at X Level or lower, where X is the target’s current Level plus the sum of your Mentor Skill Ranks.
       Note that despite being Tutored, these Moves count as if they were “natural” for organizational purposes.
@@ -72,6 +73,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon
+    onPokemon: {givesTutorPoints: 3, times: 1}
     effect: Your Pokémon gains 3 Tutor Points. A Pokémon may be targeted by Expand Horizons only once.
     sourcePage: "88"
     prerequisites: Mentor
@@ -83,6 +85,7 @@ features:
     name: Guidance
     tags: []
     activation: Static
+    onPokemon: {always: true, moveLimit: 1}
     effect: "Your Pokémon’s base Move List Limit is increased by +1 (Reminder: The default Move List Limit is 6)."
     sourcePage: "88"
     prerequisites: Mentor
@@ -95,6 +98,7 @@ features:
     tags: []
     activation: Daily – Extended Action
     target: A Pokémon with at least 2 Tutor Points.
+    onPokemon: {tutorPoints: 2, choice: {label: Move, of: learn, from: [heartScale, tutor, tmTutor]}}
     effect: The target loses 2 Tutor Points, and learns any move from its Tutor List.
     sourcePage: "88"
     prerequisites: Mentor, one Mentor Skill at Expert Rank
@@ -108,6 +112,7 @@ features:
     tags: []
     activation: Daily – Extended Action
     target: A Pokémon with at least 2 Tutor Points.
+    onPokemon: {tutorPoints: 2, times: 1, choice: {label: Move, of: learn, from: [egg]}}
     effect: The target loses 2 Tutor Points, and learns any Move from its Egg Move List. A Pokémon may be targeted by Egg Tutor
       only one time.
     sourcePage: "88"
@@ -120,6 +125,7 @@ features:
     name: Lifelong Learning
     tags: []
     activation: Static
+    onPokemon: {always: true, taughtLimit: 1}
     effect: Your Pokémon may have up to 4 Moves from their Move List come from TMs or Move Tutors.
     sourcePage: "88"
     prerequisites: Move Tutor, one Mentor Skill at Master Rank
@@ -134,6 +140,7 @@ grantedFeatures:
     name: Changing Viewpoints
     tags: []
     target: A Pokémon with at least 1 Tutor Point.
+    onPokemon: {tutorPoints: 1}
     effect: The target loses a Tutor Point, and you may change the target’s Nature to any other Nature which either raises the
       same Stat as its current nature, or lowers the same Stat as its current Nature.
     sourcePage: "89"
@@ -147,6 +154,7 @@ grantedFeatures:
     name: Empowered Development
     tags: []
     target: A Pokémon with at least 1 Tutor Point
+    onPokemon: {tutorPoints: 1, times: 1}
     effect: "The target loses 1 Tutor Point, and gains any three of the following Poké Edges: Skill Improvement, Advanced
       Mobility, or Capability Training. A Pokémon may be targeted only once by Empowered Development. The target may gain Poké
       Edges this way even if they do not meet the prerequisites, however, they must still follow other limitations; Advanced
@@ -178,6 +186,7 @@ grantedFeatures:
     name: Versatile Teachings
     tags: []
     target: A Pokémon with at least 1 Tutor Point
+    onPokemon: {tutorPoints: 1}
     effect: The target loses 1 Tutor Point and may exchange one of its Basic Abilities for any other of its species’ Basic
       Abilities or one of its Advanced Abilities for any of its species’ Basic or Advanced Abilities.
     note: You may NOT activate Versatile Teachings to reroll Abilities that require a roll to determine characteristics, such as

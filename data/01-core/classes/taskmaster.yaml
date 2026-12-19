@@ -91,6 +91,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: Your Pokémon with at least 2 Tutor Points
+    onPokemon: {tutorPoints: 2, times: 1}
     effect: The target loses 2 Tutor Points, and gains the Cruelty Ability.
     sourcePage: "105"
     prerequisites: Taskmaster

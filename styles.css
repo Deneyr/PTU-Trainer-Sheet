@@ -3002,7 +3002,8 @@ body::after{z-index:-1;background:
 
 /* Moves, Abilities, Capabilities and Skills. */
 .pokemon-move-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}
-.pokemon-move-card{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:9px;min-height:56px;padding:7px 10px;border:1px solid #68757e;border-left:3px solid var(--type-edge);border-radius:6px;background:linear-gradient(135deg,#3b4751,#303b45)}
+.pokemon-move-card{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:9px;min-height:56px;padding:7px 10px;border:1px solid #68757e;border-left:3px solid var(--type-edge,#68757e);border-radius:6px;background:linear-gradient(135deg,#3b4751,#303b45)}
+.pokemon-move-card>div:first-child{grid-column:1/-1}
 .pokemon-move-card>.type-icon{color:var(--type-edge);font-size:24px}
 .pokemon-move-card p,.learn-row p,.pokemon-ability-card p{margin:0;color:#dbe2e6;font:13px/1.3 var(--display)}
 .pokemon-move-card p,.pokemon-ability-card p{padding-right:20px}
@@ -3067,7 +3068,7 @@ body::after{z-index:-1;background:
 .poke-edges-content,.poke-edge-taken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;align-items:start}.poke-edge-taken{padding:0 0 10px}
 .tutor-ledger{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:#c3cdd2;font:14px/1.3 var(--display)}
 .tutor-ledger strong{color:#fff}.tutor-counter{display:inline-flex;align-items:center;gap:7px}
-.poke-edge-card select{width:100%;height:30px;margin:6px 0 2px;padding:3px 7px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:14px var(--display)}
+.poke-edge-card select,.poke-edge-card input[type=text]{width:100%;height:30px;margin:6px 0 2px;padding:3px 7px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:14px var(--display)}
 .poke-edge-card .pokemon-check-field{margin-top:6px}.poke-edge-card .pokemon-check-field small{margin:0}.poke-edge-card .pokemon-check-field input{width:15px;height:15px}
 .poke-edge-card .is-unmet,.learn-row .is-unmet,.growth-stopped{color:#ffaba2}.poke-edge-card .is-review,.learn-row .is-review{color:#f0cf8f}.learn-row .is-met{color:#9adfad}
 .growth-stopped{margin:0 0 8px;font:14px/1.4 var(--display)}
