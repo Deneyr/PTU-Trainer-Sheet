@@ -534,11 +534,12 @@ test('an Ability already known is replaced by another natural one', () => {
 test('each Type has its scenery, and two Types blend', () => {
   for (const type of TYPES.filter(type => type !== 'Typeless')) {
     const name = type.toLowerCase();
-    assert.ok(css.includes(`.type-${name}{--scenery:url(assets/types/${name}.webp);`), type);
-    assert.ok(fs.existsSync(`assets/types/${name}.webp`), type);
+    assert.ok(css.includes(`.type-${name}{--scenery:url(assets/types/${name}.webp);--panel-scenery:url(assets/types/panel/${name}.webp);`), type);
+    for (const folder of ['types', 'types/panel']) assert.ok(fs.existsSync(`assets/${folder}/${name}.webp`), type);
   }
-  const sceneries = speciesId => { const page = sheet([{ id: 'a', speciesId }]); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).matchAll(/type-scenery type-(\w+) (is-second)?"/g)].map(([, type, second]) => type + (second ? ' over' : '')); };
+  const sceneries = speciesId => { const page = sheet([{ id: 'a', speciesId }]); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).split('class="pokemon-art"')[1].matchAll(/type-scenery type-(\w+) (is-second)?"/g)].map(([, type, second]) => type + (second ? ' over' : '')); };
   assert.deepEqual(sceneries('cyndaquil'), ['fire']);
   assert.deepEqual(sceneries('charizard'), ['fire', 'flying over']);
+  for (const panel of [between('function partySlotMarkup(', 'function pokemonCounterMarkup('), between('function renderPokemonStorage(', 'function movePokemon('), between('function dossierMarkup(', 'function megaNeeds(')]) assert.match(panel, /panelScenery\(/);
   assert.match(css, /\.type-scenery\.is-second\{[^}]*mask-image:linear-gradient/);
 });

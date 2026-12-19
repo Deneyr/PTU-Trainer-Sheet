@@ -1,5 +1,6 @@
 ## v0.4.171
 - The portraits of the Pokémon have a scenery of their Type, in the dossier, the party and the Trainer tab. With two Types, the first one fades into the second.
+- The dossier, the cards of the party and those of the storage have a softer one too, which fades out towards the upper right.
 
 ## v0.4.170
 - Pokémon can Mega Evolve from their dossier (Core p. 206). The sheet checks the Mega Ring, the Mega Stone (or Dragon Ascent for Rayquaza) and that no other Pokémon has Mega Evolved, without blocking.

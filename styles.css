@@ -2855,12 +2855,12 @@ body::after{z-index:-1;background:
 }
 
 /* Colours of the 18 Types: --type for the surface, --type-edge for its border and light. */
-.type-bug{--scenery:url(assets/types/bug.webp);--type:#6f8a34;--type-edge:#a9c45c}.type-dark{--scenery:url(assets/types/dark.webp);--type:#4c4650;--type-edge:#8f8595}.type-dragon{--scenery:url(assets/types/dragon.webp);--type:#5450ae;--type-edge:#918df0}
-.type-electric{--scenery:url(assets/types/electric.webp);--type:#a8841f;--type-edge:#f1cd55}.type-fairy{--scenery:url(assets/types/fairy.webp);--type:#a95f88;--type-edge:#eba5c9}.type-fighting{--scenery:url(assets/types/fighting.webp);--type:#9b423c;--type-edge:#dd827a}
-.type-fire{--scenery:url(assets/types/fire.webp);--type:#c4602f;--type-edge:#f6a05e}.type-flying{--scenery:url(assets/types/flying.webp);--type:#5d7aa6;--type-edge:#a3bce0}.type-ghost{--scenery:url(assets/types/ghost.webp);--type:#5f4f86;--type-edge:#a28fd0}
-.type-grass{--scenery:url(assets/types/grass.webp);--type:#3f8a4f;--type-edge:#7fcb88}.type-ground{--scenery:url(assets/types/ground.webp);--type:#94703d;--type-edge:#d8b274}.type-ice{--scenery:url(assets/types/ice.webp);--type:#4489a0;--type-edge:#93dbec}
-.type-normal{--scenery:url(assets/types/normal.webp);--type:#737869;--type-edge:#b5baa6}.type-poison{--scenery:url(assets/types/poison.webp);--type:#83479b;--type-edge:#c68bdc}.type-psychic{--scenery:url(assets/types/psychic.webp);--type:#b54c74;--type-edge:#f290b3}
-.type-rock{--scenery:url(assets/types/rock.webp);--type:#857147;--type-edge:#c9b47d}.type-steel{--scenery:url(assets/types/steel.webp);--type:#5d7784;--type-edge:#a3bfcc}.type-water{--scenery:url(assets/types/water.webp);--type:#3a74ae;--type-edge:#7fb8ec}
+.type-bug{--scenery:url(assets/types/bug.webp);--panel-scenery:url(assets/types/panel/bug.webp);--type:#6f8a34;--type-edge:#a9c45c}.type-dark{--scenery:url(assets/types/dark.webp);--panel-scenery:url(assets/types/panel/dark.webp);--type:#4c4650;--type-edge:#8f8595}.type-dragon{--scenery:url(assets/types/dragon.webp);--panel-scenery:url(assets/types/panel/dragon.webp);--type:#5450ae;--type-edge:#918df0}
+.type-electric{--scenery:url(assets/types/electric.webp);--panel-scenery:url(assets/types/panel/electric.webp);--type:#a8841f;--type-edge:#f1cd55}.type-fairy{--scenery:url(assets/types/fairy.webp);--panel-scenery:url(assets/types/panel/fairy.webp);--type:#a95f88;--type-edge:#eba5c9}.type-fighting{--scenery:url(assets/types/fighting.webp);--panel-scenery:url(assets/types/panel/fighting.webp);--type:#9b423c;--type-edge:#dd827a}
+.type-fire{--scenery:url(assets/types/fire.webp);--panel-scenery:url(assets/types/panel/fire.webp);--type:#c4602f;--type-edge:#f6a05e}.type-flying{--scenery:url(assets/types/flying.webp);--panel-scenery:url(assets/types/panel/flying.webp);--type:#5d7aa6;--type-edge:#a3bce0}.type-ghost{--scenery:url(assets/types/ghost.webp);--panel-scenery:url(assets/types/panel/ghost.webp);--type:#5f4f86;--type-edge:#a28fd0}
+.type-grass{--scenery:url(assets/types/grass.webp);--panel-scenery:url(assets/types/panel/grass.webp);--type:#3f8a4f;--type-edge:#7fcb88}.type-ground{--scenery:url(assets/types/ground.webp);--panel-scenery:url(assets/types/panel/ground.webp);--type:#94703d;--type-edge:#d8b274}.type-ice{--scenery:url(assets/types/ice.webp);--panel-scenery:url(assets/types/panel/ice.webp);--type:#4489a0;--type-edge:#93dbec}
+.type-normal{--scenery:url(assets/types/normal.webp);--panel-scenery:url(assets/types/panel/normal.webp);--type:#737869;--type-edge:#b5baa6}.type-poison{--scenery:url(assets/types/poison.webp);--panel-scenery:url(assets/types/panel/poison.webp);--type:#83479b;--type-edge:#c68bdc}.type-psychic{--scenery:url(assets/types/psychic.webp);--panel-scenery:url(assets/types/panel/psychic.webp);--type:#b54c74;--type-edge:#f290b3}
+.type-rock{--scenery:url(assets/types/rock.webp);--panel-scenery:url(assets/types/panel/rock.webp);--type:#857147;--type-edge:#c9b47d}.type-steel{--scenery:url(assets/types/steel.webp);--panel-scenery:url(assets/types/panel/steel.webp);--type:#5d7784;--type-edge:#a3bfcc}.type-water{--scenery:url(assets/types/water.webp);--panel-scenery:url(assets/types/panel/water.webp);--type:#3a74ae;--type-edge:#7fb8ec}
 .icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .type-icon{display:block;width:1em;height:1em;fill:currentColor;filter:drop-shadow(0 1px 2px #0007)}
 .pokemon-type-tag{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--type-edge,#91a0a5);border-radius:4px;background:var(--type,#66737b);color:#fff;font:700 10px/1.3 var(--display);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
@@ -2901,8 +2901,9 @@ body::after{z-index:-1;background:
 .party-slot-art{position:relative;display:grid;place-items:center;align-self:center;width:46px;height:54px;border:1px solid var(--type-edge);border-radius:8px;background:radial-gradient(circle at 50% 38%,var(--type-edge) -25%,var(--type) 45%,#2c3840 125%);box-shadow:inset 0 1px #ffffff33,0 3px 8px #11182066;color:#fff;font-size:29px}
 .party-slot-copy{display:grid;gap:1px;min-width:0}
 .party-slot-copy strong{overflow:hidden;color:#f6f8f9;font:700 14px/1.15 var(--display);text-overflow:ellipsis;white-space:nowrap}
-.party-slot-copy small,.party-slot-foot small{overflow:hidden;color:#c8d1d6;font:12px/1.25 var(--display);text-overflow:ellipsis;white-space:nowrap}
+.party-slot-copy small,.party-slot-foot small{overflow:hidden;color:#e4eaed;font:12px/1.25 var(--display);text-overflow:ellipsis;white-space:nowrap}
 .party-slot-copy .party-slot-level{color:#f1f3f5;font-weight:700}
+.party-slot-foot small{color:#f6f8f9}
 .party-slot-foot{display:grid;grid-column:1/-1;gap:4px;min-width:0;padding-right:18px}
 .party-slot-tags{display:flex;gap:4px}
 .party-capture-mark{position:absolute;right:7px;bottom:7px;width:15px;height:15px;border:1px solid #e8edf0;border-radius:50%;background:radial-gradient(circle,#f2f3f3 0 2px,#252f37 2.5px 3.5px,transparent 4px),linear-gradient(#e55d60 0 43%,#252f37 43% 57%,#e9edf0 57%)}
@@ -2921,22 +2922,25 @@ body::after{z-index:-1;background:
 .pokemon-storage-tab{flex:none;min-height:26px;padding:4px 10px;border:1px solid #68757f;border-radius:5px;background:#3b4751;color:#c5d0d5;font:700 12px/1.2 var(--display)}
 .pokemon-storage-tab.is-active{border-color:#e9a365;background:#53616b;color:#fff}
 .pokemon-storage-list{display:grid;flex:1 1 0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:5px;min-height:136px;max-height:330px;margin:4px;padding:5px;overflow-y:auto;border-radius:6px}
-.pokemon-storage-entry{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;min-height:32px;padding:1px 8px 1px 2px;background:#3b4751;border:1px solid #68757e;border-radius:5px;color:#e8edef;letter-spacing:0;text-align:left;text-transform:none}
+.pokemon-storage-entry{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0;min-height:32px;padding:1px 8px 1px 2px;background:#3b4751;border:1px solid #68757e;border-radius:5px;color:#e8edef;letter-spacing:0;text-align:left;text-transform:none}
 .pokemon-storage-entry:hover{border-color:#e9a365;color:#fff}
 .pokemon-storage-entry.is-selected{border-color:#f1a05b;background:#50504f}
 .pokemon-storage-entry strong{overflow:hidden;font:600 14px/1.2 var(--display);text-overflow:ellipsis;white-space:nowrap}
-.pokemon-storage-entry small{color:#c8d1d6;font:12px/1.2 var(--display);white-space:nowrap}
+.pokemon-storage-entry small{color:#e4eaed;font:12px/1.2 var(--display);white-space:nowrap}
 .storage-mon-mark{display:grid;place-items:center;overflow:hidden;width:28px;height:28px;border:1px solid var(--type-edge);border-radius:5px;background:var(--type);color:#fff;font-size:15px}
 .pokemon-storage-empty,.pokemon-panel-empty{grid-column:1/-1;margin:0;padding:4px;color:#c1cbd0;font:14px/1.45 var(--display)}
 
 /* Dossier of the selected Pokémon. */
-.pokemon-dossier-body{display:grid;gap:10px;padding:10px}
+.pokemon-dossier-body{position:relative;display:grid;gap:10px;padding:10px}
 .pokemon-profile{display:grid;grid-template-columns:minmax(165px,.42fr) minmax(0,1fr);gap:12px 16px;align-items:center;min-width:0}
 .pokemon-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:220px;overflow:hidden;border:2px solid var(--type-edge,#e99a5c);border-radius:9px;background:linear-gradient(160deg,var(--type),#27323a 130%);box-shadow:0 0 14px color-mix(in srgb,var(--type-edge) 55%,transparent);color:#fff;font-size:118px}
 /* The scenery of the Types, behind everything else. The portrait adds a light behind the Pokémon and darkens its edges. */
-.pokemon-art,.party-slot-art,.hud-party-art{isolation:isolate}
+.pokemon-art,.party-slot-art,.hud-party-art,.party-deck-slot,.pokemon-storage-entry,.pokemon-dossier-body{isolation:isolate}
 .type-scenery{position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--scenery) center/cover}
 .type-scenery.is-second{-webkit-mask-image:linear-gradient(to bottom right,transparent 28%,#000 72%);mask-image:linear-gradient(to bottom right,transparent 28%,#000 72%)}
+/* On a panel, its own pictures are dark enough for the text to stay readable, and it fades out from the lower left to the upper right. */
+.panel-scenery{position:absolute;z-index:-1;inset:0;overflow:hidden;border-radius:inherit;-webkit-mask-image:linear-gradient(to top right,#000 15%,transparent 90%);mask-image:linear-gradient(to top right,#000 15%,transparent 90%);pointer-events:none}
+.panel-scenery>.type-scenery{z-index:0;background-image:var(--panel-scenery)}
 .pokemon-art:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 50% 45%,#ffffff2e,transparent 55%);box-shadow:inset 0 0 38px #0f161ba6}
 .pokemon-sprite{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:drop-shadow(0 2px 4px #000a)}
 .pokemon-sprite~.type-icon,.pokemon-sprite~.pokemon-art-second{display:none}
@@ -2997,7 +3001,7 @@ body::after{z-index:-1;background:
 .pokemon-stat-bar i{background:color-mix(in srgb,var(--stat) 68%,#1d272e)}
 .pokemon-stat-bar .is-added{background:var(--stat)}.pokemon-stat-bar .is-changed{background:#f3ecdb}
 .stat-attack .pokemon-stat-bar{--stat:#f0a050}.stat-defense .pokemon-stat-bar{--stat:#c9965a}.stat-special-attack .pokemon-stat-bar{--stat:#5fa9e8}.stat-special-defense .pokemon-stat-bar{--stat:#a97fdc}.stat-speed .pokemon-stat-bar{--stat:#ec6a86}
-.pokemon-stat-points{margin:3px 0 0;color:#c3cdd2;font:700 12px/1.3 var(--display);letter-spacing:.4px;text-align:right}
+.pokemon-stat-points{margin:3px 0 0;color:#dde4e8;font:700 12px/1.3 var(--display);letter-spacing:.4px;text-align:right}
 .pokemon-stat-points strong{color:#f2b16d;font-size:14px}.pokemon-stat-points.is-over strong{color:#ff9d94}
 .pokemon-dossier .validation:empty{display:none}
 .pokemon-dossier .validation:not(:empty){margin:0;padding:7px 10px;border-left:3px solid #df7772;border-radius:0 5px 5px 0;background:#462f32;font:13px/1.4 var(--display)}
