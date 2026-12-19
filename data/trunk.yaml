@@ -1,4 +1,6 @@
-# Official rules versions, oldest first. Each version builds on every version above it.
+# Rules versions, oldest first. Each one builds on the one above it, except a custom version: it names its base in `from`
+# and its creator in `author`,
+# goes at the end, and no other version builds on it.
 
 - id: base
   name: Core 1.05 + Game of Throhs

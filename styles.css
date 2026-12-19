@@ -3063,6 +3063,16 @@ body::after{z-index:-1;background:
 .growth-abilities span{color:#c3cdd2}.growth-abilities em{color:#b9c5cb}
 .growth-abilities select{max-width:100%;height:32px;padding:3px 8px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:14px var(--display)}
 
+/* Tutor Points and Poké Edges. */
+.poke-edges-content,.poke-edge-taken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;align-items:start}.poke-edge-taken{padding:0 0 10px}
+.tutor-ledger{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:#c3cdd2;font:14px/1.3 var(--display)}
+.tutor-ledger strong{color:#fff}.tutor-counter{display:inline-flex;align-items:center;gap:7px}
+.poke-edge-card select{width:100%;height:30px;margin:6px 0 2px;padding:3px 7px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:14px var(--display)}
+.poke-edge-card .pokemon-check-field{margin-top:6px}.poke-edge-card .pokemon-check-field small{margin:0}.poke-edge-card .pokemon-check-field input{width:15px;height:15px}
+.poke-edge-card .is-unmet,.learn-row .is-unmet,.growth-stopped{color:#ffaba2}.poke-edge-card .is-review,.learn-row .is-review{color:#f0cf8f}.learn-row .is-met{color:#9adfad}
+.growth-stopped{margin:0 0 8px;font:14px/1.4 var(--display)}
+.pokemon-background{margin:12px 0}.pokemon-background .equipment-editor-field{align-content:start}#pokemonAssigned .pokemon-vitamins{margin-top:8px}
+
 /* Form of a Pokémon. */
 .pokemon-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .pokemon-nature-field{display:flex;gap:6px}.pokemon-nature-field select{flex:1 1 auto;min-width:0}
@@ -3083,7 +3093,7 @@ body::after{z-index:-1;background:
   .pokedex-search label{flex:1 0 100%}
   .pokedex-search input{flex:1 1 100%}
   .pokedex-search .pokemon-action{flex:1 1 auto;min-height:32px}
-  .pokemon-party-top,.pokemon-party-bottom,.pokemon-move-grid{grid-template-columns:minmax(0,1fr)}
+  .pokemon-party-top,.pokemon-party-bottom,.pokemon-move-grid,.poke-edges-content,.poke-edge-taken{grid-template-columns:minmax(0,1fr)}
   .party-deck-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px}
   .pokemon-profile{grid-template-columns:minmax(0,1fr)}
   .pokemon-art{min-height:170px;font-size:84px}.pokemon-art:before{width:150px}

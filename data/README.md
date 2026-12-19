@@ -68,9 +68,10 @@ coverage.yaml               What is transcribed on each page of the books, and w
 - **Names of Moves and Abilities** in `choice` follow their own entry in the Core book, even where a Feature spells them differently (Faint Attack). The `effect` keeps the printed text.
 - **A `[Branch]` Class** can be taken once per option of its `choice`, which it must have. Each of its other Features is either tagged `Branch`, and can be taken for every specialization, or has `specialization: Bug`, and belongs to that one only.
 - **An Ability** has the `keywords` printed in its effect, such as `Defensive`. `connection` is the Move of the keyword Connection. `evasionBonus` adds to the Evasion of a Trainer who has it. Ids are only unique among Abilities, or among Moves, so a link always says `ability:` or `move:`.
+- **An Ability** can have `capabilityBonuses`. When it raises a Capability that is already there by another figure, that one is in `capabilityIncreases` (Levitate).
 - **A Move** has the printed lines. `ac` is left out when the book says None, and `damageBase` is a number or the printed text (`See Effect`). Its `keywords` come from the `range`: only write those printed elsewhere, such as `[Vortex]`. `capabilityBonuses` are those of its `special` that the sheet tracks. Weapon Moves have a `weaponRank`, a `limitation` and `weaponSuggestions`, and `arcane: true` for those of Arcane Weapons. `dataNote` says where the book contradicts itself.
 - **An item** belongs to the section of its file, which gives the rules printed once for all of them, and the inventory `category`. An item can have its own `category`, and a `group` such as Tier 1 Berries.
-  `cost` is the printed price, left out when there is none. `slots` are the Equipment slots a Trainer can use for it, and `twoHanded: true` takes both hands. `held: true` marks a Held Item. `baseStat` is the Base Stat that a Vitamin raises by 1.
+  `cost` is the printed price, left out when there is none. `slots` are the Equipment slots a Trainer can use for it, and `twoHanded: true` takes both hands. `held: true` marks a Held Item. `baseStat` is the Base Stat that a Vitamin raises by 1, and `tutorPoints` what it gives to a Pokémon.
   `variants` lists its kinds, such as `[Red, Orange]` or `{name: Old Rod, cost: 1000}`, or is `Type`, `Stat`, `Contest Stat` or `Species`. `aliases` are other printed names.
   `note: treat` shows a footnote written once in the `notes` of the section. `also` holds what another section prints about the same item.
   A weapon has a `weaponType` and its `weaponMoves` by Combat Rank; `arcane: true` marks an Arcane Weapon.
@@ -86,6 +87,8 @@ coverage.yaml               What is transcribed on each page of the books, and w
 - **`placeholder: true`** marks an Ability, Move, Capability or item that a book names without giving its rules. It only has a name, its `type` or `group` and the page that names it. A later version completes it with `set` and `unset: [placeholder]`. The base version has none left.
 - **`rulesSource: community`** marks an element that its book only names: its rules come from the reference of the homebrew. The sheet says so. `dataNote` gives what was corrected in them.
 - **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
+  `choice` is what is chosen with it: a `label`, and the kind in `of`. `skill`, `connection` (an Ability with Connection), `move` (with a `minAc`) and `evolutionMove` (of a Final Evolution) come from the Pokémon. `stat` and `capability` list their `options`; a Capability can have a `group` instead, and `owned: true` keeps those the Pokémon has.
+  `applies` is what the sheet changes, for each Rank: `skillRanks`, `capability` and `ac` (added to the choice), `freesRelations` (the chosen Stat leaves the Base Relations), `freesConnectedMove`, `teachesMove`, `abilitySlots`, `baseStats` (added to each one), `stopsEvolution`, `statPoints` with the `statPointsIn` they go to, and `baseStatTotal` (Stat Points up to that total). What isn't applied stays in the text.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
@@ -134,7 +137,7 @@ relations:
 | `specialization: Bug` | Specialization of the `[Branch]` Class the element belongs to |
 | `specializationSkill: Adept` | One of the `skills` of that specialization at this Rank |
 | `matchingSpecialization: style-expert` | Owns that `[Branch]` Class with the option whose `matches` is this specialization |
-| `pokemonLevel: 20`, `pokeEdge: id`, `capability: [Firestarter, Zapper]` (one of them), `trainerCapability: Aura Pulse`, `abilityKeyword: Connection`, `investedStat: Attack` with `min: 5` | Only for Poké Edges: they are about the Pokémon, or its Trainer. Always left to manual review for now |
+| `pokemonLevel: 20`, `pokeEdge: id`, `capability: [Firestarter, Zapper]` (one of them), `trainerCapability: Aura Pulse`, `abilityKeyword: Connection`, `investedStat: Attack` with `min: 5` | Only for Poké Edges: they are about the Pokémon, or its Trainer. Left to manual review without a Pokémon to check, and when the Trainer only has the Capability for a time |
 | `any: [...]`, `all: [...]` | Groups conditions |
 | `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
 
@@ -175,9 +178,9 @@ A patch is a pack with a `changes.yaml`, listed in a new version of `trunk.yaml`
   draft: true               # optional: being written, so checked but not published
 ```
 
-Each version builds on every one above it. The order of the packs matters, and a published version only changes to fix a transcription error. The build checks each version as a whole, then publishes the first one in full and what each later one changes.
+Each version builds on the one above it, and so on every one before. A [custom version](#custom-versions) names another base. The order of the packs matters, and a published version only changes to fix a transcription error. The build checks each version as a whole, then publishes the first one in full and what each later one changes.
 
-A draft can only be followed by other drafts. `loadCatalog(undefined, { drafts: true })` reads them, and so does `npm run compare:reference -- --version=<id>`, which lists what still differs from the reference site.
+What builds on a draft is a draft too. `loadCatalog(undefined, { drafts: true })` reads them, and so does `npm run compare:reference -- --version=<id>`, which lists what still differs from the reference site.
 
 `sourcePage` and `classFeaturePage` are required, except when `pack.yaml` has no `pages`: its source has none. Correct the typing errors of a source, never its rules, and use `dataNote` when a correction is a choice.
 
@@ -211,6 +214,66 @@ changes:
 - `grants` and `crafts` add or remove single links. A link to remove only needs the fields that identify it.
 - The Class Feature takes its name, prerequisites and relations from its Class: change the Class.
 - Removing a Class removes its Features. Links to a removed element must be changed too, or the build stops.
+
+## Custom versions
+
+A custom version is someone's own rules, such as those of a campaign. It is a patch like any other, with a `from` in `trunk.yaml`:
+
+```yaml
+- id: my-world
+  name: My World
+  author: Alex              # its creator, or several: shown with the version
+  from: homebrew            # the version it builds on
+  packs: [05-my-world]
+  notes: The rules of my campaign. Optional.
+```
+
+- `author` is required, and public: use the name or nickname its creator wants to show. Any other version can have one too.
+- It has everything of its base and what it changes. Other custom versions don't see it, and nothing can build on it.
+- Put it at the end of the file. `from` names a version above it that has no `from` itself.
+- A correction of its base also reaches it. If that breaks one of its links, the build says where.
+- It is published with the site: every visitor can read it and choose it.
+
+### Writing one, step by step
+
+1. Add the version to `trunk.yaml`, as above. With `draft: true` it is checked but stays off the site.
+2. Create `data/05-my-world/pack.yaml`. Leave `pages` out when there is no book: no element then needs a `sourcePage`.
+
+   ```yaml
+   id: my-world
+   name: My World
+   label: My World
+   scope: Custom rules
+   classes: [my-world-lancer]        # only with new Classes: the files of classes/
+   ```
+3. Add what is new, in the same files as the other packs: `edges.yaml`, `general-features.yaml`, `classes/my-world-lancer.yaml`, `abilities.yaml`… Only create those you need.
+
+   ```yaml
+   # edges.yaml
+   - id: my-world-tireless
+     name: Tireless
+     category: Combat
+     effect: The full text of the Edge.
+     prerequisites: Novice Athletics
+     relations:
+       requires: [{skill: Athletics, rank: Novice}]
+   ```
+4. Change or remove what the base has in `changes.yaml`. This file is required, even with `changes: []`.
+
+   ```yaml
+   changes:
+     - type: edge
+       id: swimmer                   # its id in the files of the base
+       set: {effect: The full new text.}
+     - {type: edge, id: weapon-of-choice, remove: true}
+   ```
+
+   Other elements may name the one you remove, in their conditions or lists. The build gives each of them: change them in the same file, or the version is refused.
+5. Run `npm run build:data`, then `npm run validate`. Each message names the file and the element to correct.
+
+Start each new id with the id of the version, as above. Characters refer to these ids, so never change one that is published, and two versions can't add the same one. A `name` can be anything, but one name per list.
+
+Use the full text of each rule. What the sheet can't work out stays in the text, and the player applies it. A patch changes elements, not the formulas of the sheet, such as that of the Hit Points: list such a rule in `PENDING.md`.
 
 ## Adding a Class
 

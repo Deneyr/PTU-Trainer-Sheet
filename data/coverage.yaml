@@ -41,9 +41,9 @@
     - { pages: 176–195, topic: "Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath, Warper", status: transcribed }
     - { pages: 196–197, topic: "Pokémon introduction, reading a Pokédex entry", status: none }
     - { pages: 198–199, topic: "Managing Pokémon: Stats, Natures, Base Relations, Hit Points", status: applied, where: "pokemon-engine.js, data/01-core/natures.yaml" }
-    - { pages: 200–202, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills, levels, Tutor Points, evolution, training", status: missing, until: pokemon, also: "pokemon-engine.js applies Vitamins after the Nature, Abilities, Moves, Levels and evolution" }
+    - { pages: 200–202, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills, levels, Tutor Points, evolution, training", status: missing, until: pokemon, also: "pokemon-engine.js applies Vitamins after the Nature, Abilities, Moves, Skills, Levels, Tutor Points and evolution" }
     - { pages: 203, topic: Pokémon Experience Chart, status: applied, where: "pokemon-engine.js, data/01-core/experience-chart.yaml" }
-    - { pages: 204–205, topic: Poké Edges, status: transcribed }
+    - { pages: 204–205, topic: Poké Edges, status: transcribed, also: "pokemon-engine.js applies their permanent effects" }
     - { pages: 206, topic: Mega Evolution, status: missing, until: pokemon }
     - { pages: 207–209, topic: Sample Pokémon builds, status: none }
     - { pages: 210–215, topic: "Loyalty, breeding, captures, Pokémon Disposition", status: missing, until: pokemon, also: the Loyalty Rank is recorded on the sheet }

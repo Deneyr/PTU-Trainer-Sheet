@@ -1,5 +1,6 @@
 /* Rules versions. The catalogue holds the first version in full, and `versions` lists them all, oldest first: each one
- * after the first has the `changes` from the version before it, as made by diff().
+ * after the first has the `changes` from its parent, as made by diff(). The parent is the version before it on the trunk,
+ * or the one named in `from`: that makes a custom version, beside the trunk, which no other one builds on.
  *   a list:  {set: [elements added or replaced], remove: [keys], order: [keys], only when the order can't be deduced}
  *   a map:   {set: {key: value}, remove: [keys]}
  */
@@ -51,32 +52,40 @@
 
   function versionsOf(base){return base?.versions||[];}
   function findVersion(base,id){return versionsOf(base).find(version=>version.id===id);}
+  const isCustom=version=>Boolean(version.from);
+  function parentOf(versions,version){
+    const earlier=versions.slice(0,versions.indexOf(version)).filter(other=>!isCustom(other));
+    return isCustom(version)?earlier.find(({id})=>id===version.from):earlier.at(-1);
+  }
+  const newest=base=>versionsOf(base).filter(version=>!isCustom(version)).at(-1);
   const built=new WeakMap();
-  // The full catalogue of a version. One this site doesn't know yet reads as the newest.
+  // The full catalogue of a version. One this site doesn't know yet reads as the newest of the trunk.
   function catalogAt(base,id){
-    const versions=versionsOf(base),last=versions.findIndex(version=>version.id===id),at=last<0?versions.length-1:last;
-    if(at<1)return base;
+    const versions=versionsOf(base),version=findVersion(base,id)||newest(base),parent=version&&parentOf(versions,version);
+    if(!parent)return base;
     if(!built.has(base))built.set(base,new Map());
     const cache=built.get(base);
-    if(!cache.has(at))cache.set(at,applyChanges(catalogAt(base,versions[at-1].id),versions[at].changes));
-    return cache.get(at);
+    if(!cache.has(version))cache.set(version,applyChanges(catalogAt(base,parent.id),version.changes));
+    return cache.get(version);
   }
   /* Version of a Trainer being loaded: its own; the first one for a save made before versions existed; for a new Trainer,
-   * the one preferred on this site, or else the newest. */
+   * the one preferred on this site, or else the newest of the trunk. */
   function startingVersion(base,saved,preferred){
     const versions=versionsOf(base);
     if(saved?.rulesVersion)return saved.rulesVersion;
     if(Object.keys(saved||{}).length)return versions[0]?.id;
-    return findVersion(base,preferred)?.id??versions.at(-1)?.id;
+    return findVersion(base,preferred)?.id??newest(base)?.id;
   }
-  // An element as its newest version knows it, even when the version in use doesn't have it. types: names of catalogue lists.
+  // An element as its newest version knows it, even when the version in use doesn't have it. A custom version only gives what
+  // the trunk doesn't have. types: names of catalogue lists.
   function findElement(base,types,{id,name}){
     const wanted=String(name||'').trim().toLowerCase(),matches=element=>id?element.id===id:Boolean(wanted)&&element.name.toLowerCase()===wanted;
-    for(const version of [...versionsOf(base)].reverse()){
+    const latest=[...versionsOf(base)].reverse();
+    for(const version of [...latest.filter(version=>!isCustom(version)),...latest.filter(isCustom)]){
       const catalog=catalogAt(base,version.id);
       for(const type of types){const element=(catalog[type]||[]).find(matches);if(element)return element;}
     }
     return undefined;
   }
-  root.PTUVersionEngine=Object.freeze({applyChanges,diff,versionsOf,findVersion,catalogAt,startingVersion,findElement});
+  root.PTUVersionEngine=Object.freeze({applyChanges,diff,versionsOf,findVersion,isCustom,parentOf,catalogAt,startingVersion,findElement});
 })(typeof window!=='undefined'?window:globalThis);

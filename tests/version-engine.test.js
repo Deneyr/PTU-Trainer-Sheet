@@ -120,6 +120,58 @@ test('the version of a loaded Trainer', () => {
   assert.equal(startingVersion(base, { rulesVersion: 'future' }, ''), 'future', 'an unknown version is kept');
 });
 
+// Two custom versions of the same base, and a later version of the trunk.
+const CUSTOM = {
+  one: { 'pack.yaml': '{id: one, name: One, label: One, scope: Custom}\n', 'edges.yaml': '- {id: one-edge, name: First Edge, category: Combat, effect: New text., prerequisites: None}\n', 'changes.yaml': 'changes:\n  - {type: edge, id: swimmer, set: {name: Diver}}\n' },
+  two: { 'pack.yaml': '{id: two, name: Two, label: Two, scope: Custom}\n', 'edges.yaml': '- {id: two-edge, name: Second Edge, category: Combat, effect: New text., prerequisites: None}\n', 'changes.yaml': 'changes:\n  - {type: edge, id: weapon-of-choice, remove: true}\n' }
+};
+function dataWithCustom(t, { files = CUSTOM, from = 'base', last = '- {id: next, name: Next, packs: []}\n' } = {}) {
+  const dir = dataWith(t);
+  for (const [name, own] of Object.entries(files)) {
+    fs.mkdirSync(path.join(dir, name));
+    for (const [file, text] of Object.entries(own)) fs.writeFileSync(path.join(dir, name, file), text);
+  }
+  fs.appendFileSync(path.join(dir, 'trunk.yaml'), `- {id: one, name: One, author: Ann, from: ${from}, packs: [one]}\n- {id: two, name: Two, author: Bob, from: base, packs: [two]}\n${last}`);
+  return dir;
+}
+
+test('custom versions build on the same one without seeing each other', t => {
+  const published = loadCatalog(dataWithCustom(t)), edges = id => catalogAt(published, id).edges, has = (id, edge) => Boolean(byId(edges(id), edge));
+  assert.deepEqual(published.versions.map(({ id, from }) => [id, from]), [['base', undefined], ['patched', undefined], ['one', 'base'], ['two', 'base'], ['next', undefined]]);
+  assert.deepEqual(['one', 'two', 'next'].map(id => [has(id, 'one-edge'), has(id, 'two-edge'), has(id, 'patched-edge')]), [[true, false, false], [false, true, false], [false, false, true]], 'the trunk goes on without them');
+  assert.deepEqual([byId(edges('one'), 'swimmer').name, has('two', 'weapon-of-choice'), byId(edges('next'), 'swimmer').name], ['Diver', false, 'Strong Swimmer']);
+  assert.equal(byId(published.versions, 'one').author, 'Ann');
+  assert.equal(startingVersion(published, {}, ''), 'next', 'a new Trainer never starts on a custom version by itself');
+  assert.equal(startingVersion(published, {}, 'one'), 'one', 'unless the player chose it');
+  assert.equal(findElement(published, ['edges'], { id: 'swimmer' }).name, 'Strong Swimmer', 'the trunk comes first');
+  assert.equal(findElement(published, ['edges'], { id: 'one-edge' }).name, 'First Edge');
+});
+
+test('a Trainer that goes from a custom version to another keeps everything', t => {
+  const state = { rulesVersion: 'one', classes: [], edges: [{ name: 'First Edge' }, { name: 'Swimmer' }, { name: 'Weapon of Choice' }], features: [] }, page = sheet(loadCatalog(dataWithCustom(t)), state), flags = () => [...state.edges.map(entry => page.isOutOfRules('edges', entry))];
+  page.useRules();
+  assert.deepEqual([state.edges[1].name, flags()], ['Diver', [false, false, false]]);
+  state.rulesVersion = 'two'; page.useRules();
+  assert.deepEqual([...state.edges.map(({ name }) => name), ...flags()], ['First Edge', 'Swimmer', 'Weapon of Choice', true, false, true]);
+  state.rulesVersion = 'one'; page.useRules();
+  assert.deepEqual(flags(), [false, false, false]);
+});
+
+test('mistakes between versions are rejected', t => {
+  const error = options => { try { loadCatalog(dataWithCustom(t, options)); } catch (problem) { return problem.message; } return assert.fail('accepted'); };
+  assert.match(error({ from: 'two' }), /trunk\.yaml › one: "from" must name a version above it that has no "from" itself, not "two"/);
+  assert.match(error({ last: '- {id: three, name: Three, from: base, packs: []}\n' }), /trunk\.yaml › three: a custom version needs an "author"/);
+  const same = { ...CUSTOM, two: { ...CUSTOM.two, 'edges.yaml': CUSTOM.two['edges.yaml'].replace('two-edge', 'one-edge') } };
+  assert.match(error({ files: same }), /"one" and "two" both add "one-edge" to edges/);
+  assert.match(error({ last: '- {id: one, name: Again, packs: []}\n' }), /duplicate id "one"/);
+});
+
+test('a custom draft hides nothing else', t => {
+  const dir = dataWithCustom(t), trunk = path.join(dir, 'trunk.yaml');
+  fs.writeFileSync(trunk, fs.readFileSync(trunk, 'utf8').replace('packs: [one]}', 'packs: [one], draft: true}'));
+  assert.deepEqual(loadCatalog(dir).versions.map(({ id }) => id), ['base', 'patched', 'two', 'next']);
+});
+
 // The functions of the page that depend on the version, on real data.
 function sheet(catalog, state) {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8'), stored = {};

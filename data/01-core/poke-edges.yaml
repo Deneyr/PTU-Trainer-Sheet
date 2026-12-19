@@ -24,6 +24,8 @@ pokeEdges:
     name: Skill Improvement
     category: Stat and Skill
     tutorPoints: 1
+    choice: {label: Skill, of: skill}
+    applies: {skillRanks: 1}
     effect: >-
       Rank up one Skill that is currently at or below its default level for the species. This Edge may be taken multiple times,
       each time selecting a different Skill.
@@ -36,6 +38,8 @@ pokeEdges:
     name: Attack Conflict
     category: Stat and Skill
     tutorPoints: 1
+    choice: {label: Stat, of: stat, options: [Attack, Special Attack]}
+    applies: {freesRelations: true}
     effect: >-
       Select Attack or Special Attack. From now on, that Stat does not need to remain higher than Stats it surpasses in Base
       Relations, and similarly all other Stats surpassed by it do not need to remain lower.
@@ -47,6 +51,7 @@ pokeEdges:
     category: Stat and Skill
     tags: [Ranked 3]
     tutorPoints: 1
+    applies: {statPoints: 3, statPointsIn: [HP, Defense, Special Defense, Speed]}
     effect: >-
       Each Rank, the user gains 3 Stat Points to distribute freely between HP, Defense, Special Defense, or Speed. These bonus
       points are treated as if they were “Level Up” points, and do not alter Base Stats.
@@ -76,6 +81,7 @@ pokeEdges:
     name: Underdog’s Strength
     category: Stat and Skill
     tutorPoints: 1
+    applies: {baseStats: 1, stopsEvolution: true}
     effect: The user has each of their Base Stats increased by +1. The user may no longer undergo Evolution.
     sourcePage: "204"
     prerequisites: Level 15, User is an Underdog Pokémon
@@ -88,6 +94,7 @@ pokeEdges:
     name: Realized Potential
     category: Stat and Skill
     tutorPoints: 2
+    applies: {baseStatTotal: 45}
     effect: >-
       Subtract the user’s Species Base Stat Total from 45. The user gains Bonus Stat Points equal to the remainder. These Stat
       Points must follow Base Stat Relations as normal. If the user evolves to a species with a Base Stat Total 45 or higher,
@@ -106,6 +113,7 @@ pokeEdges:
     name: Ability Mastery
     category: Ability and Move
     tutorPoints: 3
+    applies: {abilitySlots: 1}
     effect: The Pokémon gains an additional Ability, picked from any Ability it could naturally qualify for.
     sourcePage: "204"
     prerequisites: Level 60
@@ -117,6 +125,8 @@ pokeEdges:
     name: Advanced Connection
     category: Ability and Move
     tutorPoints: 1
+    choice: {label: Ability, of: connection}
+    applies: {freesConnectedMove: true}
     effect: >-
       Choose an Ability with the Connection Keyword that the target has; the Connected Move no longer takes up a Move Slot for
       the user.
@@ -130,6 +140,8 @@ pokeEdges:
     name: Accuracy Training
     category: Ability and Move
     tutorPoints: 1
+    choice: {label: Move, of: move, minAc: 3}
+    applies: {ac: -1}
     effect: >-
       Pick a Move with an AC of 3 or higher; the AC of the target Move is permanently lowered by 1. This Poké Edge may be taken
       up to three times, each time selecting a different Move.
@@ -144,6 +156,8 @@ pokeEdges:
     name: Underdog’s Lessons
     category: Ability and Move
     tutorPoints: 1
+    choice: {label: Move, of: evolutionMove}
+    applies: {teachesMove: true}
     effect: >-
       Choose a Level-Up Move from one of the user’s Final Evolutions that it can learn at or below its current Level. The user
       learns that Move as if it were a Level-Up Move and can now learn Moves from TMs, HMs, and Tutoring from the lists of that
@@ -160,6 +174,8 @@ pokeEdges:
     name: Capability Training
     category: Capability
     tutorPoints: 1
+    choice: {label: Capability, of: capability, options: [power, high-jump, long-jump]}
+    applies: {capability: 1}
     effect: >-
       Increase Power or a Jump Capability by 1. Capability Training may be taken multiple times, each time increasing a
       different Capability.
@@ -174,6 +190,8 @@ pokeEdges:
     name: Advanced Mobility
     category: Capability
     tutorPoints: 1
+    choice: {label: Capability, of: capability, group: Movement}
+    applies: {capability: 2}
     effect: >-
       Increase one Movement Capability by 2. This Edge may be taken multiple times, but may not be applied more than once to
       the same Movement Capability.
@@ -188,6 +206,7 @@ pokeEdges:
     name: Basic Ranged Attacks
     category: Capability
     tutorPoints: 1
+    choice: {label: Capability, of: capability, options: [firestarter, fountain, freezer, guster, materializer, zapper], owned: true}
     effect: >-
       Choose one of the Capabilities listed in the prerequisites for this Poké Edge. Struggle Attacks modified by that
       Capability may now be made at a range of up to 6 meters. This Poké Edge may be taken multiple times, selecting a

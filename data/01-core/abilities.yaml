@@ -1365,6 +1365,7 @@
     The Pokémon is immune to the damage and effects of Ground Type Moves, and gains a Levitate Speed of 4, or has existing
     Levitate Speeds increased by +2. Defensive.
   capabilityBonuses: {levitate: 4}
+  capabilityIncreases: {levitate: 2}
   sourcePage: "322"
 
 - id: life-force

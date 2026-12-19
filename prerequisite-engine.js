@@ -11,6 +11,7 @@
   const unmet=(...missing)=>({ok:false,unknown:false,invalid:true,reason:`Unmet prerequisite: ${missing.join('; ')}`,missing,review:[]});
   const review=(...items)=>({ok:false,unknown:true,invalid:false,reason:'Prerequisite needs manual review',missing:[],review:items});
   const unique=list=>[...new Set(list)];
+  const judge=(pokemon,label,test)=>!pokemon?review(label):test()?met():unmet(label);
 
   function skillLabel(condition){
     const names=[].concat(condition.skill),count=condition.count||1;
@@ -109,13 +110,14 @@
       return pass(known)?met():pass(possible)||open.filter(move=>!move.type).length>=count?review(label(best)):unmet(label(best));
     },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
-    // Conditions on a Pokémon, for its Poké Edges (Core pp. 204–205). The sheet doesn't track Pokémon yet.
-    pokemonLevel:({pokemonLevel})=>review(`Pokémon Level ${pokemonLevel}`),
-    pokeEdge:({pokeEdge})=>review(`Poké Edge ${pokeEdge}`),
-    capability:({capability})=>review(`${[].concat(capability).join(', ').replace(/, ([^,]+)$/,' or $1')} Capability`),
-    trainerCapability:({trainerCapability})=>review(`a Trainer with the ${trainerCapability} Capability`),
-    abilityKeyword:({abilityKeyword})=>review(`an Ability with the Keyword ${abilityKeyword}`),
-    investedStat:({investedStat,min})=>review(`${min} Level-Up Stat Points in ${investedStat}`),
+    // Conditions on a Pokémon, for its Poké Edges (Core pp. 204–205). context.pokemon describes it: without one, nothing can be said.
+    pokemonLevel:({pokemonLevel},{pokemon})=>judge(pokemon,`Pokémon Level ${pokemonLevel}`,()=>pokemon.level>=pokemonLevel),
+    pokeEdge:({pokeEdge},{pokemon})=>judge(pokemon,`Poké Edge ${pokemon?.edgeName(pokeEdge)||pokeEdge}`,()=>pokemon.hasEdge(pokeEdge)),
+    capability:({capability},{pokemon})=>judge(pokemon,`${[].concat(capability).join(', ').replace(/, ([^,]+)$/,' or $1')} Capability`,()=>[].concat(capability).some(name=>pokemon.hasCapability(name))),
+    // undefined: the Trainer only has it for a time.
+    trainerCapability:({trainerCapability},{pokemon})=>{const label=`a Trainer with the ${trainerCapability} Capability`,owned=pokemon?.trainerHas(trainerCapability);return owned===undefined?review(label):judge(pokemon,label,()=>owned);},
+    abilityKeyword:({abilityKeyword},{pokemon})=>judge(pokemon,`an Ability with the Keyword ${abilityKeyword}`,()=>pokemon.hasAbilityKeyword(abilityKeyword)),
+    investedStat:({investedStat,min},{pokemon})=>judge(pokemon,`${min} Level-Up Stat Points in ${investedStat}`,()=>pokemon.statPoints(investedStat)>=min),
     manual:({manual})=>review(manual)
   };
   const POKEMON_KINDS=['pokemonLevel','pokeEdge','capability','trainerCapability','abilityKeyword','investedStat'];

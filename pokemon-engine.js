@@ -2,7 +2,9 @@
  * A Pokémon only stores what its Trainer or the GM chooses:
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
  *    vitamins: {item id: number used}, loyalty, heldItem, notes, damage, injuries,
- *    abilities: [{id, name, choice}], moves: [{id, name}]}
+ *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
+ *    tmPoints and otherPoints: Tutor Points spent on TMs and by Features, skills: {Skill the GM assigned: roll},
+ *    background: {name, raised: [Skills], lowered: [Skills]}}
  * A roster is {pokemon: [those records], party: [ids], storage: [ids]}: each Pokémon is in one of the two lists.
  */
 (function(root){
@@ -11,6 +13,7 @@
   const MAX_LEVEL=100,PARTY_LIMIT=6,VITAMIN_LIMIT=5,MAX_INJURIES=10,MOVE_LIMIT=6,TAUGHT_LIMIT=3;
   // A caught Pokémon usually starts at 2 (Core p. 210).
   const LOYALTY={min:0,max:6,start:2};
+  const SKILL_ROLL=/^[1-6]d6([+-]\d+)?$/;
   const GENDERS=['','Male','Female'];
   const isObject=value=>Boolean(value)&&typeof value==='object'&&!Array.isArray(value);
   const whole=(value,min,max,fallback=min)=>{const number=Math.floor(Number(value));return value!==''&&value!==null&&Number.isFinite(number)?Math.max(min,Math.min(max,number)):fallback;};
@@ -57,9 +60,10 @@
     }));
   }
   /* Base Relations Rule (Core p. 198): a Stat with a higher base must stay higher. Equal ones are free.
+   * `freed` holds the Stats that don't need to stay higher any more (Attack Conflict, Core p. 204).
    * Returns each pair that breaks it, as {higher, lower}. */
-  function relationProblems(values){
-    return STATS.flatMap(higher=>STATS.filter(lower=>values[higher].base>values[lower].base&&values[higher].total<=values[lower].total).map(lower=>({higher,lower})));
+  function relationProblems(values,freed=[]){
+    return STATS.filter(higher=>!freed.includes(higher)).flatMap(higher=>STATS.filter(lower=>values[higher].base>values[lower].base&&values[higher].total<=values[lower].total).map(lower=>({higher,lower})));
   }
   // Rolling 2d6 for the raised and the lowered Stat gives each of the 36 Natures the same chance (Core p. 199).
   function rollNature(natures,random=Math.random){return natures[Math.floor(random()*natures.length)];}
@@ -84,11 +88,12 @@
     return all.filter((option,index)=>all.findIndex(other=>sameAbility(other,option))===index);
   }
   /* Gives each known Ability of the species a slot of its Level. Those that don't fit one must come from a Feature or another effect.
-   * An Ability outside the lists of the species has no tier and uses no slot. */
-  function abilityPlan(options,known,level){
-    const tiers=Object.keys(ABILITY_TIERS),free=tiers.slice(0,abilitySlots(level)),entries=known.map(ability=>({...ability,tier:options.find(option=>sameAbility(option,ability))?.tier||'',fits:true}));
+   * An Ability outside the lists of the species, or given by a Poké Edge (`source`), has no tier and uses no slot.
+   * `extra`: more slots, for any Ability open at this Level (Ability Mastery, Core p. 204). */
+  function abilityPlan(options,known,level,extra=0){
+    const tiers=Object.keys(ABILITY_TIERS),opened=tiers.slice(0,abilitySlots(level)),free=[...opened,...Array(extra).fill(opened.at(-1))],entries=known.map(ability=>({...ability,tier:ability.source?'':options.find(option=>sameAbility(option,ability))?.tier||'',fits:true}));
     for(const tier of tiers)for(const entry of entries.filter(other=>other.tier===tier)){
-      const slot=free.findIndex(opened=>tiers.indexOf(opened)>=tiers.indexOf(tier));
+      const slot=free.findIndex(place=>tiers.indexOf(place)>=tiers.indexOf(tier));
       if(slot<0)entry.fits=false;else free.splice(slot,1);
     }
     return {entries,open:free};
@@ -108,11 +113,11 @@
     }
     return sources;
   }
-  /* The Moves of a Pokémon with where each one comes from. `connected` holds those that an Ability with Connection teaches, as {id, name, ability}:
-   * they take a place and can't be forgotten (Core p. 310). */
+  /* The Moves of a Pokémon with where each one comes from. `connected` holds those that an Ability with Connection teaches, as {id, name, ability, free}:
+   * they can't be forgotten, and take a place unless they are free (Core pp. 204, 310). `count` is the number of places taken. */
   function movePlan(sources,known,connected=[]){
     const entries=[...connected,...known.filter(move=>!connected.some(other=>other.id===move.id))].map(move=>({...move,...(!move.ability&&sources.get(move.id))}));
-    return {entries,taught:entries.filter(({group})=>TAUGHT.includes(group)).length};
+    return {entries,count:entries.filter(({free})=>!free).length,taught:entries.filter(({group})=>TAUGHT.includes(group)).length};
   }
   // The last Moves learned by Level, the latest first.
   function latestMoves(sources,count){
@@ -160,12 +165,73 @@
     return [...sources.values()];
   }
 
+  /* What the Poké Edges of a Pokémon change, from the `applies` of each one (Core pp. 204-205).
+   * edges: [{element, rank, choice, species}], where `species` is the Final Evolution of Underdog's Lessons. */
+  function edgeEffects(edges,baseStats={}){
+    const effects={baseStats:0,statPoints:0,restricted:{points:0,stats:[]},freed:[],abilitySlots:0,freeConnections:[],ac:{},capabilities:{},skills:{},lessons:[],stopsEvolution:''};
+    const total=STATS.reduce((sum,stat)=>sum+(baseStats[stat]||0),0),add=(values,key,amount)=>{if(key)values[key]=(values[key]||0)+amount;};
+    for(const {element,rank=1,choice,species} of edges){
+      const applies=element.applies||{};
+      effects.baseStats+=applies.baseStats||0;effects.abilitySlots+=applies.abilitySlots||0;
+      if(applies.statPoints){effects.statPoints+=applies.statPoints*rank;effects.restricted.points+=applies.statPoints*rank;effects.restricted.stats=applies.statPointsIn||STATS;}
+      if(applies.baseStatTotal)effects.statPoints+=Math.max(0,applies.baseStatTotal-total);
+      if(applies.freesRelations&&choice)effects.freed.push(choice);
+      if(applies.freesConnectedMove&&choice)effects.freeConnections.push(choice);
+      if(applies.teachesMove&&choice)effects.lessons.push({species,move:choice});
+      if(applies.stopsEvolution)effects.stopsEvolution=element.name;
+      add(effects.ac,applies.ac&&choice,applies.ac);add(effects.capabilities,applies.capability&&choice,applies.capability);add(effects.skills,applies.skillRanks&&choice,applies.skillRanks);
+    }
+    return effects;
+  }
+  // Level-Up Stat points outside the Stats a Mixed Sweeper can raise: the ones it gives can't go there.
+  function misplacedPoints(points,spent,{points:given,stats}){
+    const outside=STATS.filter(stat=>!stats.includes(stat)).reduce((sum,stat)=>sum+(spent[stat]||0),0);
+    return given?Math.max(0,outside-(points-given)):0;
+  }
+  /* Figures of the Capabilities of a Pokémon. `sources` are its Abilities and Moves, whose bonuses are named by the `value` of a Capability in
+   * `ids`. An Ability may raise a Capability that is already there instead of giving it (Levitate, Core p. 223). */
+  function capabilityFigures(printed={},sources,ids,added={}){
+    const figures={...printed};
+    for(const {capabilityBonuses={},capabilityIncreases={}} of sources)for(const [value,bonus] of Object.entries(capabilityBonuses)){const id=ids[value];if(id)figures[id]=figures[id]===undefined?bonus:figures[id]+(capabilityIncreases[value]??bonus);}
+    for(const [id,bonus] of Object.entries(added))figures[id]=(figures[id]||0)+bonus;
+    return figures;
+  }
+  // Ranks a Skill roll such as 2d6+1 up or down. Only its dice change, from 1 to 6.
+  function rankSkill(roll,ranks){return String(roll).replace(/^(\d+)(?=d6)/,dice=>Math.max(1,Math.min(6,Number(dice)+ranks)));}
+  /* Skills of a Pokémon: those of its species and those the Game Master assigned, changed by its Skill Background (Core p. 201) and its
+   * Poké Edges. `change` is the number of Ranks from the printed roll, and `over` a Rank that would go beyond 6 (Core p. 204). */
+  function skillRolls(printed={},assigned={},{raised=[],lowered=[]}={},improved={}){
+    return Object.entries({...printed,...assigned}).map(([name,roll])=>{
+      const normal=rankSkill(roll,(raised.includes(name)?1:0)-(lowered.includes(name)?1:0)),ranks=improved[name]||0,final=rankSkill(normal,ranks);
+      return {name,roll:final,change:parseInt(final,10)-parseInt(roll,10),over:parseInt(normal,10)+ranks>6};
+    });
+  }
+  // A Skill Background raises one to three Skills and lowers as many (Core p. 201).
+  function backgroundProblem({raised,lowered},skills){
+    const all=[...raised,...lowered],without=all.filter(name=>!skills.includes(name));
+    if(!all.length)return '';
+    if(raised.length!==lowered.length)return `raise and lower the same number of Skills (${raised.length} raised, ${lowered.length} lowered)`;
+    if(new Set(all).size!==all.length)return 'choose each Skill once';
+    return without.length?`this Pokémon has no ${without.join(' or ')} Skill`:'';
+  }
+  /* Tutor Points of a Pokémon (Core pp. 202, 300). A Move forgotten for another TM Move costs nothing more, so `tmPoints` keeps the most it
+   * ever knew. `otherPoints` is under 0 when Features gave more than they cost. */
+  function tutorLedger(level,{tmPoints,otherPoints},{given=0,edges=[],tmMoves=0}){
+    const total=tutorPoints(level)+given,spent=edges.reduce((sum,{element,rank=1,granted})=>sum+(granted||!element?0:element.tutorPoints*rank),0),tm=Math.max(tmPoints,tmMoves);
+    return {total,edges:spent,tm,other:otherPoints,left:total-spent-tm-otherPoints};
+  }
+
   // Links to elements of the catalogue, each one once. The name is kept for a version that doesn't have the id.
   function normalizeLinks(saved,fields){
     const links=(Array.isArray(saved)?saved:[]).filter(isObject).map(link=>Object.fromEntries(fields.map(field=>[field,text(link[field])]))).filter(({id,name})=>id||name),key=link=>JSON.stringify([link.id||link.name,link.choice||'']);
     return links.filter((link,index)=>links.findIndex(other=>key(other)===key(link))===index);
   }
+  // A Poké Edge can be taken several times, with another choice: two that look the same are kept, and reported.
+  function normalizeEdges(saved){
+    return (Array.isArray(saved)?saved:[]).filter(entry=>isObject(entry)&&(text(entry.id)||text(entry.name))).map(entry=>({id:text(entry.id),name:text(entry.name),rank:whole(entry.rank,1,9),choice:text(entry.choice),species:text(entry.species),granted:entry.granted===true}));
+  }
   function normalizePokemon(saved,id){
+    const names=list=>(Array.isArray(list)?list:[]).filter(name=>typeof name==='string'&&name),background=isObject(saved.background)?saved.background:{};
     const counts=(source,limit)=>Object.fromEntries(Object.entries(isObject(source)?source:{}).map(([key,value])=>[key,whole(value,0,limit)]).filter(([,value])=>value));
     return {
       id,speciesId:text(saved.speciesId),speciesName:text(saved.speciesName),nickname:text(saved.nickname),
@@ -175,7 +241,10 @@
       vitamins:counts(saved.vitamins,99),
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
-      abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name'])
+      abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
+      pokeEdges:normalizeEdges(saved.pokeEdges),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
+      skills:Object.fromEntries(Object.entries(isObject(saved.skills)?saved.skills:{}).filter(([,roll])=>SKILL_ROLL.test(roll))),
+      background:{name:text(background.name),raised:names(background.raised).slice(0,3),lowered:names(background.lowered).slice(0,3)}
     };
   }
   function nextId(pokemon){return `pokemon-${1+Math.max(0,...pokemon.map(({id})=>Number(/^pokemon-(\d+)$/.exec(id)?.[1])||0))}`;}
@@ -216,7 +285,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
-    tutorPoints,levelGains,evolveAbilities,evolutionMoves,
+    edgeEffects,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

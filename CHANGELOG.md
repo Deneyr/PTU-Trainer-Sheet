@@ -1,3 +1,14 @@
+## v0.4.166
+- A rules version can now start from any version of the trunk instead of the last one. Such custom versions are listed apart in RULES, and don't see each other. RULES names the creator of the one in use. None is published yet.
+- `data/README.md` explains step by step how to write one.
+
+## v0.4.165
+- POKÉ EDGES, in the party tab, holds the Poké Edges of each Pokémon. The list shows the cost, the rules and whether the prerequisites are met, and each one keeps its choice: a Skill, a Stat, a Move or a Capability.
+- Their effects are applied: Stat Points, Base Stats, Base Relations, Skills, Capabilities, Accuracy, Ability slots, Move places and the Moves of a Final Evolution. The sheet reports the ones whose prerequisites are lost and the same choice made twice.
+- Tutor Points are counted: those of the Level and of Heart Booster, less the Poké Edges, the TM Moves and what Features cost. A TM Move stays paid once it is forgotten.
+- The form of a Pokémon has its Skill Background, and the social and Education Skills the Game Master assigns.
+- Levitate and the Moves that change a Capability now count in the figures of the Pokémon.
+
 ## v0.4.164
 - EXP & EVOLUTION, in the dossier of a Pokémon, adds Experience. When it gains a Level, the window lists its new Stat Points, Tutor Points, Ability slots and Moves, and the Moves can be learned there. Typing a higher total in the dossier opens it too.
 - The same window lists what the species can evolve into. It checks the Level and the Move asked for, and shows the other conditions for the Game Master.

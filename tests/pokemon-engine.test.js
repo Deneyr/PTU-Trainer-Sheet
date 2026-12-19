@@ -209,3 +209,48 @@ test('saved or imported data is repaired: one id and one place for each Pokémon
   const full = engine.normalizeRoster({ pokemon: 'abcdefgh'.split('').map(id => ({ id, speciesId: 'eevee' })), party: 'abcdefgh'.split('') });
   assert.deepEqual([full.party.length, full.storage], [6, ['g', 'h']]);
 });
+
+// ---------- Tutor Points, Poké Edges and Skill Backgrounds
+const lot5 = globalThis.PTUPokemonEngine;
+
+test('a Pokémon saved before the Poké Edges gets empty values, and the new ones are cleaned', () => {
+  const [old] = lot5.normalizeRoster({ pokemon: [{ id: 'a', speciesName: 'Pichu' }], party: ['a'], storage: [] }).pokemon;
+  assert.deepEqual([old.pokeEdges, old.tmPoints, old.otherPoints, old.skills, old.background], [[], 0, 0, {}, { name: '', raised: [], lowered: [] }]);
+  const [cleaned] = lot5.normalizeRoster({ pokemon: [{ id: 'a', speciesName: 'Pichu', pokeEdges: [{ id: 'x' }, { id: 'x' }, null, {}], otherPoints: -2, skills: { Charm: '4d6+3', Guile: '9d6', Focus: '<b>' }, background: { raised: ['A', 'B', 'C', 'D', 3] } }], party: ['a'], storage: [] }).pokemon;
+  assert.deepEqual([cleaned.pokeEdges.map(entry => [entry.rank, entry.granted]), cleaned.otherPoints, cleaned.skills, cleaned.background.raised], [[[1, false], [1, false]], -2, { Charm: '4d6+3' }, ['A', 'B', 'C']]);
+});
+
+test('a Skill goes up or down by its dice, from 1 to 6 (Core p. 201)', () => {
+  const rolls = lot5.skillRolls({ Athletics: '3d6+2', Focus: '1d6', Combat: '6d6' }, { Charm: '2d6' }, { raised: ['Charm'], lowered: ['Focus'] }, { Athletics: 1, Combat: 1 });
+  assert.deepEqual(rolls.map(({ name, roll, change, over }) => [name, roll, change, over]), [['Athletics', '4d6+2', 1, false], ['Focus', '1d6', 0, false], ['Combat', '6d6', 0, true], ['Charm', '3d6', 1, false]]);
+});
+
+test('a Skill Background raises and lowers as many different Skills (Core p. 201)', () => {
+  const problem = (raised, lowered) => lot5.backgroundProblem({ raised, lowered }, ['A', 'B', 'C']);
+  assert.equal(problem([], []), '');
+  assert.equal(problem(['A'], ['B']), '');
+  assert.match(problem(['A', 'B'], ['C']), /same number/);
+  assert.match(problem(['A'], ['A']), /once/);
+  assert.match(problem(['A'], ['Z']), /no Z Skill/);
+});
+
+test('points of Mixed Sweeper can\'t go to the attacking Stats', () => {
+  const restricted = { points: 3, stats: ['HP', 'Defense', 'Special Defense', 'Speed'] };
+  assert.equal(lot5.misplacedPoints(23, { Attack: 10, 'Special Attack': 10, HP: 3 }, restricted), 0);
+  assert.equal(lot5.misplacedPoints(23, { Attack: 11, 'Special Attack': 11 }, restricted), 2);
+  assert.equal(lot5.misplacedPoints(20, { Attack: 20 }, { points: 0, stats: [] }), 0);
+});
+
+test('Levitate gives a Speed of 4, or adds 2 to the one the species has (Core p. 223)', () => {
+  const levitate = { capabilityBonuses: { levitate: 4 }, capabilityIncreases: { levitate: 2 } };
+  assert.equal(lot5.capabilityFigures({}, [levitate], { levitate: 'levitate' }).levitate, 4);
+  assert.equal(lot5.capabilityFigures({ levitate: 5 }, [levitate], { levitate: 'levitate' }).levitate, 7);
+});
+
+test('Ability Mastery opens one more slot, and Advanced Connection frees a place', () => {
+  const options = ['a', 'b', 'c'].map(id => ({ id, name: id, tier: 'basic' })), known = options.slice(0, 2).map(({ id, name }) => ({ id, name }));
+  assert.equal(lot5.abilityPlan(options, known, 1).entries.filter(({ fits }) => fits).length, 1);
+  assert.equal(lot5.abilityPlan(options, known, 1, 1).entries.filter(({ fits }) => fits).length, 2);
+  const plan = free => lot5.movePlan(new Map(), [{ id: 'x', name: 'x' }], [{ id: 'y', name: 'y', ability: 'Z', free }]).count;
+  assert.deepEqual([plan(false), plan(true)], [2, 1]);
+});

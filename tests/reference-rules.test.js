@@ -46,4 +46,10 @@ test('the RULES dialog lists every reference rule and Skill once', () => {
   assert.equal(markup.split('<details').length - 1, catalog.rules.length + catalog.skills.length);
   assert.match(markup, /<option value="base" selected>Core 1\.05 \+ Game of Throhs<\/option><option value="homebrew" >Homebrew<\/option>/, 'it lets the player choose the rules version');
   assert.ok(markup.includes('1/10th of your Maximum Hit Points'));
+  assert.doesNotMatch(markup, /<optgroup/);
+  context.rulesCatalog = { versions: [{ id: 'base', name: 'Base' }, { id: 'mine', name: 'Mine', author: 'Ann & Bob', from: 'base' }, { id: 'next', name: 'Next' }] };
+  assert.match(vm.runInContext('rulesVersionMarkup()', context), /Base<\/option><option value="next" >Next<\/option><optgroup label="Custom versions"><option value="mine" >Mine<\/option><\/optgroup>/);
+  assert.doesNotMatch(vm.runInContext('rulesVersionMarkup()', context), /CREATED BY/);
+  context.state.rulesVersion = 'mine';
+  assert.match(vm.runInContext('rulesVersionMarkup()', context), /CREATED BY[\s\S]*Ann & Bob/);
 });

@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.164</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.166</span>
     </div>
   </header>
   <main class="shell">
@@ -224,11 +224,15 @@
                 <div class="pokemon-skills-content" id="pokemonSkillsContent"></div>
               </section>
             </div>
+            <section class="pokemon-party-card" aria-labelledby="pokeEdgesTitle">
+              <h2 class="pokemon-card-title" id="pokeEdgesTitle">POKÉ EDGES <small id="pokeEdgesNote"></small><button type="button" class="pokemon-action" data-learn="pokeEdge" data-focus-key="learn-edges">CHOOSE</button></h2>
+              <div class="poke-edges-content" id="pokeEdgesContent"></div>
+            </section>
           </div>
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.164</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.166</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -274,6 +278,12 @@
         <div class="equipment-editor-bonus-head"><div><span class="eyebrow">BASE STATS · 5 PER POKÉMON</span><h3 id="pokemonVitaminsTitle">Vitamins used</h3></div></div>
         <div class="pokemon-vitamins" id="pokemonVitamins"></div>
       </section>
+      <section class="equipment-editor-bonus-section" aria-labelledby="pokemonBackgroundTitle">
+        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">ONE TO THREE SKILLS EACH WAY · OPTIONAL</span><h3 id="pokemonBackgroundTitle">Skill Background</h3></div></div>
+        <label class="equipment-editor-field"><span>BACKGROUND NAME</span><input name="backgroundName" type="text" maxlength="60" autocomplete="off"></label>
+        <div class="pokemon-form-grid pokemon-background" id="pokemonBackground"></div>
+        <details class="rules-entry" id="pokemonAssigned"><summary>Skills assigned by the Game Master</summary><div class="pokemon-vitamins" id="pokemonAssignedSkills"></div></details>
+      </section>
       <label class="equipment-editor-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-pokemon-form>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE POKÉMON</button></footer>
     </form>
@@ -293,7 +303,7 @@
         <div><span class="eyebrow" id="learnEyebrow">MOVES</span><h2 id="learnTitle"></h2></div>
         <button class="equipment-card-form-close" type="button" data-close-learn aria-label="Close the list">×</button>
       </header>
-      <label class="equipment-editor-field"><span id="learnCount" aria-live="polite"></span><input id="learnSearch" type="search" autocomplete="off" aria-label="Search"><small>A search also finds what isn't in the lists of the species, for what a Feature or the Game Master gives.</small></label>
+      <label class="equipment-editor-field"><span id="learnCount" aria-live="polite"></span><input id="learnSearch" type="search" autocomplete="off" aria-label="Search"><small id="learnHint">A search also finds what isn't in the lists of the species, for what a Feature or the Game Master gives.</small></label>
       <div class="learn-list" id="learnList"></div>
     </div>
   </dialog>

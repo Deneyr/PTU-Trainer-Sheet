@@ -61,6 +61,7 @@ items:
   - id: heart-booster
     name: Heart Booster
     cost: 9800
+    tutorPoints: 2
     effect: The Pokémon gains 2 Tutor Points. Use only one per Pokémon.
     sourcePage: "299"
 

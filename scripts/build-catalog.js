@@ -17,7 +17,7 @@ require('../version-engine.js');
 const root = path.resolve(__dirname, '..');
 const { kinds: CONDITION_KINDS, pokemonKinds: POKEMON_KINDS, RANKS } = globalThis.PTUPrerequisiteEngine;
 const { CAPABILITIES } = globalThis.PTUCapabilityEngine;
-const { applyChanges: applyVersion, diff } = globalThis.PTUVersionEngine;
+const { applyChanges: applyVersion, diff, isCustom, parentOf } = globalThis.PTUVersionEngine;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // Accepted fields, in their canonical order. `!` marks a required field.
@@ -30,7 +30,7 @@ const RULE_FIELDS = {
 };
 const omit = (fields, ...names) => Object.fromEntries(Object.entries(fields).filter(([name]) => !names.includes(name)));
 const FIELDS = {
-  version: { id: 'string!', name: 'string!', packs: 'array!', notes: 'string', draft: 'boolean' },
+  version: { id: 'string!', name: 'string!', author: 'string', from: 'string', packs: 'array!', notes: 'string', draft: 'boolean' },
   pack: { id: 'string!', name: 'string!', label: 'string!', scope: 'string!', pages: 'string', classes: 'array' },
   // What a patch does to the elements of the versions before it.
   changeFile: { classFeatures: 'array', grantedFeatures: 'array', items: 'array', changes: 'array' },
@@ -58,7 +58,7 @@ const FIELDS = {
   },
   ability: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
-    effect: 'string!', evasionBonus: 'number', capabilityBonuses: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
+    effect: 'string!', evasionBonus: 'number', capabilityBonuses: 'object', capabilityIncreases: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   move: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
@@ -72,7 +72,7 @@ const FIELDS = {
   // The first pack gives the rules they share. A patch only adds Poké Edges.
   pokeEdgeFile: { effect: 'string', sourcePage: 'string', categories: 'array', pokeEdges: 'array!' },
   pokeEdge: {
-    id: 'string!', name: 'string!', category: 'string!', tags: 'array', tutorPoints: 'number!', effect: 'string!', note: 'string', repeatable: 'boolean', maxTimes: 'number',
+    id: 'string!', name: 'string!', category: 'string!', tags: 'array', tutorPoints: 'number!', choice: 'object', applies: 'object', effect: 'string!', note: 'string', repeatable: 'boolean', maxTimes: 'number',
     dataNote: 'string', sourcePage: 'string!', prerequisites: 'string!', relations: 'object'
   },
   keyword: { id: 'string!', name: 'string!', effect: 'string', items: 'array', dataNote: 'string', sourcePage: 'string!' },
@@ -85,7 +85,7 @@ const FIELDS = {
   item: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
-    note: 'string', baseStat: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
+    note: 'string', baseStat: 'string', tutorPoints: 'number', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
   nature: { id: 'string!', name: 'string!', raise: 'string!', lower: 'string!' },
   // species: the name shared by the entries of its other forms or genders, when it isn't its own.
@@ -146,8 +146,9 @@ function parseYaml(text) {
   return structuredClone(parsedTexts.get(text));
 }
 
-// Loads the packs of the first `count` versions and checks the result. Returns the full catalogue and the list of versions.
-function loadVersion(dataDir, count) {
+// Loads the packs of a version and of those it builds on, and checks the result. Returns the full catalogue and the list of versions.
+// index: place of the version in the trunk file.
+function loadVersion(dataDir, index) {
   const problems = [];
   let hasPages = true; // false while reading a pack whose source has no pages
   const report = (where, message) => problems.push(`${where}: ${message}`);
@@ -190,7 +191,14 @@ function loadVersion(dataDir, count) {
   }
 
   const versions = readList('version', 'trunk.yaml');
-  const packDirs = versions.slice(0, count).flatMap(({ record }) => record.packs || []);
+  const trunk = versions.map(({ record }) => record), line = [];
+  trunk.forEach((version, at) => {
+    if (trunk.findIndex(({ id }) => id === version.id) !== at) report('trunk.yaml', `duplicate id "${version.id}"`);
+    if (isCustom(version) && !version.author?.trim()) report(`trunk.yaml › ${version.id}`, 'a custom version needs an "author"');
+    if (isCustom(version) && !parentOf(trunk, version)) report(`trunk.yaml › ${version.id}`, `"from" must name a version above it that has no "from" itself, not "${version.from}"`);
+  });
+  for (let version = trunk[index]; version; version = parentOf(trunk, version)) line.unshift(version);
+  const packDirs = line.flatMap(version => version.packs || []);
   const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {}, natures = [], experienceChart = {}, species = [];
 
   for (const dir of packDirs) {
@@ -389,6 +397,7 @@ function loadVersion(dataDir, count) {
     }
   }
   const ids = list => new Set(list.map(({ record }) => record.id));
+  const pokeEdgeIds = ids(pokeEdges);
   const featureIds = ids(features), edgeIds = ids(edges), classIds = ids(classes);
   const oneOf = (allowed, label) => value => allowed.includes(value) ? null : `unknown ${label} "${value}"`;
   const linkTo = (known, label) => value => known.has(value) ? null : `unknown ${label} "${value}"`;
@@ -439,6 +448,14 @@ function loadVersion(dataDir, count) {
     const where = `${file} › ${record.id}`, { category, tutorPoints, maxTimes = 1 } = record;
     if (!(pokeEdgeRules.categories || []).some(({ name }) => name === category)) report(where, `unknown category "${category}"`);
     if (![tutorPoints, maxTimes].every(value => Number.isInteger(value) && value > 0)) report(where, 'invalid "tutorPoints" or "maxTimes"');
+    const { choice, applies = {} } = record, capabilityIds = ids(capabilities), groups = new Set(capabilityGroups.map(group => group.name));
+    if (choice) {
+      const { label, of, options = [], group, minAc, owned, ...unknown } = choice, known = { skill: () => false, connection: () => false, move: () => false, evolutionMove: () => false, stat: option => STATS.includes(option), capability: option => capabilityIds.has(option) }[of];
+      if (typeof label !== 'string' || !known || !options.every(known) || Object.keys(unknown).length || (group !== undefined && !groups.has(group)) || (minAc !== undefined && !Number.isInteger(minAc)) || ![undefined, true].includes(owned)) report(where, 'invalid "choice"');
+    }
+    const whole = value => Number.isInteger(value) && value !== 0, flag = value => value === true;
+    const EFFECTS = { skillRanks: whole, freesRelations: flag, statPoints: whole, statPointsIn: value => Array.isArray(value) && value.every(stat => STATS.includes(stat)), baseStats: whole, stopsEvolution: flag, baseStatTotal: whole, abilitySlots: whole, freesConnectedMove: flag, ac: whole, teachesMove: flag, capability: whole };
+    for (const [key, value] of Object.entries(applies)) if (!EFFECTS[key]?.(value)) report(where, `invalid effect "${key}" in "applies"`);
   }
   checkCapabilities();
   checkAbilities();
@@ -463,7 +480,7 @@ function loadVersion(dataDir, count) {
       const where = `${file} › ${record.id}`, { category, slots = [], weaponType, weaponMoves = {}, variants = [], aliases = [], also, twoHanded } = record;
       const checks = [[ITEM_CATEGORIES.includes(category), 'category'], [slots.every(slot => SLOTS.includes(slot)), 'slots'], [!twoHanded || slots.join() === 'Main Hand', 'twoHanded'],
         [weaponType === undefined || WEAPON_TYPES.includes(weaponType), 'weaponType'], [Object.keys(weaponMoves).every(rank => weaponType && RANKS.includes(rank)), 'weaponMoves'],
-        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [record.baseStat === undefined || STATS.includes(record.baseStat), 'baseStat'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
+        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [record.baseStat === undefined || STATS.includes(record.baseStat), 'baseStat'], [record.tutorPoints === undefined || (Number.isInteger(record.tutorPoints) && record.tutorPoints > 0), 'tutorPoints'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
         [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote, record.placeholder].some(value => value !== undefined), 'effect']];
       for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
       for (const move of [...Object.values(weaponMoves), ...(record.move === undefined ? [] : [record.move])]) { const problem = knownMove(move); if (problem) report(where, problem); }
@@ -499,7 +516,11 @@ function loadVersion(dataDir, count) {
       if (given) record.capabilities = [{ capability: given.record.id }, ...(record.capabilities || [])];
     }
     for (const { record, file } of [...abilities, ...moves]) if (!capabilityLinksAreValid(record.capabilities)) report(`${file} › ${record.id}`, 'invalid "capabilities"');
-    for (const { record, file } of abilities) if (Object.keys(record.capabilityBonuses || {}).some(name => !CAPABILITIES.includes(name))) report(`${file} › ${record.id}`, 'unknown Capability');
+    for (const { record, file } of abilities) {
+      const { capabilityBonuses = {}, capabilityIncreases = {} } = record;
+      if (Object.keys(capabilityBonuses).some(name => !CAPABILITIES.includes(name))) report(`${file} › ${record.id}`, 'unknown Capability');
+      if (Object.entries(capabilityIncreases).some(([name, value]) => !Number.isInteger(value) || capabilityBonuses[name] === undefined)) report(`${file} › ${record.id}`, 'capabilityIncreases goes with capabilityBonuses');
+    }
   }
   // Naturewalk always names its terrains (Core p. 306): those its entry lists in this rules version.
   function terrainsAreValid(id, terrains) {
@@ -655,7 +676,8 @@ function loadVersion(dataDir, count) {
     }
   }
   for (const { record, file } of everything) {
-    if (!record.choice) continue;
+    // The choice of a Poké Edge depends on the Pokémon, and is checked with it.
+    if (!record.choice || pokeEdgeIds.has(record.id)) continue;
     const where = classIds.has(record.id) ? `${file} › choice` : `${file} › ${record.id} › choice`, ranks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), { label, of, plural = '', options, text, count = 1, countByFeatures = {}, skillRank, ...unknown } = record.choice;
     // Until what it names is in the catalogue, a choice can be free text.
     if (text !== undefined) {
@@ -740,7 +762,7 @@ function loadVersion(dataDir, count) {
   }
 
   // The conditions of a Poké Edge are about a Pokémon, and the others about the Trainer.
-  const pokeEdgeIds = ids(pokeEdges), kindsIn = value => value && typeof value === 'object' ? [...(Array.isArray(value) ? [] : CONDITION_KINDS.filter(kind => value[kind] !== undefined)), ...Object.values(value).flatMap(kindsIn)] : [];
+  const kindsIn = value => value && typeof value === 'object' ? [...(Array.isArray(value) ? [] : CONDITION_KINDS.filter(kind => value[kind] !== undefined)), ...Object.values(value).flatMap(kindsIn)] : [];
   // Objects and relations are edited together but published apart.
   const relations = { requires: {}, requiresByRank: {}, grants: {}, crafts: {} };
   for (const { record, file } of everything) {
@@ -775,20 +797,38 @@ function loadVersion(dataDir, count) {
   } };
 }
 
-// The first version in full, then what each later one changes. Every version is checked as a whole, but a draft isn't published.
-function loadCatalog(dataDir = path.join(root, 'data'), { drafts = false } = {}) {
-  const { catalog, versions } = loadVersion(dataDir, 1), steps = [];
-  let before = catalog;
-  for (let count = 2; count <= versions.length; count++) {
-    const { catalog: after } = loadVersion(dataDir, count), changes = diff(before, after);
-    // The order of the keys of a map has no meaning.
-    if (!isDeepStrictEqual(applyVersion(before, changes), after)) throw new Error(`The changes of "${versions[count - 1].id}" don't lead to its catalogue.`);
-    steps.push(changes);
-    before = after;
+// Characters refer to elements by id, so two versions that don't follow each other can't give the same id to two new elements.
+function checkNewIds(versions, catalogs) {
+  const owners = new Map();
+  for (const version of versions.slice(1)) {
+    const before = catalogs.get(parentOf(versions, version));
+    for (const [type, list] of Object.entries(catalogs.get(version))) {
+      if (!Array.isArray(list)) continue;
+      const known = new Set(before[type].map(element => element.id));
+      for (const { id } of list) {
+        if (!id || known.has(id)) continue;
+        const key = `${type} ${id}`, owner = owners.get(key);
+        if (owner && (isCustom(owner) || isCustom(version))) throw new Error(`"${owner.id}" and "${version.id}" both add "${id}" to ${type}: start the ids of a custom version with its own id.`);
+        owners.set(key, version);
+      }
+    }
   }
-  const firstDraft = versions.findIndex(version => version.draft), published = drafts || firstDraft < 0 ? versions : versions.slice(0, firstDraft);
-  if (firstDraft === 0 || (firstDraft > 0 && versions.slice(firstDraft).some(version => !version.draft))) throw new Error('A version that follows a draft is a draft too.');
-  return { ...catalog, versions: published.map(({ packs, draft, ...version }, index) => ({ ...version, ...(index && { changes: steps[index - 1] }) })) };
+}
+
+// The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.
+function loadCatalog(dataDir = path.join(root, 'data'), { drafts = false } = {}) {
+  const { catalog, versions } = loadVersion(dataDir, 0), catalogs = new Map([[versions[0], catalog]]), changes = new Map();
+  versions.slice(1).forEach((version, index) => {
+    const before = catalogs.get(parentOf(versions, version)), { catalog: after } = loadVersion(dataDir, index + 1), step = diff(before, after);
+    // The order of the keys of a map has no meaning.
+    if (!isDeepStrictEqual(applyVersion(before, step), after)) throw new Error(`The changes of "${version.id}" don't lead to its catalogue.`);
+    catalogs.set(version, after);
+    changes.set(version, step);
+  });
+  checkNewIds(versions, catalogs);
+  if (versions[0].draft || versions.some(version => !version.draft && parentOf(versions, version)?.draft)) throw new Error('A version that follows a draft is a draft too.');
+  const published = versions.filter(version => drafts || !version.draft);
+  return { ...catalog, versions: published.map(version => { const { packs, draft, ...shown } = version; return { ...shown, ...(changes.has(version) && { changes: changes.get(version) }) }; }) };
 }
 
 // One record per line, so a data change gives a readable Git diff.
