@@ -1,3 +1,9 @@
+## v0.4.175
+- The Pokédex has the Fantasy Pokémon Variants of *Game of Throhs* (pp. 31–36), as 31 species of their own: Antikythera, Clockwork, Fire Elemental, Haunted Armor, Homunculus, the Honedge Armory, Jousting, Outsider, Pegasus and Re-Cultured. They follow the species of the rules version in use.
+- A variant evolves into itself. One that the book only describes fully evolved, such as Golurk (Haunted Armor), is proposed beside the usual evolution, if the Game Master allows it.
+- The dossier shows the Feature of a Homunculus Reuniclus and the weapon Moves of the Honedge Armory. An Outsider Kabutops has a button for Phase Shift, which changes its Type, its High Ability and its Capability.
+- The rules of the variants and the Capability Machine Spirit are in full text.
+
 ## v0.4.174
 - CAPTURE, in the party tab, works out the Capture Rate of a wild Pokémon (Core p. 214) from its species, Level, Hit Points, Injuries, conditions and rarity, with the detail of each figure.
 - The 25 Poké Balls apply their modifier, and say whether their condition is met: Level, Love, Heavy, Fast, Moon, Repeat, Timer, Quick Ball… The Balls of the bag come first, and leave it once thrown.

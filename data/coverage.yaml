@@ -91,9 +91,9 @@
   entries:
     - { pages: 1–4, topic: "Cover, credits, contents, introduction", status: none }
     - { pages: 5–30, topic: "Fantasy campaigns: genres, settings, the supernatural", status: none }
-    - { pages: 31–33, topic: Fantasy Pokémon variants, status: missing, until: pokemon, also: "with a Capability of their own, Machine Spirit (p. 32)" }
-    - { pages: 34–35, topic: "Variants of Honedge, Samurott, Kabutops and Rapidash", status: transcribed, also: only their new Moves and Ability; the variants wait for the Pokédex }
-    - { pages: 36, topic: Variants of Cofagrigus, status: missing, until: pokemon }
+    - { pages: 31–33, topic: Fantasy Pokémon variants, status: transcribed, also: "with their species, in variants.yaml. The Boss Template and Origin Anima (p. 31) are for the Game Master" }
+    - { pages: 34–35, topic: "Variants of Honedge, Samurott, Kabutops and Rapidash", status: transcribed, also: "with their species, in variants.yaml" }
+    - { pages: 36, topic: Variants of Cofagrigus, status: transcribed, also: "with their species, in variants.yaml" }
     - { pages: 37–43, topic: Alchemy and Alchemized Items, status: transcribed }
     - { pages: 44–45, topic: Arcane Weapons and their Moves, status: transcribed }
     - { pages: 46, topic: Introduction to the Classes, status: none }

@@ -35,6 +35,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
   experience-chart.yaml     Total Experience needed for each Pokémon Level, 1 to 100 (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
+  variants.yaml             Species made from others (optional)
 03-pokedex/                 Same layout, and the species
   species/<type>.yaml       Families whose first stage has this first Type
   changes.yaml              New items of sections that exist
@@ -147,9 +148,21 @@ relations:
 | `any: [...]`, `all: [...]` | Groups conditions |
 | `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
 
+## Variants
+
+`variants.yaml` holds species made from others, such as the Pegasus. The build makes an entry from each one and from the species of the rules version, after every patch: `{id: pegasus, name: Pegasus, species: [rapidash]}` gives `rapidash-pegasus`, “Rapidash (Pegasus)”. Only write what changes. The `rule` of the file is the reference rule that explains them.
+
+- `types`, `capabilities` (those with a figure), `addCapabilities` and `removeCapabilities` (the Special ones), `swapStats: [Special Attack, Defense]`.
+- `replaceAbilities: {plus: technician}` changes the slot that has this Ability, `addAbilities: {advanced: [id]}` adds one, and `abilities` replaces them all.
+- `replaceMoves: {haze: ingrain}` gives the new Move the Level of the old one; a list gives several. `addMoves: {42: [giga-drain]}` adds Moves at a Level. These only change the Level Up list. `switchMoves` changes a Move in every list.
+- `trainerFeature` is a Feature the Pokémon gains, `livingWeapon: {adept: id, master: id}` the Moves it gives when wielded, and `shift: {ability, to}` the variant that an Ability turns it into.
+- `note` is for the player, about what the book leaves to the Game Master. `dataNote` explains a reading of the book.
+
+The evolution is worked out. Stages with the same variant `id` follow each other, and `evolvesFrom` names another `id` for the stage before, with the `condition` to evolve. A stage without the variant is the usual species.
+
 ## Pictures of the species
 
-`sprites.yaml` gives the picture of each species, for every rules version: its number in the PokeAPI collection, or the `https` address of another picture, such as that of a species of a custom version. A species without one shows the icon of its Type. A test checks that those of the trunk all have one. `forms` does the same for the forms of a Scene, by species then by the name of the form. `frames` tells where each Pokémon stands in its small picture, so that the storage shows it whole and as large as possible; without one, the picture is shown as it is. To take new pictures of the collection, change the commit in `source` and measure the frames again: the box around the visible pixels of the normal and shiny pictures.
+`sprites.yaml` gives the picture of each species, for every rules version: its number in the PokeAPI collection, or the `https` address of another picture, such as that of a species of a custom version. A species without one shows the icon of its Type, and a variant has that of the species it is made from. A test checks that those of the trunk all have one. `forms` does the same for the forms of a Scene, by species then by the name of the form. `frames` tells where each Pokémon stands in its small picture, so that the storage shows it whole and as large as possible; without one, the picture is shown as it is. To take new pictures of the collection, change the commit in `source` and measure the frames again: the box around the visible pixels of the normal and shiny pictures.
 
 ## Features and Pokémon
 

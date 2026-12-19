@@ -92,7 +92,14 @@ const FIELDS = {
   species: {
     id: 'string!', name: 'string!', species: 'string', types: 'array!', legendary: 'boolean', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string', size: 'string', weight: 'string',
     weightClass: 'number|string', genderRatio: 'number|string!', eggGroups: 'array!', hatchDays: 'number', diet: 'array!', habitat: 'array!', capabilities: 'object!', capabilityNotes: 'object',
-    specialCapabilities: 'array', skills: 'object!', levelUpMoves: 'object', signatureMoves: 'array', tmMoves: 'array', eggMoves: 'array', tutorMoves: 'array', tmTutorMoves: 'array', heartScaleMoves: 'array', forms: 'array',
+    specialCapabilities: 'array', variantOf: 'string', rule: 'string', trainerFeature: 'string', livingWeapon: 'object', shift: 'object', skills: 'object!', levelUpMoves: 'object', signatureMoves: 'array', tmMoves: 'array', eggMoves: 'array', tutorMoves: 'array', tmTutorMoves: 'array', heartScaleMoves: 'array', forms: 'array',
+    note: 'string', dataNote: 'string', sourcePage: 'string!'
+  },
+  // Species made from others, with what changes: see "Variants" in data/README.md.
+  variantFile: { rule: 'string', variants: 'array!' },
+  variant: {
+    id: 'string!', name: 'string!', species: 'array!', evolvesFrom: 'string', condition: 'string', types: 'array', swapStats: 'array', abilities: 'object', replaceAbilities: 'object', addAbilities: 'object',
+    replaceMoves: 'object', switchMoves: 'object', addMoves: 'object', capabilities: 'object', addCapabilities: 'array', removeCapabilities: 'array', trainerFeature: 'string', livingWeapon: 'object', shift: 'object',
     note: 'string', dataNote: 'string', sourcePage: 'string!'
   },
   speciesForm: {
@@ -101,6 +108,8 @@ const FIELDS = {
   }
 };
 // What a placeholder must still have. Its rules come with a later version.
+// The lists of Moves of a species, beside those of its Levels.
+const MOVE_FIELDS = ['tmMoves', 'eggMoves', 'tutorMoves', 'tmTutorMoves'];
 const PLACEHOLDER_FIELDS = ['id', 'name', 'group', 'placeholder', 'type', 'sourcePage'];
 
 const SKILLS = [
@@ -200,7 +209,7 @@ function loadVersion(dataDir, index) {
   });
   for (let version = trunk[index]; version; version = parentOf(trunk, version)) line.unshift(version);
   const packDirs = line.flatMap(version => version.packs || []);
-  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {}, natures = [], experienceChart = {}, species = [];
+  const sources = [], classes = [], edges = [], features = [], grantedFeatures = [], abilities = [], abilityKeywords = [], moves = [], moveKeywords = [], rangeKeywords = [], skills = [], rules = [], itemSections = [], items = [], pokeEdges = [], pokeEdgeRules = {}, capabilities = [], capabilityGroups = [], damageChart = {}, natures = [], experienceChart = {}, species = [], variants = [];
 
   for (const dir of packDirs) {
     const packFile = `${dir}/pack.yaml`, pack = read(packFile);
@@ -259,6 +268,10 @@ function loadVersion(dataDir, index) {
     for (const name of fs.existsSync(speciesDir) ? fs.readdirSync(speciesDir).sort() : []) {
       for (const { record, file } of readList('species', `${dir}/species/${name}`)) species.push({ file, record: { ...record, source } });
     }
+    const variantFile = `${dir}/variants.yaml`, variantData = fs.existsSync(path.join(dataDir, variantFile)) ? read(variantFile) : null;
+    if (variantData && checkRecord('variantFile', variantData, variantFile)) {
+      for (const record of variantData.variants) if (checkRecord('variant', record, variantFile)) variants.push({ file: variantFile, record, source, rule: variantData.rule });
+    }
     for (const [name, chart] of [['damage-chart', damageChart], ['experience-chart', experienceChart]]) {
       if (fs.existsSync(path.join(dataDir, dir, `${name}.yaml`))) Object.assign(chart, read(`${dir}/${name}.yaml`));
     }
@@ -291,7 +304,58 @@ function loadVersion(dataDir, index) {
     }
     for (const file of patches) applyPatch(file, source);
   }
+  addVariants();
   hasPages = true;
+
+  // The variants come last, so that they follow every change of the species they are made from.
+  function addVariants() {
+    const usual = new Map(species.map(entry => [entry.record.id, entry.record])), form = record => `(${record.name})`;
+    for (const { file, record, source, rule } of variants) {
+      const before = record.species.map(id => usual.get(id));
+      record.species.forEach((id, index) => { if (!before[index]) report(`${file} › ${record.id}`, `unknown species "${id}"`); });
+      const parents = before.filter(Boolean), added = Object.values(record.addMoves || {}).flat();
+      // A Move that only some versions of the list have can be given by addMoves in the others.
+      const gone = field => Object.entries(record[field] || {}).filter(([id, by]) => !added.includes(by) && !parents.some(parent => variantMoves(parent, field).includes(id))).map(([id]) => id);
+      for (const field of ['replaceMoves', 'switchMoves']) if (gone(field).length) report(`${file} › ${record.id}`, `"${gone(field).join(', ')}" of "${field}" isn't in the Move List of ${record.species.join(', ')}`);
+      for (const parent of parents) species.push({ file, record: variantOf(parent, record, source, rule) });
+    }
+    // The variants of a species that a stage of this one can have: its own, the one it evolves from, or those that evolve from it.
+    function related(name, own) {
+      const same = variants.filter(({ record }) => record.species.some(id => usual.get(id)?.name === name)).map(({ record }) => record), exact = same.find(record => record.id === own.id) || same.find(record => record.id === own.evolvesFrom);
+      return exact ? [exact] : same.filter(record => record.evolvesFrom === own.id);
+    }
+    function variantEvolution(parent, own) {
+      const steps = [];
+      for (const step of parent.evolution) {
+        const found = related(step.species, own);
+        if (!found.length) steps.push(step);
+        else if (!step.form) steps.push(...found.map(record => ({ ...step, form: form(record), ...(record.condition && { condition: [step.condition, record.condition].filter(Boolean).join(', ') }) })));
+      }
+      return steps;
+    }
+    function variantOf(parent, own, source, rule) {
+      const { forms, changedBy, signatureMoves = [], heartScaleMoves = [], note, ...record } = structuredClone(parent), where = `variants › ${own.id}`;
+      const matches = (slot, id) => slot === id || slot?.ability === id || Boolean(slot?.options?.some(option => matches(option, id)));
+      const abilities = own.abilities || Object.fromEntries(Object.entries(record.abilities).map(([tier, slots]) => [tier, [...slots.map(slot => Object.entries(own.replaceAbilities || {}).find(([id]) => matches(slot, id))?.[1] ?? slot), ...(own.addAbilities?.[tier] || [])]]));
+      for (const id of Object.keys(own.replaceAbilities || {})) if (!Object.values(record.abilities).flat().some(slot => matches(slot, id))) report(where, `"${id}" isn't an Ability of ${parent.name}`);
+      const replace = (list, moves = {}) => [...new Set(list.flatMap(id => moves[id] ?? id))], levels = { ...record.levelUpMoves };
+      for (const [level, ids] of Object.entries(levels)) levels[level] = replace(replace(ids, own.replaceMoves), own.switchMoves);
+      for (const [level, ids] of Object.entries(own.addMoves || {})) levels[level] = [...new Set([...(levels[level] || []), ...ids])];
+      for (const field of MOVE_FIELDS) if (record[field]) record[field] = replace(record[field], own.switchMoves);
+      const learned = new Set([...Object.values(levels), ...MOVE_FIELDS.map(field => record[field] || [])].flat()), kept = list => replace(list, own.switchMoves).filter(id => learned.has(id));
+      const baseStats = { ...record.baseStats }, [first, second] = own.swapStats || [];
+      if (first) [baseStats[first], baseStats[second]] = [baseStats[second], baseStats[first]];
+      const special = (record.specialCapabilities || []).filter(link => !own.removeCapabilities?.includes(link.capability || link)), named = [...new Set([...special, ...(own.addCapabilities || [])])];
+      for (const id of own.removeCapabilities || []) if (!record.specialCapabilities?.some(link => (link.capability || link) === id)) report(where, `"${id}" isn't a Capability of ${parent.name}`);
+      return {
+        ...record, id: `${parent.id}-${own.id}`, name: `${parent.name} ${form(own)}`, species: parent.species || parent.name, variantOf: parent.id, ...(rule && { rule }), types: own.types || record.types, baseStats, abilities, evolution: variantEvolution(parent, own),
+        capabilities: { ...record.capabilities, ...own.capabilities }, specialCapabilities: named, levelUpMoves: levels, ...(signatureMoves.length && { signatureMoves: kept(signatureMoves) }), ...(heartScaleMoves.length && { heartScaleMoves: kept(heartScaleMoves) }),
+        ...Object.fromEntries(['trainerFeature', 'livingWeapon', 'dataNote'].filter(field => own[field]).map(field => [field, own[field]])), ...(own.shift && { shift: { ...own.shift, to: `${parent.id}-${own.shift.to}` } }),
+        ...((note || own.note) && { note: [note, own.note].filter(Boolean).join('\n') }), sourcePage: own.sourcePage, source
+      };
+    }
+    function variantMoves(parent, field) { return [...Object.values(parent.levelUpMoves || {}).flat(), ...(field === 'switchMoves' ? MOVE_FIELDS.flatMap(name => parent[name] || []) : [])]; }
+  }
 
   // changes.yaml, or the files of changes/ for a large patch.
   function patchFiles(dir) {
@@ -614,6 +678,7 @@ function loadVersion(dataDir, index) {
     const forms = new Set(species.filter(({ record }) => record.species).map(({ record }) => record.name));
     const figures = new Map(capabilities.filter(({ record }) => record.value).map(({ record }) => [record.id, record])), dice = /^\d+d6(?:[+-]\d+)?(?: \(.+\))?$/;
     const whole = value => Number.isInteger(value), strings = list => list === undefined || list.every(value => typeof value === 'string');
+    const speciesIds = ids(species), featureList = new Set([...ids(features), ...ids(grantedFeatures)]), ruleIds = ids(rules);
     for (const { record, file } of species) {
       const where = `${file} › ${record.id}`;
       const check = (valid, field, value) => { if (!valid) report(where, `invalid "${field}" ${JSON.stringify(value)}`); };
@@ -638,6 +703,9 @@ function loadVersion(dataDir, index) {
         }
       };
       checkBody(record);
+      for (const [field, known] of [['variantOf', speciesIds], ['trainerFeature', featureList], ['rule', ruleIds]]) check(record[field] === undefined || known.has(record[field]), field, record[field]);
+      if (record.shift) { only(record.shift, 'shift', 'ability', 'to'); known('ability', record.shift.ability); check(speciesIds.has(record.shift.to), 'shift', record.shift.to); }
+      if (record.livingWeapon) { only(record.livingWeapon, 'livingWeapon', 'adept', 'master'); Object.values(record.livingWeapon).forEach(id => known('move', id)); }
       check(sameList(Object.keys(record.abilities), ['basic', 'advanced', 'high']), 'abilities', record.abilities);
       Object.values(record.abilities).flat().forEach(checkAbility);
       for (const step of record.evolution) {
@@ -883,14 +951,14 @@ function checkNewIds(versions, catalogs) {
 // Pictures of the species, shared by every version: see data/sprites.yaml.
 function loadSprites(dataDir) {
   const file = path.join(dataDir, 'sprites.yaml');
-  if (!fs.existsSync(file)) return {};
+  if (!fs.existsSync(file)) return null;
   const { source, species, forms = {}, frames = {}, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
   const pictures = [...Object.entries(species || {}), ...Object.entries(forms).flatMap(([id, list]) => Object.entries(list).map(([name, picture]) => [`${id} ${name}`, picture]))];
   const wrong = pictures.filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
   const numbers = new Set(pictures.map(([, picture]) => String(picture))), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
   wrong.push(...Object.entries(frames).filter(([number, [left, top, width, height, ...more]]) => !numbers.has(number) || more.length || !inside(left, width) || !inside(top, height)).map(([number]) => `frame ${number}`));
   if (!isAddress(source) || Object.keys(unknown).length || wrong.length) throw new Error(`sprites.yaml: invalid ${wrong.join(', ') || 'source or field'}`);
-  return { sprites: { source, species, forms, frames } };
+  return { source, species, forms, frames };
 }
 
 // The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.
@@ -906,7 +974,10 @@ function loadCatalog(dataDir = path.join(root, 'data'), { drafts = false } = {})
   checkNewIds(versions, catalogs);
   if (versions[0].draft || versions.some(version => !version.draft && parentOf(versions, version)?.draft)) throw new Error('A version that follows a draft is a draft too.');
   const published = versions.filter(version => drafts || !version.draft);
-  return { ...catalog, ...loadSprites(dataDir), versions: published.map(version => { const { packs, draft, ...shown } = version; return { ...shown, ...(changes.has(version) && { changes: changes.get(version) }) }; }) };
+  // A variant has the picture of the species it is made from, unless it has its own.
+  const sprites = loadSprites(dataDir);
+  if (sprites) for (const { species } of catalogs.values()) for (const { id, variantOf } of species) if (variantOf && sprites.species[variantOf]) sprites.species[id] ??= sprites.species[variantOf];
+  return { ...catalog, ...(sprites && { sprites }), versions: published.map(version => { const { packs, draft, ...shown } = version; return { ...shown, ...(changes.has(version) && { changes: changes.get(version) }) }; }) };
 }
 
 // One record per line, so a data change gives a readable Git diff.

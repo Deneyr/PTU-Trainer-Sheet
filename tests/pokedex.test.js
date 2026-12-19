@@ -16,12 +16,13 @@ const LISTS = ['abilities', 'moves', 'capabilities', 'items'];
 const ids = Object.fromEntries(LISTS.map(list => [list, new Set(catalog[list].map(item => item.id))]));
 
 test('every page of a species has its entry', () => {
-  const pages = catalog.species.flatMap(item => item.sourcePage.split('–').map(Number));
+  const entries = catalog.species.filter(item => !item.variantOf);   // those of GoT are in variants.test.js
+  const pages = entries.flatMap(item => item.sourcePage.split('–').map(Number));
   // Page 682 introduces the Legendary Pokémon. Meowstic has one entry for each gender on page 511.
   const expected = Array.from({ length: 736 }, (_, index) => 12 + index).filter(page => page !== 682);
   assert.deepEqual([...new Set(pages)].sort((a, b) => a - b), expected);
-  assert.deepEqual(catalog.species.filter(item => item.sourcePage === '511').map(item => item.name), ['Meowstic (F)', 'Meowstic (M)']);
-  assert.equal(catalog.species.length, 735);
+  assert.deepEqual(entries.filter(item => item.sourcePage === '511').map(item => item.name), ['Meowstic (F)', 'Meowstic (M)']);
+  assert.equal(entries.length, 735);
 });
 
 test('an entry has what its page prints', () => {

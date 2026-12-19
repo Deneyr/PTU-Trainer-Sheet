@@ -1,0 +1,12 @@
+# Game of Throhs: Capabilities
+
+groups: []
+capabilities:
+  - id: machine-spirit
+    name: Machine Spirit
+    group: Special
+    effect: >-
+      This Capability allows the Clockwork Porygon to influence and control simple machines around it, much like a normal
+      Porygon can control electronics. However, it cannot “jump in” and possess a machine the same way its modern-day
+      variant does.
+    sourcePage: "32"

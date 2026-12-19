@@ -1,0 +1,243 @@
+# Game of Throhs: Reference rules
+
+- id: fantasy-pokemon-variants
+  name: Fantasy Pokémon Variants
+  group: Managing Pokémon
+  effect: There are a few Pokémon species that assume a certain level of scientific advancement that might seem
+    problematic for a fantasy game. Fret not, because we’ll be discussing those species here and how you can make them
+    more setting appropriate. Also here are a few other fantasy variants to spice up a few species, and present some
+    ideas you could extend to additional ones as well!
+  items:
+    - name: The Antikythera Pokémon
+      text: >-
+        This set of variant Pokémon is based on the Antikythera Mechanism, an ancient device used for predicting the
+        movements of cosmic bodies and a precursor to analog computers. Mysterious devices created by ancient
+        civilizations are a dime a dozen in fantasy settings, and they provide a way to integrate oddball or
+        anachronistic Pokémon into a campaign in an interesting way. This machine has three Pokémon as its primary
+        components.
+
+        The Klink line makes up the bulk of the device, ancient rusted gears which representing mechanical knowledge
+        beyond what one might expect of civilizations of the time. Unlike normal versions of the Klink family, these
+        Pokémon cluster into larger groups, sometimes comprising up to a dozen gears constantly churning towards a
+        mysterious purpose.
+
+        Unown engraved upon the surface of the machine may come to life to observe those who examine the machine and are
+        thought to provide instructions for operation or ways to read the information it uncovers. Whatever the standard
+        written language is for your setting, these Unown are not in that language. You could choose to use Greek
+        letters, Chinese characters, or even make something up all your own.
+
+        Voltorb are used as an arcane power source for this machine, and they are the only aspect of this write-up that
+        isn’t based on a detail of the real Antikythera Mechanism. In addition to harnessing Electricity in some novel
+        way for the device, these Voltorb seem to be linked to the Sun and Moon, and possibly other cosmic bodies.
+        Researchers presume that they serve some purpose in the astronomical applications of the machine.
+
+        Mechanics:
+
+        » Klink: Lose Plus/Minus for Technician. Lose Early Bird. Targeting System becomes an Advanced Ability. The High
+        Ability becomes Cluster Mind. Replace Charge Beam with Spark, Mirror Shot with Magnet Bomb, Discharge with Wild
+        Charge, and Hyper Beam with Meteor Mash.
+
+        » Unown: No mechanical changes here, only a fluff one on the side of both Unown and Rune Masters.
+
+        » Voltorb: Becomes Electric/Fairy Type. Replace Soundproof with choice of Starlight or Sunglow. Replace Rollout
+        with Moonlight or Morning Sun. Replace Swift with Dazzling Gleam. Replace Gyro Ball with Moonblast.
+    - name: Clockwork Porygon
+      text: >-
+        Porygon is a tricky Pokémon to implement in historical settings for obvious reasons. Digital computers didn’t
+        exist until very recently in human history, and Porygon are practically wedded to those technologies. However,
+        this variant is based upon analog computers, of which we have uncovered examples dating back to antiquity.
+
+        While not much appears to be different at first glance, a closer examination of the Pokémon reveals that it is
+        made from stained glass rather than a futuristic plastic compound, and one can just barely make out the movement
+        of myriad cogs and gears on the inside.
+
+        Mechanics: Loses Wired for the Machine Spirit Capability. This Capability allows the Clockwork Porygon to
+        influence and control simple machines around it, much like a normal Porygon can control electronics. However, it
+        cannot “jump in” and possess a machine the same way its modern-day variant does.
+    - name: Fire Elemental Chandelure
+      text: >-
+        Beings of pure elemental essence are surprisingly short in supply in the Pokémon world, for all its focus on
+        elemental Types. However, it’s fairly easy to create such creatures by stripping away the Ghost-Typing from
+        certain species and treating them as pure manifestations of their secondary Type.
+
+        This approach can be used for other elementals as well, such as turning a Rotom into a lightning elemental or a
+        Jellicent into a water elemental.
+
+        Mechanics: Becomes pure Fire-Type. Replace Soulstealer with Fox Fire, and Infiltrator with Heat Mirage. Replace
+        Night Shade with Swift, Imprison with Incinerate, Hex with Fiery Dance, Curse with Morning Sun, and Shadow Ball
+        with Solar Beam.
+
+        Loses Phasing, Invisibility, and Dead Silent. Gains Amorphous.
+    - name: Haunted Armor Golurk
+      text: >-
+        It is said there once lived a great king who always received his audience alone in his throne room and kept no
+        personal guard. Through years of courtly intrigue, threats from foreign nations, and even unrest and near-civil
+        war, he persisted in this policy and yet he never fell prey to any threat to his person. Some stories sing
+        praises of the king’s martial prowess and champion the notion that his ability in single combat was too great
+        for any assassin to overcome, no matter their preparations or advantage in numbers.
+
+        However, the truth is much simpler. Lining the walls of his throne room were the suits of armor belonging to all
+        the greatest heroes and warriors of his kingdom. Every time a knight of legend fell in battle, the king would
+        send his magisters to seek and bind the soul of the fallen knight to the armor they wore in life, to become
+        eternal sentinels and secret guardians for his throne room.
+
+        This Golurk variant takes on the appearance of a suit of armor, rather than a golem or automation, and when it
+        is inactive, it is virtually indistinguishable from an ordinary suit of armor. It can be used in a dungeon crawl
+        campaign as an ambush encounter to keep players on their toes, or as guardians to an ancient and sacred place.
+        These Golurks are often paired with the Honedge line, and together, they are a devastating combination.
+
+        Mechanics: Becomes Ghost/Steel Type. Gains the Wielder Capability. Replace Iron Fist with Bulletproof, Klutz
+        with Sturdy, and No Guard with Parry. Replace Mud-Slap with Bullet Punch, Magnitude with Iron Head, and
+        Earthquake with Meteor Mash.
+    - name: Homunculus Reuniclus
+      text: >-
+        The Solosis line of Pokémon were invented as part of an experiment in creating artificial humans. The products
+        were anything but human, but remnants of the project or instructions for their creation can be found in the
+        ruins of deserted alchemists’ labs, waiting to be rediscovered. Each Solosis has an intense desire to become
+        more human, and when they find a Trainer, they will do everything in their power to emulate the qualities that
+        they believe constitute humanity.
+
+        This variety of Solosis cannot reach its fully-evolved state without the help of a human teaching it and showing
+        it how to act more human. It will latch onto them and the values and desires they teach, which influences their
+        final evolutionary form.
+
+        Mechanics: This Solosis variant is Normal-Type and has the following changes to its Move List: Psywave becomes
+        Sonic Boom, Psyshock becomes Swift, Future Sight becomes Trump Card, Psychic becomes Hyper Beam, Heal Block
+        becomes Recycle, and Wonder Room becomes Lucky Chant.
+
+        However, in order to evolve into a Reuniclus, this variant needs to learn and embrace a type of desire that it
+        considers formative to its humanity. The desire it embraces determines the Type it becomes upon evolving into a
+        Reuniclus, with its Move List changing accordingly. A fully realized Homunculus Reuniclus also gains a Trainer
+        Feature based on the desire they embraced. For the purposes of this variant, when such a Feature refers to “your
+        Pokémon”, it instead affects this Reuniclus only.
+
+        The five types of desire are: desire for knowledge, desire for pleasure, desire for power, desire for belonging,
+        and desire for freedom. Use the table below as a reference. Note that a Reuniclus that embraces a desire for
+        pleasure retains its Normal Typing and Moves and that a desire for knowledge has different Moves than the
+        original despite having the same Psychic-Type.
+    - name: Desire for knowledge
+      text: "Psychic Type · Level 1 Psywave · Level 25 Psyshock · Level 31 Psychic · Level 39 Psycho Boost · Level 54 Miracle
+        Eye · Level 59 Role Play · Feature: Echoes of the Future"
+    - name: Desire for pleasure
+      text: "Normal Type · Level 1 Sonic Boom · Level 25 Swift · Level 31 Trump Card · Level 39 Hyper Beam · Level 54 Recycle
+        · Level 59 Lucky Chant · Feature: Dietician"
+    - name: Desire for power
+      text: "Dragon Type · Level 1 Dragon Rage · Level 25 Dragon Breath · Level 31 Dragon Pulse · Level 39 Draco Meteor ·
+        Level 54 Snatch · Level 59 Mimic · Feature: Deadly Gambit"
+    - name: Desire for belonging
+      text: "Fairy Type · Level 1 Fairy Wind · Level 25 Dazzling Gleam · Level 31 Moonblast · Level 39 Light of Ruin · Level
+        54 Attract · Level 59 Misty Terrain · Feature: Go, Fight, Win!"
+    - name: Desire for freedom
+      text: "Flying Type · Level 1 Gust · Level 25 Air Cutter · Level 31 Air Slash · Level 39 Hurricane · Level 54 Defog ·
+        Level 59 Tailwind · Feature: Burst of Speed"
+    - name: Honedge Armory
+      text: >-
+        In most ordinary Pokémon campaigns, a sword is just a sword, and it doesn’t particularly matter if a character
+        is wielding a katana, a jian, a scimitar, or some other type of sword. Players in a fantasy campaign,
+        particularly one with specific cultural inspirations, will be more discerning and may even pursue a Honedge with
+        a particular model of sword, rather than the default claymore-like appearance, on their own initiative.
+
+        Similar to the Cofagrigus and Samurott variants presented in this chapter, this variant is primarily designed to
+        help you resolve cultural inconsistencies that may come from using particular Pokémon in your campaign.
+
+        Mechanics: The following variants are mechanically identical to the original Honedge line except for two crucial
+        differences. They each switch out King’s Shield for a different Shield Move, and they grant different Moves when
+        being wielded as a Living Weapon.
+    - name: Duelist’s Honedge
+      text: >-
+        This variant begins as a thin rapier, evolves into a pair of daggers as Doublade, and then finally becomes a
+        rapier paired with a sword breaker as Aegislash.
+
+        » Honedge’s Adept Move: Pierce!
+
+        » Doublade’s Adept Move: Cheap Shot
+
+        » Aegislash’s Adept Move: Pierce!
+
+        » Aegislash’s Master Move: Riposte
+
+        » Shield Move: Blade Trap
+    - name: Spartan’s Honedge
+      text: >-
+        This variant begins as a thick kopis, becomes two smaller xiphos swords when it evolves into Doublade, and then
+        becomes a kopis again as Aegislash, paired with the iconic aspis shield used by Spartan hoplites. In its final
+        form, Aegislash tends to use its shield for offense just as much as it does its blade half.
+
+        » Honedge’s Adept Move: Wounding Strike
+
+        » Doublade’s Adept Move: Pierce!
+
+        » Aegislash’s Adept Move: Wounding Strike
+
+        » Aegislash’s Master Move: Titanic Slam
+
+        » Shield Move: Phalanx
+    - name: Jousting Samurott
+      text: >-
+        As hinted by its name, Samurott is based on the samurai warriors of Japanese history, which makes it a good
+        candidate for a variant Pokémon in more western-inspired settings. Rather than using its horn for cutting
+        attacks like Fury Cutter and Slash, this variant is based on European knights and jousting.
+
+        In terms of appearance, Samurott’s “armor” and “helmet” take on the appearance of European plate mail, including
+        a pseudo-visor over its eyes to help protect them.
+
+        Mechanics: Becomes Water/Steel Type and swaps Special Attack and Defense in its Base Stats. Replace Fury Cutter
+        with Drill Peck, replace Slash with Iron Head, replace Swords Dance with Iron Defense. Replace the Inner Focus
+        Ability with Run Up.
+    - name: Outsider Kabutops
+      text: >-
+        Extraplanar beings are a staple of fantasy works, whether they be eldritch entities whose very existence tears
+        apart reality, or simpler more benign but still mysterious beings who hail from worlds quite different from our
+        own. This Kabutops belongs to the former category, and it is well known for slaying mages who act with hubris
+        and recklessness in their study of other worlds and dimensions.
+
+        Adding to its fearsome appearance, its form is unstable and erratic in the Pokémon world, as alien forms of
+        matter and magic struggle to maintain a persistent state of being in a world of Pokémon’s Elemental Types. In
+        one moment, it is ephemeral, easily floating through walls in pursuit of fleeing victims or to make a quick
+        escape itself. In the next, it becomes jagged and deadly, a mess of shadowy blades that easily seek out weak
+        points in even the most well-armored opponent.
+
+        Mechanics: Becomes Rock/Dark-Type or Rock/Ghost-Type. Phase Shift becomes its only Basic Ability. Its Advanced
+        Abilities are Sturdy, Shadow Tag, and Battle Armor. Its High Ability depends on its current typing. As a
+        Ghost-Type, it has Fade Away. As a Dark-Type, it has Super Luck.
+
+        Replace Aqua Jet with Shadow Sneak, Mega Drain with Pursuit, Slash with Shadow Claw, Ancient Power with Stone
+        Edge, Wring Out with Phantom Force.
+    - name: Pegasus Rapidash
+      text: >-
+        This one is a bit of a no-brainer. The Pegasus is one of the most well-known and recognized mythological
+        creatures, and it is quite easy to imagine the majestic Rapidash as having a winged variant that soars through
+        the sky. Of course, this raises questions of where such creatures came from. They could be magical experiments
+        conducted between wizards and Pokémon Breeders to serve a royal army, or perhaps they’re the creations of bored
+        Gods. Either way, in a setting where these variant Pokémon exist, they are sure to change the face of warfare.
+
+        Mechanics: Becomes Fire/Flying Type. Gains a Sky Speed of 6 as Ponyta and 9 as Rapidash. Add Wing Attack as a
+        Level 10 Move. Replace Take Down with Acrobatics, and replace Fury Attack with Brave Bird.
+    - name: Re-Cultured Cofagrigus
+      text: >-
+        In a modern setting with a well-connected world, it’s easy to take a Pokémon that makes a very specific cultural
+        reference like Cofagrigus and explain it away as having been discovered in a faraway land and popularized and
+        spread later.
+
+        However, in many historical settings, such Pokémon are difficult to account for and may be jarring to the
+        overall feel of the setting. In this case, a variant Cofagrigus simply has a different funeral receptacle,
+        rather than a sarcophagus, fitting for whatever best matches the culture and setting in your campaign. Don’t
+        forget to change the base form Yamask’s death mask to be appropriate to your campaign’s setting.
+
+        Mechanics: Re-Cultured Cofagrigus have a Type Shift, the appropriate Move List changes, and a replacement for
+        their Sand Veil Ability. You may rename Mummy to be culturally appropriate for your game. Here are some
+        examples.
+
+        » Coffin Cofagrigus: This Cofagrigus has a wooden coffin rather than a sarcophagus. Ghost/Grass Type. Loses Sand
+        Veil for Pressure. Replace Haze with Ingrain, Ominous Wind with Energy Ball, and add Giga Drain as a Level 42
+        Move. Adjust TM and Tutor Lists according to this new Type.
+
+        » Burial Tomb Cofagrigus: This Cofagrigus is encased in a stone coffin. Ghost/Rock Type. Loses Sand Veil for
+        Sturdy. Replace Haze with Stealth Rock, Ominous Wind with Ancient Power, and add Earth Power as a Level 42 Move.
+        Adjust TM and Tutor Lists according to this new Type.
+
+        » Funeral Pyre Cofagrigus: This Cofagrigus is composed of burning sticks and other bits of wood in the shape of
+        a coffin, with a visible skull up top. Ghost/Fire Type. Loses Sand Veil for Flash Fire. Replace Haze with Fire
+        Spin, Ominous Wind with Flame Burst, and add Flamethrower as a Level 42 Move. Adjust TM and Tutor Lists
+        according to this new Type.
+  sourcePage: 31–36

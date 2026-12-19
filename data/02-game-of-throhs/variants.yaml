@@ -1,0 +1,234 @@
+# Game of Throhs: Fantasy Pokémon Variants (pp. 31-36)
+#
+# Each one is made from the species of the rules version in use: see “Variants” in data/README.md. A variant keeps itself on
+# evolving. One that the book only describes fully evolved comes from the usual species before it.
+
+rule: fantasy-pokemon-variants
+variants:
+  - id: antikythera
+    name: Antikythera
+    species: [klink, klang, klinklang]
+    replaceAbilities: {plus: technician, targeting-system: cluster-mind}
+    addAbilities: {advanced: [targeting-system]}
+    replaceMoves: {charge-beam: spark, mirror-shot: magnet-bomb, discharge: wild-charge, hyper-beam: meteor-mash}
+    dataNote: The book also takes away Early Bird, which this line doesn’t have in the Pokédex.
+    sourcePage: "31"
+
+  - id: antikythera
+    name: Antikythera
+    species: [voltorb, electrode]
+    types: [Electric, Fairy]
+    replaceAbilities: {soundproof: {options: [starlight, sunglow]}}
+    replaceMoves: {rollout: [moonlight, morning-sun], swift: dazzling-gleam, gyro-ball: moonblast}
+    note: "Rollout is replaced with Moonlight or Morning Sun: the list has both, choose one with the Game Master."
+    dataNote: The book only names Voltorb. Electrode has the same Moves and Abilities, and follows it.
+    sourcePage: "31"
+
+  - id: clockwork
+    name: Clockwork
+    species: [porygon, porygon2, porygon-z]
+    removeCapabilities: [wired]
+    addCapabilities: [machine-spirit]
+    dataNote: The book only names Porygon. Its evolutions follow it.
+    sourcePage: "32"
+
+  - id: fire-elemental
+    name: Fire Elemental
+    species: [chandelure]
+    types: [Fire]
+    replaceAbilities: {soulstealer: fox-fire, infiltrator: heat-mirage}
+    replaceMoves: {night-shade: swift, imprison: incinerate, hex: fiery-dance, curse: morning-sun, shadow-ball: solar-beam}
+    removeCapabilities: [phasing, invisibility, dead-silent]
+    addCapabilities: [amorphous]
+    sourcePage: "32"
+
+  - id: haunted-armor
+    name: Haunted Armor
+    species: [golurk]
+    types: [Ghost, Steel]
+    replaceAbilities: {iron-fist: bulletproof, klutz: sturdy, no-guard: parry}
+    replaceMoves: {mud-slap: bullet-punch, magnitude: iron-head, earthquake: meteor-mash}
+    addCapabilities: [wielder]
+    sourcePage: "32"
+
+  - id: homunculus
+    name: Homunculus
+    species: [solosis, duosion]
+    types: [Normal]
+    replaceMoves: {psywave: sonic-boom, psyshock: swift, future-sight: trump-card, psychic: hyper-beam, heal-block: recycle, wonder-room: lucky-chant}
+    sourcePage: "33"
+
+  # The table of the book gives the Moves of each desire at the Levels of the Moves they replace. Reuniclus has no Psywave
+  # in the base version, so that its Level 1 Move is added.
+  - id: homunculus-knowledge
+    name: Homunculus, Knowledge
+    species: [reuniclus]
+    evolvesFrom: homunculus
+    condition: Embraces a desire for knowledge
+    types: [Psychic]
+    replaceMoves: {future-sight: psychic, psychic: psycho-boost, heal-block: miracle-eye, wonder-room: role-play}
+    addMoves: {1: [psywave]}
+    trainerFeature: researcher-echoes-of-the-future
+    sourcePage: "33"
+
+  - id: homunculus-pleasure
+    name: Homunculus, Pleasure
+    species: [reuniclus]
+    evolvesFrom: homunculus
+    condition: Embraces a desire for pleasure
+    types: [Normal]
+    replaceMoves: {psywave: sonic-boom, psyshock: swift, future-sight: trump-card, psychic: hyper-beam, heal-block: recycle, wonder-room: lucky-chant}
+    addMoves: {1: [sonic-boom]}
+    trainerFeature: dietician-chef
+    sourcePage: "33"
+
+  - id: homunculus-power
+    name: Homunculus, Power
+    species: [reuniclus]
+    evolvesFrom: homunculus
+    condition: Embraces a desire for power
+    types: [Dragon]
+    replaceMoves: {psywave: dragon-rage, psyshock: dragon-breath, future-sight: dragon-pulse, psychic: draco-meteor, heal-block: snatch, wonder-room: mimic}
+    addMoves: {1: [dragon-rage]}
+    trainerFeature: taskmaster-deadly-gambit
+    sourcePage: "33"
+
+  - id: homunculus-belonging
+    name: Homunculus, Belonging
+    species: [reuniclus]
+    evolvesFrom: homunculus
+    condition: Embraces a desire for belonging
+    types: [Fairy]
+    replaceMoves: {psywave: fairy-wind, psyshock: dazzling-gleam, future-sight: moonblast, psychic: light-of-ruin, heal-block: attract, wonder-room: misty-terrain}
+    addMoves: {1: [fairy-wind]}
+    trainerFeature: cheerleader-go-fight-win
+    sourcePage: "33"
+
+  - id: homunculus-freedom
+    name: Homunculus, Freedom
+    species: [reuniclus]
+    evolvesFrom: homunculus
+    condition: Embraces a desire for freedom
+    types: [Flying]
+    replaceMoves: {psywave: gust, psyshock: air-cutter, future-sight: air-slash, psychic: hurricane, heal-block: defog, wonder-room: tailwind}
+    addMoves: {1: [gust]}
+    trainerFeature: tumbler-burst-of-speed
+    sourcePage: "33"
+
+  - id: duelist
+    name: Duelist’s
+    species: [honedge]
+    livingWeapon: {adept: pierce}
+    sourcePage: "34"
+
+  - id: duelist
+    name: Duelist’s
+    species: [doublade]
+    livingWeapon: {adept: cheap-shot}
+    sourcePage: "34"
+
+  - id: duelist
+    name: Duelist’s
+    species: [aegislash]
+    switchMoves: {kings-shield: blade-trap}
+    livingWeapon: {adept: pierce, master: riposte}
+    note: "Stance Change names King’s Shield: ask the Game Master whether Blade Trap takes its place there too."
+    sourcePage: "34"
+
+  - id: spartan
+    name: Spartan’s
+    species: [honedge]
+    livingWeapon: {adept: wounding-strike}
+    sourcePage: "34"
+
+  - id: spartan
+    name: Spartan’s
+    species: [doublade]
+    livingWeapon: {adept: pierce}
+    sourcePage: "34"
+
+  - id: spartan
+    name: Spartan’s
+    species: [aegislash]
+    switchMoves: {kings-shield: phalanx}
+    livingWeapon: {adept: wounding-strike, master: titanic-slam}
+    note: "Stance Change names King’s Shield: ask the Game Master whether Phalanx takes its place there too."
+    sourcePage: "34"
+
+  - id: jousting
+    name: Jousting
+    species: [samurott]
+    types: [Water, Steel]
+    swapStats: [Special Attack, Defense]
+    replaceAbilities: {inner-focus: run-up}
+    replaceMoves: {fury-cutter: drill-peck, slash: iron-head, swords-dance: iron-defense}
+    sourcePage: "34"
+
+  # Phase Shift turns each one into the other.
+  - id: outsider-ghost
+    name: Outsider, Ghost
+    species: [kabutops]
+    types: [Rock, Ghost]
+    abilities: {basic: [phase-shift], advanced: [sturdy, shadow-tag, battle-armor], high: [fade-away]}
+    replaceMoves: {aqua-jet: shadow-sneak, mega-drain: pursuit, slash: shadow-claw, ancient-power: stone-edge, wring-out: phantom-force}
+    addCapabilities: [phasing]
+    shift: {ability: phase-shift, to: outsider-dark}
+    sourcePage: "35"
+
+  - id: outsider-dark
+    name: Outsider, Dark
+    species: [kabutops]
+    types: [Rock, Dark]
+    abilities: {basic: [phase-shift], advanced: [sturdy, shadow-tag, battle-armor], high: [super-luck]}
+    replaceMoves: {aqua-jet: shadow-sneak, mega-drain: pursuit, slash: shadow-claw, ancient-power: stone-edge, wring-out: phantom-force}
+    addCapabilities: [mindlock]
+    shift: {ability: phase-shift, to: outsider-ghost}
+    sourcePage: "35"
+
+  - id: pegasus
+    name: Pegasus
+    species: [ponyta]
+    types: [Fire, Flying]
+    capabilities: {sky: 6}
+    replaceMoves: {take-down: acrobatics}
+    addMoves: {10: [wing-attack]}
+    sourcePage: "35"
+
+  - id: pegasus
+    name: Pegasus
+    species: [rapidash]
+    types: [Fire, Flying]
+    capabilities: {sky: 9}
+    replaceMoves: {take-down: acrobatics, fury-attack: brave-bird}
+    addMoves: {10: [wing-attack]}
+    sourcePage: "35"
+
+  - id: coffin
+    name: Coffin
+    species: [cofagrigus]
+    types: [Ghost, Grass]
+    replaceAbilities: {sand-veil: pressure}
+    replaceMoves: {haze: ingrain, ominous-wind: energy-ball}
+    addMoves: {42: [giga-drain]}
+    note: The Game Master adjusts its TM and Tutor Lists to its new Type. Mummy can be renamed.
+    sourcePage: "36"
+
+  - id: burial-tomb
+    name: Burial Tomb
+    species: [cofagrigus]
+    types: [Ghost, Rock]
+    replaceAbilities: {sand-veil: sturdy}
+    replaceMoves: {haze: stealth-rock, ominous-wind: ancient-power}
+    addMoves: {42: [earth-power]}
+    note: The Game Master adjusts its TM and Tutor Lists to its new Type. Mummy can be renamed.
+    sourcePage: "36"
+
+  - id: funeral-pyre
+    name: Funeral Pyre
+    species: [cofagrigus]
+    types: [Ghost, Fire]
+    replaceAbilities: {sand-veil: flash-fire}
+    replaceMoves: {haze: fire-spin, ominous-wind: flame-burst}
+    addMoves: {42: [flamethrower]}
+    note: The Game Master adjusts its TM and Tutor Lists to its new Type. Mummy can be renamed.
+    sourcePage: "36"

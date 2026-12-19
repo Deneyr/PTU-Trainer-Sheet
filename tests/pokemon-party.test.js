@@ -20,7 +20,7 @@ const line = name => app.split('\n').find(text => text.startsWith(`function ${na
 // owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
 function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {}, gear = [] } = {}) {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
-  const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
+  const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function variantFacts(', '// The entry of a species.'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
     'function refreshPrerequisiteViews(){}',
     'function updatePokemon(id,changes){Object.assign(state.pokemon.find(pokemon=>pokemon.id===id),changes);normalizePokemonRoster();}',
     'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,lineage,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse,speciesArt})'].join('\n');
@@ -166,6 +166,22 @@ test('a level gained lists what it brings, and the evolutions with their conditi
   const without = shown(learner), withMove = shown({ ...learner, moves: [link(known)] });
   assert.match(without.growthMarkup(without.view, without.learning, 100), /is-unmet">✗ Learn/);
   assert.match(withMove.growthMarkup(withMove.view, withMove.learning, 100), /is-met">✓ Learn/);
+});
+
+test('a variant is a choice of the Game Master, and Phase Shift goes back and forth (GoT pp. 31-36)', () => {
+  const names = page => [...page.nextEvolutions(page.view.species)].map(({ species, variant }) => species.name + (variant ? '*' : ''));
+  const golett = shown({ id: 'a', speciesId: 'golett', speciesName: 'Golett' }), kabuto = shown({ id: 'a', speciesId: 'kabuto', speciesName: 'Kabuto' }), ponyta = shown({ id: 'a', speciesId: 'ponyta', speciesName: 'Ponyta' }), pegasus = shown({ id: 'a', speciesId: 'ponyta-pegasus', speciesName: 'Ponyta (Pegasus)' });
+  assert.deepEqual([golett, kabuto, ponyta, pegasus].map(names), [['Golurk', 'Golurk (Haunted Armor)*'], ['Kabutops', 'Kabutops (Outsider, Ghost)*', 'Kabutops (Outsider, Dark)*'], ['Rapidash'], ['Rapidash (Pegasus)']]);
+  assert.equal(golett.growthMarkup(golett.view, golett.learning, 1).match(/if the Game Master allows it/g).length, 1);
+  const ghost = shown({ id: 'a', speciesId: 'kabutops-outsider-ghost', speciesName: 'Kabutops (Outsider, Ghost)', experience: 20555, abilities: ['phase-shift', 'sturdy', 'fade-away'].map(link), statPoints: { Attack: 3 } });
+  assert.match(ghost.dossierMarkup(ghost.view), /data-shift-species="kabutops-outsider-dark"[^>]*>SHIFT TO ROCK \/ DARK</);
+  ghost.evolvePokemon(ghost.state.pokemon[0], { species: catalog.species.find(({ id }) => id === 'kabutops-outsider-dark') }, { restat: false, abilityPlaces: [], moves: [] });
+  const [dark] = ghost.state.pokemon;
+  assert.deepEqual([dark.speciesId, [...dark.abilities].map(({ id }) => id), { ...dark.statPoints }], ['kabutops-outsider-dark', ['phase-shift', 'sturdy', 'super-luck'], { Attack: 3 }]);
+  const power = shown({ id: 'a', speciesId: 'reuniclus-homunculus-power', speciesName: 'Reuniclus (Homunculus, Power)' });
+  assert.match(power.dossierMarkup(power.view), /data-feature-rules="taskmaster-deadly-gambit"/);
+  const sword = shown({ id: 'a', speciesId: 'aegislash-duelist', speciesName: 'Aegislash (Duelist’s)' });
+  assert.match(sword.dossierMarkup(sword.view), /Adept Move <button[^>]*data-move-rules="pierce"[\s\S]*Master Move <button[^>]*data-move-rules="riposte"/);
 });
 
 test('evolving keeps the record, changes its Abilities and frees its Stat points', () => {

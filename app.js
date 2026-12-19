@@ -968,8 +968,18 @@ function speciesBodyMarkup({types,baseStats,statChanges,ability,abilities,size,h
 function evolutionEntries(step){const all=catalogFor('species').filter(entry=>(entry.species||entry.name)===step.species),exact=all.filter(entry=>entry.name===[step.species,step.form].filter(Boolean).join(' '));return step.form||exact.length?exact:all;}
 // The place of a species in its evolution, or 0 for a form that isn't in it.
 function speciesStage(species){return species?.evolution.find(step=>evolutionEntries(step).includes(species))?.stage||0;}
-// What a species can evolve into: [{step, species}], one for each form.
-function nextEvolutions(species){const stage=speciesStage(species);return stage?species.evolution.filter(step=>step.stage===stage+1).flatMap(step=>evolutionEntries(step).map(entry=>({step,species:entry}))):[];}
+// What a species can evolve into: [{step, species}], one for each form. `variant` marks those that only its evolution has, such as a Golurk made
+// from an armor: they come last, and the Game Master says whether they exist.
+function nextEvolutions(species){const stage=speciesStage(species),usual=stage?species.evolution.filter(step=>step.stage===stage+1).flatMap(step=>evolutionEntries(step).map(entry=>({step,species:entry}))):[],comesFrom=entry=>entry.evolution.some(step=>evolutionEntries(step).includes(species));return [...usual,...catalogFor('species').filter(({variantOf})=>variantOf&&usual.some(next=>next.species.id===variantOf)).filter(comesFrom).map(entry=>({step:entry.evolution.find(step=>evolutionEntries(step).includes(entry)),species:entry,variant:true}))];}
+// What a variant has that the usual species doesn’t (GoT pp. 31–36), as [[label, html]].
+function variantFacts({variantOf,rule,trainerFeature,livingWeapon}){
+ const feature=trainerFeature&&catalogFor('features').find(({id})=>id===trainerFeature);
+ return [
+  variantOf&&['Variant of',[elementLink('species',variantOf),rule&&elementLink('rule',rule)].filter(Boolean).join(' · ')],
+  feature&&['Trainer Feature',`<button type="button" class="feature-rules-link" data-feature-rules="${esc(feature.id)}">${esc(feature.name)}</button>. “Your Pokémon” means this one only`],
+  livingWeapon&&['Living Weapon',Object.entries(livingWeapon).map(([rank,id])=>`${rank==='adept'?'Adept':'Master'} Move ${elementLink('move',id)}`).join(' · ')]
+ ].filter(Boolean);
+}
 // The entry of a species. Its Abilities, Moves, Capabilities and relatives open their own rules.
 function speciesRulesMarkup(species){
  const {genderRatio,levelUpMoves={},signatureMoves=[],heartScaleMoves=[],forms=[]}=species,nameOf=entry=>entry.species||entry.name,others=name=>catalogFor('species').filter(entry=>nameOf(entry)===name&&entry!==species);
@@ -977,7 +987,7 @@ function speciesRulesMarkup(species){
  const moveList=(title,items,open='')=>items.length?`<details class="rules-entry" ${open}><summary>${title} <small>${items.length}</small></summary><ul class="feature-rules-list">${items.join('')}</ul></details>`:'';
  const relatives=others(nameOf(species)),evolution=species.evolution.map(step=>{const named=[step.species,step.form].filter(Boolean).join(' '),found=evolutionEntries(step),own=found.includes(species)||(!found.length&&step.species===nameOf(species));return `<li>${step.stage} · ${own||!found.length?`<strong>${esc(named)}</strong>`:found.map(entry=>elementLink('species',entry.id)).join(' / ')} <small>${esc([step.minLevel&&`Level ${step.minLevel}`,step.condition].filter(Boolean).join(' · '))}</small>${step.item?` <small>(${elementLink('item',step.item)})</small>`:''}</li>`;}).join('');
  const gender=typeof genderRatio==='number'?`${genderRatio}% male · ${100-genderRatio}% female`:genderRatio;
- return `<dl>${speciesBodyMarkup(species)}${rulesLine('GENDER RATIO',gender)}${rulesLine('EGG GROUPS',species.eggGroups.join(' · '))}${rulesLine('AVERAGE HATCH RATE',species.hatchDays&&`${species.hatchDays} days`)}${rulesLine('DIET',species.diet.join(' · '))}${rulesLine('HABITAT',species.habitat.join(' · '))}${rulesLine('NOTE',species.note)}${rulesLine('SOURCE NOTE',species.dataNote)}</dl>
+ return `<dl>${variantFacts(species).map(([label,html])=>`<div class="feature-rules-line"><dt>${label.toUpperCase()}</dt><dd>${html}</dd></div>`).join('')}${speciesBodyMarkup(species)}${rulesLine('GENDER RATIO',gender)}${rulesLine('EGG GROUPS',species.eggGroups.join(' · '))}${rulesLine('AVERAGE HATCH RATE',species.hatchDays&&`${species.hatchDays} days`)}${rulesLine('DIET',species.diet.join(' · '))}${rulesLine('HABITAT',species.habitat.join(' · '))}${rulesLine('NOTE',species.note)}${rulesLine('SOURCE NOTE',species.dataNote)}</dl>
  <h4>Evolution</h4><ul class="feature-rules-list is-steps">${evolution}</ul>${relatives.length?`<h4>Other forms</h4><ul class="feature-rules-list">${relatives.map(entry=>`<li>${elementLink('species',entry.id)}</li>`).join('')}</ul>`:''}
  ${forms.length?`<h4>Forms</h4>${forms.map(form=>`<details class="rules-entry"><summary>${esc(form.name)}</summary><dl>${speciesBodyMarkup(form)}</dl></details>`).join('')}`:''}
  <h4>Moves</h4>${moveList('Level Up',Object.entries(levelUpMoves).sort(([a],[b])=>(b==='Evo')-(a==='Evo')).flatMap(([level,ids])=>ids.map(id=>moveEntry(id,level))),'open')}${[['TM/HM','tmMoves'],['Egg','eggMoves'],['Tutor','tutorMoves'],['TM/Tutor','tmTutorMoves']].map(([title,field])=>moveList(title,(species[field]||[]).map(id=>moveEntry(id)))).join('')}${sourceLine(species)}`;
@@ -2366,7 +2376,7 @@ function dossierMarkup(view,learning){
   <div class="pokemon-profile-head"><div><h3>${esc(name)}${genderMark(pokemon)} ${formMark(view)}</h3><strong class="pokemon-profile-subtitle">${pokemon.nickname?`(${esc(pokemon.nickname)}) · `:''}LV. ${level}</strong>${size?`<span class="pokemon-species-line">${esc(size)}</span>`:''}</div>
   <div class="pokemon-actions">${species?`<button type="button" class="pokemon-action" data-pokemon-entry>ENTRY</button>`:''}<button type="button" class="pokemon-action" data-edit-pokemon data-focus-key="edit">EDIT</button><button type="button" class="pokemon-action ${!view.effects.stopsEvolution&&nextEvolutions(species).some(({step})=>step.minLevel<=level&&!step.condition)?'is-primary':''}" data-grow data-focus-key="grow">EXP & EVOLUTION</button><button type="button" class="pokemon-action" data-store-pokemon data-focus-key="store" ${!inParty&&state.pokemonParty.length>=pokemonEngine.PARTY_LIMIT?'disabled':''}>${inParty?'TO STORAGE':'TO PARTY'}</button><button type="button" class="pokemon-action is-danger" data-release-pokemon>RELEASE</button></div></div>
   <div class="pokemon-profile-facts">${fact('Type',types.map(pokemonTypeTag).join(' ')||'—')}${fact(view.abilities.length>1?'Abilities':'Ability',`<strong>${view.abilities.map(ability=>learnedLink('ability',ability)).join(', ')||'—'}</strong>`)}${fact('Nature',`<strong>${nature?esc(natureLabel(nature)):'—'}</strong>`)}${fact('Held Item',held?`<button type="button" class="feature-rules-link" data-item-rules="${esc(pokemon.heldItem)}">${esc(pokemon.heldItem)}</button>`:`<strong>${esc(pokemon.heldItem||'None')}</strong>`)}</div>
-  ${sceneFormMarkup(view)}
+  ${sceneFormMarkup(view)}${shiftMarkup(view)}
   <div class="pokemon-vitals">
    <label class="pokemon-vital is-hp"><span>HP <span class="vital-value"><input type="number" inputmode="numeric" data-pokemon-value="hp" data-focus-key="hp" value="${hp}" max="${hpLimit}" aria-label="Current Hit Points"> / ${hpLimit}${hpLimit<maxHp?` <small>of ${maxHp}</small>`:''}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(hp/maxHp)}"></i><i class="is-injury" style="width:${percent(1-hpLimit/maxHp)}"></i></span></label>
    <label class="pokemon-vital is-experience"><span>EXP <span class="vital-value"><input type="number" inputmode="numeric" min="0" data-pokemon-value="experience" data-focus-key="experience" value="${pokemon.experience}" aria-label="Total Experience">${progress.next===null?' MAX':` / ${progress.next}`}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(progress.ratio)}"></i></span></label>
@@ -2378,6 +2388,7 @@ function dossierMarkup(view,learning){
  </div>
  <div class="validation">${pokemonProblems(lasting,lasting===view?learning:pokemonLearning(lasting)).map(text=>note(esc(text))).join('')}</div>
  ${species?`<div class="pokemon-derived"><h4>DERIVED CAPABILITIES</h4><p>${[...Object.entries(learning.capabilities.figures).map(([id,value])=>`${elementLink('capability',id)}: <strong>${esc(value)}${species.capabilityNotes?.[id]?` (${esc(species.capabilityNotes[id])})`:''}</strong>`),...(species.weightClass?[`Weight Class: <strong>${esc(species.weightClass)}</strong>`]:[]),...Object.entries({Physical:evasion.physical,Special:evasion.special,Speed:evasion.speed}).map(([label,value])=>`${label} Evasion: <strong>+${value}</strong>`)].map(text=>`<span>${text}</span>`).join('')}</p></div>`:''}
+ ${species?.variantOf?`<div class="pokemon-derived"><h4>VARIANT</h4><p>${variantFacts(species).map(([label,html])=>`<span>${label}: ${html}</span>`).join('')}${species.note?`<span>${esc(species.note)}</span>`:''}</p></div>`:''}
  ${pokemon.notes?`<div class="pokemon-derived"><h4>NOTES</h4><p class="pokemon-notes">${esc(pokemon.notes)}</p></div>`:''}`;
 }
 // What a Mega Evolution asks for (Core p. 206), as [{label, met}]. form: the one wanted, or any of them.
@@ -2400,6 +2411,11 @@ function sceneFormMarkup(view){
  const buttons=form?'<button type="button" class="pokemon-action is-primary" data-end-form data-focus-key="form">END OF THE SCENE</button>':forms.map(one=>`<button type="button" class="pokemon-action ${mega&&ready(one)?'is-primary':''}" data-scene-form="${esc(one.name)}" data-focus-key="form">${esc(label(one).toUpperCase())}</button>`).join('');
  const choice=formAbility?.options.length?`<label>${elementLink('ability',form.ability)} is already known. Choose another natural Ability: <select data-form-ability data-focus-key="form-ability"><option value="">Choose…</option>${formAbility.options.map(option=>{const value=`${option.id}|${option.choice}`;return `<option value="${esc(value)}" ${value===view.pokemon.formAbility?'selected':''}>${esc(listElement('ability',option).name+(option.choice?` (${option.choice})`:''))}</option>`;}).join('')}</select></label>`:'';
  return `<div class="scene-form ${form?'is-active':''}"><p><strong>${mega?elementLink('rule','mega-evolution'):esc((form||forms[0]).name)}</strong> ${mega?needs.map(({label:text,met})=>`<span class="${met?'is-met':'is-unmet'}">${met?'✓':'✗'} ${esc(text)}</span>`).join(' '):'<span>The rules don’t say what it needs: ask the Game Master.</span>'}</p><div class="pokemon-actions">${buttons}</div>${choice}</div>`;
+}
+// An Ability that turns the Pokémon into another entry of its species, and back (Phase Shift, GoT p. 35).
+function shiftMarkup({species}){
+ const next=species?.shift&&listElement('species',{id:species.shift.to});if(!next)return '';
+ return `<div class="scene-form"><p><strong>${elementLink('ability',species.shift.ability)}</strong> <span>${esc(listElement('ability',{id:species.shift.ability}).activation)}</span></p><div class="pokemon-actions"><button type="button" class="pokemon-action" data-shift-species="${esc(next.id)}" data-focus-key="shift">SHIFT TO ${esc(next.types.join(' / ').toUpperCase())}</button></div></div>`;
 }
 // What doesn't follow the rules. The sheet reports it and changes nothing.
 function pokemonProblems(view,learning){
@@ -2603,7 +2619,7 @@ function pokeEdgeOptions({choice},view,{moves,capabilities,skills}){
   default:return [];
  }
 }
-function finalEvolutions(species){return nextEvolutions(species).flatMap(({species:next})=>{const further=finalEvolutions(next);return further.length?further:[next];});}
+function finalEvolutions(species){return nextEvolutions(species).filter(({variant})=>!variant).flatMap(({species:next})=>{const further=finalEvolutions(next);return further.length?further:[next];});}
 function pokeEdgeChoice({element,choice,species}){return element?.choice?.of==='evolutionMove'&&choice?`${species}|${choice}`:choice;}
 // What doesn't follow the rules in the Poké Edges of a Pokémon.
 function pokeEdgeProblems(view,learning){
@@ -2792,7 +2808,7 @@ function growthMarkup(view,learning,from){
  const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot'),inheriting&&plural(inheriting,'Inheritance Move')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}${inheriting?'<button type="button" class="pokemon-action" data-learn="move">CHOOSE AN INHERITANCE MOVE</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${learning.moves.limit} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
  const ready=({minLevel=0,move})=>!view.effects.stopsEvolution&&minLevel<=level&&(!move||known.some(({id})=>id===move));
  return `<form class="growth-experience" data-growth-experience><p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${progress.next===null?' MAX':` / ${progress.next}`}</strong></p><label class="equipment-editor-field"><span>EXPERIENCE GAINED</span><input name="amount" type="number" inputmode="numeric" step="1" required></label><button type="submit" class="pokemon-action is-primary">ADD</button></form>${gained}
- <section><h3>EVOLUTION</h3>${view.effects.stopsEvolution&&evolutions.length?`<p class="growth-stopped">With ${esc(view.effects.stopsEvolution)}, it may no longer undergo Evolution (Core p. 204).</p>`:''}${evolutions.map(({step,species:next},index)=>`<article class="growth-evolution ${typeClass(next.types[0])}">${speciesArt(next.id,next.types[0],{shiny:pokemon.shiny,small:true})}<div><p><strong>${elementLink('species',next.id)}</strong> ${next.types.map(pokemonTypeTag).join(' ')}</p><small>${evolutionNeeds(step,view,known).join(' · ')||'No condition'}</small></div><button type="button" class="pokemon-action ${ready(step)?'is-primary':''}" data-evolve="${index}" aria-label="Evolve into ${esc(next.name)}">EVOLVE…</button></article>`).join('')||'<p class="pokemon-panel-empty">This species has no further evolution.</p>'}</section>`;
+ <section><h3>EVOLUTION</h3>${view.effects.stopsEvolution&&evolutions.length?`<p class="growth-stopped">With ${esc(view.effects.stopsEvolution)}, it may no longer undergo Evolution (Core p. 204).</p>`:''}${evolutions.map(({step,species:next,variant},index)=>`<article class="growth-evolution ${typeClass(next.types[0])}">${speciesArt(next.id,next.types[0],{shiny:pokemon.shiny,small:true})}<div><p><strong>${elementLink('species',next.id)}</strong> ${next.types.map(pokemonTypeTag).join(' ')}</p><small>${[...evolutionNeeds(step,view,known),variant&&`${elementLink('rule',next.rule)}: if the Game Master allows it`].filter(Boolean).join(' · ')||'No condition'}</small></div><button type="button" class="pokemon-action ${ready(step)?'is-primary':''}" data-evolve="${index}" aria-label="Evolve into ${esc(next.name)}">EVOLVE…</button></article>`).join('')||'<p class="pokemon-panel-empty">This species has no further evolution.</p>'}</section>`;
 }
 // The only automatic Experience of a Trainer: catching, hatching or evolving a species they did not own before (Core p. 461).
 function ownsSpecies(species){return state.pokemon.some(pokemon=>{const own=pokemonView(pokemon).species;return own&&(own.species||own.name)===(species?.species||species?.name);});}
@@ -3322,6 +3338,7 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if('openNursery' in dataset)openNurseryDialog();
  else if('openCapture' in dataset)openCaptureDialog();
  else if(dataset.sceneForm)updatePokemon(pokemon.id,{form:dataset.sceneForm,formAbility:''});
+ else if(dataset.shiftSpecies)evolvePokemon(pokemon,{species:listElement('species',{id:dataset.shiftSpecies})},{restat:false,abilityPlaces:[],moves:[]});
  else if('endForm' in dataset)updatePokemon(pokemon.id,{form:'',formAbility:''});
  else if('grow' in dataset)openGrowthDialog();
  else if(dataset.learn)openLearnDialog(dataset.learn);
