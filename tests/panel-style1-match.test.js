@@ -6,10 +6,9 @@ const path = require('node:path');
 const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
 const dist = fs.readFileSync(path.join(__dirname, '..', 'dist', 'styles.css'), 'utf8');
 
-test('Edges and Items & Gear retain the panelStyle1 outer treatment beside the new party workspace', () => {
+test('Edges retains the panelStyle1 outer treatment beside the new party workspace', () => {
   const selectors = [
     '.dashboard[data-active-tab="skillsAndEdges"] .edges-panel',
-    '.dashboard[data-active-tab="itemsGear"] .resources-panel',
   ];
   for (const selector of selectors) assert.ok(css.includes(selector), `missing ${selector}`);
   for (const declaration of [

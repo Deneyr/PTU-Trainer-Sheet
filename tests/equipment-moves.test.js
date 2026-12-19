@@ -41,7 +41,6 @@ test('equipment, trainer moves, and inventory entries are persisted with the Tra
  for(const field of ['equipmentSlots','equipmentCards','equipmentLoadout','trainerMoves','equipmentInventory'])assert.match(app,new RegExp(`${field}:`));
  for(const handler of ['data-unequip-equipment','data-trainer-move-name','data-trainer-move-details','data-inventory-name','data-inventory-quantity'])assert.ok(app.includes(handler),`missing ${handler} editing handler`);
  assert.match(app,/localStorage\.setItem\(TRAINER_KEY,JSON\.stringify\(state\)\)/);
- assert.match(html,/id="itemsGear" data-tab-panel="itemsGear"[^>]*>[\s\S]*id="inventory"[\s\S]*id="movesAbilities"/);
 });
 
 test('custom equipment can be created, assigned to sockets, and contributes stat increases',()=>{
@@ -95,9 +94,19 @@ test('custom equipment can be created, assigned to sockets, and contributes stat
  assert.match(css,/\.stat-track \.stat-equipment-fill/);
 });
 
+test('gear cards stay by the sockets, with the Abilities; the bag and the notes have their own tab',()=>{
+ const panel=id=>html.slice(html.indexOf(id),html.indexOf('data-tab-panel',html.indexOf(id)+id.length));
+ const main=panel('class="equipment-main-stack" data-tab-panel'),side=panel('class="equipment-side-stack" data-tab-panel'),bag=panel('id="itemsGear" data-tab-panel');
+ for(const id of ['equipmentMoves','customEquipmentList'])assert.ok(main.includes(`id="${id}"`),id);
+ for(const id of ['trainerMoveList','trainerAbilityList'])assert.ok(side.includes(`id="${id}"`),id);
+ for(const id of ['money','inventoryAdd','inventoryItemGrid','trainerNoteList'])assert.ok(bag.includes(`id="${id}"`),id);
+ assert.match(html,/href="#itemsGear">\[INVENTORY & NOTES\]/);
+ assert.match(app,/data-equip-custom-equipment/,'gear can be equipped without dragging it');
+});
+
 test('new equipment styles are scoped and include compact layouts',()=>{
  assert.match(css,/\.dashboard\[data-active-tab="equipmentMoves"\]\s*\{/);
- assert.match(css,/@media\(max-width:920px\)\{[\s\S]*?\.dashboard\[data-active-tab="equipmentMoves"\]/);
+ assert.match(css,/@media\(max-width:760px\)\{[\s\S]*?\.dashboard\[data-active-tab="equipmentMoves"\]/);
  assert.match(css,/@media\(max-width:620px\)\{[\s\S]*?\.equipment-board/);
 });
 
@@ -147,7 +156,15 @@ test('selection highlights one matching card, connector, and node independently 
 
 test('equipment board height expands to contain cards moved lower in the layout',()=>{
  assert.match(app,/function updateEquipmentBoardHeight\(cards,baseHeight\)/);
- assert.match(app,/card\.cardPosition\.y\/100\*baseHeight\+element\.getBoundingClientRect\(\)\.height\/2\+12/);
+ const run=(heights,editing)=>{
+  const values={},set=id=>(name,value)=>{values[id]=value;},cards=Object.keys(heights).map((id,index)=>({id,cardPosition:{x:20,y:[15,50,85][index]}}));
+  const source=app.slice(app.indexOf('function updateEquipmentBoardHeight('),app.indexOf('function renderEquipment(){'));
+  new Function('equipmentBoard','equipmentLayoutEditing','document',`${source};return updateEquipmentBoardHeight;`)({clientWidth:500,style:{setProperty:set('board')}},editing,{querySelector:selector=>{const id=/"(.*)"/.exec(selector)[1];return {getBoundingClientRect:()=>({width:160,height:heights[id]}),style:{setProperty:set(id)}};}})(cards,360);
+  const total=parseFloat(values.board);return [total,...cards.map(({id})=>Math.round(parseFloat(values[id])/100*total))];
+ };
+ assert.deepEqual(run({a:80,b:80,c:80},false),[360,54,180,306],'small cards stay where they are');
+ assert.deepEqual(run({a:200,b:80,c:80},false),[396,108,256,344],'a tall one stays under the header and pushes the others');
+ assert.equal(run({a:200,b:80,c:80},true)[2],180,'a card follows the pointer while the layout is edited');
  assert.match(app,/equipmentBoard\.style\.setProperty\('--equipment-board-layout-height',`\$\{layoutHeight\}px`\)/);
  assert.match(app,/updateEquipmentBoardHeight\(getEquipmentCards\(\),baseHeight\)/);
  assert.match(app,/function clampEquipmentCardY\(value,fallback\)/);
@@ -167,7 +184,6 @@ test('Equipment & Moves text stays readable without changing other tabs',()=>{
  assert.match(css,/\.inventory-category-tab\{[\s\S]*?font:700 13px var\(--mono\)/);
  assert.match(css,/\.inventory-category-tab small\{[^}]*font:700 11px/);
  assert.match(css,/\.inventory-item input\{[^}]*font-size:13px/);
- assert.match(css,/\.inventory-quantity>span\{[^}]*font:11px/);
  assert.match(css,/\.equipment-empty-state\{[^}]*font:13px/);
  assert.match(css,/\.inventory-item-grid\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,260px\),1fr\)\)/);
  assert.match(css,/@media\(max-width:440px\)\{[\s\S]*?\.equipment-panel-head h2\{font-size:20px\}[\s\S]*?\.equipment-slot-label>span\{font-size:12px\}/);

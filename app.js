@@ -16,8 +16,8 @@ const EQUIPMENT_SILHOUETTES=[
 ];
 const EQUIPMENT_CARD_ACCENTS=['#f2c98e','#e5b678','#d9a66f','#efc88e','#d8ae79','#e9bd7d'];
 const INVENTORY_CATEGORIES=[{id:'pokeballs',label:'Poké Balls',icon:'◉'},{id:'medicine',label:'Medicine',icon:'✚'},{id:'food',label:'Food',icon:'❖'},{id:'battle',label:'Battle',icon:'✦'},{id:'tms',label:'TMs & HMs',icon:'◎'},{id:'resources',label:'Resources',icon:'◆'},{id:'keyItems',label:'Key Items',icon:'◈'}];
-const state={level:1,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
-let activeInventoryCategory=INVENTORY_CATEGORIES[0].id;
+const state={level:1,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],notes:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
+let activeInventoryCategory='all';
 let equipmentLayoutEditing=false;
 let selectedEquipmentSlotId=null;
 let equipmentEditorCardId=null;
@@ -87,7 +87,7 @@ async function readWallpaper(file){
 SKILLS.forEach(([n])=>state.skills[n]='Untrained');
 const DEFAULT_STATE=structuredClone(state);
 // Inputs whose id is also the saved field name.
-const TRAINER_TEXT_FIELDS=['name','background','inventory','movesAbilities','trainerId','region','sex','age','height','weight'];
+const TRAINER_TEXT_FIELDS=['name','background','trainerId','region','sex','age','height','weight'];
 const RANK_SKILL_EDGES=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
 const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fitHpInput(){const input=$('hpValue');if(!input)return;const digits=Math.max(1,String(input.value||'0').length);input.style.setProperty('--hp-input-width',`calc(${digits}ch + 10px)`);}
@@ -789,7 +789,7 @@ function renderEntries(type){
  restoreRenderScroll(scrollSnapshot);
 }
 function renderProgressionCounts(){const p=progressionSlots();const edgeLabel=$('edgeSlotCount');const featureLabel=$('featureSlotCount');if(edgeLabel)edgeLabel.textContent=`${p.edges} AVAILABLE`;if(featureLabel)featureLabel.textContent=`${p.features} + ${p.trainingFeatures} TRAINING`; }
-function refreshPrerequisiteViews(){['classes','edges','features'].forEach(renderEntries);renderProgressionCounts();renderProfile();renderSkills();renderStats();renderDerived();renderTrainerMoves();}
+function refreshPrerequisiteViews(){['classes','edges','features'].forEach(renderEntries);renderProgressionCounts();renderProfile();renderSkills();renderStats();renderDerived();renderTrainerMoves();renderTrainerAbilities();}
 function listFeature(id){return id?catalogFor('features').find(x=>x.id===id)||catalogFor('grantedFeatures').find(x=>x.id===id):undefined}
 // Abilities, Moves, items and Poké Edges are linked by id, or by name in a choice.
 function listElement(kind,{id,name}){return catalogFor({ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',skill:'skills',species:'species',rule:'rules'}[kind]).find(element=>id?element.id===id:sameName(element.name,name));}
@@ -907,7 +907,7 @@ function rulesVersionMarkup(){
  return `<div class="rules-version">${select('RULES OF THIS TRAINER','data-rules-version',state.rulesVersion,unknown)}${select('RULES OF NEW TRAINERS','data-default-rules',preferredRules(),'<option value="">Newest version</option>')}</div>${known?.author?`<dl>${rulesLine('CREATED BY',known.author)}</dl>`:''}${known?rulesParagraphs(known.notes):rulesParagraphs('This site doesn\'t have the rules version of this Trainer, so the newest one it knows is used.')}`;
 }
 // Elements this Trainer loses or gains with a version aren't deleted: switching back restores them.
-function setRulesVersion(id){if(!id)return;state.rulesVersion=id;useRules();render();renderTrainerMoves();save();}
+function setRulesVersion(id){if(!id)return;state.rulesVersion=id;useRules();render();save();}
 // Every reference rule, in the groups of the catalogue.
 function referenceMarkup(){
  const rules=catalogFor('rules'),groups=[...new Set(rules.map(rule=>rule.group))];
@@ -1313,29 +1313,75 @@ function renderEquipmentConnectors(){
   svg.append(group);
  });
 }
+const BAG='all';
+function moneyText(value){return `$${value.toLocaleString('en-US')}`;}
+function setMoney(value){state.money=Math.max(0,Math.floor(Number(value)||0));$('money').value=state.money;save();renderInventoryOffer();}
+function bookItem(name){return window.PTUItemEngine.findItem(catalogFor('items'),name);}
+// A kind the catalogue doesn't list, such as Fossil (Kabuto), only matches the same name.
+function sameItem(a,b){const first=bookItem(a),second=bookItem(b);return sameName(a,b)||!!first&&first.item===second?.item&&first.variant===second.variant&&!/\(/.test(a+b);}
+// What the bag holds, and what the books ask for it. An item without a single price isn't counted.
+function renderInventorySummary(){
+ const total=read=>state.equipmentInventory.reduce((sum,item)=>sum+read(item),0);
+ $('inventoryCount').textContent=total(item=>item.quantity).toLocaleString('en-US');
+ $('inventoryValue').textContent=moneyText(total(item=>{const known=bookItem(item.name);return known?(window.PTUItemEngine.priceOf(known.item,known.variant)||0)*item.quantity:0;}));
+}
+function inventoryOffer(){
+ const name=$('inventoryAddName').value.trim(),quantity=Math.max(1,Math.min(999,Math.floor(Number($('inventoryAddQuantity').value)||1))),known=name?bookItem(name):null;
+ const price=known?window.PTUItemEngine.priceOf(known.item,known.variant):undefined;
+ return {name,quantity,known,cost:price===undefined?undefined:price*quantity};
+}
+function renderInventoryOffer(){
+ const {name,known,cost}=inventoryOffer(),poor=cost>(Number(state.money)||0);
+ $('inventoryBuy').disabled=cost===undefined||poor;
+ $('inventoryBuy').textContent=cost===undefined?'BUY':`BUY · ${moneyText(cost)}`;
+ $('inventoryAddNote').textContent=!name?'':known?[itemLine(known.item,known.variant),poor&&'Not enough cash'].filter(Boolean).join(' · '):'Not in the books: it is kept as you type it.';
+}
+// The same item again only raises its quantity.
+function addInventoryItem(name,quantity){
+ const owned=state.equipmentInventory.find(item=>sameItem(item.name,name));
+ if(owned)owned.quantity=Math.min(999,owned.quantity+quantity);
+ else state.equipmentInventory.push({name,category:bookItem(name)?.item.category||(activeInventoryCategory===BAG?'resources':activeInventoryCategory),quantity});
+ if(activeInventoryCategory!==BAG)activeInventoryCategory=(owned||state.equipmentInventory[state.equipmentInventory.length-1]).category;
+}
 function renderInventory(){
  const items=catalogFor('items');
  if(!$('itemNames').options.length)$('itemNames').innerHTML=window.PTUItemEngine.itemNames(items).map(name=>`<option value="${esc(name)}"></option>`).join('');
- const tabs=$('inventoryCategoryTabs'),grid=$('inventoryItemGrid');
- tabs.innerHTML=INVENTORY_CATEGORIES.map(category=>{
-  const count=state.equipmentInventory.filter(item=>item.category===category.id).length;
-  return `<button type="button" class="inventory-category-tab${activeInventoryCategory===category.id?' is-active':''}" role="tab" aria-selected="${activeInventoryCategory===category.id}" aria-controls="inventoryItemGrid" data-inventory-category="${category.id}"><span aria-hidden="true">${category.icon}</span>${category.label}<small>${count}</small></button>`;
- }).join('');
- const shown=state.equipmentInventory.map((item,index)=>({item,index})).filter(entry=>entry.item.category===activeInventoryCategory);
- grid.innerHTML=shown.length?shown.map(({item,index})=>{const known=window.PTUItemEngine.findItem(items,item.name);return `<article class="inventory-item">
+ const inCategory=id=>state.equipmentInventory.map((item,index)=>({item,index})).filter(({item})=>id===BAG||item.category===id);
+ $('inventoryCategoryTabs').innerHTML=[{id:BAG,label:'All',icon:'▤'},...INVENTORY_CATEGORIES].map(category=>`<button type="button" class="inventory-category-tab${activeInventoryCategory===category.id?' is-active':''}" role="tab" aria-selected="${activeInventoryCategory===category.id}" aria-controls="inventoryItemGrid" data-inventory-category="${category.id}"><span aria-hidden="true">${category.icon}</span>${category.label}<small>${inCategory(category.id).length}</small></button>`).join('');
+ // With every category shown, the items follow the order of the tabs.
+ const order=item=>INVENTORY_CATEGORIES.findIndex(category=>category.id===item.category),shown=inCategory(activeInventoryCategory).sort((a,b)=>order(a.item)-order(b.item)||a.index-b.index);
+ $('inventoryItemGrid').innerHTML=shown.map(renderInventoryItem).join('')||`<p class="equipment-empty-state">${state.equipmentInventory.length?'No items in this category yet.':'The bag is empty. Add or buy an item above.'}</p>`;
+ renderInventorySummary();renderInventoryOffer();
+}
+// An item of the books has its own category. The player sorts the others.
+function renderInventoryItem({item,index}){
+ const known=bookItem(item.name),name=esc(item.name||'item');
+ return `<article class="inventory-item${item.quantity?'':' is-used-up'}">
   <span class="inventory-item-icon" aria-hidden="true">${INVENTORY_CATEGORIES.find(category=>category.id===item.category)?.icon||'◆'}</span>
   <label class="inventory-item-name"><span class="visually-hidden">Item name</span><input type="text" list="itemNames" autocomplete="off" value="${esc(item.name)}" placeholder="Item name" data-inventory-name="${index}" aria-label="Inventory item name"></label>
-  <label class="inventory-quantity"><span>QTY</span><input type="number" min="0" max="999" step="1" value="${item.quantity}" data-inventory-quantity="${index}" aria-label="Quantity"></label>
-  <button type="button" class="inventory-remove" data-remove-inventory-item="${index}" aria-label="Remove item">×</button>
-  ${known?`<p>${esc(itemLine(known.item,known.variant))} · <button type="button" class="feature-rules-link" data-item-rules="${esc(item.name)}" aria-label="Read the rules of ${esc(known.item.name)}">Full rules</button></p>`:''}
- </article>`;}).join(''):'<p class="equipment-empty-state">No items in this category yet.</p>';
- renderCustomEquipmentInventory();
+  <div class="inventory-quantity"><button type="button" data-inventory-step="-1" data-inventory-index="${index}" aria-label="One ${name} less" ${item.quantity?'':'disabled'}>−</button><input type="number" min="0" max="999" step="1" value="${item.quantity}" data-inventory-quantity="${index}" aria-label="Quantity"><button type="button" data-inventory-step="1" data-inventory-index="${index}" aria-label="One ${name} more">＋</button></div>
+  <button type="button" class="inventory-remove" data-remove-inventory-item="${index}" aria-label="Remove ${name}">×</button>
+  ${known?`<p>${esc(itemLine(known.item,known.variant))} · <button type="button" class="feature-rules-link" data-item-rules="${esc(item.name)}" aria-label="Read the rules of ${esc(known.item.name)}">Full rules</button></p>`:`<label class="inventory-item-category"><span class="visually-hidden">Category</span><select data-inventory-sort="${index}">${INVENTORY_CATEGORIES.map(category=>`<option value="${category.id}" ${category.id===item.category?'selected':''}>${category.label}</option>`).join('')}</select></label>`}
+ </article>`;
 }
 // An item of the catalogue goes to its own category, which is then shown.
 function sortInventoryItem(item){
- const known=item&&window.PTUItemEngine.findItem(catalogFor('items'),item.name);
- if(known)activeInventoryCategory=item.category=known.item.category;
+ const known=item&&bookItem(item.name);
+ if(known)item.category=known.item.category;
+ if(known&&activeInventoryCategory!==BAG)activeInventoryCategory=item.category;
  renderInventory();save();
+}
+// The two free texts of older saves become notes.
+function normalizeNotes(){
+ const old=[['Inventory',state.inventory],['Moves & Abilities',state.movesAbilities]].filter(([,text])=>String(text||'').trim()).map(([title,text])=>({title,text}));
+ state.notes=[...(Array.isArray(state.notes)?state.notes:[]).filter(note=>note&&typeof note==='object'),...old].map(note=>({title:String(note.title||''),text:String(note.text||'')}));
+ delete state.inventory;delete state.movesAbilities;
+}
+function renderNotes(){
+ $('trainerNoteList').innerHTML=state.notes.map((note,index)=>`<article class="trainer-note">
+  <input type="text" maxlength="80" value="${esc(note.title)}" placeholder="Title" data-note-title="${index}" aria-label="Note title"><button type="button" class="inventory-remove" data-remove-note="${index}" aria-label="Remove the note ${esc(note.title)}">×</button>
+  <textarea rows="4" placeholder="Quests, contacts, clues…" data-note-text="${index}" aria-label="Note text">${esc(note.text)}</textarea>
+ </article>`).join('')||'<p class="equipment-empty-state">No notes yet. Keep here your quests, contacts and clues.</p>';
 }
 function createCustomEquipmentId(){
  let id;
@@ -1520,11 +1566,11 @@ function renderCustomEquipmentInventory(){
  }
  list.innerHTML=categories.map(category=>{
   const cards=state.equipmentCards.filter(card=>card.categoryId===category.id);
-  return `<section class="custom-equipment-category" data-equipment-category="${category.id}">
+  return !cards.length?'':`<section class="custom-equipment-category" data-equipment-category="${category.id}">
    <header class="custom-equipment-category-head"><span class="custom-equipment-category-icon" aria-hidden="true">✦</span><h3>${esc(category.label)}</h3><span>${cards.length} ${cards.length===1?'CARD':'CARDS'}</span></header>
-   <div class="custom-equipment-category-cards">${cards.length?cards.map(card=>renderCustomEquipmentCard(card,categories)).join(''):'<p class="custom-equipment-category-empty">No equipment in this category yet.</p>'}</div>
+   <div class="custom-equipment-category-cards">${cards.map(card=>renderCustomEquipmentCard(card,categories)).join('')}</div>
   </section>`;
- }).join('');
+ }).join('')||'<div class="custom-equipment-empty"><span aria-hidden="true">✦</span><div><strong>NO EQUIPMENT YET</strong><small>Add a card, then drag it onto its socket or press EQUIP.</small></div></div>';
 }
 function renderCustomEquipmentCard(card,categories){
  const category=categories.find(slot=>slot.id===card.categoryId);
@@ -1543,8 +1589,8 @@ function renderCustomEquipmentCard(card,categories){
   ${gearRulesMarkup(card)}
   <footer class="custom-equipment-card-foot">
    ${bonusContent}
-   <span class="custom-equipment-location${equippedSlot?' is-equipped':''}">${equippedSlot?`EQUIPPED · ${esc(equippedSlot.label.toUpperCase())}`:'IN INVENTORY'}</span>
-   <button type="button" class="custom-equipment-edit" data-edit-custom-equipment="${card.id}">EDIT</button>
+   <span class="custom-equipment-location${equippedSlot?' is-equipped':''}">${equippedSlot?`EQUIPPED · ${esc(equippedSlot.label.toUpperCase())}`:'NOT EQUIPPED'}</span>
+   <span class="custom-equipment-actions">${equippedSlot?`<button type="button" class="custom-equipment-edit" data-unequip-equipment="${equippedSlot.id}" aria-label="Unequip ${esc(card.name)}">UNEQUIP</button>`:canEquip?`<button type="button" class="custom-equipment-edit" data-equip-custom-equipment="${card.id}" aria-label="Equip ${esc(card.name)}">EQUIP</button>`:''}<button type="button" class="custom-equipment-edit" data-edit-custom-equipment="${card.id}">EDIT</button></span>
   </footer>
  </article>`;
 }
@@ -1570,21 +1616,18 @@ function renderEquipmentCard(card){
   ${equippedGearMarkup}
  </article>`;
 }
+// A card never covers the header and, outside the layout editor, one that grew pushes down those under it.
 function updateEquipmentBoardHeight(cards,baseHeight){
- let layoutHeight=baseHeight;
- cards.forEach(card=>{
-  const element=document.querySelector(`[data-equipment-card="${card.id}"]`);
-  if(!element)return;
-  element.style.setProperty('--card-y-rendered',`${card.cardPosition.y}%`);
-  const bottom=card.cardPosition.y/100*baseHeight+element.getBoundingClientRect().height/2+12;
-  layoutHeight=Math.max(layoutHeight,bottom);
+ const gap=8,boardWidth=equipmentBoard.clientWidth,placed=[];
+ cards.map(card=>({card,element:document.querySelector(`[data-equipment-card="${card.id}"]`)})).filter(({element})=>element).sort((a,b)=>a.card.cardPosition.y-b.card.cardPosition.y).forEach(({card,element})=>{
+  const {width,height}=element.getBoundingClientRect(),x=card.cardPosition.x/100*boardWidth;
+  let y=Math.max(card.cardPosition.y/100*baseHeight,height/2+gap);
+  if(!equipmentLayoutEditing)placed.filter(other=>Math.abs(other.x-x)<(other.width+width)/2-1).forEach(other=>{y=Math.max(y,other.bottom+gap+height/2);});
+  placed.push({element,x,y,width,bottom:y+height/2});
  });
- layoutHeight=Math.ceil(layoutHeight);
+ const layoutHeight=Math.ceil(Math.max(baseHeight,...placed.map(({bottom})=>bottom+12)));
  equipmentBoard.style.setProperty('--equipment-board-layout-height',`${layoutHeight}px`);
- cards.forEach(card=>{
-  const element=document.querySelector(`[data-equipment-card="${card.id}"]`);
-  if(element)element.style.setProperty('--card-y-rendered',`${card.cardPosition.y*baseHeight/layoutHeight}%`);
- });
+ placed.forEach(({element,y})=>element.style.setProperty('--card-y-rendered',`${y/layoutHeight*100}%`));
 }
 function renderEquipment(){
  if(!$('equipmentLeftSlots'))return;
@@ -1616,7 +1659,8 @@ function renderEquipment(){
  updateEquipmentBoardHeight(cards,baseHeight);
  $('equipmentSockets').innerHTML=cards.map(card=>`<button type="button" class="equipment-socket${card.isCustom?' is-custom':''}${card.id===selectedEquipmentSlotId?' is-selected':''}" style="--socket-x:${card.x}%;--socket-y:${card.y}%" data-equipment-socket="${card.id}" data-focus-equipment-slot="${card.id}" aria-pressed="${card.id===selectedEquipmentSlotId}" aria-label="${equipmentLayoutEditing?'Move':'Edit'} ${esc(card.label)} equipment node" title="${esc(card.label)}${equipmentLayoutEditing?' · drag to reposition':''}"></button>`).join('');
  renderTrainerMoves();
- renderInventory();
+ renderTrainerAbilities();
+ renderCustomEquipmentInventory();
  updateEquipmentSummary();
 }
 // Moves granted by the equipped Weapons at the current Ranks, with the figures the Weapon gives them (Core p. 287).
@@ -1645,7 +1689,13 @@ function renderTrainerMoves(){
  if(!$('moveNames').options.length)$('moveNames').innerHTML=catalogFor('moves').filter(move=>!move.placeholder).map(move=>`<option value="${esc(move.name)}"></option>`).join('');
  const {learned:own,written:other}=knownMoves();$('knownMoveNames').innerHTML=[...own,...other].map(move=>`<option value="${esc(move.name)}"></option>`).join('');
 }
-function render(){ $('levelDisplay').textContent=String(state.level).padStart(2,'0');renderProgressionCounts();$('experience').value=state.experience||0;$('experienceDisplay').textContent=`${state.experience||0} / 10 XP`;$('xpFill').style.width=`${Math.max(0,Math.min(10,Number(state.experience)||0))*10}%`;renderSkills();renderStats();renderDerived();['classes','edges','features'].forEach(t=>renderEntries(t));$('money').value=state.money??5000;renderProfile();renderEquipment();renderPokedexSearch();renderPokemonParty();} 
+// Abilities given by the Features and Edges, with the text to use them. The name opens the full rules.
+function renderTrainerAbilities(){
+ const abilities=[...trainerAbilities()];
+ $('trainerAbilityCount').textContent=abilities.length?`${abilities.length} ${abilities.length===1?'ABILITY':'ABILITIES'}`:'';
+ $('trainerAbilityList').innerHTML=abilities.map(([ability,sources])=>`<article class="trainer-move-card is-learned"><strong><button type="button" class="feature-rules-link" data-ability-rules="${esc(ability.id)}" aria-label="Read the rules of ${esc(ability.name)}">${esc(ability.name)}</button></strong>${[ability.activation,ability.trigger&&`Trigger: ${ability.trigger}`,ability.target&&`Target: ${ability.target}`].filter(Boolean).map(text=>`<p>${esc(text)}</p>`).join('')}<p class="trainer-ability-effect">${esc(rulesText(ability))}</p><small>${esc(sources.join(', '))}</small></article>`).join('')||'<p class="equipment-empty-state">Abilities given by your Features and Edges appear here.</p>';
+}
+function render(){ $('levelDisplay').textContent=String(state.level).padStart(2,'0');renderProgressionCounts();$('experience').value=state.experience||0;$('experienceDisplay').textContent=`${state.experience||0} / 10 XP`;$('xpFill').style.width=`${Math.max(0,Math.min(10,Number(state.experience)||0))*10}%`;renderSkills();renderStats();renderDerived();['classes','edges','features'].forEach(t=>renderEntries(t));$('money').value=state.money??5000;renderProfile();renderEquipment();renderInventory();renderNotes();renderPokedexSearch();renderPokemonParty();} 
 let saveFailureReported=false;
 function save(){
  TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))state[k]=$(k).value});state.experience=+$('experience').value;state.money=+$('money').value;renderProfile();
@@ -1665,6 +1715,7 @@ function applyTrainerData(data){
  if(!data.rulesVersion)normalizeGrantedPicks();
  const pendingEquipmentMigrations=normalizeEquipmentState();
  normalizePokemonRoster();
+ normalizeNotes();
  TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))$(k).value=state[k]??''});
  render();
  if(pendingEquipmentMigrations)alert(`${pendingEquipmentMigrations} legacy equipment entr${pendingEquipmentMigrations===1?'y was':'ies were'} preserved but could not be migrated because the equipment-card limit was reached. Delete some cards and reload to retry.`);
@@ -1676,7 +1727,7 @@ function load(){
  try{saved=JSON.parse(localStorage.getItem(TRAINER_KEY));}catch{}
  applyTrainerData(saved||{});
 }
-document.addEventListener('change',e=>{let t=e.target;if(t.dataset.trainerMoveName!==undefined){refreshPrerequisiteViews();return;}if(t.dataset.inventoryName!==undefined){sortInventoryItem(state.equipmentInventory[t.dataset.inventoryName]);return;}if(t.dataset.pickFeature){setPick(t.dataset.pickFeature,t.dataset.pickId,Number(t.dataset.pickSlot),t.value,state.classes[t.dataset.pickClass]);refreshPrerequisiteViews();save();return;}if(t.id==='hpValue'){renderDerived();save()}if(t.dataset.statMilestone){state.statMilestones=state.statMilestones||{};state.statMilestones[t.dataset.statMilestone]=t.value;renderStats();renderProgressionCounts();['classes','edges','features'].forEach(renderEntries);save()}if(t.dataset.skill){state.skills[t.dataset.skill]=t.value;renderSkills();renderDerived();refreshPrerequisiteViews();save()}if(t.dataset.stat){let n=t.dataset.stat,base=n==='HP'?10:5,extra=+t.value;state.stats[n]=base+extra;renderStats();renderDerived()}if(t.dataset.entry){const collection=state[t.dataset.entry],entry=collection[+t.dataset.index];if(t.dataset.key==='name'&&String(entry?.name||'').trim())return;if(t.dataset.entry==='classes'&&/^choice/.test(t.dataset.key)){if(setClassChoice(entry,t.dataset.key,t.value))prunePicks();}else entry[t.dataset.key]=t.dataset.key==='level'?Math.max(1,+t.value):t.value;if(/^(choice|statChoice|milestoneStat)/.test(t.dataset.key)){renderStats();renderDerived();refreshPrerequisiteViews()}else if(t.dataset.key==='name'&&t.dataset.entry==='features')refreshPrerequisiteViews();else if(t.dataset.key==='name'&&(t.dataset.entry==='classes'||t.dataset.entry==='edges')){refreshPrerequisiteViews();if(t.dataset.entry==='edges'){renderSkills();renderDerived()}}else if(t.dataset.entry==='edges'&&['skillName','skillCategory','skillNameA','skillNameB','type'].includes(t.dataset.key)){refreshPrerequisiteViews();renderSkills();renderDerived()}else if(t.dataset.key==='name')renderEntries(t.dataset.entry)}save()});
+document.addEventListener('change',e=>{let t=e.target;if(t.dataset.trainerMoveName!==undefined){refreshPrerequisiteViews();return;}if(t.dataset.inventoryName!==undefined){sortInventoryItem(state.equipmentInventory[t.dataset.inventoryName]);return;}if(t.dataset.inventorySort!==undefined){state.equipmentInventory[t.dataset.inventorySort].category=t.value;renderInventory();save();return;}if(t.dataset.pickFeature){setPick(t.dataset.pickFeature,t.dataset.pickId,Number(t.dataset.pickSlot),t.value,state.classes[t.dataset.pickClass]);refreshPrerequisiteViews();save();return;}if(t.id==='hpValue'){renderDerived();save()}if(t.dataset.statMilestone){state.statMilestones=state.statMilestones||{};state.statMilestones[t.dataset.statMilestone]=t.value;renderStats();renderProgressionCounts();['classes','edges','features'].forEach(renderEntries);save()}if(t.dataset.skill){state.skills[t.dataset.skill]=t.value;renderSkills();renderDerived();refreshPrerequisiteViews();save()}if(t.dataset.stat){let n=t.dataset.stat,base=n==='HP'?10:5,extra=+t.value;state.stats[n]=base+extra;renderStats();renderDerived()}if(t.dataset.entry){const collection=state[t.dataset.entry],entry=collection[+t.dataset.index];if(t.dataset.key==='name'&&String(entry?.name||'').trim())return;if(t.dataset.entry==='classes'&&/^choice/.test(t.dataset.key)){if(setClassChoice(entry,t.dataset.key,t.value))prunePicks();}else entry[t.dataset.key]=t.dataset.key==='level'?Math.max(1,+t.value):t.value;if(/^(choice|statChoice|milestoneStat)/.test(t.dataset.key)){renderStats();renderDerived();refreshPrerequisiteViews()}else if(t.dataset.key==='name'&&t.dataset.entry==='features')refreshPrerequisiteViews();else if(t.dataset.key==='name'&&(t.dataset.entry==='classes'||t.dataset.entry==='edges')){refreshPrerequisiteViews();if(t.dataset.entry==='edges'){renderSkills();renderDerived()}}else if(t.dataset.entry==='edges'&&['skillName','skillCategory','skillNameA','skillNameB','type'].includes(t.dataset.key)){refreshPrerequisiteViews();renderSkills();renderDerived()}else if(t.dataset.key==='name')renderEntries(t.dataset.entry)}save()});
 document.addEventListener('input',e=>{if(e.target.id==='hpValue'){fitHpInput();const n=Number(e.target.value);if(Number.isFinite(n)){state.hp=Math.max(0,Math.min(effectiveMaxHP(),Math.floor(n)));const base=maxHP(),limit=effectiveMaxHP();$('hpCurrentSegment').style.width=`${base?state.hp/base*100:0}%`;$('hpRecoverableSegment').style.width=`${base?(limit-state.hp)/base*100:0}%`;save();}}if(e.target.id==='money'||TRAINER_TEXT_FIELDS.includes(e.target.id)){save();if(e.target.id==='weight')renderWeightClass()}});
 const equipmentWorkspace=$('dashboard');
 const equipmentBoard=document.querySelector('.equipment-board');
@@ -1776,9 +1827,33 @@ equipmentWorkspace.addEventListener('input',event=>{
   const index=Number(field.dataset.inventoryName??field.dataset.inventoryQuantity),item=state.equipmentInventory[index];
   if(!item)return;
   if(field.dataset.inventoryName!==undefined)item.name=field.value;
-  else item.quantity=Math.max(0,Math.min(999,Math.floor(Number(field.value)||0)));
-  save();
+  else{item.quantity=Math.max(0,Math.min(999,Math.floor(Number(field.value)||0)));renderInventorySummary();}
+  save();return;
  }
+ if(field.dataset.noteTitle!==undefined||field.dataset.noteText!==undefined){
+  const note=state.notes[Number(field.dataset.noteTitle??field.dataset.noteText)];if(!note)return;
+  if(field.dataset.noteTitle!==undefined)note.title=field.value;else note.text=field.value;
+  save();return;
+ }
+ if(['inventoryAddName','inventoryAddQuantity','money'].includes(field.id)){if(field.id==='money')state.money=Number(field.value)||0;renderInventoryOffer();}
+});
+$('inventoryAdd').addEventListener('submit',event=>{
+ event.preventDefault();
+ const {name,quantity,cost}=inventoryOffer(),buy=event.submitter?.value==='buy';
+ if(!name){$('inventoryAddName').focus();return;}
+ if(buy&&(cost===undefined||cost>state.money))return;
+ addInventoryItem(name,quantity);
+ $('inventoryAddName').value='';$('inventoryAddQuantity').value=1;
+ if(buy)setMoney(state.money-cost);
+ renderInventory();save();$('inventoryAddName').focus();
+});
+$('fundsChange').addEventListener('submit',event=>{
+ event.preventDefault();
+ const field=$('fundsAmount'),amount=Math.max(0,Math.floor(Number(field.value)||0));
+ if(!amount){field.focus();return;}
+ const left=(Number(state.money)||0)+(event.submitter?.value==='spend'?-amount:amount);
+ if(left<0){alert(`This Trainer only has ${moneyText(Number(state.money)||0)}.`);return;}
+ setMoney(left);field.value='';
 });
 function setEquipmentNodePosition(id,x,y){
  const position={x:Math.round(clampEquipmentCoordinate(x,50)*10)/10,y:Math.round(clampEquipmentCoordinate(y,50)*10)/10};
@@ -1894,6 +1969,11 @@ equipmentWorkspace.addEventListener('click',event=>{
  if(button.dataset.editCustomEquipment!==undefined){
   openEquipmentEditor(button.dataset.editCustomEquipment);return;
  }
+ if(button.dataset.equipCustomEquipment!==undefined){
+  const id=button.dataset.equipCustomEquipment,card=getCustomEquipment(id);
+  if(card&&equipCustomEquipment(id,card.categoryId))document.querySelector(`[data-drag-custom-equipment="${id}"]`)?.focus({preventScroll:true});
+  return;
+ }
  if(button.dataset.unequipEquipment!==undefined){
   const slotId=button.dataset.unequipEquipment,cardId=state.equipmentLoadout[slotId];
   if(!cardId)return;
@@ -1980,18 +2060,28 @@ equipmentWorkspace.addEventListener('click',event=>{
  if(button.dataset.removeTrainerMove!==undefined){
   state.trainerMoves.splice(Number(button.dataset.removeTrainerMove),1);refreshPrerequisiteViews();save();return;
  }
- if(button.hasAttribute('data-add-inventory-item')){
-  state.equipmentInventory.push({name:'',category:activeInventoryCategory,quantity:1});renderEquipment();save();
-  document.querySelector(`[data-inventory-name="${state.equipmentInventory.length-1}"]`)?.focus();return;
+ if(button.dataset.inventoryStep){
+  const index=Number(button.dataset.inventoryIndex),item=state.equipmentInventory[index];if(!item)return;
+  item.quantity=Math.max(0,Math.min(999,item.quantity+Number(button.dataset.inventoryStep)));renderInventory();save();
+  document.querySelector(`[data-inventory-step="${button.dataset.inventoryStep}"][data-inventory-index="${index}"]`)?.focus();return;
+ }
+ if(button.hasAttribute('data-add-note')){
+  state.notes.push({title:'',text:''});renderNotes();save();
+  document.querySelector(`[data-note-title="${state.notes.length-1}"]`)?.focus();return;
+ }
+ if(button.dataset.removeNote!==undefined){
+  const index=Number(button.dataset.removeNote),note=state.notes[index];
+  if(!note||note.text.trim()&&!confirm(`Remove the note “${note.title||'Untitled'}”?`))return;
+  state.notes.splice(index,1);renderNotes();save();return;
  }
  if(button.dataset.removeInventoryItem!==undefined){
-  state.equipmentInventory.splice(Number(button.dataset.removeInventoryItem),1);renderEquipment();save();
+  state.equipmentInventory.splice(Number(button.dataset.removeInventoryItem),1);renderInventory();save();
  }
 });
 document.addEventListener('click',event=>{
  const target=event.target instanceof Element?event.target:null;
  if(!target)return;
- if(target.closest('[data-unequip-equipment]'))return;
+ if(target.closest('[data-unequip-equipment],[data-equip-custom-equipment]'))return;
  const node=target.closest('[data-equipment-socket]');
  const card=target.closest('[data-equipment-card]');
  const slotId=node?.dataset.equipmentSocket||card?.dataset.equipmentCard;

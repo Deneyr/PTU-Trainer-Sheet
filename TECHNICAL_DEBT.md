@@ -12,33 +12,31 @@ Measured on v0.4.154 in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000,
 
 ## Layout
 
-4. **The Body equipment card touches the panel header** (Equipment & Moves) when its description takes two lines.
-5. **`MOVEMENT` breaks into `MOVEMEN / T`** in Derived Stats around 1000 px.
-6. **Empty areas**: right of the profile at 800 px, and under the middle column of Equipment & Moves at 1440 px.
-7. **Panels don't share the same right edge** at 1440 px: Pokémons & Party and Inventory stop before the navigation bar.
-8. **The milestone selectors touch the left edge** of the Combat Stats panel, without its padding.
-9. **The `+` of the empty portrait overlaps the Class names** at 390 px.
-10. **The tab bar is cut off at 900 px and below** with nothing to show that it scrolls.
+4. **`MOVEMENT` breaks into `MOVEMEN / T`** in Derived Stats around 1000 px.
+5. **Empty areas**: right of the profile at 800 px.
+6. **Panels don't share the same right edge** at 1440 px: Pokémons & Party stops before the navigation bar.
+7. **The milestone selectors touch the left edge** of the Combat Stats panel, without its padding.
+8. **The `+` of the empty portrait overlaps the Class names** at 390 px.
+9. **The tab bar is cut off at 900 px and below** with nothing to show that it scrolls.
 
 ## Readability and touch
 
-11. **Text under 10 px**: milestone labels and selectors (7 px), Skill Check bonuses, Type tags, gear badges and their `EDIT` button, panel codes such as `CLASS CATALOGUE`, `ADD FEATURE` and `ADD EDGE`.
-12. **Controls under 24 px high on a phone**: Skill Rank segments, `−` / `+` buttons, milestone selectors, rule links, equipment sockets.
-13. **Explanations only in a `title`**, out of reach on a touch screen: what Virtuoso's `MASTER · 8` means, the Weight Class limits, the source of Skill Check bonuses.
+10. **Text under 10 px**: milestone labels and selectors (7 px), Skill Check bonuses, Type tags, gear badges and their `EDIT` button, panel codes such as `CLASS CATALOGUE`, `ADD FEATURE` and `ADD EDGE`.
+11. **Controls under 24 px high on a phone**: Skill Rank segments, `−` / `+` buttons, milestone selectors, rule links, equipment sockets.
+12. **Explanations only in a `title`**, out of reach on a touch screen: what Virtuoso's `MASTER · 8` means, the Weight Class limits, the source of Skill Check bonuses.
 
 ## Styles
 
-14. **`styles.css` is a stack of overrides**: 3,234 lines, 403 `!important`, 95 media queries, and some selectors written up to 20 times. Rebuild it panel by panel.
-15. **Too many breakpoints**: the main ones are 1250, 900, 700 and 620 px, but many others are used once or twice (680, 720, 760, 920, 1050, 1120, 1320, 1350, 1450…). Keep a short list.
-16. **More than 1,500 distinct hex colours**. Move them to a small set of variables.
-17. **19 test files read `styles.css`**, some for an exact string or comment. Replace them with checks of the behaviour before the rebuild.
+13. **`styles.css` is a stack of overrides**: 3,234 lines, 403 `!important`, 95 media queries, and some selectors written up to 20 times. Rebuild it panel by panel.
+14. **Too many breakpoints**: the main ones are 1250, 900, 700 and 620 px, but many others are used once or twice (680, 720, 760, 920, 1050, 1120, 1320, 1350, 1450…). Keep a short list.
+15. **More than 1,500 distinct hex colours**. Move them to a small set of variables.
+16. **19 test files read `styles.css`**, some for an exact string or comment. Replace them with checks of the behaviour before the rebuild.
 
 ## Beyond styles
 
-18. **Two inventories**: the Inventory tab still has the old free text fields for items, Moves and Abilities, next to the Inventory Bag and the Trainer Moves of Equipment & Moves. Merge them without losing the text of existing saves (ask the user first).
-19. **The class tree layout exists twice**: `classFeatureGraph()` and `compactClassTreeGraph()`.
-20. **`app.js` has 11 lines of more than 1,000 characters**, hard to review. Some tests depend on their exact text.
+17. **The class tree layout exists twice**: `classFeatureGraph()` and `compactClassTreeGraph()`.
+18. **`app.js` has 11 lines of more than 1,000 characters**, hard to review. Some tests depend on their exact text.
 
 ## Suggested order
 
-Tests (17) first, then shared variables and breakpoints (15, 16), then each panel with its own defects (14 with 1 to 13), and the rest last.
+Tests (16) first, then shared variables and breakpoints (14, 15), then each panel with its own defects (13 with 1 to 12), and the rest last.

@@ -10,7 +10,7 @@ const app=fs.readFileSync('app.js','utf8');
 const styles=fs.readFileSync('styles.css','utf8');
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(app.includes(category==='Pokémon Training'?"'Pokémon Training':":`${category}:`),`No Edge panel metadata for ${category}`);
 const html=fs.readFileSync('index.html','utf8');
-for(const id of ['edgesList','partyManagement','itemsGear','inventory','movesAbilities','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
+for(const id of ['edgesList','partyManagement','itemsGear','inventoryItemGrid','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
 assert(html.includes('pokemon-party-view'));
 const generalPanel=html.match(/<section class=\"panel general-features-panel\"[\s\S]*?<\/section>/)?.[0]||'';
 assert(generalPanel.includes('id=\"featuresAddControl\"'), 'General Features owns a fixed catalogue acquisition control');
@@ -27,7 +27,6 @@ assert(app.includes('skillCategory') && app.includes('skillNameA') && app.includ
 assert(app.includes('skillCheckBonuses'), 'Skill Check bonuses are surfaced in the Skills panel');
 assert(app.includes('data-key=\"skillName\"'), 'rank-increasing Skill Edges expose a Skill selector');
 assert(app.includes('is-edge-boosted'), 'Skill Edge rank compartments have a distinct visual state');
-assert(html.includes('inventory-card'));
 assert(app.includes("categories.map(renderCategory).join('')"), 'Edge category panels render independently from the acquisition footer');
 assert(app.includes("const categories=['Pokémon Raising and Battling','Training','Orders','Combat','Other']"), 'General Features use five distinct functional categories');
 assert(!app.includes("'Training and Orders':"), 'No redundant Training and Orders category remains');

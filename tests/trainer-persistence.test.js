@@ -21,7 +21,7 @@ function sheet({ stored = null, full = false } = {}) {
     DEFAULT_STATE: { avatarData: '', classes: [], skills: {} },
     $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
     DEFAULT_RULES_KEY: 'rules', rulesCatalog: { versions: [{ id: 'base' }] }, window: { PTUVersionEngine: globalThis.PTUVersionEngine }, useRules() {},
-    normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0, normalizePokemonRoster() {},
+    normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0, normalizePokemonRoster() {}, normalizeNotes() {},
     localStorage: {
       getItem: key => key === 'key' ? storage.value : null,
       setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }

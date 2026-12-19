@@ -30,13 +30,16 @@
     return items.flatMap(item => [item.name, ...(item.aliases || []), ...variantsOf(item).filter(variant => !(item.aliases || []).includes(variant.name)).map(variant => `${item.name} (${variant.name})`)]);
   }
 
+  // The one price of an item or of its variant, or undefined: the book prints none, or it depends on the variant.
+  const priceOf = (item, variant = null) => variant?.cost ?? item.cost;
+
   // Price as printed: that of the variant, one price, or the range of its variants. Empty when the book prints none.
   function costText(item, variant = null) {
-    const money = value => `$${value.toLocaleString('en-US')}`, cost = variant?.cost ?? item.cost;
+    const money = value => `$${value.toLocaleString('en-US')}`, cost = priceOf(item, variant);
     if (cost !== undefined) return money(cost);
     const costs = variantsOf(item).map(entry => entry.cost).filter(value => value !== undefined);
     return costs.length ? `${money(Math.min(...costs))}–${money(Math.max(...costs))}` : '';
   }
 
-  global.PTUItemEngine = Object.freeze({ variantsOf, findItem, itemNames, costText });
+  global.PTUItemEngine = Object.freeze({ variantsOf, findItem, itemNames, priceOf, costText });
 })(window);

@@ -1,3 +1,12 @@
+## v0.4.173
+- The Inventory Bag moves to its own tab, INVENTORY & NOTES. Equipment cards stay in EQUIPMENT & MOVES, under their sockets.
+- The bag adds items from a search field, with their price. BUY takes it from the cash. The same item again raises its quantity, and an item that isn't in the books can be put in any category.
+- A category shows the whole bag. A bar gives the cash, with GAIN and SPEND, the number of items and their value at book prices.
+- Notes are cards with a title. The two free texts of older saves become notes.
+- EQUIPMENT & MOVES lists the Abilities of the Trainer, with their frequency, effect and source.
+- An equipment card has an EQUIP or UNEQUIP button, for touch screens. Empty categories of equipment are hidden.
+- A tall equipment card no longer covers the header of the panel or the card under it.
+
 ## v0.4.172
 - EGGS, in the party tab, keeps the eggs until they hatch: from two Pokémon (Core p. 213), a Fossil (Core p. 216), Playing God (Core p. 144) or any other way. The sheet checks the Edge, the genders, the Egg Groups and the machine, without blocking.
 - The species, the days to hatch and the Inheritance Move List come from the parents. NEW DAY makes the eggs older, twice as fast in an Egg Warmer.

@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.172</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.173</span>
     </div>
   </header>
   <main class="shell">
@@ -50,7 +50,7 @@
       <a href="#partyManagement">[POKÉMONS & PARTY]</a>
       <a href="#trainerClasses">[CLASSES & FEATURES]</a>
       <a href="#skillsAndEdges">[SKILLS & EDGES]</a>
-      <a href="#itemsGear">[INVENTORY]</a>
+      <a href="#itemsGear">[INVENTORY & NOTES]</a>
     </nav>
 
     <div class="dashboard" id="dashboard" data-active-tab="trainerHud">
@@ -141,41 +141,74 @@
         <section class="panel edges-panel" data-tab-panel="skillsAndEdges"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD</div><h2>Edges <span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE</span></h2></div><span class="section-code">GENERAL & SKILL EDGES</span></div><div id="edgesValidation" class="group-validation validation" aria-live="polite"></div><div id="edgesAddControl" class="edges-add-header"></div><div id="edgesList" class="compact-list"></div><small class="catalog-count">Core 1.05 · progression slots</small></section>
       </aside>
 
-      <section class="panel resources-panel" id="itemsGear" data-tab-panel="itemsGear"><div class="section-head"><div><div class="eyebrow">06 / EQUIPMENT DATABASE</div><h2>Items & Gear</h2></div><span class="section-code">SESSION RESOURCES</span></div><div class="resource-grid"><div class="resource-card"><span class="resource-icon">◉</span><div class="resource-copy"><span>MONEY / CAMPAIGN FUNDS</span><small>Current trainer cash</small></div><div class="resource-value money"><strong>$</strong><input id="money" type="number" min="0" value="5000"></div></div></div><div class="inventory"><label class="field inventory-card"><span><i>▤</i> INVENTORY / EQUIPMENT</span><small class="inventory-hint">GEAR · ITEMS · HELD EQUIPMENT</small><textarea id="inventory" rows="4" placeholder="Pokédex, Poké Balls, equipment..."></textarea></label><label class="field inventory-card moves-card"><span><i>✦</i> MOVES & ABILITIES</span><small class="inventory-hint">TRAINER TECHNIQUES · ABILITIES</small><textarea id="movesAbilities" rows="4" placeholder="Trainer Moves / Trainer Abilities"></textarea></label></div></section>
-
-      <section class="panel equipment-slots-panel" id="equipmentMoves" data-tab-panel="equipmentMoves" aria-labelledby="equipmentTitle">
-        <div class="equipment-panel-head"><div><span class="eyebrow">EQUIPMENT SOCKETS</span><h2 id="equipmentTitle">Equipped Gear & Sockets</h2></div><span class="equipment-count" id="equipmentSlotCount">0 / 6 EQUIPPED</span></div>
-        <div class="equipment-board">
-          <svg class="equipment-connectors" id="equipmentConnectors" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
-          <div class="equipment-slot-column" id="equipmentLeftSlots" aria-label="Head, main hand, and feet equipment"></div>
-          <div class="equipment-silhouette-wrap" id="equipmentSilhouetteWrap">
-            <img class="equipment-silhouette" id="equipmentSilhouette" src="assets/equipment/trainer-silhouette-a.webp" alt="Trainer silhouette A">
-            <div class="equipment-sockets" id="equipmentSockets" aria-label="Equipment connection points"></div>
+      <div class="equipment-main-stack" data-tab-panel="equipmentMoves">
+        <section class="panel equipment-slots-panel" id="equipmentMoves" aria-labelledby="equipmentTitle">
+          <div class="equipment-panel-head"><div><span class="eyebrow">EQUIPMENT SOCKETS</span><h2 id="equipmentTitle">Equipped Gear & Sockets</h2></div><span class="equipment-count" id="equipmentSlotCount">0 / 6 EQUIPPED</span></div>
+          <div class="equipment-board">
+            <svg class="equipment-connectors" id="equipmentConnectors" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+            <div class="equipment-slot-column" id="equipmentLeftSlots" aria-label="Head, main hand, and feet equipment"></div>
+            <div class="equipment-silhouette-wrap" id="equipmentSilhouetteWrap">
+              <img class="equipment-silhouette" id="equipmentSilhouette" src="assets/equipment/trainer-silhouette-a.webp" alt="Trainer silhouette A">
+              <div class="equipment-sockets" id="equipmentSockets" aria-label="Equipment connection points"></div>
+            </div>
+            <div class="equipment-slot-column" id="equipmentRightSlots" aria-label="Body, off-hand, and accessory equipment"></div>
           </div>
-          <div class="equipment-slot-column" id="equipmentRightSlots" aria-label="Body, off-hand, and accessory equipment"></div>
-        </div>
-        <div class="equipment-panel-foot">
-          <span>EQUIPMENT LOADOUT</span><strong id="equipmentSlotSummary">0 / 6 EQUIPPED</strong><span id="equipmentCustomCount" hidden>0 CUSTOM</span>
-          <div class="equipment-editor-actions">
-            <div class="equipment-silhouette-choices" id="equipmentSilhouetteChoices" role="group" aria-label="Choose trainer silhouette" hidden></div>
-            <button class="equipment-add-button" id="restoreEquipmentSlots" type="button" data-restore-equipment-slots hidden>RESTORE SLOTS</button>
-            <button class="equipment-add-button" id="addEquipmentCard" type="button" data-add-equipment-card hidden>＋ ADD CARD</button>
-            <button class="equipment-editor-toggle" id="toggleEquipmentEditor" type="button" data-toggle-equipment-editor aria-pressed="false">EDIT LAYOUT</button>
+          <div class="equipment-panel-foot">
+            <span>EQUIPMENT LOADOUT</span><strong id="equipmentSlotSummary">0 / 6 EQUIPPED</strong><span id="equipmentCustomCount" hidden>0 CUSTOM</span>
+            <div class="equipment-editor-actions">
+              <div class="equipment-silhouette-choices" id="equipmentSilhouetteChoices" role="group" aria-label="Choose trainer silhouette" hidden></div>
+              <button class="equipment-add-button" id="restoreEquipmentSlots" type="button" data-restore-equipment-slots hidden>RESTORE SLOTS</button>
+              <button class="equipment-add-button" id="addEquipmentCard" type="button" data-add-equipment-card hidden>＋ ADD CARD</button>
+              <button class="equipment-editor-toggle" id="toggleEquipmentEditor" type="button" data-toggle-equipment-editor aria-pressed="false">EDIT LAYOUT</button>
+            </div>
           </div>
-        </div>
-        <p class="equipment-editor-hint" id="equipmentEditorHint" hidden>Choose silhouette A or B below. Drag a card handle to move it; drag its node to reposition the connection. Arrow keys move focused controls.</p>
-      </section>
+          <p class="equipment-editor-hint" id="equipmentEditorHint" hidden>Choose silhouette A or B below. Drag a card handle to move it; drag its node to reposition the connection. Arrow keys move focused controls.</p>
+        </section>
+        <section class="panel equipment-cards-panel" aria-labelledby="equipmentCardsTitle">
+          <div class="equipment-panel-head"><div><span class="eyebrow">GEAR OF THE TRAINER</span><h2 id="equipmentCardsTitle">Equipment Cards</h2></div><button class="equipment-add-button" type="button" data-add-custom-equipment>＋ ADD EQUIPMENT</button></div>
+          <div class="custom-equipment-list" id="customEquipmentList" aria-label="Custom equipment cards" aria-live="polite"></div>
+        </section>
+      </div>
 
       <div class="equipment-side-stack" data-tab-panel="equipmentMoves">
         <section class="panel trainer-moves-panel" aria-labelledby="trainerMovesTitle">
           <div class="equipment-panel-head"><div><span class="eyebrow">TRAINER CAPABILITIES</span><h2 id="trainerMovesTitle">Trainer Moves & Techniques</h2></div><button class="equipment-add-button" type="button" data-add-trainer-move>＋ ADD</button></div>
           <div class="trainer-move-list" id="trainerMoveList"></div><datalist id="moveNames"></datalist><datalist id="knownMoveNames"></datalist>
         </section>
+        <section class="panel trainer-abilities-panel" aria-labelledby="trainerAbilitiesTitle">
+          <div class="equipment-panel-head"><div><span class="eyebrow">TRAINER CAPABILITIES</span><h2 id="trainerAbilitiesTitle">Trainer Abilities</h2></div><span class="equipment-count" id="trainerAbilityCount"></span></div>
+          <div class="trainer-move-list" id="trainerAbilityList"></div>
+        </section>
+      </div>
+
+      <div class="inventory-workspace" id="itemsGear" data-tab-panel="itemsGear">
+        <section class="panel funds-panel" aria-label="Cash and bag summary">
+          <label class="funds-cash"><span>CASH</span><span class="funds-amount"><strong aria-hidden="true">$</strong><input id="money" type="number" min="0" value="5000"></span></label>
+          <form class="funds-change" id="fundsChange" novalidate>
+            <label><span>AMOUNT</span><input id="fundsAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="0"></label>
+            <button class="equipment-add-button" type="submit" value="gain">＋ GAIN</button>
+            <button class="equipment-add-button" type="submit" value="spend">− SPEND</button>
+          </form>
+          <dl class="funds-summary">
+            <div><dt>ITEMS IN THE BAG</dt><dd id="inventoryCount">0</dd></div>
+            <div><dt>VALUE AT BOOK PRICES</dt><dd id="inventoryValue">$0</dd></div>
+          </dl>
+        </section>
         <section class="panel inventory-bag-panel" aria-labelledby="inventoryBagTitle">
-          <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div><div class="inventory-header-actions"><button class="equipment-add-button" type="button" data-add-inventory-item>＋ ADD ITEM</button><button class="equipment-add-button inventory-create-gear" type="button" data-add-custom-equipment>＋ ADD EQUIPMENT</button></div></div>
-          <div class="custom-equipment-list" id="customEquipmentList" aria-label="Custom equipment cards" aria-live="polite"></div>
+          <div class="equipment-panel-head"><div><span class="eyebrow">SESSION ITEMS</span><h2 id="inventoryBagTitle">Inventory Bag</h2></div></div>
+          <form class="inventory-add" id="inventoryAdd" novalidate>
+            <label class="inventory-add-name"><span>ITEM</span><input id="inventoryAddName" type="text" list="itemNames" autocomplete="off" placeholder="Search the books, or type any name…"></label>
+            <label><span>QTY</span><input id="inventoryAddQuantity" type="number" min="1" max="999" step="1" value="1"></label>
+            <button class="equipment-add-button" type="submit" value="add">＋ ADD</button>
+            <button class="equipment-add-button" id="inventoryBuy" type="submit" value="buy" disabled>BUY</button>
+            <p id="inventoryAddNote" aria-live="polite"></p><datalist id="itemNames"></datalist>
+          </form>
           <div class="inventory-category-tabs" id="inventoryCategoryTabs" role="tablist" aria-label="Inventory categories"></div>
-          <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div><datalist id="itemNames"></datalist>
+          <div class="inventory-item-grid" id="inventoryItemGrid" aria-live="polite"></div>
+        </section>
+        <section class="panel trainer-notes-panel" aria-labelledby="trainerNotesTitle">
+          <div class="equipment-panel-head"><div><span class="eyebrow">JOURNAL OF THE TRAINER</span><h2 id="trainerNotesTitle">Notes</h2></div><button class="equipment-add-button" type="button" data-add-note>＋ ADD NOTE</button></div>
+          <div class="trainer-note-list" id="trainerNoteList"></div>
         </section>
       </div>
 
@@ -236,7 +269,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.172</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.173</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
