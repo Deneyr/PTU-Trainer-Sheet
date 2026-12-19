@@ -770,6 +770,158 @@
       text: From the current Initiative Count to the end of the same Initiative Count during the next round.
   sourcePage: "436"
 
+- id: nature-and-flavors
+  name: Nature & Flavor Preference
+  group: Managing Pokémon
+  effect: >-
+    Pokémon prefer a specific type of flavor based on their Nature. Each Stat correlates to a flavor; HP with Salty,
+    Attack with Spicy, Defense with Sour, Special Attack with Dry, Special Defense with Bitter, and Speed with Sweet.
+    Pokémon like the flavor associated with the Stat raised by their nature, and dislike the flavor associated with the
+    stat lowered by their nature. Pokémon with neutral natures do not have any flavor preferences.
+
+    You will use these flavor preferences when feeding your Pokémon special food items, such as the Chef’s Snacks.
+  sourcePage: "200"
+
+- id: pokemon-abilities
+  name: Pokémon Abilities
+  group: Managing Pokémon
+  effect: >-
+    In addition to Combat Stats, Pokémon have Abilities and Moves that define them in battle.
+
+    All Pokémon are born with a single Ability, chosen from their Basic Abilities. Normally the GM will decide what
+    Ability a Pokémon starts with, either randomly or by choosing one.
+
+    Pokémon gain additional Abilities as they Level up.
+
+    At Level 20, a Pokémon gains a Second Ability, which may be chosen from its Basic or Advanced Abilities.
+
+    At Level 40, a Pokémon gains a Third Ability, which may be chosen from any of its Abilities.
+
+    While Pokémon gain only three Abilities through Leveling, many Features and other effects can also grant Pokémon
+    additional Abilities. There is a category of Abilities called Last Chance Abilities for each Type that can often
+    only be gained through these methods and not through normal Level progression.
+
+    There is no maximum to the number of Abilities that a Pokémon or Trainer may have.
+  sourcePage: "200"
+
+- id: pokemon-moves
+  name: Pokémon Moves
+  group: Managing Pokémon
+  effect: >-
+    Moves are a Pokémon’s battle techniques and have the biggest influence on their combat ability.
+
+    Pokémon may learn a maximum of 6 Moves from all sources combined. However, certain Abilities and Features may allow
+    a Pokémon to bypass this limit.
+
+    A Pokémon may fill as many of its Move slots as it likes with Moves from its Natural Move List. This includes all
+    Moves gained from Level Up, all Egg Moves, and all Tutor Moves marked with an (N). However, no more than 3 of a
+    Pokémon’s Moves may be from TMs and Move Tutors, with the exception of the Natural Tutor Moves noted above. Any
+    Feature that requires Tutor Points to cause a Pokémon to learn Moves is considered a Tutor.
+
+    If a Pokémon learns a Move via TM or Move Tutor that it can later learn via Level Up, once the Pokémon has the
+    opportunity to learn it naturally, that Move becomes counted as a “Natural” Move for the purposes of the 3-TM/Tutor
+    Move Limit.
+
+    Unlike Pokémon, Trainers have no limit to the number of Moves they may learn.
+  sourcePage: "200"
+
+- id: pokemon-capabilities
+  name: Pokémon Capabilities
+  group: Managing Pokémon
+  effect: >-
+    Just like Trainers, Pokémon have Capabilities that define traits such as how fast they can run, swim, or fly, how
+    much they can lift, and how far they can jump.
+
+    Pokémon also have a number of non-basic capabilities that define their special abilities such as shrinking in size,
+    breathing underwater, exercising psychic powers, and seeing in the dark. Certain Trainer Classes and pieces of
+    Equipment may grant humans these capabilities as well, though it is rare. See page 303 for a list.
+
+    Unlike Trainers, Pokémon do not derive their Capabilities from their Skill Ranks; instead, they are determined by
+    their species. Certain Moves can grant Capabilities or boost existing Capabilities. These bonuses are lost if the
+    Move is ever forgotten.
+  sourcePage: "200"
+
+- id: pokemon-skills
+  name: Pokémon Skills
+  group: Managing Pokémon
+  effect: >-
+    Pokémon have Skills as well, but unlike Trainers, most of a Pokémon’s Skills are determined by their species, and
+    they have pre-determined modifiers to their Skill roll values.
+
+    The Pokédex document assigns each species a roll value in Athletics, Acrobatics, Combat, Stealth, Perception, and
+    Focus. Some species, such as the Porygon line, are assigned additional Skills, in this case Technology Education.
+
+    These are the Skills we’ve decided are most determined by biology and a Pokémon’s species rather than their
+    individual personalities. While these values should be sufficient for most situations, there are two cases where a
+    GM will want to intervene to make a Pokémon more unique among others of its species.
+  items:
+    - name: Assigning Other Skills
+      text: >-
+        Just like in the various mediums for Pokémon media, different campaigns will treat the intelligence and
+        personality of Pokémon quite differently.
+
+        One campaign make take an approach more akin to Pokémon Mystery Dungeon or any other Pokémon franchise where the
+        creatures have more human-like intelligence and can attain complex knowledge. Another campaign might treat them
+        mostly as feral animals.
+
+        It’s left up to the GM to assign social and Education Skills, if they feel it is appropriate for their setting.
+        We’ve provided templates below to help in those cases, which are generally appropriate for middle or single
+        evolutionary stages. Some species will have natural tendencies, such as Jiggypuff and other cute Pokémon tending
+        to have high Charm rolls, but a campaign can just as easily feature rude and obnoxious Jigglypuffs.
+    - name: Pokémon Skill Backgrounds
+      text: >-
+        Not all Pokémon of the same species are created exactly alike. While Slowpoke are on the whole quite dull and
+        lethargic critters, the occasional Slowpoke may be more acrobatic than its brethren. Similarly, while most bird
+        Pokémon are quite acrobatic and perceptive, this does not necessarily hold for all members of the species, and
+        it’s just as possible to have a terrifyingly obese Pidove who can’t even fly.
+
+        For these cases, create Pokémon Skill Backgrounds that operate similarly to a Trainer’s Background. Choose one
+        to three skills to raise and an equal number of skills to lower by one rank each and treat these as the new
+        defaults for the Pokémon’s Skill values. Give a name to the Skill Background as well, just as if you were making
+        a custom background for your Trainer! A Pacifist Scout Background could raise Perception and Stealth while
+        lowering Athletics and Combat, for example.
+    - name: Cutesy Heart-Melter
+      text: >-
+        Skills: Intimidate 1d6, Guile 3d6+2, Intuition 2d6+2, Charm 4d6+3, Command 2d6
+
+        On Evolution: Increase Charm by 1d6 or +2 and one of the other skills by the other value.
+
+        These Pokémon will win you over with adorable looks, but they aren’t above tricking you with crocodile tears
+        too.
+
+        Examples: Clefairy, Jigglypuff, Audino, Emolga
+    - name: Snarlyman Taskmaster
+      text: >-
+        Skills: Intimidate 4d6+3, Guile 2d6+2, Intuition 2d6, Charm 1d6, Command 3d6+2
+
+        On Evolution: Increase Intimidate by 1d6 or +2 and one of the other skills by the other value.
+
+        These Pokémon lack subtlety, preferring displays of brute force to get their way and show leadership.
+
+        Examples: Machoke, Durant, Scyther, Nidorino
+    - name: Playful Trickster
+      text: >-
+        Skills: Intimidate 1d6, Guile 4d6+3, Intuition 3d6+2, Charm 2d6+2, Command 2d6
+
+        On Evolution: Increase Guile by 1d6 or +2 and one of the other skills by the other value.
+
+        These Pokémon are natural liars and pranksters.
+
+        Examples: Klefki, Cottonee, Girafarig, Bonsly
+    - name: PokéScholar
+      text: >-
+        Skills: an Education Skill at 4d6
+
+        On Evolution: Increase Skill by 1d6 or +2
+
+        These Pokémon have learned more specialized skills.
+
+        Examples: Chansey (Medicine), Unown (Occult)
+
+        Of course, you should adjust these for different species. A Mawile would have both high Intimidate and high
+        Guile. An Altaria has high Charm and Intuition.
+  sourcePage: "201"
+
 - id: pokemon-leveling-up
   name: Leveling Up
   group: Managing Pokémon
@@ -1432,3 +1584,179 @@
     Evolution. When a Pokémon Mega Evolves, they also gain a new Ability. In addition, a Mega Evolution may involve a
     change in Type.
   sourcePage: "206"
+
+- id: type-changes
+  name: Type Changes
+  group: Managing Pokémon
+  effect: As a result of a Type Ace’s Features or perhaps simply because you’re making a Type-shifted Shiny Pokémon to
+    throw at your players, you may have to deal with Moves and Pokémon that have changed Type.
+  items:
+    - name: Changing Move Type
+      text: >-
+        Permanently changing a Move’s Type with Move Sync may change the effects of the move, sometimes severely. For
+        example, an Ice Beam that is made to be Fire Type should probably no longer have a chance to cause Freezing -
+        Burn would be an appropriate substitute. A Dark-Type Sunny Day would perhaps cause a Dark Day instead - raising
+        the power of Dark Type Moves, and lowering the power of Psychic Type Moves.
+
+        These are mere suggestions, and the effects of each Move after Move Sync are up to the individual GM. Be
+        creative, and don’t change the viability or power level of the move too significantly. Do not change effects if
+        the effect doesn’t seem very inappropriate for the type; Thunderbolt could still paralyze, for example, if it
+        were shifted to Normal, Ghost, Dark, Grass, Psychic and many other types.
+
+        And most importantly, change the name of the Move after it’s been Type Sync’d! That Ghost-Type Thunderbolt may
+        turn into Spiritbolt, for example.
+    - name: Pokémon Type Change
+      text: >-
+        Type Sync (found in the fantasy and sci-fi supplement books) permanently changes a Pokémon’s Type to match a
+        Trainer’s Elemental Connection. Changing a Pokémon’s Type has several effects;
+
+        First and most obvious, the actual Type is changed. You can either add the Chosen Type to an existing Type, or
+        replace a Type with your Chosen Type. You cannot cause a Pokémon to have more than two types in this way, but
+        you can:
+
+        1. Turn a Mono-Typed Pokémon into a Dual Typed Pokémon with both its original Typing and your chosen Type.
+
+        2. Turn a Mono-Typed Pokémon into a Mono-Typed Pokémon of your chosen Type.
+
+        3. Cause a Dual-Typed Pokémon to become a Dual-Typed Pokémon with your chosen type replacing one of its original
+        types. If you use Type Sync on a Dual-Typed Pokémon that is already of your chosen type, it loses its additional
+        Typing and becomes a Mono-Typed Pokémon of your chosen Type.
+
+        Secondly, the Pokémon can generally learn TMs, HMs, and Move Tutor Moves of that Type. It should be able to
+        learn MOST moves that match its new Types, but there may be exceptions; just like Steelix can’t learn Steel
+        Wing, some Pokémon may not be able to learn some Moves that match its new Type. This is up to your GM.
+
+        Third, the Pokémon’s Capabilities change to match its new Type. It gains Capabilities associated with its new
+        type; Firestarter and Heater for Fire Types, Gilled and Fountain for Water Types, etc. The exact Capabilities
+        gained are up to the GM. If the Pokémon lost a Type, it similarly loses the Capabilities associated with its
+        former Type.
+
+        Fourth, the Pokémon’s Ability may change. It may not. A Flying/Poison Gengar probably shouldn’t retain Levitate;
+        a Dark/Poison Gengar could. Abilities that are very generally indicative of a Type, such as Volt Absorb or Flame
+        Body, should probably not be kept – however, there are always exceptions. It may be worthwhile to be more
+        lenient on weaker Pokémon over Pokémon that are already very strong.
+
+        And Fifth, a Pokémon’s Level-Up Move List will change. This is a delicate process that is up to the GM.
+        Generally, the thought process for altering a Level-Up List should be as such: Was a Type replaced? Moves of
+        that Type on the Move-List should be changed to that of the new Type. If those moves are very sparse, consider
+        changing a few other moves of another Type to the New Type as well. If no Type was replaced, convert some moves
+        of a Type the Pokémon doesn’t have to the new Type; often, many Normal-Type moves will be available for this.
+        Generally, you should turn a Move into a different move of the Chosen Type with the same Frequency and power
+        level.
+    - name: Fluffing Type Changes
+      text: >-
+        The Fluff of changing a Pokémon’s type can be tricky. Some Types seem made for it – the Ghost Ace who performs
+        an ancient and eldritch ritual on their Pokémon to take them beyond death. Some Types … not so much. How do you
+        explain a Pokémon suddenly becoming a Normal Type?
+
+        This is up to the GM! Here are a couple of ideas to get your started:
+
+        1. Pokémon are inherently mutable and unstable creatures. The easiest way to explain a sudden Type Change is to
+        exploit this aspect of Pokémon. As a GM, you might require a Type-Change to be performed as a Pokémon is
+        evolving; during this mysterious process, due to their Trainer’s inherent connection to a Type, the Pokémon
+        changes their own form to match.
+
+        2. Single-Staged or Fully Evolved Pokémon may go through this same process, SEEMING to evolve – they glow,
+        change shape slightly, and then wow, they have a new type!
+
+        3. Look at the Trainer’s other classes. A Type Ace / Researcher could perhaps concoct a strange and powerful
+        potion. A Hex Maniac or Channeler would be a natural candidate for performing strange and unknowable rituals.
+
+        4. A Wizard did it. No, seriously; maybe the PCs have to visit a particular NPC and use their powers/super-advanced machine to effect a change in their Pokémon. Perhaps they have to visit an obscure and remote
+        shrine. If the PCs in your game travel often, perhaps there are various of these wizard/machine/shrines
+        throughout the region.
+
+        Whichever method you choose to employ, keep these things in mind:
+
+        The way in which the GM chooses to implement Type-Sync could affect the requirements and action-type of Type
+        Sync, but we strongly recommend making these FLUFF requirements rather than overtly mechanical ones.
+
+        Saying your trainer has to spend some time creating a Potion or setting up a ritual is alright – making it so
+        they have to spend a big chunk of their available funds to do so is probably too mean. If you choose to have an
+        NPC or location be involved in the process, these shouldn’t be places that are very hard to reach; you probably
+        do not want to limit the opportunities to use their Features too harshly.
+
+        All of these options will of course vary by the campaign.
+    - name: Example Type Change
+      text: "A Fighting Ace / Researcher performs mad science to give his Rapidash big muscley arms, shifting it from Fire
+        Type to Fighting Type. It loses Egg Warmer, Firestarter, Glow, and Heater while gaining +2 Power. Flash Fire is
+        replaced with Discipline and Flame Body with Iron Fist. Its Level-Up Moves also change:"
+    - name: Level-Up Moves before
+      text: Level 4 Tail Whip (Normal) · Level 9 Ember (Fire) · Level 13 Flame Wheel (Fire) · Level 17 Stomp (Normal) · Level
+        21 Flame Charge (Fire) · Level 25 Fire Spin (Fire) · Level 29 Take Down (Normal) · Level 33 Inferno (Fire) ·
+        Level 37 Agility (Psychic) · Level 40 Fury Attack (Normal) · Level 41 Fire Blast (Fire) · Level 45 Bounce
+        (Flying) · Level 49 Flare Blitz (Fire)
+    - name: Level-Up Moves after
+      text: Level 4 Tail Whip (Normal) · Level 9 Vacuum Wave (Fighting) · Level 13 Rolling Kick (Fighting) · Level 17 Stomp
+        (Normal) · Level 21 Power-Up Punch (Fighting) · Level 25 Low Sweep (Fighting) · Level 29 Take Down (Normal) ·
+        Level 33 Dynamic Punch (Fighting) · Level 37 Bulk Up (Fighting) · Level 40 Fury Attack (Normal) · Level 41 Focus
+        Blast (Fighting) · Level 45 Bounce (Flying) · Level 49 Superpower (Fighting)
+  sourcePage: 468–469
+
+- id: baby-template
+  name: Baby Template
+  group: Optional Rules
+  effect: >-
+    You may wish to roleplay baby Pokémon has having a small handicap, due to their newborn status.
+
+    If so, simply subtract 2, 3, or even 4 from each of the Pokémon’s Base Stats, lower each of their Skills one Rank,
+    and lower their Capabilities by 2. Weight and height are lowered accordingly, by up to 50%.
+
+    Pokémon tend to grow quickly; every 5 levels, they gain +1 to each of their Base Stats, and they grow in size a
+    little. When they have finally regained all of their Base Stats, remove the penalties to skills and capabilities.
+
+    This template isn’t necessary for Pokémon that are already quite weak; a baby Sentret probably doesn’t need this
+    applied, for example, and don’t even consider it on a Weedle. If your Trainers somehow gain a baby Pinsir or Tauros
+    early on, you may wish to dampen those Stats however.
+
+    You can also use this Template to make Legendary Pokémon usable by PCs! You could even make it permanent or partly
+    permanent, especially on Pokémon with a Base Stat Total of over 60 or so.
+  sourcePage: "496"
+
+- id: ground-attacks-and-flying-types
+  name: Ground Attacks + Flying Types
+  group: Optional Rules
+  effect: >-
+    Did it ever seem odd to anyone that Mud Bomb or Bonemerang can’t hit flying Types? But somehow Venomoth and Beedrill
+    are fully susceptible to earthquakes?
+
+    Here’s a simple Optional Rule that addresses that:
+
+    Instead, Flying-Type Pokémon resist Ground-Type moves.
+
+    However, Moves with the Groundsource keyword (Earthquake, Magnitude, Dig, Fissure, Earth Power) do not affect
+    Pokémon that are currently Levitating or Flying, regardless of Type.
+  sourcePage: "496"
+
+- id: narrative-frequency
+  name: Narrative Frequency
+  group: Optional Rules
+  effect: >-
+    When the game says “Per day”, it generally refers to one in-game day.
+
+    But if you play a game where there are often in-character time-skips in between days represented by sessions, or
+    even if you would just like to keep all of those things a bit easier to track, you may want to consider putting your
+    game on Narrative Frequency.
+
+    “Per Day” can instead be interpreted as “Per Session”. Depending on how much do in a single session, this may really
+    push your PCs to the limit – which can be both a good and bad thing.
+
+    If you end the session in the middle of an encounter, you may also want to establish that the session “refreshes”
+    after you finish any encounters that are still unfinished.
+
+    Oh, and be mindful of some features or effects – Egg hatching for example would take FOREVER under narrative
+    structure. Consider speeding up Egg Hatching when running a Narrative-Frequency game.
+  sourcePage: "496"
+
+- id: limited-combat-stage-moves
+  name: Limited Combat Stage Moves
+  group: Optional Rules
+  effect: >-
+    With the wide range of options in Pokémon mobility such as flight and burrowing, you might run into the problem of
+    having combatants retreat far above or below the battlefield to repeatedly use Combat Stage boosting Moves until
+    they’re maxed out and ready to fight.
+
+    One way to overcome this is to not allow effects that only raise Combat Stages, such as Moves like Swords Dance or
+    Abilities like Speed Boost, to take effect unless a combatant is within 6 meters of a foe. Unless they’re engaged in
+    the midst of battle, they can’t pump themselves up for the fight as effectively.
+  sourcePage: "496"

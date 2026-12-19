@@ -10,7 +10,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 `data/coverage.yaml` lists them page by page, with what each one waits for:
 
-- **retraining**, **pokemon**, **combat**, **contests**: to transcribe with that part of the sheet.
+- **retraining**, **combat**, **contests**: to transcribe with that part of the sheet.
 
 ## Once Trainers record their own Moves
 
@@ -27,7 +27,6 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 ## Once Pokémon are tracked
 
 - **Vitamins** (Core p. 299): those that raise a Base Stat and Heart Booster are applied, and more than 5 is reported. PP Up (Frequency of a Move), Stat Suppressant and Rare Candy aren't recorded.
-- **Flavors** liked and disliked, from the Nature (Core p. 200), aren't shown.
 - **Held Items** are recorded by name: their effects on the Pokémon aren't applied.
 - **Captures** (Core p. 214): the Evasion of the wild Pokémon isn’t known, so the sheet says which one the throw hits. The “raised happiness” of a Luxury Ball (p. 272) has no figure in the book. Snag Balls (−2 to attack rolls, p. 295), Curve Ball (p. 79) and the Zap, Spray and Flash Cases (homebrew) are only in the rules: the fields for other modifiers are there for them. The daily uses of Gotta Catch ‘Em All and Catch Combo aren’t counted. A Pokémon captured keeps its Injuries and the Hit Points it lost, not its Status Afflictions.
 - **Evolution** (Core p. 202): the stone or item isn't taken from the inventory, and its condition text (gender, held item, Loyalty, time of day) isn't checked.

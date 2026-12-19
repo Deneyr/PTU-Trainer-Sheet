@@ -6,7 +6,6 @@ changes:
   - type: species
     id: axew
     set:
-      evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 3, species: Haxorus, minLevel: 40}]
       levelUpMoves: {1: [leer, scratch], 3: [bite], 6: [false-swipe], 7: [assurance], 10: [dragon-rage], 12: [taunt], 13: [dual-chop], 15: [slash], 16: [scary-face], 18: [dragon-claw], 24: [crunch], 27: [dragon-dance], 30: [breaking-swipe], 33: [focus-energy, laser-focus], 36: [dragon-pulse], 39: [swords-dance], 42: [outrage], 45: [guillotine], 48: [giga-impact]}
       tmMoves: [aerial-ace, assurance, attract, breaking-swipe, brick-break, bulldoze, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endeavor, endure, facade, false-swipe, fling, focus-energy, frustration, giga-impact, hidden-power, hone-claws, incinerate, iron-head, iron-tail, outrage, payback, poison-jab, protect, rain-dance, rest, return, reversal, roar, rock-smash, rock-tomb, round, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, x-scissor]
       eggMoves: [aqua-tail, counter, dragon-pulse, endeavor, endure, first-impression, focus-energy, harden, iron-tail, night-slash, razor-wind, reversal]
@@ -15,7 +14,6 @@ changes:
   - type: species
     id: fraxure
     set:
-      evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 3, species: Haxorus, minLevel: 40}]
       levelUpMoves: {1: [scratch], 4: [leer], 7: [assurance], 10: [dragon-rage], 12: [taunt], 13: [dual-chop], 15: [slash], 16: [scary-face], 18: [dragon-claw], 24: [crunch, false-swipe], 27: [dragon-dance], 30: [breaking-swipe], 33: [focus-energy, laser-focus], 36: [dragon-pulse], 41: [swords-dance], 46: [outrage], 51: [guillotine], 56: [giga-impact]}
       tmMoves: [aerial-ace, assurance, attract, breaking-swipe, brick-break, bulldoze, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, endeavor, endure, facade, false-swipe, fling, focus-energy, frustration, giga-impact, hidden-power, hone-claws, incinerate, iron-head, iron-tail, low-kick, outrage, payback, poison-jab, protect, rain-dance, rest, return, reversal, roar, rock-smash, rock-tomb, round, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, x-scissor]
       tutorMoves: [aqua-tail, bite, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, low-kick, outrage, scale-shot, shock-wave, sleep-talk, snore, stomping-tantrum, superpower]
@@ -24,7 +22,6 @@ changes:
   - type: species
     id: haxorus
     set:
-      evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 3, species: Haxorus, minLevel: 40}]
       levelUpMoves: {1: [scratch], 4: [leer], 7: [assurance], 10: [dragon-rage], 12: [taunt], 13: [dual-chop], 15: [slash], 16: [scary-face], 18: [dragon-claw], 24: [crunch, false-swipe], 27: [dragon-dance], 30: [breaking-swipe], 33: [focus-energy, laser-focus], 36: [dragon-pulse], 41: [swords-dance], 46: [outrage], 53: [guillotine], 60: [giga-impact]}
       tmMoves: [aerial-ace, assurance, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, close-combat, confide, crunch, cut, dig, double-edge, double-team, draco-meteor, dragon-cheer, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earthquake, endeavor, endure, facade, false-swipe, fling, focus-blast, focus-energy, frustration, giga-impact, grass-knot, hidden-power, hone-claws, hyper-beam, incinerate, iron-head, iron-tail, low-kick, low-sweep, outrage, payback, poison-jab, protect, psycho-cut, rain-dance, rest, return, reversal, roar, rock-slide, rock-smash, rock-tomb, round, scale-shot, scary-face, secret-power, shadow-claw, sleep-talk, snarl, snore, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, swift, swords-dance, take-down, taunt, tera-blast, toxic, trailblaze, x-scissor]
       tutorMoves: [aqua-tail, bite, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, laser-focus, low-kick, outrage, scale-shot, shock-wave, sleep-talk, snore, stomping-tantrum, superpower]

@@ -1,3 +1,8 @@
+## v0.4.176
+- Base version: Lampent evolves into Chandelure, and Fraxure into Haxorus. The Pokédex prints both as second stages, and their entries say so.
+- The rules of the Abilities, Moves, Capabilities, Skills and flavors of Pokémon (Core pp. 200–201), of Type changes (pp. 468–469) and the optional rules (p. 496) are in full text.
+- The dossier shows the flavor a Pokémon likes and the one it dislikes, from its Nature.
+
 ## v0.4.175
 - The Pokédex has the Fantasy Pokémon Variants of *Game of Throhs* (pp. 31–36), as 31 species of their own: Antikythera, Clockwork, Fire Elemental, Haunted Armor, Homunculus, the Honedge Armory, Jousting, Outsider, Pegasus and Re-Cultured. They follow the species of the rules version in use.
 - A variant evolves into itself. One that the book only describes fully evolved, such as Golurk (Haunted Armor), is proposed beside the usual evolution, if the Game Master allows it.

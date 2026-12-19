@@ -57,6 +57,9 @@
     const amount=stat=>stat==='HP'?1:2;
     return {[nature.raise]:amount(nature.raise),[nature.lower]:-amount(nature.lower)};
   }
+  // The flavor a Pokémon likes and the one it dislikes, from its Nature (Core p. 200). A neutral one has no preference.
+  const FLAVORS={HP:'Salty',Attack:'Spicy',Defense:'Sour','Special Attack':'Dry','Special Defense':'Bitter',Speed:'Sweet'};
+  function flavors(nature){return nature&&nature.raise!==nature.lower?{likes:FLAVORS[nature.raise],dislikes:FLAVORS[nature.lower]}:null;}
   /* Base, added and total value of each Stat. `raised` holds what Vitamins add to the Base Stats: it comes after the Nature,
    * as when a Pokémon evolves (Core p. 202). */
   function stats({baseStats={},nature,raised={},statPoints:points={}}){
@@ -455,7 +458,7 @@
   }
   root.PTUPokemonEngine=Object.freeze({
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
-    experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
+    experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
     spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move

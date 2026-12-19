@@ -57,7 +57,6 @@ changes:
   - type: species
     id: litwick
     set:
-      evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 3, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
       levelUpMoves: {1: [astonish, ember, smog], 3: [minimize], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [hex, will-o-wisp], 20: [flame-burst], 24: [imprison], 32: [curse], 33: [memento], 36: [shadow-ball], 38: [inferno], 48: [pain-split], 52: [overheat]}
       tmMoves: [ally-switch, attract, burning-jealousy, calm-mind, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, haze, heat-wave, hex, hidden-power, imprison, incinerate, mystical-fire, night-shade, overheat, pain-split, payback, poltergeist, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, shadow-ball, skitter-smack, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, taunt, telekinesis, temper-flare, tera-blast, thief, toxic, trick, trick-room, will-o-wisp]
       tutorMoves: [ally-switch, burning-jealousy, dark-pulse, heat-wave, pain-split, poltergeist, shock-wave, skitter-smack, sleep-talk, snore, spite, telekinesis, trick]
@@ -65,7 +64,6 @@ changes:
   - type: species
     id: lampent
     set:
-      evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 3, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
       levelUpMoves: {1: [astonish, ember], 3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [hex, will-o-wisp], 20: [flame-burst], 24: [imprison], 32: [curse], 33: [memento], 36: [shadow-ball], 38: [inferno], 52: [pain-split], 58: [overheat]}
       tmMoves: [ally-switch, attract, burning-jealousy, calm-mind, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, haze, heat-wave, hex, hidden-power, imprison, incinerate, lash-out, mystical-fire, night-shade, overheat, pain-split, payback, poltergeist, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, shadow-ball, skitter-smack, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, taunt, telekinesis, temper-flare, tera-blast, thief, toxic, trick, trick-room, will-o-wisp]
       tutorMoves: [ally-switch, burning-jealousy, dark-pulse, heat-wave, pain-split, poltergeist, shock-wave, skitter-smack, sleep-talk, snore, spite, telekinesis, trick]
@@ -73,7 +71,6 @@ changes:
   - type: species
     id: chandelure
     set:
-      evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 3, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
       levelUpMoves: {3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [hex, will-o-wisp], 20: [flame-burst], 24: [imprison], 32: [curse], 33: [memento], 36: [shadow-ball], 38: [inferno], 52: [pain-split], 58: [overheat]}
       tmMoves: [ally-switch, attract, burning-jealousy, calm-mind, confide, confuse-ray, curse, dark-pulse, double-team, dream-eater, embargo, endure, energy-ball, facade, fire-blast, fire-spin, flame-charge, flamethrower, flare-blitz, flash, frustration, giga-impact, haze, heat-wave, hex, hidden-power, hyper-beam, imprison, incinerate, lash-out, mystical-fire, night-shade, overheat, pain-split, payback, poltergeist, protect, psych-up, psychic, rest, return, round, safeguard, secret-power, shadow-ball, skitter-smack, sleep-talk, snore, solar-beam, spite, substitute, sunny-day, swagger, taunt, telekinesis, temper-flare, tera-blast, thief, toxic, trailblaze, trick, trick-room, will-o-wisp]
       tutorMoves: [ally-switch, burning-jealousy, confuse-ray, curse, dark-pulse, ember, fire-spin, flame-burst, heat-wave, hex, imprison, inferno, laser-focus, memento, minimize, night-shade, overheat, pain-split, poltergeist, shadow-ball, shock-wave, skitter-smack, sleep-talk, smog, snore, spite, telekinesis, trick, will-o-wisp, astonish]

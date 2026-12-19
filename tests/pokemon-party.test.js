@@ -168,6 +168,14 @@ test('a level gained lists what it brings, and the evolutions with their conditi
   assert.match(withMove.growthMarkup(withMove.view, withMove.learning, 100), /is-met">✓ Learn/);
 });
 
+test('the dossier gives the flavors of a Nature, and none when it is neutral (Core p. 200)', () => {
+  const brave = shown(cyndaquil), hardy = shown({ ...cyndaquil, nature: 'hardy' });
+  assert.match(brave.dossierMarkup(brave.view), /likes Spicy, dislikes Sweet/);
+  assert.doesNotMatch(hardy.dossierMarkup(hardy.view), /dislikes/);
+  const lampent = shown({ id: 'a', speciesId: 'lampent', speciesName: 'Lampent' });
+  assert.deepEqual([...lampent.nextEvolutions(lampent.view.species)].map(({ species }) => species.name), ['Chandelure', 'Chandelure (Fire Elemental)']);
+});
+
 test('a variant is a choice of the Game Master, and Phase Shift goes back and forth (GoT pp. 31-36)', () => {
   const names = page => [...page.nextEvolutions(page.view.species)].map(({ species, variant }) => species.name + (variant ? '*' : ''));
   const golett = shown({ id: 'a', speciesId: 'golett', speciesName: 'Golett' }), kabuto = shown({ id: 'a', speciesId: 'kabuto', speciesName: 'Kabuto' }), ponyta = shown({ id: 'a', speciesId: 'ponyta', speciesName: 'Ponyta' }), pegasus = shown({ id: 'a', speciesId: 'ponyta-pegasus', speciesName: 'Ponyta (Pegasus)' });

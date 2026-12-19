@@ -10,7 +10,7 @@ const { catalog } = require('./helpers/prerequisites.js');
 
 const root = path.resolve(__dirname, '..');
 const books = parse(fs.readFileSync(path.join(root, 'data', 'coverage.yaml'), 'utf8'));
-const WAITS = ['retraining', 'pokemon', 'combat', 'contests'];
+const WAITS = ['retraining', 'combat', 'contests'];
 const span = text => { const [from, to = from] = String(text).split('–').map(Number); return Array.from({ length: to - from + 1 }, (_, index) => from + index); };
 
 // Pages cited by the elements of one book.

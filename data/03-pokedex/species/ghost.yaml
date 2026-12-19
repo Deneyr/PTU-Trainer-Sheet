@@ -146,7 +146,7 @@
   types: [Ghost, Fire]
   baseStats: {HP: 5, Attack: 3, Defense: 6, Special Attack: 7, Special Defense: 6, Speed: 2}
   abilities: {basic: [flash-fire, flame-body], advanced: [illuminate, soulstealer], high: [infiltrator]}
-  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 2, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
+  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 3, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
   height: 1’ 0” / 0.3m
   size: Small
   weight: 6.8 lbs. / 3.1kg
@@ -163,6 +163,7 @@
   tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, energy-ball, incinerate, will-o-wisp, embargo, payback, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
   eggMoves: [acid, acid-armor, captivate, clear-smog, endure, haze, heat-wave, power-split]
   tutorMoves: [dark-pulse, heat-wave, pain-split, sleep-talk, snore, spite, telekinesis, trick]
+  dataNote: "The Pokédex prints “2 - Chandelure”: it is the third stage."
   sourcePage: "233"
 
 - id: lampent
@@ -170,7 +171,7 @@
   types: [Ghost, Fire]
   baseStats: {HP: 6, Attack: 4, Defense: 6, Special Attack: 10, Special Defense: 6, Speed: 6}
   abilities: {basic: [flash-fire, flame-body], advanced: [illuminate, soulstealer], high: [infiltrator]}
-  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 2, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
+  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 3, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
   height: 2’ 0” / 0.6m
   size: Small
   weight: 28.7 lbs. / 13kg
@@ -186,6 +187,7 @@
   levelUpMoves: {3: [minimize], 5: [smog], 7: [fire-spin], 10: [confuse-ray], 13: [night-shade], 16: [will-o-wisp], 20: [flame-burst], 24: [imprison], 28: [hex], 33: [memento], 38: [inferno], 45: [curse], 53: [shadow-ball], 61: [pain-split], 69: [overheat]}
   tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, energy-ball, incinerate, will-o-wisp, embargo, payback, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
   tutorMoves: [dark-pulse, heat-wave, pain-split, sleep-talk, snore, spite, telekinesis, trick]
+  dataNote: "The Pokédex prints “2 - Chandelure”: it is the third stage."
   sourcePage: "234"
 
 - id: chandelure
@@ -193,7 +195,7 @@
   types: [Ghost, Fire]
   baseStats: {HP: 6, Attack: 6, Defense: 9, Special Attack: 15, Special Defense: 9, Speed: 8}
   abilities: {basic: [flash-fire, flame-body], advanced: [illuminate, soulstealer], high: [infiltrator]}
-  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 2, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
+  evolution: [{stage: 1, species: Litwick}, {stage: 2, species: Lampent, minLevel: 20}, {stage: 3, species: Chandelure, minLevel: 35, condition: Dusk Stone, item: dusk-stone}]
   height: 3’ 3” / 1m
   size: Medium
   weight: 75.6 lbs. / 34.3kg
@@ -209,6 +211,7 @@
   tmMoves: [calm-mind, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, safeguard, frustration, solar-beam, return, psychic, shadow-ball, double-team, flamethrower, fire-blast, facade, flame-charge, rest, attract, thief, round, overheat, energy-ball, incinerate, will-o-wisp, embargo, payback, giga-impact, flash, psych-up, dream-eater, swagger, sleep-talk, substitute, trick-room, dark-pulse]
   tutorMoves: [confuse-ray, dark-pulse, hex, flame-burst, heat-wave, pain-split, sleep-talk, smog, snore, spite, telekinesis, trick]
   heartScaleMoves: [confuse-ray, hex, flame-burst, pain-split, smog]
+  dataNote: "The Pokédex prints “2 - Chandelure”: it is the third stage."
   sourcePage: "235"
 
 - id: misdreavus

@@ -39,6 +39,13 @@ test('the Roles of each Class share five points (Core p. 66)', () => {
   assert.deepEqual(roles('Wind Runner'), { 'Trainer Combat': 3, 'Travel and Investigation': 2 });
 });
 
+test('the rules about Pokémon and the optional rules are in full text (Core pp. 200-201, 468-469, 496)', () => {
+  const rule = id => catalog.rules.find(item => item.id === id), ids = ['nature-and-flavors', 'pokemon-abilities', 'pokemon-moves', 'pokemon-capabilities', 'pokemon-skills', 'type-changes'];
+  for (const id of ids) assert.equal(rule(id).group, 'Managing Pokémon', id);
+  assert.equal(catalog.rules.filter(item => item.group === 'Optional Rules').map(item => item.name).join(' | '), 'Baby Template | Ground Attacks + Flying Types | Narrative Frequency | Limited Combat Stage Moves');
+  for (const level of ['before', 'after']) assert.equal(rule('type-changes').items.find(item => item.name.endsWith(level)).text.split(' · ').length, 13);
+});
+
 test('the RULES dialog lists every reference rule and Skill once', () => {
   const source = app.slice(app.indexOf('function rulesLine('), app.indexOf('// Rules of an Ability, with')), version = app.match(/function rulesVersionName.*/)[0];
   const context = vm.createContext({ catalogFor: type => catalog[type] || [], esc: value => String(value ?? ''), rulesCatalog: catalog, state: { rulesVersion: 'base' }, preferredRules: () => '', window: { PTUVersionEngine: globalThis.PTUVersionEngine } });

@@ -41,7 +41,7 @@
     - { pages: 176–195, topic: "Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath, Warper", status: transcribed }
     - { pages: 196–197, topic: "Pokémon introduction, reading a Pokédex entry", status: none }
     - { pages: 198–199, topic: "Managing Pokémon: Stats, Natures, Base Relations, Hit Points", status: applied, where: "pokemon-engine.js, data/01-core/natures.yaml" }
-    - { pages: 200–201, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills", status: missing, until: pokemon, also: "pokemon-engine.js applies Vitamins after the Nature, Abilities, Moves and Skills" }
+    - { pages: 200–201, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills", status: transcribed, also: "pokemon-engine.js applies them, with Vitamins after the Nature" }
     - { pages: 202, topic: "Managing Pokémon: levels, Tutor Points, evolution, training", status: transcribed, also: pokemon-engine.js applies them }
     - { pages: 203, topic: Pokémon Experience Chart, status: applied, where: "pokemon-engine.js, data/01-core/experience-chart.yaml" }
     - { pages: 204–205, topic: Poké Edges, status: transcribed, also: "pokemon-engine.js applies their permanent effects" }
@@ -80,9 +80,9 @@
     - { pages: 464, topic: "Tutors, Chefs, Fashionistas and Breeders for hire", status: transcribed, also: only the prices of items made by Classes }
     - { pages: 465–466, topic: Setting Skill Check Difficulties, status: transcribed }
     - { pages: 467, topic: Shiny Pokémon, status: none }
-    - { pages: 468–469, topic: "Type changes: Move Sync and Type Sync", status: missing, until: pokemon }
+    - { pages: 468–469, topic: "Type changes: Move Sync and Type Sync", status: transcribed }
     - { pages: 470–495, topic: "End-game Pokémon, NPCs, encounters, gyms, boss templates, common pitfalls", status: none, also: tools for the Game Master }
-    - { pages: 496, topic: Optional rules, status: missing, until: pokemon }
+    - { pages: 496, topic: Optional rules, status: transcribed }
     - { pages: 497–504, topic: "Charts repeated from pp. 203, 214, 222, 237–248, 266 and 342", status: none }
     - { pages: 505–508, topic: "Blank sheets, back cover", status: none }
 

@@ -5,7 +5,7 @@
   types: [Dragon]
   baseStats: {HP: 5, Attack: 9, Defense: 6, Special Attack: 3, Special Defense: 4, Speed: 6}
   abilities: {basic: [rivalry, mold-breaker], advanced: [unnerve, hyper-cutter], high: [frighten]}
-  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 2, species: Haxorus, minLevel: 40}]
+  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 3, species: Haxorus, minLevel: 40}]
   height: 2’ 0” / 0.6m
   size: Small
   weight: 39.7 lbs. / 18kg
@@ -22,7 +22,7 @@
   tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, fling, incinerate, payback, giga-impact, swords-dance, x-scissor, poison-jab, swagger, sleep-talk, substitute, rock-smash]
   eggMoves: [counter, dragon-pulse, endeavor, endure, focus-energy, harden, iron-tail, night-slash, razor-wind, reversal]
   tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, outrage, sleep-talk, snore, superpower]
-  dataNote: “Double Chop” is printed for Dual Chop.
+  dataNote: "“Double Chop” is printed for Dual Chop. The Pokédex prints “2 - Haxorus”: it is the third stage."
   sourcePage: "248"
 
 - id: fraxure
@@ -30,7 +30,7 @@
   types: [Dragon]
   baseStats: {HP: 7, Attack: 12, Defense: 7, Special Attack: 4, Special Defense: 5, Speed: 7}
   abilities: {basic: [rivalry, mold-breaker], advanced: [unnerve, hyper-cutter], high: [frighten]}
-  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 2, species: Haxorus, minLevel: 40}]
+  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 3, species: Haxorus, minLevel: 40}]
   height: 3’ 3” / 1m
   size: Medium
   weight: 79.4 lbs. / 36kg
@@ -45,7 +45,7 @@
   levelUpMoves: {4: [leer], 7: [assurance], 10: [dragon-rage], 13: [dual-chop], 16: [scary-face], 20: [slash], 24: [false-swipe], 28: [dragon-claw], 32: [dragon-dance], 36: [taunt], 42: [dragon-pulse], 48: [swords-dance], 54: [guillotine], 60: [outrage], 66: [giga-impact]}
   tmMoves: [cut, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, protect, rain-dance, frustration, return, dig, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, false-swipe, fling, incinerate, shadow-claw, payback, giga-impact, swords-dance, x-scissor, dragon-tail, poison-jab, swagger, sleep-talk, substitute, rock-smash]
   tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, low-kick, outrage, sleep-talk, snore, superpower]
-  dataNote: “Double Chop” is printed for Dual Chop.
+  dataNote: "“Double Chop” is printed for Dual Chop. The Pokédex prints “2 - Haxorus”: it is the third stage."
   sourcePage: "249"
 
 - id: haxorus
@@ -53,7 +53,7 @@
   types: [Dragon]
   baseStats: {HP: 8, Attack: 15, Defense: 9, Special Attack: 6, Special Defense: 7, Speed: 10}
   abilities: {basic: [rivalry, mold-breaker], advanced: [unnerve, hyper-cutter], high: [frighten]}
-  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 2, species: Haxorus, minLevel: 40}]
+  evolution: [{stage: 1, species: Axew}, {stage: 2, species: Fraxure, minLevel: 20}, {stage: 3, species: Haxorus, minLevel: 40}]
   height: 5’ 11” / 1.8m
   size: Medium
   weight: 232.6 lbs. / 105.5kg
@@ -69,7 +69,7 @@
   tmMoves: [cut, surf, strength, hone-claws, dragon-claw, roar, toxic, hidden-power, sunny-day, taunt, hyper-beam, protect, rain-dance, frustration, earthquake, return, dig, brick-break, double-team, rock-tomb, aerial-ace, facade, rest, attract, round, focus-blast, false-swipe, fling, incinerate, shadow-claw, payback, giga-impact, swords-dance, bulldoze, rock-slide, x-scissor, dragon-tail, poison-jab, grass-knot, swagger, sleep-talk, substitute, rock-smash]
   tutorMoves: [aqua-tail, draco-meteor, dragon-pulse, dual-chop, endeavor, iron-tail, low-kick, outrage, sleep-talk, snore, superpower]
   heartScaleMoves: [outrage]
-  dataNote: “Double Chop” is printed for Dual Chop.
+  dataNote: "“Double Chop” is printed for Dual Chop. The Pokédex prints “2 - Haxorus”: it is the third stage."
   sourcePage: "250"
 
 - id: druddigon

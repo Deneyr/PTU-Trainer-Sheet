@@ -515,10 +515,11 @@ test('the homebrew changes the species of the base version, and keeps the book w
   assert.deepEqual(species('pikachu').evolution.map(step => [step.species, step.form, step.minLevel]), [['Pichu', undefined, undefined], ['Pikachu', undefined, 10], ['Raichu', undefined, 20], ['Raichu', 'Alola', 20]]);
   assert.deepEqual(species('eevee').evolution.find(step => step.species === 'Sylveon'), { stage: 2, species: 'Sylveon', minLevel: 20, condition: 'Moon Stone', item: 'moon-stone' });
   assert.deepEqual(species('girafarig').evolution[1], { stage: 2, species: 'Farigiraf', minLevel: 30 });
-  // Two last stages that the book prints as second ones.
+  // Two last stages that the book prints as second ones: corrected in the base version too, where the entry says so.
   for (const id of ['litwick', 'lampent', 'chandelure', 'axew', 'fraxure', 'haxorus']) {
     assert.deepEqual(species(id).evolution.map(step => step.stage), [1, 2, 3], id);
-    assert.deepEqual(species(id, published).evolution.map(step => step.stage), [1, 2, 2], id);
+    assert.deepEqual(species(id, published).evolution.map(step => step.stage), [1, 2, 3], id);
+    assert.match(species(id, published).dataNote, /The Pokédex prints “2 - (Chandelure|Haxorus)”/, id);
   }
   // What the reference loses stays as in the book.
   assert.equal(species('nidoran-f').skills.Combat, '3d6-1');
