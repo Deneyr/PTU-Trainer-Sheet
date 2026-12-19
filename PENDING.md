@@ -32,6 +32,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Held Items** are recorded by name: their effects on the Pokémon aren't applied.
 - **Connection** (Ability keyword, Core p. 310): the Move takes a place and can't be forgotten. Advanced Connection (Poké Edge) frees that place.
 - **Limits on Moves and Abilities** (Core p. 200): 6 Moves, 3 of them taught. Guidance (+1 Move) and Lifelong Learning (4 taught, Core p. 88) aren't applied, nor the Tutor Point of a TM (Core p. 300). A Move or an Ability that a Feature gives is added by hand as “Other source”. One taught by a Feature for Tutor Points should count as taught.
+- **Evolution** (Core p. 202): the stone or item isn't taken from the inventory, and its condition text (gender, held item, Loyalty, time of day) isn't checked. Tutor Points gained by Level are announced, not recorded.
 - **Inheritance Moves** (Core p. 213): one at Level 20 and every 10 Levels. The sheet offers every Egg Move of the species at any Level.
 - **Levitate** (Ability, Core p. 322): a Levitate Speed of 4, or +2 to the existing one. The figures of the species are shown as printed.
 - **Moves a Pokémon uses through a Feature**, marked `pokemon` in `grants`: Beautiful Ballet and the other Contest Features (Core pp. 115–117), Fairy Lights (Core p. 122), Parfumier, while the Incense is held (Core p. 137).

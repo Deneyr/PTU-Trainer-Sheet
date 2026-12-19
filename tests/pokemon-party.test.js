@@ -19,8 +19,9 @@ const line = name => app.split('\n').find(text => text.startsWith(`function ${na
 // The part of app.js that turns a record into what is shown, without a page.
 function sheet(records, rulesVersion = 'base') {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
-  const source = [line('catalogFor'), line('sameName'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), line('evolutionEntries'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function learnListMarkup(', 'function toggleLearned('),
-    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,learnListMarkup})'].join('\n');
+  const source = [line('catalogFor'), line('sameName'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
+    'function updatePokemon(id,changes){Object.assign(state.pokemon.find(pokemon=>pokemon.id===id),changes);normalizePokemonRoster();}',
+    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon})'].join('\n');
   return vm.runInNewContext(source, {
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine }, rulesCatalog: catalog,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
@@ -78,7 +79,7 @@ test('every species can be shown in the dossier, in both rules versions', () => 
     const page = sheet(records, id);
     for (const pokemon of page.state.pokemon) {
       const view = page.pokemonView(pokemon), learning = page.pokemonLearning(view);
-      const markup = [page.dossierMarkup(view), page.pokemonMovesMarkup(view, learning), page.pokemonAbilitiesMarkup(view, learning), page.pokemonSkillsMarkup(view, learning), page.learnListMarkup('move', view, learning), page.learnListMarkup('ability', view, learning), page.partySlotMarkup(pokemon, 0)].join('');
+      const markup = [page.dossierMarkup(view), page.pokemonMovesMarkup(view, learning), page.pokemonAbilitiesMarkup(view, learning), page.pokemonSkillsMarkup(view, learning), page.learnListMarkup('move', view, learning), page.learnListMarkup('ability', view, learning), page.growthMarkup(view, learning, 1), ...page.nextEvolutions(view.species).map(evolution => page.evolutionMarkup(view, learning, evolution)), page.partySlotMarkup(pokemon, 0)].join('');
       assert.doesNotMatch(markup, /undefined|NaN|\[object|null/, `${id}: ${pokemon.speciesName}`);
     }
   }
@@ -145,6 +146,38 @@ test('the list to choose from holds the Moves of the species, and a search finds
   assert.match(learnListMarkup('move', view, learning, '<nothing>'), /Nothing has this name/);
   const abilities = learnListMarkup('ability', view, learning);
   assert.match(abilities, /Advanced Abilities <small>\d+ · from Level 20/);
+});
+
+test('a level gained lists what it brings, and the evolutions with their conditions', () => {
+  const { view, learning, growthMarkup } = shown({ ...cyndaquil, moves: [link('rollout')] }), markup = growthMarkup(view, learning, 9);
+  assert.match(markup, /LEVEL 9 → 14[\s\S]*\+5 Stat Points[\s\S]*\+1 Tutor Point</);
+  assert.match(markup, /data-learn-id="ember"/);
+  assert.match(markup, /Quilava[\s\S]*?<span class="is-unmet">✗ Level 15/);
+  assert.doesNotMatch(growthMarkup(view, learning, 14), /growth-gains/);
+  const eevee = shown({ id: 'a', speciesId: 'eevee', speciesName: 'Eevee' });
+  assert.equal(eevee.growthMarkup(eevee.view, eevee.learning, 1).match(/data-evolve=/g).length, 7);
+  assert.doesNotMatch(eevee.growthMarkup(eevee.view, eevee.learning, 1), /· Water Stone|Water Stone ·/, 'the item is named once');
+  const wurmple = shown({ id: 'a', speciesId: 'wurmple', speciesName: 'Wurmple' });
+  assert.deepEqual([...wurmple.nextEvolutions(wurmple.view.species)].map(({ species }) => species.name), ['Silcoon', 'Cascoon']);
+  const { catalogSpecies = catalog.species.find(entry => entry.evolution.some(step => step.move)) } = {}, known = catalogSpecies.evolution.find(step => step.move).move, learner = { id: 'a', speciesId: catalogSpecies.evolution[0].species.toLowerCase(), speciesName: catalogSpecies.evolution[0].species, experience: 20555 };
+  const without = shown(learner), withMove = shown({ ...learner, moves: [link(known)] });
+  assert.match(without.growthMarkup(without.view, without.learning, 100), /is-unmet">✗ Learn/);
+  assert.match(withMove.growthMarkup(withMove.view, withMove.learning, 100), /is-met">✓ Learn/);
+});
+
+test('evolving keeps the record, changes its Abilities and frees its Stat points', () => {
+  const start = { ...cyndaquil, shiny: true, damage: 4, loyalty: 5, abilities: [link('blaze'), link('instinct')], moves: [link('ember')] }, page = shown(start), [evolution] = page.nextEvolutions(page.view.species);
+  assert.match(page.evolutionMarkup(page.view, page.learning, evolution), /Take back the 7 Stat Points/);
+  page.evolvePokemon(page.state.pokemon[0], evolution, { restat: true, abilityPlaces: [0, 0], moves: ['dig'] });
+  const [pokemon] = page.state.pokemon;
+  assert.deepEqual([pokemon.speciesId, pokemon.nickname, pokemon.nature, pokemon.experience, pokemon.shiny, pokemon.damage, pokemon.loyalty], ['quilava', 'Ignis', 'brave', 193, true, 4, 5]);
+  assert.deepEqual([{ ...pokemon.statPoints }, { ...pokemon.vitamins }], [{}, { protein: 1 }]);
+  const blaze = catalog.species.find(({ id }) => id === 'cyndaquil').abilities.basic.indexOf('blaze');
+  assert.deepEqual([...pokemon.abilities].map(({ id }) => id), [catalog.species.find(({ id }) => id === 'quilava').abilities.basic[blaze], 'instinct']);
+  assert.deepEqual([...pokemon.moves].map(({ id, name }) => [id, name]), [['ember', 'ember'], ['dig', 'Dig']]);
+  const kept = shown(start);
+  kept.evolvePokemon(kept.state.pokemon[0], evolution, { restat: false, abilityPlaces: [], moves: [] });
+  assert.deepEqual({ ...kept.state.pokemon[0].statPoints }, { HP: 2, Attack: 5 });
 });
 
 test('what only another rules version has is kept, flagged and without effect', () => {

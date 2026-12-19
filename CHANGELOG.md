@@ -1,3 +1,8 @@
+## v0.4.164
+- EXP & EVOLUTION, in the dossier of a Pokémon, adds Experience. When it gains a Level, the window lists its new Stat Points, Tutor Points, Ability slots and Moves, and the Moves can be learned there. Typing a higher total in the dossier opens it too.
+- The same window lists what the species can evolve into. It checks the Level and the Move asked for, and shows the other conditions for the Game Master.
+- Evolving a Pokémon changes its Base Stats, Skills and Capabilities, turns each Ability into the one in the same place of the new form, gives back its Stat Points and offers the Moves it can learn at once.
+
 ## v0.4.163
 - Choose the Abilities and the Moves of each Pokémon from the lists of its species. Moves are sorted by how it learns them: by Level, as an Egg Move, as a Heart Scale Move, from a TM or from a Tutor. An evolved Pokémon also has the lists of its earlier stages.
 - A search in the same window finds every other Ability or Move of the rules, for what a Feature or the Game Master gives.

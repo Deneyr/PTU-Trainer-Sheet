@@ -119,6 +119,33 @@ test('taught Moves are counted apart, and the Move of a Connection takes a place
   assert.deepEqual(engine.latestMoves(sources, 3), ['smokescreen', 'ember', 'growl']);
 });
 
+test('a Level brings a Stat Point, its Moves, an Ability at 20 and 40, and a Tutor Point every 5 (Core p. 202)', () => {
+  const gains = (from, to) => { const { moves, ...others } = engine.levelGains(species('Charmander'), from, to); return { ...others, moves: moves.map(({ id, at }) => `${id}:${at}`) }; };
+  assert.deepEqual(gains(6, 10), { statPoints: 4, tutorPoints: 1, abilities: [], moves: ['ember:7', 'smokescreen:10'] });
+  assert.deepEqual(gains(19, 40).abilities, ['advanced', 'high']);
+  assert.deepEqual(gains(10, 10), { statPoints: 0, tutorPoints: 0, abilities: [], moves: [] });
+  assert.deepEqual([1, 4, 5, 100].map(engine.tutorPoints), [1, 1, 2, 21]);
+});
+
+test('on evolving, an Ability becomes the one in the same place (Core p. 202)', () => {
+  const become = (from, to, ...known) => engine.evolveAbilities(from, to, known.map(id => ({ id }))).map(({ options }) => options.map(({ id }) => id));
+  const from = { basic: ['a', 'b'], advanced: ['c', { options: ['d', 'e'] }], high: ['f'] };
+  assert.deepEqual(become(from, { basic: ['a', 'x'], advanced: ['y', 'z'], high: ['f'] }, 'a', 'b', 'c', 'e', 'other'), [['a'], ['x'], ['y'], ['z'], []]);
+  assert.deepEqual(become(from, { basic: [{ options: ['x', 'b'] }], advanced: [{ options: ['x', 'y'] }] }, 'a', 'b', 'c'), [['x', 'b'], ['x', 'b'], ['x', 'y']], 'a place with a choice, or no such place, is left to the player');
+  assert.deepEqual(become(from, { basic: ['a', { options: ['x', 'b'] }] }, 'b'), [['b']], 'it keeps the same one when it can');
+  assert.deepEqual(engine.evolveAbilities(species('Eevee').abilities, species('Umbreon').abilities, []), []);
+});
+
+test('on evolving, the Moves under the minimum Level that the previous form could not learn are open (Core p. 202)', () => {
+  const ids = (...values) => engine.evolutionMoves(...values).map(({ id }) => id);
+  const from = { levelUpMoves: { 1: ['tackle'], 13: ['known'], 40: ['late'] } }, to = { levelUpMoves: { 1: ['tackle', 'new'], 12: ['late', 'known'], 20: ['at'], 22: ['after'], 25: ['now'], Evo: ['evolved'] } };
+  assert.deepEqual(ids(from, to, 20, 25).sort(), ['evolved', 'late', 'new', 'now']);
+  assert.deepEqual(ids(from, to, undefined, 23).sort(), ['after', 'at', 'evolved', 'late', 'new'], 'without a minimum Level');
+  // The example of the book.
+  const snorlax = ids(species('Munchlax'), species('Snorlax'), species('Snorlax').evolution.at(-1).minLevel, 25);
+  assert.ok(['yawn', 'belly-drum'].every(id => snorlax.includes(id)), snorlax.join());
+});
+
 test('a damaging Move of the Type of its user has +2 Damage Base (Core p. 236)', () => {
   const move = name => catalog.moves.find(entry => entry.name === name);
   assert.deepEqual(engine.damageBase(move('Ember'), ['Fire']), { value: move('Ember').damageBase + 2, stab: true });

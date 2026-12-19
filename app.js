@@ -957,6 +957,10 @@ function speciesBodyMarkup({types,baseStats,statChanges,ability,abilities,size,h
 }
 // The entries of the Pokédex that a step of an evolution names: one form, or each of them when the step doesn't say which.
 function evolutionEntries(step){const all=catalogFor('species').filter(entry=>(entry.species||entry.name)===step.species),exact=all.filter(entry=>entry.name===[step.species,step.form].filter(Boolean).join(' '));return step.form||exact.length?exact:all;}
+// The place of a species in its evolution, or 0 for a form that isn't in it.
+function speciesStage(species){return species?.evolution.find(step=>evolutionEntries(step).includes(species))?.stage||0;}
+// What a species can evolve into: [{step, species}], one for each form.
+function nextEvolutions(species){const stage=speciesStage(species);return stage?species.evolution.filter(step=>step.stage===stage+1).flatMap(step=>evolutionEntries(step).map(entry=>({step,species:entry}))):[];}
 // The entry of a species. Its Abilities, Moves, Capabilities and relatives open their own rules.
 function speciesRulesMarkup(species){
  const {genderRatio,levelUpMoves={},signatureMoves=[],heartScaleMoves=[],forms=[]}=species,nameOf=entry=>entry.species||entry.name,others=name=>catalogFor('species').filter(entry=>nameOf(entry)===name&&entry!==species);
@@ -2055,7 +2059,7 @@ function pokemonView(pokemon){
 }
 // What a Pokémon can learn and what it knows. Only worked out for the one shown.
 function pokemonLearning(view){
- const {pokemon,species,level,abilities}=view,stage=species?.evolution.find(step=>evolutionEntries(step).includes(species))?.stage||0,earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
+ const {pokemon,species,level,abilities}=view,stage=speciesStage(species),earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
  const sources=pokemonEngine.moveSources(species?[species,...earlier]:[],level),options=pokemonEngine.abilityOptions(species?.abilities);
  const connected=abilities.filter(({element,outOfRules})=>!outOfRules&&element.connection).map(({element})=>{const move=listElement('move',{name:element.connection});return {id:move.id,name:move.name,ability:element.name};});
  const moves=pokemonEngine.movePlan(sources,pokemon.moves,connected.filter((move,index)=>connected.findIndex(({id})=>id===move.id)===index));
@@ -2159,7 +2163,7 @@ function dossierMarkup(view,learning){
  <div class="pokemon-art" role="img" aria-label="${esc(name)}, ${esc(types.join(' and '))} Type">${typeIcon(types[0])}${types[1]?`<span class="pokemon-art-second ${typeClass(types[1])}">${typeIcon(types[1])}</span>`:''}${pokemon.shiny?'<span class="pokemon-art-shiny">✦ SHINY</span>':''}<small>${esc(name)}</small></div>
  <div class="pokemon-profile-info">
   <div class="pokemon-profile-head"><div><h3>${esc(name)}${genderMark(pokemon)}</h3><strong class="pokemon-profile-subtitle">${pokemon.nickname?`(${esc(pokemon.nickname)}) · `:''}LV. ${level}</strong>${size?`<span class="pokemon-species-line">${esc(size)}</span>`:''}</div>
-  <div class="pokemon-actions">${species?`<button type="button" class="pokemon-action" data-pokemon-entry>ENTRY</button>`:''}<button type="button" class="pokemon-action" data-edit-pokemon data-focus-key="edit">EDIT</button><button type="button" class="pokemon-action" data-store-pokemon data-focus-key="store" ${!inParty&&state.pokemonParty.length>=pokemonEngine.PARTY_LIMIT?'disabled':''}>${inParty?'TO STORAGE':'TO PARTY'}</button><button type="button" class="pokemon-action is-danger" data-release-pokemon>RELEASE</button></div></div>
+  <div class="pokemon-actions">${species?`<button type="button" class="pokemon-action" data-pokemon-entry>ENTRY</button>`:''}<button type="button" class="pokemon-action" data-edit-pokemon data-focus-key="edit">EDIT</button><button type="button" class="pokemon-action ${nextEvolutions(species).some(({step})=>step.minLevel<=level&&!step.condition)?'is-primary':''}" data-grow data-focus-key="grow">EXP & EVOLUTION</button><button type="button" class="pokemon-action" data-store-pokemon data-focus-key="store" ${!inParty&&state.pokemonParty.length>=pokemonEngine.PARTY_LIMIT?'disabled':''}>${inParty?'TO STORAGE':'TO PARTY'}</button><button type="button" class="pokemon-action is-danger" data-release-pokemon>RELEASE</button></div></div>
   <div class="pokemon-profile-facts">${fact('Type',types.map(pokemonTypeTag).join(' ')||'—')}${fact(view.abilities.length>1?'Abilities':'Ability',`<strong>${view.abilities.map(ability=>learnedLink('ability',ability)).join(', ')||'—'}</strong>`)}${fact('Nature',`<strong>${nature?esc(natureLabel(nature)):'—'}</strong>`)}${fact('Held Item',held?`<button type="button" class="feature-rules-link" data-item-rules="${esc(pokemon.heldItem)}">${esc(pokemon.heldItem)}</button>`:`<strong>${esc(pokemon.heldItem||'None')}</strong>`)}</div>
   <div class="pokemon-vitals">
    <label class="pokemon-vital is-hp"><span>HP <span class="vital-value"><input type="number" inputmode="numeric" data-pokemon-value="hp" data-focus-key="hp" value="${hp}" max="${hpLimit}" aria-label="Current Hit Points"> / ${hpLimit}${hpLimit<maxHp?` <small>of ${maxHp}</small>`:''}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(hp/maxHp)}"></i><i class="is-injury" style="width:${percent(1-hpLimit/maxHp)}"></i></span></label>
@@ -2285,17 +2289,20 @@ function renderLearnDialog(){
  $('learnCount').textContent=learnKind==='move'?`${learning.moves.entries.length} / ${pokemonEngine.MOVE_LIMIT} Moves, ${learning.moves.taught} / ${pokemonEngine.TAUGHT_LIMIT} from TMs and Tutors`:`${view.abilities.length} known, ${learning.abilities.open.length} to choose at Level ${view.level}`;
  list.innerHTML=learnListMarkup(learnKind,view,learning,$('learnSearch').value);list.scrollTop=top;
 }
+function sameLearned(kind){return kind==='move'?(a,b)=>a.id===b.id:pokemonEngine.sameAbility;}
+// One Ability or Move to choose, with the button that adds or removes it.
+function learnRowMarkup(kind,entry,view,known){
+ const {element,id,note}=entry,isMove=kind==='move',same=sameLearned(kind),own=known.find(other=>same(other,entry)),name=element?.name||entry.name;
+ const detail=isMove?[element?.type,element?.damageClass,element?.frequency]:[element?.activation,note],line=isMove?element&&pokemonMoveLine(element,view.types):element?.effect;
+ return `<li class="learn-row ${isMove?typeClass(element?.type):''} ${own?'is-known':''}">${isMove?typeIcon(element?.type):''}<div><p><strong>${learnedLink(kind,entry)}</strong> ${esc([entry.group==='level'||entry.group==='later'||entry.species&&entry.species!==view.species?.name?moveOrigin(entry,view):'',...detail].filter(Boolean).join(' · '))}</p><small>${esc(line||'')}</small></div>${own?.ability?`<span class="learn-fixed">BY ${esc(own.ability)}</span>`:`<button type="button" class="pokemon-action ${own?'is-primary':''}" data-learn-toggle data-learn-id="${esc(id)}" data-learn-name="${esc(name)}" data-learn-choice="${esc(entry.choice||'')}" data-focus-key="learn-${esc(id+(entry.choice||''))}" aria-pressed="${Boolean(own)}" aria-label="${esc(abilityName({...entry,name}))}">${own?'✓ KNOWN':'＋ LEARN'}</button>`}</li>`;
+}
 // What is known from another source comes first. The rest of the catalogue only answers a search.
 function learnListMarkup(kind,view,{sources,options,moves,abilities},search=''){
- const isMove=kind==='move',known=isMove?moves.entries:abilities.entries,same=isMove?(a,b)=>a.id===b.id:pokemonEngine.sameAbility,query=search.trim().toLowerCase();
+ const isMove=kind==='move',known=isMove?moves.entries:abilities.entries,same=sameLearned(kind),query=search.trim().toLowerCase();
  const matches=({element})=>!query||[element?.name,element?.type,element?.damageClass,...(element?.keywords||[])].some(value=>String(value||'').toLowerCase().includes(query));
  const offered=learnedElements(kind,isMove?[...sources].map(([id,source])=>({id,...source})):options.map(option=>({...option,group:option.tier})));
  const others=known.filter(entry=>!offered.some(option=>same(option,entry))),rest=query.length>1?catalogFor(isMove?'moves':'abilities').map(element=>({id:element.id,element})).filter(entry=>!offered.some(({id})=>id===entry.id)&&!others.some(({id})=>id===entry.id)):[];
- const row=entry=>{
-  const {element,id,note}=entry,own=known.find(other=>same(other,entry)),name=element?.name||entry.name;
-  const detail=isMove?[element?.type,element?.damageClass,element?.frequency]:[element?.activation,note],line=isMove?element&&pokemonMoveLine(element,view.types):element?.effect;
-  return `<li class="learn-row ${isMove?typeClass(element?.type):''} ${own?'is-known':''}">${isMove?typeIcon(element?.type):''}<div><p><strong>${learnedLink(kind,entry)}</strong> ${esc([entry.group==='level'||entry.group==='later'||entry.species&&entry.species!==view.species?.name?moveOrigin(entry,view):'',...detail].filter(Boolean).join(' · '))}</p><small>${esc(line||'')}</small></div>${own?.ability?`<span class="learn-fixed">BY ${esc(own.ability)}</span>`:`<button type="button" class="pokemon-action ${own?'is-primary':''}" data-learn-toggle data-learn-id="${esc(id)}" data-learn-name="${esc(name)}" data-learn-choice="${esc(entry.choice||'')}" data-focus-key="learn-${esc(id+(entry.choice||''))}" aria-pressed="${Boolean(own)}" aria-label="${esc(abilityName({...entry,name}))}">${own?'✓ KNOWN':'＋ LEARN'}</button>`}</li>`;
- };
+ const row=entry=>learnRowMarkup(kind,entry,view,known);
  const section=(title,entries,note='')=>{const shown=entries.filter(matches);return shown.length?`<h3>${esc(title)} <small>${esc([shown.length,note].filter(Boolean).join(' · '))}</small></h3><ul>${shown.map(row).join('')}</ul>`:'';};
  const groups=isMove?pokemonEngine.MOVE_GROUPS:Object.keys(pokemonEngine.ABILITY_TIERS),opens=group=>!isMove&&view.level<pokemonEngine.ABILITY_TIERS[group]?`from Level ${pokemonEngine.ABILITY_TIERS[group]}`:'';
  const ofGroup=group=>{const entries=offered.filter(entry=>entry.group===group);return group==='level'||group==='later'?entries.sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0)):entries;};
@@ -2312,11 +2319,87 @@ function learnLatestMoves(pokemon){
 $('learnSearch').addEventListener('input',()=>{renderLearnDialog();$('learnList').scrollTop=0;});
 learnDialog.addEventListener('click',event=>{
  if(event.target===learnDialog||event.target.closest('[data-close-learn]'))learnDialog.close();
- const button=event.target.closest('[data-learn-toggle]');if(!button)return;
- const {learnId:id,learnName:name,learnChoice:choice,focusKey}=button.dataset;
- toggleLearned(selectedPokemon(),learnKind,{id,name,choice});renderLearnDialog();
- (learnDialog.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)||$('learnSearch')).focus({preventScroll:true});
+ const button=event.target.closest('[data-learn-toggle]');if(button)chooseLearned(button,learnKind,learnDialog,renderLearnDialog);
 });
+// The button of a row adds or removes it, and keeps the focus once its list is drawn again.
+function chooseLearned(button,kind,dialog,refresh){
+ const {learnId:id,learnName:name,learnChoice:choice,focusKey}=button.dataset;
+ toggleLearned(selectedPokemon(),kind,{id,name,choice});refresh();
+ (dialog.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)||dialog.querySelector('button')).focus({preventScroll:true});
+}
+
+// Experience and evolution of the selected Pokémon. `from` is its Level before the Experience just gained, and `evolution` the index of
+// the evolution being prepared, or null.
+const growthDialog=$('growthDialog');
+const growth={from:1,evolution:null};
+function openGrowthDialog(from=pokemonView(selectedPokemon()).level){Object.assign(growth,{from,evolution:null});renderGrowthDialog();growthDialog.showModal();}
+function renderGrowthDialog(){
+ const pokemon=selectedPokemon(),view=pokemonView(pokemon),learning=pokemonLearning(view),evolution=nextEvolutions(view.species)[growth.evolution];
+ $('growthTitle').textContent=evolution?`${view.name} → ${evolution.species.name}`:pokemon.nickname||view.name;
+ $('growthContent').innerHTML=evolution?evolutionMarkup(view,learning,evolution):growthMarkup(view,learning,growth.from);
+}
+// Level gained by a Pokémon: the window lists what it brings.
+function gainExperience(pokemon,amount){
+ const {level}=pokemonView(pokemon);updatePokemon(pokemon.id,{experience:Math.max(0,pokemon.experience+amount)});
+ if(growthDialog.open)renderGrowthDialog();
+ else if(pokemonView(selectedPokemon()).level>level)openGrowthDialog(level);
+}
+function growthMarkup(view,learning,from){
+ const {pokemon,level,progress,species}=view,gains=pokemonEngine.levelGains(species,from,level),plural=(count,name)=>`+${count} ${name}${count>1?'s':''}`;
+ const moves=learnedElements('move',gains.moves),evolutions=nextEvolutions(species),known=learning.moves.entries;
+ const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${known.length} / ${pokemonEngine.MOVE_LIMIT} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
+ const ready=({minLevel=0,move})=>minLevel<=level&&(!move||known.some(({id})=>id===move));
+ return `<form class="growth-experience" data-growth-experience><p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${progress.next===null?' MAX':` / ${progress.next}`}</strong></p><label class="equipment-editor-field"><span>EXPERIENCE GAINED</span><input name="amount" type="number" inputmode="numeric" step="1" required></label><button type="submit" class="pokemon-action is-primary">ADD</button></form>${gained}
+ <section><h3>EVOLUTION</h3>${evolutions.map(({step,species:next},index)=>`<article class="growth-evolution ${typeClass(next.types[0])}">${typeIcon(next.types[0])}<div><p><strong>${elementLink('species',next.id)}</strong> ${next.types.map(pokemonTypeTag).join(' ')}</p><small>${evolutionNeeds(step,view,known).join(' · ')||'No condition'}</small></div><button type="button" class="pokemon-action ${ready(step)?'is-primary':''}" data-evolve="${index}" aria-label="Evolve into ${esc(next.name)}">EVOLVE…</button></article>`).join('')||'<p class="pokemon-panel-empty">This species has no further evolution.</p>'}</section>`;
+}
+// Conditions of an evolution. The sheet checks the Level and the Move; the rest is for the Game Master.
+function evolutionNeeds(step,{level},known){
+ const plain=text=>String(text||'').toLowerCase().replace(/[^a-z]/g,''),isItem=step.item&&plain(step.condition)===plain(listElement('item',{id:step.item}).name);
+ const checked=(text,met)=>`<span class="${met?'is-met':'is-unmet'}">${met?'✓':'✗'} ${esc(text)}</span>`;
+ return [step.minLevel&&checked(`Level ${step.minLevel}`,level>=step.minLevel),step.condition&&(step.move?checked(step.condition,known.some(({id})=>id===step.move)):!isItem&&esc(step.condition)),step.item&&elementLink('item',step.item)].filter(Boolean);
+}
+function evolutionMarkup(view,{moves},{step,species:next}){
+ const {pokemon,species,level,stats}=view,after=pokemonView({...pokemon,speciesId:next.id,speciesName:next.name}),name=option=>abilityName({...option,element:listElement('ability',option)});
+ const changes=pokemonEngine.evolveAbilities(species.abilities,next.abilities,pokemon.abilities).map(({ability,tier,options},index)=>{
+  const same=options.length===1&&pokemonEngine.sameAbility(options[0],ability);if(same)return `<li><strong>${esc(name(ability))}</strong> <em>stays the same</em></li>`;
+  const result=!tier?'<em>stays, as it comes from another source</em>':options.length>1?`<select name="ability-${index}" aria-label="New Ability for ${esc(name(ability))}">${options.map((option,place)=>`<option value="${place}">${esc(name(option))}</option>`).join('')}</select>`:`<strong>${esc(name(options[0]||ability))}</strong>`;
+  return `<li><span>${esc(name(ability))}</span> → ${result}</li>`;
+ }).join('');
+ const offered=learnedElements('move',pokemonEngine.evolutionMoves(species,next,step.minLevel,level)).filter(({id})=>!moves.entries.some(entry=>entry.id===id));
+ return `<form class="growth-form" data-growth-evolution>
+ <p class="growth-needs">${evolutionNeeds(step,view,moves.entries).join(' · ')||'No condition'}</p>
+ <h3>BASE STATS</h3><dl class="growth-stats">${STAT_NAMES.map(stat=>`<div><dt>${STAT_LABELS[stat]}</dt><dd>${stats[stat].base} → <strong>${after.stats[stat].base}</strong></dd></div>`).join('')}</dl>
+ ${view.used?`<label class="pokemon-check-field"><input name="restat" type="checkbox" checked> Take back the ${view.used} Stat Points spent, to spread them again</label>`:''}
+ <h3>ABILITIES</h3>${changes?`<ul class="growth-abilities">${changes}</ul>`:'<p class="pokemon-panel-empty">No Ability chosen yet.</p>'}
+ <h3>MOVES TO LEARN NOW <small>${moves.entries.length} / ${pokemonEngine.MOVE_LIMIT} known</small></h3>${offered.map(entry=>`<label class="pokemon-check-field"><input type="checkbox" name="move" value="${esc(entry.id)}"> ${esc(entry.element.name)} <small>${esc([moveOrigin(entry,after),entry.element.type,entry.element.damageClass].filter(Boolean).join(' · '))}</small></label>`).join('')||'<p class="pokemon-panel-empty">None.</p>'}${offered.length&&!step.minLevel?'<p class="pokemon-panel-empty">This evolution has no minimum Level: the Game Master says which of these it can learn.</p>':''}
+ <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-growth-back>BACK</button><button type="submit" class="equipment-editor-save">EVOLVE</button></footer></form>`;
+}
+function evolvePokemon(pokemon,{species:next},{restat,abilityPlaces,moves}){
+ const {species}=pokemonView(pokemon),link=(kind,{id,choice=''})=>({id,name:listElement(kind,{id}).name,choice});
+ updatePokemon(pokemon.id,{
+  speciesId:next.id,speciesName:next.name,...(restat&&{statPoints:{}}),
+  abilities:pokemonEngine.evolveAbilities(species.abilities,next.abilities,pokemon.abilities).map(({ability,options},index)=>options.length?link('ability',options[abilityPlaces[index]||0]):ability),
+  moves:[...pokemon.moves,...moves.map(id=>link('move',{id}))]
+ });
+}
+growthDialog.addEventListener('submit',event=>{
+ event.preventDefault();const form=event.target,fields=form.elements,pokemon=selectedPokemon();
+ if('growthExperience' in form.dataset){
+  const amount=Math.trunc(Number(fields.amount.value));if(!amount)return;
+  growth.from=pokemonView(pokemon).level;gainExperience(pokemon,amount);growthDialog.querySelector('[name=amount]').focus();return;
+ }
+ const data=new FormData(form),abilityPlaces=pokemon.abilities.map((_,index)=>Number(data.get(`ability-${index}`)));
+ evolvePokemon(pokemon,nextEvolutions(pokemonView(pokemon).species)[growth.evolution],{restat:Boolean(fields.restat?.checked),abilityPlaces,moves:data.getAll('move')});
+ growthDialog.close();
+});
+growthDialog.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(event.target===growthDialog||button?.matches('[data-close-growth]'))growthDialog.close();
+ else if(button?.matches('[data-learn-toggle]'))chooseLearned(button,'move',growthDialog,renderGrowthDialog);
+ else if(button?.dataset.learn)openLearnDialog(button.dataset.learn);
+ else if(button?.dataset.evolve||button?.matches('[data-growth-back]')){growth.evolution=button.dataset.evolve?Number(button.dataset.evolve):null;renderGrowthDialog();growthDialog.scrollTop=0;growthDialog.querySelector('#growthContent input, #growthContent button').focus({preventScroll:true});}
+});
+learnDialog.addEventListener('close',()=>{if(growthDialog.open)renderGrowthDialog();});
 
 // Where a dragged Pokémon would go. One of the party dropped on a box joins its end; inside the storage, two Pokémon swap.
 let draggedPokemonId=null;
@@ -2342,6 +2425,7 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if('newPokemon' in dataset)openPokemonForm(null,findSpecies($('pokedexName').value)?.name||'');
  else if(dataset.storageBox!==undefined){if(selectPokemonStorageBox(Number(dataset.storageBox)))$(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();}
  else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
+ else if('grow' in dataset)openGrowthDialog();
  else if(dataset.learn)openLearnDialog(dataset.learn);
  else if('learnLatest' in dataset)learnLatestMoves(pokemon);
  else if(dataset.forget)toggleLearned(pokemon,dataset.forget,{id:dataset.learnId,name:dataset.learnName,choice:dataset.learnChoice});
@@ -2361,7 +2445,7 @@ function changePokemonCounter(pokemon,key,delta){
 pokemonPartyView.addEventListener('change',event=>{
  const key=event.target.dataset.pokemonValue,pokemon=selectedPokemon(),value=Number(event.target.value);if(!key)return;
  if(event.target.value===''||!Number.isFinite(value)){renderPokemonParty();return;}
- if(key==='experience')updatePokemon(pokemon.id,{experience:value});
+ if(key==='experience')gainExperience(pokemon,value-pokemon.experience);
  else{const {maxHp,hpLimit}=pokemonView(pokemon);updatePokemon(pokemon.id,{damage:maxHp-Math.min(hpLimit,Math.floor(value))});}
 });
 pokemonPartyView.addEventListener('keydown',event=>{

@@ -73,10 +73,14 @@
   // Level at which each tier of Abilities opens: one more Ability each time, of this tier or of a lower one (Core p. 200).
   const ABILITY_TIERS={basic:1,advanced:20,high:40};
   const sameAbility=(a,b)=>a.id===b.id&&(a.choice||'')===(b.choice||'');
-  // Every Ability a species can have, as {id, choice, tier, note}. Its entry may let choose between two in the same place.
+  // The Abilities of one place of an entry: it may let choose between two.
+  function placeOptions(entry,tier,note=''){
+    if(typeof entry==='string')return [{id:entry,choice:'',tier,note}];
+    return entry.options?entry.options.flatMap(option=>placeOptions(option,tier,entry.note)):[{id:entry.ability,choice:entry.choice||'',tier,note}];
+  }
+  // Every Ability a species can have, as {id, choice, tier, note}.
   function abilityOptions(abilities={}){
-    const read=(entry,tier,note='')=>typeof entry==='string'?[{id:entry,choice:'',tier,note}]:entry.options?entry.options.flatMap(option=>read(option,tier,entry.note)):[{id:entry.ability,choice:entry.choice||'',tier,note}];
-    const all=Object.keys(ABILITY_TIERS).flatMap(tier=>(abilities[tier]||[]).flatMap(entry=>read(entry,tier)));
+    const all=Object.keys(ABILITY_TIERS).flatMap(tier=>(abilities[tier]||[]).flatMap(entry=>placeOptions(entry,tier)));
     return all.filter((option,index)=>all.findIndex(other=>sameAbility(other,option))===index);
   }
   /* Gives each known Ability of the species a slot of its Level. Those that don't fit one must come from a Feature or another effect.
@@ -119,6 +123,41 @@
   function damageBase(move,types){
     const fixed=typeof move.damageBase==='number',stab=fixed&&types.includes(move.type);
     return {value:stab?move.damageBase+2:move.damageBase,stab};
+  }
+
+  // 1 Tutor Point on hatching, then 1 at each Level divisible by 5 (Core p. 202).
+  function tutorPoints(level){return 1+Math.floor(level/5);}
+  // What a Pokémon gains between two Levels (Core p. 202). `abilities` holds the tiers that open.
+  function levelGains(species,from,to){
+    const gained=level=>level>from&&level<=to;
+    return {
+      statPoints:statPoints(to)-statPoints(from),tutorPoints:tutorPoints(to)-tutorPoints(from),
+      abilities:Object.keys(ABILITY_TIERS).filter(tier=>gained(ABILITY_TIERS[tier])),
+      moves:Object.entries(species?.levelUpMoves||{}).filter(([at])=>gained(Number(at))).flatMap(([at,ids])=>ids.map(id=>({id,group:'level',at,species:species.name})))
+    };
+  }
+  /* What each Ability becomes on evolving: the one in the same place of the new form (Core p. 202), as {ability, tier, options}.
+   * Several options are left to the player: a place with a choice, or any of the tier when the new form doesn't have this place.
+   * An Ability outside the lists of the species has none and stays. */
+  function evolveAbilities(from={},to={},known=[]){
+    return known.map(ability=>{
+      for(const tier of Object.keys(ABILITY_TIERS)){
+        const index=(from[tier]||[]).findIndex(entry=>placeOptions(entry,tier).some(option=>sameAbility(option,ability)));
+        if(index<0)continue;
+        const places=to[tier]||[],options=(places[index]?[places[index]]:places).flatMap(entry=>placeOptions(entry,tier));
+        return {ability,tier,options:options.some(option=>sameAbility(option,ability))&&places[index]?options.filter(option=>sameAbility(option,ability)):options};
+      }
+      return {ability,tier:'',options:[]};
+    });
+  }
+  /* Moves a Pokémon can learn at once when it evolves: those its new form learns on evolving, at this very Level, or under the minimum Level of
+   * the evolution that the previous form could not learn yet. Snorlax can learn Belly Drum, from Level 17, which Munchlax only learns at 44
+   * (Core p. 202). Without a minimum Level, those up to its Level. */
+  function evolutionMoves(from,to,minLevel,level){
+    const before=new Set(Object.entries(from?.levelUpMoves||{}).filter(([at])=>at==='Evo'||Number(at)<=level).flatMap(([,ids])=>ids)),sources=new Map();
+    for(const [at,ids] of Object.entries(to.levelUpMoves||{}))for(const id of ids)
+      if(!sources.has(id)&&(at==='Evo'||Number(at)===level||(Number(at)<(minLevel||level)&&!before.has(id))))sources.set(id,{id,group:'level',at,species:to.name});
+    return [...sources.values()];
   }
 
   // Links to elements of the catalogue, each one once. The name is kept for a version that doesn't have the id.
@@ -177,6 +216,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
+    tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

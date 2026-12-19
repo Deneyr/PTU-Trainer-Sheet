@@ -47,7 +47,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
-| `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, and the places of the roster (party and storage) |
+| `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
@@ -77,6 +77,7 @@ Values that must not be confused:
 - **Capabilities** are derived too. Those with a figure (`value` in the catalogue) come from `trainerCapabilities()`; the Special ones from `trainerSpecialCapabilities()`, with their sources and the terrains of Naturewalk. Abilities, Moves and items list theirs in a `capabilities` field, because their ids are only unique in their own list; Features and Edges use `grants`.
 - **Pokémon:** `state.pokemon` holds the records (format at the top of `pokemon-engine.js`), and `state.pokemonParty` and `state.pokemonStorage` the places, by id. Every place that shows one goes through `pokemonView()`. `damage` is stored rather than the current Hit Points, and the Level is derived from `experience`. Change them with `updatePokemon()` or `movePokemon()`, which normalise, render and save. Loyalty starts at 2, from 0 to 6, and the player enters the Nature freely or rolls it (decided by the user).
 - **Abilities and Moves of a Pokémon** are stored as links (`{id, name, choice}`), without their source: `pokemonLearning()` derives it from the species and the stages before it, so a taught Move becomes natural at the Level that teaches it. The Move of an Ability with Connection is derived too, and takes a place. Anything outside the lists of the species is accepted as “Other source”, uses no Ability slot and doesn't count as taught.
+- **Evolution:** `nextEvolutions()` reads the steps of the species. The sheet checks `minLevel` and `move`, shows `condition` and `item`, and never blocks. `evolvePokemon()` keeps the record and only changes the species, Abilities, Moves and, if asked, the Stat points. A species that isn't in its own evolution steps (fusions, some forms) has none.
 - **Species** open from the Pokédex search of the party tab. Their entry links to the rules of what it names: rules opened from other rules get a BACK button (`rulesTrail`).
 - **Placeholders** (`placeholder: true`) are elements a book names without their rules. They keep links valid until a later version completes them; `sourceLine()` says so on the sheet. The base version has none left (decided by the user: it must stand on its own). Those the Pokédex only names took their rules from the homebrew reference, and have `rulesSource: community`.
 - **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate.
@@ -97,7 +98,7 @@ Validation is advisory: the sheet reports over- or under-spending rather than bl
 
 ### Pokémon tab: work in progress
 
-Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creation and Stats) and 3 (Abilities and Moves). Next: 4 levelling and evolution; 5 Tutor Points, Poké Edges and Skill Backgrounds; 6 links with the Trainer (prerequisites about Pokémon, Features that change them); 7 training, breeding, captures, Mega Evolution and the variants of GoT. Combat stays apart. The look follows `documentation/party-tab-reference.png` (local), with the storage beside the party (chosen by the user).
+Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creation and Stats), 3 (Abilities and Moves) and 4 (levelling and evolution). Next: 5 Tutor Points, Poké Edges and Skill Backgrounds; 6 links with the Trainer (prerequisites about Pokémon, Features that change them); 7 training, breeding, captures, Mega Evolution and the variants of GoT. Combat stays apart. The look follows `documentation/party-tab-reference.png` (local), with the storage beside the party (chosen by the user).
 
 ## Pitfalls
 

@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.163</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.164</span>
     </div>
   </header>
   <main class="shell">
@@ -228,7 +228,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.163</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.164</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -269,7 +269,7 @@
         <label class="equipment-editor-field"><span>HELD ITEM</span><input name="heldItem" type="text" list="itemNames" maxlength="60" autocomplete="off"></label>
         <label class="equipment-editor-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6"></label>
       </div>
-      <label class="pokemon-shiny-field"><input name="shiny" type="checkbox"> Shiny</label>
+      <label class="pokemon-check-field is-shiny"><input name="shiny" type="checkbox"> Shiny</label>
       <section class="equipment-editor-bonus-section" aria-labelledby="pokemonVitaminsTitle">
         <div class="equipment-editor-bonus-head"><div><span class="eyebrow">BASE STATS · 5 PER POKÉMON</span><h3 id="pokemonVitaminsTitle">Vitamins used</h3></div></div>
         <div class="pokemon-vitamins" id="pokemonVitamins"></div>
@@ -277,6 +277,15 @@
       <label class="equipment-editor-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-pokemon-form>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE POKÉMON</button></footer>
     </form>
+  </dialog>
+  <dialog id="growthDialog" class="equipment-card-dialog" aria-labelledby="growthTitle">
+    <div class="growth-body">
+      <header class="equipment-card-form-head">
+        <div><span class="eyebrow">EXPERIENCE & EVOLUTION</span><h2 id="growthTitle"></h2></div>
+        <button class="equipment-card-form-close" type="button" data-close-growth aria-label="Close">×</button>
+      </header>
+      <div id="growthContent"></div>
+    </div>
   </dialog>
   <dialog id="learnDialog" class="equipment-card-dialog learn-dialog" aria-labelledby="learnTitle">
     <div class="learn-body">
