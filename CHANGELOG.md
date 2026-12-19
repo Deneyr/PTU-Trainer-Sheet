@@ -1,3 +1,9 @@
+## v0.4.179
+- Equipment & Moves: the bonuses of the gear, the notes and the buttons are easier to read, and the sockets easier to press with a finger.
+- The panels of Equipment & Moves and of Pokémons & Party go to the edge of the screen: an empty column took some of their room.
+- The links to the rules are easier to press in every tab.
+- On a phone, the buttons that close or save a window are side by side.
+
 ## v0.4.178
 - Trainer tab: the names of the Skills are never cut off, and the bonus to their Checks follows the dice (`2d6+2`).
 - The name of the Trainer takes the whole width of the portrait, and the `+` of an empty portrait no longer covers it.

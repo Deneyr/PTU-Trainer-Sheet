@@ -15,6 +15,8 @@ const skip = !findChrome() && !process.env.CI && 'Google Chrome was not found';
 const ROUNDING = 1;
 // Just above each width where the layout changes: this is where it has the least room.
 const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
+// Tabs whose styles are rebuilt: what can be read and pressed there is checked element by element.
+const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment };
 
 test('the page in a browser', { skip }, async t => {
   const site = await openSite(path.resolve(__dirname, '..'));
@@ -56,6 +58,16 @@ test('the page in a browser', { skip }, async t => {
     assert.deepEqual(wide, []);
   });
 
+  await t.test('the panels of each tab end where the tabs end', async () => {
+    const short = [];
+    for (const width of [1440, 1250, 1000, 700, 390]) for (const [name, tab] of Object.entries(TABS)) {
+      await open(tab, width);
+      const gap = await site.run("document.querySelector('.system-nav').getBoundingClientRect().right-Math.max(...[...document.querySelectorAll('.dashboard .panel,.dashboard .pokemon-party-view')].filter(panel=>panel.getClientRects().length).map(panel=>panel.getBoundingClientRect().right))");
+      if (Math.abs(gap) > ROUNDING) short.push(`${name} at ${width}: ${gap}`);
+    }
+    assert.deepEqual(short, []);
+  });
+
   await t.test('the top bar wraps above the tabs', async () => {
     for (const width of [1440, 1100, 620, 320]) {
       await open('trainerHud', width);
@@ -80,10 +92,10 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(beside(profile, beside800) && beside(matrix800, summary800), 'no empty half at 800');
   });
 
-  await t.test('nothing is cut off in the Trainer tab, and its text is large enough', async () => {
+  await t.test('nothing is cut off in the rebuilt tabs, and their text is large enough', async () => {
     const problems = [];
     // A long name of a Pokémon ends with an ellipsis: it is the only text that may.
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -91,9 +103,11 @@ test('the page in a browser', { skip }, async t => {
     const hiddenTabs = `[...document.querySelectorAll('.system-nav a')].filter(link=>{const {left,right}=link.getBoundingClientRect();return left<0||right>innerWidth;}).map(link=>link.textContent)`;
     // Both parts of a line of the Skill Matrix must stay apart.
     const touching = `[...document.querySelectorAll('.skill-row')].filter(row=>row.querySelector('.feature-rules-link').getBoundingClientRect().right>row.querySelector('.skill-dice').getBoundingClientRect().left).map(row=>row.textContent.trim())`;
-    for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) {
-      await open('trainerHud', width);
-      for (const [what, search] of Object.entries({ cut, small, brokenWord, hiddenTabs, touching })) for (const text of await site.run(search)) problems.push(`${what} at ${width}: ${text}`);
+    for (const [tabName, tab] of Object.entries(REBUILT_TABS)) for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) {
+      await open(tab, width);
+      for (const [what, search] of Object.entries({ cut, small, brokenWord, hiddenTabs, touching })) {
+        for (const text of await site.run(search)) problems.push(`${what} in ${tabName} at ${width}: ${text}`);
+      }
       const [symbol, name] = await places('.avatar-symbol', '.portrait-name-input');
       if (!below(symbol, name)) problems.push(`the + is over the name at ${width}`);
     }
@@ -101,14 +115,16 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(await site.run("[...document.querySelectorAll('.skill-row.has-check-bonus')].every(row=>/d6\\+\\d+$/.test(row.querySelector('.skill-dice').textContent))"), 'the bonus follows the dice');
   });
 
-  await t.test('a finger can press every control of the Trainer tab', async () => {
-    await open('trainerHud', 390);
-    // 11px above and below the centre is still the same control.
-    const missed = await site.run(`[...document.querySelectorAll('.dashboard :is(button,select,summary)')].filter(control=>control.checkVisibility()&&!control.disabled).filter(control=>{
-      control.scrollIntoView({block:'center'});const {left,top,width,height}=control.getBoundingClientRect();
-      return [-11,11].some(offset=>!control.contains(document.elementFromPoint(left+width/2,top+height/2+offset)));
-    }).map(control=>control.className+': '+(control.getAttribute('aria-label')||control.textContent))`);
-    assert.deepEqual(missed, []);
+  await t.test('a finger can press every control of the rebuilt tabs', async () => {
+    for (const tab of Object.values(REBUILT_TABS)) {
+      await open(tab, 390);
+      // 11px above and below the centre is still the same control.
+      const missed = await site.run(`[...document.querySelectorAll('.dashboard :is(button,select,summary)')].filter(control=>control.checkVisibility()&&!control.disabled).filter(control=>{
+        control.scrollIntoView({block:'center'});const {left,top,width,height}=control.getBoundingClientRect();
+        return [-11,11].some(offset=>!control.contains(document.elementFromPoint(left+width/2,top+height/2+offset)));
+      }).map(control=>control.className+': '+(control.getAttribute('aria-label')||control.textContent))`);
+      assert.deepEqual(missed, [], tab);
+    }
   });
 
   await t.test('what a pointer explains can also be opened', async () => {
