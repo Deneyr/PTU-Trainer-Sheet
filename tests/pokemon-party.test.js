@@ -23,7 +23,7 @@ function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], cl
   const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
     'function refreshPrerequisiteViews(){}',
     'function updatePokemon(id,changes){Object.assign(state.pokemon.find(pokemon=>pokemon.id===id),changes);normalizePokemonRoster();}',
-    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse})'].join('\n');
+    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse,speciesArt})'].join('\n');
   return vm.runInNewContext(source, {
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, selectedPokemon: () => records[0], trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
     acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
@@ -90,7 +90,7 @@ test('every species can be shown in the dossier, in both rules versions', () => 
 
 test('what the player types is escaped', () => {
   const { state, pokemonView, dossierMarkup, partySlotMarkup } = sheet([{ ...cyndaquil, nickname: '<img src=x>', heldItem: '"><u>', notes: '<script>' }]);
-  assert.doesNotMatch(dossierMarkup(pokemonView(state.pokemon[0])) + partySlotMarkup(state.pokemon[0], 0), /<img|<u>|<script/);
+  assert.doesNotMatch(dossierMarkup(pokemonView(state.pokemon[0])) + partySlotMarkup(state.pokemon[0], 0), /<img src=x|<u>|<script/);
 });
 
 const link = id => ({ id, name: id });
@@ -396,7 +396,11 @@ test('Mentor opens the Level-Up Moves up to the Level plus the Ranks of the Ment
 test('Features can change the Types, a Move and its place', () => {
   const record = { ...charizard, moves: [link('ember')] }, synced = shown({ ...record, features: [use('type-sync', 'Dragon|Flying')] });
   assert.deepEqual([...synced.view.types], ['Fire', 'Dragon']);
-  assert.deepEqual([...shown({ ...record, features: [use('type-sync', 'Dragon')] }).view.types], ['Fire', 'Flying', 'Dragon']);
+  // Never more than two Types (Core p. 468).
+  assert.deepEqual([...shown({ ...record, features: [use('type-sync', 'Dragon')] }).view.types], ['Fire', 'Flying']);
+  assert.deepEqual([...shown({ ...cyndaquil, features: [use('type-sync', 'Dragon')] }).view.types], ['Fire', 'Dragon']);
+  const typeSync = { element: catalog.features.find(({ id }) => id === 'type-sync'), chosen: [] }, added = page => page.featureUseOptions(typeSync, page.view, page.learning).filter(({ label }) => / added$/.test(label)).length;
+  assert.deepEqual([added(shown(charizard)), added(shown(cyndaquil)) > 0], [0, true]);
   const moved = shown({ ...record, features: [use('type-ace-move-sync', 'ember')] }, 'base', {}, { classes: [{ name: 'Type Ace', choice: 'Water' }] });
   assert.equal(moved.learning.moves.entries.find(({ id }) => id === 'ember').element.type, 'Water');
   const leaf = { id: 'a', speciesId: 'bulbasaur', speciesName: 'Bulbasaur', experience: 5000, moves: [link('leech-seed')] };
@@ -447,4 +451,18 @@ test('the list of species shows their names, in alphabetical order', () => {
   const page = { pokedexCount: {}, speciesNames: { options: [] } };
   vm.runInNewContext(between('function renderPokedexSearch(', '\n}') + '\n}renderPokedexSearch();', { $: id => page[id], catalogFor: () => [{ name: 'Zubat', types: ['Poison', 'Flying'] }, { name: 'Abra', types: ['Psychic'] }], esc: String });
   assert.equal(page.speciesNames.innerHTML, '<option value="Abra"></option><option value="Zubat"></option>');
+});
+
+test('the pictures of the Pokémon cover the icon of their Type, which stays for when they fail', () => {
+  const { state, dossierMarkup, partySlotMarkup, pokemonView } = sheet([{ ...cyndaquil, shiny: true }, { ...cyndaquil, id: 'b', image: 'https://a.b/"><u>.png' }, { id: 'c', speciesId: 'newmon', speciesName: 'Newmon' }]);
+  const [shiny, own, unknown] = state.pokemon;
+  assert.match(dossierMarkup(pokemonView(shiny)), /<img class="pokemon-sprite" src="https:[^"]*\/other\/home\/shiny\/155\.png" alt=""[^>]*><svg class="type-icon"/);
+  assert.match(partySlotMarkup(own, 1), /src="https:&#47;|src="https:\/\/a\.b\/&#34;/);
+  assert.doesNotMatch(partySlotMarkup(own, 1), /<u>/);
+  assert.doesNotMatch(partySlotMarkup(unknown, 2), /<img/);
+  assert.match(app, /missingPictures\.add\(target\.getAttribute\('src'\)\);/);
+  const { speciesArt } = sheet([cyndaquil]), small = speciesArt('cyndaquil', 'Fire', { small: true });
+  assert.match(small, /src="[^"]*\/pokemon\/155\.png" alt="" data-next-picture="[^"]*\/other\/home\/155\.png" style="transform:translate\([^)]*\) scale\([\d.]+\)"/);
+  assert.doesNotMatch(speciesArt('cyndaquil', 'Fire') + speciesArt('cyndaquil', 'Fire', { small: true, image: 'https://a.b/c.png' }), /style=|data-next-picture/);
+  assert.match(html, /name="image" type="url" pattern="https:\/\/\.\+"/);
 });

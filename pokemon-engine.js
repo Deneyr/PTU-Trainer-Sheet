@@ -1,7 +1,7 @@
 /* PTU Pokémon (Core pp. 198-203): level, Stats, Hit Points, Abilities, Moves and the places of a Trainer's Pokémon.
  * A Pokémon only stores what its Trainer or the GM chooses:
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
- *    vitamins: {item id: number used}, loyalty, heldItem, notes, damage, injuries,
+ *    vitamins: {item id: number used}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
  *    features: [{id, name, choice, choice2}], the Features used on it,
  *    tmPoints and otherPoints: Tutor Points spent on TMs and in any other way, skills: {Skill the GM assigned: roll},
@@ -220,9 +220,9 @@
     });
     return effects;
   }
-  // Types of a Pokémon once Features added or replaced some (Type Sync, GoT p. 47).
+  // Types of a Pokémon once Features added or replaced some (Type Sync, GoT p. 47). It can't have more than two (Core p. 468).
   function changeTypes(types,changes){
-    return changes.reduce((list,{type,replaced})=>[...new Set(list.includes(replaced)?list.map(own=>own===replaced?type:own):[...list,type])],types);
+    return changes.reduce((list,{type,replaced})=>[...new Set(list.includes(replaced)?list.map(own=>own===replaced?type:own):list.length<2?[...list,type]:list)],types);
   }
   // Ways to raise Base Stats, such as +2 to two of them. spreads: [[number of Stats, amount]]. A value reads "Attack+2,Speed+2".
   function spreadOptions(spreads){
@@ -282,6 +282,21 @@
   function normalizeUses(saved){
     return (Array.isArray(saved)?saved:[]).filter(use=>isObject(use)&&(text(use.id)||text(use.name))).map(use=>Object.fromEntries(['id','name','choice','choice2'].map(field=>[field,text(use[field])])));
   }
+  const isAddress=value=>/^https:\/\/\S+$/i.test(value);
+  /* Address of the picture of a species, or '' without one. sprites: {source, species: {id: number or address}}.
+   * small: the light one, for the places where it is tiny. */
+  function spriteUrl(sprites,id,{shiny=false,small=false}={}){
+    const picture=sprites?.species[id];
+    return typeof picture==='string'?picture:picture?`${sprites.source}/${small?'':'other/home/'}${shiny?'shiny/':''}${picture}.png`:'';
+  }
+  /* How to enlarge and centre a small picture so that the Pokémon fills its place without being cut: {scale, x, y}, where x and y are
+   * percentages of its size. undefined without a frame: the picture is then shown as it is. */
+  const SMALL_PICTURE=96,FILL=.96;
+  function spriteFit(sprites,id){
+    const frame=sprites?.frames?.[sprites.species[id]];if(!frame)return undefined;
+    const [left,top,width,height]=frame,scale=FILL*SMALL_PICTURE/Math.max(width,height),shift=(start,size)=>(.5-(start+size/2)/SMALL_PICTURE)*scale*100;
+    return {scale,x:shift(left,width),y:shift(top,height)};
+  }
   function normalizePokemon(saved,id){
     const names=list=>(Array.isArray(list)?list:[]).filter(name=>typeof name==='string'&&name),background=isObject(saved.background)?saved.background:{};
     const counts=(source,limit)=>Object.fromEntries(Object.entries(isObject(source)?source:{}).map(([key,value])=>[key,whole(value,0,limit)]).filter(([,value])=>value));
@@ -291,7 +306,7 @@
       experience:whole(saved.experience,0,Number.MAX_SAFE_INTEGER),
       statPoints:Object.fromEntries(Object.entries(counts(saved.statPoints,MAX_LEVEL*2)).filter(([name])=>STATS.includes(name))),
       vitamins:counts(saved.vitamins,99),
-      loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),
+      loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
       pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
@@ -337,7 +352,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
-    edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
+    spriteUrl,spriteFit,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

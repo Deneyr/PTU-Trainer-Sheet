@@ -254,3 +254,35 @@ test('Ability Mastery opens one more slot, and Advanced Connection frees a place
   const plan = free => lot5.movePlan(new Map(), [{ id: 'x', name: 'x' }], [{ id: 'y', name: 'y', ability: 'Z', free }]).count;
   assert.deepEqual([plan(false), plan(true)], [2, 1]);
 });
+
+test('every species of the trunk has a picture, at a fixed version of the collection', () => {
+  const { catalogAt, isCustom } = globalThis.PTUVersionEngine, { sprites } = catalog;
+  assert.match(sprites.source, /^https:\/\/cdn\.jsdelivr\.net\/gh\/PokeAPI\/sprites@[0-9a-f]{40}\//);
+  const idsOf = versions => versions.flatMap(({ id }) => catalogAt(catalog, id).species.map(entry => entry.id)), known = new Set(idsOf(catalog.versions));
+  assert.equal(idsOf(catalog.versions.filter(version => !isCustom(version))).filter(id => !sprites.species[id]).join(), '', 'species without a picture');
+  assert.equal(Object.keys(sprites.species).filter(id => !known.has(id)).join(), '', 'pictures of unknown species');
+  const { spriteUrl } = globalThis.PTUPokemonEngine;
+  assert.equal(spriteUrl(sprites, 'cyndaquil'), `${sprites.source}/other/home/155.png`);
+  assert.equal(spriteUrl(sprites, 'cyndaquil', { shiny: true, small: true }), `${sprites.source}/shiny/155.png`);
+  assert.equal(spriteUrl({ source: 'x', species: { own: 'https://a.b/c.png' } }, 'own', { shiny: true }), 'https://a.b/c.png');
+  assert.equal(spriteUrl(sprites, 'unknown'), '');
+  assert.equal(spriteUrl(undefined, 'cyndaquil'), '');
+});
+
+test('a small picture is framed so that the Pokémon is whole, centred and fills its place', () => {
+  const { spriteFit } = globalThis.PTUPokemonEngine, { sprites } = catalog;
+  for (const [id, number] of Object.entries(sprites.species)) {
+    const { scale, x, y } = spriteFit(sprites, id), [left, top, width, height] = sprites.frames[number];
+    // Place of each edge once the picture is scaled from its centre, then moved. 0 to 1 is the visible part.
+    const edges = [[left, width, x], [top, height, y]].map(([start, size, move]) => [start, start + size].map(edge => .5 + (edge / 96 - .5) * scale + move / 100));
+    for (const [from, to] of edges) assert.ok(from >= 0 && to <= 1 && Math.abs(from + to - 1) < 1e-9, `${id}: ${from} to ${to}`);
+    assert.ok(Math.max(...edges.map(([from, to]) => to - from)) > .95, id);
+  }
+  assert.equal(spriteFit({ source: 'x', species: { own: 'https://a.b/c.png' }, frames: {} }, 'own'), undefined);
+});
+
+test('only an https address is kept as the picture of a Pokémon', () => {
+  const image = value => globalThis.PTUPokemonEngine.normalizeRoster({ pokemon: [{ id: 'a', speciesId: 'cyndaquil', image: value }], party: ['a'], storage: [] }).pokemon[0].image;
+  assert.equal(image('https://a.b/c.png'), 'https://a.b/c.png');
+  for (const value of ['http://a.b/c.png', 'javascript:alert(1)', 'data:image/png;base64,AA', undefined, 3]) assert.equal(image(value), '');
+});

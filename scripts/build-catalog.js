@@ -842,6 +842,18 @@ function checkNewIds(versions, catalogs) {
   }
 }
 
+// Pictures of the species, shared by every version: see data/sprites.yaml.
+function loadSprites(dataDir) {
+  const file = path.join(dataDir, 'sprites.yaml');
+  if (!fs.existsSync(file)) return {};
+  const { source, species, frames = {}, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
+  const wrong = Object.entries(species || {}).filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
+  const numbers = new Set(Object.values(species || {}).map(String)), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
+  wrong.push(...Object.entries(frames).filter(([number, [left, top, width, height, ...more]]) => !numbers.has(number) || more.length || !inside(left, width) || !inside(top, height)).map(([number]) => `frame ${number}`));
+  if (!isAddress(source) || Object.keys(unknown).length || wrong.length) throw new Error(`sprites.yaml: invalid ${wrong.join(', ') || 'source or field'}`);
+  return { sprites: { source, species, frames } };
+}
+
 // The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.
 function loadCatalog(dataDir = path.join(root, 'data'), { drafts = false } = {}) {
   const { catalog, versions } = loadVersion(dataDir, 0), catalogs = new Map([[versions[0], catalog]]), changes = new Map();
@@ -855,7 +867,7 @@ function loadCatalog(dataDir = path.join(root, 'data'), { drafts = false } = {})
   checkNewIds(versions, catalogs);
   if (versions[0].draft || versions.some(version => !version.draft && parentOf(versions, version)?.draft)) throw new Error('A version that follows a draft is a draft too.');
   const published = versions.filter(version => drafts || !version.draft);
-  return { ...catalog, versions: published.map(version => { const { packs, draft, ...shown } = version; return { ...shown, ...(changes.has(version) && { changes: changes.get(version) }) }; }) };
+  return { ...catalog, ...loadSprites(dataDir), versions: published.map(version => { const { packs, draft, ...shown } = version; return { ...shown, ...(changes.has(version) && { changes: changes.get(version) }) }; }) };
 }
 
 // One record per line, so a data change gives a readable Git diff.

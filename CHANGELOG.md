@@ -1,3 +1,10 @@
+## v0.4.168
+- The Pokémon have their picture in the party, the storage, the dossier, the Trainer tab and the evolutions, with the shiny one when it applies. They are loaded from the PokeAPI collection, so the site stays light. The icon of the Type shows when one can't be loaded.
+- The small pictures of the storage and of the evolutions are framed for each Pokémon: whole, centred and as large as possible.
+- A Pokémon can have a picture of your own, from its https address.
+- Type Sync no longer offers a third Type (Core p. 468).
+- The Level Bonus choices and the weight note of the Trainer tab are larger.
+
 ## v0.4.167
 - The Trainer's Features now change their Pokémon. Those that always apply do so by themselves: Stat Ace, Enduring Soul, Species Savant, Guidance, Lifelong Learning, Dietician, Pusher and Rune Master.
 - A new Trainer Features card on each Pokémon records the ones used on it, such as Mentor, Move Tutor, Cheer Brigade, Top Percentage, Type Sync or Re-Balancing, yours or those of another Trainer. The sheet applies their Tutor Points, limits, Moves, Abilities, Base Stats and Types.

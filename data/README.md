@@ -142,6 +142,10 @@ relations:
 | `any: [...]`, `all: [...]` | Groups conditions |
 | `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
 
+## Pictures of the species
+
+`sprites.yaml` gives the picture of each species, for every rules version: its number in the PokeAPI collection, or the `https` address of another picture, such as that of a species of a custom version. A species without one shows the icon of its Type. A test checks that those of the trunk all have one. `frames` tells where each Pokémon stands in its small picture, so that the storage shows it whole and as large as possible; without one, the picture is shown as it is. To take new pictures of the collection, change the commit in `source` and measure the frames again: the box around the visible pixels of the normal and shiny pictures.
+
 ## Features and Pokémon
 
 `onPokemon` on a Feature says what it changes for good on the record of a Pokémon. The sheet reads it: no code is written for a given Feature. Effects for a time, or in combat, stay in `effect`.
