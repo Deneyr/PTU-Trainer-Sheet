@@ -18,7 +18,7 @@ const line = name => app.split('\n').find(text => text.startsWith(`function ${na
 
 // The part of app.js that turns a record into what is shown, without a page. trainer: Capabilities by name.
 // owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
-function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {} } = {}) {
+function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {}, gear = [] } = {}) {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
   const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
     'function refreshPrerequisiteViews(){}',
@@ -26,7 +26,7 @@ function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], cl
     'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse,speciesArt})'].join('\n');
   return vm.runInNewContext(source, {
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, selectedPokemon: () => records[0], trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
-    acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
+    equippedGear: () => gear.map(id => ({ item: rules.items.find(item => item.id === id) })), acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
     esc: text => String(text ?? '').replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`), rulesVersionName: id => id,
     state: { rulesVersion, classes, edges, features: features.map(featureId => ({ featureId })), pokemon: records, pokemonParty: records.map(record => record.id), pokemonStorage: [] }
@@ -195,7 +195,7 @@ test('each Type has its emblem and its colours', () => {
   assert.equal(TYPES.length, 18);
   for (const type of TYPES) {
     assert.ok(html.includes(`<symbol id="type-icon-${type.toLowerCase()}"`), type);
-    assert.match(css, new RegExp(`\\.type-${type.toLowerCase()}\\{--type:#[0-9a-f]{6};--type-edge:#[0-9a-f]{6}\\}`), type);
+    assert.match(css, new RegExp(`\\.type-${type.toLowerCase()}\\{[^}]*--type:#[0-9a-f]{6};--type-edge:#[0-9a-f]{6}\\}`), type);
   }
 });
 
@@ -463,7 +463,8 @@ test('the pictures of the Pokémon cover the icon of their Type, which stays for
   assert.match(app, /missingPictures\.add\(target\.getAttribute\('src'\)\);/);
   const { speciesArt } = sheet([cyndaquil]), small = speciesArt('cyndaquil', 'Fire', { small: true });
   assert.match(small, /src="[^"]*\/pokemon\/155\.png" alt="" data-next-picture="[^"]*\/other\/home\/155\.png" style="transform:translate\([^)]*\) scale\([\d.]+\)"/);
-  assert.doesNotMatch(speciesArt('cyndaquil', 'Fire') + speciesArt('cyndaquil', 'Fire', { small: true, image: 'https://a.b/c.png' }), /style=|data-next-picture/);
+  assert.match(speciesArt('cyndaquil', 'Fire'), /src="[^"]*\/other\/home\/155\.png" alt="" data-next-picture="[^"]*\/pokemon\/155\.png" decoding/, 'and the small one replaces the large one');
+  assert.doesNotMatch(speciesArt('cyndaquil', 'Fire', { small: true, image: 'https://a.b/c.png' }), /style=|data-next-picture/);
   assert.match(html, /name="image" type="url" pattern="https:\/\/\.\+"/);
 });
 
@@ -488,3 +489,56 @@ function trainingSheet(records) {
   vm.runInNewContext(between('function giveExperience(', 'trainingDialog.addEventListener('), context);
   return context;
 }
+
+const megaReady = { id: 'a', speciesId: 'charizard', speciesName: 'Charizard', nature: 'hardy', experience: 20000, heldItem: 'Mega Stone (Charizard X)', statPoints: { Attack: 5 } };
+test('a Mega Evolution changes the Stats, Types, Ability and picture until the end of the Scene', () => {
+  const page = sheet([{ ...megaReady }, { ...megaReady, id: 'b', form: 'Mega Evolution X' }], 'base', {}, { gear: ['mega-ring'] });
+  const [normal, mega] = [...page.state.pokemon].map(pokemon => page.pokemonView(pokemon));
+  assert.deepEqual(['Attack', 'Defense', 'Special Attack', 'HP', 'Speed'].map(stat => mega.totals[stat] - normal.totals[stat]), [5, 3, 2, 0, 0]);
+  assert.deepEqual([[...normal.types], [...mega.types]], [['Fire', 'Flying'], ['Fire', 'Dragon']]);
+  assert.deepEqual([...mega.abilities].map(({ id, source }) => [id, source]), [['tough-claws', 'Mega Evolution X']]);
+  assert.deepEqual([mega.used, mega.points], [normal.used, normal.points]);
+  const shown = page.dossierMarkup(mega);
+  assert.match(shown, /\/other\/home\/10034\.png/);
+  assert.match(shown, /data-end-form/);
+  assert.equal(shown.match(/<div class="validation">.*/)[0], page.dossierMarkup(normal).match(/<div class="validation">.*/)[0], 'the form breaks no lasting rule');
+  assert.deepEqual([...page.ownedPokemonFacts()].map(({ types }) => [...types].join()), ['Fire,Flying', 'Fire,Flying']);
+  assert.match(app, /changes\.speciesId!==current\.speciesId&&\{form:''/, 'another species ends the form');
+});
+
+test('the needs of a Mega Evolution are shown, without blocking it', () => {
+  const unmet = (records, gear, version) => { const page = sheet(records, version, {}, { gear }); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).matchAll(/is-unmet">✗ ([^<]*)/g)].map(([, label]) => label); };
+  assert.deepEqual(unmet([megaReady], ['mega-ring']), []);
+  assert.deepEqual(unmet([{ ...megaReady, heldItem: 'Charcoal' }], []), ['Mega Ring worn', 'Mega Stone of this species held']);
+  assert.deepEqual(unmet([{ ...megaReady, heldItem: 'Mega Stone (Blastoise)' }], ['mega-ring']), ['Mega Stone of this species held']);
+  assert.deepEqual(unmet([{ ...megaReady, form: 'Mega Evolution Y' }], ['mega-ring']), ['Mega Stone of this species held'], 'it is for the other form');
+  assert.deepEqual(unmet([megaReady, { ...megaReady, id: 'b', nickname: 'Blaze', form: 'Mega Evolution X' }], ['mega-ring']), ['Blaze has already Mega Evolved in this Scene']);
+  const rayquaza = { id: 'a', speciesId: 'rayquaza', speciesName: 'Rayquaza' };
+  assert.deepEqual(unmet([rayquaza], ['mega-ring']), ['Mega Stone of this species held, or Dragon Ascent known']);
+  assert.deepEqual(unmet([{ ...rayquaza, moves: [{ id: 'dragon-ascent', name: 'Dragon Ascent' }] }], ['mega-ring']), []);
+  const without = sheet([cyndaquil]);
+  assert.doesNotMatch(without.dossierMarkup(without.pokemonView(without.state.pokemon[0])), /scene-form/);
+});
+
+test('an Ability already known is replaced by another natural one', () => {
+  const blaziken = { id: 'a', speciesId: 'blaziken', speciesName: 'Blaziken', form: 'Mega Evolution', abilities: [{ id: 'speed-boost', name: 'Speed Boost' }] };
+  const open = sheet([blaziken]), view = open.pokemonView(open.state.pokemon[0]);
+  assert.equal(view.abilities.length, 1);
+  const options = [...view.formAbility.options].map(({ id, choice }) => `${id}|${choice}`);
+  assert.ok(options.length && !options.includes('speed-boost|'));
+  assert.match(open.dossierMarkup(view), /data-form-ability/);
+  const chosen = sheet([{ ...blaziken, formAbility: options[0] }]);
+  assert.deepEqual([...chosen.pokemonView(chosen.state.pokemon[0]).abilities].map(({ id }) => id), ['speed-boost', options[0].split('|')[0]]);
+});
+
+test('each Type has its scenery, and two Types blend', () => {
+  for (const type of TYPES.filter(type => type !== 'Typeless')) {
+    const name = type.toLowerCase();
+    assert.ok(css.includes(`.type-${name}{--scenery:url(assets/types/${name}.webp);`), type);
+    assert.ok(fs.existsSync(`assets/types/${name}.webp`), type);
+  }
+  const sceneries = speciesId => { const page = sheet([{ id: 'a', speciesId }]); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).matchAll(/type-scenery type-(\w+) (is-second)?"/g)].map(([, type, second]) => type + (second ? ' over' : '')); };
+  assert.deepEqual(sceneries('cyndaquil'), ['fire']);
+  assert.deepEqual(sceneries('charizard'), ['fire', 'flying over']);
+  assert.match(css, /\.type-scenery\.is-second\{[^}]*mask-image:linear-gradient/);
+});

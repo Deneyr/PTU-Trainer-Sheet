@@ -67,7 +67,7 @@ const FIELDS = {
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', terrains: 'array', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', terrains: 'array', megaWithMove: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   // The first pack gives the rules they share. A patch only adds Poké Edges.
   pokeEdgeFile: { effect: 'string', sourcePage: 'string', categories: 'array', pokeEdges: 'array!' },
@@ -85,7 +85,7 @@ const FIELDS = {
   item: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
-    note: 'string', baseStat: 'string', tutorPoints: 'number', also: 'object', dataNote: 'string', sourcePage: 'string!'
+    note: 'string', baseStat: 'string', tutorPoints: 'number', megaEvolution: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
   nature: { id: 'string!', name: 'string!', raise: 'string!', lower: 'string!' },
   // species: the name shared by the entries of its other forms or genders, when it isn't its own.
@@ -450,6 +450,8 @@ function loadVersion(dataDir, index) {
     list.forEach(condition => checkCondition(condition, where));
   }
 
+  for (const { record, file } of capabilities) if (record.megaWithMove !== undefined && !moves.some(move => move.record.id === record.megaWithMove)) report(`${file} › ${record.id}`, `unknown Move "${record.megaWithMove}"`);
+
   // What an Edge or a Feature changes in the Experience of Pokémon: see `experience` in data/README.md.
   const isSkill = name => typeof name === 'string' && !VALUES.skill(name), wholeAboveZero = value => Number.isInteger(value) && value > 0;
   const EXPERIENCE = {
@@ -515,7 +517,7 @@ function loadVersion(dataDir, index) {
       const where = `${file} › ${record.id}`, { category, slots = [], weaponType, weaponMoves = {}, variants = [], aliases = [], also, twoHanded } = record;
       const checks = [[ITEM_CATEGORIES.includes(category), 'category'], [slots.every(slot => SLOTS.includes(slot)), 'slots'], [!twoHanded || slots.join() === 'Main Hand', 'twoHanded'],
         [weaponType === undefined || WEAPON_TYPES.includes(weaponType), 'weaponType'], [Object.keys(weaponMoves).every(rank => weaponType && RANKS.includes(rank)), 'weaponMoves'],
-        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [record.baseStat === undefined || STATS.includes(record.baseStat), 'baseStat'], [record.tutorPoints === undefined || (Number.isInteger(record.tutorPoints) && record.tutorPoints > 0), 'tutorPoints'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
+        [typeof variants === 'string' ? ['Type', 'Stat', 'Contest Stat', 'Species'].includes(variants) : variants.every(variant => typeof (variant?.name ?? variant) === 'string'), 'variants'], [equippedIsValid(record), 'equipped'], [record.baseStat === undefined || STATS.includes(record.baseStat), 'baseStat'], [record.tutorPoints === undefined || (Number.isInteger(record.tutorPoints) && record.tutorPoints > 0), 'tutorPoints'], [record.megaEvolution === undefined || ['ring', 'stone'].includes(record.megaEvolution), 'megaEvolution'], [!record.arcane || weaponType !== undefined, 'arcane'], [aliases.every(alias => typeof alias === 'string'), 'aliases'],
         [also === undefined || (sections.has(also.section) && typeof also.sourcePage === 'string'), 'also'], [[record.effect, record.move, record.dataNote, record.placeholder].some(value => value !== undefined), 'effect']];
       for (const [valid, field] of checks) if (!valid) report(where, `invalid "${field}" ${JSON.stringify(record[field])}`);
       for (const move of [...Object.values(weaponMoves), ...(record.move === undefined ? [] : [record.move])]) { const problem = knownMove(move); if (problem) report(where, problem); }
@@ -855,12 +857,13 @@ function checkNewIds(versions, catalogs) {
 function loadSprites(dataDir) {
   const file = path.join(dataDir, 'sprites.yaml');
   if (!fs.existsSync(file)) return {};
-  const { source, species, frames = {}, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
-  const wrong = Object.entries(species || {}).filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
-  const numbers = new Set(Object.values(species || {}).map(String)), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
+  const { source, species, forms = {}, frames = {}, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
+  const pictures = [...Object.entries(species || {}), ...Object.entries(forms).flatMap(([id, list]) => Object.entries(list).map(([name, picture]) => [`${id} ${name}`, picture]))];
+  const wrong = pictures.filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
+  const numbers = new Set(pictures.map(([, picture]) => String(picture))), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
   wrong.push(...Object.entries(frames).filter(([number, [left, top, width, height, ...more]]) => !numbers.has(number) || more.length || !inside(left, width) || !inside(top, height)).map(([number]) => `frame ${number}`));
   if (!isAddress(source) || Object.keys(unknown).length || wrong.length) throw new Error(`sprites.yaml: invalid ${wrong.join(', ') || 'source or field'}`);
-  return { sprites: { source, species, frames } };
+  return { sprites: { source, species, forms, frames } };
 }
 
 // The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.

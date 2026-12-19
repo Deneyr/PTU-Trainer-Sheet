@@ -45,7 +45,7 @@
     - { pages: 202, topic: "Managing Pokémon: levels, Tutor Points, evolution, training", status: transcribed, also: pokemon-engine.js applies them }
     - { pages: 203, topic: Pokémon Experience Chart, status: applied, where: "pokemon-engine.js, data/01-core/experience-chart.yaml" }
     - { pages: 204–205, topic: Poké Edges, status: transcribed, also: "pokemon-engine.js applies their permanent effects" }
-    - { pages: 206, topic: Mega Evolution, status: missing, until: pokemon }
+    - { pages: 206, topic: Mega Evolution, status: transcribed, also: pokemon-engine.js applies it to the current Stats }
     - { pages: 207–209, topic: Sample Pokémon builds, status: none }
     - { pages: 210–212, topic: Loyalty, status: transcribed, also: the Loyalty Rank is recorded on the sheet }
     - { pages: 213–215, topic: "Breeding, captures, Pokémon Disposition", status: missing, until: pokemon }

@@ -2079,7 +2079,7 @@ function grantedAbility({element,choice}){
 function ownedPokemonFacts(item){
  const always=alwaysOnPokemon(acquiredFeatureIds()).filter(({element})=>element.id!==item?.id&&element.classId!==item?.id);
  return state.pokemon.map(pokemon=>{
-  const {types,totals,species,abilities}=pokemonView(pokemon,always);
+  const {types,totals,species,abilities}=pokemonView({...pokemon,form:''},always);
   return {types,totals,speciesId:species?.id,family:familyOf(species),moves:pokemon.moves.map(move=>move.id||move.name),abilityKeywords:abilities.flatMap(({element,outOfRules})=>!outOfRules&&element.keywords||[])};
  });
 }
@@ -2090,16 +2090,20 @@ function pokemonView(pokemon,always=alwaysOnPokemon()){
  const edges=learnedElements('pokeEdge',pokemon.pokeEdges),ruled=edges.filter(edge=>!edge.outOfRules),effects=pokemonEngine.edgeEffects(ruled,species?.baseStats);
  const uses=pokemon.features.map(use=>{const item=listFeature(use.id);return {...use,element:item||window.PTUVersionEngine.findElement(rulesCatalog,['features','grantedFeatures'],use),chosen:item?chosenWith(item):[],outOfRules:!item?.onPokemon};});
  const useResults=pokemonEngine.featureUses(uses.filter(use=>!use.outOfRules),{knows:id=>pokemon.moves.some(move=>move.id===id),levelUp:new Set(Object.values(species?.levelUpMoves||{}).flat())}),constant=always.filter(entry=>concernsSpecies(entry,species)),applied=pokemonEngine.featureEffects([...constant,...useResults.filter(use=>use.active)],level);
- const given=ruled.flatMap(({element})=>(window.PTU_CATALOG.relations.grants[element.id]||[]).filter(grant=>grant.ability).map(grant=>({id:grant.ability,name:'',source:element.name}))).concat(useResults.flatMap(grantedAbility)).filter((ability,index,list)=>![...pokemon.abilities,...list.slice(0,index)].some(own=>own.id===ability.id&&(own.choice||'')===(ability.choice||''))),abilities=learnedElements('ability',[...pokemon.abilities,...given]);
+ const given=ruled.flatMap(({element})=>(window.PTU_CATALOG.relations.grants[element.id]||[]).filter(grant=>grant.ability).map(grant=>({id:grant.ability,name:'',source:element.name}))).concat(useResults.flatMap(grantedAbility)).filter((ability,index,list)=>![...pokemon.abilities,...list.slice(0,index)].some(own=>own.id===ability.id&&(own.choice||'')===(ability.choice||'')));
+ const form=pokemonEngine.sceneForms(species).find(({name})=>name===pokemon.form),formAbility=form&&pokemonEngine.formAbility(form,[...pokemon.abilities,...given],pokemonEngine.abilityOptions(species.abilities),pokemon.formAbility);
+ const abilities=learnedElements('ability',[...pokemon.abilities,...given,...(formAbility?.ability?[{...formAbility.ability,name:'',source:form.name}]:[])]);
  const raised=Object.fromEntries(STAT_NAMES.map(stat=>[stat,effects.baseStats+applied.stats[stat]]));for(const [id,count] of Object.entries(pokemon.vitamins)){const stat=listElement('item',{id})?.baseStat;if(stat)raised[stat]=(raised[stat]||0)+count;}
- const stats=pokemonEngine.stats({baseStats:species?.baseStats,nature,raised,statPoints:pokemon.statPoints}),totals=Object.fromEntries(STAT_NAMES.map(name=>[name,stats[name].total]));
+ const stats=pokemonEngine.changeStats(pokemonEngine.stats({baseStats:species?.baseStats,nature,raised,statPoints:pokemon.statPoints}),form?.statChanges),totals=Object.fromEntries(STAT_NAMES.map(name=>[name,stats[name].total]));
  const maxHp=pokemonEngine.hitPoints(level,totals.HP),name=species?.name||pokemon.speciesName;
  return {
-  pokemon,edges,effects,uses,useResults,constant,applied,abilities,species,name,outOfRules:!current,types:pokemonEngine.changeTypes(species?.types||[],applied.types),nature,progress,level,stats,totals,maxHp,
+  pokemon,edges,effects,uses,useResults,constant,applied,abilities,species,form,formAbility,name,outOfRules:!current,types:pokemonEngine.changeTypes(form?.types||species?.types||[],applied.types),nature,progress,level,stats,totals,maxHp,
   hp:pokemonEngine.currentHitPoints(maxHp,pokemon),hpLimit:pokemonEngine.injuredHitPoints(maxHp,pokemon.injuries),evasion:pokemonEngine.evasion(totals,abilities.reduce((sum,{element,outOfRules})=>sum+(!outOfRules&&element.evasionBonus||0),0)),
   points:pokemonEngine.statPoints(level)+effects.statPoints,used:STAT_NAMES.reduce((sum,stat)=>sum+stats[stat].added,0)
  };
 }
+// The same Pokémon once the Scene is over: what is judged or bought for good ignores its form.
+function lastingView(view){return view.form?pokemonView({...view.pokemon,form:''}):view;}
 // What a Pokémon can learn and what it knows. Only worked out for the one shown.
 function pokemonLearning(view){
  const {pokemon,species,level,abilities,effects,edges,useResults,applied}=view,stage=speciesStage(species),earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
@@ -2161,15 +2165,18 @@ function typeClass(type){return `type-${esc(type||'Normal').toLowerCase()}`;}
 function typeIcon(type){return `<svg class="type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#type-icon-${esc(type||'Normal').toLowerCase()}"/></svg>`;}
 // Picture of a Pokémon over the icon of its first Type, which shows when there is none. Pictures come from another site (data/sprites.yaml).
 const missingPictures=new Set();
-function speciesArt(id,type,{shiny=false,small=false,image=''}={}){
- // The large picture takes the place of a small one that can't be loaded.
- const {sprites}=rulesCatalog,[url,next='']=(image?[image]:[small&&pokemonEngine.spriteUrl(sprites,id,{shiny,small}),pokemonEngine.spriteUrl(sprites,id,{shiny})]).filter(address=>address&&!missingPictures.has(address));
- const fit=small&&next&&pokemonEngine.spriteFit(sprites,id);
+function speciesArt(id,type,{shiny=false,small=false,image='',form=''}={}){
+ // The large picture and the small one take the place of each other when one can't be loaded.
+ const {sprites}=rulesCatalog,address=size=>pokemonEngine.spriteUrl(sprites,id,{shiny,small:size,form}),[url,next='']=(image?[image]:[address(small),address(!small)]).filter((link,index,list)=>link&&list.indexOf(link)===index&&!missingPictures.has(link));
+ const fit=!image&&url===address(true)&&url!==address(false)&&pokemonEngine.spriteFit(sprites,id,form);
  return `${url?`<img class="pokemon-sprite" src="${esc(url)}" alt=""${next?` data-next-picture="${esc(next)}"`:''}${fit?` style="transform:translate(${fit.x.toFixed(1)}%,${fit.y.toFixed(1)}%) scale(${fit.scale.toFixed(3)})"`:''} decoding="sync" draggable="false" referrerpolicy="no-referrer">`:''}${typeIcon(type)}`;
 }
-function pokemonArt({pokemon,species,types},small=false){return speciesArt(species?.id,types[0],{shiny:pokemon.shiny,small,image:pokemon.image});}
+function pokemonArt({pokemon,species,types,form},small=false){return speciesArt(species?.id,types[0],{shiny:pokemon.shiny,small,image:pokemon.image,form:form?.name});}
+// The scenery behind a Pokémon: that of its first Type, which fades into that of the second one.
+function typeScenery(types){return types.slice(0,2).map((type,index)=>`<span class="type-scenery ${typeClass(type)} ${index?'is-second':''}" aria-hidden="true"></span>`).join('');}
 function pokemonTypeTag(type){return `<span class="pokemon-type-tag ${typeClass(type)}">${esc(type)}</span>`;}
 function genderMark({gender}){return gender?` <i class="gender-mark is-${gender.toLowerCase()}" role="img" aria-label="${gender}">${gender==='Male'?'♂':'♀'}</i>`:'';}
+function formMark({form}){return form?`<em class="form-mark">${esc(form.name.replace('Mega Evolution','Mega'))}</em>`:'';}
 function shinyMark({shiny}){return shiny?' <i class="shiny-mark" role="img" aria-label="Shiny">✦</i>':'';}
 
 function pokemonStorageBoxCount(){return Math.max(1,Math.ceil(state.pokemonStorage.length/STORAGE_BOX_SIZE));}
@@ -2198,7 +2205,7 @@ function renderHudParty(){
   const pokemon=pokemonById(state.pokemonParty[index]);
   if(!pokemon)return `<button class="hud-party-card is-empty" type="button" ${emptySlotAction()} aria-label="Add a Pokémon to party slot ${index+1}"><span class="hud-party-art is-empty" aria-hidden="true">＋</span><span class="hud-party-copy"><strong>EMPTY SLOT</strong><small>${state.pokemonStorage.length?'ADD FROM STORAGE':'NEW POKÉMON'}</small></span></button>`;
   const view=pokemonView(pokemon),{name,level,types,hp,hpLimit}=view,label=pokemon.nickname||name,selected=pokemon.id===selectedId;
-  return `<button class="hud-party-card ${selected?'is-selected':''}" type="button" data-select-pokemon="${esc(pokemon.id)}" aria-pressed="${selected}" aria-label="Select ${esc(label)}, level ${level}"><span class="hud-party-art ${typeClass(types[0])}">${pokemonArt(view)}</span><span class="hud-party-copy"><strong>${esc(label)}</strong><small>Lv. ${level} · HP ${hp}/${hpLimit}</small><span class="hud-party-tags">${types.map(pokemonTypeTag).join('')}</span></span></button>`;
+  return `<button class="hud-party-card ${selected?'is-selected':''}" type="button" data-select-pokemon="${esc(pokemon.id)}" aria-pressed="${selected}" aria-label="Select ${esc(label)}, level ${level}"><span class="hud-party-art ${typeClass(types[0])}">${typeScenery(types)}${pokemonArt(view)}</span><span class="hud-party-copy"><strong>${esc(label)}</strong><small>Lv. ${level} · HP ${hp}/${hpLimit}</small><span class="hud-party-tags">${types.map(pokemonTypeTag).join('')}</span></span></button>`;
  }).join('');
 }
 // An empty place takes the first Pokémon of the box shown, or opens the creation of a new one.
@@ -2213,14 +2220,15 @@ function movePokemon(id,list,index){
 // The Tutor Points paid for TM Moves stay paid once a Move is forgotten or becomes natural. Trying Moves in the open list costs nothing more.
 function updatePokemon(id,changes){
  const current=pokemonById(id),tmPoints=learnDialog.open?learnPaid:pokemonLearning(pokemonView(current)).tutor.tm;
- changes={tmPoints,...changes};
+ // A form belongs to one species: evolving or choosing another one ends it.
+ changes={tmPoints,...(changes.speciesId&&changes.speciesId!==current.speciesId&&{form:'',formAbility:''}),...changes};
  state.pokemon=pokemonEngine.normalizeRoster({...pokemonRoster(),pokemon:state.pokemon.map(pokemon=>pokemon.id===id?{...pokemon,...changes}:pokemon)}).pokemon;
  renderPokemonParty();refreshPrerequisiteViews();save();
 }
 function selectPokemon(id){if(pokemonById(id)){selectedPokemonId=id;renderPokemonParty();}}
 // A click replaces the controls of the tab: the one in use keeps the focus.
 function renderPokemonParty(){
- const key=document.activeElement?.dataset?.focusKey,selected=selectedPokemon(),view=selected&&pokemonView(selected),learning=view&&pokemonLearning(view);
+ const key=document.activeElement?.dataset?.focusKey,selected=selectedPokemon(),view=selected&&pokemonView(selected),learning=view&&pokemonLearning(view),lasting=view&&lastingView(view),kept=lasting===view?learning:pokemonLearning(lasting);
  selectedPokemonId=selected?.id||'';
  const title=view?(selected.nickname||view.name).toUpperCase():'NONE',count=`${state.pokemonParty.length} / ${pokemonEngine.PARTY_LIMIT}`;
  $('partyCount').textContent=`${count} POKÉMON`;$('partyDeckCount').textContent=`(${count})`;
@@ -2231,15 +2239,15 @@ function renderPokemonParty(){
  $('pokemonMoveGrid').innerHTML=view?pokemonMovesMarkup(view,learning):'';$('pokemonMovesNote').textContent=view?`${learning.moves.count} / ${learning.moves.limit} · TM/TUTOR ${learning.moves.taught} / ${learning.moves.taughtLimit}`:'';
  $('pokemonAbilitiesContent').innerHTML=view?pokemonAbilitiesMarkup(view,learning):'';
  $('pokemonSkillsContent').innerHTML=view?pokemonSkillsMarkup(view,learning):'';
- $('pokeEdgesContent').innerHTML=view?pokeEdgesMarkup(view,learning):'';$('pokeEdgesNote').textContent=view?`${learning.tutor.left} / ${learning.tutor.total} TUTOR POINTS LEFT`:'';
- $('pokemonFeaturesContent').innerHTML=view?featureUsesMarkup(view,learning):'';
+ $('pokeEdgesContent').innerHTML=view?pokeEdgesMarkup(lasting,kept):'';$('pokeEdgesNote').textContent=view?`${learning.tutor.left} / ${learning.tutor.total} TUTOR POINTS LEFT`:'';
+ $('pokemonFeaturesContent').innerHTML=view?featureUsesMarkup(lasting,kept):'';
  renderPokemonStorage();renderHudParty();
  if(key)document.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
 function partySlotMarkup(pokemon,index){
  if(!pokemon)return `<button class="party-deck-slot is-empty" type="button" data-party-slot="${index}" ${emptySlotAction()} aria-label="Add a Pokémon to party slot ${index+1}, or drop one here"><span class="party-empty-plus" aria-hidden="true">＋</span><span class="party-empty-copy">[${state.pokemonStorage.length?'+ ADD FROM STORAGE':'+ NEW POKÉMON'}]</span></button>`;
  const view=pokemonView(pokemon),{name,level,types,hp,hpLimit,progress}=view,selected=pokemon.id===selectedPokemon().id,experience=progress.next===null?'MAX':`${pokemon.experience}/${progress.next}`;
- return `<button class="party-deck-slot ${selected?'is-selected':''}" type="button" draggable="true" data-drag-pokemon="${esc(pokemon.id)}" data-party-slot="${index}" data-select-pokemon="${esc(pokemon.id)}" data-focus-key="party-${esc(pokemon.id)}" aria-pressed="${selected}" aria-label="Select ${esc(pokemon.nickname||name)}, ${esc(name)}, level ${level}"><span class="party-slot-art ${typeClass(types[0])}">${pokemonArt(view)}</span><span class="party-slot-copy"><strong>${esc(name)}</strong><small class="party-slot-level">Lv. ${level}${genderMark(pokemon)}${shinyMark(pokemon)}</small>${pokemon.nickname?`<small>${esc(pokemon.nickname)}</small>`:''}<small>HP ${hp}/${hpLimit}</small><small>Exp ${experience}</small></span><span class="party-slot-foot"><span class="party-slot-tags">${types.map(pokemonTypeTag).join('')}</span><small>Held: ${esc(pokemon.heldItem||'None')}</small></span><span class="party-capture-mark" aria-hidden="true"></span></button>`;
+ return `<button class="party-deck-slot ${selected?'is-selected':''}" type="button" draggable="true" data-drag-pokemon="${esc(pokemon.id)}" data-party-slot="${index}" data-select-pokemon="${esc(pokemon.id)}" data-focus-key="party-${esc(pokemon.id)}" aria-pressed="${selected}" aria-label="Select ${esc(pokemon.nickname||name)}, ${esc(name)}, level ${level}"><span class="party-slot-art ${typeClass(types[0])}">${typeScenery(types)}${pokemonArt(view)}${formMark(view)}</span><span class="party-slot-copy"><strong>${esc(name)}</strong><small class="party-slot-level">Lv. ${level}${genderMark(pokemon)}${shinyMark(pokemon)}</small>${pokemon.nickname?`<small>${esc(pokemon.nickname)}</small>`:''}<small>HP ${hp}/${hpLimit}</small><small>Exp ${experience}</small></span><span class="party-slot-foot"><span class="party-slot-tags">${types.map(pokemonTypeTag).join('')}</span><small>Held: ${esc(pokemon.heldItem||'None')}</small></span><span class="party-capture-mark" aria-hidden="true"></span></button>`;
 }
 // A value kept between two limits, with its marks and its buttons.
 function pokemonCounterMarkup(key,label,value,max){
@@ -2247,20 +2255,21 @@ function pokemonCounterMarkup(key,label,value,max){
  return `<div class="pokemon-counter is-${key}"><span>${key==='loyalty'?elementLink('rule','loyalty'):label}: <strong>${value} / ${max}</strong></span><span class="counter-pips" aria-hidden="true">${Array.from({length:max},(_,index)=>`<i class="${index<value?'is-on':''}"></i>`).join('')}</span><span class="counter-steps">${step(-1,'Lower')}${step(1,'Raise')}</span></div>`;
 }
 function dossierMarkup(view,learning){
- const {pokemon,species,name,types,nature,progress,level,hp,maxHp,hpLimit,stats,evasion}=view,held=window.PTUItemEngine.findItem(catalogFor('items'),pokemon.heldItem),inParty=state.pokemonParty.includes(pokemon.id);
+ const {pokemon,species,name,types,nature,progress,level,hp,maxHp,hpLimit,stats,evasion}=view,held=window.PTUItemEngine.findItem(catalogFor('items'),pokemon.heldItem),inParty=state.pokemonParty.includes(pokemon.id),lasting=lastingView(view);
  const percent=value=>`${Math.max(0,Math.min(100,value*100)).toFixed(1)}%`,fact=(label,html)=>`<span>${label}: ${html}</span>`,note=text=>`<div class="validation-item">${text}</div>`;
  const size=species?[species.size,species.height,species.weight].filter(Boolean).join(' · '):'',highest=Math.max(15,...STAT_NAMES.map(stat=>stats[stat].total));
  const statRow=stat=>{
-  const {base,added,total}=stats[stat],change=pokemonEngine.natureChanges(nature)[stat]||0,key=stat.toLowerCase().replace(' ','-'),label=stat.toUpperCase().replace('SPECIAL','SP.');
+  const {base,added,changed,total}=stats[stat],change=pokemonEngine.natureChanges(nature)[stat]||0,key=stat.toLowerCase().replace(' ','-'),label=stat.toUpperCase().replace('SPECIAL','SP.');
   const step=(delta,verb,disabled)=>`<button type="button" data-pokemon-stat="${stat}" data-delta="${delta}" data-focus-key="${key}${delta}" aria-label="${verb} one point ${delta>0?'to':'from'} ${stat}" ${disabled?'disabled':''}>${delta<0?'−':'＋'}</button>`;
-  return `<div class="pokemon-stat-row stat-${key}"><strong>${label}${change?`<i class="nature-mark ${change>0?'is-up':'is-down'}" role="img" aria-label="${change>0?'Raised':'Lowered'} by its Nature">${change>0?'▲':'▼'}</i>`:''}</strong>${step(-1,'Remove',!added)}<span class="pokemon-stat-bar" aria-hidden="true"><i style="width:${percent(base/highest)}"></i><i class="is-added" style="width:${percent(added/highest)}"></i></span>${step(1,'Add',view.used>=view.points)}<b>${total}</b><small>${base}${added?` + ${added}`:''}</small></div>`;
+  return `<div class="pokemon-stat-row stat-${key}"><strong>${label}${change?`<i class="nature-mark ${change>0?'is-up':'is-down'}" role="img" aria-label="${change>0?'Raised':'Lowered'} by its Nature">${change>0?'▲':'▼'}</i>`:''}</strong>${step(-1,'Remove',!added)}<span class="pokemon-stat-bar" aria-hidden="true"><i style="width:${percent(Math.min(base,total)/highest)}"></i><i class="is-added" style="width:${percent(Math.min(added,total-base)/highest)}"></i>${changed>0?`<i class="is-changed" style="width:${percent(changed/highest)}"></i>`:''}</span>${step(1,'Add',view.used>=view.points)}<b>${total}</b><small>${base}${added?` + ${added}`:''}${changed?` ${changed>0?'+':'−'} ${Math.abs(changed)}`:''}</small></div>`;
  };
  return `<div class="pokemon-profile ${typeClass(types[0])}">
- <div class="pokemon-art" role="img" aria-label="${esc(name)}, ${esc(types.join(' and '))} Type">${pokemonArt(view)}${types[1]?`<span class="pokemon-art-second ${typeClass(types[1])}">${typeIcon(types[1])}</span>`:''}${pokemon.shiny?'<span class="pokemon-art-shiny">✦ SHINY</span>':''}<small>${esc(name)}</small></div>
+ <div class="pokemon-art" role="img" aria-label="${esc(name)}, ${esc(types.join(' and '))} Type">${typeScenery(types)}${pokemonArt(view)}${types[1]?`<span class="pokemon-art-second ${typeClass(types[1])}">${typeIcon(types[1])}</span>`:''}${pokemon.shiny?'<span class="pokemon-art-shiny">✦ SHINY</span>':''}<small>${esc(name)}</small></div>
  <div class="pokemon-profile-info">
-  <div class="pokemon-profile-head"><div><h3>${esc(name)}${genderMark(pokemon)}</h3><strong class="pokemon-profile-subtitle">${pokemon.nickname?`(${esc(pokemon.nickname)}) · `:''}LV. ${level}</strong>${size?`<span class="pokemon-species-line">${esc(size)}</span>`:''}</div>
+  <div class="pokemon-profile-head"><div><h3>${esc(name)}${genderMark(pokemon)} ${formMark(view)}</h3><strong class="pokemon-profile-subtitle">${pokemon.nickname?`(${esc(pokemon.nickname)}) · `:''}LV. ${level}</strong>${size?`<span class="pokemon-species-line">${esc(size)}</span>`:''}</div>
   <div class="pokemon-actions">${species?`<button type="button" class="pokemon-action" data-pokemon-entry>ENTRY</button>`:''}<button type="button" class="pokemon-action" data-edit-pokemon data-focus-key="edit">EDIT</button><button type="button" class="pokemon-action ${!view.effects.stopsEvolution&&nextEvolutions(species).some(({step})=>step.minLevel<=level&&!step.condition)?'is-primary':''}" data-grow data-focus-key="grow">EXP & EVOLUTION</button><button type="button" class="pokemon-action" data-store-pokemon data-focus-key="store" ${!inParty&&state.pokemonParty.length>=pokemonEngine.PARTY_LIMIT?'disabled':''}>${inParty?'TO STORAGE':'TO PARTY'}</button><button type="button" class="pokemon-action is-danger" data-release-pokemon>RELEASE</button></div></div>
   <div class="pokemon-profile-facts">${fact('Type',types.map(pokemonTypeTag).join(' ')||'—')}${fact(view.abilities.length>1?'Abilities':'Ability',`<strong>${view.abilities.map(ability=>learnedLink('ability',ability)).join(', ')||'—'}</strong>`)}${fact('Nature',`<strong>${nature?esc(natureLabel(nature)):'—'}</strong>`)}${fact('Held Item',held?`<button type="button" class="feature-rules-link" data-item-rules="${esc(pokemon.heldItem)}">${esc(pokemon.heldItem)}</button>`:`<strong>${esc(pokemon.heldItem||'None')}</strong>`)}</div>
+  ${sceneFormMarkup(view)}
   <div class="pokemon-vitals">
    <label class="pokemon-vital is-hp"><span>HP <span class="vital-value"><input type="number" inputmode="numeric" data-pokemon-value="hp" data-focus-key="hp" value="${hp}" max="${hpLimit}" aria-label="Current Hit Points"> / ${hpLimit}${hpLimit<maxHp?` <small>of ${maxHp}</small>`:''}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(hp/maxHp)}"></i><i class="is-injury" style="width:${percent(1-hpLimit/maxHp)}"></i></span></label>
    <label class="pokemon-vital is-experience"><span>EXP <span class="vital-value"><input type="number" inputmode="numeric" min="0" data-pokemon-value="experience" data-focus-key="experience" value="${pokemon.experience}" aria-label="Total Experience">${progress.next===null?' MAX':` / ${progress.next}`}</span></span><span class="pokemon-vital-track" aria-hidden="true"><i style="width:${percent(progress.ratio)}"></i></span></label>
@@ -2270,9 +2279,30 @@ function dossierMarkup(view,learning){
  <div class="pokemon-stat-visual">${radarMarkup(STAT_NAMES.map(stat=>({label:STAT_LABELS[stat],value:stats[stat].total})),`Stats of ${name}`)}</div>
  <div class="pokemon-stat-bars">${STAT_NAMES.map(statRow).join('')}<p class="pokemon-stat-points ${view.used>view.points?'is-over':''}">STAT POINTS <strong>${view.used} / ${view.points}</strong></p></div>
  </div>
- <div class="validation">${pokemonProblems(view,learning).map(text=>note(esc(text))).join('')}</div>
+ <div class="validation">${pokemonProblems(lasting,lasting===view?learning:pokemonLearning(lasting)).map(text=>note(esc(text))).join('')}</div>
  ${species?`<div class="pokemon-derived"><h4>DERIVED CAPABILITIES</h4><p>${[...Object.entries(learning.capabilities.figures).map(([id,value])=>`${elementLink('capability',id)}: <strong>${esc(value)}${species.capabilityNotes?.[id]?` (${esc(species.capabilityNotes[id])})`:''}</strong>`),...(species.weightClass?[`Weight Class: <strong>${esc(species.weightClass)}</strong>`]:[]),...Object.entries({Physical:evasion.physical,Special:evasion.special,Speed:evasion.speed}).map(([label,value])=>`${label} Evasion: <strong>+${value}</strong>`)].map(text=>`<span>${text}</span>`).join('')}</p></div>`:''}
  ${pokemon.notes?`<div class="pokemon-derived"><h4>NOTES</h4><p class="pokemon-notes">${esc(pokemon.notes)}</p></div>`:''}`;
+}
+// What a Mega Evolution asks for (Core p. 206), as [{label, met}]. form: the one wanted, or any of them.
+function megaNeeds({pokemon,species},form){
+ const held=window.PTUItemEngine.findItem(catalogFor('items'),pokemon.heldItem)?.item,kind=/\(([^()]*)\)\s*$/.exec(pokemon.heldItem)?.[1].trim()||'',wanted=form?[form]:pokemonEngine.sceneForms(species);
+ const stone=held?.megaEvolution==='stone'&&wanted.some(one=>pokemonEngine.stoneFits(kind,species,one));
+ const move=(species.specialCapabilities||[]).map(link=>listElement('capability',{id:link.capability||link})?.megaWithMove).find(Boolean),knows=pokemon.moves.some(({id})=>id===move);
+ const other=state.pokemon.find(one=>{const form=one.id!==pokemon.id&&one.form&&pokemonView(one).form;return form&&pokemonEngine.isMega(form);});
+ return [
+  {label:'Mega Ring worn',met:equippedGear().some(({item})=>item?.megaEvolution==='ring')},
+  {label:`Mega Stone of this species held${move?`, or ${listElement('move',{id:move}).name} known`:''}`,met:stone||knows},
+  {label:other?`${other.nickname||other.speciesName} has already Mega Evolved in this Scene`:'No other Mega Evolution in this Scene',met:!other}
+ ];
+}
+// The forms that last until the end of the Scene: what they need, and the way back. Nothing is blocked.
+function sceneFormMarkup(view){
+ const {species,form,formAbility}=view,forms=pokemonEngine.sceneForms(species);if(!forms.length)return '';
+ const mega=pokemonEngine.isMega(form||forms[0]),needs=mega?megaNeeds(view,form):[];
+ const ready=one=>megaNeeds(view,one).every(({met})=>met),label=one=>pokemonEngine.isMega(one)?one.name.replace('Mega Evolution','Mega Evolve'):one.name;
+ const buttons=form?'<button type="button" class="pokemon-action is-primary" data-end-form data-focus-key="form">END OF THE SCENE</button>':forms.map(one=>`<button type="button" class="pokemon-action ${mega&&ready(one)?'is-primary':''}" data-scene-form="${esc(one.name)}" data-focus-key="form">${esc(label(one).toUpperCase())}</button>`).join('');
+ const choice=formAbility?.options.length?`<label>${elementLink('ability',form.ability)} is already known. Choose another natural Ability: <select data-form-ability data-focus-key="form-ability"><option value="">Choose…</option>${formAbility.options.map(option=>{const value=`${option.id}|${option.choice}`;return `<option value="${esc(value)}" ${value===view.pokemon.formAbility?'selected':''}>${esc(listElement('ability',option).name+(option.choice?` (${option.choice})`:''))}</option>`;}).join('')}</select></label>`:'';
+ return `<div class="scene-form ${form?'is-active':''}"><p><strong>${mega?elementLink('rule','mega-evolution'):esc((form||forms[0]).name)}</strong> ${mega?needs.map(({label:text,met})=>`<span class="${met?'is-met':'is-unmet'}">${met?'✓':'✗'} ${esc(text)}</span>`).join(' '):'<span>The rules don’t say what it needs: ask the Game Master.</span>'}</p><div class="pokemon-actions">${buttons}</div>${choice}</div>`;
 }
 // What doesn't follow the rules. The sheet reports it and changes nothing.
 function pokemonProblems(view,learning){
@@ -2808,6 +2838,8 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
  else if(clickPokeEdge(button,pokemon)||clickFeatureUse(button,pokemon))return;
  else if('openTraining' in dataset)openTrainingDialog();
+ else if(dataset.sceneForm)updatePokemon(pokemon.id,{form:dataset.sceneForm,formAbility:''});
+ else if('endForm' in dataset)updatePokemon(pokemon.id,{form:'',formAbility:''});
  else if('grow' in dataset)openGrowthDialog();
  else if(dataset.learn)openLearnDialog(dataset.learn);
  else if('learnLatest' in dataset)learnLatestMoves(pokemon);
@@ -2827,6 +2859,7 @@ function changePokemonCounter(pokemon,key,delta){
 }
 pokemonPartyView.addEventListener('change',event=>{
  if(changePokeEdge(event.target)||changeFeatureUse(event.target))return;
+ if('formAbility' in event.target.dataset){updatePokemon(selectedPokemon().id,{formAbility:event.target.value});return;}
  const key=event.target.dataset.pokemonValue,pokemon=selectedPokemon(),value=Number(event.target.value);if(!key)return;
  if(event.target.value===''||!Number.isFinite(value)){renderPokemonParty();return;}
  if(key==='experience')gainExperience(pokemon,value-pokemon.experience);

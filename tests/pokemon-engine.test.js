@@ -315,3 +315,14 @@ test('the Experience of an encounter is calculated and shared (Core p. 460)', ()
   assert.equal(experiencePercent(24, catalog.features.filter(feature => feature.id === 'researcher-pusher'), 26), 0, 'not in the book');
   assert.equal(raisedExperience(33, 25), 41);
 });
+
+test('every form of a Scene has its picture, and every picture its form', () => {
+  const { sceneForms, spriteUrl, spriteFit } = globalThis.PTUPokemonEngine, { catalogAt, isCustom } = globalThis.PTUVersionEngine, { sprites } = catalog;
+  const species = catalog.versions.filter(version => !isCustom(version)).flatMap(({ id }) => catalogAt(catalog, id).species);
+  const forms = new Set(species.flatMap(entry => sceneForms(entry).map(({ name }) => `${entry.id} ${name}`)));
+  const pictures = Object.entries(sprites.forms).flatMap(([id, list]) => Object.keys(list).map(name => `${id} ${name}`));
+  assert.deepEqual([...forms].sort(), pictures.sort());
+  assert.equal(spriteUrl(sprites, 'charizard', { form: 'Mega Evolution Y' }), `${sprites.source}/other/home/10035.png`);
+  assert.notDeepEqual(spriteFit(sprites, 'charizard', 'Mega Evolution Y'), spriteFit(sprites, 'charizard'));
+  assert.ok(!sceneForms(species.find(({ id }) => id === 'pumpkaboo')).length, 'a size isn\'t a form of a Scene');
+});

@@ -253,6 +253,7 @@ capabilities:
   - id: delta-evolution
     name: Delta Evolution
     group: Special
+    megaWithMove: dragon-ascent
     effect: Rayquaza may Mega-Evolve without holding a Mega Stone as long as it knows the Move Dragon Ascent.
     sourcePage: "304"
 

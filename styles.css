@@ -2855,12 +2855,12 @@ body::after{z-index:-1;background:
 }
 
 /* Colours of the 18 Types: --type for the surface, --type-edge for its border and light. */
-.type-bug{--type:#6f8a34;--type-edge:#a9c45c}.type-dark{--type:#4c4650;--type-edge:#8f8595}.type-dragon{--type:#5450ae;--type-edge:#918df0}
-.type-electric{--type:#a8841f;--type-edge:#f1cd55}.type-fairy{--type:#a95f88;--type-edge:#eba5c9}.type-fighting{--type:#9b423c;--type-edge:#dd827a}
-.type-fire{--type:#c4602f;--type-edge:#f6a05e}.type-flying{--type:#5d7aa6;--type-edge:#a3bce0}.type-ghost{--type:#5f4f86;--type-edge:#a28fd0}
-.type-grass{--type:#3f8a4f;--type-edge:#7fcb88}.type-ground{--type:#94703d;--type-edge:#d8b274}.type-ice{--type:#4489a0;--type-edge:#93dbec}
-.type-normal{--type:#737869;--type-edge:#b5baa6}.type-poison{--type:#83479b;--type-edge:#c68bdc}.type-psychic{--type:#b54c74;--type-edge:#f290b3}
-.type-rock{--type:#857147;--type-edge:#c9b47d}.type-steel{--type:#5d7784;--type-edge:#a3bfcc}.type-water{--type:#3a74ae;--type-edge:#7fb8ec}
+.type-bug{--scenery:url(assets/types/bug.webp);--type:#6f8a34;--type-edge:#a9c45c}.type-dark{--scenery:url(assets/types/dark.webp);--type:#4c4650;--type-edge:#8f8595}.type-dragon{--scenery:url(assets/types/dragon.webp);--type:#5450ae;--type-edge:#918df0}
+.type-electric{--scenery:url(assets/types/electric.webp);--type:#a8841f;--type-edge:#f1cd55}.type-fairy{--scenery:url(assets/types/fairy.webp);--type:#a95f88;--type-edge:#eba5c9}.type-fighting{--scenery:url(assets/types/fighting.webp);--type:#9b423c;--type-edge:#dd827a}
+.type-fire{--scenery:url(assets/types/fire.webp);--type:#c4602f;--type-edge:#f6a05e}.type-flying{--scenery:url(assets/types/flying.webp);--type:#5d7aa6;--type-edge:#a3bce0}.type-ghost{--scenery:url(assets/types/ghost.webp);--type:#5f4f86;--type-edge:#a28fd0}
+.type-grass{--scenery:url(assets/types/grass.webp);--type:#3f8a4f;--type-edge:#7fcb88}.type-ground{--scenery:url(assets/types/ground.webp);--type:#94703d;--type-edge:#d8b274}.type-ice{--scenery:url(assets/types/ice.webp);--type:#4489a0;--type-edge:#93dbec}
+.type-normal{--scenery:url(assets/types/normal.webp);--type:#737869;--type-edge:#b5baa6}.type-poison{--scenery:url(assets/types/poison.webp);--type:#83479b;--type-edge:#c68bdc}.type-psychic{--scenery:url(assets/types/psychic.webp);--type:#b54c74;--type-edge:#f290b3}
+.type-rock{--scenery:url(assets/types/rock.webp);--type:#857147;--type-edge:#c9b47d}.type-steel{--scenery:url(assets/types/steel.webp);--type:#5d7784;--type-edge:#a3bfcc}.type-water{--scenery:url(assets/types/water.webp);--type:#3a74ae;--type-edge:#7fb8ec}
 .icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .type-icon{display:block;width:1em;height:1em;fill:currentColor;filter:drop-shadow(0 1px 2px #0007)}
 .pokemon-type-tag{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--type-edge,#91a0a5);border-radius:4px;background:var(--type,#66737b);color:#fff;font:700 10px/1.3 var(--display);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
@@ -2898,7 +2898,7 @@ body::after{z-index:-1;background:
 .party-deck-slot.is-selected{border-color:#f1a05b;background:linear-gradient(145deg,#5b5450,#3a4046);box-shadow:0 0 0 1px #f1a05b,0 0 14px #e58b4d66}
 .party-deck-slot.is-selected:before{content:"SELECTED";position:absolute;z-index:1;left:-1px;top:-1px;padding:2px 7px;background:#f1a05b;color:#28343d;border-radius:7px 0 7px 0;font:700 10px/1.1 var(--display);letter-spacing:.4px}
 .party-deck-slot:focus-visible,.pokemon-storage-entry:focus-visible,.pokemon-storage-tab:focus-visible,.pokemon-action:focus-visible,.pokemon-dossier button:focus-visible{outline:2px solid #ffd18e;outline-offset:2px}
-.party-slot-art{display:grid;place-items:center;align-self:center;width:46px;height:54px;border:1px solid var(--type-edge);border-radius:8px;background:radial-gradient(circle at 50% 38%,var(--type-edge) -25%,var(--type) 45%,#2c3840 125%);box-shadow:inset 0 1px #ffffff33,0 3px 8px #11182066;color:#fff;font-size:29px}
+.party-slot-art{position:relative;display:grid;place-items:center;align-self:center;width:46px;height:54px;border:1px solid var(--type-edge);border-radius:8px;background:radial-gradient(circle at 50% 38%,var(--type-edge) -25%,var(--type) 45%,#2c3840 125%);box-shadow:inset 0 1px #ffffff33,0 3px 8px #11182066;color:#fff;font-size:29px}
 .party-slot-copy{display:grid;gap:1px;min-width:0}
 .party-slot-copy strong{overflow:hidden;color:#f6f8f9;font:700 14px/1.15 var(--display);text-overflow:ellipsis;white-space:nowrap}
 .party-slot-copy small,.party-slot-foot small{overflow:hidden;color:#c8d1d6;font:12px/1.25 var(--display);text-overflow:ellipsis;white-space:nowrap}
@@ -2932,9 +2932,13 @@ body::after{z-index:-1;background:
 /* Dossier of the selected Pokémon. */
 .pokemon-dossier-body{display:grid;gap:10px;padding:10px}
 .pokemon-profile{display:grid;grid-template-columns:minmax(165px,.42fr) minmax(0,1fr);gap:12px 16px;align-items:center;min-width:0}
-.pokemon-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:220px;overflow:hidden;border:2px solid var(--type-edge,#e99a5c);border-radius:9px;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--type-edge) 75%,#fff) 0,transparent 46%),radial-gradient(ellipse at 50% 100%,#1b242b 0,transparent 60%),linear-gradient(160deg,var(--type),#27323a 130%);box-shadow:inset 0 0 34px #0f161b99,0 0 12px color-mix(in srgb,var(--type-edge) 45%,transparent);color:#fff;font-size:118px}
-.pokemon-art:before{content:"";position:absolute;width:210px;aspect-ratio:1;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 14px #ffffff12,0 0 0 30px #ffffff0a}
-.pokemon-sprite{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.pokemon-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:220px;overflow:hidden;border:2px solid var(--type-edge,#e99a5c);border-radius:9px;background:linear-gradient(160deg,var(--type),#27323a 130%);box-shadow:0 0 14px color-mix(in srgb,var(--type-edge) 55%,transparent);color:#fff;font-size:118px}
+/* The scenery of the Types, behind everything else. The portrait adds a light behind the Pokémon and darkens its edges. */
+.pokemon-art,.party-slot-art,.hud-party-art{isolation:isolate}
+.type-scenery{position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--scenery) center/cover}
+.type-scenery.is-second{-webkit-mask-image:linear-gradient(to bottom right,transparent 28%,#000 72%);mask-image:linear-gradient(to bottom right,transparent 28%,#000 72%)}
+.pokemon-art:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 50% 45%,#ffffff2e,transparent 55%);box-shadow:inset 0 0 38px #0f161ba6}
+.pokemon-sprite{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:drop-shadow(0 2px 4px #000a)}
 .pokemon-sprite~.type-icon,.pokemon-sprite~.pokemon-art-second{display:none}
 .pokemon-art>.pokemon-sprite{position:absolute;inset:12px 8px 26px;width:calc(100% - 16px);height:calc(100% - 38px)}
 .growth-evolution>.pokemon-sprite{flex:none;width:44px;height:44px}
@@ -2950,6 +2954,13 @@ body::after{z-index:-1;background:
 .pokemon-profile-subtitle{display:block;margin-top:3px;font:700 17px/1.2 var(--display);text-transform:uppercase}
 .pokemon-species-line{display:block;margin-top:2px;color:#c3cdd2;font:14px/1.3 var(--display)}
 .pokemon-actions{display:flex;flex-wrap:wrap;gap:5px}
+.scene-form{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:8px 10px;border:1px solid #65727c;border-left:3px solid #b79be0;border-radius:6px;background:#36424c;font:13px/1.4 var(--display)}
+.scene-form.is-active{border-color:#b79be0;background:linear-gradient(135deg,#4a4362,#36424c)}
+.scene-form p{display:flex;flex:1 1 240px;flex-wrap:wrap;gap:2px 12px;min-width:0;margin:0;color:#c8d1d6}.scene-form p strong{flex:1 0 100%;font-size:15px}
+.scene-form .is-met{color:#9adfad}.scene-form .is-unmet{color:#ffaba2}
+.scene-form label{flex:1 0 100%;color:#e5eaec}.scene-form select{max-width:100%;height:30px;padding:3px 8px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:14px var(--display)}
+.form-mark{display:inline-block;padding:2px 6px;border-radius:4px;background:#7a5cb0;color:#fff;font:normal 700 11px/1.2 var(--display);letter-spacing:.4px;text-transform:uppercase;vertical-align:middle}
+.party-slot-art .form-mark{position:absolute;left:50%;bottom:-6px;padding:2px 5px;width:max-content;max-width:52px;font-size:10px;text-align:center;transform:translateX(-50%)}
 .pokemon-profile-facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 0;border:solid #65727c;border-width:1px 0;color:#d3dbdf;font:14px/1.4 var(--display)}
 .pokemon-profile-facts>span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
 .pokemon-profile-facts strong,.pokemon-profile-facts .feature-rules-link{color:#f6f8f9;font-weight:700}
@@ -2977,14 +2988,14 @@ body::after{z-index:-1;background:
 .pokemon-stat-visual svg{display:block;width:100%;max-width:250px;margin:auto;overflow:visible}
 .pokemon-stat-visual .radar-label{font:700 12px var(--display)}
 .pokemon-stat-bars{display:grid;gap:5px;min-width:0}
-.pokemon-stat-row{display:grid;grid-template-columns:72px 24px minmax(24px,1fr) 24px 26px 44px;align-items:center;gap:6px}
+.pokemon-stat-row{display:grid;grid-template-columns:72px 24px minmax(24px,1fr) 24px 26px 56px;align-items:center;gap:6px}
 .pokemon-stat-row strong{color:#f0f2f4;font:700 13px/1.1 var(--display);white-space:nowrap}
 .pokemon-stat-row>b{color:#fff;font:700 17px/1 var(--display);text-align:right}
 .pokemon-stat-row>small{color:#b6c2c8;font:12px/1 var(--display);white-space:nowrap}
 .nature-mark{margin-left:3px;font-size:9px;font-style:normal;vertical-align:1px}.nature-mark.is-up{color:#ffb27a}.nature-mark.is-down{color:#8cc4f0}
 .pokemon-stat-bar{--stat:#5fb981;display:flex;height:10px;overflow:hidden;border:1px solid #697780;border-radius:6px;background:#222d35}
 .pokemon-stat-bar i{background:color-mix(in srgb,var(--stat) 68%,#1d272e)}
-.pokemon-stat-bar .is-added{background:var(--stat)}
+.pokemon-stat-bar .is-added{background:var(--stat)}.pokemon-stat-bar .is-changed{background:#f3ecdb}
 .stat-attack .pokemon-stat-bar{--stat:#f0a050}.stat-defense .pokemon-stat-bar{--stat:#c9965a}.stat-special-attack .pokemon-stat-bar{--stat:#5fa9e8}.stat-special-defense .pokemon-stat-bar{--stat:#a97fdc}.stat-speed .pokemon-stat-bar{--stat:#ec6a86}
 .pokemon-stat-points{margin:3px 0 0;color:#c3cdd2;font:700 12px/1.3 var(--display);letter-spacing:.4px;text-align:right}
 .pokemon-stat-points strong{color:#f2b16d;font-size:14px}.pokemon-stat-points.is-over strong{color:#ff9d94}
@@ -3108,10 +3119,10 @@ body::after{z-index:-1;background:
   .pokemon-party-top,.pokemon-party-bottom,.pokemon-move-grid,.poke-edges-content,.poke-edge-taken{grid-template-columns:minmax(0,1fr)}
   .party-deck-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px}
   .pokemon-profile{grid-template-columns:minmax(0,1fr)}
-  .pokemon-art{min-height:170px;font-size:84px}.pokemon-art:before{width:150px}
+  .pokemon-art{min-height:170px;font-size:84px}
   .pokemon-storage-list{flex:none;min-height:0}
   .counter-steps button,.pokemon-stat-row button{width:28px;height:28px}
-  .pokemon-stat-row{grid-template-columns:66px 28px minmax(24px,1fr) 28px 24px 42px}
+  .pokemon-stat-row{grid-template-columns:66px 28px minmax(24px,1fr) 28px 24px 54px}
 }
 @media(max-width:620px){
   .pokemon-party-status{gap:2px 14px}.pokemon-party-status>span+span{margin:0;padding:0;border:0}
@@ -3150,7 +3161,7 @@ body::after{z-index:-1;background:
 }
 .hud-party-card:hover,.hud-party-card.is-selected{border-color:#f0a15e;color:#fff;box-shadow:0 0 0 1px #f4c18c44,0 0 10px #e58b4d33}
 .hud-party-art{
-  display:grid;place-items:center;width:42px;height:40px;overflow:hidden;border:1px solid var(--type-edge,#b58b61);
+  position:relative;display:grid;place-items:center;width:42px;height:40px;overflow:hidden;border:1px solid var(--type-edge,#b58b61);
   border-radius:5px;background:radial-gradient(circle at 50% 38%,var(--type-edge,#eac58c) -25%,var(--type,#7b5946) 45%,#2c3840 125%);
   color:#f8e6c6;font:800 21px var(--display);text-shadow:0 1px 5px #1c2328;
 }

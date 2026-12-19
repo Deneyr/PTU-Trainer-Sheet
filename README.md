@@ -151,7 +151,7 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 
 ## Rulebook credits and copyright
 
-This is an unofficial, non-commercial fan project. The rules text and game data come from *Pokémon Tabletop United 1.05 Core* and its supplement *Game of Throhs*. They remain the property of their authors: Paradox (aka Doxy), system lead; castfromhp and zoofman, design team; KujiUn, data manager; and the contributors credited on page 2 of each book. Official site: <http://pokemontabletop.com/>. The pictures of the Pokémon belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. This repository doesn't hold them.
+This is an unofficial, non-commercial fan project. The rules text and game data come from *Pokémon Tabletop United 1.05 Core* and its supplement *Game of Throhs*. They remain the property of their authors: Paradox (aka Doxy), system lead; castfromhp and zoofman, design team; KujiUn, data manager; and the contributors credited on page 2 of each book. Official site: <http://pokemontabletop.com/>. The pictures of the Pokémon belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. This repository doesn't hold them. The sceneries of the Types (`assets/types/`) were made for this project.
 
 Both books carry this notice (p. 2):
 

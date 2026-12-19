@@ -292,6 +292,7 @@ items:
   - id: mega-ring
     name: Mega Ring
     slots: [Accessory]
+    megaEvolution: ring
     effect: >-
       Mega Rings are extraordinarily rare accessories that allow a Trainer’s Pokémon to Mega Evolve when used in conjunction
       with a Mega Stone. They cannot be bought in stores anywhere and must usually be earned through a trial of sorts,

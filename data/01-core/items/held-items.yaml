@@ -327,6 +327,7 @@ items:
   - id: mega-stone
     name: Mega Stone
     held: true
+    megaEvolution: stone
     effect: >-
       An item that allows a Pokémon to Mega Evolve when used in conjunction with a Mega Ring. Each Mega Stone is specific to
       one species and Mega Evolved form.

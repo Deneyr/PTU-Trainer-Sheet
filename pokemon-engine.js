@@ -3,6 +3,7 @@
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
  *    vitamins: {item id: number used}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
+ *    form and formAbility: the form of this Scene, by its name in the species, and the Ability ("id|choice") that replaces one it already had,
  *    trained: whether it had its Experience Training today,
  *    features: [{id, name, choice, choice2}], the Features used on it,
  *    tmPoints and otherPoints: Tutor Points spent on TMs and in any other way, skills: {Skill the GM assigned: roll},
@@ -221,6 +222,25 @@
     });
     return effects;
   }
+  /* Forms a Pokémon takes until the end of the Scene, such as its Mega Evolutions (Core p. 206). Their changes are added to its current
+   * Stats, and may break Base Relations. The forms with Base Stats of their own aren't among them. */
+  function sceneForms(species){return (species?.forms||[]).filter(({statChanges})=>statChanges);}
+  function isMega(form){return form.name.startsWith('Mega Evolution');}
+  function changeStats(stats,changes={}){
+    return Object.fromEntries(STATS.map(name=>{const changed=changes[name]||0;return [name,{...stats[name],changed,total:Math.max(0,stats[name].total+changed)}];}));
+  }
+  /* The Ability a form adds. One the Pokémon already has can't be gained twice: it gains another that it can naturally have instead
+   * (Core p. 206), among the options returned. known and natural: [{id, choice}]. chosen: "id|choice". */
+  function formAbility({ability},known,natural,chosen){
+    if(!known.some(({id})=>id===ability))return {ability:ability&&{id:ability,choice:''},options:[]};
+    const options=natural.filter(option=>!known.some(own=>sameAbility(own,option)));
+    return {ability:options.find(({id,choice})=>`${id}|${choice}`===chosen),options};
+  }
+  // A Mega Stone is specific to one species and form. kind: what its name says in brackets, such as "Charizard X". Nothing is taken as right.
+  function stoneFits(kind,species,form){
+    const letter=name=>/ ([XYZ])$/i.exec(name)?.[1].toUpperCase(),said=kind.toLowerCase();
+    return !kind||([species.name,species.species].some(name=>name&&said.includes(name.toLowerCase()))&&(!letter(kind)||letter(kind)===letter(form.name)));
+  }
   /* Experience Training (Core p. 202). elements: the Edges and Features of the Trainer, whose `experience` can change it.
    * rankOf(skill): a Rank from 1, 8 for a Virtuoso. Returns the best Skill for the number of Pokémon a day and for the bonus. */
   function trainingRules(elements,rankOf){
@@ -311,17 +331,19 @@
     return (Array.isArray(saved)?saved:[]).filter(use=>isObject(use)&&(text(use.id)||text(use.name))).map(use=>Object.fromEntries(['id','name','choice','choice2'].map(field=>[field,text(use[field])])));
   }
   const isAddress=value=>/^https:\/\/\S+$/i.test(value);
+  // A form without a picture of its own has that of its species.
+  function pictureOf(sprites,id,form){return sprites?.forms?.[id]?.[form]??sprites?.species[id];}
   /* Address of the picture of a species, or '' without one. sprites: {source, species: {id: number or address}}.
    * small: the light one, for the places where it is tiny. */
-  function spriteUrl(sprites,id,{shiny=false,small=false}={}){
-    const picture=sprites?.species[id];
+  function spriteUrl(sprites,id,{shiny=false,small=false,form=''}={}){
+    const picture=pictureOf(sprites,id,form);
     return typeof picture==='string'?picture:picture?`${sprites.source}/${small?'':'other/home/'}${shiny?'shiny/':''}${picture}.png`:'';
   }
   /* How to enlarge and centre a small picture so that the Pokémon fills its place without being cut: {scale, x, y}, where x and y are
    * percentages of its size. undefined without a frame: the picture is then shown as it is. */
   const SMALL_PICTURE=96,FILL=.96;
-  function spriteFit(sprites,id){
-    const frame=sprites?.frames?.[sprites.species[id]];if(!frame)return undefined;
+  function spriteFit(sprites,id,form=''){
+    const frame=sprites?.frames?.[pictureOf(sprites,id,form)];if(!frame)return undefined;
     const [left,top,width,height]=frame,scale=FILL*SMALL_PICTURE/Math.max(width,height),shift=(start,size)=>(.5-(start+size/2)/SMALL_PICTURE)*scale*100;
     return {scale,x:shift(left,width),y:shift(top,height)};
   }
@@ -337,7 +359,7 @@
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
-      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
+      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,form:text(saved.form),formAbility:text(saved.formAbility),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
       skills:Object.fromEntries(Object.entries(isObject(saved.skills)?saved.skills:{}).filter(([,roll])=>SKILL_ROLL.test(roll))),
       background:{name:text(background.name),raised:names(background.raised).slice(0,3),lowered:names(background.lowered).slice(0,3)}
     };
@@ -380,7 +402,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
+    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

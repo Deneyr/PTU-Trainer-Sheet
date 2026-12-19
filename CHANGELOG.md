@@ -1,3 +1,13 @@
+## v0.4.171
+- The portraits of the Pokémon have a scenery of their Type, in the dossier, the party and the Trainer tab. With two Types, the first one fades into the second.
+
+## v0.4.170
+- Pokémon can Mega Evolve from their dossier (Core p. 206). The sheet checks the Mega Ring, the Mega Stone (or Dragon Ascent for Rayquaza) and that no other Pokémon has Mega Evolved, without blocking.
+- Stats, Hit Points, Evasion, Types, damage with STAB, Abilities and the picture follow the form. END OF THE SCENE gives everything back.
+- When the Pokémon already has the Ability of its Mega Evolution, choose another natural one.
+- What lasts ignores the form: Base Relations, Stat Points, Poké Edges, Features and the prerequisites of the Trainer.
+- A picture that can't be loaded is replaced by its other size before the icon of the Type.
+
 ## v0.4.169
 - TRAINING & EXP, in the party tab, gives Experience to several Pokémon at once and lists the Levels gained.
 - Experience Training (Core p. 202): the gain and the number of Pokémon a day follow the Command Rank, with Beast Master, Groomer, Train the Reserves, Trainer of Champions and Virtuoso. Each Pokémon is trained once a day, until NEW DAY.
