@@ -28,14 +28,14 @@ Node 20+. On this Windows machine, `git` and `python` are not on PATH.
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the eleven engines → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the twelve engines → `app.js`
 
 | File | Role |
 |---|---|
 | `data/` | Rules data in YAML, the only place to edit it. Format and conventions: `data/README.md` |
 | `data/coverage.yaml` | Inventory of every page of the books: transcribed, applied, missing (and what it waits for) or no rule. `tests/coverage.test.js` checks it |
 | `scripts/build-catalog.js` | Validates `data/` and generates both catalogue files. `FIELDS` lists the accepted fields |
-| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 396 `abilities`, 5 `abilityKeywords`, 648 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 50 `rules` (reference rules), 21 `itemSections`, 430 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 87 `capabilities`, `capabilityGroups`, `damageChart`, 36 `natures`, `experienceChart`, 735 `species`, `relations`, `classFeatureTrees` (class id → feature ids) |
+| `catalog.js` | Generated. `window.PTU_CATALOG`: 61 classes, 61 edges, 539 features, 76 `grantedFeatures` (only gained through another Feature, including Recipes), 396 `abilities`, 5 `abilityKeywords`, 648 `moves`, 33 `moveKeywords`, 10 `rangeKeywords`, 17 `skills`, 54 `rules` (reference rules), 21 `itemSections`, 430 `items`, 20 `pokeEdges`, `pokeEdgeRules` (what they share), 87 `capabilities`, `capabilityGroups`, `damageChart`, 36 `natures`, `experienceChart`, 735 `species`, `relations`, `classFeatureTrees` (class id → feature ids) |
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
@@ -48,6 +48,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
 | `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
+| `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
@@ -83,6 +84,8 @@ Values that must not be confused:
 - **Tutor Points** are derived by `tutorLedger()`. Only `tmPoints` (the most TM Moves ever paid, which `updatePokemon()` keeps) and `otherPoints` (entered by hand, negative for points gained) are stored.
 - **Experience given to several Pokémon** goes through the training window (`trainingDialog`). What changes it is data (`experience` in the catalogue, on Edges and Features), read by `trainingRules()` and `experiencePercent()`. `pokemon.trained` says which ones had their Experience Training today. EXP on the dossier stays the raw amount typed.
 - **Eggs** are records of their own, in `state.eggs` (format at the top of `pokemon-engine.js`), handled in `nurseryDialog`. What makes one is data (`egg` in the catalogue, on an Edge or a Feature): no code for a given one. Its traits are chosen or rolled when it hatches. `newDay()` makes every egg older and opens the Experience Training again, from both windows.
+- **Captures** are made in `captureDialog`. The encounter (`capture.values`) stays in memory and is never saved. What changes the rolls is data (`capture` in the catalogue, on an item, an Edge or a Feature): no code for a given one. An `ask` is a question to the player about what the sheet can't know, and a condition it can't judge is `null`, shown as such. Nothing is blocked: the Game Master can have the Pokémon caught anyway.
+- **Trainer Experience** for a new species (Core p. 461) is proposed on a capture, a hatching and an evolution, with `newSpeciesField()`: the sheet doesn't record the species owned in the past, so the player can untick it.
 - **Inheritance Moves:** `pokemon.inheritance` is the list of what it can inherit. `inheritMoves()` says which known Moves count as inherited, up to `inheritanceLimit()`. An Egg Move outside this list, and not taught by a Feature, is reported. `also` on a source of Moves holds the other lists that have it: read them all with `moveGroups()`.
 - **Skills of a Pokémon** are derived by `skillRolls()` from the species, `skills` (rolls the Game Master assigned) and `background`.
 - **Evolution:** `nextEvolutions()` reads the steps of the species. The sheet checks `minLevel` and `move`, shows `condition` and `item`, and never blocks. `evolvePokemon()` keeps the record and only changes the species, Abilities, Moves and, if asked, the Stat points. A species that isn't in its own evolution steps (fusions, some forms) has none.
@@ -109,7 +112,7 @@ Validation is advisory: the sheet reports over- or under-spending rather than bl
 
 ### Pokémon tab: work in progress
 
-Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creation and Stats), 3 (Abilities and Moves), 4 (levelling and evolution), 5 (Tutor Points, Poké Edges and Skill Backgrounds) and 6 (prerequisites about Pokémon, Features that change them). Lot 7 is split in five, agreed with the user. Done: 7A (training and Experience), 7B (Mega Evolution: its Stat changes add to the current Stats, until the end of the Scene) and 7C (eggs, breeding and fossils). Next: 7D captures, 7E the variants of GoT (species of their own in the Pokédex, such as “Rapidash (Pegasus)”; what the book leaves to the Game Master is flagged, not invented). Rules that are only to read are added along the way, and the Baby Template stays a text. Combat stays apart. The look follows `documentation/party-tab-reference.png` (local), with the storage beside the party (chosen by the user).
+Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creation and Stats), 3 (Abilities and Moves), 4 (levelling and evolution), 5 (Tutor Points, Poké Edges and Skill Backgrounds) and 6 (prerequisites about Pokémon, Features that change them). Lot 7 is split in five, agreed with the user. Done: 7A (training and Experience), 7B (Mega Evolution: its Stat changes add to the current Stats, until the end of the Scene), 7C (eggs, breeding and fossils) and 7D (captures). Next: 7E the variants of GoT (species of their own in the Pokédex, such as “Rapidash (Pegasus)”; what the book leaves to the Game Master is flagged, not invented). Rules that are only to read are added along the way, and the Baby Template stays a text. Combat stays apart. The look follows `documentation/party-tab-reference.png` (local), with the storage beside the party (chosen by the user).
 
 ## Pitfalls
 

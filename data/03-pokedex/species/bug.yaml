@@ -1486,6 +1486,7 @@
 - id: genesect
   name: Genesect
   types: [Bug, Steel]
+  legendary: true
   baseStats: {HP: 7, Attack: 12, Defense: 10, Special Attack: 12, Special Defense: 10, Speed: 10}
   abilities: {basic: [download], advanced: [infiltrator, pressure, targeting-system], high: [analytic]}
   evolution: [{stage: 1, species: Genesect}]

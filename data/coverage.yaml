@@ -49,9 +49,9 @@
     - { pages: 207–209, topic: Sample Pokémon builds, status: none }
     - { pages: 210–212, topic: Loyalty, status: transcribed, also: the Loyalty Rank is recorded on the sheet }
     - { pages: 213, topic: Breeding Pokémon, status: transcribed, also: "pokemon-engine.js and app.js apply it, except the optional Baby Template" }
-    - { pages: 214–215, topic: "Captures, Pokémon Disposition", status: missing, until: pokemon }
+    - { pages: 214–215, topic: "Captures, Pokémon Disposition", status: transcribed, also: "capture-engine.js applies the captures" }
     - { pages: 216, topic: Pokémon Fossils, status: transcribed, also: their eggs are made and hatched on the sheet }
-    - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: missing, until: pokemon }
+    - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: transcribed }
     - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: transcribed, also: the number of Action Points is applied by app.js }
     - { pages: 222–223, topic: Basic Capabilities, status: transcribed }
     - { pages: 224–225, topic: "Playing with Pokémon, tips for players", status: none }

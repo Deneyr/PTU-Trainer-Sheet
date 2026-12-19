@@ -2406,6 +2406,7 @@
 - id: regigigas
   name: Regigigas
   types: [Normal]
+  legendary: true
   baseStats: {HP: 11, Attack: 16, Defense: 11, Special Attack: 8, Special Defense: 11, Speed: 10}
   abilities: {basic: [slow-start], advanced: [clear-body, battle-armor, last-chance], high: [unaware]}
   evolution: [{stage: 1, species: Regigigas}]
@@ -2432,6 +2433,7 @@
   name: Meloetta Aria Form
   species: Meloetta
   types: [Normal, Psychic]
+  legendary: true
   baseStats: {HP: 10, Attack: 8, Defense: 8, Special Attack: 13, Special Defense: 13, Speed: 9}
   abilities: {basic: [serene-grace], advanced: [soundproof, drown-out, own-tempo], high: [lullaby]}
   evolution: [{stage: 1, species: Meloetta}]
@@ -2457,6 +2459,7 @@
   name: Meloetta Step Form
   species: Meloetta
   types: [Normal, Fighting]
+  legendary: true
   baseStats: {HP: 10, Attack: 13, Defense: 9, Special Attack: 8, Special Defense: 8, Speed: 13}
   abilities: {basic: [serene-grace], advanced: [soundproof, spinning-dance, own-tempo], high: [lullaby]}
   evolution: [{stage: 1, species: Meloetta}]
@@ -2481,6 +2484,7 @@
 - id: arceus
   name: Arceus
   types: [Normal]
+  legendary: true
   baseStats: {HP: 12, Attack: 12, Defense: 12, Special Attack: 12, Special Defense: 12, Speed: 12}
   abilities: {basic: [multitype], advanced: [magic-guard, pressure, regenerator], high: [adaptability]}
   evolution: [{stage: 1, species: Arceus}]

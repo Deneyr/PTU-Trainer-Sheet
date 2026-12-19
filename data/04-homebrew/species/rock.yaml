@@ -440,6 +440,7 @@
 - id: iron-boulder
   name: Iron Boulder
   types: [Rock, Psychic]
+  legendary: true
   baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 7, Special Defense: 11, Speed: 12}
   abilities: {basic: [quark-drive], advanced: [thrust, tower-shield, justified], high: [sharpness]}
   evolution: [{stage: 1, species: Iron Boulder}]

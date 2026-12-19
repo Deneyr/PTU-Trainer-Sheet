@@ -653,6 +653,7 @@
   name: Landorus Incarnate Forme
   species: Landorus
   types: [Ground, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 9, Special Attack: 12, Special Defense: 8, Speed: 10}
   abilities: {basic: [intimidate], advanced: [frisk, defiant, run-away], high: [healer]}
   evolution: [{stage: 1, species: Landorus}]
@@ -679,6 +680,7 @@
   name: Landorus Therian Forme
   species: Landorus
   types: [Ground, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 15, Defense: 9, Special Attack: 11, Special Defense: 8, Speed: 9}
   abilities: {basic: [sand-force], advanced: [frisk, defiant, run-away], high: [healer]}
   evolution: [{stage: 1, species: Landorus}]
@@ -704,6 +706,7 @@
 - id: groudon
   name: Groudon
   types: [Ground]
+  legendary: true
   baseStats: {HP: 10, Attack: 15, Defense: 14, Special Attack: 10, Special Defense: 9, Speed: 9}
   abilities: {basic: [drought], advanced: [solar-power, sun-blanket, mold-breaker], high: [sand-force]}
   evolution: [{stage: 1, species: Groudon}]

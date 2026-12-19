@@ -93,6 +93,7 @@
 - id: tapu-koko
   name: Tapu Koko
   types: [Electric, Fairy]
+  legendary: true
   baseStats: {HP: 7, Attack: 12, Defense: 9, Special Attack: 10, Special Defense: 8, Speed: 13}
   abilities: {basic: [electric-surge], advanced: [telepathy, prime-fury, shell-shield], high: [rocket]}
   evolution: [{stage: 1, species: Tapu Koko}]
@@ -135,6 +136,7 @@
 - id: zeraora
   name: Zeraora
   types: [Electric]
+  legendary: true
   baseStats: {HP: 9, Attack: 11, Defense: 8, Special Attack: 10, Special Defense: 8, Speed: 14}
   abilities: {basic: [volt-absorb], advanced: [static, vanguard, vicious], high: [tough-claws]}
   evolution: [{stage: 1, species: Zeraora}]
@@ -331,6 +333,7 @@
 - id: regieleki
   name: Regieleki
   types: [Electric]
+  legendary: true
   baseStats: {HP: 8, Attack: 10, Defense: 5, Special Attack: 10, Special Defense: 5, Speed: 20}
   abilities: {basic: [transistor], advanced: [electrodash, absorb-force, overcharge], high: [unaware]}
   evolution: [{stage: 1, species: Regieleki}]
@@ -478,6 +481,7 @@
 - id: miraidon
   name: Miraidon
   types: [Electric, Dragon]
+  legendary: true
   baseStats: {HP: 10, Attack: 9, Defense: 10, Special Attack: 14, Special Defense: 12, Speed: 14}
   abilities: {basic: [surge-surfer, electrodash], advanced: [accelerate, noble-steed], high: [hadron-engine]}
   evolution: [{stage: 1, species: Miraidon}]
@@ -499,6 +503,7 @@
 - id: raging-bolt
   name: Raging Bolt
   types: [Electric, Dragon]
+  legendary: true
   baseStats: {HP: 13, Attack: 7, Defense: 9, Special Attack: 14, Special Defense: 9, Speed: 8}
   abilities: {basic: [protosynthesis], advanced: [pressure, burning-blaze, lightning-rod], high: [blow-away]}
   evolution: [{stage: 1, species: Raging Bolt}]

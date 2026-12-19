@@ -87,6 +87,7 @@ features:
     tags: [+Speed]
     activation: At-Will – Free Action
     trigger: You successfully Capture a Pokémon
+    capture: {highestRank: [Acrobatics, Athletics, Stealth, Survival, Guile, Perception], ask: "Chosen on your last Capture in this combat"}
     effect: >-
       Choose One Effect:
 
@@ -107,6 +108,7 @@ features:
     tags: [+Speed]
     activation: Daily x3 – Swift Action
     trigger: Your make a Capture Roll.
+    capture: {swapDigits: true}
     effect: You may switch the rolled digits on your 1d100 roll. For example, if you roll a 91, that can be switched to a
       19. This does not turn a roll of 1 into a “Natural” roll of 100.
     sourcePage: "78"
@@ -161,6 +163,7 @@ grantedFeatures:
     name: Snare
     tags: []
     activation: Static
+    capture: {modifier: -10, group: snare, ask: "Baited, distracted by Bait, in a net or a Lasso, or Stuck because of a Glue Cannon"}
     effect: You subtract -10 from Capture Rolls made against Pokémon drawn into an encounter by Bait, that are currently
       distracted by Bait, or are in a Hand Net, Lasso, Weighted Net, or Stuck because of a Glue Cannon.
     sourcePage: "79"
@@ -169,6 +172,7 @@ grantedFeatures:
     name: Tools of the Trade
     tags: []
     activation: Static
+    capture: {accuracy: 2}
     effect: Add +2 to all Accuracy Rolls made with Poké Balls, Hand Nets, Lassos, Weighted Nets, and Glue Cannons. Add +2 to
       Athletics Checks made when reeling in a Pokémon with a Fishing Rod, and add +4 to 1d20 rolls made to see if a Pokémon
       is attracted by Bait or a Fishing Lure.
@@ -179,6 +183,7 @@ grantedFeatures:
     tags: []
     activation: Daily – Free Action
     trigger: Your Pokémon’s attack faints a Wild Pokémon.
+    capture: {fainted: true, hitPoints: one, ask: "Your Pokémon’s attack just fainted it"}
     effect: You may immediately throw a Poké Ball against the triggering Wild Pokémon, and it may be Captured even though it
       is knocked out. Calculate Capture Rate as if the target had 1 HP. If the Capture Attempt fails, the Pokémon is
       knocked out as normal.

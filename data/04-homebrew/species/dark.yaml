@@ -95,6 +95,7 @@
   name: Moltres Galar
   species: Moltres
   types: [Dark, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 10, Special Defense: 13, Speed: 9}
   abilities: {basic: [berserk, shackle], advanced: [{ability: type-aura, choice: Dark}, perception], high: [soulstealer]}
   evolution: [{stage: 1, species: Moltres, form: Galar}]
@@ -338,6 +339,7 @@
 - id: zarude
   name: Zarude
   types: [Dark, Grass]
+  legendary: true
   baseStats: {HP: 11, Attack: 12, Defense: 11, Special Attack: 7, Special Defense: 10, Speed: 11}
   abilities: {basic: [leaf-guard], advanced: [teamwork, tough-claws, blessed-touch], high: [combo-striker]}
   evolution: [{stage: 1, species: Zarude}]
@@ -463,6 +465,7 @@
 - id: wo-chien
   name: Wo-Chien
   types: [Dark, Grass]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 10, Special Attack: 10, Special Defense: 14, Speed: 7}
   abilities: {basic: [cursed-body, tangling-hair], advanced: [grass-pelt, forest-lord], high: [tablets-of-ruin]}
   evolution: [{stage: 1, species: Wo-Chien}]
@@ -484,6 +487,7 @@
 - id: chien-pao
   name: Chien-Pao
   types: [Dark, Ice]
+  legendary: true
   baseStats: {HP: 8, Attack: 12, Defense: 8, Special Attack: 9, Special Defense: 7, Speed: 14}
   abilities: {basic: [cruelty, moxie], advanced: [tough-claws, super-luck], high: [sword-of-ruin]}
   evolution: [{stage: 1, species: Chien-Pao}]
@@ -505,6 +509,7 @@
 - id: ting-lu
   name: Ting-Lu
   types: [Dark, Ground]
+  legendary: true
   baseStats: {HP: 16, Attack: 11, Defense: 13, Special Attack: 6, Special Defense: 8, Speed: 5}
   abilities: {basic: [intimidate, frighten], advanced: [rock-head, solid-rock], high: [vessel-of-ruin]}
   evolution: [{stage: 1, species: Ting-Lu}]
@@ -526,6 +531,7 @@
 - id: chi-yu
   name: Chi-Yu
   types: [Dark, Fire]
+  legendary: true
   baseStats: {HP: 6, Attack: 8, Defense: 8, Special Attack: 14, Special Defense: 12, Speed: 10}
   abilities: {basic: [magma-armor, opportunist], advanced: [sniper, heat-mirage], high: [beads-of-ruin]}
   evolution: [{stage: 1, species: Chi-Yu}]

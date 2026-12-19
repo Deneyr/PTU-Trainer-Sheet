@@ -3121,6 +3121,19 @@ body::after{z-index:-1;background:
 .inheritance-move{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #64717b;border-radius:5px;background:#36424c;color:#eef2f4;font:14px/1.2 var(--display);cursor:pointer}
 .inheritance-move input{width:16px;height:16px;margin:0;accent-color:#f0a94f}
 
+/* Captures. */
+.capture-form{display:grid;gap:10px}.capture-form>section{display:grid;gap:10px;min-width:0;padding:12px;border:1px solid #5b6972;border-radius:7px}
+.capture-target{display:grid;grid-template-columns:auto minmax(0,1fr) 96px;align-items:end;gap:10px}.capture-target>p{grid-column:2/-1;align-self:center;margin:0;font:16px/1.4 var(--display)}
+.capture-target>.storage-mon-mark{width:52px;height:52px;font-size:30px}
+.capture-checks,.capture-asks{display:flex;flex-wrap:wrap;gap:8px 20px}.capture-asks:empty{display:none}.capture-asks{display:grid}
+.capture-figures{padding:9px 11px;border:1px solid #68757e;border-radius:6px;background:#303b45}
+.capture-figures>p{margin:0;color:#c3cdd2;font:700 13px/1.3 var(--display)}.capture-figures strong{margin-left:6px;color:#fff;font-size:21px}
+.capture-figures ul{display:flex;flex-wrap:wrap;gap:3px 16px;margin:6px 0 0;padding:0;list-style:none;color:#c8d1d6;font:14px/1.4 var(--display)}.capture-figures b{color:#f0c48d}
+.capture-form .is-met{color:#9adfad}.capture-form .is-unmet{color:#ffaba2}.capture-form .training-note strong{color:#fff;font-size:17px}
+.capture-rolls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.capture-rolls input{flex:1 1 auto;min-width:0}
+.capture-result{margin:0;padding:10px 12px;border:1px solid;border-radius:6px;font:700 17px/1.3 var(--display)}.capture-result:empty{display:none}
+.capture-result.is-caught{color:#9adfad}.capture-result.is-free{color:#ffaba2}
+
 /* Tutor Points and Poké Edges. */
 .poke-edges-content,.poke-edge-taken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;align-items:start}.poke-edge-taken{padding:0 0 10px}
 .tutor-ledger{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:#c3cdd2;font:14px/1.3 var(--display)}
@@ -3166,7 +3179,7 @@ body::after{z-index:-1;background:
   .growth-experience{grid-template-columns:minmax(0,1fr) auto}.growth-experience p{grid-column:1/-1;margin:0}
   .growth-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .egg-row{flex-wrap:wrap}.egg-row>div{flex-basis:170px}.egg-actions{display:flex;flex:1 0 100%;justify-content:flex-end}
-  .training-percent,.training-fields{grid-template-columns:minmax(0,1fr)}.training-row{flex-wrap:wrap;justify-content:flex-end}.training-row>label{flex-basis:150px}
+  .training-percent,.training-fields,.capture-rolls{grid-template-columns:minmax(0,1fr)}.training-row{flex-wrap:wrap;justify-content:flex-end}.training-row>label{flex-basis:150px}
 }
 
 /* Trainer HUD party cards use the shared Pokémon model and compact reference-card layout. */

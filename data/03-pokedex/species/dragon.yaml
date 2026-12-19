@@ -381,6 +381,7 @@
 - id: latias
   name: Latias
   types: [Dragon, Psychic]
+  legendary: true
   baseStats: {HP: 8, Attack: 8, Defense: 9, Special Attack: 11, Special Defense: 13, Speed: 11}
   abilities: {basic: [levitate], advanced: [rocket, keen-eye, telepathy], high: [speed-boost]}
   evolution: [{stage: 1, species: Latias}]
@@ -407,6 +408,7 @@
 - id: latios
   name: Latios
   types: [Dragon, Psychic]
+  legendary: true
   baseStats: {HP: 8, Attack: 9, Defense: 8, Special Attack: 13, Special Defense: 11, Speed: 11}
   abilities: {basic: [levitate], advanced: [rocket, keen-eye, telepathy], high: [speed-boost]}
   evolution: [{stage: 1, species: Latios}]
@@ -434,6 +436,7 @@
 - id: rayquaza
   name: Rayquaza
   types: [Dragon, Flying]
+  legendary: true
   baseStats: {HP: 11, Attack: 15, Defense: 9, Special Attack: 15, Special Defense: 9, Speed: 10}
   abilities: {basic: [air-lock], advanced: [marvel-scale, rocket, run-away], high: [pressure]}
   evolution: [{stage: 1, species: Rayquaza}]
@@ -460,6 +463,7 @@
 - id: reshiram
   name: Reshiram
   types: [Dragon, Fire]
+  legendary: true
   baseStats: {HP: 10, Attack: 12, Defense: 10, Special Attack: 15, Special Defense: 12, Speed: 9}
   abilities: {basic: [turboblaze], advanced: [flash-fire, sun-blanket, discipline], high: [inner-focus]}
   evolution: [{stage: 1, species: Reshiram}]
@@ -484,6 +488,7 @@
 - id: zekrom
   name: Zekrom
   types: [Dragon, Electric]
+  legendary: true
   baseStats: {HP: 10, Attack: 15, Defense: 12, Special Attack: 12, Special Defense: 10, Speed: 9}
   abilities: {basic: [teravolt], advanced: [motor-drive, hydration, discipline], high: [inner-focus]}
   evolution: [{stage: 1, species: Zekrom}]
@@ -508,6 +513,7 @@
 - id: kyurem
   name: Kyurem
   types: [Dragon, Ice]
+  legendary: true
   baseStats: {HP: 13, Attack: 13, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 10}
   abilities: {basic: [pressure], advanced: [winters-kiss, snow-cloak, trace], high: [inner-focus]}
   evolution: [{stage: 1, species: Kyurem}]
@@ -533,6 +539,7 @@
   name: Kyurem Zekrom Fusion Forme
   species: Kyurem
   types: [Dragon, Ice]
+  legendary: true
   baseStats: {HP: 13, Attack: 17, Defense: 10, Special Attack: 12, Special Defense: 9, Speed: 10}
   abilities: {basic: [teravolt], advanced: [motor-drive, hydration, discipline], high: [inner-focus]}
   evolution: [{stage: 1, species: Kyurem}]
@@ -557,6 +564,7 @@
   name: Kyurem Reshiram Fusion Forme
   species: Kyurem
   types: [Dragon, Ice]
+  legendary: true
   baseStats: {HP: 13, Attack: 12, Defense: 9, Special Attack: 17, Special Defense: 10, Speed: 10}
   abilities: {basic: [turboblaze], advanced: [flash-fire, sun-blanket, discipline], high: [inner-focus]}
   evolution: [{stage: 1, species: Kyurem}]
@@ -580,6 +588,7 @@
 - id: zygarde
   name: Zygarde
   types: [Dragon, Ground]
+  legendary: true
   baseStats: {HP: 11, Attack: 10, Defense: 12, Special Attack: 8, Special Defense: 10, Speed: 10}
   abilities: {basic: [aura-break], advanced: [interference, air-lock, filter], high: [pressure]}
   evolution: [{stage: 1, species: Zygarde}]

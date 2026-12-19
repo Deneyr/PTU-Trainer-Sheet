@@ -23,7 +23,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', egg: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', egg: 'object', capture: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilityTotals: 'object', capabilityPerEvasion: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -83,14 +83,14 @@ const FIELDS = {
   rangeKeyword: { id: 'string!', name: 'string!', pattern: 'string!', effect: 'string!', sourcePage: 'string!' },
   itemSection: { id: 'string!', name: 'string!', category: 'string!', effect: 'string', details: 'array', notes: 'object', sourcePage: 'string!', items: 'array!' },
   item: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', capture: 'object', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
     note: 'string', baseStat: 'string', tutorPoints: 'number', megaEvolution: 'string', eggCase: 'object', firstInheritance: 'number', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
   nature: { id: 'string!', name: 'string!', raise: 'string!', lower: 'string!' },
   // species: the name shared by the entries of its other forms or genders, when it isn't its own.
   species: {
-    id: 'string!', name: 'string!', species: 'string', types: 'array!', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string', size: 'string', weight: 'string',
+    id: 'string!', name: 'string!', species: 'string', types: 'array!', legendary: 'boolean', baseStats: 'object!', abilities: 'object!', evolution: 'array!', height: 'string', size: 'string', weight: 'string',
     weightClass: 'number|string', genderRatio: 'number|string!', eggGroups: 'array!', hatchDays: 'number', diet: 'array!', habitat: 'array!', capabilities: 'object!', capabilityNotes: 'object',
     specialCapabilities: 'array', skills: 'object!', levelUpMoves: 'object', signatureMoves: 'array', tmMoves: 'array', eggMoves: 'array', tutorMoves: 'array', tmTutorMoves: 'array', heartScaleMoves: 'array', forms: 'array',
     note: 'string', dataNote: 'string', sourcePage: 'string!'
@@ -474,6 +474,20 @@ function loadVersion(dataDir, index) {
     const { eggCase, firstInheritance } = record, { places, speed, ...unknown } = eggCase || { places: 1, speed: 1 };
     if (![places, speed, firstInheritance ?? 1].every(positive) || Object.keys(unknown).length) report(`${file} › ${record.id}`, 'invalid "eggCase" or "firstInheritance"');
   }
+
+  // What an item, an Edge or a Feature changes when its owner catches a Pokémon: see `capture` in data/README.md.
+  const isText = value => typeof value === 'string' && value.length > 0, onlyKeys = (value, checks) => Object.entries(value || {}).every(([key, entry]) => checks[key]?.(entry));
+  const CAPTURE_WHEN = {
+    halfLevel: isTrue, mate: isTrue, speciesOwned: isTrue, typeOfVariant: isTrue, eachWeightClassAbove: positive, movementAbove: positive, underLevel: positive, types: listOf(type => TYPES.includes(type)),
+    evolvesWith: group => items.some(({ record }) => record.group === group)
+  };
+  const CAPTURE = {
+    modifier: Number.isInteger, accuracy: Number.isInteger, rounds: listOf(Number.isInteger), range: positive, loyalty: positive, injuries: positive, stacks: positive, ask: isText, group: isText,
+    heals: isTrue, fainted: isTrue, swapDigits: isTrue, hitPoints: value => value === 'one', highestRank: listOf(isSkill),
+    skill: value => isSkill(value?.name) && RANKS.includes(value.rank) && onlyKeys(value, { name: isSkill, rank: isText }),
+    when: value => Object.keys(value || {}).length === 1 && onlyKeys(value, CAPTURE_WHEN)
+  };
+  for (const { record, file } of [...everything, ...items]) if (!onlyKeys(record.capture, CAPTURE)) report(`${file} › ${record.id}`, `invalid "capture" ${JSON.stringify(record.capture)}`);
 
   // What a Feature does to Pokémon: see "Features and Pokémon" in data/README.md.
   const ON_POKEMON = {

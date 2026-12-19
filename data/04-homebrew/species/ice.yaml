@@ -252,6 +252,7 @@
 - id: glastrier
   name: Glastrier
   types: [Ice]
+  legendary: true
   baseStats: {HP: 10, Attack: 15, Defense: 13, Special Attack: 7, Special Defense: 11, Speed: 3}
   abilities: {basic: [chilling-neigh], advanced: [sturdy, rock-head, sprint], high: [frostbite]}
   evolution: [{stage: 1, species: Glastrier}]

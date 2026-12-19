@@ -2247,6 +2247,7 @@
 - id: suicune
   name: Suicune
   types: [Water]
+  legendary: true
   baseStats: {HP: 10, Attack: 8, Defense: 12, Special Attack: 9, Special Defense: 12, Speed: 9}
   abilities: {basic: [pressure, water-absorb], advanced: [sprint, run-away], high: [speed-boost]}
   evolution: [{stage: 1, species: Suicune}]
@@ -2273,6 +2274,7 @@
 - id: keldeo
   name: Keldeo
   types: [Water, Fighting]
+  legendary: true
   baseStats: {HP: 9, Attack: 7, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 11}
   abilities: {basic: [justified], advanced: [sprint, inner-focus, discipline], high: [courage]}
   evolution: [{stage: 1, species: Keldeo}]
@@ -2297,6 +2299,7 @@
 - id: phione
   name: Phione
   types: [Water]
+  legendary: true
   baseStats: {HP: 8, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 8}
   abilities: {basic: [hydration, rain-dish], advanced: [swift-swim, damp], high: [absorb-force]}
   evolution: [{stage: 1, species: Phione}]
@@ -2321,6 +2324,7 @@
 - id: manaphy
   name: Manaphy
   types: [Water]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
   abilities: {basic: [hydration, rain-dish], advanced: [swift-swim, damp], high: [absorb-force]}
   evolution: [{stage: 1, species: Manaphy}]
@@ -2345,6 +2349,7 @@
 - id: kyogre
   name: Kyogre
   types: [Water]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 9, Special Attack: 15, Special Defense: 14, Speed: 9}
   abilities: {basic: [drizzle], advanced: [hydration, swift-swim, water-absorb], high: [rain-dish]}
   evolution: [{stage: 1, species: Kyogre}]
@@ -2370,6 +2375,7 @@
 - id: palkia
   name: Palkia
   types: [Water, Dragon]
+  legendary: true
   baseStats: {HP: 9, Attack: 12, Defense: 10, Special Attack: 15, Special Defense: 12, Speed: 10}
   abilities: {basic: [transporter], advanced: [synchronize, telepathy, pressure], high: [hydration]}
   evolution: [{stage: 1, species: Palkia}]

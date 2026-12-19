@@ -355,6 +355,7 @@
 - id: xerneas
   name: Xerneas
   types: [Fairy]
+  legendary: true
   baseStats: {HP: 13, Attack: 13, Defense: 10, Special Attack: 13, Special Defense: 10, Speed: 10}
   abilities: {basic: [{ability: type-aura, choice: Fairy}], advanced: [magic-guard, pressure, wonder-skin], high: [life-force]}
   evolution: [{stage: 1, species: Xerneas}]

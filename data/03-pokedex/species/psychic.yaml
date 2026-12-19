@@ -841,6 +841,7 @@
 - id: mew
   name: Mew
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
   abilities: {basic: [synchronize, serene-grace], advanced: [trace, magic-guard], high: [magic-bounce]}
   evolution: [{stage: 1, species: Mew}]
@@ -864,6 +865,7 @@
 - id: mewtwo
   name: Mewtwo
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 11, Attack: 11, Defense: 9, Special Attack: 15, Special Defense: 9, Speed: 13}
   abilities: {basic: [pressure, unnerve], advanced: [frighten, perception], high: [memory-wipe]}
   evolution: [{stage: 1, species: Mewtwo}]
@@ -889,6 +891,7 @@
 - id: uxie
   name: Uxie
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 8, Attack: 8, Defense: 13, Special Attack: 8, Special Defense: 13, Speed: 10}
   abilities: {basic: [levitate], advanced: [forewarn, telepathy, frisk], high: [anticipation]}
   evolution: [{stage: 1, species: Uxie}]
@@ -914,6 +917,7 @@
 - id: mesprit
   name: Mesprit
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 8, Attack: 11, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 8}
   abilities: {basic: [levitate], advanced: [gentle-vibe, healer, confidence], high: [prime-fury]}
   evolution: [{stage: 1, species: Mesprit}]
@@ -939,6 +943,7 @@
 - id: azelf
   name: Azelf
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 8, Attack: 13, Defense: 7, Special Attack: 13, Special Defense: 7, Speed: 12}
   abilities: {basic: [levitate], advanced: [inner-focus, own-tempo, sorcery], high: [download]}
   evolution: [{stage: 1, species: Azelf}]
@@ -964,6 +969,7 @@
 - id: lugia
   name: Lugia
   types: [Psychic, Flying]
+  legendary: true
   baseStats: {HP: 11, Attack: 9, Defense: 13, Special Attack: 9, Special Defense: 15, Speed: 11}
   abilities: {basic: [pressure], advanced: [multiscale, swift-swim, natural-cure], high: [full-guard]}
   evolution: [{stage: 1, species: Lugia}]
@@ -988,6 +994,7 @@
 - id: celebi
   name: Celebi
   types: [Psychic, Grass]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
   abilities: {basic: [natural-cure], advanced: [magic-guard, probability-control, full-guard], high: [healer]}
   evolution: [{stage: 1, species: Celebi}]
@@ -1012,6 +1019,7 @@
 - id: victini
   name: Victini
   types: [Psychic, Fire]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
   abilities: {basic: [victory-star], advanced: [gluttony, defiant, competitive], high: [flash-fire]}
   evolution: [{stage: 1, species: Victini}]
@@ -1036,6 +1044,7 @@
   name: Deoxys Normal Forme
   species: Deoxys
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 5, Attack: 15, Defense: 5, Special Attack: 15, Special Defense: 5, Speed: 15}
   abilities: {basic: [pressure], advanced: [download, perception, symbiosis], high: [transporter]}
   evolution: [{stage: 1, species: Deoxys}]
@@ -1061,6 +1070,7 @@
   name: Deoxys Attack Forme
   species: Deoxys
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 5, Attack: 18, Defense: 2, Special Attack: 18, Special Defense: 2, Speed: 15}
   abilities: {basic: [weird-power], advanced: [download, perception, symbiosis], high: [transporter]}
   evolution: [{stage: 1, species: Deoxys}]
@@ -1086,6 +1096,7 @@
   name: Deoxys Defense Forme
   species: Deoxys
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 5, Attack: 7, Defense: 16, Special Attack: 7, Special Defense: 16, Speed: 9}
   abilities: {basic: [sturdy], advanced: [download, perception, symbiosis], high: [transporter]}
   evolution: [{stage: 1, species: Deoxys}]
@@ -1111,6 +1122,7 @@
   name: Deoxys Speed Forme
   species: Deoxys
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 5, Attack: 10, Defense: 9, Special Attack: 10, Special Defense: 9, Speed: 18}
   abilities: {basic: [speed-boost], advanced: [download, perception, symbiosis], high: [transporter]}
   evolution: [{stage: 1, species: Deoxys}]
@@ -1135,6 +1147,7 @@
 - id: cresselia
   name: Cresselia
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 12, Attack: 7, Defense: 12, Special Attack: 8, Special Defense: 13, Speed: 9}
   abilities: {basic: [levitate], advanced: [serene-grace, perception, mind-mold], high: [magic-bounce]}
   evolution: [{stage: 1, species: Cresselia}]
@@ -1161,6 +1174,7 @@
   name: Hoopa Confined
   species: Hoopa
   types: [Psychic, Ghost]
+  legendary: true
   baseStats: {HP: 8, Attack: 11, Defense: 6, Special Attack: 15, Special Defense: 13, Speed: 7}
   abilities: {basic: [magician], advanced: [prankster, run-away, bully], high: [handyman]}
   evolution: [{stage: 1, species: Hoopa}]
@@ -1187,6 +1201,7 @@
   name: Hoopa Unbound
   species: Hoopa
   types: [Psychic, Dark]
+  legendary: true
   baseStats: {HP: 8, Attack: 16, Defense: 6, Special Attack: 17, Special Defense: 13, Speed: 8}
   abilities: {basic: [magician], advanced: [enduring-rage, cruelty, bully], high: [weird-power]}
   evolution: [{stage: 1, species: Hoopa}]

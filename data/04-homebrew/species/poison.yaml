@@ -221,6 +221,7 @@
 - id: eternatus
   name: Eternatus
   types: [Poison, Dragon]
+  legendary: true
   baseStats: {HP: 14, Attack: 9, Defense: 10, Special Attack: 15, Special Defense: 10, Speed: 13}
   abilities: {basic: [pressure], advanced: [razor-edge, life-force, regal-challenge], high: [aura-break]}
   evolution: [{stage: 1, species: Eternatus}]
@@ -390,6 +391,7 @@
 - id: okidogi
   name: Okidogi
   types: [Poison, Fighting]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 12, Special Attack: 6, Special Defense: 7, Speed: 8}
   abilities: {basic: [poison-touch], advanced: [guard-dog, bully, cruelty], high: [toxic-chain]}
   evolution: [{stage: 1, species: Okidogi}]
@@ -411,6 +413,7 @@
 - id: munkidori
   name: Munkidori
   types: [Poison, Psychic]
+  legendary: true
   baseStats: {HP: 9, Attack: 7, Defense: 7, Special Attack: 13, Special Defense: 9, Speed: 11}
   abilities: {basic: [poison-touch], advanced: [frisk, prankster, cruelty], high: [toxic-chain]}
   evolution: [{stage: 1, species: Munkidori}]
@@ -432,6 +435,7 @@
 - id: fezandipiti
   name: Fezandipiti
   types: [Poison, Fairy]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 8, Special Attack: 7, Special Defense: 13, Speed: 10}
   abilities: {basic: [poison-touch], advanced: [technician, dazzling, cruelty], high: [toxic-chain]}
   evolution: [{stage: 1, species: Fezandipiti}]
@@ -453,6 +457,7 @@
 - id: pecharunt
   name: Pecharunt
   types: [Poison, Ghost]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 16, Special Attack: 9, Special Defense: 9, Speed: 9}
   abilities: {basic: [poison-puppeteer], advanced: [levitate, prankster, shell-armor], high: [corrosion]}
   evolution: [{stage: 1, species: Pecharunt}]

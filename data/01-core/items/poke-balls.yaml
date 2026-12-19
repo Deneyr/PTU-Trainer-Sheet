@@ -77,6 +77,7 @@ items:
     name: Level Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, when: {halfLevel: true}}
     effect: "-20 Modifier if the target is under half the level your active Pokémon is."
     sourcePage: "272"
 
@@ -84,6 +85,7 @@ items:
     name: Lure Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, ask: "Baited into the encounter with food"}
     effect: "-20 Modifier if the target was baited into the encounter with food."
     sourcePage: "272"
 
@@ -91,6 +93,7 @@ items:
     name: Moon Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, when: {evolvesWith: Evolutionary Stones}}
     effect: "-20 Modifier if the target evolves with an Evolution Stone."
     sourcePage: "272"
 
@@ -98,6 +101,7 @@ items:
     name: Friend Ball
     cost: 800
     modifier: "-5"
+    capture: {loyalty: 1}
     effect: A caught Pokémon will start with +1 Loyalty.
     sourcePage: "272"
 
@@ -105,6 +109,7 @@ items:
     name: Love Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -30, when: {mate: true}}
     effect: >-
       -30 Modifier if the user has an active Pokémon that is of the same evolutionary line as the target, and the opposite
       gender. Does not work with genderless Pokémon.
@@ -114,6 +119,7 @@ items:
     name: Heavy Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -5, when: {eachWeightClassAbove: 1}}
     effect: "-5 Modifier for each Weight Class the target is above 1."
     sourcePage: "272"
 
@@ -121,6 +127,7 @@ items:
     name: Fast Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, when: {movementAbove: 7}}
     effect: "-20 Modifier if the target has a Movement Capability above 7."
     sourcePage: "272"
 
@@ -142,6 +149,7 @@ items:
     name: Repeat Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, when: {speciesOwned: true}}
     effect: "-20 Modifier if you already own a Pokémon of the target’s species."
     sourcePage: "272"
 
@@ -149,6 +157,7 @@ items:
     name: Timer Ball
     cost: 800
     modifier: "+5"
+    capture: {rounds: [5, 0, -5, -10, -15, -20]}
     effect: "-5 to the Modifier after every round since the beginning of the encounter, until the Modifier is -20."
     sourcePage: "272"
 
@@ -156,6 +165,7 @@ items:
     name: Nest Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, when: {underLevel: 10}}
     effect: "-20 Modifier if the target is under level 10."
     sourcePage: "272"
 
@@ -163,6 +173,7 @@ items:
     name: Net Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, when: {types: [Water, Bug]}}
     effect: "-20 Modifier, if the target is Water or Bug type."
     sourcePage: "272"
 
@@ -170,6 +181,7 @@ items:
     name: Dive Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, ask: "Found underwater or underground"}
     effect: "-20 Modifier, if the target was found underwater or underground."
     sourcePage: "272"
 
@@ -184,6 +196,7 @@ items:
     name: Heal Ball
     cost: 800
     modifier: "-5"
+    capture: {heals: true}
     effect: A caught Pokémon will heal to Max HP immediately upon capture.
     sourcePage: "273"
 
@@ -191,6 +204,7 @@ items:
     name: Quick Ball
     cost: 800
     modifier: "-20"
+    capture: {rounds: [-20, -15, -10, 0]}
     effect: +5 to Modifier after 1 round of the encounter, +10 to Modifier after round 2, +20 to modifier after round 3.
     sourcePage: "273"
 
@@ -198,6 +212,7 @@ items:
     name: Dusk Ball
     cost: 800
     modifier: "+0"
+    capture: {modifier: -20, ask: "It is dark, or there is very little light"}
     effect: "-20 Modifier if it is dark, or if there is very little light out, when used."
     sourcePage: "273"
 

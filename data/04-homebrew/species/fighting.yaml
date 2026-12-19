@@ -93,6 +93,7 @@
   name: Zapdos Galar
   species: Zapdos
   types: [Fighting, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 9, Special Attack: 9, Special Defense: 9, Speed: 10}
   abilities: {basic: [defiant, scrappy], advanced: [{ability: type-aura, choice: Fighting}, perception], high: [stalwart]}
   evolution: [{stage: 1, species: Zapdos, form: Galar}]
@@ -204,6 +205,7 @@
 - id: marshadow
   name: Marshadow
   types: [Fighting, Ghost]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 8, Special Attack: 9, Special Defense: 9, Speed: 13}
   abilities: {basic: [technician], advanced: [ambush, run-away, copy-master], high: [fade-away]}
   evolution: [{stage: 1, species: Marshadow}]
@@ -310,6 +312,7 @@
   name: Zamazenta Hero Of Many Battles Forme
   species: Zamazenta
   types: [Fighting]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 14}
   abilities: {basic: [dauntless-shield], advanced: [stamina, friend-guard, fade-away], high: [bulletproof]}
   evolution: [{stage: 1, species: Zamazenta}]
@@ -332,6 +335,7 @@
   name: Zamazenta Crowned Shield Forme
   species: Zamazenta
   types: [Fighting, Steel]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 15, Special Attack: 8, Special Defense: 15, Speed: 14}
   abilities: {basic: [dauntless-shield], advanced: [stamina, friend-guard, sprint], high: [bulletproof]}
   evolution: [{stage: 1, species: Zamazenta}]
@@ -353,6 +357,7 @@
 - id: kubfu
   name: Kubfu
   types: [Fighting]
+  legendary: true
   baseStats: {HP: 6, Attack: 9, Defense: 6, Special Attack: 5, Special Defense: 5, Speed: 7}
   abilities: {basic: [inner-focus], advanced: [hustle, guts, aura-storm], high: [empower]}
   evolution: [{stage: 1, species: Kubfu}, {stage: 2, species: Urshifu, form: Single Strike Form, minLevel: 30}, {stage: 2, species: Urshifu, form: Rapid Strike Form, minLevel: 30}]
@@ -375,6 +380,7 @@
   name: Urshifu Single Strike Form
   species: Urshifu
   types: [Fighting, Dark]
+  legendary: true
   baseStats: {HP: 10, Attack: 13, Defense: 10, Special Attack: 6, Special Defense: 6, Speed: 10}
   abilities: {basic: [unseen-fist], advanced: [sprint, prime-fury, aura-storm], high: [{ability: type-aura, choice: Dark}]}
   evolution: [{stage: 1, species: Kubfu}, {stage: 2, species: Urshifu, form: Single Strike Form, minLevel: 30}]
@@ -398,6 +404,7 @@
   name: Urshifu Rapid Strike Form
   species: Urshifu
   types: [Fighting, Water]
+  legendary: true
   baseStats: {HP: 10, Attack: 13, Defense: 10, Special Attack: 6, Special Defense: 6, Speed: 10}
   abilities: {basic: [unseen-fist], advanced: [celebrate, prime-fury, aura-storm], high: [{ability: type-aura, choice: Water}]}
   evolution: [{stage: 1, species: Kubfu}, {stage: 2, species: Urshifu, form: Rapid Strike Form, minLevel: 30}]
@@ -505,6 +512,7 @@
 - id: koraidon
   name: Koraidon
   types: [Fighting, Dragon]
+  legendary: true
   baseStats: {HP: 10, Attack: 14, Defense: 12, Special Attack: 9, Special Defense: 10, Speed: 14}
   abilities: {basic: [mold-breaker, sprint], advanced: [regal-challenge, noble-steed], high: [orichalcum-pulse]}
   evolution: [{stage: 1, species: Koraidon}]

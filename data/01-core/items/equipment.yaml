@@ -182,6 +182,7 @@ items:
     slots: [Main Hand]
     twoHanded: true
     variants: [{name: 50 Hit Points, cost: 100}, {name: 100 Hit Points, cost: 600}, {name: 200 Hit Points, cost: 1500}]
+    capture: {modifier: -20, group: net, ask: "Held in a net"}
     effect: >-
       A long net, usually on the end of a long stick, these pieces of two-handed Equipment are usually used for bug catching
       or fishing. As an AC6 Status Attack, you may attempt to net a Small Pokémon using this item. If you hit, you manage to
@@ -198,6 +199,7 @@ items:
     slots: [Main Hand]
     twoHanded: true
     variants: [{name: 50 Hit Points, cost: 500}, {name: 80 Hit Points, cost: 850}, {name: 150 Hit Points, cost: 1200}]
+    capture: {modifier: -20, group: net, ask: "Held in a net"}
     effect: >-
       Weighted Nets are foldable nets used for trapping Pokémon. These two-handed nets, when Equipped, can be thrown at a
       target as a Standard Action, as a Status Attack with an AC of 8. While a Pokémon is netted, you may pull on the rope

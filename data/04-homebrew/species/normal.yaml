@@ -246,6 +246,7 @@
 - id: type-null
   name: "Type: Null"
   types: [Normal]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 6}
   abilities: {basic: [battle-armor], advanced: [adaptability, strong-jaw, trinity], high: [download]}
   evolution: [{stage: 1, species: "Type: Null"}, {stage: 2, species: Silvally, minLevel: 30}]
@@ -267,6 +268,7 @@
 - id: silvally
   name: Silvally
   types: [Normal]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
   abilities: {basic: [rks-system], advanced: [adaptability, strong-jaw, trinity], high: [download]}
   evolution: [{stage: 1, species: "Type: Null"}, {stage: 2, species: Silvally, minLevel: 30}]
@@ -654,6 +656,7 @@
 - id: terapagos
   name: Terapagos
   types: [Normal]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}
   abilities: {basic: [tera-shell], advanced: [stellar-blast, weird-power, shell-armor], high: [teraform-zero]}
   evolution: [{stage: 1, species: Terapagos}]

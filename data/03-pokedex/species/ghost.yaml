@@ -527,6 +527,7 @@
   name: Giratina Origin Forme
   species: Giratina
   types: [Ghost, Dragon]
+  legendary: true
   baseStats: {HP: 15, Attack: 12, Defense: 10, Special Attack: 12, Special Defense: 10, Speed: 9}
   abilities: {basic: [levitate], advanced: [bully, telepathy, prime-fury], high: [soulstealer]}
   evolution: [{stage: 1, species: Giratina}]
@@ -552,6 +553,7 @@
   name: Giratina Altered Forme
   species: Giratina
   types: [Ghost, Dragon]
+  legendary: true
   baseStats: {HP: 15, Attack: 10, Defense: 12, Special Attack: 10, Special Defense: 12, Speed: 9}
   abilities: {basic: [pressure], advanced: [bully, telepathy, prime-fury], high: [soulstealer]}
   evolution: [{stage: 1, species: Giratina}]

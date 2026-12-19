@@ -23,6 +23,7 @@ items:
   - id: lock-case
     name: Lock Case
     cost: 400
+    capture: {modifier: -10, group: case, ask: "On the Poké Ball"}
     effect: A Lock Case grants a -10 Capture modifier to any Poké Ball. It also stops Pokémon from exiting Poké Balls unless explicitly released by their owners.
 
   - id: medicine-case
@@ -38,6 +39,7 @@ items:
   - id: devil-case
     name: Devil Case
     cost: 3000
+    capture: {fainted: true, injuries: 2, group: case, ask: "On the Poké Ball"}
     effect: These dangerous and often illegal cases remove the failsafe on Poké Balls that prevents them from catching Pokémon that are at 0 Hit Points or less. It allows Poké Balls to catch Fainted Pokémon as normal, but automatically inflicts 2 Injuries when hitting a Pokémon - whether the Capture is successful or not.
 
   - id: storage-case

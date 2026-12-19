@@ -1,3 +1,12 @@
+## v0.4.174
+- CAPTURE, in the party tab, works out the Capture Rate of a wild Pokémon (Core p. 214) from its species, Level, Hit Points, Injuries, conditions and rarity, with the detail of each figure.
+- The 25 Poké Balls apply their modifier, and say whether their condition is met: Level, Love, Heavy, Fast, Moon, Repeat, Timer, Quick Ball… The Balls of the bag come first, and leave it once thrown.
+- Nets, the Capture Techniques, Captured Momentum, Gotta Catch ‘Em All and, in the homebrew, the Lock and Devil Cases, the Type Study Manual, Fishing 101, the Poké Ball Technical Manual and the Poké Ball Cannon are proposed to the Trainers who have them.
+- The window gives the chance to capture, and rolls the Accuracy and the Capture Roll, or takes the dice of the table.
+- The Pokémon captured goes to the party or the storage with its Nature, Abilities, Gender, Loyalty, Injuries and latest Moves. The Game Master can also have it caught anyway.
+- A capture, a hatching or an evolution that brings a new species proposes the Experience of the Trainer (Core p. 461).
+- Legendary Pokémon are marked. The rules of captures, Disposition, fishing and mounts are in full text.
+
 ## v0.4.173
 - The Inventory Bag moves to its own tab, INVENTORY & NOTES. Equipment cards stay in EQUIPMENT & MOVES, under their sockets.
 - The bag adds items from a search field, with their price. BUY takes it from the cash. The same item again raises its quantity, and an item that isn't in the books can be put in any category.

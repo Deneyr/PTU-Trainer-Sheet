@@ -94,6 +94,8 @@ items:
   - id: type-study-manual
     name: Type Study Manual
     group: Pokémon Education Books
+    variants: Type
+    capture: {modifier: -5, when: {typeOfVariant: true}, skill: {name: Pokémon Education, rank: Novice}}
     effect: |-
       These Books focus on one particular Pokémon Type.
       » Rank 1 – Novice Pokémon Education: You gain a -5 Bonus on Capture Checks against the studied Type.
@@ -111,6 +113,7 @@ items:
   - id: fishing-101
     name: Fishing 101
     group: Survival Books
+    capture: {modifier: -10, group: snare, skill: {name: Survival, rank: Novice}, ask: "You fished it up"}
     effect: |-
       A good way to waste an afternoon sitting at the side of a boat.
       » Rank 1 – Novice Survival: You gain the Snare Capture Technique, but it only applies to Pokémon you have fished up.
@@ -143,6 +146,7 @@ items:
   - id: poke-ball-technical-manual
     name: Poké Ball Technical Manual
     group: Technology Education Books
+    capture: {accuracy: 2, skill: {name: Technology Education, rank: Expert}, ask: "A Poké Ball you crafted"}
     effect: |-
       Your all-in-one guide to balls.
       » Rank 1 – Novice Technology Education: Your material costs for crafting Poké Balls of any variety are reduced by 10%.

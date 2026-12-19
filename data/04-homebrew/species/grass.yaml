@@ -290,6 +290,7 @@
 - id: tapu-bulu
   name: Tapu Bulu
   types: [Grass, Fairy]
+  legendary: true
   baseStats: {HP: 7, Attack: 13, Defense: 12, Special Attack: 9, Special Defense: 10, Speed: 8}
   abilities: {basic: [grassy-surge], advanced: [telepathy, mold-breaker, shell-shield], high: [abominable]}
   evolution: [{stage: 1, species: Tapu Bulu}]
@@ -781,6 +782,7 @@
 - id: iron-leaves
   name: Iron Leaves
   types: [Grass, Psychic]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 9, Special Attack: 7, Special Defense: 11, Speed: 10}
   abilities: {basic: [quark-drive], advanced: [radiant-beam, inner-focus, justified], high: [sharpness]}
   evolution: [{stage: 1, species: Iron Leaves}]
@@ -864,6 +866,7 @@
 - id: ogerpon
   name: Ogerpon
   types: [Grass]
+  legendary: true
   baseStats: {HP: 8, Attack: 12, Defense: 8, Special Attack: 6, Special Defense: 10, Speed: 11}
   abilities: {basic: [embody-aspect], advanced: [sturdy, needles, accelerate], high: [tera-cudgel]}
   evolution: [{stage: 1, species: Ogerpon}]

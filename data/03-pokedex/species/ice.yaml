@@ -474,6 +474,7 @@
 - id: articuno
   name: Articuno
   types: [Ice, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 10, Special Attack: 10, Special Defense: 13, Speed: 9}
   abilities: {basic: [pressure, winters-kiss], advanced: [snow-warning, snow-cloak], high: [frostbite]}
   evolution: [{stage: 1, species: Articuno}]
@@ -499,6 +500,7 @@
 - id: regice
   name: Regice
   types: [Ice]
+  legendary: true
   baseStats: {HP: 8, Attack: 5, Defense: 10, Special Attack: 10, Special Defense: 20, Speed: 5}
   abilities: {basic: [clear-body], advanced: [ice-body, battle-armor, freezing-point], high: [unaware]}
   evolution: [{stage: 1, species: Regice}]

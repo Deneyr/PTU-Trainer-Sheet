@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.173</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.174</span>
     </div>
   </header>
   <main class="shell">
@@ -228,7 +228,7 @@
         </div>
         <div class="pokemon-party-top">
           <section class="pokemon-party-card party-deck" aria-labelledby="partyDeckTitle">
-            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(0 / 6)</span><button type="button" class="pokemon-action" data-open-nursery>EGGS<span id="eggCount"></span></button><button type="button" class="pokemon-action" data-open-training>TRAINING &amp; EXP</button></h2>
+            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(0 / 6)</span><button type="button" class="pokemon-action" data-open-capture>CAPTURE</button><button type="button" class="pokemon-action" data-open-nursery>EGGS<span id="eggCount"></span></button><button type="button" class="pokemon-action" data-open-training>TRAINING &amp; EXP</button></h2>
             <div class="party-deck-slots" id="partyDeckSlots"></div>
           </section>
           <section class="pokemon-party-card pokemon-storage" aria-labelledby="pokemonStorageTitle">
@@ -269,7 +269,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.173</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.174</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -354,6 +354,15 @@
       <div class="training-content" id="nurseryContent"></div>
     </div>
   </dialog>
+  <dialog id="captureDialog" class="equipment-card-dialog" aria-labelledby="captureTitle">
+    <div class="growth-body">
+      <header class="equipment-card-form-head">
+        <div><span class="eyebrow">WILD POKÉMON</span><h2 id="captureTitle">Capture</h2></div>
+        <button class="equipment-card-form-close" type="button" data-close-capture aria-label="Close">×</button>
+      </header>
+      <div class="training-content" id="captureContent"></div>
+    </div>
+  </dialog>
   <dialog id="learnDialog" class="equipment-card-dialog learn-dialog" aria-labelledby="learnTitle">
     <div class="learn-body">
       <header class="equipment-card-form-head">
@@ -393,6 +402,7 @@
   <script src="feature-engine.js"></script>
   <script src="item-engine.js"></script>
   <script src="pokemon-engine.js"></script>
+  <script src="capture-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

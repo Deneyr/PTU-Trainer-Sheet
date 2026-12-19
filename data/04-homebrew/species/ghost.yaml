@@ -178,6 +178,7 @@
 - id: spectrier
   name: Spectrier
   types: [Ghost]
+  legendary: true
   baseStats: {HP: 10, Attack: 7, Defense: 6, Special Attack: 15, Special Defense: 8, Speed: 13}
   abilities: {basic: [grim-neigh], advanced: [pressure, weird-power, sprint], high: [fade-away]}
   evolution: [{stage: 1, species: Spectrier}]

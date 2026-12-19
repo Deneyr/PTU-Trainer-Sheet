@@ -918,6 +918,7 @@
 - id: heatran
   name: Heatran
   types: [Fire, Steel]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 11, Special Attack: 13, Special Defense: 11, Speed: 8}
   abilities: {basic: [flash-fire], advanced: [flame-body, sun-blanket, thermosensitive], high: [magma-armor]}
   evolution: [{stage: 1, species: Heatran}]
@@ -943,6 +944,7 @@
 - id: moltres
   name: Moltres
   types: [Fire, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 10, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 9}
   abilities: {basic: [pressure, flash-fire], advanced: [drought, flame-body], high: [white-flame]}
   evolution: [{stage: 1, species: Moltres}]
@@ -967,6 +969,7 @@
 - id: entei
   name: Entei
   types: [Fire]
+  legendary: true
   baseStats: {HP: 12, Attack: 12, Defense: 9, Special Attack: 9, Special Defense: 8, Speed: 10}
   abilities: {basic: [pressure, flash-fire], advanced: [sprint, run-away], high: [speed-boost]}
   evolution: [{stage: 1, species: Entei}]
@@ -993,6 +996,7 @@
 - id: ho-oh
   name: Ho-Oh
   types: [Fire, Flying]
+  legendary: true
   baseStats: {HP: 11, Attack: 13, Defense: 9, Special Attack: 11, Special Defense: 15, Speed: 9}
   abilities: {basic: [pressure], advanced: [regenerator, sun-blanket, weird-power], high: [life-force]}
   evolution: [{stage: 1, species: Ho-Oh}]

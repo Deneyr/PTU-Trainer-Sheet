@@ -69,6 +69,7 @@
   name: Zacian Hero Of Many Battles Forme
   species: Zacian
   types: [Fairy]
+  legendary: true
   baseStats: {HP: 9, Attack: 13, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 14}
   abilities: {basic: [intrepid-sword], advanced: [defiant, mold-breaker, fade-away], high: [tough-claws]}
   evolution: [{stage: 1, species: Zacian}]
@@ -91,6 +92,7 @@
   name: Zacian Crowned Sword Forme
   species: Zacian
   types: [Fairy, Steel]
+  legendary: true
   baseStats: {HP: 9, Attack: 17, Defense: 12, Special Attack: 8, Special Defense: 12, Speed: 15}
   abilities: {basic: [intrepid-sword], advanced: [defiant, mold-breaker, sprint], high: [tough-claws]}
   evolution: [{stage: 1, species: Zacian}]
@@ -113,6 +115,7 @@
   name: Enamorus Incarnate Forme
   species: Enamorus
   types: [Fairy, Flying]
+  legendary: true
   baseStats: {HP: 7, Attack: 12, Defense: 7, Special Attack: 14, Special Defense: 8, Speed: 11}
   abilities: {basic: [healer], advanced: [frisk, pride, confidence], high: [misty-surge]}
   evolution: [{stage: 1, species: Enamorus}]
@@ -134,6 +137,7 @@
   name: Enamorus Therian Forme
   species: Enamorus
   types: [Fairy, Flying]
+  legendary: true
   baseStats: {HP: 7, Attack: 12, Defense: 11, Special Attack: 14, Special Defense: 10, Speed: 5}
   abilities: {basic: [overcoat], advanced: [frisk, pride, contrary], high: [misty-surge]}
   evolution: [{stage: 1, species: Enamorus}]

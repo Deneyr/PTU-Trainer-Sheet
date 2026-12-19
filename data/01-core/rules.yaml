@@ -1078,6 +1078,101 @@
         partly permanent, especially on Pokémon with a Base Stat Total of over 60 or so.
   sourcePage: "213"
 
+- id: capturing-pokemon
+  name: Capturing Pokémon
+  group: Managing Pokémon
+  effect: >-
+    Typically, Capturing Pokémon is a two-step process requiring some Poké Balls.
+
+    Poké Balls can be thrown as a Standard Action, as an AC6 Status Attack Roll, with a range equal to 4 plus your
+    Athletics Rank. Poké Balls that fail to hit their target land on the terrain behind the target Pokémon harmlessly,
+    and will usually land without breaking.
+
+    If you roll a Natural 20 on this Accuracy Check, subtract -10 from the Capture Roll.
+
+    Once the Poké Ball hits, you must roll the Capture Roll. Roll 1d100, and subtract the Trainer’s Level, and any
+    modifiers from equipment or Features.
+
+    If you roll under or equal to the Pokémon’s Capture Rate, the Pokémon is Captured! A natural roll of 100 always
+    captures the target without fail.
+  items:
+    - name: Calculating Capture Rates
+      text: >-
+        A Pokémon’s Capture Rate depends on its Level, Hit Points, Status Afflictions, Evolutionary Stage, and Rarity.
+
+        First, begin with 100. Then subtract the Pokémon’s Level x2.
+
+        Next, look at the Pokémon’s current Hit Points. If the Pokémon is above 75% Hit Points, subtract 30 from the
+        Pokémon’s Capture Rate. If the Pokémon is at 75% Hit Points or lower, subtract 15 from the Pokémon’s Capture
+        Rate. If the Pokémon is at 50% or lower, the Capture Rate is unmodified. If the Pokémon is at 25% Hit Points or
+        lower, add a total of +15 to the Pokémon’s Capture Rate. And if the Pokémon is at exactly 1 Hit Point, add a
+        total of +30 to the Pokémon’s Capture Rate. Pokémon reduced to 0 Hit Points or less cannot be captured. Poké
+        Balls will simply fail to attempt to energize them.
+
+        Next, look at the Pokémon’s Evolutionary Stage. If the Pokémon has two evolutions remaining, add +10 to the
+        Pokémon’s Capture Rate. If the Pokémon has one evolution remaining, don’t change the Capture Rate. If the
+        Pokémon has no evolutions remaining, subtract 10 from the Pokémon’s Capture Rate.
+
+        Next, consider the Pokémon’s Rarity. Shiny Pokémon subtract 10 from the Pokémon’s Capture Rate. Legendary
+        Pokémon subtract 30 from the Pokémon’s Capture Rate.
+
+        And last, consider any Status Afflictions and Injuries. Persistent Conditions add +10 to the Pokémon’s Capture
+        Rate; Injuries and Volatile Conditions add +5. Additionally, Stuck adds +10 to Capture Rate, and Slow adds +5.
+    - name: Examples
+      text: >-
+        A level 10 Pikachu that is at 70% Hit Points and Confused would have a Capture Rate of 70. Math: Level (+80),
+        Health (-15), One Evolution (+0), Confused (+5)
+
+        A Shiny level 30 Caterpie that is at 40% Hit Points and has one injury would have a Capture Rate of 45. Math:
+        Level (+40), Health (+0), Two Evolutions (+10), Shiny (-10), Injury (+5).
+
+        A level 80 Hydreigon that is at exactly 1 Hit Point, and is Burned, Poisoned, and has one Injury would have a
+        Capture Rate of -15. Math: Level (-60), Health (+30), No Evolutions (-10), Burned (+10), Poisoned (+10), Injury
+        (+5).
+    - name: Adjustments
+      text: >-
+        GMs should of course feel free to make adjustments to a Pokémon’s Capture Rate. If a Pokémon WANTS to be caught,
+        the Capture shouldn’t fail, for example. Or if a Pokémon is simply way too powerful compared to average level of
+        Pokémon held by PCs, the roll may fail even when it otherwise might not. If a species is particularly rare or
+        common in your setting, you may create your own Rarity modifier.
+  sourcePage: "214"
+
+- id: pokemon-disposition
+  name: Pokémon Disposition
+  group: Managing Pokémon
+  effect: >-
+    Not all encounters with Wild Pokémon have to end in battle. Trainers may choose to help them out, befriend them, or
+    seek their aid without capturing them. Pokémon can be tricky and difficult to predict, but as with most things in
+    life, being friendly and open generally helps when trying to avoid hostile interactions.
+
+    Wild Pokémon have 6 different Dispositions towards Trainers or a group of Trainers, ranging from Very Friendly to
+    Very Hostile.
+
+    Very Friendly or Friendly Pokémon will try to interact with trainers. Neutral Pokémon will likely just continue
+    about their business, either ignoring or casually observing the Trainers. Fearful Pokémon will be very wary of nearby
+    trainers, or may try to run away or hide. Hostile or Very Hostile Pokémon will likely stand their ground stubbornly
+    against any incursions, try to run the trainers off, or outright attack them.
+
+    The vast majority of Wild Pokémon will begin at Neutral, Fearful, or Hostile towards random Trainers in their
+    territory. Helping Wild Pokémon with problems or bribing them with food may improve their disposition, to the GM’s
+    discretion. If Pokémon are made Friendly or Very Friendly, they may even ask to be caught without a fight, but not
+    always. Attacking Pokémon or attacking their friends or family will likely ruin a Pokémon’s disposition towards you.
+    Some acts may be enough to go from Neutral straight to Very Hostile with little chance of redemption – hurting or
+    killing a Pokémon’s baby, for example.
+
+    As a Standard Action, Trainers may make a Charm Check to try to improve a Wild Pokémon’s Disposition one step; Very
+    Hostile to Hostile, Hostile to Neutral, Fearful to Neutral, Neutral to Friendly, and Friendly to Very Friendly. The
+    DC of the Charm Check depends on the initial disposition of the Pokémon. If you fail, you cannot try again to improve
+    your disposition through a Charm check, but other actions such as providing food or helping the Pokémon out may raise
+    disposition automatically or at least let you try again, to your GM’s discretion.
+  items:
+    - {name: Friendly, text: Charm DC 15}
+    - {name: Neutral, text: Charm DC 12}
+    - {name: Fearful, text: Charm DC 8}
+    - {name: Hostile, text: Charm DC 15}
+    - {name: Very Hostile, text: Charm DC 30}
+  sourcePage: "215"
+
 - id: pokemon-fossils
   name: Pokémon Fossils
   group: Managing Pokémon
@@ -1133,6 +1228,101 @@
         to find in these areas. Trainers may have to find multiple pieces of a Fossil and reassemble them before revival
         is possible.
   sourcePage: "216"
+
+- id: fishing
+  name: Fishing
+  group: Managing Pokémon
+  effect: >-
+    Fishing is always a relaxing way to spend the afternoon. With a good fishing rod and some bait or a lure, it’s an easy
+    way to catch some Water-Type Pokémon.
+
+    What you can fish up depends on your Fishing Rod. There are three types of rods: Old Rods, Good Rods, and Super Rods.
+
+    Old Rods are capable only of fishing up small, unevolved Pokémon at level 10 or under. Good Rods may catch unevolved
+    Pokémon of a Level to your GM’s discretion. Super Rods may catch Pokémon of any size and evolutionary stage, to your
+    GM’s discretion.
+
+    To fish, you must attach Bait or a Fishing Lure to the end of your rope, then cast your line. Roll 1d20 every 5
+    minutes. If you roll 15 or over, a Wild Pokémon is on the line! If you roll 3 times without success, the bait is used
+    up – lures may continue to be used though.
+
+    Then you must make an Athletics Check with a DC of 8. If you succeed, you manage to reel the Pokémon in. From there,
+    you may try to catch the Pokémon in a Hand Net, or a Poké Ball. The Pokémon may attempt to attack you or your allies,
+    so it’s usually smart to keep a Pokémon handy when fishing.
+
+    If you fail your Athletics Check, roll 1d20. On a result of 10 or lower, the Pokémon got away with your Lure. Bait is
+    always lost upon a failed Athletics Check.
+  items:
+    - name: GM Tips
+      text: >-
+        Here’s a handy list of unevolved Pokémon that are commonly found in Fresh or Salt Water via fishing. Feel free to
+        add or remove Pokémon, based on your current location. Whether you choose the Pokémon that are fished or roll
+        randomly is up to you!
+    - name: Fresh Water
+      text: Poliwag, Shellder, Goldeen, Magikarp, Carvanha, Barboach, Corphish, Finneon, Tympole, Basculin
+    - name: Salt Water
+      text: >-
+        Tentacool, Shellder, Krabby, Horsea, Staryu, Magikarp, Remoraid, Carvanha, Feebas, Luvdisc, Shellos, Finneon,
+        Frillish, Skrelp, Clauncher
+  sourcePage: "217"
+
+- id: pokemon-as-mounts
+  name: Pokémon as Mounts
+  group: Managing Pokémon
+  effect: >-
+    Riding certain Pokémon might seem intuitive; Ponyta are obviously built for it! Others, not so much. We have included
+    a Mountable Capability to mark some Pokémon that may be mountable. However, Mountable is a suggestion and not a hard
+    and fast rule. Ultimately, whether a Pokémon can serve as a mount or not is up to your GM, so here are some things to
+    consider for GMs who wish to consider other options.
+  items:
+    - name: Size
+      text: >-
+        If a Pokémon is too small, it wouldn’t make sense for a trainer to be riding it, when their legs are dragging on
+        the ground. This could be confusing for certain species of Pokémon, but a quick look at the Pokémon’s Level should
+        serve as a hint as to whether or not the Pokémon is too small for you. For example, a Ponyta around Level 20 or
+        25, can serve as a mount. Ponyta may not be very tall, but it can support an average sized human considering its
+        shape and its legs that are built to lift itself with little burden and quickly move around. However, a newly born
+        Ponyta should not be able to lift a person. It would be very tiny. Another example would be an Onix. Onix could
+        easy serve as an entire party’s Mount. However, a newly born Onix would not be able to serve as even one person’s
+        Mount as it would probably be no longer than a meter. Also consider that the size listed in the Pokédex is the
+        average size for a species. Particularly old specimens or special ones your GM creates may be much larger and more
+        easily used as transportation.
+    - name: Power
+      text: >-
+        If a Pokémon is large, but is as light as a feather or weak as a twig, it probably cannot carry your weight and
+        keep itself up as well. This would be most obvious for a Sky Mount. If the Pokémon’s Power is one or two, there
+        should be no circumstance in which the Pokémon would be able to carry your weight on their body.
+    - name: Equipment
+      text: >-
+        Some Pokémon might not ever be able to be a Mount, by itself. However, with a couple of Pokémon, such as a
+        Nidorino and a Nidorina, some rope to use as reigns, a sled and some training, you could have a single mount
+        between the two Pokémon. A school of Magikarp could hold a mattress up and make a raft. Several creative
+        combinations of tools and Pokémon could create modes of transportation.
+    - name: Using Mounts in Battle
+      text: >-
+        » Mounting a Pokémon is a Standard Action with an Acrobatics or Athletics Check with a DC of 10.
+
+        » If your Acrobatics or Athletics is at least Expert, then you may Mount your Pokémon as part of your Shift as a
+        Free Action, so long as you can move at least 2 meters before getting onto your Pokémon.
+
+        » Pokémon take any penalties from carrying Heavy or Staggering weight as normal.
+
+        » When mounted on a Pokémon, you may Shift during your Trainer turn using your Mount’s Movement Capabilities
+        instead of your own. During Pokémon turns, your Mount may use any unused movement to Shift, and may take a
+        Standard Action as normal if you use your Pokémon turn on it.
+
+        » If either you or your Pokémon who is being used as a Mount are hit by a damaging attack that deals damage equal
+        or greater to 1/4th of the target’s Max Hit Points, or are hit by a move with a Push Effect, you must make an
+        Acrobatics or Athletics Check with a DC of 10 to remain mounted.
+
+        » If a rider’s mount hurts itself in Confusion, the rider must make an Acrobatics or Athletics Check with a DC of
+        10 to remain mounted.
+
+        » You may use your Mount to Shift on your turn while using your Pokémon turn to order another Pokémon in battle.
+
+        » It is very easy for you and your Pokémon to Intercept attacks for each other while you are Mounted due to the
+        lack of distance. See page 242 for details on the Intercept Maneuvers.
+  sourcePage: "218"
 
 - id: pokemon-experience
   name: Calculating Pokémon Experience

@@ -758,6 +758,7 @@
 - id: zapdos
   name: Zapdos
   types: [Electric, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 13, Special Defense: 9, Speed: 10}
   abilities: {basic: [pressure, lightning-rod], advanced: [drizzle, keen-eye], high: [sequence]}
   evolution: [{stage: 1, species: Zapdos}]
@@ -783,6 +784,7 @@
 - id: raikou
   name: Raikou
   types: [Electric]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 8, Special Attack: 12, Special Defense: 10, Speed: 12}
   abilities: {basic: [pressure, volt-absorb], advanced: [sprint, run-away], high: [speed-boost]}
   evolution: [{stage: 1, species: Raikou}]
@@ -810,6 +812,7 @@
   name: Thundurus Incarnate Forme
   species: Thundurus
   types: [Electric, Flying]
+  legendary: true
   baseStats: {HP: 8, Attack: 12, Defense: 7, Special Attack: 13, Special Defense: 8, Speed: 11}
   abilities: {basic: [prankster], advanced: [frisk, pride, lightning-rod], high: [drizzle]}
   evolution: [{stage: 1, species: Thundurus}]
@@ -836,6 +839,7 @@
   name: Thundurus Therian Forme
   species: Thundurus
   types: [Electric, Flying]
+  legendary: true
   baseStats: {HP: 8, Attack: 11, Defense: 7, Special Attack: 15, Special Defense: 8, Speed: 10}
   abilities: {basic: [volt-absorb], advanced: [frisk, pride, lightning-rod], high: [drizzle]}
   evolution: [{stage: 1, species: Thundurus}]

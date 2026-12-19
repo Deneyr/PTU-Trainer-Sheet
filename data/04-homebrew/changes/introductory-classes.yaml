@@ -31,6 +31,7 @@ changes:
     id: gotta-catch-em-all-capture-specialist
     set:
       activation: Static
+      capture: {stacks: 3}
       effect: Every time you Capture a Wild Pokémon that is a member of an evolutionary family of which you own no other Pokémon, you gain 1 Collector Stack. Whenever you make a Capture Roll, you may spend up to three Collector Stacks to gain an equal bonus to your Capture Roll, or you may spend three Collector Stacks to re-roll entirely.
     unset: [trigger]
     note: Erratum of September 2015.

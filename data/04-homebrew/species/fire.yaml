@@ -72,6 +72,7 @@
 - id: volcanion
   name: Volcanion
   types: [Fire, Water]
+  legendary: true
   baseStats: {HP: 8, Attack: 11, Defense: 12, Special Attack: 13, Special Defense: 9, Speed: 7}
   abilities: {basic: [water-absorb], advanced: [fiery-crash, spray-down, sheer-force], high: [heat-mirage]}
   evolution: [{stage: 1, species: Volcanion}]
@@ -481,6 +482,7 @@
 - id: gouging-fire
   name: Gouging Fire
   types: [Fire, Dragon]
+  legendary: true
   baseStats: {HP: 11, Attack: 12, Defense: 12, Special Attack: 7, Special Defense: 9, Speed: 9}
   abilities: {basic: [protosynthesis], advanced: [pressure, weird-power, tower-shield], high: [absorb-force]}
   evolution: [{stage: 1, species: Gouging Fire}]

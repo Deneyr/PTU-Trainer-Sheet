@@ -119,6 +119,7 @@
   name: Articuno Galar
   species: Articuno
   types: [Psychic, Flying]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 9, Special Attack: 13, Special Defense: 10, Speed: 10}
   abilities: {basic: [competitive, keen-eye], advanced: [{ability: type-aura, choice: Psychic}, perception], high: [beam-cannon]}
   evolution: [{stage: 1, species: Articuno, form: Galar}]
@@ -163,6 +164,7 @@
 - id: tapu-lele
   name: Tapu Lele
   types: [Psychic, Fairy]
+  legendary: true
   baseStats: {HP: 7, Attack: 9, Defense: 8, Special Attack: 13, Special Defense: 12, Speed: 10}
   abilities: {basic: [psychic-surge], advanced: [telepathy, cruelty, shell-shield], high: [flutter]}
   evolution: [{stage: 1, species: Tapu Lele}]
@@ -184,6 +186,7 @@
 - id: cosmog
   name: Cosmog
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 4, Attack: 3, Defense: 3, Special Attack: 3, Special Defense: 3, Speed: 4}
   abilities: {basic: [unaware], advanced: [run-away, rally, snuggle], high: [transporter]}
   evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}, {stage: 3, species: Lunala, minLevel: 50, condition: Moon Stone, item: moon-stone}]
@@ -203,6 +206,7 @@
 - id: cosmoem
   name: Cosmoem
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 4, Attack: 3, Defense: 13, Special Attack: 3, Special Defense: 13, Speed: 4}
   abilities: {basic: [unaware], advanced: [sturdy, battle-armor, filter], high: [wonder-guard]}
   evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}, {stage: 3, species: Lunala, minLevel: 50, condition: Moon Stone, item: moon-stone}]
@@ -223,6 +227,7 @@
 - id: solgaleo
   name: Solgaleo
   types: [Psychic, Steel]
+  legendary: true
   baseStats: {HP: 14, Attack: 14, Defense: 11, Special Attack: 11, Special Defense: 9, Speed: 10}
   abilities: {basic: [full-metal-body], advanced: [illuminate, heatproof, sunglow], high: [bulletproof]}
   evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}]
@@ -245,6 +250,7 @@
 - id: lunala
   name: Lunala
   types: [Psychic, Ghost]
+  legendary: true
   baseStats: {HP: 14, Attack: 12, Defense: 9, Special Attack: 14, Special Defense: 11, Speed: 10}
   abilities: {basic: [shadow-shield], advanced: [infiltrator, sacred-bell, starlight], high: [fade-away]}
   evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Lunala, minLevel: 50, condition: Moon Stone, item: moon-stone}]
@@ -267,6 +273,7 @@
 - id: necrozma
   name: Necrozma
   types: [Psychic]
+  legendary: true
   baseStats: {HP: 10, Attack: 11, Defense: 10, Special Attack: 13, Special Defense: 9, Speed: 8}
   abilities: {basic: [prism-armor], advanced: [{options: [sunglow, starlight]}, solar-power, chlorophyll], high: [beam-cannon]}
   evolution: [{stage: 1, species: Necrozma}]
@@ -289,6 +296,7 @@
   name: Necrozma Dusk Mane
   species: Necrozma
   types: [Psychic, Steel]
+  legendary: true
   baseStats: {HP: 10, Attack: 16, Defense: 13, Special Attack: 11, Special Defense: 11, Speed: 8}
   abilities: {basic: [prism-armor], advanced: [{options: [sunglow, starlight]}, solar-power, chlorophyll], high: [beam-cannon]}
   evolution: [{stage: 1, species: Necrozma}]
@@ -313,6 +321,7 @@
   name: Necrozma Dawn Wings
   species: Necrozma
   types: [Psychic, Ghost]
+  legendary: true
   baseStats: {HP: 10, Attack: 11, Defense: 11, Special Attack: 16, Special Defense: 13, Speed: 8}
   abilities: {basic: [prism-armor], advanced: [{options: [sunglow, starlight]}, solar-power, chlorophyll], high: [beam-cannon]}
   evolution: [{stage: 1, species: Necrozma}]
@@ -470,6 +479,7 @@
 - id: calyrex
   name: Calyrex
   types: [Psychic, Grass]
+  legendary: true
   baseStats: {HP: 10, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 8, Speed: 8}
   abilities: {basic: [unnerve], advanced: [battle-armor, blessed-touch, regal-challenge], high: [splendorous-rider]}
   evolution: [{stage: 1, species: Calyrex}]
@@ -492,6 +502,7 @@
   name: Calyrex Ice Rider
   species: Calyrex
   types: [Psychic, Ice]
+  legendary: true
   baseStats: {HP: 10, Attack: 17, Defense: 15, Special Attack: 9, Special Defense: 13, Speed: 5}
   abilities: {basic: [unnerve], advanced: [battle-armor, blessed-touch, regal-challenge], high: [splendorous-rider]}
   evolution: [{stage: 1, species: Calyrex, condition: Mounting Glastrier}]
@@ -514,6 +525,7 @@
   name: Calyrex Shadow Rider
   species: Calyrex
   types: [Psychic, Ghost]
+  legendary: true
   baseStats: {HP: 10, Attack: 9, Defense: 8, Special Attack: 17, Special Defense: 10, Speed: 15}
   abilities: {basic: [unnerve], advanced: [battle-armor, blessed-touch, regal-challenge], high: [splendorous-rider]}
   evolution: [{stage: 1, species: Calyrex, condition: Mounting Spectrier}]

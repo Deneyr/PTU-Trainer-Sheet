@@ -397,6 +397,7 @@
 - id: registeel
   name: Registeel
   types: [Steel]
+  legendary: true
   baseStats: {HP: 8, Attack: 8, Defense: 15, Special Attack: 8, Special Defense: 15, Speed: 5}
   abilities: {basic: [clear-body], advanced: [light-metal, battle-armor, unbreakable], high: [unaware]}
   evolution: [{stage: 1, species: Registeel}]
@@ -422,6 +423,7 @@
 - id: cobalion
   name: Cobalion
   types: [Steel, Fighting]
+  legendary: true
   baseStats: {HP: 9, Attack: 9, Defense: 13, Special Attack: 9, Special Defense: 7, Speed: 11}
   abilities: {basic: [justified], advanced: [sprint, inner-focus, discipline], high: [courage]}
   evolution: [{stage: 1, species: Cobalion}]
@@ -447,6 +449,7 @@
 - id: jirachi
   name: Jirachi
   types: [Steel, Psychic]
+  legendary: true
   baseStats: {HP: 10, Attack: 10, Defense: 10, Special Attack: 10, Special Defense: 10, Speed: 10}
   abilities: {basic: [serene-grace], advanced: [wishmaster, deep-sleep, life-force], high: [wonder-skin]}
   evolution: [{stage: 1, species: Jirachi}]
@@ -471,6 +474,7 @@
 - id: dialga
   name: Dialga
   types: [Steel, Dragon]
+  legendary: true
   baseStats: {HP: 10, Attack: 12, Defense: 12, Special Attack: 15, Special Defense: 10, Speed: 9}
   abilities: {basic: [probability-control], advanced: [synchronize, telepathy, pressure], high: [heavy-metal]}
   evolution: [{stage: 1, species: Dialga}]

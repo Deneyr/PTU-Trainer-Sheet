@@ -600,6 +600,7 @@
 - id: darkrai
   name: Darkrai
   types: [Dark]
+  legendary: true
   baseStats: {HP: 7, Attack: 9, Defense: 9, Special Attack: 14, Special Defense: 9, Speed: 13}
   abilities: {basic: [bad-dreams], advanced: [insomnia, soulstealer, dark-art], high: [fade-away]}
   evolution: [{stage: 1, species: Darkrai}]
@@ -625,6 +626,7 @@
 - id: yveltal
   name: Yveltal
   types: [Dark, Flying]
+  legendary: true
   baseStats: {HP: 13, Attack: 13, Defense: 10, Special Attack: 13, Special Defense: 10, Speed: 10}
   abilities: {basic: [{ability: type-aura, choice: Dark}], advanced: [mold-breaker, pressure, cruelty], high: [soulstealer]}
   evolution: [{stage: 1, species: Yveltal}]
