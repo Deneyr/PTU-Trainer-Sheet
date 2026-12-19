@@ -26,13 +26,6 @@ test('wallpaper is resized, compressed and persisted locally, separately from tr
   assert.match(js, /loadWallpaper\(\)/);
 });
 
-test('wallpaper styling layers a restrained dark gradient above the selected image', () => {
-  assert.match(css, /body::before[^}]*var\(--user-wallpaper,none\)/s);
-  assert.match(css, /body::after[^}]*linear-gradient/s);
-  assert.match(css, /backdrop-filter:blur\(14px\)/);
-  assert.match(css, /\.wallpaper-dialog::backdrop/);
-});
-
 test('wallpaper intensity spans 0–100% and preserves a saved zero value', () => {
   assert.match(html, /id=\"wallpaperIntensity\"[^>]*min=\"0\" max=\"100\"/);
   assert.match(js, /Math\.max\(0,Math\.min\(100,/);

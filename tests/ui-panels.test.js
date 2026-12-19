@@ -7,7 +7,6 @@ const catalog=context.window.PTU_CATALOG;
 const categories=[...new Set(catalog.edges.map(edge=>edge.category||'Other'))].sort();
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(categories.includes(category),`Missing Edge category ${category}`);
 const app=fs.readFileSync('app.js','utf8');
-const styles=fs.readFileSync('styles.css','utf8');
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(app.includes(category==='Pokémon Training'?"'Pokémon Training':":`${category}:`),`No Edge panel metadata for ${category}`);
 const html=fs.readFileSync('index.html','utf8');
 for(const id of ['edgesList','partyManagement','itemsGear','inventoryItemGrid','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
@@ -38,9 +37,6 @@ const categoryCounts=Object.fromEntries(['Pokémon Raising and Battling','Traini
 assert.deepEqual(categoryCounts, {'Pokémon Raising and Battling':5,Training:4,Orders:7,Combat:8,Other:6}, 'Core General Feature categories match the 30 entries in the rulebook');
 assert.equal(catalog.features.find(feature=>feature.id==='arcane-training')?.category,'Other', 'The optional Game of Throhs Arcane Training Feature remains in Other');
 assert.deepEqual([...new Set(generalFeatures.map(feature=>feature.category))].sort(),['Combat','Orders','Other','Pokémon Raising and Battling','Training'].sort(), 'The Core General Features catalogue contains exactly the five intended categories');
-assert.match(styles, /v0\.4\.131 — keep General Features in the independent right-hand workspace column/);
-assert.match(styles, /dashboard\[data-active-tab="trainerClasses"\] \.general-features-panel\{\s*grid-column:3;grid-row:1/);
-assert.match(styles, /@media\(max-width:1120px\)\{\s*\.dashboard\[data-active-tab="trainerClasses"\] \.general-features-panel\{grid-column:2;grid-row:2\}/);
 assert(!catalog.features.some(feature=>feature.category==='Training and Orders'), 'The catalogue no longer exposes the redundant category');
 assert(app.includes('data-feature-add'), 'General Features use a fixed add action');
 assert(app.includes('featureCatalogOptions'), 'General Feature search offers catalogue autocomplete');
@@ -57,9 +53,6 @@ console.log(`UI panel structure: ${categories.length} catalog categories, 6 pres
 assert(app.includes("if(!item.repeatable&&state.edges.some("), 'rank progression Skill Edges can be acquired more than once for different Skills');
 assert(app.includes('class="entry-name">${esc(item.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
 assert(app.includes("if(t.dataset.key==='name'&&String(entry?.name||'').trim())return"), 'acquired catalogue names cannot be edited in place');
-assert(stylesHasClassFlow(), 'Class cards use a stable vertical flow so a newly added class cannot be hidden by grid sizing');
-function stylesHasClassFlow(){const css=fs.readFileSync('styles.css','utf8');return css.includes('.dashboard[data-active-tab="trainerClasses"] .classes-build-panel #classesList{\n  display:flex !important;flex-direction:column;align-items:stretch;gap:18px !important;');}
-assert(fs.readFileSync('styles.css','utf8').includes('.edges-panel .entry-card .validation-item'), 'Edge prerequisite alerts share the General Feature validation treatment');
 
 assert(html.includes('id="classTabs"'), 'Class panel provides a dedicated tab navigation host');
 assert(app.includes('data-class-tab'), 'Class tabs select one active specialization');

@@ -1,0 +1,223 @@
+'use strict';
+
+/* The page as a browser draws it: where the panels are, what can be read and what stands out. It never reads styles.css, so the styles can be
+ * rewritten freely as long as the result is right. `npm run visual` compares the exact look.
+ * Without Chrome on the machine these tests are skipped, except on the CI, where they must run. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { openSite, findChrome } = require('../scripts/visual/browser.js');
+const { WIDTHS, TABS, DIALOGS, RESET, show } = require('../scripts/visual/scenes.js');
+const { trainer } = require('../scripts/visual/trainer.js');
+
+const skip = !findChrome() && !process.env.CI && 'Google Chrome was not found';
+// Pixels that rounding can add to a size.
+const ROUNDING = 1;
+// Just above each width where the layout changes: this is where it has the least room.
+const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
+
+test('the page in a browser', { skip }, async t => {
+  const site = await openSite(path.resolve(__dirname, '..'));
+  t.after(() => site.close());
+  await site.load(trainer);
+
+  // Opens a tab at a width.
+  async function open(tab, width) {
+    await site.resize(width);
+    await site.run(`${RESET};${show(tab)};undefined`);
+    await site.settle();
+  }
+  // Place of the first visible element of each selector: {left, top, right, bottom, width, height}.
+  async function places(...selectors) {
+    const found = await site.run(`${JSON.stringify(selectors)}.map(selector=>{const element=[...document.querySelectorAll(selector)].find(one=>one.getClientRects().length);if(!element)return null;const {left,top,right,bottom,width,height}=element.getBoundingClientRect();return {left,top,right,bottom,width,height};})`);
+    found.forEach((place, index) => assert.ok(place, `${selectors[index]} is visible`));
+    return found;
+  }
+  // Computed CSS properties of the first element of a selector, or of a part of it such as ::before.
+  const style = (selector, properties, part = null) => site.run(`(()=>{const style=getComputedStyle(document.querySelector(${JSON.stringify(selector)}),${JSON.stringify(part)});return Object.fromEntries(${JSON.stringify([].concat(properties))}.map(name=>[name,style[name]]));})()`);
+  // Number of columns the visible children of an element are in.
+  const columns = selector => site.run(`new Set([...document.querySelector(${JSON.stringify(selector)}).children].filter(child=>child.getClientRects().length).map(child=>Math.round(child.getBoundingClientRect().left))).size`);
+  const beside = (a, b) => a.right <= b.left + ROUNDING && a.top < b.bottom && b.top < a.bottom;
+  const below = (a, b) => b.top >= a.bottom - ROUNDING;
+
+  await t.test('no tab and no window is wider than the screen', async () => {
+    const wide = [];
+    for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) for (const [name, tab] of Object.entries(TABS)) {
+      await open(tab, width);
+      const extra = await site.run('document.documentElement.scrollWidth-innerWidth');
+      if (extra > 0) wide.push(`${name} at ${width}: ${extra}`);
+    }
+    for (const width of [1440, 390, 320]) for (const [name, expression] of Object.entries(DIALOGS)) {
+      await site.resize(width);
+      await site.run(`${RESET};${expression};undefined`);
+      const extra = await site.run("(dialog=>dialog.scrollWidth-dialog.clientWidth)(document.querySelector('dialog[open]'))");
+      if (extra > 0) wide.push(`window ${name} at ${width}: ${extra}`);
+    }
+    assert.deepEqual(wide, []);
+  });
+
+  await t.test('the top bar wraps above the tabs', async () => {
+    for (const width of [1440, 1100, 620, 320]) {
+      await open('trainerHud', width);
+      const [title, actions, bar, tabs] = await places('.brand-title', '.top-actions', '.topbar', '.system-nav');
+      assert.ok(beside(title, actions) || below(title, actions), `title and buttons at ${width}`);
+      assert.ok(below(bar, tabs), `top bar and tabs at ${width}`);
+    }
+  });
+
+  await t.test('the Trainer tab has its panels side by side, then one under the other', async () => {
+    const panels = ['.identity-panel', '.derived-panel', '.capabilities-panel', '.combat-card', '.skill-matrix-card', '.hud-build-summary'];
+    await open('trainerHud', 1440);
+    const [identity, derived, capabilities, combat, matrix, summary] = await places(...panels);
+    assert.ok(below(identity, derived) && beside(derived, capabilities), 'Derived Stats and Capabilities are under the identity');
+    assert.ok(beside(identity, combat) && beside(combat, matrix) && below(matrix, summary));
+    assert.ok(combat.height < summary.bottom - matrix.top, 'Combat Stats is as high as its content, not as its neighbour');
+    await open('trainerHud', 900);
+    const [, , , stats, skills] = await places(...panels);
+    assert.ok(below(stats, skills));
+  });
+
+  await t.test('the headings of the Trainer tab look the same', async () => {
+    await open('trainerHud', 1440);
+    const headings = [];
+    for (const panel of ['.combat-card', '.skill-matrix-card', '.hud-build-summary', '.derived-panel', '.capabilities-panel']) headings.push(await style(`${panel}>.card-title`, ['fontFamily', 'fontWeight', 'color', 'textTransform']));
+    for (const heading of headings) assert.deepEqual(heading, headings[0]);
+  });
+
+  await t.test('Skills & Edges keeps the Skill Matrix under the identity, and the Edges beside', async () => {
+    await open('skillsAndEdges', 1440);
+    const [identity, matrix, edges] = await places('.identity-panel', '.skill-matrix-card', '.edges-panel');
+    assert.ok(below(identity, matrix) && beside(matrix, edges));
+    assert.equal(await columns('.skills-grid'), 1);
+    // The short categories share two columns, and the Skill Edges take the whole width.
+    const [list, skills] = await places('#edgesList', '#edgesList>.edge-category-skill');
+    assert.ok(await columns('#edgesList') === 2 && Math.abs(list.width - skills.width) <= ROUNDING);
+    for (const width of [900, 390]) {
+      await open('skillsAndEdges', width);
+      assert.equal(await columns('#edgesList'), 1, `Edges at ${width}`);
+    }
+  });
+
+  await t.test('General Features are beside the Classes, then under them', async () => {
+    await open('trainerClasses', 1440);
+    let [classes, features] = await places('.classes-build-panel', '.general-features-panel');
+    assert.ok(beside(classes, features));
+    await open('trainerClasses', 1100);
+    [classes, features] = await places('.classes-build-panel', '.general-features-panel');
+    assert.ok(below(classes, features));
+    const cards = await site.run("[...document.querySelectorAll('#classesList>*')].filter(card=>card.getClientRects().length).map(card=>card.getBoundingClientRect().height)");
+    assert.ok(cards.length && cards.every(height => height > 100), 'the open Class shows its content');
+  });
+
+  await t.test('the panels of the builds share one look, and so do the badges of their slots', async () => {
+    const shell = ['backgroundImage', 'borderTopColor', 'borderTopWidth', 'borderTopLeftRadius'], badge = ['color', 'backgroundImage', 'borderTopColor', 'fontSize', 'fontWeight'];
+    await open('trainerClasses', 1440);
+    const classes = await style('.classes-build-panel', shell), features = await style('.feature-slot-count', badge);
+    await open('skillsAndEdges', 1440);
+    assert.deepEqual([await style('.edges-panel', shell), await style('.edge-slot-count', badge)], [classes, features]);
+  });
+
+  await t.test('a problem stands out from what is right', async () => {
+    await open('trainerClasses', 1440);
+    const border = async selector => (await style(selector, 'borderTopColor')).borderTopColor;
+    const [invalid, valid] = [await border('.general-features-panel .entry-card.is-invalid'), await border('.general-features-panel .entry-card:not(.is-invalid):not(.needs-review)')];
+    assert.notEqual(invalid, valid);
+    await open('trainerHud', 1440);
+    const segment = async extra => (await style(`.skill-rank-segment${extra}`, 'backgroundImage')).backgroundImage;
+    assert.notEqual(await segment('.is-edge-boosted'), await segment(':not(.is-edge-boosted)'), 'a Rank given by an Edge');
+  });
+
+  await t.test('a control shows that the keyboard is on it', async () => {
+    await open('trainerHud', 1440);
+    const look = () => style('.skill-rank-segment', ['outlineStyle', 'outlineColor', 'boxShadow', 'borderTopColor']), before = await look();
+    const { root } = await site.send('DOM.getDocument'), { nodeId } = await site.send('DOM.querySelector', { nodeId: root.nodeId, selector: '.skill-rank-segment' });
+    await site.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['focus', 'focus-visible'] });
+    assert.notDeepEqual(await look(), before);
+    await site.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+  });
+
+  await t.test('the Hit Points field looks like text and follows its figure', async () => {
+    await open('trainerHud', 1440);
+    const { borderTopWidth, boxShadow, appearance } = await style('#hpValue', ['borderTopWidth', 'boxShadow', 'appearance']);
+    assert.deepEqual([borderTopWidth, boxShadow, appearance], ['0px', 'none', 'textfield']);
+    const [short] = await places('#hpValue');
+    await site.run("$('hpValue').value='1234';fitHpInput()");
+    const [long] = await places('#hpValue');
+    assert.ok(long.width > short.width && long.width < 120);
+    await site.run('renderDerived()');
+  });
+
+  await t.test('what is read most is large enough', async () => {
+    const small = [];
+    for (const [tab, selector, size] of [
+      ['trainerHud', '.system-nav a', 13], ['trainerHud', '.skill-name', 13], ['trainerHud', '.skill-rank-readout', 11], ['trainerHud', '.derived-metric span', 12], ['trainerHud', '.derived-group-title', 12],
+      ['trainerClasses', '.tree-node-state', 11], ['trainerClasses', '.tree-node-activation', 11], ['skillsAndEdges', '.skill-edge-summary', 13],
+      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.equipment-slot-label>span', 12], ['itemsGear', '.inventory-category-tab', 13]
+    ]) for (const width of [1440, 390]) {
+      await open(tab, width);
+      const found = parseFloat((await style(selector, 'fontSize')).fontSize);
+      if (found < size) small.push(`${selector} at ${width}: ${found}px`);
+    }
+    assert.deepEqual(small, []);
+  });
+
+  await t.test('the sockets of the gear are round, over the Trainer, and the selected one stands out', async () => {
+    await open('equipmentMoves', 1440);
+    const [board, silhouette, socket] = await places('.equipment-board', '.equipment-silhouette', '.equipment-socket');
+    assert.ok(silhouette.height > silhouette.width && silhouette.bottom <= board.bottom + ROUNDING && Math.abs(socket.width - socket.height) <= ROUNDING);
+    // The element drawn on top at the centre of a socket is this socket, not the silhouette or a connector.
+    assert.ok(await site.run("[...document.querySelectorAll('.equipment-socket')].every(socket=>{socket.scrollIntoView({block:'center'});const {left,top,width,height}=socket.getBoundingClientRect();return socket.contains(document.elementFromPoint(left+width/2,top+height/2));})"));
+    const look = () => style('.equipment-slot-card', ['borderTopColor', 'backgroundImage', 'boxShadow']), before = await look();
+    await site.run("document.querySelector('.equipment-slot-card').classList.add('is-selected')");
+    assert.notDeepEqual(await look(), before);
+    await site.run('renderEquipment()');
+    for (const width of [700, 390]) {
+      await open('equipmentMoves', width);
+      const [main, side] = await places('.equipment-main-stack', '.equipment-side-stack');
+      assert.ok(below(main, side) || below(side, main), `one column at ${width}`);
+    }
+  });
+
+  await t.test('the party has its storage beside it, then under it', async () => {
+    await open('partyManagement', 1440);
+    const [deck, storage] = await places('.party-deck-slots', '.pokemon-storage');
+    assert.ok(beside(deck, storage));
+    assert.equal(await columns('.party-deck-slots'), 6);
+    await open('partyManagement', 1250);
+    assert.equal(await columns('.party-deck-slots'), 3);
+    for (const width of [700, 320]) {
+      await open('partyManagement', width);
+      const [narrow, under] = await places('.party-deck-slots', '.pokemon-storage');
+      assert.ok(below(narrow, under), `storage at ${width}`);
+      assert.equal(await columns('.pokemon-move-grid'), 1, `Moves at ${width}`);
+    }
+  });
+
+  await t.test('each Type has its colours and its two sceneries', async () => {
+    const types = [...new Set(require('../catalog.json').moves.map(move => move.type))];
+    const looks = await site.run(`${JSON.stringify(types)}.map(type=>{const element=document.createElement('i');element.className=typeClass(type);document.body.append(element);const style=getComputedStyle(element),read=name=>style.getPropertyValue(name).trim();const look=[read('--type'),read('--type-edge'),read('--scenery'),read('--panel-scenery')];element.remove();return look;})`);
+    assert.equal(types.length, 18);
+    looks.forEach(([colour, edge, scenery, panel], index) => {
+      const name = types[index].toLowerCase();
+      assert.ok(colour && edge && colour !== edge, name);
+      assert.ok(scenery.includes(`assets/types/${name}.webp`) && panel.includes(`assets/types/panel/${name}.webp`), name);
+    });
+    assert.equal(new Set(looks.map(([colour]) => colour)).size, 18);
+  });
+
+  await t.test('the Background field takes the whole width of the form', async () => {
+    await open('trainerHud', 1440);
+    await site.run("document.querySelectorAll('.identity-panel details').forEach(part=>{part.open=true;})");
+    const [form, field] = await places('.identity-fields-grid', '.background-field');
+    assert.ok(Math.abs(form.width - field.width) <= ROUNDING);
+    assert.equal((await style('#background', 'resize')).resize, 'vertical');
+  });
+
+  await t.test('the wallpaper follows its setting, under a shade that keeps the text readable', async () => {
+    const opacity = async value => { await site.run(`wallpaper.opacity=${value};applyWallpaper()`); return Number((await style('body', 'opacity', '::before')).opacity); };
+    assert.deepEqual([await opacity(0), await opacity(80)], [0, 0.8]);
+    assert.match((await style('body', 'backgroundImage', '::after')).backgroundImage, /gradient/);
+  });
+
+  assert.deepEqual(site.errors, [], 'errors of the page');
+});

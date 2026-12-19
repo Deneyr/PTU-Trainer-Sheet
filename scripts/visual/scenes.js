@@ -1,0 +1,43 @@
+'use strict';
+
+/* What is photographed. Each scene has a name, the widths it is seen at, and:
+ * - save: the Trainer to load, or null for a new one
+ * - open: the expression that shows it, run in the page
+ * - full: the whole page, or only the window
+ * - state: a CSS state put on every control, such as hover */
+const { trainer } = require('./trainer.js');
+
+const WIDTHS = [1920, 1440, 1250, 1100, 1000, 900, 800, 700, 620, 390, 320];
+const FEW_WIDTHS = [1440, 390];
+const TABS = { trainer: 'trainerHud', equipment: 'equipmentMoves', party: 'partyManagement', classes: 'trainerClasses', edges: 'skillsAndEdges', inventory: 'itemsGear' };
+const show = tab => `activateTab('${tab}')`;
+const inParty = open => `${show('partyManagement')};${open}`;
+
+// Each window of the site, with the expression that opens it.
+const DIALOGS = {
+  'pokemon-form': inParty('openPokemonForm(selectedPokemon())'),
+  'learn-ability': inParty("openLearnDialog('ability')"),
+  'learn-move': inParty("openLearnDialog('move')"),
+  evolution: inParty("selectPokemon('pokemon-3');openGrowthDialog(34)"),
+  training: inParty('openTrainingDialog()'),
+  eggs: inParty('openNurseryDialog()'),
+  capture: inParty('openCaptureDialog()'),
+  gear: `${show('equipmentMoves')};openEquipmentEditor('gear-3')`,
+  rules: `${show('trainerHud')};openRules(referenceMarkup())`,
+  'feature-rules': `${show('trainerClasses')};openFeatureRules('elite-trainer-ace-trainer')`,
+  'species-entry': inParty("openSpecies('Charizard')"),
+  wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`
+};
+// Goes back to the start between two scenes: no window open, and the first Pokémon selected.
+const RESET = "document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
+
+const tabs = Object.entries(TABS);
+const scenes = [
+  ...tabs.map(([name, tab]) => ({ name, save: trainer, open: show(tab), full: true, widths: WIDTHS })),
+  ...tabs.flatMap(([name, tab]) => ['hover', 'focus'].map(state => ({ name: `${name}-${state}`, save: trainer, open: show(tab), full: true, widths: [1440], state }))),
+  ...[1, 2, 3].map(index => ({ name: `class-${index + 1}`, save: trainer, open: `${show('trainerClasses')};selectedClassIndex=${index};renderEntries('classes')`, full: true, widths: FEW_WIDTHS })),
+  ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
+  ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS }))
+];
+
+module.exports = { scenes, WIDTHS, TABS, DIALOGS, RESET, show };

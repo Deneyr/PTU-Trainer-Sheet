@@ -3,7 +3,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const css = fs.readFileSync('styles.css', 'utf8');
 
 test('Derived Stats is a separate sibling panel directly below Trainer Identity', () => {
   const identityStart = html.indexOf('<section class="panel identity-panel"');
@@ -24,26 +23,13 @@ test('Derived Stats is a separate sibling panel directly below Trainer Identity'
   assert.match(html.slice(capabilitiesStart, capabilitiesClose), /id="capabilityPower"/);
   assert.match(html.slice(capabilitiesStart, capabilitiesClose), /title="Base 4; \+1 at Novice Athletics and \+1 at Adept Combat\."/);
   assert.doesNotMatch(html.slice(capabilitiesStart, capabilitiesClose), /<small>/);
-  assert.match(css, /\.identity-stack\{[^}]*display:grid;grid-template-columns:minmax\(0,2fr\) minmax\(0,1fr\);gap:8px/);
-  assert.match(css, /\.identity-panel\{grid-column:1\/-1\}/);
-  assert.match(css, /\.derived-panel\{width:100%;margin:0/);
-  assert.match(css, /@container \(max-width: 360px\)/);
 });
 
-test('Promoted HUD panels retain standalone card styling without generic panel overlays', () => {
+test('the Skill Matrix comes before the summary of the build', () => {
   const matrixStackStart = html.indexOf('<div class="skill-matrix-stack">');
   const matrixStart = html.indexOf('<section class="panel skills-panel skill-matrix-card"', matrixStackStart);
   const summaryStart = html.indexOf('<section class="panel hud-build-summary"', matrixStackStart);
-  assert.match(css, /\.dashboard\[data-active-tab="trainerHud"\] \.combat-card\{[^}]*background:#303c47/);
-  assert.match(css, /:is\(\.dashboard\[data-active-tab="trainerHud"\],\.dashboard\[data-active-tab="skillsAndEdges"\]\) \.skill-matrix-card\{[^}]*background:#34424d/);
   assert.ok(matrixStackStart >= 0 && matrixStart > matrixStackStart && summaryStart > matrixStart);
-  assert.match(css, /\.dashboard\[data-active-tab="trainerHud"\] \.skill-matrix-stack\{\s*grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:8px/);
-  assert.match(css, /\.combat-card:before,[\s\S]*?\.skill-matrix-card:before,[\s\S]*?\.derived-panel:before\{display:none\}/);
-});
-
-test('Skill Matrix rank controls keep the Trainer HUD styling in Skills & Edges', () => {
-  assert.match(css, /:is\(\.dashboard\[data-active-tab="trainerHud"\],\.dashboard\[data-active-tab="skillsAndEdges"\]\) \.skill-row \.skill-rank-meter\{/);
-  assert.match(css, /:is\(\.dashboard\[data-active-tab="trainerHud"\],\.dashboard\[data-active-tab="skillsAndEdges"\]\) \.skill-rank-segment\{/);
 });
 
 test('COMBAT PROFILE and SKILLS & EDGES wrappers are removed; their child panels are promoted', () => {
@@ -65,10 +51,4 @@ test('the single Skill Matrix is shown below Trainer Identity in Skills & Edges'
   assert.match(html, /<section class="panel skills-panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">/);
   assert.ok(leftColumnStart >= 0 && identityStackStart > leftColumnStart);
   assert.ok(matrixStart > identityStackStart && leftColumnClose > matrixStart);
-  assert.match(css, /\.dashboard\[data-active-tab="skillsAndEdges"\] \.skills-identity-column\{\s*grid-column:1;grid-row:1;display:flex;flex-direction:column/);
-  assert.match(css, /\.dashboard\[data-active-tab="skillsAndEdges"\] \.skills-grid,\s*\.dashboard\[data-active-tab="skillsAndEdges"\] \.skill-category-items\{grid-template-columns:minmax\(0,1fr\)\}/);
-  assert.match(css, /\.dashboard\[data-active-tab="skillsAndEdges"\] \.edges-panel\{grid-column:2;grid-row:1\}/);
-  assert.match(css, /\.skills-identity-column\{display:contents\}/);
-  assert.match(css, /\.dashboard\[data-active-tab="trainerHud"\] \.skill-matrix-card/);
-  assert.match(css, /@media\(max-width:900px\)\{\s*\.dashboard\[data-active-tab="trainerHud"\] \.combat-card\{grid-column:1\/-1;grid-row:2\}\s*\.dashboard\[data-active-tab="trainerHud"\] \.skill-matrix-stack\{grid-column:1\/-1;grid-row:3\}/);
 });

@@ -1,0 +1,31 @@
+'use strict';
+
+// What every rule of styles.css must respect, whatever it draws. The result on the screen is checked by layout.test.js.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const css = fs.readFileSync('styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '');
+const page = css + ['app.js', 'index.html'].map(file => fs.readFileSync(file, 'utf8')).join('');
+const BREAKPOINTS = [1250, 1100, 900, 700, 620, 440, 380];
+// A value of its own is only for the palette, and for what a colour identifies: a Type, a Class, a group of Edges or a Stat.
+const COLOUR_DEFINITION = /^--(?:(?:black|white|slate|amber|red|green|teal|blue|violet)(?:-|$)|type|class-accent|edge-accent|stat)/;
+
+test('colours come from the palette', () => {
+  const declarations = [...css.matchAll(/([-\w]+)\s*:([^;{}]*)/g)].map(([, name, value]) => ({ name, value }));
+  const own = declarations.filter(({ name, value }) => /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i.test(value) && !COLOUR_DEFINITION.test(name));
+  assert.deepEqual(own.map(({ name, value }) => `${name}:${value}`), []);
+});
+
+test('the layout changes at a short list of widths', () => {
+  const widths = [...css.matchAll(/@media[^{]*/g)].map(([rule]) => rule.trim());
+  assert.deepEqual(widths.filter(rule => !BREAKPOINTS.some(width => rule === `@media(max-width:${width}px)`)), []);
+});
+
+test('every variable is defined and used', () => {
+  // app.js and index.html define some of them in a style attribute or with setProperty.
+  const defined = new Set([...page.matchAll(/(--[a-z][\w-]*)['"]?\s*[:,]/g)].map(([, name]) => name)), used = new Set([...page.matchAll(/var\(\s*(--[\w-]+)/g)].map(([, name]) => name));
+  assert.deepEqual([...used].filter(name => !defined.has(name)), []);
+  const own = new Set([...css.matchAll(/(--[a-z][\w-]*)\s*:/g)].map(([, name]) => name));
+  assert.deepEqual([...own].filter(name => !used.has(name)), []);
+});

@@ -1,3 +1,9 @@
+## v0.4.177
+- The colours of the site come from one palette of 83 shades, instead of more than 1,500 close ones. Some shades change very slightly.
+- The layout changes at seven widths instead of sixteen.
+- The top bar no longer goes past the edge of the screen around 1100 px.
+- The site downloads about 50 KB less, and no longer asks for two fonts it didn't use.
+
 ## v0.4.176
 - Base version: Lampent evolves into Chandelure, and Fraxure into Haxorus. The Pokédex prints both as second stages, and their entries say so.
 - The rules of the Abilities, Moves, Capabilities, Skills and flavors of Pokémon (Core pp. 200–201), of Type changes (pp. 468–469) and the optional rules (p. 496) are in full text.

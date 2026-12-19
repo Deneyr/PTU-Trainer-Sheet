@@ -1,19 +1,21 @@
 {
   "name": "ptu-trainer-sheet",
-  "version": "0.4.176",
+  "version": "0.4.177",
   "private": true,
   "description": "A browser-based Pokémon Tabletop United 1.05 Trainer Sheet.",
   "scripts": {
-    "check": "npm run check:data && node --check app.js && node --check catalog.js && node --check version-engine.js && node --check prerequisite-engine.js && node --check skill-edge-engine.js && node --check skill-creation-engine.js && node --check equipment-engine.js && node --check capability-engine.js && node --check progression-engine.js && node --check specialization-engine.js && node --check feature-engine.js && node --check item-engine.js && node --check pokemon-engine.js && node --check capture-engine.js && node --check assets/backgrounds/manifest.js && node --check scripts/build-catalog.js && node --check scripts/build-pages.js && node --check scripts/compare-reference.js",
+    "check": "npm run check:data && node --check app.js && node --check catalog.js && node --check version-engine.js && node --check prerequisite-engine.js && node --check skill-edge-engine.js && node --check skill-creation-engine.js && node --check equipment-engine.js && node --check capability-engine.js && node --check progression-engine.js && node --check specialization-engine.js && node --check feature-engine.js && node --check item-engine.js && node --check pokemon-engine.js && node --check capture-engine.js && node --check assets/backgrounds/manifest.js && node --check scripts/build-catalog.js && node --check scripts/build-pages.js && node --check scripts/compare-reference.js && node --check scripts/visual-check.js",
     "test": "node --test tests/*.test.js",
     "build:data": "node scripts/build-catalog.js",
     "check:data": "node scripts/build-catalog.js --check",
     "build:pages": "node scripts/build-pages.js",
     "compare:reference": "node scripts/compare-reference.js",
+    "visual:save": "node scripts/visual-check.js save",
+    "visual": "node scripts/visual-check.js compare",
     "validate": "npm run check && npm test && npm run build:pages"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "yaml": "^2.9.1"

@@ -1,8 +1,8 @@
 # Technical debt
 
-Display defects and styling debt, to fix together once the sheet complies with the books (see the roadmap in `CLAUDE.md`). Add to it whenever you notice something, and delete a line once it is fixed. Rules the sheet can't apply yet belong in `PENDING.md`.
+Display defects and styling debt, being fixed before the next rules (see the roadmap in `CLAUDE.md`). Add to it whenever you notice something, and delete a line once it is fixed. Rules the sheet can't apply yet belong in `PENDING.md`.
 
-Measured on v0.4.154 in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 800, 700, 620, 390 and 320 px wide, with a level 20 Trainer.
+Defects seen on v0.4.154 in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 800, 700, 620, 390 and 320 px wide, with a level 20 Trainer.
 
 ## Information lost
 
@@ -27,16 +27,27 @@ Measured on v0.4.154 in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000,
 
 ## Styles
 
-13. **`styles.css` is a stack of overrides**: 3,234 lines, 403 `!important`, 95 media queries, and some selectors written up to 20 times. Rebuild it panel by panel.
-14. **Too many breakpoints**: the main ones are 1250, 900, 700 and 620 px, but many others are used once or twice (680, 720, 760, 920, 1050, 1120, 1320, 1350, 1450…). Keep a short list.
-15. **More than 1,500 distinct hex colours**. Move them to a small set of variables.
-16. **19 test files read `styles.css`**, some for an exact string or comment. Replace them with checks of the behaviour before the rebuild.
+13. **`styles.css` is a stack of overrides**: 2,887 lines, 326 `!important`, 81 media queries (v0.4.177), and some selectors written up to 20 times. Rebuild it panel by panel.
 
 ## Beyond styles
 
 17. **The class tree layout exists twice**: `classFeatureGraph()` and `compactClassTreeGraph()`.
-18. **`app.js` has 11 lines of more than 1,000 characters**, hard to review. Some tests depend on their exact text.
+18. **`app.js` is one file of 3,429 lines, 186 of them over 300 characters** (the longest has 5,266), hard to review. 18 test files cut it by function name or read its exact text.
 
-## Suggested order
+## Speed
 
-Tests (16) first, then shared variables and breakpoints (14, 15), then each panel with its own defects (13 with 1 to 12), and the rest last.
+19. **A full render, or a change that affects prerequisites, takes more than 100 ms** with a level 20 Trainer, against 5 to 20 ms for opening a tab (`npm run visual` measures them).
+20. **A visit downloads 6.9 MB of code and data** before compression, 5.9 MB of it being the catalogue.
+
+## Plan
+
+Agreed with the user, one lot at a time. Each leaves the site ready to publish.
+
+1. **Safety net**, done: `npm run visual` compares the look and the speed before and after a change, and `tests/layout.test.js` checks the layout in a browser instead of the text of `styles.css`.
+2. **Shared colours and breakpoints**, done: one palette and a short list of widths, at the top of `styles.css`. The declarations that a later one replaced are gone. `tests/styles.test.js` keeps it so.
+3. **Styles rebuilt panel by panel**, one tab for each lot, with the defects of that tab (13 with 1 to 12).
+4. **`app.js` split**, one file for each tab or window, with readable lines and a single layout of the class tree (17, 18). It stays plain JavaScript, without a build tool.
+
+Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.
+
+Three guidelines for each lot, from the user: avoid regressions, keep the site as fast, and make the code easy to read for a person or an AI, with comments.

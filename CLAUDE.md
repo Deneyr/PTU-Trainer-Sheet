@@ -8,7 +8,9 @@ Automated Trainer character sheet for **Pokémon Tabletop United (PTU) 1.05**. I
 - Prioritise clean code, robustness and responsive design. Work out how a change fits the architecture first; don't add a localised patch or a class-specific special case where data or a shared helper would do.
 - Never invent or paraphrase game mechanics. Check the PDFs in `documentation/` and cite the page. If the book is ambiguous, ask.
 - Every behaviour change needs a regression test. Run `npm run validate` before calling work done.
-- Don't claim a visual result you haven't seen in a browser. The tests never render the page.
+- **No regression and no slowdown.** Before changing the styles or the rendering, run `npm run visual:save`; after it, `npm run visual` lists each screenshot that differs and each time that got slower. Look at every difference, and explain it.
+- **Write for the next reader**, human or AI: short functions and lines, names that say what things are, and a comment for the reason or the rule behind the code rather than for what it does.
+- Don't claim a visual result you haven't seen in a browser. `tests/layout.test.js` is the only test that draws the page.
 
 ## Commands
 
@@ -18,11 +20,13 @@ npm run build:data                         # data/*.yaml → catalog.js + catalo
 npm run validate                           # check + test + build:pages (same steps as CI)
 npm test                                   # node --test tests/*.test.js
 node --test tests/skill-edge-engine.test.js  # one file; run from the repo root (tests use relative paths)
+npm run visual:save                        # screenshots of every tab and window at every width, and speed, into .visual/ (about 5 min)
+npm run visual                             # the same after a change: report in .visual/index.html. -- edges: only these scenes
 npm run compare:reference                  # documentation/data → documentation/comparison/index.html (local only)
 npx serve .                                # or any static server; README's python server also works
 ```
 
-Node 20+. On this Windows machine, `git` and `python` are not on PATH.
+Node 22+, and Google Chrome for the layout test and the visual comparison. On this Windows machine, `git` and `python` are not on PATH.
 
 ## Architecture
 
@@ -52,6 +56,7 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
+| `scripts/visual-check.js` | Compares screenshots and speed before and after a change. `scripts/visual/` holds the browser (`browser.js`, also used by `tests/layout.test.js`), the scenes (`scenes.js`), the demonstration Trainer (`trainer.js`) and the comparison of pictures (`png.js`). Add a new tab or window to `scenes.js` |
 | `scripts/compare-reference.js` | Compares the core and the homebrew of the reference site (`documentation/data`, git-ignored) with each other and with our base. `scripts/reference/` holds its readers (`read-reference.js`, `read-catalog.js`), the pure comparison (`compare.js`) and the pages (`report.js`) |
 
 **Engines are pure**: no DOM, no access to `state`, inputs passed as arguments. Put new rule logic there. A new engine file must be added to `index.html`, the `check` script in `package.json`, and the `files` list in `build-pages.js`.
@@ -117,10 +122,12 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 
 ## Pitfalls
 
-- **Tests slice `app.js` source by function name** (`app.indexOf('function prereqStatus(')` up to the next function) and run it in `vm`. Renaming, reordering or reformatting functions can break them, as can calling a new helper from inside a sliced range. Others assert exact HTML/CSS strings, even a CSS comment. Search `tests/` first, and update a test only when the intent really changed.
+- **Tests slice `app.js` source by function name** (`app.indexOf('function prereqStatus(')` up to the next function) and run it in `vm`. Renaming, reordering or reformatting functions can break them, as can calling a new helper from inside a sliced range. Others assert exact HTML strings. Search `tests/` first, and update a test only when the intent really changed.
+- **Never test the text of `styles.css`**, except for the rules that all of it must respect (`tests/styles.test.js`): check the result in `tests/layout.test.js`. It is skipped without Chrome, except on the CI.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.
 - **Catalogue ids are permanent**: saves refer to them.
-- **`styles.css` is a stack of versioned overrides** (about 3,200 lines, 400 `!important`), so the same selector appears many times. Find the rule that currently wins and edit it instead of appending another override. A test rejects classes that the page never uses. Main breakpoints: 1250, 900, 700 and 620px. `app.js` also uses 620px for the equipment board.
+- **`styles.css` is a stack of versioned overrides** (about 2,900 lines, 330 `!important`), so the same selector appears many times. Find the rule that currently wins and edit it instead of appending another override. A test rejects classes that the page never uses.
+- **Colours and widths come from the top of `styles.css`**: the palette (`--slate-35`, `--amber-75`…, named by lightness; `color-mix()` for a translucent one) and the only breakpoints, 1250, 1100, 900, 700, 620, 440 and 380px. `tests/styles.test.js` rejects any other. `app.js` also uses 620px for the equipment board.
 - **A new persisted text field** only needs an input whose id is listed in `TRAINER_TEXT_FIELDS`.
 - **A new tab** needs a nav link, `data-tab-panel` (space-separated tab ids) and an entry in `activateTab()`.
 - Escape user and imported text with `esc()` before `innerHTML`.
@@ -140,7 +147,7 @@ Objects and relations share a file but are separate concepts: a link is written 
 5. In progress: custom versions (`from` in `data/trunk.yaml`, guide in `data/README.md`). Two friends of the user each have one, based on the homebrew and unrelated to each other. They add, change and remove anything the database holds, are written in YAML by hand or transcribed here from their text, and are public (decided by the user). One version per character, and no custom version on another. Their texts are still to come. Custom ids are prefixed with the version id; the build refuses the same new id in two versions.
 6. Formulas in the data, such as that of the Hit Points, so that a version can replace them. Until then, a custom rule of this kind goes in `PENDING.md`.
 
-The remaining technical debt comes after the site complies with the database and the books (steps above and "Known gaps"): it is listed in `TECHNICAL_DEBT.md`. Add to that list any display defect you notice. Until then, only fix debt that blocks the current work.
+The technical debt comes before the next rules (decided by the user): `TECHNICAL_DEBT.md` lists it, with its plan in four lots. Add to that list any display defect you notice.
 
 Each character stores its rules version; the site setting is only the default for new ones. Packs will be stacked in the browser by a pure engine. Elements removed by a version are flagged on the character, never deleted.
 

@@ -11,7 +11,6 @@ globalThis.window = globalThis;
 for (const engine of ['pokemon', 'version', 'item', 'prerequisite', 'specialization']) require(`../${engine}-engine.js`);
 const html = fs.readFileSync('index.html', 'utf8');
 const app = fs.readFileSync('app.js', 'utf8');
-const css = fs.readFileSync('styles.css', 'utf8');
 const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
@@ -219,7 +218,6 @@ test('each Type has its emblem and its colours', () => {
   assert.equal(TYPES.length, 18);
   for (const type of TYPES) {
     assert.ok(html.includes(`<symbol id="type-icon-${type.toLowerCase()}"`), type);
-    assert.match(css, new RegExp(`\\.type-${type.toLowerCase()}\\{[^}]*--type:#[0-9a-f]{6};--type-edge:#[0-9a-f]{6}\\}`), type);
   }
 });
 
@@ -227,12 +225,6 @@ test('Pokémon can be moved by buttons as well as by dragging', () => {
   for (const action of ['data-add-from-storage', 'data-store-pokemon', 'data-new-pokemon', 'data-release-pokemon']) assert.ok(app.includes(action), action);
   for (const name of ['dragstart', 'dragover', 'drop', 'dragend']) assert.ok(app.includes(`pokemonPartyView.addEventListener('${name}'`), name);
   assert.match(html, /id="pokemonStorageList" role="tabpanel" data-storage-drop-box/);
-});
-
-test('the layout goes from two columns to one', () => {
-  assert.match(css, /\.pokemon-party-top\{display:grid;grid-template-columns:minmax\(0,2\.35fr\) minmax\(0,1fr\)/);
-  assert.match(css, /@media\(max-width:1250px\)\{\s*\.party-deck-slots\{grid-template-columns:repeat\(3[\s\S]*?\.pokemon-party-columns\{grid-template-columns:minmax\(0,1fr\)\}/);
-  assert.match(css, /@media\(max-width:700px\)\{[\s\S]*?\.pokemon-party-top,\.pokemon-party-bottom,\.pokemon-move-grid,\.poke-edges-content,\.poke-edge-taken\{grid-template-columns:minmax\(0,1fr\)\}/);
 });
 
 // ---------- Tutor Points, Poké Edges and Skill Backgrounds
@@ -558,14 +550,12 @@ test('an Ability already known is replaced by another natural one', () => {
 test('each Type has its scenery, and two Types blend', () => {
   for (const type of TYPES.filter(type => type !== 'Typeless')) {
     const name = type.toLowerCase();
-    assert.ok(css.includes(`.type-${name}{--scenery:url(assets/types/${name}.webp);--panel-scenery:url(assets/types/panel/${name}.webp);`), type);
     for (const folder of ['types', 'types/panel']) assert.ok(fs.existsSync(`assets/${folder}/${name}.webp`), type);
   }
   const sceneries = speciesId => { const page = sheet([{ id: 'a', speciesId }]); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).split('class="pokemon-art"')[1].matchAll(/type-scenery type-(\w+) (is-second)?"/g)].map(([, type, second]) => type + (second ? ' over' : '')); };
   assert.deepEqual(sceneries('cyndaquil'), ['fire']);
   assert.deepEqual(sceneries('charizard'), ['fire', 'flying over']);
   for (const panel of [between('function partySlotMarkup(', 'function pokemonCounterMarkup('), between('function renderPokemonStorage(', 'function movePokemon('), between('function dossierMarkup(', 'function megaNeeds(')]) assert.match(panel, /panelScenery\(/);
-  assert.match(css, /\.type-scenery\.is-second\{[^}]*mask-image:linear-gradient/);
 });
 
 test('a Move of the Inheritance Move List is natural, and those beyond the Level are reported', () => {
