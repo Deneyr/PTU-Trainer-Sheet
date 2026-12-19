@@ -9,6 +9,7 @@ items:
   - id: egg-warmer
     name: Egg Warmer
     cost: 2500
+    eggCase: {places: 4, speed: 2}
     effect: >-
       Egg Warmers are insulated cases that carry up to four Pokémon Eggs and protect them from harm. They also cause Pokémon
       to hatch twice as fast; each day spent in an Egg Warmer counts as 2 days for the purposes of Hatch Rate. Egg Warmers

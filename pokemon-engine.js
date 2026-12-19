@@ -5,17 +5,21 @@
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
  *    form and formAbility: the form of this Scene, by its name in the species, and the Ability ("id|choice") that replaces one it already had,
  *    trained: whether it had its Experience Training today,
+ *    inheritance: [{id, name}], its Inheritance Move List, and firstInheritance: the Level of the first one it can learn,
  *    features: [{id, name, choice, choice2}], the Features used on it,
  *    tmPoints and otherPoints: Tutor Points spent on TMs and in any other way, skills: {Skill the GM assigned: roll},
  *    background: {name, raised: [Skills], lowered: [Skills]}}
+ * An egg is {id, speciesId, speciesName, source: id of the Edge or Feature that made it, parents: their names, inheritance: [{id, name}],
+ *    level on hatching, hatchDays (0 when unknown), days already spent, warmer: whether it is in an Egg Warmer}.
  * A roster is {pokemon: [those records], party: [ids], storage: [ids]}: each Pokémon is in one of the two lists.
  */
 (function(root){
   'use strict';
   const STATS=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
   const MAX_LEVEL=100,PARTY_LIMIT=6,VITAMIN_LIMIT=5,MAX_INJURIES=10,MOVE_LIMIT=6,TAUGHT_LIMIT=3;
-  // A caught Pokémon usually starts at 2 (Core p. 210).
-  const LOYALTY={min:0,max:6,start:2};
+  // A caught Pokémon usually starts at 2, and most of those hatched from eggs at 3 (Core pp. 210-211).
+  const LOYALTY={min:0,max:6,start:2,hatched:3};
+  const FIRST_INHERITANCE=20;
   const SKILL_ROLL=/^[1-6]d6([+-]\d+)?$/;
   const GENDERS=['','Male','Female'];
   const isObject=value=>Boolean(value)&&typeof value==='object'&&!Array.isArray(value);
@@ -93,9 +97,10 @@
   }
   /* Gives each known Ability of the species a slot of its Level. Those that don't fit one must come from a Feature or another effect.
    * An Ability outside the lists of the species, or given by a Poké Edge (`source`), has no tier and uses no slot.
-   * `extra`: more slots, for any Ability open at this Level (Ability Mastery, Core p. 204). */
+   * `extra`: more slots, for any Ability open at this Level (Ability Mastery, Core p. 204). A species with a single Basic Ability fills them with
+   * an Advanced one before Level 20 (Fossil Restoration, Core p. 146). */
   function abilityPlan(options,known,level,extra=0){
-    const tiers=Object.keys(ABILITY_TIERS),opened=tiers.slice(0,abilitySlots(level)),free=[...opened,...Array(extra).fill(opened.at(-1))],entries=known.map(ability=>({...ability,tier:ability.source?'':options.find(option=>sameAbility(option,ability))?.tier||'',fits:true}));
+    const tiers=Object.keys(ABILITY_TIERS),opened=tiers.slice(0,abilitySlots(level)),free=[...opened,...Array(extra).fill(opened.length<2&&options.filter(({tier})=>tier==='basic').length===1?'advanced':opened.at(-1))],entries=known.map(ability=>({...ability,tier:ability.source?'':options.find(option=>sameAbility(option,ability))?.tier||'',fits:true}));
     for(const tier of tiers)for(const entry of entries.filter(other=>other.tier===tier)){
       const slot=free.findIndex(place=>tiers.indexOf(place)>=tiers.indexOf(tier));
       if(slot<0)entry.fits=false;else free.splice(slot,1);
@@ -103,20 +108,43 @@
     return {entries,open:free};
   }
 
-  /* Where a Pokémon learns a Move, the best way first. Moves learned by Level, Egg Moves and Heart Scale Moves, marked (N), are natural;
-   * those of TMs and Tutors are taught (Core p. 200). `later` is a Level it hasn't reached. */
-  const MOVE_GROUPS=['level','egg','heartScale','tm','tutor','tmTutor','later'],TAUGHT=['tm','tutor','tmTutor'];
+  /* Where a Pokémon learns a Move, the best way first. Moves learned by Level, inherited ones and Heart Scale Moves, marked (N), are natural;
+   * those of TMs and Tutors are taught (Core p. 200). An Egg Move only comes from the Inheritance Move List (Core p. 213) or from a Feature,
+   * so any other way is better. `later` is a Level it hasn't reached. */
+  const MOVE_GROUPS=['level','inherited','heartScale','tm','tutor','tmTutor','egg','later'],TAUGHT=['tm','tutor','tmTutor'];
   const MOVE_LISTS={egg:'eggMoves',heartScale:'heartScaleMoves',tm:'tmMoves',tutor:'tutorMoves',tmTutor:'tmTutorMoves'};
   /* family: the species, then those it evolved from, whose Moves it may have kept.
-   * Returns a Map: Move id → {group, at, species}, where `at` is the Level, or Evo for a Move learned on evolving. */
+   * Returns a Map: Move id → {group, at, species, also}, where `at` is the Level, or Evo for a Move learned on evolving, and `also` holds the
+   * other groups that have it. */
   function moveSources(family,level){
-    const sources=new Map(),add=(id,source)=>{const known=sources.get(id);if(!known||MOVE_GROUPS.indexOf(source.group)<MOVE_GROUPS.indexOf(known.group))sources.set(id,source);};
+    const sources=new Map(),add=(id,source)=>{
+      const known=sources.get(id),{also:before=[],...best}=known&&MOVE_GROUPS.indexOf(source.group)>=MOVE_GROUPS.indexOf(known.group)?known:{...source,also:known?.also};
+      const also=[...new Set([...before,source.group,known?.group])].filter(group=>group&&group!==best.group);
+      sources.set(id,{...best,...(also.length&&{also})});
+    };
     for(const species of family){
       for(const [at,ids] of Object.entries(species.levelUpMoves||{}))for(const id of ids)add(id,{group:at==='Evo'||Number(at)<=level?'level':'later',at,species:species.name});
       for(const [group,list] of Object.entries(MOVE_LISTS))for(const id of species[list]||[])add(id,{group,species:species.name});
     }
     return sources;
   }
+  // Inheritance Moves a Pokémon can have learned: one at Level 20 and every 10 Levels after (Core p. 213). first: the Level of the first one.
+  function inheritanceLimit(level,first=FIRST_INHERITANCE){return Math.max(level<FIRST_INHERITANCE?0:Math.floor(level/10)-1,level>=first?1:0);}
+  /* The same sources with those of the Inheritance Move List. known: ids of the Moves learned in the usual way. A Move of the list is inherited
+   * while its Level allows one more; those that nothing else teaches come first, and the others keep their own way. */
+  function inheritMoves(sources,inheritance,known,limit){
+    const all=new Map(sources),open=inheritance.filter(({id})=>id&&sources.get(id)?.group!=='level'),others=({id})=>['egg','later',undefined].includes(sources.get(id)?.group)?0:1;
+    const learned=open.filter(({id})=>known.includes(id)).sort((a,b)=>others(a)-others(b)),inherited=learned.slice(0,limit);
+    for(const move of open){
+      const {group,also=[]}=sources.get(move.id)||{};
+      if(!learned.includes(move)||inherited.includes(move))all.set(move.id,{group:'inherited',also:[group,...also].filter(Boolean)});
+      else if(!group||group==='later')all.set(move.id,{group:'egg'});
+    }
+    return all;
+  }
+  // What the child inherits: the Egg Moves of its species, and those a TM teaches it, that either parent knows (Core p. 213).
+  function inheritanceList(child,known){const open=['eggMoves','tmMoves','tmTutorMoves'].flatMap(list=>child?.[list]||[]);return [...new Set(known)].filter(id=>open.includes(id));}
+
   /* The Moves of a Pokémon with where each one comes from. `connected` holds those that an Ability with Connection teaches, as {id, name, ability, free}:
    * they can't be forgotten, and take a place unless they are free (Core pp. 204, 310). `count` is the number of places taken.
    * `lessons` holds the Moves a Feature taught: Map id → {feature, natural}. A Feature that asks for Tutor Points is a Tutor, until the
@@ -124,7 +152,7 @@
   function movePlan(sources,known,connected=[],lessons=new Map(),free=[]){
     const entries=[...connected,...known.filter(move=>!connected.some(other=>other.id===move.id))].map(move=>{
       if(move.ability)return move;
-      const source=sources.get(move.id),lesson=lessons.get(move.id),natural=source&&['level','heartScale'].includes(source.group)||lesson?.natural;
+      const source=sources.get(move.id),lesson=lessons.get(move.id),natural=source&&['level','inherited','heartScale'].includes(source.group)||lesson?.natural;
       return {...move,...source,...(free.includes(move.id)&&{free:true}),...(lesson&&{feature:lesson.feature}),taught:lesson?!natural:TAUGHT.includes(source?.group)};
     });
     return {entries,count:entries.filter(({free:without})=>!without).length,taught:entries.filter(({taught})=>taught).length};
@@ -139,6 +167,23 @@
     const fixed=typeof move.damageBase==='number',stab=fixed&&types.includes(move.type);
     return {value:stab?move.damageBase+2:move.damageBase,stab};
   }
+
+  // Breeding (Core p. 213). The egg is of the species of the female on 5 or more on 1d20, and of the male on 4 or less.
+  function rollDie(sides,random=Math.random){return 1+Math.floor(random()*sides);}
+  function eggParent(roll){return roll>=5?'mother':'father';}
+  // Gender for 1d100: female up to the share of females of the species. '' for a species without genders.
+  function rolledGender(ratio,roll){return genders(ratio).length?roll<=100-ratio?'Female':'Male':'';}
+  function rolledShiny(roll){return roll===1||roll===100;}
+  /* Whether two Pokémon can breed, as {genders, groups}: true, false, or null when a gender isn't known. mother and father: {species, gender}.
+   * The Ditto Egg Group breeds with any other Pokémon, as either the male or the female (Pokédex p. 8). */
+  const HERMAPHRODITE='Hermaphrodite',NO_EGGS='Undiscovered';
+  function breedingNeeds(mother,father){
+    const groups=({species})=>species.eggGroups.filter(group=>group!==NO_EGGS),ditto=[mother,father].some(parent=>groups(parent).includes('Ditto'));
+    const fits=({species,gender},wanted)=>species.genderRatio===HERMAPHRODITE||(genders(species.genderRatio).length>0&&(gender?gender===wanted:null)),both=[fits(mother,'Female'),fits(father,'Male')];
+    return {genders:ditto||(both.includes(false)?false:both.includes(null)?null:true),groups:ditto||groups(mother).some(group=>groups(father).includes(group))};
+  }
+  // A day goes by for the eggs. speed: days that one in an Egg Warmer counts for (Core p. 298).
+  function ageEggs(eggs,speed){return eggs.map(egg=>({...egg,days:egg.days+(egg.warmer?speed:1)}));}
 
   // 1 Tutor Point on hatching, then 1 at each Level divisible by 5 (Core p. 202).
   function tutorPoints(level){return 1+Math.floor(level/5);}
@@ -359,12 +404,22 @@
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
-      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,form:text(saved.form),formAbility:text(saved.formAbility),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
+      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,form:text(saved.form),formAbility:text(saved.formAbility),inheritance:normalizeLinks(saved.inheritance,['id','name']),firstInheritance:whole(saved.firstInheritance,1,FIRST_INHERITANCE,FIRST_INHERITANCE),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
       skills:Object.fromEntries(Object.entries(isObject(saved.skills)?saved.skills:{}).filter(([,roll])=>SKILL_ROLL.test(roll))),
       background:{name:text(background.name),raised:names(background.raised).slice(0,3),lowered:names(background.lowered).slice(0,3)}
     };
   }
-  function nextId(pokemon){return `pokemon-${1+Math.max(0,...pokemon.map(({id})=>Number(/^pokemon-(\d+)$/.exec(id)?.[1])||0))}`;}
+  function nextId(entries,prefix='pokemon'){return `${prefix}-${1+Math.max(0,...entries.map(({id})=>Number(String(id).startsWith(`${prefix}-`)&&String(id).slice(prefix.length+1))||0))}`;}
+  function normalizeEggs(saved){
+    const eggs=[];
+    for(const egg of Array.isArray(saved)?saved:[]){
+      if(!isObject(egg)||!(text(egg.speciesId)||text(egg.speciesName)))continue;
+      const free=/^[\w-]+$/.test(text(egg.id))&&!eggs.some(({id})=>id===egg.id),days=value=>Math.round(Math.min(9999,Math.max(0,Number(value)||0))*100)/100;
+      eggs.push({id:free?egg.id:nextId([...eggs,...saved.filter(isObject)],'egg'),speciesId:text(egg.speciesId),speciesName:text(egg.speciesName),source:text(egg.source),parents:text(egg.parents),
+        inheritance:normalizeLinks(egg.inheritance,['id','name']),level:whole(egg.level,1,MAX_LEVEL),hatchDays:days(egg.hatchDays),days:days(egg.days),warmer:egg.warmer===true});
+    }
+    return eggs;
+  }
   // Repairs saved or imported data: one id for each Pokémon, and each one in a single place.
   function normalizeRoster({pokemon,party,storage}={}){
     const list=[];
@@ -399,10 +454,10 @@
     return {...roster,[from]:roster[from].filter(other=>other!==id),[list]:[...roster[list],id]};
   }
   root.PTUPokemonEngine=Object.freeze({
-    STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
+    STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
-    sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
+    sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
     spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
-    normalizeRoster,add,release,move
+    rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

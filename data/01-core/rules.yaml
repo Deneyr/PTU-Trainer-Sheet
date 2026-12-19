@@ -1016,6 +1016,124 @@
         impersonation.
   sourcePage: 210–212
 
+- id: breeding-pokemon
+  name: Breeding Pokémon
+  group: Managing Pokémon
+  effect: >-
+    When prompted by a Trainer with the Breeder Edge, or perhaps due to divine (GM) intervention, your Pokémon may
+    decide to breed and produce an egg. When an egg is produced, roll 1d20 to determine the species of the egg. If the
+    roll is 5 or higher, the egg is of the female’s species. If the roll is 4 or lower, the egg is of the male’s
+    species.
+
+    Consult the Egg Move List of the Child’s Pokémon Species. Note down any Moves on the Egg Move List known by either
+    Parent, or any Moves known by either parent that the Child can learn via TM. This is the Pokémon’s Inheritance Move
+    List.
+
+    At Level 20 and every 10 Levels thereafter, the Child Pokémon can learn a Move from its Inheritance Move List, as if
+    it was learning it via Level-Up.
+
+    Nature, Ability, and Gender are decided based on the Breeder’s Pokémon Education Rank. If their Rank is high enough,
+    they are allowed to choose. If it’s not, these are decided by the GM, or randomly generated – as your GM prefers.
+  items:
+    - name: Nature
+      text: >-
+        Nature may be determined at random easily by rolling 2d6; the first d6 represents the Stat raised, the second
+        represents the Stat lowered. If the same Stat is lowered and raised, this results in a Neutral Nature. May be
+        picked by Breeders with a Pokémon Education Rank of Adept or higher.
+    - name: Ability
+      text: >-
+        Ability is decided from the species’ basic Abilities. May be decided by Breeders with a Pokémon Education Rank
+        of Expert or higher.
+    - name: Gender
+      text: >-
+        Gender may be determined at random by rolling 100 and checking its Gender Balance; see what percent of the
+        Pokémon are female. If the number rolled is lower than or matches that number, the Pokémon is Female; otherwise,
+        it is Male. May be picked by Breeders with a Pokémon Education Rank of Master.
+    - name: Shiny Pokémon
+      text: >-
+        When the egg hatches, roll 1d100 to see if the Pokémon is Shiny; on a roll of either 1 or 100, the Pokémon is
+        special in some way, determined by your GM. See Chapter 10: Running the Game for more details on ‘Shiny’ Pokémon
+        (page 467).
+    - name: "GM Tip: Hatch Rates"
+      text: >-
+        Though eggs have explicit in-game hatch rates, consider cutting down these hatch rates a bit occasionally,
+        especially if you often spend a very long time on every day. Unless an egg is particularly mysterious, 3
+        sessions is probably long enough of a wait no matter how much time has passed in-character. Exceptions apply, of
+        course.
+    - name: "Optional Rule: Baby Template"
+      text: >-
+        You may wish to roleplay baby Pokémon has having a small handicap, due to their newborn status. If so, simply
+        subtract 2, 3, or even 4 from each of the Pokémon’s Base Stats, lower each of their Skills one Rank, and lower
+        their Capabilities by 2. Weight and height are lowered accordingly, by up to 50%.
+
+        Pokémon tend to grow quickly; every 5 levels, they gain +1 to each of their Base Stats, and they grow in size a
+        little. When they have finally regained all of their Base Stats, remove the penalties to skills and
+        capabilities.
+
+        This template isn’t necessary for Pokémon that are already quite weak; a baby Sentret probably doesn’t need this
+        applied, for example, and don’t even consider it on a Weedle. If your Trainers somehow gain a baby Pinsir or
+        Tauros early on, you may wish to dampen those Stats however.
+
+        You can also use this Template to make Legendary Pokémon usable by PCs! You could even make it permanent or
+        partly permanent, especially on Pokémon with a Base Stat Total of over 60 or so.
+  sourcePage: "213"
+
+- id: pokemon-fossils
+  name: Pokémon Fossils
+  group: Managing Pokémon
+  effect: >-
+    Fossils are calcified imprints of a long dead Pokémon that still contain a bit of Pokémon DNA.
+
+    Omanyte, Kabuto, Aerodactyl, Lileep, Anorith, Cranidos, Shieldon, Tirtouga, Archen, Amaura, and Tyrunt can often
+    only be found as fossils, but that doesn’t mean Fossils of other Pokémon don’t exist.
+
+    Rock Type, Water Type, Bug Type, and Grass Type Pokémon make especially apt fossils, or this may be a good
+    opportunity to give a PC a Rock-Shifted Pokémon!
+
+    A Trainer with the Paleontologist Edge can use a Reanimation Machine or Portable Reanimation Machine to create an
+    Egg from a viable Fossil. The Egg is hatched at Level 10 unlike normal eggs.
+
+    If they succeed, an Egg of the Pokémon is created with Gender, Nature, Abilities, Moves and such determined by the
+    GM. Like a normal Wild Pokémon, this Pokémon has the potential to be Shiny. The GM may also decide to give the newly
+    hatched Pokémon an Inheritance Move List.
+  items:
+    - name: "GM Tip: Finding Fossils"
+      text: >-
+        Giving a PC a Fossil is a great way to create an exciting moment in-game! You can have your PCs stumble upon
+        these fossils in a cave, or have them be gifts from a friendly NPC. You probably don’t need to do this more than
+        once per game for most PCs.
+
+        However, some players may want to pursue Fossils more actively for thematic or character reasons; this should by
+        all means be encouraged! If so, you may want to plant a few “Fossil Quarries” throughout your campaign setting.
+        Here, PCs can spend an afternoon digging and searching to make a Pokémon Education or Survival Check to search
+        for fossils. Even those Untrained in these Skills can usually find some useful items here: Shards, Evolutionary
+        Stones, or other items. Those trained in the Skills will have an easier time finding these items.
+
+        Those with at least Adept Pokémon Education or Survival or the Paleontologist Edge are capable of finding real
+        fossils though! The DC to find any items is to your discretion, but here are some ideas and guidelines for
+        Fossils.
+
+        It’s not always possible to find Fossils in a given area, not even at the Hard DC given above! The vast majority
+        of caves and lake beds will have nothing in the way of recoverable Fossils, which makes the areas that do have
+        Fossils to be found that much more special.
+    - name: Easy (DC 15)
+      text: >-
+        Searching for Fossils in an undisturbed dried out lake bed. Fossils in the area are usually intact enough for
+        revival and well-preserved by having fallen into prehistoric tar pits or similar areas. Fossil hunting areas
+        will usually only fall into this category if they’re out of the way and not often visited.
+    - name: Moderate (DC 18)
+      text: >-
+        Searching for Fossils embedded in shale on a cliff side or right inside a cave. Public Fossil Quarries usually
+        fall into this category, as all of the easy pickings have already been found but enough remain to entice
+        visitors.
+    - name: Hard (DC 25)
+      text: >-
+        Searching for Fossils in heavily disturbed areas or where few factors exist to promote preservation of Fossil
+        matter. Numerous factors such as seismic activity or nearby human civilization can make whole Fossils difficult
+        to find in these areas. Trainers may have to find multiple pieces of a Fossil and reassemble them before revival
+        is possible.
+  sourcePage: "216"
+
 - id: pokemon-experience
   name: Calculating Pokémon Experience
   group: Managing Pokémon

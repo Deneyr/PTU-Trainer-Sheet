@@ -222,6 +222,7 @@
 - id: breeder
   name: Breeder
   category: Pokémon Training
+  egg: {parents: true, skill: Pokémon Education, choose: {nature: Adept, ability: Expert, gender: Master}}
   effect: >-
     If you are able to give two Pokémon that are compatible for breeding at least 4 hours of time alone, you may make a
     Pokémon Education Check with a DC of 12. If you succeed, the Pokémon are guaranteed to produce an egg if you give them
@@ -265,6 +266,7 @@
 - id: paleontologist
   name: Paleontologist
   category: Pokémon Training
+  egg: {from: fossil, tool: reanimation-machine, level: 10}
   effect: >-
     You can identify fossils with a DC 10 Pokémon Education or Survival Check. You know how to operate Reanimation Machines
     and can use them to revive Fossils. See the “Pokémon Fossils” section (page 216) for more information.

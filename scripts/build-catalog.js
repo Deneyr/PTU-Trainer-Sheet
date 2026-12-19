@@ -23,7 +23,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', egg: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilityTotals: 'object', capabilityPerEvasion: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -85,7 +85,7 @@ const FIELDS = {
   item: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string', category: 'string', cost: 'number', modifier: 'string', slots: 'array', twoHanded: 'boolean', held: 'boolean',
     weaponType: 'string', arcane: 'boolean', weaponMoves: 'object', equipped: 'object', move: 'string', variants: 'array|string', aliases: 'array', reagents: 'string', effect: 'string',
-    note: 'string', baseStat: 'string', tutorPoints: 'number', megaEvolution: 'string', also: 'object', dataNote: 'string', sourcePage: 'string!'
+    note: 'string', baseStat: 'string', tutorPoints: 'number', megaEvolution: 'string', eggCase: 'object', firstInheritance: 'number', also: 'object', dataNote: 'string', sourcePage: 'string!'
   },
   nature: { id: 'string!', name: 'string!', raise: 'string!', lower: 'string!' },
   // species: the name shared by the entries of its other forms or genders, when it isn't its own.
@@ -461,15 +461,28 @@ function loadVersion(dataDir, index) {
   };
   for (const { record, file } of everything) for (const [key, value] of Object.entries(record.experience || {})) if (!EXPERIENCE[key]?.(value)) report(`${file} › ${record.id} › experience`, `invalid "${key}"`);
 
-  // What a Feature does to Pokémon: see "Features and Pokémon" in data/README.md.
   const positive = value => Number.isInteger(value) && value > 0, isTrue = value => value === true, MOVE_SOURCES = ['level', 'later', 'egg', 'heartScale', 'tm', 'tutor', 'tmTutor'];
   const listOf = check => value => Array.isArray(value) && value.length > 0 && value.every(check), knownId = list => { const known = ids(list); return value => known.has(value); };
+  // The eggs an Edge or a Feature makes: see `egg` in data/README.md.
+  const TRAITS = ['nature', 'ability', 'gender'];
+  const EGG = {
+    parents: isTrue, from: knownId(items), tool: knownId(items), species: listOf(knownId(species)), level: positive, hatchDays: positive, skill: isSkill,
+    choose: (value, { skill }) => Object.entries(value || {}).every(([trait, rank]) => TRAITS.includes(trait) && (rank === true || (Boolean(skill) && RANKS.includes(rank))))
+  };
+  for (const { record, file } of everything) for (const [key, value] of Object.entries(record.egg || {})) if (!EGG[key]?.(value, record.egg)) report(`${file} › ${record.id} › egg`, `invalid "${key}"`);
+  for (const { record, file } of items) {
+    const { eggCase, firstInheritance } = record, { places, speed, ...unknown } = eggCase || { places: 1, speed: 1 };
+    if (![places, speed, firstInheritance ?? 1].every(positive) || Object.keys(unknown).length) report(`${file} › ${record.id}`, 'invalid "eggCase" or "firstInheritance"');
+  }
+
+  // What a Feature does to Pokémon: see "Features and Pokémon" in data/README.md.
   const ON_POKEMON = {
     always: isTrue, species: knownId(species), chosenFamily: isTrue,
     tutorPoints: positive, givesTutorPoints: positive, refund: positive, freeFromLevelUp: isTrue, times: positive, lastOnly: isTrue, onlyOne: isTrue,
     choice: 'object', modification: isTrue, natural: value => value === true || listOf(name => MOVE_SOURCES.includes(name))(value), createsMove: isTrue, freesMove: isTrue, changesMoveType: isTrue,
     baseStats: positive, baseStatsAfter: positive, stat: value => value === 'chosen' || STATS.includes(value), statBonus: positive, statPerTenLevels: positive, ignoresRelations: isTrue,
-    moveLimit: positive, taughtLimit: positive, vitaminLimit: positive, abilitySlots: positive
+    moveLimit: positive, taughtLimit: positive, vitaminLimit: positive, abilitySlots: positive,
+    atHatching: value => everything.some(({ record }) => record.id === value && record.egg)
   };
   const ON_POKEMON_CHOICE = { label: value => typeof value === 'string', of: value => ['grant', 'learn', 'known', 'text', 'type', 'baseStats'].includes(value), from: listOf(name => MOVE_SOURCES.includes(name)), options: listOf(knownId(moves)), aheadByChosenSkills: isTrue, type: value => TYPES.includes(value), damageClass: value => DAMAGE_CLASSES.includes(value), spreads: listOf(listOf(positive)) };
   for (const { record, file } of everything) {

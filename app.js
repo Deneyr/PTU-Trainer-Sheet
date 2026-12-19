@@ -16,7 +16,7 @@ const EQUIPMENT_SILHOUETTES=[
 ];
 const EQUIPMENT_CARD_ACCENTS=['#f2c98e','#e5b678','#d9a66f','#efc88e','#d8ae79','#e9bd7d'];
 const INVENTORY_CATEGORIES=[{id:'pokeballs',label:'Poké Balls',icon:'◉'},{id:'medicine',label:'Medicine',icon:'✚'},{id:'food',label:'Food',icon:'❖'},{id:'battle',label:'Battle',icon:'✦'},{id:'tms',label:'TMs & HMs',icon:'◎'},{id:'resources',label:'Resources',icon:'◆'},{id:'keyItems',label:'Key Items',icon:'◈'}];
-const state={level:1,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],pokemon:[],pokemonParty:[],pokemonStorage:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
+const state={level:1,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
 let activeInventoryCategory=INVENTORY_CATEGORIES[0].id;
 let equipmentLayoutEditing=false;
 let selectedEquipmentSlotId=null;
@@ -2043,7 +2043,7 @@ let selectedPokemonId='';
 let selectedStorageBoxIndex=0;
 function pokemonRoster(){return {pokemon:state.pokemon,party:state.pokemonParty,storage:state.pokemonStorage};}
 function setPokemonRoster({pokemon,party,storage}){state.pokemon=pokemon;state.pokemonParty=party;state.pokemonStorage=storage;}
-function normalizePokemonRoster(){setPokemonRoster(pokemonEngine.normalizeRoster(pokemonRoster()));}
+function normalizePokemonRoster(){setPokemonRoster(pokemonEngine.normalizeRoster(pokemonRoster()));state.eggs=pokemonEngine.normalizeEggs(state.eggs);}
 function pokemonById(id){return state.pokemon.find(pokemon=>pokemon.id===id);}
 function selectedPokemon(){return pokemonById(selectedPokemonId)||pokemonById(state.pokemonParty[0])||state.pokemon[0];}
 function natureLabel(nature){
@@ -2104,15 +2104,18 @@ function pokemonView(pokemon,always=alwaysOnPokemon()){
 }
 // The same Pokémon once the Scene is over: what is judged or bought for good ignores its form.
 function lastingView(view){return view.form?pokemonView({...view.pokemon,form:''}):view;}
+// A species, then those it evolved from, the latest first.
+function lineage(species){const stage=speciesStage(species);return species?[species,...species.evolution.filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries)]:[];}
 // What a Pokémon can learn and what it knows. Only worked out for the one shown.
 function pokemonLearning(view){
- const {pokemon,species,level,abilities,effects,edges,useResults,applied}=view,stage=speciesStage(species),earlier=(species?.evolution||[]).filter(step=>step.stage<stage).reverse().flatMap(evolutionEntries);
- const sources=pokemonEngine.moveSources(species?[species,...earlier,...lessonLists(effects.lessons)]:[],level),options=pokemonEngine.abilityOptions(species?.abilities);
+ const {pokemon,species,level,abilities,effects,edges,useResults,applied}=view,lists=pokemonEngine.moveSources(species?[...lineage(species),...lessonLists(effects.lessons)]:[],level),options=pokemonEngine.abilityOptions(species?.abilities);
  const connected=abilities.filter(({element,outOfRules})=>!outOfRules&&element.connection).map(({element})=>{const move=listElement('move',{name:element.connection});return {id:move.id,name:move.name,ability:element.name,free:effects.freeConnections.includes(element.id)};});
- const moves=pokemonEngine.movePlan(sources,pokemon.moves,connected.filter((move,index)=>connected.findIndex(({id})=>id===move.id)===index),featureLessons(useResults,sources),applied.freeMoves);
+ const lessons=featureLessons(useResults,lists),limit=pokemonEngine.inheritanceLimit(level,pokemon.firstInheritance),usual=pokemon.moves.map(({id})=>id).filter(id=>!lessons.has(id)&&!connected.some(move=>move.id===id));
+ const sources=pokemonEngine.inheritMoves(lists,pokemon.inheritance,usual,limit),moves=pokemonEngine.movePlan(sources,pokemon.moves,connected.filter((move,index)=>connected.findIndex(({id})=>id===move.id)===index),lessons,applied.freeMoves);
  const entries=learnedElements('move',moves.entries).map(entry=>entry.element&&applied.moveTypes[entry.id]?{...entry,element:{...entry.element,type:applied.moveTypes[entry.id]}}:entry),created=useResults.filter(({element,active,choice})=>element.onPokemon.createsMove&&active&&choice),boosters=Object.entries(pokemon.vitamins).reduce((sum,[id,count])=>sum+(count&&listElement('item',{id})?.tutorPoints||0),0);
  const learning={
   sources,options,moves:{...moves,entries,created,count:moves.count+created.filter(({element})=>!element.onPokemon.freesMove).length,taught:moves.taught+created.length,limit:pokemonEngine.MOVE_LIMIT+applied.moveLimit,taughtLimit:pokemonEngine.TAUGHT_LIMIT+applied.taughtLimit},
+  inherited:{count:moves.entries.filter(({group,feature,ability})=>group==='inherited'&&!feature&&!ability).length,limit},
   abilities:pokemonEngine.abilityPlan(options,abilities,level,effects.abilitySlots+applied.abilitySlots),capabilities:pokemonCapabilities(view,entries),
   skills:pokemonEngine.skillRolls(species?.skills,pokemon.skills,pokemon.background,effects.skills),
   tutor:pokemonEngine.tutorLedger(level,pokemon,{given:boosters,edges,uses:useResults,tmMoves:tmMovesKnown(entries)})
@@ -2121,9 +2124,11 @@ function pokemonLearning(view){
 }
 // The Moves known that come from a TM. One taught by a Feature was paid with it.
 function tmMovesKnown(entries){return entries.filter(({group,feature})=>!feature&&(group==='tm'||group==='tmTutor')).length;}
+// Every list that has a Move, the best way to learn it first.
+function moveGroups(source){return source?[source.group,...(source.also||[])]:[];}
 // The Moves that Features taught: Map id → {feature, natural}.
 function featureLessons(used,sources){
- return new Map(used.filter(use=>use.active&&taughtMove(use)).map(use=>{const {natural}=use.element.onPokemon,id=taughtMove(use);return [id,{feature:use.element.name,natural:Array.isArray(natural)?natural.includes(sources.get(id)?.group):Boolean(natural)}];}));
+ return new Map(used.filter(use=>use.active&&taughtMove(use)).map(use=>{const {natural}=use.element.onPokemon,id=taughtMove(use);return [id,{feature:use.element.name,natural:Array.isArray(natural)?moveGroups(sources.get(id)).some(group=>natural.includes(group)):Boolean(natural)}];}));
 }
 // The Move that a use of a Feature teaches, if it does.
 function taughtMove({element,choice}){const of=element?.onPokemon?.choice?.of;return of==='learn'||(of==='grant'&&pokemonGrants(element).some(({move})=>move===choice))?choice:'';}
@@ -2152,8 +2157,8 @@ function pokemonCapabilities({species,abilities,effects,edges,constant},moves){
 }
 // Where a Move comes from, for its card and for the list of those to learn.
 function moveOrigin({group,at,species,ability,feature},view){
- const label={level:at==='Evo'?'On Evolution':`Level ${at}`,later:`Level ${at}`,egg:'Egg Move',heartScale:'Heart Scale Move',tm:'TM/HM',tutor:'Tutor',tmTutor:'TM/Tutor'}[group];
- return ability||feature?`By ${ability||feature}`:label?label+(species!==view.species?.name?` (${species})`:''):'Other source';
+ const label={level:at==='Evo'?'On Evolution':`Level ${at}`,later:`Level ${at}`,inherited:'Inheritance Move',egg:'Egg Move',heartScale:'Heart Scale Move',tm:'TM/HM',tutor:'Tutor',tmTutor:'TM/Tutor'}[group];
+ return ability||feature?`By ${ability||feature}`:label?label+(species&&species!==view.species?.name?` (${species})`:''):'Other source';
 }
 // Figures of a Move used by a Pokémon of these Types.
 function pokemonMoveLine(move,{types,effects}){
@@ -2233,7 +2238,7 @@ function renderPokemonParty(){
  const key=document.activeElement?.dataset?.focusKey,selected=selectedPokemon(),view=selected&&pokemonView(selected),learning=view&&pokemonLearning(view),lasting=view&&lastingView(view),kept=lasting===view?learning:pokemonLearning(lasting);
  selectedPokemonId=selected?.id||'';
  const title=view?(selected.nickname||view.name).toUpperCase():'NONE',count=`${state.pokemonParty.length} / ${pokemonEngine.PARTY_LIMIT}`;
- $('partyCount').textContent=`${count} POKÉMON`;$('partyDeckCount').textContent=`(${count})`;
+ $('partyCount').textContent=`${count} POKÉMON`;$('partyDeckCount').textContent=`(${count})`;$('eggCount').textContent=state.eggs.length?` (${state.eggs.length})`:'';
  $('selectedPokemonName').textContent=title;$('dossierPokemonName').textContent=view?title:'';
  $('partyDeckSlots').innerHTML=Array.from({length:pokemonEngine.PARTY_LIMIT},(_,index)=>partySlotMarkup(pokemonById(state.pokemonParty[index]),index)).join('');
  $('partyManagement').classList.toggle('has-pokemon',Boolean(view));
@@ -2308,7 +2313,7 @@ function sceneFormMarkup(view){
 }
 // What doesn't follow the rules. The sheet reports it and changes nothing.
 function pokemonProblems(view,learning){
- const {pokemon,name,species,outOfRules,stats,points,used,level,effects,edges,applied,uses}=view,{moves,abilities,skills,tutor}=learning;
+ const {pokemon,name,species,outOfRules,stats,points,used,level,effects,edges,applied,uses}=view,{moves,abilities,skills,tutor,inherited}=learning;
  const background=pokemonEngine.backgroundProblem(pokemon.background,skills.map(skill=>skill.name)),misplaced=pokemonEngine.misplacedPoints(points,pokemon.statPoints,effects.restricted);
  const missing=[...uses,...edges,...abilities.entries,...moves.entries].filter(entry=>entry.outOfRules).map(entry=>entry.element?.name||entry.name),tooEarly=moves.entries.filter(({group,feature})=>group==='later'&&!feature),vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0);
  return [
@@ -2327,6 +2332,7 @@ function pokemonProblems(view,learning){
   ...abilities.entries.filter(({fits})=>!fits).map(entry=>`${abilityName(entry)} has no free Ability slot at Level ${level}: the first is Basic, the one of Level 20 can be Advanced, and the one of Level 40 can be High (Core p. 200). It must come from a Feature or another effect.`),
   moves.count>moves.limit&&`${moves.count} Moves known: the limit is ${moves.limit}, unless an Ability or a Feature raises it (Core p. 200).`,
   moves.taught>moves.taughtLimit&&`${moves.taught} Moves from TMs and Tutors: the limit is ${moves.taughtLimit}, unless a Feature raises it (Core p. 200).`,
+  ...moves.entries.filter(({group,feature})=>group==='egg'&&!feature).map(({id,element,name:moveName})=>pokemon.inheritance.some(move=>move.id===id)?`${element?.name||moveName}: ${inherited.limit?`only ${inherited.limit} Inheritance Move(s) at Level ${level}, one`:'Inheritance Moves are learned one'} at Level ${pokemon.firstInheritance} and every 10 Levels (Core p. 213).`:`${element?.name||moveName} is an Egg Move: it must be in its Inheritance Move List, in EDIT, or come from a Feature or another effect (Core p. 213).`),
   ...tooEarly.map(({element,at})=>`${element.name} is learned at Level ${at}: it must come from another effect.`),
   missing.length>0&&`Not in the rules of this Trainer (${rulesVersionName(state.rulesVersion)}): ${missing.join(', ')}.`
  ].filter(Boolean);
@@ -2375,7 +2381,7 @@ function openPokemonForm(pokemon,speciesName=''){
  fields.nature.innerHTML=`<option value="">Choose a Nature…</option>${catalogFor('natures').map(nature=>`<option value="${esc(nature.id)}">${esc(natureLabel(nature))}</option>`).join('')}`;
  $('pokemonVitamins').innerHTML=catalogFor('items').filter(item=>item.baseStat||item.tutorPoints).map(item=>`<label class="equipment-editor-field"><span>${esc(item.name)} · ${item.baseStat?esc(STAT_LABELS[item.baseStat]):`${item.tutorPoints} TP`}</span><input type="number" inputmode="numeric" min="0" max="99" data-vitamin="${esc(item.id)}" value="${Number(pokemon?.vitamins[item.id])||0}"></label>`).join('');
  Object.entries({species:pokemon?pokemonView(pokemon).name:speciesName,nickname:pokemon?.nickname??'',level:pokemonEngine.levelFor(chart,experience),experience,nature:pokemon?.nature??'',loyalty:pokemon?.loyalty??pokemonEngine.LOYALTY.start,heldItem:pokemon?.heldItem??'',image:pokemon?.image??'',notes:pokemon?.notes??''}).forEach(([name,value])=>{fields[name].value=value;});
- fillPokemonSkills(pokemon);fields.shiny.checked=Boolean(pokemon?.shiny);renderPokemonGenders(pokemon?.gender);fields.species.setCustomValidity('');
+ fillPokemonSkills(pokemon);fillInheritance(pokemon);fields.shiny.checked=Boolean(pokemon?.shiny);renderPokemonGenders(pokemon?.gender);fields.species.setCustomValidity('');
  pokemonDialog.showModal();(pokemon||speciesName?fields.nickname:fields.species).focus();
 }
 // Skill Background, and the Skills the Game Master assigns (Core p. 201).
@@ -2387,6 +2393,29 @@ function fillPokemonSkills(pokemon){
  $('pokemonAssignedSkills').innerHTML=names.filter(name=>!['Athletics','Acrobatics','Combat','Stealth','Perception','Focus'].includes(name)).map(name=>`<label class="equipment-editor-field"><span>${name}</span><input type="text" data-assigned-skill="${name}" maxlength="6" pattern="[1-6]d6([+\\-]\\d+)?" title="A roll such as 3d6+2" placeholder="${esc(printed[name]||'—')}" value="${esc(pokemon?.skills[name]||'')}"></label>`).join('');
  $('pokemonAssigned').open=Boolean(pokemon&&Object.keys(pokemon.skills).length);
 }
+// The Inheritance Move List of a Pokémon (Core p. 213). Each Move is ticked, and one is added from the lists of the species.
+function inheritanceChip({id,name}){return `<label class="inheritance-move"><input type="checkbox" name="inheritance" value="${esc(id)}" data-move-name="${esc(name)}" checked> ${esc(name)}</label>`;}
+function inheritanceMarkup(species,moves){
+ const family=lineage(species),named=ids=>[...new Set(ids)].map(id=>listElement('move',{id})).sort((a,b)=>a.name.localeCompare(b.name));
+ const groups=[['Egg Moves','eggMoves'],['TM Moves','tmMoves'],['TM/Tutor Moves','tmTutorMoves'],['Tutor Moves','tutorMoves']].map(([label,list])=>{const entries=named(family.flatMap(entry=>entry[list]||[]));return entries.length?`<optgroup label="${label}">${entries.map(({id,name})=>`<option value="${esc(id)}">${esc(name)}</option>`).join('')}</optgroup>`:'';}).join('');
+ return `<div class="inheritance-moves" data-inheritance-list>${moves.map(inheritanceChip).join('')}</div><label class="equipment-editor-field"><span>ADD A MOVE</span><select data-add-inheritance ${groups?'':'disabled'}><option value="">${groups?'Choose…':'Choose a species first'}</option>${groups}</select></label>`;
+}
+function readInheritance(root){return [...root.querySelectorAll('[name=inheritance]:checked')].map(({value,dataset})=>({id:value,name:dataset.moveName}));}
+function addInheritance(select){
+ const list=select.closest('label').previousElementSibling,id=select.value,own=[...list.querySelectorAll('input')].find(({value})=>value===id);
+ if(own)own.checked=true;else if(id)list.insertAdjacentHTML('beforeend',inheritanceChip(listElement('move',{id})));
+ select.value='';
+}
+// The book that brings the first Inheritance Move forward, in the rules versions that have one.
+function earlyInheritance(){return catalogFor('items').find(item=>item.firstInheritance);}
+function earlyInheritanceMarkup(level=pokemonEngine.FIRST_INHERITANCE){
+ const book=earlyInheritance(),early=level<pokemonEngine.FIRST_INHERITANCE;
+ return book||early?`<label class="pokemon-check-field"><input type="checkbox" name="firstInheritance" value="${early?level:book.firstInheritance}" ${early?'checked':''}> First one at Level ${early?level:book.firstInheritance}${book?` <small>${esc(book.name)}</small>`:''}</label>`:'';
+}
+function fillInheritance(pokemon,moves=pokemon?.inheritance||[]){
+ $('pokemonInheritance').innerHTML=inheritanceMarkup(editedSpecies(),moves)+earlyInheritanceMarkup(pokemon?.firstInheritance);
+ $('pokemonInheritanceSection').open=moves.length>0;
+}
 // Only the genders the species can have.
 function renderPokemonGenders(chosen=pokemonForm.elements.gender.value){
  const ratio=editedSpecies()?.genderRatio,genders=pokemonEngine.genders(ratio),field=pokemonForm.elements.gender;
@@ -2397,8 +2426,9 @@ pokemonForm.addEventListener('input',event=>{
  const {name,value}=event.target,fields=pokemonForm.elements,chart=window.PTU_CATALOG.experienceChart;
  if(name==='level'&&value)fields.experience.value=pokemonEngine.experienceFor(chart,value);
  if(name==='experience')fields.level.value=pokemonEngine.levelFor(chart,Number(value)||0);
- if(name==='species'){fields.species.setCustomValidity('');renderPokemonGenders();}
+ if(name==='species'){fields.species.setCustomValidity('');renderPokemonGenders();fillInheritance(pokemonById(editedPokemonId),readInheritance(pokemonForm));}
 });
+pokemonForm.addEventListener('change',({target})=>{if('addInheritance' in target.dataset)addInheritance(target);});
 pokemonForm.addEventListener('submit',event=>{
  event.preventDefault();
  const fields=pokemonForm.elements,species=editedSpecies();
@@ -2409,6 +2439,7 @@ pokemonForm.addEventListener('submit',event=>{
  const values={
   skills:Object.fromEntries(assigned.filter(field=>field.value).map(field=>[field.dataset.assignedSkill,field.value])),background:{name:fields.backgroundName.value.trim(),raised:chosen('raised'),lowered:chosen('lowered')},
   speciesId:species.id,speciesName:species.name,gender:fields.gender.value,shiny:fields.shiny.checked,
+  inheritance:readInheritance(pokemonForm),firstInheritance:fields.firstInheritance?.checked?fields.firstInheritance.value:pokemonEngine.FIRST_INHERITANCE,
   ...Object.fromEntries(['nickname','nature','experience','loyalty','heldItem','image','notes'].map(name=>[name,fields[name].value.trim()])),
   vitamins:Object.fromEntries([...pokemonForm.querySelectorAll('[data-vitamin]')].map(field=>[field.dataset.vitamin,field.value]))
  };
@@ -2426,7 +2457,7 @@ pokemonDialog.addEventListener('click',event=>{
 // The list of Abilities or Moves to choose from. It stays open, and each choice is saved at once.
 let learnKind='move',learnPaid=0;
 const learnDialog=$('learnDialog');
-const LEARN_TITLES={level:'Learned by Level',egg:'Egg Moves',heartScale:'Heart Scale Moves · natural',tm:'TM/HM Moves · taught',tutor:'Tutor Moves · taught',tmTutor:'TM/Tutor Moves · taught',later:'Later Levels',basic:'Basic Abilities',advanced:'Advanced Abilities',high:'High Abilities'};
+const LEARN_TITLES={level:'Learned by Level',inherited:'Inheritance Moves',egg:'Egg Moves',heartScale:'Heart Scale Moves · natural',tm:'TM/HM Moves · taught',tutor:'Tutor Moves · taught',tmTutor:'TM/Tutor Moves · taught',later:'Later Levels',basic:'Basic Abilities',advanced:'Advanced Abilities',high:'High Abilities'};
 function openLearnDialog(kind){
  learnKind=kind;learnPaid=pokemonLearning(pokemonView(selectedPokemon())).tutor.tm;
  const [title,placeholder]={move:['MOVES','Name, Type or class…'],ability:['ABILITIES','Name or keyword…'],pokeEdge:['POKÉ EDGES','Name or rules…'],feature:['FEATURES','Name, Class or rules…']}[kind];
@@ -2448,14 +2479,14 @@ function learnRowMarkup(kind,entry,view,known){
  return `<li class="learn-row ${isMove?typeClass(element?.type):''} ${own?'is-known':''}">${isMove?typeIcon(element?.type):''}<div><p><strong>${learnedLink(kind,entry)}</strong> ${esc([entry.group==='level'||entry.group==='later'||entry.species&&entry.species!==view.species?.name?moveOrigin(entry,view):'',...detail].filter(Boolean).join(' · '))}</p><small>${esc(line||'')}</small></div>${own?.ability||own?.source?`<span class="learn-fixed">BY ${esc(own.ability||own.source)}</span>`:`<button type="button" class="pokemon-action ${own?'is-primary':''}" data-learn-toggle data-learn-id="${esc(id)}" data-learn-name="${esc(name)}" data-learn-choice="${esc(entry.choice||'')}" data-focus-key="learn-${esc(id+(entry.choice||''))}" aria-pressed="${Boolean(own)}" aria-label="${esc(abilityName({...entry,name}))}">${own?'✓ KNOWN':'＋ LEARN'}</button>`}</li>`;
 }
 // What is known from another source comes first. The rest of the catalogue only answers a search.
-function learnListMarkup(kind,view,{sources,options,moves,abilities},search=''){
+function learnListMarkup(kind,view,{sources,options,moves,abilities,inherited},search=''){
  const isMove=kind==='move',known=isMove?moves.entries:abilities.entries,same=sameLearned(kind),query=search.trim().toLowerCase();
  const matches=({element})=>!query||[element?.name,element?.type,element?.damageClass,...(element?.keywords||[])].some(value=>String(value||'').toLowerCase().includes(query));
  const offered=learnedElements(kind,isMove?[...sources].map(([id,source])=>({id,...source})):options.map(option=>({...option,group:option.tier})));
  const others=known.filter(entry=>!offered.some(option=>same(option,entry))),rest=query.length>1?catalogFor(isMove?'moves':'abilities').map(element=>({id:element.id,element})).filter(entry=>!offered.some(({id})=>id===entry.id)&&!others.some(({id})=>id===entry.id)):[];
  const row=entry=>learnRowMarkup(kind,entry,view,known);
  const section=(title,entries,note='')=>{const shown=entries.filter(matches);return shown.length?`<h3>${esc(title)} <small>${esc([shown.length,note].filter(Boolean).join(' · '))}</small></h3><ul>${shown.map(row).join('')}</ul>`:'';};
- const groups=isMove?pokemonEngine.MOVE_GROUPS:Object.keys(pokemonEngine.ABILITY_TIERS),opens=group=>!isMove&&view.level<pokemonEngine.ABILITY_TIERS[group]?`from Level ${pokemonEngine.ABILITY_TIERS[group]}`:'';
+ const groups=isMove?pokemonEngine.MOVE_GROUPS:Object.keys(pokemonEngine.ABILITY_TIERS),opens=group=>group==='inherited'?`${inherited.count} / ${inherited.limit} at Level ${view.level}`:group==='egg'?'only through its Inheritance Move List or a Feature':!isMove&&view.level<pokemonEngine.ABILITY_TIERS[group]?`from Level ${pokemonEngine.ABILITY_TIERS[group]}`:'';
  const ofGroup=group=>{const entries=offered.filter(entry=>entry.group===group);return group==='level'||group==='later'?entries.sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0)):entries;};
  return section('From another source',others)+groups.map(group=>section(LEARN_TITLES[group],ofGroup(group),opens(group))).join('')+section(isMove?'Other Moves of the rules':'Other Abilities of the rules',rest,'not in the lists of this species')||'<p class="pokemon-panel-empty">Nothing has this name.</p>';
 }
@@ -2553,7 +2584,8 @@ function featureUseOptions({element,chosen},view,{sources,moves}){
   });
   case 'learn':{
    const ahead=choice.aheadByChosenSkills?view.level+chosen.reduce((sum,name)=>sum+rank(name),0):0;
-   return [...sources].filter(([id,{group,at}])=>(!choice.options||choice.options.includes(id))&&(!choice.from||choice.from.includes(group)||(group==='later'&&Number(at)<=ahead))).map(([id,source])=>({value:id,label:`${nameOf(id)} (${moveOrigin(source,view)})`})).concat(choice.from?[]:choice.options.filter(id=>!sources.has(id)).map(id=>({value:id,label:nameOf(id)}))).sort((a,b)=>a.label.localeCompare(b.label));
+   const listed=source=>moveGroups(source).find(group=>choice.from?.includes(group)),shownAs=(source,group=listed(source))=>group&&!['level','later'].includes(group)?{...source,group}:source;
+   return [...sources].filter(([id,source])=>(!choice.options||choice.options.includes(id))&&(!choice.from||listed(source)||(source.group==='later'&&Number(source.at)<=ahead))).map(([id,source])=>({value:id,label:`${nameOf(id)} (${moveOrigin(shownAs(source),view)})`})).concat(choice.from?[]:choice.options.filter(id=>!sources.has(id)).map(id=>({value:id,label:nameOf(id)}))).sort((a,b)=>a.label.localeCompare(b.label));
   }
   case 'known':return moves.entries.filter(({element:move,outOfRules,ability})=>!outOfRules&&!ability&&(!choice.type||move.type===choice.type)&&(!choice.damageClass||move.damageClass===choice.damageClass)).map(({element:move})=>({value:move.id,label:move.name}));
   case 'baseStats':return pokemonEngine.spreadOptions(choice.spreads);
@@ -2666,7 +2698,8 @@ function gainExperience(pokemon,amount){
 function growthMarkup(view,learning,from){
  const {pokemon,level,progress,species}=view,gains=pokemonEngine.levelGains(species,from,level),plural=(count,name)=>`+${count} ${name}${count>1?'s':''}`;
  const moves=learnedElements('move',gains.moves),evolutions=nextEvolutions(species),known=learning.moves.entries;
- const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${learning.moves.limit} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
+ const inheriting=pokemon.inheritance.length?learning.inherited.limit-pokemonEngine.inheritanceLimit(from,pokemon.firstInheritance):0;
+ const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot'),inheriting&&plural(inheriting,'Inheritance Move')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}${inheriting?'<button type="button" class="pokemon-action" data-learn="move">CHOOSE AN INHERITANCE MOVE</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${learning.moves.limit} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
  const ready=({minLevel=0,move})=>!view.effects.stopsEvolution&&minLevel<=level&&(!move||known.some(({id})=>id===move));
  return `<form class="growth-experience" data-growth-experience><p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${progress.next===null?' MAX':` / ${progress.next}`}</strong></p><label class="equipment-editor-field"><span>EXPERIENCE GAINED</span><input name="amount" type="number" inputmode="numeric" step="1" required></label><button type="submit" class="pokemon-action is-primary">ADD</button></form>${gained}
  <section><h3>EVOLUTION</h3>${view.effects.stopsEvolution&&evolutions.length?`<p class="growth-stopped">With ${esc(view.effects.stopsEvolution)}, it may no longer undergo Evolution (Core p. 204).</p>`:''}${evolutions.map(({step,species:next},index)=>`<article class="growth-evolution ${typeClass(next.types[0])}">${speciesArt(next.id,next.types[0],{shiny:pokemon.shiny,small:true})}<div><p><strong>${elementLink('species',next.id)}</strong> ${next.types.map(pokemonTypeTag).join(' ')}</p><small>${evolutionNeeds(step,view,known).join(' · ')||'No condition'}</small></div><button type="button" class="pokemon-action ${ready(step)?'is-primary':''}" data-evolve="${index}" aria-label="Evolve into ${esc(next.name)}">EVOLVE…</button></article>`).join('')||'<p class="pokemon-panel-empty">This species has no further evolution.</p>'}</section>`;
@@ -2724,9 +2757,15 @@ learnDialog.addEventListener('close',()=>{if(growthDialog.open)renderGrowthDialo
 // typed for each, or null for an equal share. `results` lists what was just given.
 const trainingDialog=$('trainingDialog');
 const training={trainees:new Set(),fighters:new Map(),results:[]};
-function experienceElements(){
+// The Edges and Features of the Trainer that have a field, such as `experience`.
+function ownedWith(field){
  const owned=new Set(edgesInRules().map(entry=>String(entry.name||'').trim().toLowerCase()));
- return [...catalogFor('edges').filter(edge=>owned.has(edge.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature)].filter(element=>element?.experience);
+ return [...catalogFor('edges').filter(edge=>owned.has(edge.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature)].filter(element=>element?.[field]);
+}
+function experienceElements(){return ownedWith('experience');}
+// Every Pokémon can be trained again, and the eggs are one day older.
+function newDay(){
+ state.pokemon.forEach(pokemon=>{pokemon.trained=false;});state.eggs=pokemonEngine.ageEggs(state.eggs,eggCase().speed);save();
 }
 // What the window needs to know about each Pokémon, and the rules of this Trainer.
 function trainingFacts(){
@@ -2753,7 +2792,7 @@ function trainingMarkup({rules:{limit,bonus,extras}}){
   ${state.pokemonParty.length?`<ul class="learn-rows">${state.pokemonParty.map(trainee).join('')}</ul>`:'<p class="pokemon-panel-empty">The party is empty.</p>'}
   ${state.pokemonStorage.length?`<details class="rules-entry" data-training-storage><summary>In the storage <small>${state.pokemonStorage.length}</small></summary><ul class="learn-rows">${state.pokemonStorage.map(trainee).join('')}</ul></details>`:''}
   <p class="is-review" id="trainingWarning" hidden></p>
-  <div class="training-actions"><button type="button" class="pokemon-action" data-new-day title="Every Pokémon can be trained again">NEW DAY</button><button type="button" class="pokemon-action is-primary" data-train></button></div>
+  <div class="training-actions"><button type="button" class="pokemon-action" data-new-day title="Every Pokémon can be trained again, and the eggs are one day older">NEW DAY</button><button type="button" class="pokemon-action is-primary" data-train></button></div>
  </section>
  <section><h3>AFTER AN ENCOUNTER ${ruleLink('pokemon-experience')}</h3>
   <div class="training-fields">${field('foes','DEFEATED POKÉMON · TOTAL LEVELS',0,'min="0"')}${field('foeTrainers','DEFEATED TRAINERS · TOTAL LEVELS',0,'min="0"')}${field('significance','SIGNIFICANCE · ×1 TO ×5',1,'min="0" step="0.5"')}${field('players','PLAYERS',1,'min="1"')}${field('share','YOUR EXPERIENCE','','min="0"')}</div>
@@ -2808,11 +2847,174 @@ trainingDialog.addEventListener('click',event=>{
  if(event.target===trainingDialog||button?.matches('[data-close-training]'))trainingDialog.close();
  else if(button?.matches('[data-train]')){const {trainingGain}=trainingPlan(trainingFacts());giveExperience(new Map([...training.trainees].map(id=>[id,trainingGain(id)])),{trained:true});}
  else if(button?.matches('[data-give-experience]'))giveExperience(new Map([...trainingPlan(trainingFacts()).shares].map(([id,{gain}])=>[id,gain])));
- else if(button?.matches('[data-new-day]')){state.pokemon.forEach(pokemon=>{pokemon.trained=false;});save();training.results=[];renderTrainingDialog();}
+ else if(button?.matches('[data-new-day]')){newDay();training.results=[];renderTrainingDialog();}
  else if(button?.dataset.seeGrowth){selectPokemon(button.dataset.seeGrowth);openGrowthDialog(Number(button.dataset.from));}
 });
 // An evolution or a nickname may have changed what the window shows.
 growthDialog.addEventListener('close',()=>{if(trainingDialog.open)renderTrainingDialog();});
+
+// Eggs: those that wait to hatch, how a new one is made and its hatching (Core pp. 213, 216). What makes eggs is data (`egg` on an Edge or a
+// Feature). `draft` is the egg being prepared, and `hatching` the id of the one that hatches.
+const nurseryDialog=$('nurseryDialog');
+const nursery={draft:null,hatching:''};
+function eggSources(){return [...catalogFor('edges'),...catalogFor('features')].filter(element=>element.egg);}
+function eggSource(id){return eggSources().find(element=>element.id===id);}
+function eggCase(){const item=catalogFor('items').find(entry=>entry.eggCase);return {places:0,speed:1,...item?.eggCase,item};}
+function ownedCount(item){return state.equipmentInventory.reduce((sum,entry)=>sum+(item&&window.PTUItemEngine.findItem(catalogFor('items'),entry.name)?.item===item?Number(entry.quantity)||0:0),0);}
+function eggSpecies({speciesId:id,speciesName:name}){return listElement('species',{id,name})||window.PTUVersionEngine.findElement(rulesCatalog,['species'],{id,name});}
+// The lowest forms of an evolutionary line: what hatches from its eggs (Pokédex p. 8).
+function hatchlings(species){const first=species?.evolution.find(step=>step.stage===1);return first?evolutionEntries(first):species?[species]:[];}
+// A parent of the egg being prepared: a Pokémon of the sheet, or the species of another one, whose Moves aren't known.
+function eggParentFacts(role,draft){
+ const pokemon=pokemonById(draft[role]),view=pokemon&&pokemonView(pokemon),species=view?view.species:draft[role]==='other'?findSpecies(draft[`${role}Species`]):undefined;
+ return species&&{species,gender:pokemon?pokemon.gender:role==='mother'?'Female':'Male',name:pokemon?.nickname||species.name,moves:view?pokemonLearning(view).moves.entries.filter(({outOfRules})=>!outOfRules).map(({id})=>id):[]};
+}
+// What an egg of this kind asks for, as [{label, met}]. met is null when the sheet can't tell. Nothing is blocked.
+function eggNeeds(element,parents){
+ if(!element)return [];
+ const {tool,parents:breeding}=element.egg,machine=tool&&listElement('item',{id:tool}),[mother,father]=parents,found=mother&&father?pokemonEngine.breedingNeeds(mother,father):{genders:null,groups:null};
+ return [
+  {label:`${element.name} known`,met:ownedWith('egg').includes(element)},
+  ...(machine?[{label:`${machine.name} in the inventory`,met:ownedCount(machine)>0}]:[]),
+  ...(breeding?[{label:'A female and a male, or the Ditto Egg Group',met:found.genders},{label:'An Egg Group in common',met:found.groups}]:[])
+ ];
+}
+function needsMarkup(needs){return needs.map(({label,met})=>`<span class="${met?'is-met':met===null?'is-review':'is-unmet'}">${met?'✓':met===null?'?':'✗'} ${esc(label)}</span>`).join(' ');}
+// The species an egg can be of, or null when the player types it.
+function eggChoices(element,parents){
+ if(element?.egg.parents)return [...new Set(parents.flatMap(parent=>hatchlings(parent?.species)))];
+ return element?.egg.species?.map(id=>listElement('species',{id})).filter(Boolean)||null;
+}
+// The first Fossil of the inventory that names a species.
+function fossilSpecies(item){
+ const names=state.equipmentInventory.map(({name})=>name).filter(name=>item&&window.PTUItemEngine.findItem(catalogFor('items'),name)?.item.id===item).map(name=>/\(([^()]*)\)\s*$/.exec(name)?.[1]);
+ return names.map(name=>name&&findSpecies(name)).find(Boolean);
+}
+// Changes the egg being prepared. What depends on its parents or its species is worked out again.
+function changeDraft(changes){
+ const before=nursery.draft,draft={mother:'',father:'',motherSpecies:'',fatherSpecies:'',speciesId:'',hatchDays:'',inheritance:[],roll:'',...before,...changes},element=eggSource(draft.source),parents=['mother','father'].map(role=>element?.egg.parents&&eggParentFacts(role,draft)),choices=eggChoices(element,parents);
+ if(draft.source!==before?.source&&!changes.speciesId)draft.speciesId=fossilSpecies(element?.egg.from)?.id||'';
+ if(choices&&!choices.some(({id})=>id===draft.speciesId))draft.speciesId=choices[0]?.id||'';
+ const species=listElement('species',{id:draft.speciesId});
+ if(draft.speciesId!==before?.speciesId||draft.source!==before?.source)draft.hatchDays=element?.egg.hatchDays??species?.hatchDays??'';
+ if(['source','mother','father','motherSpecies','fatherSpecies','speciesId'].some(key=>draft[key]!==before?.[key]))draft.inheritance=pokemonEngine.inheritanceList(species,parents.flatMap(parent=>parent?.moves||[])).map(id=>({id,name:listElement('move',{id}).name}));
+ nursery.draft=draft;
+}
+function parentFieldMarkup(role,draft){
+ const unfit=role==='mother'?'Male':'Female',own=state.pokemon.filter(pokemon=>pokemon.gender!==unfit),value=draft[role];
+ return `<div class="equipment-editor-field"><label for="egg-${role}">${role==='mother'?'FEMALE':'MALE'}, OR THE ONE IN ITS ROLE</label><select id="egg-${role}" data-draft="${role}" data-focus-key="egg-${role}"><option value="">Choose…</option>${own.map(pokemon=>{const view=pokemonView(pokemon),mark={Female:' ♀',Male:' ♂'}[pokemon.gender]||'';return `<option value="${esc(pokemon.id)}" ${pokemon.id===value?'selected':''}>${esc(pokemon.nickname?`${pokemon.nickname} (${view.name})`:view.name)}${mark}</option>`;}).join('')}<option value="other" ${value==='other'?'selected':''}>Another Pokémon…</option></select>${value==='other'?`<input type="text" list="speciesNames" autocomplete="off" data-draft="${role}Species" data-focus-key="egg-${role}-species" value="${esc(draft[`${role}Species`])}" placeholder="Its species" aria-label="Species of the other Pokémon">`:''}</div>`;
+}
+function newEggMarkup(draft){
+ const element=eggSource(draft.source),breeding=element?.egg.parents,parents=['mother','father'].map(role=>breeding&&eggParentFacts(role,draft)),choices=eggChoices(element,parents),species=listElement('species',{id:draft.speciesId});
+ const speciesField=choices?`<div class="equipment-editor-field"><label for="egg-species">SPECIES OF THE EGG</label><span class="pokemon-nature-field"><select id="egg-species" data-draft="speciesId" data-focus-key="egg-species" ${choices.length?'':'disabled'}>${choices.map(({id,name})=>`<option value="${esc(id)}" ${id===draft.speciesId?'selected':''}>${esc(name)}</option>`).join('')||'<option value="">Parents first</option>'}</select>${breeding?`<button type="button" class="pokemon-action" data-roll-egg data-focus-key="egg-roll" ${parents.every(Boolean)?'':'disabled'}>ROLL 1D20</button>`:''}</span>${draft.roll?`<small role="status">${esc(draft.roll)}</small>`:''}</div>`
+  :`<label class="equipment-editor-field"><span>SPECIES OF THE EGG</span><input type="text" list="speciesNames" autocomplete="off" data-draft="species" data-focus-key="egg-species" value="${esc(species?.name||'')}" placeholder="Search a species…"></label>`;
+ return `<section><h3>NEW EGG ${element?elementRuleLink(element):''}</h3>
+  <label class="equipment-editor-field"><span>WHERE IT COMES FROM</span><select data-draft="source" data-focus-key="egg-source">${eggSources().map(({id,name,egg})=>`<option value="${esc(id)}" ${id===draft.source?'selected':''}>${esc(egg.parents?`Two Pokémon (${name})`:egg.from?`A ${listElement('item',{id:egg.from}).name} (${name})`:name)}</option>`).join('')}<option value="" ${draft.source?'':'selected'}>Found, given or any other way</option></select></label>
+  ${element?`<p class="egg-needs">${needsMarkup(eggNeeds(element,parents))}</p>`:''}
+  <div class="training-fields">${breeding?parentFieldMarkup('mother',draft)+parentFieldMarkup('father',draft):''}${speciesField}<label class="equipment-editor-field"><span>DAYS TO HATCH, ON AVERAGE</span><input type="number" inputmode="decimal" min="0" step="any" name="hatchDays" value="${esc(draft.hatchDays)}" placeholder="Ask the Game Master"></label></div>
+  <details class="rules-entry" data-egg-inheritance ${draft.inheritance.length?'open':''}><summary>Inheritance Move List <small>${draft.inheritance.length}</small></summary><div class="inheritance-field">${breeding?'<p class="training-note">The Egg Moves of the child, and those a TM teaches it, that either parent knows. Add those of a parent that isn’t on this sheet.</p>':''}${inheritanceMarkup(species,draft.inheritance)}</div></details>
+  <div class="training-actions"><button type="button" class="pokemon-action is-primary" data-add-egg data-focus-key="egg-add" ${species?'':'disabled'}>ADD THE EGG</button></div></section>`;
+}
+// A button that opens the rules of what makes the egg.
+function elementRuleLink({egg,id,name}){const rule=egg.parents?'breeding-pokemon':egg.from&&'pokemon-fossils';return rule?ruleLink(rule):`<button type="button" class="feature-rules-link" data-feature-rules="${esc(id)}" aria-label="Read the rules: ${esc(name)}">Rules</button>`;}
+function eggMarkup(egg){
+ const species=eggSpecies(egg),name=species?.name||egg.speciesName,ready=egg.hatchDays>0&&egg.days>=egg.hatchDays,type=species?.types[0],left=Math.round((egg.hatchDays-egg.days)*100)/100,warmer=eggCase().item;
+ const field=(key,label)=>`<label><span>${label}</span><input type="number" inputmode="decimal" min="0" step="any" data-egg="${esc(egg.id)}" data-egg-value="${key}" data-focus-key="${key}-${esc(egg.id)}" value="${egg[key]||(key==='days'?0:'')}"></label>`;
+ return `<li class="learn-row egg-row ${typeClass(type)} ${ready?'is-known':''}"><span class="storage-mon-mark ${typeClass(type)}">${speciesArt(species?.id,type,{small:true})}</span>
+  <div><p><strong>${species?elementLinkOrName(species):esc(name)}</strong> ${ready?'Ready to hatch':egg.hatchDays?`${left} day${left===1?'':'s'} left`:'Hatch Rate unknown: ask the Game Master'}</p>${egg.parents?`<small>${esc(egg.parents)}</small>`:''}${egg.inheritance.length?`<small>Inheritance: ${esc(egg.inheritance.map(move=>move.name).join(', '))}</small>`:''}
+   <div class="egg-days">${field('days','DAY')}${field('hatchDays','OF')}${warmer?`<label class="pokemon-check-field"><input type="checkbox" data-egg="${esc(egg.id)}" data-egg-value="warmer" data-focus-key="warmer-${esc(egg.id)}" ${egg.warmer?'checked':''}> ${esc(warmer.name)}</label>`:''}</div></div>
+  <span class="egg-actions"><button type="button" class="pokemon-action ${ready?'is-primary':''}" data-hatch="${esc(egg.id)}" data-focus-key="hatch-${esc(egg.id)}">HATCH…</button><button type="button" class="pokemon-action is-danger" data-remove-egg="${esc(egg.id)}" aria-label="Remove the egg of ${esc(name)}">REMOVE</button></span></li>`;
+}
+function elementLinkOrName(species){return listElement('species',{id:species.id})?elementLink('species',species.id):esc(species.name);}
+function nurseryMarkup(){
+ const {item,places}=eggCase(),warm=state.eggs.filter(egg=>egg.warmer).length,room=places*ownedCount(item);
+ return `<section><h3>YOUR EGGS <small>${state.eggs.length}</small></h3>${state.eggs.length?`<ul class="learn-rows">${state.eggs.map(eggMarkup).join('')}</ul>`:'<p class="pokemon-panel-empty">No egg is waiting to hatch.</p>'}
+  ${warm>room?`<p class="is-review">${warm} egg${warm>1?'s':''} in an ${esc(item.name)}, and room for ${room} in those of the inventory.</p>`:''}
+  ${state.eggs.length?'<div class="training-actions"><button type="button" class="pokemon-action" data-new-day data-focus-key="new-day" title="The eggs are one day older, and every Pokémon can be trained again">NEW DAY</button></div>':''}</section>
+ ${newEggMarkup(nursery.draft)}`;
+}
+// Who decides a trait of the hatchling: {yours, text}.
+function traitRule(element,trait){
+ const wanted=element?.egg.choose?.[trait],skill=element?.egg.skill,yours=wanted===true||Boolean(wanted)&&rank(skill)>=RANKS.indexOf(wanted)+1;
+ return {yours,text:yours?`Yours to choose${wanted===true?'':` (${wanted} ${skill})`}`:wanted?`The Game Master decides, or roll. Yours to choose at ${wanted} ${skill}.`:'The Game Master decides, or roll.'};
+}
+function hatchMarkup(egg){
+ const species=eggSpecies(egg),element=eggSource(egg.source),genders=pokemonEngine.genders(species?.genderRatio),abilities=pokemonEngine.abilityOptions({basic:species?.abilities.basic}),atHatching=ownedWith('onPokemon').filter(({onPokemon})=>onPokemon.atHatching&&onPokemon.atHatching===egg.source);
+ const trait=(name,label,options,roll)=>{const {yours,text}=traitRule(element,name);return `<div class="equipment-editor-field"><label for="hatch-${name}">${label}</label><span class="pokemon-nature-field"><select id="hatch-${name}" name="${name}" ${options.length?'':'disabled'}><option value="">${options.length?'Choose…':esc(species?.genderRatio||'—')}</option>${options.map(([value,text])=>`<option value="${esc(value)}">${esc(text)}</option>`).join('')}</select>${options.length?`<button type="button" class="pokemon-action" data-roll-trait="${name}">${roll}</button>`:''}</span><small class="${yours?'is-met':''}" data-trait-note="${name}">${esc(options.length?text:'')}</small></div>`;};
+ return `<form class="growth-form" data-hatching>
+ <div class="training-fields">
+  <label class="equipment-editor-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
+  <label class="equipment-editor-field"><span>LEVEL ON HATCHING</span><input name="level" type="number" inputmode="numeric" min="1" max="100" value="${egg.level}" required></label>
+  ${trait('nature','NATURE',catalogFor('natures').map(nature=>[nature.id,natureLabel(nature)]),'ROLL 2D6')}
+  ${trait('ability','ABILITY',abilities.map(option=>[`${option.id}|${option.choice}`,abilityName({...option,element:listElement('ability',option)})]),'ROLL')}
+  ${trait('gender','GENDER',genders.map(gender=>[gender,gender]),'ROLL 1D100')}
+  <label class="equipment-editor-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6" value="${pokemonEngine.LOYALTY.hatched}"><small>Most hatchlings begin at ${pokemonEngine.LOYALTY.hatched} (Core p. 211).</small></label>
+ </div>
+ <div class="hatch-shiny"><label class="pokemon-check-field is-shiny"><input name="shiny" type="checkbox"> Shiny</label><button type="button" class="pokemon-action" data-roll-trait="shiny">ROLL 1D100</button><small data-trait-note="shiny">On 1 or 100, it is special in some way: the Game Master decides.</small></div>
+ ${atHatching.map(({id,name,onPokemon})=>`<label class="pokemon-check-field"><input name="feature" type="checkbox" value="${esc(id)}"> Use ${esc(name)} <small>${onPokemon.tutorPoints||0} Tutor Points</small></label>`).join('')}
+ <details class="rules-entry" ${egg.inheritance.length?'open':''}><summary>Inheritance Move List <small>${egg.inheritance.length}</small></summary><div class="inheritance-field">${inheritanceMarkup(species,egg.inheritance)}${earlyInheritanceMarkup()}</div></details>
+ <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-nursery-back>BACK</button><button type="submit" class="equipment-editor-save">HATCH</button></footer></form>`;
+}
+function renderNurseryDialog(){
+ const key=document.activeElement?.dataset?.focusKey,egg=state.eggs.find(({id})=>id===nursery.hatching);
+ $('nurseryTitle').textContent=egg?`Hatching: ${eggSpecies(egg)?.name||egg.speciesName}`:'Eggs';
+ $('nurseryContent').innerHTML=egg?hatchMarkup(egg):nurseryMarkup();$('eggCount').textContent=state.eggs.length?` (${state.eggs.length})`:'';
+ if(key)$('nurseryContent').querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
+}
+function openNurseryDialog(){nursery.hatching='';nursery.draft=null;changeDraft({source:eggSources().find(({egg})=>egg.parents)?.id||''});renderNurseryDialog();nurseryDialog.showModal();}
+// What is typed in the draft and doesn't draw it again.
+function keepDraft(){const content=$('nurseryContent'),days=content.querySelector('[name=hatchDays]');if(days&&!nursery.hatching)Object.assign(nursery.draft,{hatchDays:days.value,inheritance:readInheritance(content)});}
+function setEggs(eggs){state.eggs=pokemonEngine.normalizeEggs(eggs);save();renderNurseryDialog();}
+function addEgg(){
+ keepDraft();const {draft}=nursery,species=listElement('species',{id:draft.speciesId}),element=eggSource(draft.source);if(!species)return;
+ const names=element?.egg.parents?['mother','father'].map(role=>eggParentFacts(role,draft)?.name).filter(Boolean):[];
+ nursery.draft=null;changeDraft({source:draft.source});
+ setEggs([...state.eggs,{speciesId:species.id,speciesName:species.name,source:draft.source,parents:names.join(' × ')||element?.name||'',inheritance:draft.inheritance,level:element?.egg.level||1,hatchDays:draft.hatchDays}]);
+ nurseryDialog.scrollTop=0;
+}
+// The Pokémon that comes out. values: what its form says. A Feature used on it may give its second Basic Ability (Core p. 146).
+function hatchEgg(egg,{ability,features=[],level,...values}){
+ const species=eggSpecies(egg),options=pokemonEngine.abilityOptions({basic:species?.abilities.basic}),uses=features.map(listFeature),extra=uses.some(({onPokemon})=>onPokemon.abilitySlots)&&options.length===2?options:options.filter(({id,choice})=>`${id}|${choice}`===ability);
+ setPokemonRoster(pokemonEngine.add(pokemonRoster(),{...values,speciesId:egg.speciesId,speciesName:egg.speciesName,experience:pokemonEngine.experienceFor(window.PTU_CATALOG.experienceChart,level),
+  abilities:extra.map(({id,choice})=>({id,choice,name:listElement('ability',{id}).name})),features:uses.map(({id,name})=>({id,name,choice:'',choice2:''}))}));
+ state.eggs=state.eggs.filter(({id})=>id!==egg.id);selectedPokemonId=state.pokemon.at(-1).id;
+ renderPokemonParty();refreshPrerequisiteViews();save();
+}
+// Rolls a trait of the hatchling, and says what came out.
+function rollTrait(form,name,egg){
+ const species=eggSpecies(egg),field=form.elements[name],note=form.querySelector(`[data-trait-note="${name}"]`),roll=pokemonEngine.rollDie(100);
+ if(name==='nature')field.value=pokemonEngine.rollNature(catalogFor('natures')).id;
+ else if(name==='ability')field.selectedIndex=pokemonEngine.rollDie(field.options.length-1);
+ else if(name==='gender')field.value=pokemonEngine.rolledGender(species.genderRatio,roll);
+ else field.checked=pokemonEngine.rolledShiny(roll);
+ note.classList.remove('is-met');note.textContent=name==='gender'?`Rolled ${roll}: female on ${100-species.genderRatio} or less.`:name==='shiny'?`Rolled ${roll}: ${field.checked?'special in some way, the Game Master decides.':'not Shiny.'}`:`Rolled: ${field.selectedOptions[0].textContent}.`;
+}
+nurseryDialog.addEventListener('change',({target})=>{
+ const {draft:key,egg:id,eggValue}=target.dataset;
+ if('addInheritance' in target.dataset)addInheritance(target);
+ else if(key){keepDraft();changeDraft({roll:'',...(key==='species'?{speciesId:findSpecies(target.value)?.id||''}:{[key]:target.value})});renderNurseryDialog();}
+ else if(id){keepDraft();setEggs(state.eggs.map(egg=>egg.id===id?{...egg,[eggValue]:eggValue==='warmer'?target.checked:target.value}:egg));}
+});
+nurseryDialog.addEventListener('click',event=>{
+ const button=event.target.closest('button'),egg=state.eggs.find(({id})=>id===(button?.dataset.hatch||button?.dataset.removeEgg||nursery.hatching));
+ if(event.target===nurseryDialog||button?.matches('[data-close-nursery]'))nurseryDialog.close();
+ else if(!button)return;
+ else if('rollEgg' in button.dataset){
+  const roll=pokemonEngine.rollDie(20),role=pokemonEngine.eggParent(roll);keepDraft();
+  changeDraft({speciesId:hatchlings(eggParentFacts(role,nursery.draft).species)[0].id,roll:`Rolled ${roll}: the species of the ${role==='mother'?'female':'male'}.`});renderNurseryDialog();
+ }
+ else if('addEgg' in button.dataset)addEgg();
+ else if('newDay' in button.dataset){keepDraft();newDay();renderNurseryDialog();}
+ else if(button.dataset.hatch||'nurseryBack' in button.dataset){keepDraft();nursery.hatching=button.dataset.hatch||'';renderNurseryDialog();nurseryDialog.scrollTop=0;$('nurseryContent').querySelector('input,button')?.focus({preventScroll:true});}
+ else if(button.dataset.removeEgg){if(confirm(`Remove the egg of ${egg.speciesName}?`)){keepDraft();setEggs(state.eggs.filter(other=>other!==egg));}}
+ else if(button.dataset.rollTrait)rollTrait(button.form,button.dataset.rollTrait,egg);
+});
+nurseryDialog.addEventListener('submit',event=>{
+ event.preventDefault();const form=event.target,fields=form.elements,data=new FormData(form),value=name=>String(data.get(name)||'').trim();
+ hatchEgg(state.eggs.find(({id})=>id===nursery.hatching),{...Object.fromEntries(['nickname','nature','ability','gender','loyalty','level'].map(name=>[name,value(name)])),shiny:fields.shiny.checked,features:data.getAll('feature'),inheritance:readInheritance(form),firstInheritance:fields.firstInheritance?.checked?fields.firstInheritance.value:undefined});
+ nurseryDialog.close();
+});
+
 
 // Where a dragged Pokémon would go. One of the party dropped on a box joins its end; inside the storage, two Pokémon swap.
 let draggedPokemonId=null;
@@ -2840,6 +3042,7 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
  else if(clickPokeEdge(button,pokemon)||clickFeatureUse(button,pokemon))return;
  else if('openTraining' in dataset)openTrainingDialog();
+ else if('openNursery' in dataset)openNurseryDialog();
  else if(dataset.sceneForm)updatePokemon(pokemon.id,{form:dataset.sceneForm,formAbility:''});
  else if('endForm' in dataset)updatePokemon(pokemon.id,{form:'',formAbility:''});
  else if('grow' in dataset)openGrowthDialog();

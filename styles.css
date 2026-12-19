@@ -3026,7 +3026,9 @@ body::after{z-index:-1;background:
 .pokemon-move-card strong,.learn-row strong,.pokemon-ability-card strong{margin-right:3px;color:#f6f8f9;font:700 15px/1.2 var(--display)}
 .pokemon-move-card small,.learn-row small,.pokemon-ability-card small{display:block;margin-top:2px;color:#bdc7cd;font:12px/1.35 var(--display)}
 .pokemon-move-card .pokemon-move-origin{color:#e2c18f}
-.pokemon-card-title>.pokemon-action{margin-left:auto;min-height:24px;padding:3px 9px}
+.pokemon-card-title>.pokemon-action+.pokemon-action{margin-left:0}
+.pokemon-card-title>.pokemon-action:not(.pokemon-action+.pokemon-action){margin-left:auto}
+.pokemon-card-title>.pokemon-action{min-height:24px;padding:3px 9px}
 .pokemon-ability-card{position:relative;padding:7px 10px;border:1px solid #68757e;border-radius:6px;background:linear-gradient(135deg,#3b4751,#303b45)}
 .pokemon-ability-card small,.learn-row small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .pokemon-forget{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:#b6c2c8;font:700 17px/1 var(--display)}
@@ -3090,6 +3092,19 @@ body::after{z-index:-1;background:
 .growth-abilities span{color:#c3cdd2}.growth-abilities em{color:#b9c5cb}
 .growth-abilities select{max-width:100%;height:32px;padding:3px 8px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:14px var(--display)}
 
+/* Eggs. */
+.egg-needs{display:flex;flex-wrap:wrap;gap:3px 14px;margin:0;font:14px/1.4 var(--display)}.egg-needs .is-unmet{color:#ffaba2}
+.egg-needs .is-met,.equipment-editor-field small.is-met{color:#9adfad}
+.training-content [data-trait-note]{color:#c8d1d6}.training-content [data-trait-note].is-met{color:#9adfad}
+.training-fields>.equipment-editor-field{align-self:start;min-width:0}
+.egg-row{color:#dbe2e6}.egg-days{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px;font:14px/1.3 var(--display)}
+.egg-days label{display:flex;align-items:center;gap:6px}.egg-days input[type=number]{width:66px;height:30px;padding:3px 7px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:15px var(--display)}
+.egg-actions{display:grid;gap:6px}.egg-actions .pokemon-action{min-height:30px}
+.hatch-shiny{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.hatch-shiny small{font:13px/1.4 var(--display)}
+.inheritance-field{display:grid;gap:9px;margin-top:9px}.inheritance-moves{display:flex;flex-wrap:wrap;gap:6px}.inheritance-moves:empty{display:none}
+.inheritance-move{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #64717b;border-radius:5px;background:#36424c;color:#eef2f4;font:14px/1.2 var(--display);cursor:pointer}
+.inheritance-move input{width:16px;height:16px;margin:0;accent-color:#f0a94f}
+
 /* Tutor Points and Poké Edges. */
 .poke-edges-content,.poke-edge-taken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;align-items:start}.poke-edge-taken{padding:0 0 10px}
 .tutor-ledger{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:#c3cdd2;font:14px/1.3 var(--display)}
@@ -3134,6 +3149,7 @@ body::after{z-index:-1;background:
   .pokemon-vitamins{grid-template-columns:repeat(2,minmax(0,1fr))}
   .growth-experience{grid-template-columns:minmax(0,1fr) auto}.growth-experience p{grid-column:1/-1;margin:0}
   .growth-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .egg-row{flex-wrap:wrap}.egg-row>div{flex-basis:170px}.egg-actions{display:flex;flex:1 0 100%;justify-content:flex-end}
   .training-percent,.training-fields{grid-template-columns:minmax(0,1fr)}.training-row{flex-wrap:wrap;justify-content:flex-end}.training-row>label{flex-basis:150px}
 }
 

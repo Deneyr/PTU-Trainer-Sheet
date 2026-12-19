@@ -1,3 +1,10 @@
+## v0.4.172
+- EGGS, in the party tab, keeps the eggs until they hatch: from two Pokémon (Core p. 213), a Fossil (Core p. 216), Playing God (Core p. 144) or any other way. The sheet checks the Edge, the genders, the Egg Groups and the machine, without blocking.
+- The species, the days to hatch and the Inheritance Move List come from the parents. NEW DAY makes the eggs older, twice as fast in an Egg Warmer.
+- On hatching, the Nature, Ability, Gender and Shiny are chosen or rolled, and the window says what the Pokémon Education Rank lets the Breeder choose. Fossil Restoration can be used at once.
+- Inheritance Moves are natural: one at Level 20 and every 10 Levels. An Egg Move from nowhere is reported, and one that a TM or a Tutor teaches counts as taught unless it is inherited.
+- The rules of breeding and Fossils are in full text.
+
 ## v0.4.171
 - The portraits of the Pokémon have a scenery of their Type, in the dossier, the party and the Trainer tab. With two Types, the first one fades into the second.
 - The dossier, the cards of the party and those of the storage have a softer one too, which fades out towards the upper right.

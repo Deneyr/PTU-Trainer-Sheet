@@ -410,6 +410,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     cost: "$3500"
+    egg: {species: [castform, grimer, koffing, magnemite, porygon, solosis, trubbish, voltorb], level: 5, hatchDays: 1, choose: {nature: true, ability: true}}
     effect: >-
       Choose Castform, Grimer, Koffing, Magnemite, Porygon, Solosis, Trubbish, or Voltorb. Using your chemistry set, you
       create an artificial Egg of the Chosen Pokémon, that hatches within a day. The resulting Pokemon is born at level 5,
@@ -580,7 +581,7 @@ features:
     tags: []
     activation: At-Will – Extended Action
     target: A Fossil you are reviving
-    onPokemon: {tutorPoints: 2, times: 1, abilitySlots: 1}
+    onPokemon: {tutorPoints: 2, times: 1, abilitySlots: 1, atHatching: paleontologist}
     effect: >-
       The resulting Pokémon is born with 2 fewer Tutor Points, and gains its second Basic Ability. If it has only has one
       Basic Ability, it gains one of its Advanced Abilities, chosen by the GM. This Feature does not affect how the Pokémon

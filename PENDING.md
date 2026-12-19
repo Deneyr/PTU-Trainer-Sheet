@@ -30,7 +30,8 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Flavors** liked and disliked, from the Nature (Core p. 200), aren't shown.
 - **Held Items** are recorded by name: their effects on the Pokémon aren't applied.
 - **Evolution** (Core p. 202): the stone or item isn't taken from the inventory, and its condition text (gender, held item, Loyalty, time of day) isn't checked.
-- **Inheritance Moves** (Core p. 213): one at Level 20 and every 10 Levels. The sheet offers every Egg Move of the species at any Level.
+- **Eggs** (Core p. 213): the Pokémon Education Check of Breeder, the hours it asks for and the Pokémon Education Books (Pokémon Daycare Licensing Guide, homebrew) aren’t followed: the player chooses the species of the egg, and ticks the first Inheritance Move at Level 10. Where this book says “instead of Level 20”, the sheet gives no second Move at Level 20. The Capability Egg Warmer (Core p. 304) takes hours off an egg: the player changes its days. The Fossil isn’t taken from the inventory.
+- **Playing God** (Core p. 144): its price and its number of upgrades aren’t checked. The player adds the Moves to the Inheritance Move List and the Vitamins on the Pokémon; the unusual coloration is only in the rules. **Prehistoric Bond** (Core p. 146): the Held Item is written by hand.
 - **Moves a Pokémon uses through a Feature**, marked `pokemon` in `grants`: Beautiful Ballet and the other Contest Features (Core pp. 115–117), Fairy Lights (Core p. 122), Parfumier, while the Incense is held (Core p. 137).
 - **Abilities given to a Pokémon for a time**, marked `pokemon` and `temporary` in `grants`: Stat Embodiment (Core p. 113), Style Entrainment (Core p. 115), Targeted Profiling (Core p. 134). Observation Party gives the Ability chosen for Travel Archive (Core p. 134): only that one of its two links applies.
 - **Abilities with rules made for a Pokémon**: Color Theory, Fabulous Trim, Poltergeist, Serpent’s Mark and Zen Mode depend on its form or pattern (Core pp. 313–336).
@@ -50,7 +51,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 - **Weight Class of a Trainer**: Heavy Metal, Light Metal and Sumo Stance change the Weight Class (Core pp. 320, 322, 332): a Trainer can't have those Abilities.
 
-- **Homebrew Features that change Pokémon**: Shrug Off (Walk It Off, as an Ability: only recorded), Flexible Preparations (10 Stat Points and a Move for the day), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All counts Collector Stacks. This One’s Special changes a hatching Pokémon. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
+- **Homebrew Features that change Pokémon**: Shrug Off (Walk It Off, as an Ability: only recorded), Flexible Preparations (10 Stat Points and a Move for the day), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All counts Collector Stacks. This One’s Special changes a hatching Pokémon: the player enters its Level, Ability, Move and Skills, but two Base Stats raised by 2 and a replaced Type have no place on the record. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
 
 ## Homebrew prerequisites left to the Game Master
 

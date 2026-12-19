@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.171</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.172</span>
     </div>
   </header>
   <main class="shell">
@@ -195,7 +195,7 @@
         </div>
         <div class="pokemon-party-top">
           <section class="pokemon-party-card party-deck" aria-labelledby="partyDeckTitle">
-            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(0 / 6)</span><button type="button" class="pokemon-action" data-open-training>TRAINING &amp; EXP</button></h2>
+            <h2 class="pokemon-card-title" id="partyDeckTitle">ACTIVE PARTY DECK <span id="partyDeckCount">(0 / 6)</span><button type="button" class="pokemon-action" data-open-nursery>EGGS<span id="eggCount"></span></button><button type="button" class="pokemon-action" data-open-training>TRAINING &amp; EXP</button></h2>
             <div class="party-deck-slots" id="partyDeckSlots"></div>
           </section>
           <section class="pokemon-party-card pokemon-storage" aria-labelledby="pokemonStorageTitle">
@@ -236,7 +236,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.171</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.172</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">
@@ -288,6 +288,7 @@
         <div class="pokemon-form-grid pokemon-background" id="pokemonBackground"></div>
         <details class="rules-entry" id="pokemonAssigned"><summary>Skills assigned by the Game Master</summary><div class="pokemon-vitamins" id="pokemonAssignedSkills"></div></details>
       </section>
+      <details class="rules-entry" id="pokemonInheritanceSection"><summary>Inheritance Move List <small>for a Pokémon hatched from an egg</small></summary><div class="inheritance-field" id="pokemonInheritance"></div></details>
       <label class="equipment-editor-field"><span>PICTURE · OPTIONAL</span><input name="image" type="url" pattern="https://.+" maxlength="500" autocomplete="off" placeholder="https://…" title="An address that starts with https://"><small>The address of your own picture. Leave it empty for the one of the species.</small></label>
       <label class="equipment-editor-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
       <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-pokemon-form>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE POKÉMON</button></footer>
@@ -309,6 +310,15 @@
         <button class="equipment-card-form-close" type="button" data-close-training aria-label="Close">×</button>
       </header>
       <div class="training-content" id="trainingContent"></div>
+    </div>
+  </dialog>
+  <dialog id="nurseryDialog" class="equipment-card-dialog" aria-labelledby="nurseryTitle">
+    <div class="growth-body">
+      <header class="equipment-card-form-head">
+        <div><span class="eyebrow">EGGS &amp; BREEDING</span><h2 id="nurseryTitle">Eggs</h2></div>
+        <button class="equipment-card-form-close" type="button" data-close-nursery aria-label="Close">×</button>
+      </header>
+      <div class="training-content" id="nurseryContent"></div>
     </div>
   </dialog>
   <dialog id="learnDialog" class="equipment-card-dialog learn-dialog" aria-labelledby="learnTitle">

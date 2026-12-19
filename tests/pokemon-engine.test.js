@@ -101,9 +101,9 @@ test('Abilities with a choice, or two in the same place, are separate options', 
 test('a Move comes from the best list that teaches it at this Level (Core p. 200)', () => {
   const at = (level, id, family = [species('Charmander')]) => engine.moveSources(family, level).get(id);
   assert.equal(at(36, 'flamethrower').group, 'tm', 'taught until it can be learned by Level');
-  assert.deepEqual(at(37, 'flamethrower'), { group: 'level', at: '37', species: 'Charmander' });
+  assert.deepEqual(at(37, 'flamethrower'), { group: 'level', at: '37', species: 'Charmander', also: ['tm'] });
   assert.equal(at(1, 'inferno').group, 'later');
-  assert.equal(at(1, 'swords-dance').group, 'egg', 'an Egg Move is natural even if a TM teaches it');
+  assert.deepEqual([at(1, 'swords-dance').group, at(1, 'swords-dance').also], ['tm', ['egg']], 'an Egg Move that a TM teaches is taught, unless it is inherited');
   for (const entry of catalog.species) for (const id of entry.heartScaleMoves || []) assert.ok(['level', 'egg', 'heartScale'].includes(at(1, id, [entry]).group), `${entry.name}: ${id}`);
   assert.equal(at(1, 'egg-of-nothing'), undefined);
   // Only the first stage prints its Egg Moves: what it evolved from counts too.
@@ -111,9 +111,51 @@ test('a Move comes from the best list that teaches it at this Level (Core p. 200
   assert.deepEqual(at(40, 'dragon-dance', [species('Charizard'), species('Charmeleon'), species('Charmander')]), { group: 'egg', species: 'Charmander' });
 });
 
+test('one Inheritance Move opens at Level 20 and every 10 Levels after (Core p. 213)', () => {
+  assert.deepEqual([1, 19, 20, 29, 30, 100].map(level => engine.inheritanceLimit(level)), [0, 0, 1, 1, 2, 9]);
+  assert.deepEqual([9, 10, 19, 20, 30].map(level => engine.inheritanceLimit(level, 10)), [0, 1, 1, 1, 2], 'a book brings the first one forward, without adding one');
+  const sources = engine.moveSources([species('Charmander')], 20), list = ['swords-dance', 'dragon-dance', 'ember', 'tackle'].map(id => ({ id })), groups = (known, limit) => { const all = engine.inheritMoves(sources, list, known, limit); return list.map(({ id }) => all.get(id).group); };
+  assert.deepEqual(groups([], 1), ['inherited', 'inherited', 'level', 'inherited'], 'one learned by Level stays so');
+  assert.deepEqual(groups(['swords-dance', 'dragon-dance'], 1), ['tm', 'inherited', 'level', 'inherited'], 'the one a TM teaches leaves its place to the other');
+  assert.deepEqual(groups(['swords-dance', 'dragon-dance', 'tackle'], 0), ['tm', 'egg', 'level', 'egg']);
+  assert.equal(engine.movePlan(engine.inheritMoves(sources, list, ['swords-dance'], 1), [{ id: 'swords-dance' }]).taught, 0, 'an inherited Move is natural');
+  assert.deepEqual(engine.inheritanceList(species('Charmander'), ['dragon-dance', 'swords-dance', 'swords-dance', 'surf', 'fire-punch']), ['dragon-dance', 'swords-dance'], 'Tutor Moves and those of another species are left out');
+});
+
+test('two Pokémon breed with an Egg Group in common and a gender each (Core p. 213, Pokédex p. 8)', () => {
+  const needs = (mother, father) => { const { genders, groups } = engine.breedingNeeds(...[mother, father].map(([name, gender]) => ({ species: species(name), gender }))); return [genders, groups]; };
+  assert.deepEqual(needs(['Charizard', 'Female'], ['Dragonite', 'Male']), [true, true]);
+  assert.deepEqual(needs(['Charizard', ''], ['Pikachu', 'Male']), [null, false]);
+  assert.deepEqual(needs(['Charizard', 'Male'], ['Dragonite', 'Male']), [false, true]);
+  assert.deepEqual(needs(['Magnemite', ''], ['Ditto', '']), [true, true], 'the Ditto Egg Group breeds with any other');
+  assert.deepEqual(needs(['Magnemite', ''], ['Geodude', 'Male']), [false, true]);
+  assert.deepEqual(needs(['Staryu', ''], ['Staryu', '']), [true, true]);
+  assert.deepEqual(engine.breedingNeeds({ species: { genderRatio: 50, eggGroups: ['Undiscovered'] }, gender: 'Female' }, { species: { genderRatio: 50, eggGroups: ['Undiscovered'] }, gender: 'Male' }), { genders: true, groups: false });
+});
+
+test('the rolls of an egg follow the book (Core p. 213)', () => {
+  assert.deepEqual([4, 5].map(engine.eggParent), ['father', 'mother']);
+  assert.deepEqual([12, 13].map(roll => engine.rolledGender(species('Charmander').genderRatio, roll)), ['Female', 'Male'], '12.5% of females');
+  assert.deepEqual([engine.rolledGender(0, 100), engine.rolledGender(100, 1), engine.rolledGender('Genderless', 1)], ['Female', 'Male', '']);
+  assert.deepEqual([1, 2, 99, 100].map(engine.rolledShiny), [true, false, false, true]);
+  assert.deepEqual([engine.rollDie(20, () => 0), engine.rollDie(20, () => 0.999)], [1, 20]);
+});
+
+test('the eggs are repaired, and one in an Egg Warmer gets older twice as fast (Core p. 298)', () => {
+  const eggs = engine.normalizeEggs([{ id: 'egg-1', speciesId: 'charmander', days: '2.5', hatchDays: 10, level: 0, warmer: true, inheritance: [{ id: 'bite', name: 'Bite' }, null] }, { id: 'egg-1', speciesName: 'Tyrunt', days: -4, warmer: 'yes' }, {}, null]);
+  assert.deepEqual(eggs.map(({ id, days, hatchDays, level, warmer, inheritance }) => [id, days, hatchDays, level, warmer, inheritance.length]), [['egg-1', 2.5, 10, 1, true, 1], ['egg-2', 0, 0, 1, false, 0]]);
+  assert.deepEqual(engine.ageEggs(eggs, 2).map(({ days }) => days), [4.5, 1]);
+  assert.deepEqual(engine.normalizeEggs(undefined), []);
+});
+
+test('a second Ability at birth is an Advanced one when the species has a single Basic Ability (Core p. 146)', () => {
+  const plan = name => engine.abilityPlan(engine.abilityOptions(species(name).abilities), [], 10, 1).open;
+  assert.deepEqual([plan('Tyrunt'), plan('Archen')], [['basic', 'basic'], ['basic', 'advanced']]);
+});
+
 test('taught Moves are counted apart, and the Move of a Connection takes a place once', () => {
   const sources = engine.moveSources([species('Charmander')], 14), plan = (moves, connected) => engine.movePlan(sources, moves.map(id => ({ id })), connected);
-  assert.equal(plan(['ember', 'dig', 'body-slam', 'swords-dance']).taught, 2);
+  assert.equal(plan(['ember', 'dig', 'body-slam', 'dragon-dance']).taught, 2);
   const { entries, taught } = plan(['ember', 'dig'], [{ id: 'dig', name: 'Dig', ability: 'Dig Away' }]);
   assert.deepEqual([entries.map(({ id }) => id), taught], [['dig', 'ember'], 0]);
   assert.deepEqual(engine.latestMoves(sources, 3), ['smokescreen', 'ember', 'growl']);

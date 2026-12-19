@@ -102,6 +102,7 @@ items:
   - id: pokemon-daycare-licensing-guide
     name: Pokémon Daycare Licensing Guide
     group: Pokémon Education Books
+    firstInheritance: 10
     effect: |-
       This book teaches advanced Pokémon Breeding techniques.
       » Rank 1 – Adept Pokémon Education: When Breeding Pokémon of this Book’s Egg Group, you may choose which parent’s species the Egg is of.

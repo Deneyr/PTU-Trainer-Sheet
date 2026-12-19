@@ -23,7 +23,7 @@ function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], cl
   const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', 'function pokemonStorageBoxCount('), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('function growthMarkup(', 'growthDialog.addEventListener('),
     'function refreshPrerequisiteViews(){}',
     'function updatePokemon(id,changes){Object.assign(state.pokemon.find(pokemon=>pokemon.id===id),changes);normalizePokemonRoster();}',
-    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse,speciesArt})'].join('\n');
+    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,lineage,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse,speciesArt})'].join('\n');
   return vm.runInNewContext(source, {
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, selectedPokemon: () => records[0], trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
     equippedGear: () => gear.map(id => ({ item: rules.items.find(item => item.id === id) })), acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
@@ -542,4 +542,92 @@ test('each Type has its scenery, and two Types blend', () => {
   assert.deepEqual(sceneries('charizard'), ['fire', 'flying over']);
   for (const panel of [between('function partySlotMarkup(', 'function pokemonCounterMarkup('), between('function renderPokemonStorage(', 'function movePokemon('), between('function dossierMarkup(', 'function megaNeeds(')]) assert.match(panel, /panelScenery\(/);
   assert.match(css, /\.type-scenery\.is-second\{[^}]*mask-image:linear-gradient/);
+});
+
+test('a Move of the Inheritance Move List is natural, and those beyond the Level are reported', () => {
+  const inheritance = ['dragon-dance', 'dragon-rush'].map(link), record = { id: 'a', speciesId: 'charmander', speciesName: 'Charmander', nature: 'hardy', inheritance, moves: inheritance };
+  const at = (experience, changes) => shown({ ...record, experience, ...changes }), about = page => page.problems.filter(text => /Core p\. 213/.test(text)), level = value => catalog.experienceChart[value];
+  assert.equal(about(at(0)).length, 2);
+  assert.match(about(at(0))[0], /Inheritance Moves are learned one at Level 20 and every 10 Levels/);
+  assert.match(about(at(level(20))).join(), /^[^,]+: only 1 Inheritance Move\(s\) at Level 20, one at Level 20/);
+  assert.deepEqual(about(at(level(30))), []);
+  assert.deepEqual([at(level(30)).learning.moves.taught, at(level(30)).learning.inherited.count], [0, 2]);
+  assert.match(about(at(level(30), { inheritance: [] }))[0], /is an Egg Move: it must be in its Inheritance Move List/);
+  const grown = at(level(30));
+  assert.match(grown.growthMarkup(grown.view, grown.learning, 20), /\+1 Inheritance Move</);
+  assert.doesNotMatch(grown.growthMarkup(grown.view, grown.learning, 30), /Inheritance Move</);
+});
+
+test('an Egg Move taught by a Feature keeps its way, even when a TM teaches it too', () => {
+  const element = catalog.features.find(({ id }) => id === 'egg-tutor-mentor'), page = shown({ id: 'a', speciesId: 'charmander', speciesName: 'Charmander' });
+  assert.ok([...page.featureUseOptions({ element, chosen: [] }, page.view, page.learning)].some(({ value, label }) => value === 'swords-dance' && /Egg Move/.test(label)));
+});
+
+// What makes and hatches the eggs, around the party of sheet(). ranks: Skill → Rank from 1 to 6. inventory: names.
+function nurserySheet(records, { owned = [], ranks = {}, inventory = [] } = {}) {
+  const page = sheet(records), { state } = page;
+  Object.assign(state, { eggs: [], equipmentInventory: inventory.map(name => ({ name, quantity: 1 })) });
+  const listElement = (kind, { id, name }) => catalog[{ item: 'items', species: 'species', move: 'moves', ability: 'abilities', rule: 'rules' }[kind]].find(entry => id ? entry.id === id : entry.name === name), element = id => [...catalog.edges, ...catalog.features].find(entry => entry.id === id);
+  const context = {
+    ...page, window: { PTU_CATALOG: catalog, PTUItemEngine: globalThis.PTUItemEngine, PTUVersionEngine: globalThis.PTUVersionEngine }, pokemonEngine: globalThis.PTUPokemonEngine, rulesCatalog: catalog, catalogFor: type => catalog[type] || [], listElement, listFeature: element,
+    findSpecies: name => catalog.species.find(entry => entry.name === name), evolutionEntries: step => catalog.species.filter(entry => entry.name === step.species), pokemonById: id => state.pokemon.find(pokemon => pokemon.id === id),
+    ownedWith: field => owned.map(element).filter(entry => entry[field]), rank: skill => ranks[skill] || 2, RANKS: ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'],
+    pokemonRoster: () => ({ pokemon: state.pokemon, party: state.pokemonParty, storage: state.pokemonStorage }), setPokemonRoster: ({ pokemon, party, storage }) => Object.assign(state, { pokemon, pokemonParty: party, pokemonStorage: storage }),
+    renderPokemonParty() {}, refreshPrerequisiteViews() {}, save() {}, $: () => ({})
+  };
+  vm.runInNewContext(between('const nurseryDialog=', 'nurseryDialog.addEventListener(') + ';Object.assign(globalThis,{nursery,eggNeeds,eggParentFacts,changeDraft,hatchEgg,traitRule,eggSource});', context);
+  return context;
+}
+
+test('an egg takes its species, its days and its Inheritance Move List from its parents', () => {
+  const parents = [{ id: 'a', speciesId: 'charizard', gender: 'Female', experience: 5000, moves: [link('dragon-dance'), link('ember')] }, { id: 'b', speciesId: 'dragonite', gender: 'Male', experience: 9000, moves: [link('outrage')] }];
+  const page = nurserySheet(parents, { owned: ['breeder'] }), { nursery, changeDraft } = page;
+  changeDraft({ source: 'breeder' }); changeDraft({ mother: 'a' }); changeDraft({ father: 'b' });
+  assert.deepEqual([nursery.draft.speciesId, nursery.draft.hatchDays], ['charmander', catalog.species.find(({ id }) => id === 'charmander').hatchDays]);
+  assert.deepEqual([...nursery.draft.inheritance].map(({ id }) => id), ['dragon-dance', 'outrage']);
+  assert.deepEqual([...page.eggNeeds(page.eggSource('breeder'), ['mother', 'father'].map(role => page.eggParentFacts(role, nursery.draft)))].map(({ met }) => met), [true, true, true]);
+  changeDraft({ speciesId: 'dratini' });
+  assert.equal(nursery.draft.speciesId, 'dratini');
+  changeDraft({ father: 'other', fatherSpecies: 'Ditto' });
+  assert.equal(nursery.draft.speciesId, 'charmander', 'a species that isn’t one of the parents is dropped');
+});
+
+test('a Fossil and Playing God make eggs of their own', () => {
+  const page = nurserySheet([], { owned: ['paleontologist'], inventory: ['Fossil (Tyrunt)', 'Reanimation Machine'] }), { nursery, changeDraft, eggSource, eggNeeds } = page;
+  changeDraft({ source: 'paleontologist' });
+  assert.equal(nursery.draft.speciesId, 'tyrunt', 'the Fossil of the inventory is proposed');
+  assert.equal(eggSource('paleontologist').egg.level, 10);
+  assert.ok(eggNeeds(eggSource('paleontologist'), []).every(({ met }) => met));
+  changeDraft({ source: 'researcher-playing-god' });
+  assert.deepEqual([nursery.draft.speciesId, nursery.draft.hatchDays, eggSource('researcher-playing-god').egg.level], ['castform', 1, 5]);
+  assert.equal(eggNeeds(eggSource('researcher-playing-god'), [])[0].met, false);
+});
+
+test('the Pokémon Education Rank says which traits the Breeder chooses', () => {
+  const yours = rank => { const page = nurserySheet([], { ranks: { 'Pokémon Education': rank } }); return ['nature', 'ability', 'gender'].filter(trait => page.traitRule(page.eggSource('breeder'), trait).yours); };
+  assert.deepEqual([3, 4, 5, 6].map(rank => yours(rank).join()), ['', 'nature', 'nature,ability', 'nature,ability,gender']);
+  const page = nurserySheet([]);
+  assert.deepEqual(['nature', 'ability', 'gender'].map(trait => page.traitRule(page.eggSource('researcher-playing-god'), trait).yours), [true, true, false]);
+  assert.equal(page.traitRule(page.eggSource('paleontologist'), 'nature').yours, false, 'the Game Master decides for a Fossil');
+});
+
+test('hatching makes the Pokémon and takes the egg away', () => {
+  const page = nurserySheet([]), { state, hatchEgg } = page, egg = { id: 'egg-1', speciesId: 'tyrunt', speciesName: 'Tyrunt', source: 'paleontologist' }, options = catalog.species.find(({ id }) => id === 'tyrunt').abilities.basic;
+  state.eggs = [egg, { ...egg, id: 'egg-2' }];
+  hatchEgg(egg, { level: '10', nature: 'brave', gender: 'Male', loyalty: '3', ability: `${options[1]}|`, inheritance: [link('dragon-dance')] });
+  const [first] = state.pokemon;
+  assert.deepEqual([first.speciesId, first.experience, first.nature, first.loyalty, first.firstInheritance, first.inheritance.length], ['tyrunt', catalog.experienceChart[10], 'brave', 3, 20, 1]);
+  assert.deepEqual([...first.abilities].map(({ id }) => id), [options[1]]);
+  assert.deepEqual([...state.eggs].map(({ id }) => id), ['egg-2']);
+  hatchEgg(state.eggs[0], { level: 10, ability: `${options[1]}|`, features: ['researcher-fossil-restoration'] });
+  assert.deepEqual([...state.pokemon[1].abilities].map(({ id }) => id).sort(), [...options].sort(), 'Fossil Restoration gives both Basic Abilities');
+  assert.deepEqual([...state.pokemon[1].features].map(({ id }) => id), ['researcher-fossil-restoration']);
+});
+
+test('the eggs have their window, are saved with the Trainer, and get older with the new day', () => {
+  assert.match(html, /data-open-nursery>EGGS/);
+  assert.match(app, /'openNursery' in dataset\)openNurseryDialog\(\)/);
+  assert.match(app, /pokemonStorage:\[\],eggs:\[\]/);
+  assert.match(line('normalizePokemonRoster'), /normalizeEggs\(state\.eggs\)/);
+  assert.match(between('function newDay(', 'function trainingFacts('), /trained=false[\s\S]*ageEggs[\s\S]*save\(\)/);
 });
