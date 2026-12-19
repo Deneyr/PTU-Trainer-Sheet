@@ -50,7 +50,9 @@ async function photograph(site, folder, wanted) {
       await site.resize(width);
       await site.run(`${RESET};${scene.open};undefined`);
       const release = scene.state && await forceState(site, scene.state), name = `${scene.name}-${width}.png`;
-      fs.writeFileSync(path.join(folder, name), await site.screenshot({ full: scene.full, isExpected: picture => folder === CURRENT && !difference(name, picture) }));
+      const isExpected = picture => folder === CURRENT && !difference(name, picture);
+      const picture = await site.screenshot({ full: scene.full, isExpected }).catch(error => { throw new Error(`${name}: ${error.message}`); });
+      fs.writeFileSync(path.join(folder, name), picture);
       names.push(name);
       if (release) await release();
     }

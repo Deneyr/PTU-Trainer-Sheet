@@ -15,7 +15,7 @@ const CHROME_PATHS = [
   '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 ];
-const START_TIMEOUT = 30000;
+const START_TIMEOUT = 30000, ANSWER_TIMEOUT = 30000, DECODE_TIMEOUT = 2000;
 const SCREENSHOT_TRIES = 8;
 const PROFILE_PREFIX = 'ptu-chrome-', ABANDONED_AFTER = 60 * 60 * 1000;
 
@@ -39,6 +39,13 @@ function removeAbandonedProfiles() {
     const folder = path.join(os.tmpdir(), name);
     try { if (Date.now() - fs.statSync(folder).mtimeMs > ABANDONED_AFTER) fs.rmSync(folder, { recursive: true, force: true }); } catch {}
   }
+}
+
+// Fails when an answer doesn't come, as a check that waits for ever looks like a slow one.
+function inTime(answer, what) {
+  let timer;
+  const late = new Promise((resolve, reject) => { timer = setTimeout(() => reject(new Error(`Chrome did not answer in ${ANSWER_TIMEOUT / 1000} s: ${what}`)), ANSWER_TIMEOUT); });
+  return Promise.race([answer, late]).finally(() => clearTimeout(timer));
 }
 
 // Serves a folder on a free local port.
@@ -67,7 +74,10 @@ async function connect(url) {
   };
   return {
     on: (method, listener) => listeners.set(method, listener),
-    send: (method, params = {}) => new Promise((resolve, reject) => { waiting.set(++last, { resolve, reject }); socket.send(JSON.stringify({ id: last, method, params })); }),
+    send: (method, params = {}) => inTime(new Promise((resolve, reject) => {
+      waiting.set(++last, { resolve, reject });
+      socket.send(JSON.stringify({ id: last, method, params }));
+    }), `${method} ${(params.expression || '').slice(0, 200)}`),
     disconnect: () => socket.close()
   };
 }
@@ -137,15 +147,20 @@ async function openSite(folder) {
     }
     // Waits until what was just asked is drawn.
     const settle = () => run('document.fonts.ready.then(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))).then(() => {})');
-    // Pictures of the page and of its backgrounds are loaded before a screenshot, or some would be missing from it.
-    const picturesReady = () => run(`Promise.all([
-      ...[...document.images].map(image => image.decode().catch(() => {})),
-      ...new Set([...document.querySelectorAll('*')].flatMap(element => ['', '::before', '::after'].flatMap(part => [...getComputedStyle(element, part).backgroundImage.matchAll(/url\\("([^"]+)"\\)/g)].map(match => match[1]))))
-    ].map(picture => typeof picture === 'string' ? Object.assign(new Image(), { src: picture }).decode().catch(() => {}) : picture)).then(() => {})`);
+    // Pictures of the page and of its backgrounds are ready before a screenshot, or some would be missing from it.
+    // Chrome sometimes never answers decode(), hence the limit. screenshot() makes sure that nothing is missing.
+    const picturesReady = () => run(`(() => {
+      const addresses = [...document.querySelectorAll('*')].flatMap(element => ['', '::before', '::after'].flatMap(part =>
+        [...getComputedStyle(element, part).backgroundImage.matchAll(/url\\("([^"]+)"\\)/g)].map(match => match[1])));
+      const backgrounds = [...new Set(addresses)].map(src => Object.assign(new Image(), { src }));
+      const limit = new Promise(done => setTimeout(done, ${DECODE_TIMEOUT}));
+      const decoded = [...document.images, ...backgrounds].map(image => image.decode().catch(() => {}));
+      return Promise.race([Promise.all(decoded), limit]).then(() => {});
+    })()`);
     async function go() {
       const done = new Promise(resolve => { loaded = resolve; });
       await send('Page.navigate', { url: origin });
-      await done;
+      await inTime(done, 'loading the page');
       await settle();
     }
     async function load(save = null) {
@@ -173,6 +188,8 @@ async function openSite(folder) {
         const picture = Buffer.from(data, 'base64');
         if (data === previous || isExpected(picture)) return picture;
         previous = data;
+        // The first tries follow each other, as nearly every page is right at once. Then Chrome gets more and more time to draw.
+        await pause(attempt * 100);
       }
       throw new Error('The page never looks the same twice.');
     }

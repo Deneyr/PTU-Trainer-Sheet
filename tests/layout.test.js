@@ -75,6 +75,47 @@ test('the page in a browser', { skip }, async t => {
     await open('trainerHud', 900);
     const [, , , stats, skills] = await places(...panels);
     assert.ok(below(stats, skills));
+    await open('trainerHud', 800);
+    const [profile, , , beside800, matrix800, summary800] = await places(...panels);
+    assert.ok(beside(profile, beside800) && beside(matrix800, summary800), 'no empty half at 800');
+  });
+
+  await t.test('nothing is cut off in the Trainer tab, and its text is large enough', async () => {
+    const problems = [];
+    // A long name of a Pokémon ends with an ellipsis: it is the only text that may.
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input')]
+      .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
+    const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
+      &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
+    const brokenWord = `[...document.querySelectorAll('.derived-group-title')].filter(element=>{const range=document.createRange();range.selectNodeContents(element);return range.getClientRects().length>1;}).map(element=>element.textContent)`;
+    const hiddenTabs = `[...document.querySelectorAll('.system-nav a')].filter(link=>{const {left,right}=link.getBoundingClientRect();return left<0||right>innerWidth;}).map(link=>link.textContent)`;
+    // Both parts of a line of the Skill Matrix must stay apart.
+    const touching = `[...document.querySelectorAll('.skill-row')].filter(row=>row.querySelector('.feature-rules-link').getBoundingClientRect().right>row.querySelector('.skill-dice').getBoundingClientRect().left).map(row=>row.textContent.trim())`;
+    for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) {
+      await open('trainerHud', width);
+      for (const [what, search] of Object.entries({ cut, small, brokenWord, hiddenTabs, touching })) for (const text of await site.run(search)) problems.push(`${what} at ${width}: ${text}`);
+      const [symbol, name] = await places('.avatar-symbol', '.portrait-name-input');
+      if (!below(symbol, name)) problems.push(`the + is over the name at ${width}`);
+    }
+    assert.deepEqual(problems, []);
+    assert.ok(await site.run("[...document.querySelectorAll('.skill-row.has-check-bonus')].every(row=>/d6\\+\\d+$/.test(row.querySelector('.skill-dice').textContent))"), 'the bonus follows the dice');
+  });
+
+  await t.test('a finger can press every control of the Trainer tab', async () => {
+    await open('trainerHud', 390);
+    // 11px above and below the centre is still the same control.
+    const missed = await site.run(`[...document.querySelectorAll('.dashboard :is(button,select,summary)')].filter(control=>control.checkVisibility()&&!control.disabled).filter(control=>{
+      control.scrollIntoView({block:'center'});const {left,top,width,height}=control.getBoundingClientRect();
+      return [-11,11].some(offset=>!control.contains(document.elementFromPoint(left+width/2,top+height/2+offset)));
+    }).map(control=>control.className+': '+(control.getAttribute('aria-label')||control.textContent))`);
+    assert.deepEqual(missed, []);
+  });
+
+  await t.test('what a pointer explains can also be opened', async () => {
+    await open('trainerHud', 390);
+    const rules = selector => site.run(`document.querySelector('${selector}').click();(text=>{$('featureRulesDialog').close();return text;})($('featureRulesContent').textContent)`);
+    assert.match(await rules('[data-move-keyword-rules="weight-class"]'), /55 – 110 lbs/);
+    assert.match(await rules('.skill-row.has-check-bonus [data-skill-rules]'), /YOUR TRAINER.*\dd6\+\d+\. \+\d+ from acquired Edges/);
   });
 
   await t.test('the headings of the Trainer tab look the same', async () => {
@@ -183,6 +224,8 @@ test('the page in a browser', { skip }, async t => {
     const [deck, storage] = await places('.party-deck-slots', '.pokemon-storage');
     assert.ok(beside(deck, storage));
     assert.equal(await columns('.party-deck-slots'), 6);
+    const [figure, limit] = await places('.vital-value input', '.vital-value');
+    assert.ok(figure.height < 30 && figure.width < 80 && limit.height < 30, 'the Hit Points and their limit are on one line of the dossier');
     await open('partyManagement', 1250);
     assert.equal(await columns('.party-deck-slots'), 3);
     for (const width of [700, 320]) {

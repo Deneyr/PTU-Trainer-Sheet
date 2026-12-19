@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.177</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.178</span>
     </div>
   </header>
   <main class="shell">
@@ -96,7 +96,7 @@
         <div class="card-title">CAPABILITIES</div>
         <div class="capabilities-content">
           <div class="capability-metric" title="Base 4; +1 at Novice Athletics and +1 at Adept Combat."><span><button type="button" class="feature-rules-link" data-capability-rules="power" aria-label="Read the rules of Power">Power</button></span><b id="capabilityPower">4</b></div>
-          <div class="capability-metric" title="3 from 55 to 110 lb (25 to 50 kg), 4 up to 220 lb (100 kg), 5 above."><span>Weight Class</span><b id="weightClass">—</b></div>
+          <div class="capability-metric"><span><button type="button" class="feature-rules-link" data-move-keyword-rules="weight-class" aria-label="Read the rules of Weight Class">Weight Class</button></span><b id="weightClass">—</b></div>
           <small id="weightClassHint">Enter your weight in kg or lb in the profile.</small>
         </div>
       </section>
@@ -115,11 +115,10 @@
           <div class="attributes-content">
             <div class="radar-side"><div id="statRadar" class="stat-radar" aria-label="Combat stats radar chart"></div></div>
             <div class="stats-side">
-              <div class="hp-summary hp-summary-compact">
+              <div class="hp-summary">
                 <div class="hp-summary-title"><span>HIT POINTS</span><strong class="hp-value-group"><input id="hpValue" class="hp-current-input" type="number" min="0" max="42" step="1" value="42" inputmode="numeric" title="Edit current Hit Points" aria-label="Current Hit Points"><span class="hp-separator">/</span><b id="hpLimitInline">42</b></strong></div>
                 <div class="hp-capacity-track" aria-label="Unified HP capacity"><div id="hpCurrentSegment" class="hp-capacity-current"></div><div id="hpRecoverableSegment" class="hp-capacity-recoverable"></div><div id="hpInjurySegment" class="hp-capacity-injury"></div></div>
                 <div class="hp-summary-controls"><span>INJURIES <b id="injuryState">0 / 9</b></span><div class="injury-controls"><button id="injuryMinus" aria-label="Remove one Injury">−</button><button id="injuryPlus" aria-label="Add one Injury">＋</button></div><small id="hpBaseLabel">BASE 42</small></div>
-                <div id="injuryLimitLabel" class="hp-injury-foot">Each Injury reduces maximum HP by 10% of base HP.</div>
               </div>
               <div id="combatStats" class="combat-stats"></div>
             </div>
@@ -269,7 +268,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.177</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.178</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">

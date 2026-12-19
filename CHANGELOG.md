@@ -1,3 +1,11 @@
+## v0.4.178
+- Trainer tab: the names of the Skills are never cut off, and the bonus to their Checks follows the dice (`2d6+2`).
+- The name of the Trainer takes the whole width of the portrait, and the `+` of an empty portrait no longer covers it.
+- Combat Stats is beside the profile on a tablet, where half of the screen was empty.
+- Every tab of the site is in sight on a small screen: those that don't fit go to a second row.
+- The buttons, the links to the rules and the Skill Ranks of this tab are easier to press with a finger, and its smallest texts are larger.
+- The rules of a Skill say what the Trainer rolls and where the bonus comes from, and Weight Class opens its table.
+
 ## v0.4.177
 - The colours of the site come from one palette of 83 shades, instead of more than 1,500 close ones. Some shades change very slightly.
 - The layout changes at seven widths instead of sixteen.
