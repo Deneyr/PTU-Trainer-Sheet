@@ -41,12 +41,14 @@
     - { pages: 176–195, topic: "Aura Guardian, Channeler, Hex Maniac, Ninja, Oracle, Sage, Telekinetic, Telepath, Warper", status: transcribed }
     - { pages: 196–197, topic: "Pokémon introduction, reading a Pokédex entry", status: none }
     - { pages: 198–199, topic: "Managing Pokémon: Stats, Natures, Base Relations, Hit Points", status: applied, where: "pokemon-engine.js, data/01-core/natures.yaml" }
-    - { pages: 200–202, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills, levels, Tutor Points, evolution, training", status: missing, until: pokemon, also: "pokemon-engine.js applies Vitamins after the Nature, Abilities, Moves, Skills, Levels, Tutor Points and evolution" }
+    - { pages: 200–201, topic: "Managing Pokémon: flavors, Abilities, Moves, Skills", status: missing, until: pokemon, also: "pokemon-engine.js applies Vitamins after the Nature, Abilities, Moves and Skills" }
+    - { pages: 202, topic: "Managing Pokémon: levels, Tutor Points, evolution, training", status: transcribed, also: pokemon-engine.js applies them }
     - { pages: 203, topic: Pokémon Experience Chart, status: applied, where: "pokemon-engine.js, data/01-core/experience-chart.yaml" }
     - { pages: 204–205, topic: Poké Edges, status: transcribed, also: "pokemon-engine.js applies their permanent effects" }
     - { pages: 206, topic: Mega Evolution, status: missing, until: pokemon }
     - { pages: 207–209, topic: Sample Pokémon builds, status: none }
-    - { pages: 210–215, topic: "Loyalty, breeding, captures, Pokémon Disposition", status: missing, until: pokemon, also: the Loyalty Rank is recorded on the sheet }
+    - { pages: 210–212, topic: Loyalty, status: transcribed, also: the Loyalty Rank is recorded on the sheet }
+    - { pages: 213–215, topic: "Breeding, captures, Pokémon Disposition", status: missing, until: pokemon }
     - { pages: 216, topic: Pokémon Fossils, status: missing, until: pokemon, also: the item table is transcribed }
     - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: missing, until: pokemon }
     - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: transcribed, also: the number of Action Points is applied by app.js }
@@ -71,7 +73,7 @@
     - { pages: 346–435, topic: Moves, status: transcribed }
     - { pages: 436, topic: Glossary, status: transcribed }
     - { pages: 437–459, topic: "Running the game: campaigns, leagues, Pokémon habitats, sessions, starters", status: none }
-    - { pages: 460, topic: Pokémon Experience for an encounter, status: missing, until: pokemon }
+    - { pages: 460, topic: Pokémon Experience for an encounter, status: transcribed, also: pokemon-engine.js calculates it }
     - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app.js }
     - { pages: 462–463, topic: "Money, shops", status: none }
     - { pages: 464, topic: "Tutors, Chefs, Fashionistas and Breeders for hire", status: transcribed, also: only the prices of items made by Classes }

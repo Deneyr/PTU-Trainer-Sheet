@@ -854,6 +854,7 @@ changes:
   - type: feature
     id: researcher-pusher
     set:
+      experience: {percent: 25, under: 25, withAbove: 25}
       effect: |-
         Your Pokémon gain the Basic Ranged Attacks, Aura Pulse, Enticing Bait, Extended Invisibility, Far Reading, Precise Threadings, Seismometer, TK Mastery, and Trail Sniffer Poke Edges automatically if they qualify for them, without having to invest any Tutor Points.
         Bonus: If you own a Pokémon above Level 25, your Pokémon under Level 25 gain +25% Experience.

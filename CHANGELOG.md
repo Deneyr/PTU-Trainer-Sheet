@@ -1,3 +1,10 @@
+## v0.4.169
+- TRAINING & EXP, in the party tab, gives Experience to several Pokémon at once and lists the Levels gained.
+- Experience Training (Core p. 202): the gain and the number of Pokémon a day follow the Command Rank, with Beast Master, Groomer, Train the Reserves, Trainer of Champions and Virtuoso. Each Pokémon is trained once a day, until NEW DAY.
+- After an encounter (Core p. 460): the sheet calculates the Experience from the Levels defeated, the significance and the number of players. Share it as you like, or leave it equal.
+- Pusher (homebrew) raises the Experience given there by 25% for Pokémon under Level 25, while you own one above.
+- The rules about levels, Tutor Points, evolution, training, Loyalty and Experience are in RULES. Loyalty links to its own on each Pokémon.
+
 ## v0.4.168
 - The Pokémon have their picture in the party, the storage, the dossier, the Trainer tab and the evolutions, with the shiny one when it applies. They are loaded from the PokeAPI collection, so the site stays light. The icon of the Type shows when one can't be loaded.
 - The small pictures of the storage and of the evolutions are framed for each Pokémon: whole, centred and as large as possible.

@@ -769,3 +769,313 @@
     - name: One Full Round
       text: From the current Initiative Count to the end of the same Initiative Count during the next round.
   sourcePage: "436"
+
+- id: pokemon-leveling-up
+  name: Leveling Up
+  group: Managing Pokémon
+  effect: >-
+    Whenever your Pokémon gains Experience, add its Experience to its previous Experience total. If the new total
+    reaches the next Level’s “Exp Needed”, the Pokémon Levels up. Pokémon have a maximum Level of 100. See the next page
+    for the Pokémon Experience Chart.
+
+    Whenever your Pokémon Levels up, follow this list:
+
+    » First, it gains +1 Stat Point. As always, added Stat points must adhere to the Base Relations Rule.
+
+    » Next, there is the possibility your Pokémon may learn a Move or Evolve. Check its Pokédex Entry to see if either
+    of these happens. If a Pokémon evolves, make sure to then check its new form’s Move List to see if it learned any
+    Moves that Level. You may choose not to Evolve your Pokémon if you wish.
+
+    » Finally, your Pokémon may gain a new Ability. This happens at Level 20 and Level 40, as detailed in the Managing
+    Pokémon: Abilities section (page 200).
+  sourcePage: "202"
+
+- id: pokemon-tutor-points
+  name: Tutor Points
+  group: Managing Pokémon
+  effect: >-
+    Many Features which permanently change an aspect of a Pokémon require a Pokémon to spend “Tutor Points”. Each
+    Pokémon, upon hatching, starts with a single precious Tutor Point. Upon gaining Level 5, and every other level
+    evenly divisible by 5 (10, 15, 20, etc.), Pokémon gain another Tutor Point.
+
+    Tutor Points are stored until used by a TM, Feature, or Poké Edge. Once used, Tutor Points are lost forever. Most
+    often, these Features teach Moves, but may alter other aspects of a Pokémon. Features which apply to “your Pokémon”
+    have all effects removed and the Tutor Points refunded if those Pokémon are given to another Trainer. You can also
+    gain Tutor Points is through Heart Boosters, which are vitamins that grant 2 Tutor Points.
+  sourcePage: "202"
+
+- id: pokemon-evolution
+  name: Evolution
+  group: Managing Pokémon
+  effect: >-
+    Upon Evolving, several changes occur in a Pokémon. Take the new form’s Base Stats, apply the Pokémon’s Nature again,
+    reapply any Vitamins that were used, and then re-Stat the Pokémon, spreading the Stats as you wish. Again, Pokémon
+    add +X Stat Points to their Base Stats, where X is the Pokémon’s Level plus 10. You must of course, still follow the
+    Base Relations Rule.
+
+    Then, check Abilities and Moves. Abilities change to match the Ability in the same spot in the Evolution’s Ability
+    List. When Pokémon Evolve, they can immediately learn any Moves that their new form learns at a Level lower than
+    their minimum Level for Evolution but that their previous form could not learn. For example, Snorlax could learn
+    Yawn and Belly Drum.
+
+    Finally, check the Pokémon’s Skills and Capabilities and update them for its Evolved form.
+  sourcePage: "202"
+
+- id: training-pokemon
+  name: Training Pokémon
+  group: Managing Pokémon
+  effect: >-
+    Sometimes Trainers may wish to train their Pokémon in a safe environment. By spending an hour Training with their
+    Pokemon, Trainers may apply [Training] Features, teach their Pokemon Poke-Edges, trigger Class Features such as Ace
+    Trainer, or even grant bonus Experience based on their Command Rank. A Trainer can train up to 6 Pokémon at a time.
+
+    Each day, a Trainer can also apply Experience Training to a number of Pokémon equal to their Command Rank. A Pokémon
+    may have Experience Training applied to them only once per day. Pokémon that have Experience Training applied to
+    them gain Experience equal to half their own Level, plus a bonus based on their Trainer’s Command Rank.
+
+    » Pathetic or Untrained: 0
+
+    » Novice or Adept: +5
+
+    » Expert or Master: +10
+
+    » Virtuoso: +15
+
+    Example: Sylvana is an Ace Trainer with Adept Command. She has eight Pokémon - six in her party, and 2 in reserve.
+    She can train all the Pokémon in her party during the same hour-long training session, but she can only give the
+    attention needed to gain EXP to four of them. During this time, she can also trigger Ace Trainer, apply her Agility
+    Training to her entire party, and work with her Pokémon spend Tutor Points to help them learn Poké Edges. Since
+    Sylvana is also an Athlete, she can use this hour to Train her own Stats too! Training can be a very productive
+    hour!
+  sourcePage: "202"
+
+- id: loyalty
+  name: Loyalty
+  group: Managing Pokémon
+  effect: >-
+    A Trainer’s Pokémon does not exist in a vacuum. Their Natures, likes, dislikes, and the habits of species do and
+    should play a part in how a Trainer interacts with their team. Cruel conduct and bitter medicine, even in the
+    pursuit of being the best, can have major consequences if a Trainer goes overboard.
+
+    A Pokémon’s Loyalty is a secret value kept by the GM. There are 7 Ranks of Loyalty, from 0 to 6, and these ranks
+    measure how well the Pokémon listens to you, how defiant they may become, or how vulnerable they are to being
+    snagged and stolen by illicit parties. The Moves Return and Frustration also depend on Loyalty.
+
+    Ultimately, it is up to the GM to determine when a Pokémon’s Loyalty Rank rises or falls. They may give you hints
+    about how much a Pokémon loves you but are not obligated to tell you a Pokémon’s precise Loyalty Rank.
+
+    Raising Loyalty is harder at the extremes of the Loyalty spectrum, whether low or high. Pokémon with a very low
+    Loyalty Rank, such as 0 or 1, have a hard time growing to trust a Trainer and are reluctant to establish a strong
+    initial bond with them. Many Pokémon at these Loyalty Ranks are traumatized or jaded and find it very difficult to
+    change their opinions on a Trainer. Good treatment, if given only occasionally, may be perceived by a wary Pokémon
+    as a trap, and it takes a concerted effort over a longer period of time to build up trust that was lost through
+    abusive behavior.
+
+    In the case of low Loyalty resulting from a Pokémon feeling as if it were undeservedly captured, no amount of good
+    treatment will raise their Loyalty Rank on its own. For these Pokémon, their Trainers must prove themselves to be
+    worthy of commanding them, and nothing less will earn their endearment. For many Pokémon in this category, this
+    simply means demonstrating battling prowess, which is most easily done through Gym Challenges. For other Pokémon
+    which display a strong code of conduct or sense of honor, then living up to their ethical standards might be the key
+    for their Trainers.
+
+    On the other side of the spectrum, it is difficult to get a Pokémon from Loyalty 4 up to Loyalty 6, largely because
+    so much of that is dependent on time and opportunity to display strong bonds of trust.
+
+    For both of these cases, it is often a good idea for GMs to construct a quest of sorts that embodies what’s needed
+    for a rise in Loyalty, once the time is right. A Trainer struggling to earn the trust of a Pokémon they rescued from
+    a lab that performed horrible experiments on its test subjects might be given an opportunity to take down another
+    similar lab alongside their Pokémon. A Trainer who’s journeyed with their Starter for a long time may finally take
+    them on a trip to see a special location to that Pokémon or take on and defeat a long-standing rival who has been
+    difficult for the two of them to overcome in previous battles.
+
+    As a consequence, this does mean a GM has to start thinking more about a Pokémon’s personality, desires, and general
+    interests as they grow closer to their Trainer.
+
+    This is very important! Ideally, a Pokémon would give regular indications of what it wants in order to guide a
+    Trainer along the path of raising their Loyalty.
+
+    Loyalty changes around the values of 2 to 4 are much simpler, in comparison. Regular good treatment will lead
+    naturally to increases in Loyalty as a Pokémon spends more time with their Trainer while persistent use of Repulsive
+    Medicines, Moves like Explosion, and Features like Press will lower Loyalty over time. Particularly extreme events,
+    such as deliberately endangering a Pokémon’s offspring or risking life and limb to reunite a Pokémon with lost
+    family will result in quicker and more pronounced increases or decreases in Loyalty Rank, of course.
+  items:
+    - name: Loyalty 0
+      text: >-
+        Loyalty 0 Pokémon detest their trainers, and defy them at every opportunity. You must make a DC 20 Command Check
+        to give commands to Pokémon with 0 Loyalty. If you fail, the Pokémon may loaf about doing nothing, or may use
+        whichever Move or Attack it pleases on whichever target it pleases – including its Trainer or other helpless
+        bystanders!
+
+        These Pokémon are usually the product of chronic and brutal mistreatment, such as Pokémon kept by a Lasher that
+        are never allowed to fully recover from the Injuries inflicted by their brutal training or the application of
+        Features like Strike of the Whip. It usually takes a special effort to lower a Pokémon down to this Loyalty
+        Rank.
+
+        However, it’s not unheard of for Pokémon to be caught at this Loyalty Rank as well. As an extreme example, a
+        Trainer who crushed a mother Pokémon’s nest of eggs and then proceeded to capture her would rightfully earn the
+        ire of that Pokémon!
+
+        In a more benign case, an especially powerful and feral Pokémon that was caught by a stroke of luck could begin
+        at Loyalty 0 or even require a higher Command Check than 20 to order in battle at first. The Trainer would have
+        to prove their worth in order to overcome this obstacle.
+
+        The typical behavior of Loyalty 0 Pokémon can vary widely, from near-paralyzing fear of their Trainer to
+        incredibly active defiance. Either way, it is usually not a good idea to leave them unattended or even have them
+        released and unrestrained in public, as they may be wont to run away or even attack bystanders.
+    - name: Loyalty 1
+      text: >-
+        Loyalty 1 Pokémon similarly dislike their trainer, and require a DC 8 Command Check to give Commands to in
+        battle.
+
+        Their ire for their Trainers is less extreme than the case of Loyalty 0 Pokémon. They are often mistreated as
+        well, but to a lesser extent. A Trainer who both consistently uses Features such as Press and takes no special
+        care to ensure their Pokémon enjoy themselves will likely end up with a team that resents them.
+
+        Pokémon who feel as if they were caught in an unfair or undeserved manner may begin at Loyalty 1, particularly
+        if they are Pokémon that tend to have a strong sense of honor, such as Gallade.
+
+        It’s not always a Trainer’s fault that a Pokémon is at this Loyalty Rank, however. For example, if a Trainer
+        rescues a Pokémon from a Team Rocket laboratory or the basement of an abusive owner, the Pokémon may feel
+        distrust toward them out of an ingrained sense of paranoia and fear for all Trainers.
+
+        While not as obviously dangerous as Loyalty 0 Pokémon, Loyalty 1 Pokémon will display unruly behavior when let
+        out of their Poké Balls and may make small displays of defiance such as “accidentally” tripping their Trainer as
+        they walk down the street or scaring off wild Pokémon that their Trainer is trying to befriend.
+    - name: Loyalty 2
+      text: >-
+        Loyalty 2 Pokémon like their trainer well enough but hold no particular fondness for them.
+
+        Most caught wild Pokémon will begin at this Loyalty Rank, and it doesn’t take much to maintain this level of
+        Loyalty either. As long as a Pokémon is fed well and given basic necessities, they will tolerate their Trainer,
+        even if they aren’t particularly willing to go out of their way for them.
+
+        Even if a Trainer consistently makes use of Features such as Press, treating their Pokémon with respect and care
+        the rest of the time may keep their Loyalty at this rank rather than falling to 1 or 0.
+
+        Loyalty 2 Pokémon generally behave themselves when out of their Poké Balls, but they won’t overtly display much
+        affection. They will usually follow orders, however, and won’t get in the way.
+    - name: Loyalty 3
+      text: >-
+        Loyalty 3 Pokémon is the average loyalty for most Pokémon – these Pokémon are fond of their trainers and respect
+        them to some degree.
+
+        Most Pokémon rise to at least this Loyalty Rank if they’re treated relatively well. If a Trainer avoids abusive
+        Features and repulsive medicines and otherwise spends quality time with their Pokémon, they will attain this
+        Loyalty Rank in time.
+
+        It’s also possible for a Pokémon to begin at Loyalty 3. For example, most Pokémon hatched from eggs will bond
+        easily with their Trainers as a parent figure and begin at this Loyalty Rank. Befriending a Pokémon and earning
+        its trust rather than beating it up to capture it will also often result in a higher starting Loyalty Rank.
+
+        Pokémon of this Loyalty Rank and higher will actively pursue playtime or recreation with their Trainers, and
+        they will feel disappointed or neglected if ignored or left in the Pokémon Storage System for long periods of
+        time. Most Trainers, even when they have raised an established ‘tournament team’ to battle with, will find time
+        to spend with their other Pokémon companions.
+
+        This higher maintenance is not without its benefits, of course. Pokémon at Loyalty 3 or higher can attempt to
+        Intercept incoming attacks aimed at their Trainers in battle (page 242). They will also often take a more
+        proactive stance when out of their Poké Balls when it comes to searching for useful things or pointing out
+        potential dangers to their Trainers.
+    - name: Loyalty 4
+      text: >-
+        Loyalty 4 Pokémon show fondness and respect in more generous measures.
+
+        Trainers who make an extra effort – searching out foods and Snacks that fit their Pokémon’s preferred flavor
+        profiles, taking their Pokémon to a Groomer, and spending time indulging their Pokémon’s interests outside of
+        battling, for example – will find their Pokémon growing to this Loyalty Rank over time.
+
+        Newly acquired Pokémon almost never come at this Loyalty Rank or higher. Only special circumstances may warrant
+        this. For example, a Trainer inheriting the old family Hydreigon after the passing of their Gym Leader father.
+        Or a Trainer who earns the deep respect of a Venusaur that acts as a forest’s guardian by saving the local
+        wildlife from a large expedition of poachers.
+
+        Pokémon behavior at this Loyalty Rank is similar to that at Loyalty 3 but taken to a greater degree.
+    - name: Loyalty 5
+      text: >-
+        Loyalty 5 Pokémon are true friends with their Trainers, and share a mutual bond of great trust and respect.
+
+        At this Loyalty Rank and higher, time is one of the biggest factors in determining whether a Pokémon reaches
+        these Loyalty Ranks. A Trainer may treat their Pokémon phenomenally well, but they must do so over the course of
+        many adventures to earn these Loyalty Ranks. This time spent together means Loyalty 5 and 6 Pokémon are very
+        comfortable with their Trainers and go out of their way to help and please them.
+    - name: Loyalty 6
+      text: >-
+        Loyalty 6 is a hard to attain rank, reserved for Trainers and Pokémon that share a true bond. Loyalty 6 Pokémon
+        are often well-treated Starter Pokémon, or Pokémon that have been with the Trainer for so many years or through
+        so many adventures that they might as well be that Trainer’s Starter.
+
+        Pokémon of this Loyalty Rank display an absolute bond of trust with their Trainers and are more than willing to
+        risk their lives for them – and in most cases, their Trainers feel the same way. Pokémon at Loyalty 6 may
+        attempt to intercept attacks aimed at any ally in battle.
+
+        Most Pokémon of this Loyalty Rank have gone through serious trials and tribulations with their Trainers. While
+        it is certainly possible to raise a Pokémon to Loyalty 6 with a lackadaisical lifestyle, it is much more common
+        for Pokémon who’ve met danger head-on many times alongside their Trainers to reach this Loyalty Rank. They know
+        their Trainers well, may intuitively sense when they’re upset, and can see through almost all attempts at
+        impersonation.
+  sourcePage: 210–212
+
+- id: pokemon-experience
+  name: Calculating Pokémon Experience
+  group: Managing Pokémon
+  effect: >-
+    Calculating Experience after an encounter is easy.
+
+    » First off, total the Level of the enemy combatants which were defeated. For encounters where Trainers were
+    directly involved in the combat, treat their Level as doubled for the sake of this calculation. For example, if your
+    players fought a Level 10 Trainer with a level 20 Pokémon, Base Experience Value for this encounter is 40.
+
+    » Second, consider the significance of the encounter. This will decide a value to multiply the Base Experience
+    Value. See below for details on picking a significance multiplier.
+
+    » Third, divide the Experience by the number of players gaining Experience. Divide by the number of Players – not
+    the number of Pokémon. If a Trainer used multiple Pokémon, he will have to split his experience among the Pokémon he
+    used. The resulting number is how much experience is gained by each Trainer!
+  items:
+    - name: Significance Multiplier
+      text: >-
+        The Significance Multiplier should range from x1 to about x5, and there’s many things to consider when picking
+        this value.
+
+        First, consider narrative significance. This will inform your “base” significance multiplier.
+
+        An encounter against wild Pidgeys probably doesn’t have any significance; an encounter against a rival trainer
+        has more; and an encounter for the championship title has lots!
+
+        » Insignificant encounters should trend towards the bottom of the spectrum at x1 to x1.5.
+
+        » “Average” everyday encounters should be about x2 or x3.
+
+        » More significant encounters may range anywhere from x4 to x5 depending on their significance; a match against
+        an average gym leader might merit as high as x4. A decisive battle against a Rival or in the top tiers of a
+        tournament might be worth x5 or even higher!
+
+        Next, consider the challenge and threat being posed. Even if a wild Pokémon doesn’t have much narrative
+        significance, a very strong wild Pokémon may be able to inflict serious damage to trainers and their Pokémon.
+        Conversely, a fight against an unskilled Gym Leader might hardly be a challenge at all. Lower or raise the
+        significance a little, by x0.5 to x1.5, based on the difficulty of the challenge. Of course, don’t use this to
+        punish particular party members if they have an advantage due to type or similar – this should be used to
+        consider more sweeping advantages based on numbers or Level differences.
+    - name: Regulating Experience
+      text: >-
+        As written, Experience can only be distributed to Pokémon who participated directly in an encounter, and it can
+        be split however the player sees fit, even if that means putting all of the Experience for a large encounter
+        into a single Pokémon. Note that unlike in the video games, Fainted Pokémon can still gain Experience.
+
+        In some cases, however, such as boss encounters that mark the end of a major plot arc or chapter in your
+        campaign, you could choose to allow a portion of the Experience being handed out to be distributed even to
+        Pokémon that didn’t participate in battle.
+
+        This is especially useful if you’ll be using timeskips in your campaign. It’s also a handy tool to allow players
+        to catch up weaker Pokémon without wasting session time looking for Pidgeys to “grind” on.
+
+        On the other hand, you may want to regulate how much Experience can be put into any single Pokémon after an
+        encounter, even if it was a Pokémon that was used in that battle. (Letting one Pokémon on a PC’s team greatly
+        outstrip the average Pokémon Level in a party is a bad idea!) You could institute a rule that Pokémon above a
+        certain Level can only receive up to a certain cap of Experience from the encounter, for instance or simply put
+        a flat cap on how much Experience any one Pokémon can receive. This can result in a player having too much
+        Experience to allocate properly if they only used one or two Pokémon in a battle, so you should combine this
+        with the above guideline for allowing non-participant Pokémon to gain Experience as well when used in very large
+        encounters.
+  sourcePage: "460"

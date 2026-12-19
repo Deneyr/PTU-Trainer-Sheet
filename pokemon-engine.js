@@ -3,6 +3,7 @@
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
  *    vitamins: {item id: number used}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
+ *    trained: whether it had its Experience Training today,
  *    features: [{id, name, choice, choice2}], the Features used on it,
  *    tmPoints and otherPoints: Tutor Points spent on TMs and in any other way, skills: {Skill the GM assigned: roll},
  *    background: {name, raised: [Skills], lowered: [Skills]}}
@@ -220,6 +221,33 @@
     });
     return effects;
   }
+  /* Experience Training (Core p. 202). elements: the Edges and Features of the Trainer, whose `experience` can change it.
+   * rankOf(skill): a Rank from 1, 8 for a Virtuoso. Returns the best Skill for the number of Pokémon a day and for the bonus. */
+  function trainingRules(elements,rankOf){
+    const rules=elements.flatMap(({name,experience})=>experience?[{name,...experience}]:[]),best=list=>list.reduce((first,other)=>other.value>first.value?other:first);
+    const trained=rank=>rank>6?15:rank>4?10:rank>2?5:0;
+    return {
+      limit:best([{skill:'Command'},...rules.flatMap(({name,trainingLimit})=>trainingLimit?[{...trainingLimit,source:name}]:[])].map(({skill,times=1,source})=>({skill,source,value:rankOf(skill)*times}))),
+      bonus:best([{skill:'Command'},...rules.flatMap(({name,trainingSkills=[]})=>trainingSkills.map(skill=>({skill,source:name})))].map(({skill,source})=>({skill,source,value:trained(rankOf(skill))}))),
+      extras:rules.flatMap(({name,trainingBonus})=>trainingBonus?[{source:name,value:trainingBonus}]:[])
+    };
+  }
+  function trainingExperience(level,{bonus,extras}){return Math.floor(level/2)+bonus.value+extras.reduce((sum,{value})=>sum+value,0);}
+  // Percentages add up (Core p. 219). highest: the highest Level among the Pokémon of the Trainer.
+  function experiencePercent(level,elements,highest){
+    return elements.reduce((sum,{experience:{percent=0,under=Infinity,withAbove=0}={}})=>sum+(level<under&&highest>withAbove?percent:0),0);
+  }
+  function raisedExperience(amount,percent){return Math.max(0,Math.floor(amount*(100+percent)/100));}
+  /* Experience of each player after an encounter (Core p. 460). pokemon and trainers: the total Levels of those defeated. */
+  function encounterExperience({pokemon=0,trainers=0,significance=1,players=1}){
+    // Rounded first, so that 30 × 1.1 isn't 33.000000000000004.
+    return Math.floor(Math.round((pokemon+2*trainers)*significance*1000)/1000/Math.max(1,players));
+  }
+  // Shares what the player didn't set by hand. amounts: a number, or null for an equal share. The first ones take the rest.
+  function shareExperience(total,amounts){
+    const open=amounts.filter(amount=>amount===null).length,left=Math.max(0,total-amounts.reduce((sum,amount)=>sum+(amount||0),0));
+    let place=0;return amounts.map(amount=>amount??Math.floor(left/open)+(place++<left%open?1:0));
+  }
   // Types of a Pokémon once Features added or replaced some (Type Sync, GoT p. 47). It can't have more than two (Core p. 468).
   function changeTypes(types,changes){
     return changes.reduce((list,{type,replaced})=>[...new Set(list.includes(replaced)?list.map(own=>own===replaced?type:own):list.length<2?[...list,type]:list)],types);
@@ -309,7 +337,7 @@
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
-      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
+      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
       skills:Object.fromEntries(Object.entries(isObject(saved.skills)?saved.skills:{}).filter(([,roll])=>SKILL_ROLL.test(roll))),
       background:{name:text(background.name),raised:names(background.raised).slice(0,3),lowered:names(background.lowered).slice(0,3)}
     };
@@ -352,7 +380,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
+    spriteUrl,spriteFit,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
     normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

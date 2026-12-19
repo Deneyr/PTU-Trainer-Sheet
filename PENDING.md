@@ -39,15 +39,16 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Type Sync** (GoT p. 47): its number of uses by the Trainer, once for each Rank above Untrained of the highest of three Education Skills, isn’t counted.
 - **Features used on a Pokémon** are recorded on it with their cost, limit and effect (`onPokemon`). Their target text isn’t checked (Normal-Type for Extra Ordinary, Fossil for Genetic Memory, “your Pokémon” or not), nor the Trainer’s own limits, AP and frequency. The Abilities and Moves given are listed with the books’ rules.
 - **Moves changed by a Feature**: the modification of Signature Technique is named on the Feature, but not applied to the card of the Move, and its category and Training Feature aren’t checked (Core p. 76). A Move made with Innovation or Choreographer only has its name. Move Sync changes the Type; its effects can change too (Core p. 468). Archive Tutor doesn’t check the Technique Archive (Core p. 134), and Genetic Memory doesn’t check that one use is a Tutor Move and the other an Egg Move (Core p. 146). Ancient Heritage changes Ancient Power (Core p. 146).
-- **Training Experience** (Core pp. 53–54): Train the Reserves doubles the number of Pokémon, Trainer of Champions gives +5. Beast Master uses Intimidate and Groomer an Education Skill for the bonus Experience.
+- **Experience for a time**: Baby Food and the Type-Study Manual (homebrew) aren't followed by the sheet. The player enters the percentage of the first one in the training window.
+- **Loyalty** (Core pp. 210–212): the Command Check to command a Pokémon at Loyalty 0 or 1, and Beast Master, which uses Intimidate instead (Core p. 53), are only in the rules.
 - **Grace** (Core p. 53): 2 more Poffins for each Pokémon.
 - **Pokémon changed by a Feature**, recorded without changing the rest of the sheet: the extra slots of Versatile Wardrobe (Core p. 137), the new Nature of Changing Viewpoints and the Ability exchanged by Versatile Teachings (Core p. 89), which the player edits on the Pokémon. Corrective Learning: remove the Feature or the Poké Edge, which refunds it.
 
 - **Poké Edges given by a Feature**: the player ticks “Given by a Feature” on the three of Empowered Development (Core p. 89). The sheet doesn’t check them.
 
-- **Virtuoso** gives +15 Experience in Experience Training (Core p. 202), and Heavy Metal, Light Metal and Sumo Stance change the Weight Class (Core pp. 320, 322, 332): a Trainer can't have those Abilities.
+- **Weight Class of a Trainer**: Heavy Metal, Light Metal and Sumo Stance change the Weight Class (Core pp. 320, 322, 332): a Trainer can't have those Abilities.
 
-- **Homebrew Features that change Pokémon**: Shrug Off (Walk It Off, as an Ability: only recorded), Flexible Preparations (10 Stat Points and a Move for the day), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All counts Collector Stacks. Pusher gives +25% Experience, and This One’s Special changes a hatching Pokémon. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
+- **Homebrew Features that change Pokémon**: Shrug Off (Walk It Off, as an Ability: only recorded), Flexible Preparations (10 Stat Points and a Move for the day), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All counts Collector Stacks. This One’s Special changes a hatching Pokémon. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
 
 ## Homebrew prerequisites left to the Game Master
 

@@ -466,3 +466,25 @@ test('the pictures of the Pokémon cover the icon of their Type, which stays for
   assert.doesNotMatch(speciesArt('cyndaquil', 'Fire') + speciesArt('cyndaquil', 'Fire', { small: true, image: 'https://a.b/c.png' }), /style=|data-next-picture/);
   assert.match(html, /name="image" type="url" pattern="https:\/\/\.\+"/);
 });
+
+test('the training window gives the Experience, once a day for each Pokémon', () => {
+  assert.match(html, /data-open-training>TRAINING &amp; EXP</);
+  assert.match(app, /'openTraining' in dataset\)openTrainingDialog\(\)/);
+  assert.match(app, /ELEMENT_KINDS=\{[^\n]*rule:\{title:'Rules'/, 'its rules open');
+  const { state } = sheet([{ ...cyndaquil, trained: true }, { id: 'b', speciesId: 'cyndaquil', trained: 'yes' }]);
+  assert.deepEqual([...state.pokemon].map(pokemon => pokemon.trained), [true, false]);
+  const { state: after, giveExperience, training } = trainingSheet([cyndaquil, { id: 'b', speciesId: 'cyndaquil' }]);
+  giveExperience(new Map([['a', 60], ['b', 0]]), { trained: true });
+  assert.deepEqual([...after.pokemon].map(({ experience, trained }) => [experience, trained]), [[253, true], [0, true]]);
+  assert.deepEqual([...training.results].map(({ id, amount, from, to }) => [id, amount, from < to]), [['a', 60, true], ['b', 0, false]]);
+  giveExperience(new Map([['a', 5], ['b', 0]]));
+  assert.deepEqual([...training.results].map(({ id }) => id), ['a'], 'those that gain nothing are left out');
+});
+
+// What gives the Experience, with the party of sheet() around it.
+function trainingSheet(records) {
+  const { state, pokemonView } = sheet(records), pokemonById = id => state.pokemon.find(pokemon => pokemon.id === id);
+  const context = { state, pokemonView, pokemonById, training: { trainees: new Set(), fighters: new Map(), results: [] }, updatePokemon: (id, changes) => Object.assign(pokemonById(id), changes), renderTrainingDialog() {}, trainingDialog: {} };
+  vm.runInNewContext(between('function giveExperience(', 'trainingDialog.addEventListener('), context);
+  return context;
+}

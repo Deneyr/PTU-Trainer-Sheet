@@ -792,7 +792,7 @@ function renderProgressionCounts(){const p=progressionSlots();const edgeLabel=$(
 function refreshPrerequisiteViews(){['classes','edges','features'].forEach(renderEntries);renderProgressionCounts();renderProfile();renderSkills();renderStats();renderDerived();renderTrainerMoves();}
 function listFeature(id){return id?catalogFor('features').find(x=>x.id===id)||catalogFor('grantedFeatures').find(x=>x.id===id):undefined}
 // Abilities, Moves, items and Poké Edges are linked by id, or by name in a choice.
-function listElement(kind,{id,name}){return catalogFor({ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',skill:'skills',species:'species'}[kind]).find(element=>id?element.id===id:sameName(element.name,name));}
+function listElement(kind,{id,name}){return catalogFor({ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',skill:'skills',species:'species',rule:'rules'}[kind]).find(element=>id?element.id===id:sameName(element.name,name));}
 // Abilities, Moves, Capabilities or Poké Edges of an element with what is chosen for it on the sheet. A Class Feature has the options of its Class.
 function elementsOf(kind,item){
  const cls=catalogFor('classes').find(candidate=>candidate.id===item.classId),isRoot=cls&&classRootFeature(cls)?.id===item.id,chosen=(owner,entries)=>entries.flatMap(entry=>classChoiceOptions(owner,entry)).map(option=>option.name);
@@ -892,7 +892,8 @@ function sourceLine(item){return `${item.placeholder?rulesParagraphs('This rules
 // A long text of the book, one block for each of its paragraphs.
 function rulesParagraphs(text){return text?text.split('\n').map(line=>`<p class="feature-rules-text">${esc(line)}</p>`).join(''):'';}
 // One rule to unfold, with its list of entries. The label says what it is.
-function rulesEntry(name,label,{effect,items=[]}){return `<details class="rules-entry"><summary>${esc(name)}${label?` <small>${esc(label)}</small>`:''}</summary>${rulesParagraphs(effect)}${items.length?`<dl>${items.map(item=>rulesLine(item.name,item.text)).join('')}</dl>`:''}</details>`;}
+function rulesEntry(name,label,{effect,items=[]}){return `<details class="rules-entry"><summary>${esc(name)}${label?` <small>${esc(label)}</small>`:''}</summary>${ruleTextMarkup({effect,items})}</details>`;}
+function ruleTextMarkup({effect,items=[]}){return `${rulesParagraphs(effect)}${items.length?`<dl>${items.map(item=>rulesLine(item.name,item.text)).join('')}</dl>`:''}`;}
 // Reference rules about a Feature Tag or a frequency: kind is tag, frequency or moveFrequency.
 function explanationsMarkup(kind,value,label){return catalogFor('rules').filter(rule=>rule.explains?.[kind]&&new RegExp(rule.explains[kind]).test(value||'')).map(rule=>rulesEntry(rule.name,label,rule)).join('');}
 function skillRulesMarkup(skill){return `<p class="feature-rules-tags">${esc(skill.category)} Skill</p>${rulesParagraphs(skill.effect)}${skill.edges?`<dl>${rulesLine('EDGES',skill.edges.map(id=>catalogFor('edges').find(edge=>edge.id===id).name).join(', '))}</dl>`:''}${sourceLine(skill)}`;}
@@ -982,7 +983,7 @@ function speciesRulesMarkup(species){
  <h4>Moves</h4>${moveList('Level Up',Object.entries(levelUpMoves).sort(([a],[b])=>(b==='Evo')-(a==='Evo')).flatMap(([level,ids])=>ids.map(id=>moveEntry(id,level))),'open')}${[['TM/HM','tmMoves'],['Egg','eggMoves'],['Tutor','tutorMoves'],['TM/Tutor','tmTutorMoves']].map(([title,field])=>moveList(title,(species[field]||[]).map(id=>moveEntry(id)))).join('')}${sourceLine(species)}`;
 }
 // What each kind of linked element is called, and how its rules and its line are written.
-const ELEMENT_KINDS={ability:{title:'Abilities',rules:abilityRulesMarkup,sources:ability=>trainerAbilities().get(ability)},move:{title:'Moves',rules:moveRulesMarkup,line:moveLine,sources:move=>trainerMoves().get(move)},capability:{title:'Capabilities',rules:capabilityRulesMarkup,sources:capability=>trainerSpecialCapabilities().get(capability)?.sources},pokeEdge:{title:'Poké Edges',rules:pokeEdgeRulesMarkup},skill:{title:'Skills',rules:skillRulesMarkup},item:{title:'Items',rules:item=>itemRulesMarkup(item)},species:{title:'Species',rules:speciesRulesMarkup}};
+const ELEMENT_KINDS={ability:{title:'Abilities',rules:abilityRulesMarkup,sources:ability=>trainerAbilities().get(ability)},move:{title:'Moves',rules:moveRulesMarkup,line:moveLine,sources:move=>trainerMoves().get(move)},capability:{title:'Capabilities',rules:capabilityRulesMarkup,sources:capability=>trainerSpecialCapabilities().get(capability)?.sources},pokeEdge:{title:'Poké Edges',rules:pokeEdgeRulesMarkup},skill:{title:'Skills',rules:skillRulesMarkup},item:{title:'Items',rules:item=>itemRulesMarkup(item)},species:{title:'Species',rules:speciesRulesMarkup},rule:{title:'Rules',rules:rule=>`${ruleTextMarkup(rule)}${sourceLine(rule)}`}};
 // Abilities, Moves, Capabilities or Poké Edges an element gives or lets choose. Those tied to another choice of the Class are left out once it is made.
 function elementListMarkup(kind,item){
  const all=elementsOf(kind,item).filter(link=>link.element),tied=all.some(link=>link.choice&&link.chosen),shown=all.filter(link=>!tied||!link.choice||link.chosen);
@@ -1997,7 +1998,7 @@ document.addEventListener('click',event=>{
  if(slotId){setSelectedEquipmentSlot(slotId);return;}
  if(selectedEquipmentSlotId!==null)setSelectedEquipmentSlot(null);
 });
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.skillRank){const skill=b.dataset.skillRank,index=Number(b.dataset.rankIndex);if(!SKILLS.some(([name])=>name===skill)||!Number.isInteger(index)||index<0||index>=RANKS.length)return;state.skills[skill]=RANKS[index];renderSkills();renderDerived();refreshPrerequisiteViews();save();return;}if(b.dataset.classTab!==undefined){selectedClassIndex=Number(b.dataset.classTab);renderEntries('classes');return;}if(b.dataset.featureRules){openFeatureRules(b.dataset.featureRules);return;}if(b.dataset.itemRules){openItemRules(b.dataset.itemRules);return;}for(const kind of ['ability','move','capability','skill','species','pokeEdge'])if(b.dataset[`${kind}Rules`]){openElementRules(kind,b.dataset[`${kind}Rules`]);return;}if(b.dataset.rankStep){stepFeatureRank(Number(b.dataset.index),Number(b.dataset.rankStep));refreshPrerequisiteViews();save();return;}if(b.dataset.treeAdd){const classEntry=state.classes[Number(b.dataset.treeClass)],classItem=classOf(classEntry),feature=listFeature(b.dataset.treeAdd);if(classItem&&feature){const status=prereqStatus(feature,{scope:classEntry});if(acquiredIndex(feature,classEntry)<0&&requiredLevel(feature)<=state.level&&(status.ok||status.unknown)){const specialization=window.PTUSpecializationEngine.isRepeatable(classItem,feature)?specializationNames(classEntry)[0]:'';state.features.push({name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(specialization?{specialization}:{}),level:state.level});refreshPrerequisiteViews();save();}}return;}if(b.dataset.statStep){const n=b.dataset.statStep,base=n==='HP'?10:5,delta=Number(b.dataset.delta)||0,extra=allocatedStatExtra(n);if(delta>0&&!statAllocation().canRaise(n))return;if(delta<0&&extra<=0)return;state.stats[n]=base+extra+delta;renderStats();renderDerived();save()}if(b.dataset.xpStep){const delta=Number(b.dataset.xpStep);let xp=Math.max(0,Math.min(9,Number(state.experience)||0));if(delta>0){if(xp===9){if(state.level<50){state.level++;xp=0}else xp=9}else xp++}else{if(xp===0){if(state.level>1){state.level--;xp=9}else xp=0}else xp--}state.experience=xp;render();renderDerived();refreshPrerequisiteViews();save()}if(b.dataset.featureAdd!==undefined){const field=$('featureToAdd'),value=String(field?.value||'').trim();const item=catalogFor('features').find(x=>(x.category||'').toLowerCase()!=='class feature'&&x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(!item.repeatable&&state.features.some(entry=>String(entry.featureId||'').toLowerCase()===item.id.toLowerCase()||String(entry.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.features.push({name:item.name,featureId:item.id,level:state.level});refreshPrerequisiteViews();save();return;}if(b.dataset.edgeAdd!==undefined){const field=$('edgeToAdd'),value=String(field?.value||'').trim();const item=catalogFor('edges').find(x=>x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(item.name==='Elemental Connection'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='mystic senses')){alert('Elemental Connection is mutually exclusive with Mystic Senses.');field?.focus();return;}if(item.name==='Mystic Senses'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='elemental connection')){alert('Mystic Senses is mutually exclusive with Elemental Connection.');field?.focus();return;}if(!item.repeatable&&state.edges.some(edge=>String(edge.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.edges.push({name:item.name});refreshPrerequisiteViews();save();return;}if(b.dataset.add){if(b.dataset.add==='classes'&&state.classes.length>=4){alert('A Trainer has four Class slots. Remove a Class acquisition before adding another.');return;}state[b.dataset.add].push(b.dataset.add==='edges'?{name:''}:{name:'',level:state.level});if(b.dataset.add==='classes')selectedClassIndex=state.classes.length-1;renderEntries(b.dataset.add);save()}if(b.dataset.remove){const removedType=b.dataset.remove,removedIndex=Number(b.dataset.index);if(removedType==='classes'){if(!removeClass(removedIndex))return;}else state[removedType].splice(removedIndex,1);if(removedType==='classes'||removedType==='features'||removedType==='edges'){prunePicks();refreshPrerequisiteViews();}else renderEntries(removedType);if(removedType==='edges'){renderSkills();renderDerived()}save()}if(b.dataset.removeFeature!==undefined){state.features.splice(+b.dataset.removeFeature,1);prunePicks();refreshPrerequisiteViews();save()}if(b.dataset.resource){let k=b.dataset.resource;state[k]=Math.max(0,Math.min(apMax(),state[k]+(+b.dataset.delta)));renderDerived();save()}if(b.id==='injuryPlus'||b.id==='injuryMinus'){state.injuries=Math.max(0,Math.min(9,state.injuries+(b.id==='injuryPlus'?1:-1)));renderDerived();save()}if(b.id==='resetBtn'&&confirm('Reset this Trainer profile?')){localStorage.removeItem(TRAINER_KEY);location.reload()}if(b.id==='exportBtn'){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ptu-trainer.json';a.click();URL.revokeObjectURL(a.href)}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.skillRank){const skill=b.dataset.skillRank,index=Number(b.dataset.rankIndex);if(!SKILLS.some(([name])=>name===skill)||!Number.isInteger(index)||index<0||index>=RANKS.length)return;state.skills[skill]=RANKS[index];renderSkills();renderDerived();refreshPrerequisiteViews();save();return;}if(b.dataset.classTab!==undefined){selectedClassIndex=Number(b.dataset.classTab);renderEntries('classes');return;}if(b.dataset.featureRules){openFeatureRules(b.dataset.featureRules);return;}if(b.dataset.itemRules){openItemRules(b.dataset.itemRules);return;}for(const kind of ['ability','move','capability','skill','species','pokeEdge','rule'])if(b.dataset[`${kind}Rules`]){openElementRules(kind,b.dataset[`${kind}Rules`]);return;}if(b.dataset.rankStep){stepFeatureRank(Number(b.dataset.index),Number(b.dataset.rankStep));refreshPrerequisiteViews();save();return;}if(b.dataset.treeAdd){const classEntry=state.classes[Number(b.dataset.treeClass)],classItem=classOf(classEntry),feature=listFeature(b.dataset.treeAdd);if(classItem&&feature){const status=prereqStatus(feature,{scope:classEntry});if(acquiredIndex(feature,classEntry)<0&&requiredLevel(feature)<=state.level&&(status.ok||status.unknown)){const specialization=window.PTUSpecializationEngine.isRepeatable(classItem,feature)?specializationNames(classEntry)[0]:'';state.features.push({name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(specialization?{specialization}:{}),level:state.level});refreshPrerequisiteViews();save();}}return;}if(b.dataset.statStep){const n=b.dataset.statStep,base=n==='HP'?10:5,delta=Number(b.dataset.delta)||0,extra=allocatedStatExtra(n);if(delta>0&&!statAllocation().canRaise(n))return;if(delta<0&&extra<=0)return;state.stats[n]=base+extra+delta;renderStats();renderDerived();save()}if(b.dataset.xpStep){const delta=Number(b.dataset.xpStep);let xp=Math.max(0,Math.min(9,Number(state.experience)||0));if(delta>0){if(xp===9){if(state.level<50){state.level++;xp=0}else xp=9}else xp++}else{if(xp===0){if(state.level>1){state.level--;xp=9}else xp=0}else xp--}state.experience=xp;render();renderDerived();refreshPrerequisiteViews();save()}if(b.dataset.featureAdd!==undefined){const field=$('featureToAdd'),value=String(field?.value||'').trim();const item=catalogFor('features').find(x=>(x.category||'').toLowerCase()!=='class feature'&&x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(!item.repeatable&&state.features.some(entry=>String(entry.featureId||'').toLowerCase()===item.id.toLowerCase()||String(entry.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.features.push({name:item.name,featureId:item.id,level:state.level});refreshPrerequisiteViews();save();return;}if(b.dataset.edgeAdd!==undefined){const field=$('edgeToAdd'),value=String(field?.value||'').trim();const item=catalogFor('edges').find(x=>x.name.toLowerCase()===value.toLowerCase());if(!item){field?.focus();return;}if(item.name==='Elemental Connection'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='mystic senses')){alert('Elemental Connection is mutually exclusive with Mystic Senses.');field?.focus();return;}if(item.name==='Mystic Senses'&&state.edges.some(x=>String(x.name||'').toLowerCase()==='elemental connection')){alert('Mystic Senses is mutually exclusive with Elemental Connection.');field?.focus();return;}if(!item.repeatable&&state.edges.some(edge=>String(edge.name||'').toLowerCase()===item.name.toLowerCase())){field.value='';field.focus();return;}state.edges.push({name:item.name});refreshPrerequisiteViews();save();return;}if(b.dataset.add){if(b.dataset.add==='classes'&&state.classes.length>=4){alert('A Trainer has four Class slots. Remove a Class acquisition before adding another.');return;}state[b.dataset.add].push(b.dataset.add==='edges'?{name:''}:{name:'',level:state.level});if(b.dataset.add==='classes')selectedClassIndex=state.classes.length-1;renderEntries(b.dataset.add);save()}if(b.dataset.remove){const removedType=b.dataset.remove,removedIndex=Number(b.dataset.index);if(removedType==='classes'){if(!removeClass(removedIndex))return;}else state[removedType].splice(removedIndex,1);if(removedType==='classes'||removedType==='features'||removedType==='edges'){prunePicks();refreshPrerequisiteViews();}else renderEntries(removedType);if(removedType==='edges'){renderSkills();renderDerived()}save()}if(b.dataset.removeFeature!==undefined){state.features.splice(+b.dataset.removeFeature,1);prunePicks();refreshPrerequisiteViews();save()}if(b.dataset.resource){let k=b.dataset.resource;state[k]=Math.max(0,Math.min(apMax(),state[k]+(+b.dataset.delta)));renderDerived();save()}if(b.id==='injuryPlus'||b.id==='injuryMinus'){state.injuries=Math.max(0,Math.min(9,state.injuries+(b.id==='injuryPlus'?1:-1)));renderDerived();save()}if(b.id==='resetBtn'&&confirm('Reset this Trainer profile?')){localStorage.removeItem(TRAINER_KEY);location.reload()}if(b.id==='exportBtn'){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ptu-trainer.json';a.click();URL.revokeObjectURL(a.href)}});
 $('importInput').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file)return;
  const previous=structuredClone(state);
@@ -2243,7 +2244,7 @@ function partySlotMarkup(pokemon,index){
 // A value kept between two limits, with its marks and its buttons.
 function pokemonCounterMarkup(key,label,value,max){
  const step=(delta,text)=>`<button type="button" data-pokemon-counter="${key}" data-delta="${delta}" data-focus-key="${key}${delta}" aria-label="${text} ${label}" ${value+delta<0||value+delta>max?'disabled':''}>${delta<0?'−':'＋'}</button>`;
- return `<div class="pokemon-counter is-${key}"><span>${label}: <strong>${value} / ${max}</strong></span><span class="counter-pips" aria-hidden="true">${Array.from({length:max},(_,index)=>`<i class="${index<value?'is-on':''}"></i>`).join('')}</span><span class="counter-steps">${step(-1,'Lower')}${step(1,'Raise')}</span></div>`;
+ return `<div class="pokemon-counter is-${key}"><span>${key==='loyalty'?elementLink('rule','loyalty'):label}: <strong>${value} / ${max}</strong></span><span class="counter-pips" aria-hidden="true">${Array.from({length:max},(_,index)=>`<i class="${index<value?'is-on':''}"></i>`).join('')}</span><span class="counter-steps">${step(-1,'Lower')}${step(1,'Raise')}</span></div>`;
 }
 function dossierMarkup(view,learning){
  const {pokemon,species,name,types,nature,progress,level,hp,maxHp,hpLimit,stats,evasion}=view,held=window.PTUItemEngine.findItem(catalogFor('items'),pokemon.heldItem),inParty=state.pokemonParty.includes(pokemon.id);
@@ -2687,6 +2688,100 @@ growthDialog.addEventListener('click',event=>{
 });
 learnDialog.addEventListener('close',()=>{if(growthDialog.open)renderGrowthDialog();});
 
+// Experience Training and the Experience of an encounter. `trainees` and `fighters` are the Pokémon ticked, the latter with the amount
+// typed for each, or null for an equal share. `results` lists what was just given.
+const trainingDialog=$('trainingDialog');
+const training={trainees:new Set(),fighters:new Map(),results:[]};
+function experienceElements(){
+ const owned=new Set(edgesInRules().map(entry=>String(entry.name||'').trim().toLowerCase()));
+ return [...catalogFor('edges').filter(edge=>owned.has(edge.name.toLowerCase())),...[...ownedFeatureIds()].map(listFeature)].filter(element=>element?.experience);
+}
+// What the window needs to know about each Pokémon, and the rules of this Trainer.
+function trainingFacts(){
+ const elements=experienceElements(),ranks=effectRanks(),levels=new Map(state.pokemon.map(pokemon=>[pokemon.id,pokemonView(pokemon).level])),highest=Math.max(0,...levels.values());
+ return {rules:pokemonEngine.trainingRules(elements,skill=>ranks[skill]),levels,percentOf:id=>pokemonEngine.experiencePercent(levels.get(id),elements,highest)};
+}
+function openTrainingDialog(){
+ training.trainees.clear();training.fighters=new Map(state.pokemonParty.map(id=>[id,null]));training.results=[];
+ renderTrainingDialog();trainingDialog.showModal();
+}
+function trainingRowMarkup(id,kind,extra){
+ const view=pokemonView(pokemonById(id)),name=view.pokemon.nickname||view.name,done=kind==='trainee'&&view.pokemon.trained,checked=kind==='trainee'?training.trainees.has(id):training.fighters.has(id);
+ return `<li class="learn-row training-row ${typeClass(view.types[0])} ${done?'is-known':''}"><label><input type="checkbox" data-${kind}="${esc(id)}" ${checked?'checked':''} ${done?'disabled':''}><span class="storage-mon-mark ${typeClass(view.types[0])}">${pokemonArt(view,true)}</span><span><strong>${esc(name)}</strong> Lv. ${view.level}</span></label>${done?'<span class="learn-fixed">TRAINED TODAY</span>':extra}</li>`;
+}
+function trainingMarkup({rules:{limit,bonus,extras}}){
+ const trainee=id=>trainingRowMarkup(id,'trainee',`<b data-training-gain="${esc(id)}"></b>`),by=({skill,source})=>source?`${skill}, ${source}`:skill;
+ const fighter=id=>trainingRowMarkup(id,'fighter',`<input type="number" inputmode="numeric" min="0" data-fighter-amount="${esc(id)}" aria-label="Experience for ${esc(pokemonById(id).nickname||pokemonView(pokemonById(id)).name)}"><b data-fighter-gain="${esc(id)}"></b>`);
+ const field=(name,label,value,more='')=>`<label class="equipment-editor-field"><span>${label}</span><input name="${name}" type="number" inputmode="decimal" value="${value}" ${more}></label>`;
+ const results=training.results.map(({id,name,amount,from,to})=>`<li><strong>${esc(name)}</strong> +${amount} EXP${to>from?` · Level ${from} → ${to} <button type="button" class="pokemon-action" data-see-growth="${esc(id)}" data-from="${from}">SEE THE LEVEL</button>`:''}</li>`).join('');
+ return `${results?`<section class="growth-gains" role="status"><h3>EXPERIENCE GIVEN</h3><ul class="training-results">${results}</ul></section>`:''}
+ <div class="training-percent">${field('percent','OTHER BONUS, IN %',0,'step="5"')}<small>For the Pokémon ticked, on top of the Edges and Features of this Trainer: Baby Food gives 20% at Level 15 or lower.</small></div>
+ <section><h3>EXPERIENCE TRAINING <small id="trainingCount"></small> ${ruleLink('training-pokemon')}</h3>
+  <p class="training-note">Once a day for each Pokémon: half its Level${bonus.value?`, +${bonus.value} (${esc(by(bonus))})`:''}${extras.map(extra=>`, +${extra.value} (${esc(extra.source)})`).join('')}. Up to ${limit.value} Pokémon a day (${esc(by(limit))}).</p>
+  ${state.pokemonParty.length?`<ul class="learn-rows">${state.pokemonParty.map(trainee).join('')}</ul>`:'<p class="pokemon-panel-empty">The party is empty.</p>'}
+  ${state.pokemonStorage.length?`<details class="rules-entry" data-training-storage><summary>In the storage <small>${state.pokemonStorage.length}</small></summary><ul class="learn-rows">${state.pokemonStorage.map(trainee).join('')}</ul></details>`:''}
+  <p class="is-review" id="trainingWarning" hidden></p>
+  <div class="training-actions"><button type="button" class="pokemon-action" data-new-day title="Every Pokémon can be trained again">NEW DAY</button><button type="button" class="pokemon-action is-primary" data-train></button></div>
+ </section>
+ <section><h3>AFTER AN ENCOUNTER ${ruleLink('pokemon-experience')}</h3>
+  <div class="training-fields">${field('foes','DEFEATED POKÉMON · TOTAL LEVELS',0,'min="0"')}${field('foeTrainers','DEFEATED TRAINERS · TOTAL LEVELS',0,'min="0"')}${field('significance','SIGNIFICANCE · ×1 TO ×5',1,'min="0" step="0.5"')}${field('players','PLAYERS',1,'min="1"')}${field('share','YOUR EXPERIENCE','','min="0"')}</div>
+  <p class="training-note">The Levels of Trainers count double. Your Experience is calculated: type another amount if the Game Master gives one.</p>
+  ${state.pokemonParty.length?`<ul class="learn-rows">${state.pokemonParty.map(fighter).join('')}</ul>`:''}
+  <p class="is-review" id="shareWarning" hidden></p>
+  <div class="training-actions"><button type="button" class="pokemon-action is-primary" data-give-experience>GIVE THE EXPERIENCE</button></div>
+ </section>`;
+}
+function ruleLink(id){return `<button type="button" class="feature-rules-link" data-rule-rules="${id}" aria-label="Read the rules: ${esc(listElement('rule',{id}).name)}">Rules</button>`;}
+function renderTrainingDialog(){$('trainingContent').innerHTML=trainingMarkup(trainingFacts());refreshTrainingFigures();}
+// What each Pokémon would gain with the values of the window.
+function trainingPlan({rules,levels,percentOf}){
+ const value=name=>Number($('trainingContent').querySelector(`[name=${name}]`).value)||0,shareField=$('trainingContent').querySelector('[name=share]'),percent=value('percent');
+ const computed=pokemonEngine.encounterExperience({pokemon:value('foes'),trainers:value('foeTrainers'),significance:value('significance'),players:value('players')}),total=shareField.value===''?computed:Math.max(0,Math.floor(Number(shareField.value)||0));
+ const raised=(id,amount)=>pokemonEngine.raisedExperience(amount,percentOf(id)+percent),shares=pokemonEngine.shareExperience(total,[...training.fighters.values()]);
+ return {
+  computed,total,left:total-shares.reduce((sum,amount)=>sum+amount,0),trainingGain:id=>raised(id,pokemonEngine.trainingExperience(levels.get(id),rules)),
+  shares:new Map([...training.fighters.keys()].map((id,index)=>[id,{amount:shares[index],gain:raised(id,shares[index])}]))
+ };
+}
+// Updates the figures without drawing the fields again, so that typing isn't interrupted.
+function refreshTrainingFigures(){
+ const facts=trainingFacts(),plan=trainingPlan(facts),content=$('trainingContent'),each=(name,change)=>content.querySelectorAll(`[data-${name}]`).forEach(change),warn=(id,text)=>{$(id).textContent=text;$(id).hidden=!text;};
+ const done=state.pokemon.filter(pokemon=>pokemon.trained).length,count=training.trainees.size,limit=facts.rules.limit.value,apply=content.querySelector('[data-train]');
+ $('trainingCount').textContent=`${done} / ${limit} today`;apply.textContent=`TRAIN ${count} POKÉMON`;apply.disabled=!count;
+ warn('trainingWarning',done+count>limit?`${done+count} Pokémon for ${limit} a day.`:'');
+ each('training-gain',node=>{node.textContent=`+${plan.trainingGain(node.dataset.trainingGain)} EXP`;});
+ content.querySelector('[name=share]').placeholder=plan.computed;
+ each('fighter-amount',node=>{const id=node.dataset.fighterAmount,share=plan.shares.get(id);node.disabled=!share;if(!share)node.value='';node.placeholder=share?share.amount:'';});
+ each('fighter-gain',node=>{const share=plan.shares.get(node.dataset.fighterGain);node.textContent=share?`+${share.gain} EXP`:'—';});
+ warn('shareWarning',plan.left>0&&training.fighters.size?`${plan.left} Experience left to share.`:plan.left<0?`${-plan.left} Experience more than what you have.`:'');
+ content.querySelector('[data-give-experience]').disabled=![...plan.shares.values()].some(({gain})=>gain>0);
+}
+// Gives an amount to several Pokémon: Map id → amount. The window then says which ones gained a Level.
+function giveExperience(amounts,changes={}){
+ training.results=[...amounts].filter(([,amount])=>amount>0||changes.trained).map(([id,amount])=>{
+  const pokemon=pokemonById(id),view=pokemonView(pokemon);updatePokemon(id,{...changes,experience:pokemon.experience+amount});
+  return {id,name:pokemon.nickname||view.name,amount,from:view.level,to:pokemonView(pokemonById(id)).level};
+ });
+ training.trainees.clear();training.fighters=new Map(state.pokemonParty.map(id=>[id,null]));renderTrainingDialog();trainingDialog.scrollTop=0;
+}
+trainingDialog.addEventListener('input',({target})=>{
+ const {trainee,fighter,fighterAmount}=target.dataset;
+ if(trainee)training.trainees[target.checked?'add':'delete'](trainee);
+ else if(fighter){if(target.checked)training.fighters.set(fighter,null);else training.fighters.delete(fighter);}
+ else if(fighterAmount)training.fighters.set(fighterAmount,target.value===''?null:Math.max(0,Math.floor(Number(target.value)||0)));
+ refreshTrainingFigures();
+});
+trainingDialog.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(event.target===trainingDialog||button?.matches('[data-close-training]'))trainingDialog.close();
+ else if(button?.matches('[data-train]')){const {trainingGain}=trainingPlan(trainingFacts());giveExperience(new Map([...training.trainees].map(id=>[id,trainingGain(id)])),{trained:true});}
+ else if(button?.matches('[data-give-experience]'))giveExperience(new Map([...trainingPlan(trainingFacts()).shares].map(([id,{gain}])=>[id,gain])));
+ else if(button?.matches('[data-new-day]')){state.pokemon.forEach(pokemon=>{pokemon.trained=false;});save();training.results=[];renderTrainingDialog();}
+ else if(button?.dataset.seeGrowth){selectPokemon(button.dataset.seeGrowth);openGrowthDialog(Number(button.dataset.from));}
+});
+// An evolution or a nickname may have changed what the window shows.
+growthDialog.addEventListener('close',()=>{if(trainingDialog.open)renderTrainingDialog();});
+
 // Where a dragged Pokémon would go. One of the party dropped on a box joins its end; inside the storage, two Pokémon swap.
 let draggedPokemonId=null;
 function pokemonDropTarget(element){
@@ -2712,6 +2807,7 @@ for(const view of [pokemonPartyView,$('hudPartyList')])view.addEventListener('cl
  else if(dataset.storageBox!==undefined){if(selectPokemonStorageBox(Number(dataset.storageBox)))$(`pokemonStorageTab-${selectedStorageBoxIndex}`).focus();}
  else if('pokemonEntry' in dataset)openRules(`<section class="feature-rules"><h3>${esc(pokemonView(pokemon).name)}</h3>${speciesRulesMarkup(pokemonView(pokemon).species)}</section>`);
  else if(clickPokeEdge(button,pokemon)||clickFeatureUse(button,pokemon))return;
+ else if('openTraining' in dataset)openTrainingDialog();
  else if('grow' in dataset)openGrowthDialog();
  else if(dataset.learn)openLearnDialog(dataset.learn);
  else if('learnLatest' in dataset)learnLatestMoves(pokemon);

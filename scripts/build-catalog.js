@@ -23,7 +23,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilityTotals: 'object', capabilityPerEvasion: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -449,6 +449,15 @@ function loadVersion(dataDir, index) {
     if (!Array.isArray(list) || !list.length) { report(where, 'conditions must be a non-empty list'); return; }
     list.forEach(condition => checkCondition(condition, where));
   }
+
+  // What an Edge or a Feature changes in the Experience of Pokémon: see `experience` in data/README.md.
+  const isSkill = name => typeof name === 'string' && !VALUES.skill(name), wholeAboveZero = value => Number.isInteger(value) && value > 0;
+  const EXPERIENCE = {
+    trainingLimit: ({ skill, times = 1, ...unknown }) => isSkill(skill) && wholeAboveZero(times) && !Object.keys(unknown).length,
+    trainingSkills: list => Array.isArray(list) && list.length > 0 && list.every(isSkill),
+    trainingBonus: wholeAboveZero, percent: wholeAboveZero, under: wholeAboveZero, withAbove: wholeAboveZero
+  };
+  for (const { record, file } of everything) for (const [key, value] of Object.entries(record.experience || {})) if (!EXPERIENCE[key]?.(value)) report(`${file} › ${record.id} › experience`, `invalid "${key}"`);
 
   // What a Feature does to Pokémon: see "Features and Pokémon" in data/README.md.
   const positive = value => Number.isInteger(value) && value > 0, isTrue = value => value === true, MOVE_SOURCES = ['level', 'later', 'egg', 'heartScale', 'tm', 'tutor', 'tmTutor'];

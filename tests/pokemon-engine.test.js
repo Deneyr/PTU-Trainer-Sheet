@@ -286,3 +286,32 @@ test('only an https address is kept as the picture of a Pokémon', () => {
   assert.equal(image('https://a.b/c.png'), 'https://a.b/c.png');
   for (const value of ['http://a.b/c.png', 'javascript:alert(1)', 'data:image/png;base64,AA', undefined, 3]) assert.equal(image(value), '');
 });
+
+test('Experience Training follows the Command Rank and the Edges of the Trainer (Core pp. 53-54, 202)', () => {
+  const { trainingRules, trainingExperience } = globalThis.PTUPokemonEngine, edges = (...ids) => catalog.edges.filter(edge => ids.includes(edge.id));
+  const rules = (ranks, ...ids) => { const { limit, bonus, extras } = trainingRules(edges(...ids), skill => ranks[skill] || 2); return [limit.value, bonus.value, extras.reduce((sum, { value }) => sum + value, 0)]; };
+  // The example of the book: Adept Command trains four Pokémon.
+  assert.deepEqual(rules({ Command: 4 }), [4, 5, 0]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 8].map(Command => rules({ Command })[1]), [0, 0, 5, 5, 10, 10, 15]);
+  assert.deepEqual(rules({ Command: 2, Intimidate: 5 }, 'beast-master'), [5, 10, 0]);
+  assert.deepEqual(rules({ Command: 6, Intimidate: 3 }, 'beast-master'), [6, 10, 0], 'the best Skill is used');
+  assert.deepEqual(rules({ Command: 3, 'Pokémon Education': 5 }, 'groomer'), [3, 10, 0], 'Groomer only changes the bonus');
+  assert.deepEqual(rules({ Command: 3, Intimidate: 5 }, 'beast-master', 'train-the-reserves', 'trainer-of-champions'), [6, 10, 5], 'only the Command Rank is doubled');
+  const trained = trainingRules(edges('trainer-of-champions'), () => 3);
+  assert.equal(trainingExperience(15, trained), 7 + 5 + 5);
+});
+
+test('the Experience of an encounter is calculated and shared (Core p. 460)', () => {
+  const { encounterExperience, shareExperience, raisedExperience, experiencePercent } = globalThis.PTUPokemonEngine;
+  assert.equal(encounterExperience({ pokemon: 20, trainers: 10 }), 40, 'the example of the book');
+  assert.equal(encounterExperience({ pokemon: 20, trainers: 10, significance: 2.5, players: 3 }), 33);
+  assert.equal(encounterExperience({ pokemon: 30, significance: 1.1 }), 33);
+  assert.equal(encounterExperience({ pokemon: 10, players: 0 }), 10);
+  assert.deepEqual(shareExperience(100, [null, null, null]), [34, 33, 33]);
+  assert.deepEqual(shareExperience(100, [null, 60, null]), [20, 60, 20]);
+  assert.deepEqual(shareExperience(100, [120, null]), [120, 0]);
+  const pusher = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew').features.filter(feature => feature.id === 'researcher-pusher');
+  assert.deepEqual([[24, 26], [25, 26], [24, 25]].map(([level, highest]) => experiencePercent(level, pusher, highest)), [25, 0, 0]);
+  assert.equal(experiencePercent(24, catalog.features.filter(feature => feature.id === 'researcher-pusher'), 26), 0, 'not in the book');
+  assert.equal(raisedExperience(33, 25), 41);
+});

@@ -93,6 +93,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
 - **`capabilityBonuses`** (`{overland: 2}`), **`capabilityTotals`** (`{levitate: {base: 4, halfRank: [Acrobatics, Perception]}}`), **`capabilityPerEvasion`** (`{overland: {evasion: speed, divisor: 3, max: 2}}`, a third of the Speed Evasion up to 2), **`swimAtOverland`** and **`capabilitySkillSubstitute`** change the Trainer's Capabilities, on any Edge or Feature.
+- **`experience`** changes the Experience of the Trainer's Pokémon, on any Edge or Feature. For Experience Training: `trainingLimit: {skill, times}` is another way to count the Pokémon trained in a day (the Rank of the Skill, multiplied by `times`), `trainingSkills` lists the Skills that can replace Command for the bonus, and `trainingBonus` adds to it. The sheet takes the best of each. `percent` raises all the Experience gained, only for Pokémon `under` a Level and while the Trainer owns one above `withAbove`.
 - **`picks`** lists what a Feature lets the player choose: see below.
 - **`details`** holds long rules printed apart from the effect, as a list of `title`, `text` and `items`. `specialRules` is the text printed after “Special:”.
 - **`prerequisites`** is the text shown to players. `relations` is what the app evaluates. They always go together.

@@ -209,6 +209,7 @@
 - id: beast-master
   name: Beast Master
   category: Pokémon Training
+  experience: {trainingLimit: {skill: Intimidate}, trainingSkills: [Intimidate]}
   effect: >-
     You may use Intimidate instead of Command to make Pokemon at 0 or 1 Loyalty obey your commands. You may also use
     Intimidate instead of Command to determine the limits and Bonus Experience from Training.
@@ -248,6 +249,7 @@
 - id: groomer
   name: Groomer
   category: Pokémon Training
+  experience: {trainingSkills: [General Education, Pokémon Education]}
   effect: >-
     You know how to effectively groom your Pokémon with access to a Groomer’s Kit. You may groom up to 6 Pokémon in one
     hour. Grooming Pokémon may count as an hour of Training, and you may apply Experience Training, teach Poke-Edges, and
@@ -275,6 +277,7 @@
 - id: train-the-reserves
   name: Train the Reserves
   category: Pokémon Training
+  experience: {trainingLimit: {skill: Command, times: 2}}
   effect: >-
     You may apply Experience Training to a number of Pokemon equal to twice your Command Rank, instead of equal to your
     Command Rank.
@@ -288,6 +291,7 @@
 - id: trainer-of-champions
   name: Trainer of Champions
   category: Pokémon Training
+  experience: {trainingBonus: 5}
   effect: Whenever you apply Experience Training to a Pokemon, they gain an additional +5 Experience.
   sourcePage: "54"
   prerequisites: Expert Command

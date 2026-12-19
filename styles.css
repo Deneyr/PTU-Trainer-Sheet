@@ -3053,6 +3053,16 @@ body::after{z-index:-1;background:
 .growth-gains{padding:11px 12px;border:1px solid #b98450;border-radius:7px;background:#4a44403d}
 .growth-gains>p{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0}
 .growth-gains>p>strong{padding:4px 9px;border:1px solid #6b7982;border-radius:5px;background:#3b4751;font:700 13px/1.3 var(--display)}
+.training-content,.training-content>section{display:grid;gap:10px;min-width:0}.training-content>section{padding:12px;border:1px solid #5b6972;border-radius:7px}
+.training-content h3{margin:0;color:#f0b36e;font:700 16px/1.2 var(--display);letter-spacing:.4px}.training-content h3 small{margin:0 6px;color:#d5dde1;font-size:14px;font-weight:400}.training-content h3 .feature-rules-link{font-size:13px}
+.training-content .learn-rows{margin:0}.training-content details .learn-rows{margin-top:8px}
+.training-note,.training-percent small,.training-content .is-review{margin:0;color:#c8d1d6;font:14px/1.4 var(--display)}.training-content .is-review{color:#f0cf8f}
+.training-percent{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:end;gap:12px}
+.training-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px}
+.training-row{min-height:42px;color:#dbe2e6;font:14px/1.3 var(--display)}.training-row>label{display:flex;flex:1 1 0;align-items:center;gap:9px;min-width:0;cursor:pointer}.training-row>label input{flex:none;width:18px;height:18px;accent-color:#e9a365}.training-row>label>span:last-child{min-width:0;overflow-wrap:anywhere}
+.training-row>b{flex:none;min-width:66px;color:#f0c48d;text-align:right}.training-row>input{flex:none;width:76px;height:32px;padding:3px 8px;border:1px solid #64717b;border-radius:4px;background:#202c34;color:#fff;font:15px var(--display)}.training-row>input:disabled{opacity:.4}
+.training-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}.training-actions .pokemon-action{min-height:36px}
+.training-results{display:grid;gap:6px;margin:0;padding:0;list-style:none;font:15px/1.4 var(--display)}
 .growth-evolution{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:8px 10px;border:1px solid #68757e;border-left:3px solid var(--type-edge);border-radius:6px;background:linear-gradient(135deg,#3b4751,#303b45)}
 .growth-evolution>.type-icon{flex:none;color:var(--type-edge);font-size:26px}.growth-evolution>div{flex:1 1 0;min-width:0}
 .growth-evolution p{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 3px;font:700 16px/1.2 var(--display)}
@@ -3109,6 +3119,7 @@ body::after{z-index:-1;background:
   .pokemon-vitamins{grid-template-columns:repeat(2,minmax(0,1fr))}
   .growth-experience{grid-template-columns:minmax(0,1fr) auto}.growth-experience p{grid-column:1/-1;margin:0}
   .growth-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .training-percent,.training-fields{grid-template-columns:minmax(0,1fr)}.training-row{flex-wrap:wrap;justify-content:flex-end}.training-row>label{flex-basis:150px}
 }
 
 /* Trainer HUD party cards use the shared Pokémon model and compact reference-card layout. */
