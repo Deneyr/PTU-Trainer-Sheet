@@ -1,0 +1,60 @@
+// What every file uses: the names of the rules, the Trainer (`state`), and how it is saved, loaded and imported.
+const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
+const SKILLS=[['Acrobatics','Body'],['Athletics','Body'],['Combat','Body'],['Intimidate','Body'],['Stealth','Body'],['Survival','Body'],['General Education','Mind'],['Medicine Education','Mind'],['Occult Education','Mind'],['Pokémon Education','Mind'],['Technology Education','Mind'],['Guile','Mind'],['Perception','Mind'],['Charm','Spirit'],['Command','Spirit'],['Focus','Spirit'],['Intuition','Spirit']];
+const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
+const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK','Special Defense':'SP. DEF',Speed:'SPD'};
+
+const state={level:1,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],notes:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
+
+const TRAINER_KEY='ptu-trainer-sheet-v1';
+
+SKILLS.forEach(([n])=>state.skills[n]='Untrained');
+const DEFAULT_STATE=structuredClone(state);
+// Inputs whose id is also the saved field name.
+const TRAINER_TEXT_FIELDS=['name','background','trainerId','region','sex','age','height','weight'];
+const RANK_SKILL_EDGES=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
+const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let saveFailureReported=false;
+function save(){
+ TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))state[k]=$(k).value});state.experience=+$('experience').value;state.money=+$('money').value;renderProfile();
+ try{localStorage.setItem(TRAINER_KEY,JSON.stringify(state));saveFailureReported=false;}
+ catch(error){if(!saveFailureReported){saveFailureReported=true;alert('This Trainer could not be saved in the browser: storage is full or blocked. Export the sheet to keep your changes.');}}
+}
+// Replaces the whole Trainer with saved or imported data. Missing fields return to their defaults.
+function applyTrainerData(data){
+ Object.keys(state).forEach(key=>delete state[key]);
+ Object.assign(state,structuredClone(DEFAULT_STATE),data);
+ state.statMilestones=state.statMilestones||{};
+ // A file may leave out some Skills: every rule needs them all.
+ state.skills={...DEFAULT_STATE.skills,...state.skills};
+ state.rulesVersion=window.PTUVersionEngine.startingVersion(rulesCatalog,data,preferredRules());
+ useRules();
+ normalizeClassChoices();
+ normalizeSpecializations();
+ normalizeTrainerProgression();
+ if(!data.rulesVersion)normalizeGrantedPicks();
+ const pendingEquipmentMigrations=normalizeEquipmentState();
+ normalizePokemonRoster();
+ normalizeNotes();
+ TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))$(k).value=state[k]??''});
+ render();
+ if(pendingEquipmentMigrations)alert(`${pendingEquipmentMigrations} legacy equipment entr${pendingEquipmentMigrations===1?'y was':'ies were'} preserved but could not be migrated because the equipment-card limit was reached. Delete some cards and reload to retry.`);
+}
+
+function load(){
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem(TRAINER_KEY));}catch{}
+ applyTrainerData(saved||{});
+}
+
+$('importInput').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const previous=structuredClone(state);
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data?.skills||!data.stats)throw Error('Invalid PTU Trainer file');
+  applyTrainerData(data);save();
+ }catch(err){applyTrainerData(previous);alert('Could not import file: '+err.message)}
+ e.target.value='';
+});

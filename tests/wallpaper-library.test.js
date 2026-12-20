@@ -10,7 +10,7 @@ const guide = fs.readFileSync(path.join(root, 'assets', 'backgrounds', 'README.m
 
 test('background library manifest loads before the application', () => {
   assert.match(html, /assets\/backgrounds\/manifest\.js/);
-  assert.ok(html.indexOf('assets/backgrounds/manifest.js') < html.indexOf('app.js'));
+  assert.ok(html.indexOf('assets/backgrounds/manifest.js') < html.indexOf('src="app/'));
   assert.match(manifest, /window\.PTU_BACKGROUNDS\s*=/);
 });
 

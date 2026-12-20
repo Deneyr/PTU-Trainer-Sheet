@@ -14,8 +14,8 @@
     - { pages: 1–9, topic: "Cover, credits, contents, introduction", status: none }
     - { pages: 10–11, topic: What is Pokémon?, status: none }
     - { pages: 12–15, topic: "Trainer creation: Background, Edges, Features, Combat Stats", status: applied, where: "skill-creation-engine.js, progression-engine.js" }
-    - { pages: 16, topic: Derived Stats and Weight Class, status: applied, where: "capability-engine.js, app.js" }
-    - { pages: 17–18, topic: "Description, starting Pokémon and money, quick-start steps", status: applied, where: app.js }
+    - { pages: 16, topic: Derived Stats and Weight Class, status: applied, where: "capability-engine.js, app/trainer-values.js, app/trainer.js" }
+    - { pages: 17–18, topic: "Description, starting Pokémon and money, quick-start steps", status: applied, where: "app/state.js, app/trainer.js" }
     - { pages: 19–21, topic: Character Advancement, status: applied, where: progression-engine.js }
     - { pages: 22, topic: Retraining, status: missing, until: retraining }
     - { pages: 23–32, topic: "Tips for new players, Trainer archetypes", status: none }
@@ -48,18 +48,18 @@
     - { pages: 206, topic: Mega Evolution, status: transcribed, also: pokemon-engine.js applies it to the current Stats }
     - { pages: 207–209, topic: Sample Pokémon builds, status: none }
     - { pages: 210–212, topic: Loyalty, status: transcribed, also: the Loyalty Rank is recorded on the sheet }
-    - { pages: 213, topic: Breeding Pokémon, status: transcribed, also: "pokemon-engine.js and app.js apply it, except the optional Baby Template" }
+    - { pages: 213, topic: Breeding Pokémon, status: transcribed, also: "pokemon-engine.js and app/pokemon/eggs.js apply it, except the optional Baby Template" }
     - { pages: 214–215, topic: "Captures, Pokémon Disposition", status: transcribed, also: "capture-engine.js applies the captures" }
     - { pages: 216, topic: Pokémon Fossils, status: transcribed, also: their eggs are made and hatched on the sheet }
     - { pages: 217–218, topic: "Fishing, Pokémon as mounts", status: transcribed }
-    - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: transcribed, also: the number of Action Points is applied by app.js }
+    - { pages: 219–221, topic: "System fundamentals: actions, Skill Checks, Action Points", status: transcribed, also: the number of Action Points is applied by app/trainer-values.js }
     - { pages: 222–223, topic: Basic Capabilities, status: transcribed }
     - { pages: 224–225, topic: "Playing with Pokémon, tips for players", status: none }
-    - { pages: 226–239, topic: "Combat: initiative, actions, movement, Combat Stages, attacks, damage, Type Effectiveness", status: missing, until: combat, also: "the Damage Charts (p. 237) are transcribed, and the Evasion limits (p. 234) applied by app.js" }
+    - { pages: 226–239, topic: "Combat: initiative, actions, movement, Combat Stages, attacks, damage, Type Effectiveness", status: missing, until: combat, also: "the Damage Charts (p. 237) are transcribed, and the Evasion limits (p. 234) applied by app/trainer-values.js" }
     - { pages: 240, topic: Struggle Attacks, status: applied, where: equipment-engine.js, also: the Capabilities that change them are in their own text }
     - { pages: 241–248, topic: "Combat Maneuvers, improvised attacks, Take a Breather, Status Afflictions", status: missing, until: combat }
     - { pages: 249, topic: "Suffocating, falling damage", status: missing, until: combat }
-    - { pages: 250–252, topic: "Injuries, death, resting", status: missing, until: combat, also: the cut in maximum Hit Points is applied by app.js }
+    - { pages: 250–252, topic: "Injuries, death, resting", status: missing, until: combat, also: the cut in maximum Hit Points is applied by app/trainer-values.js }
     - { pages: 253–260, topic: Combat demo, status: none }
     - { pages: 261–265, topic: "Contests: Stats, stages, Voltage, Experience", status: missing, until: contests }
     - { pages: 266, topic: Contest Effects, status: missing, until: contests, also: each Move names its own }
@@ -75,7 +75,7 @@
     - { pages: 436, topic: Glossary, status: transcribed }
     - { pages: 437–459, topic: "Running the game: campaigns, leagues, Pokémon habitats, sessions, starters", status: none }
     - { pages: 460, topic: Pokémon Experience for an encounter, status: transcribed, also: pokemon-engine.js calculates it }
-    - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app.js }
+    - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app/page.js }
     - { pages: 462–463, topic: "Money, shops", status: none }
     - { pages: 464, topic: "Tutors, Chefs, Fashionistas and Breeders for hire", status: transcribed, also: only the prices of items made by Classes }
     - { pages: 465–466, topic: Setting Skill Check Difficulties, status: transcribed }

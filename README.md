@@ -120,9 +120,11 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── scripts/visual-check.js      # Compares the look and the speed of the site before and after a change
 ├── scripts/visual/              # Browser, scenes and picture comparison of that tool
 ├── tests/                       # Node.js regression tests
-├── app.js                       # Application behavior and UI rendering
-├── app/pokemon/                 # The same for the Pokémon: one file for each part of the tab and each window
-├── app/start.js                 # Tabs and start of the page
+├── app/                         # Application behavior and UI rendering: one file for each tab, window or subject
+│   ├── state.js                 # The Trainer, and how it is saved and loaded (first script of the folder)
+│   ├── equipment/               # Equipment & Moves
+│   ├── pokemon/                 # Pokémons & Party, with its windows
+│   └── start.js                 # Tabs and start of the page (last script)
 ├── catalog.js / catalog.json    # Generated from data/; do not edit
 ├── prerequisite-engine.js       # Prerequisite evaluation
 ├── skill-edge-engine.js         # Skill and Edge calculations

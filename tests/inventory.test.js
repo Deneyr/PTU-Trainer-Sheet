@@ -6,7 +6,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const app = require('./helpers/app-source.js'), catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
-const part = (from, to) => app.slice(app.indexOf(from), app.indexOf(to, app.indexOf(from)));
+const { withCalls } = require('./helpers/app-functions.js');
+const TESTED = ['INVENTORY_CATEGORIES', 'BAG', 'addInventoryItem', 'inventoryOffer', 'renderInventoryOffer', 'renderInventorySummary', 'normalizeNotes'];
 
 // The inventory functions of the sheet, with a page reduced to the fields they read.
 function sheet(state) {
@@ -16,7 +17,7 @@ function sheet(state) {
   };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync('item-engine.js', 'utf8'), context);
-  vm.runInContext([part('function esc(', '\n'), part('function sameName(', '\n'), part('const INVENTORY_CATEGORIES', '\n'), part('function itemLine(', '\n'), part("const BAG=", 'function createCustomEquipmentId')].join('\n'), context);
+  vm.runInContext(withCalls(TESTED, Object.keys(context)), context);
   return context;
 }
 

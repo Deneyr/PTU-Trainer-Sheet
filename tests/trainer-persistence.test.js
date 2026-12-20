@@ -8,15 +8,13 @@ const vm = require('node:vm');
 
 require('../version-engine.js');
 const app = require('./helpers/app-source.js');
-const start = app.indexOf('let saveFailureReported='), end = app.indexOf('document.addEventListener(', start);
-const choices = app.slice(app.indexOf('function normalizeClassChoices('), app.indexOf('function normalizeTrainerProgression('));
-const source = `${choices}\n${app.slice(start, end)}\n({ save, load, applyTrainerData })`;
+const { withCalls } = require('./helpers/app-functions.js');
 
 function sheet({ stored = null, full = false } = {}) {
   const inputs = { name: { value: '' }, experience: { value: '0' }, money: { value: '5000' } };
   const alerts = [], storage = { value: stored, full };
   const state = { name: 'Old', avatarData: 'old', classes: [{ name: 'Druid' }], leftover: true };
-  const api = vm.runInNewContext(source, {
+  const context = {
     state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
     DEFAULT_STATE: { avatarData: '', classes: [], skills: { Combat: 'Untrained', Command: 'Untrained' } },
     $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
@@ -26,7 +24,9 @@ function sheet({ stored = null, full = false } = {}) {
       getItem: key => key === 'key' ? storage.value : null,
       setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }
     }
-  });
+  };
+  const source = withCalls(['saveFailureReported', 'save', 'load', 'applyTrainerData'], Object.keys(context));
+  const api = vm.runInNewContext(`${source}\n({ save, load, applyTrainerData })`, context);
   return { ...api, state, inputs, alerts, storage };
 }
 

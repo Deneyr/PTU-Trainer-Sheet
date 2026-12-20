@@ -32,9 +32,9 @@ Node 22+, and Google Chrome for the layout test and the visual comparison. On th
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the thirteen engines → `app.js` → `app/pokemon/` → `app/start.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the thirteen engines → `app/` (`state.js` first, `start.js` last)
 
-The functions of one file can call those of any other, as everything is loaded before `app/start.js` starts the page. Only what runs while a file loads (constants, `addEventListener`) needs the files before it. `app.js` is being split into `app/`, one file for each tab or window (`TECHNICAL_DEBT.md`).
+The functions of one file can call those of any other, as everything is loaded before `app/start.js` starts the page. Only what runs while a file loads (constants, `addEventListener`) needs the files before it.
 
 | File | Role |
 |---|---|
@@ -56,7 +56,18 @@ The functions of one file can call those of any other, as everything is loaded b
 | `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
-| `app.js` | State, persistence, derived values, rendering and events of everything but the Pokémon |
+| `app/state.js` | Names of the rules, `state`, `$()`, `esc()`, and how the Trainer is saved, loaded and imported |
+| `app/lookups.js` | Finds the elements of the catalogue, in the rules version of the Trainer: `useRules()`, `catalogFor()`, `listElement()` |
+| `app/wallpaper.js` | Background image, logo, and the images chosen by the player |
+| `app/acquisitions.js`, `choices.js`, `picks.js` | Entries of the Classes and Features, the options and Ranks chosen with them, and the elements they let pick |
+| `app/prerequisites.js` | `prerequisiteContext()`, `prereqStatus()` |
+| `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion) |
+| `app/trainer.js` | The Trainer tab: Skill Matrix, Combat Stats, derived values, profile |
+| `app/builds.js`, `classes.js` | Cards of the Classes, Features and Edges in their two tabs, with what is reported; the tree of a Class |
+| `app/rules.js`, `species.js` | The window of the rules, and the entry of a species |
+| `app/inventory.js` | The Inventory & Notes tab |
+| `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`), clicks and typing (`events.js`, also for the inventory) |
+| `app/page.js` | `render()`, `refreshPrerequisiteViews()`, and the clicks, changes and typing that several tabs share |
 | `app/pokemon/view.js` | What the sheet shows about a Pokémon, from its record: `pokemonView()`, `pokemonLearning()` |
 | `app/pokemon/art.js` | Pictures, colours and sceneries of the Types, and marks |
 | `app/pokemon/party.js` | The Pokémons & Party tab: party, storage, dossier and drag and drop |
@@ -120,7 +131,7 @@ Values that must not be confused:
 
 ### Prerequisites
 
-Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features, Abilities, Moves, Capabilities and Poké Edges an element gives; `[Orders]` counts include them. `relations.crafts[id]` lists the items it lets its owner make. Every `manual` condition must be quoted in `PENDING.md`. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app.js`, and the checks in `build-catalog.js`. The kinds in `POKEMON_KINDS` are only for Poké Edges, and are judged with the `pokemon` of the context (`pokeEdgeStatus()`): without one, they stay `unknown`.
+Every prerequisite is a structured condition in the element's `relations` block in `data/`; the `prerequisites` text is only for display. The build publishes relations apart from the objects: `PTU_CATALOG.relations.requires[id]` and `requiresByRank[id]`. `data/README.md` lists the condition kinds. `relations.grants[id]` lists the Features, Abilities, Moves, Capabilities and Poké Edges an element gives; `[Orders]` counts include them. `relations.crafts[id]` lists the items it lets its owner make. Every `manual` condition must be quoted in `PENDING.md`. To add a condition kind, extend `KINDS` in `prerequisite-engine.js`, `prerequisiteContext()` in `app/prerequisites.js`, and the checks in `build-catalog.js`. The kinds in `POKEMON_KINDS` are only for Poké Edges, and are judged with the `pokemon` of the context (`pokeEdgeStatus()`): without one, they stay `unknown`.
 
 `prereqStatus(item)` evaluates them, and Class trees are drawn from the same links (`prerequisiteLinks`). Results have three states: `ok`, `invalid` (confirmed unmet) and `unknown` (needs manual review). Never turn `unknown` into pass or fail: what the sheet doesn't track is `unknown`. Pass `{scope: classEntry}` when judging something inside a Class: conditions on the specialization, "X Class Features" and prerequisite Features are then read in that entry.
 
@@ -132,12 +143,12 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 
 ## Pitfalls
 
-- **Tests slice the source of the application by function name** (`app.indexOf('function prereqStatus(')` up to the next function, in the order of the scripts) and run it in `vm`. Renaming, reordering or reformatting functions can break them, as can calling a new helper from inside a sliced range. Others assert exact HTML strings. Search `tests/` first, and update a test only when the intent really changed.
+- **Tests run functions of the application without a page**: `withCalls(names, given)` of `tests/helpers/app-functions.js` finds them by name, with those they call, whatever their file. `given` are the names the test provides itself. Some tests still assert the exact text of the code or of the HTML. Search `tests/` before renaming or reformatting, and update a test only when the intent really changed.
 - **Never test the text of `styles.css`**, except for the rules that all of it must respect (`tests/styles.test.js`): check the result in `tests/layout.test.js`. It is skipped without Chrome, except on the CI.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.
 - **Catalogue ids are permanent**: saves refer to them.
 - **`styles.css` has one `====` section for each tab**, plus the base, the windows, the profile, and what several tabs share (“Builds”, “Choices”). One rule for each thing: edit the one that applies instead of adding an override. A window is a `dialog.window` with a `.window-body` and a `.window-head`; its fields are `.form-field`, in a `.form-grid`. A test rejects classes that the page never uses.
-- **Colours and widths come from the top of `styles.css`**: the palette (`--slate-35`, `--amber-75`…, named by lightness; `color-mix()` for a translucent one) and the only breakpoints, 1250, 1100, 900, 700, 620, 440 and 380px. `tests/styles.test.js` rejects any other. `app.js` also uses 620px for the equipment board.
+- **Colours and widths come from the top of `styles.css`**: the palette (`--slate-35`, `--amber-75`…, named by lightness; `color-mix()` for a translucent one) and the only breakpoints, 1250, 1100, 900, 700, 620, 440 and 380px. `tests/styles.test.js` rejects any other. `app/equipment/board.js` also uses 620px.
 - **A new persisted text field** only needs an input whose id is listed in `TRAINER_TEXT_FIELDS`.
 - **A new tab** needs a nav link, `data-tab-panel` (space-separated tab ids) and an entry in `activateTab()`.
 - Escape user and imported text with `esc()` before `innerHTML`.

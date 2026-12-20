@@ -78,8 +78,7 @@ test('the build refuses a broken link, and a placeholder with rules', () => {
 });
 
 test('the entry of a species links to the rules of what it names', () => {
-  const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
-  const source = [line('sameName'), line('listElement'), app.slice(app.indexOf('function rulesLine('), app.indexOf('// What each kind of linked element is called'))].join('\n');
+  const source = require('./helpers/app-functions.js').withCalls(['speciesRulesMarkup', 'abilityRulesMarkup'], ['catalogFor']);
   const sheet = vm.runInNewContext(`${source};({ speciesRulesMarkup, abilityRulesMarkup })`, { catalogFor: type => catalog[type] || [], esc: value => String(value ?? ''), window: { PTU_CATALOG: catalog } });
   const charizard = sheet.speciesRulesMarkup(species('Charizard'));
   for (const link of ['data-ability-rules="blaze"', 'data-move-rules="flamethrower"', 'data-capability-rules="overland"', 'data-species-rules="charmander"']) assert.ok(charizard.includes(link), link);

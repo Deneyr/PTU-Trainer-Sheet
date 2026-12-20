@@ -2,11 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const app = require('./helpers/app-source.js');
-const profileStart = app.indexOf('function renderProfile()');
-const profileEnd = app.indexOf('\nfunction render()', profileStart);
-assert(profileStart >= 0 && profileEnd > profileStart, 'renderProfile is available');
-const profile = app.slice(profileStart, profileEnd);
+const profile = require('./helpers/app-functions.js').declaration('renderProfile');
 assert(/const hudFeatures=state\.features\.filter\([\s\S]*?\.slice\(\)/.test(profile), 'HUD tags start with explicitly acquired Features');
 assert(/state\.classes\.forEach\(entry=>/.test(profile), 'HUD tags also inspect acquired Classes');
 assert(/classRootFeature\(classOf\(entry\)\)/.test(profile), 'HUD resolves each Class root from the canonical Class Feature tree');

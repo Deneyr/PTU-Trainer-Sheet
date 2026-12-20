@@ -3,10 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const app = require('./helpers/app-source.js');
-const start = app.indexOf('function sameName(');
-const end = app.indexOf('\nfunction classFeatureCount(', start);
-assert.ok(start >= 0 && end > start, 'Feature ownership implementation is present');
+const { withCalls } = require('./helpers/app-functions.js');
 
 const catalogContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf8'), catalogContext);
@@ -19,7 +16,7 @@ const context = {
   listFeature: id => featuresById.get(id),
   catalogFor: type => catalog[type] || [],
 };
-vm.runInNewContext(app.slice(start, end), context);
+vm.runInNewContext(withCalls(['ownedFeatureIds'], Object.keys(context)), context);
 const owned = id => context.ownedFeatureIds().has(id);
 
 const quickSwitch = catalog.features.find(feature => feature.id === 'quick-switch');

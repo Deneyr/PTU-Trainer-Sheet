@@ -455,8 +455,7 @@ test('the homebrew adds the species of generations 7 to 9 and of Hisui, in the f
 });
 
 test('the entry of a homebrew species shows its forms, its Moves learned on evolving and its TM/Tutor list', () => {
-  const app = require('./helpers/app-source.js'), line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
-  const source = [line('sameName'), line('listElement'), app.slice(app.indexOf('function rulesLine('), app.indexOf('// What each kind of linked element is called'))].join('\n');
+  const source = require('./helpers/app-functions.js').withCalls(['speciesRulesMarkup'], ['catalogFor']);
   const sheet = vm.runInNewContext(`${source};({ speciesRulesMarkup })`, { catalogFor: type => homebrew[type] || [], esc: value => String(value ?? ''), window: { PTU_CATALOG: homebrew } });
   const entry = id => sheet.speciesRulesMarkup(find('species', id));
   // Pikachu's page links to Raichu alone, Raichu Alola's to itself.

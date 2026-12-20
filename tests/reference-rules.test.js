@@ -47,9 +47,9 @@ test('the rules about Pokémon and the optional rules are in full text (Core pp.
 });
 
 test('the RULES dialog lists every reference rule and Skill once', () => {
-  const source = app.slice(app.indexOf('function rulesLine('), app.indexOf('// Rules of an Ability, with')), version = app.match(/function rulesVersionName.*/)[0];
+  const source = require('./helpers/app-functions.js').withCalls(['referenceMarkup', 'rulesVersionMarkup'], ['catalogFor', 'preferredRules']);
   const context = vm.createContext({ catalogFor: type => catalog[type] || [], esc: value => String(value ?? ''), rulesCatalog: catalog, state: { rulesVersion: 'base' }, preferredRules: () => '', window: { PTUVersionEngine: globalThis.PTUVersionEngine } });
-  const markup = vm.runInContext(`${version}\n${source};referenceMarkup()`, context);
+  const markup = vm.runInContext(`${source};referenceMarkup()`, context);
   assert.equal(markup.split('<details').length - 1, catalog.rules.length + catalog.skills.length);
   assert.match(markup, /<option value="base" selected>Core 1\.05 \+ Game of Throhs<\/option><option value="homebrew" >Homebrew<\/option>/, 'it lets the player choose the rules version');
   assert.ok(markup.includes('1/10th of your Maximum Hit Points'));

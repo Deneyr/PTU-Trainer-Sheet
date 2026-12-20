@@ -1,3 +1,6 @@
+## v0.4.189
+- Split the rest of the code into one file for each tab or subject, without any change on the screen.
+
 ## v0.4.188
 - Split the code of the Pokémon into one file for each part of the tab and each window, without any change on the screen.
 

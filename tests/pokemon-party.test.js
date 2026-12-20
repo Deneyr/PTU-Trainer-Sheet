@@ -11,25 +11,35 @@ globalThis.window = globalThis;
 for (const engine of ['pokemon', 'version', 'item', 'prerequisite', 'specialization']) require(`../${engine}-engine.js`);
 const html = fs.readFileSync('index.html', 'utf8');
 const app = require('./helpers/app-source.js');
+const { declaration, withCalls } = require('./helpers/app-functions.js');
 const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
 
+const CONSTANTS = ['pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'selectedPokemonId'];
+const TESTED = [
+  'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
+  'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup',
+  'pokeEdgesMarkup', 'edgeListMarkup', 'pokeEdgeOptions', 'pokeEdgeStatus', 'pokeEdgeProblems', 'clickPokeEdge', 'changePokeEdge',
+  'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse'
+];
 // The part of the application that turns a record into what is shown, without a page. trainer: Capabilities by name.
 // owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
 function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {}, gear = [] } = {}) {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
-  const source = [line('catalogFor'), line('sameName'), line('classOf'), line('featureOf'), line('classChoiceOptions'), line('listFeature'), line('listElement'), line('elementLink'), line('specialCapabilityLink'), between('function prerequisiteConditions(', '\nfunction '), line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), between('function variantFacts(', '// The entry of a species.'), between('function radarMarkup(', 'function renderRadar('), between('const pokemonEngine=', "// A picture that can't be loaded"), between('function emptySlotAction(', 'function addPartyPokemonFromStorage('), between('function partySlotMarkup(', 'function selectPokemonStorageBox('), between('const LEARN_TITLES=', 'function openLearnDialog('), between('function sameLearned(', 'function toggleLearned('), between('// The Poké Edges of a Pokémon: ', '// Experience and evolution of'), between('function growthMarkup(', 'growthDialog.addEventListener('),
-    'function refreshPrerequisiteViews(){}',
-    'function updatePokemon(id,changes){Object.assign(state.pokemon.find(pokemon=>pokemon.id===id),changes);normalizePokemonRoster();}',
-    'normalizePokemonRoster();({state,pokemonView,pokemonLearning,pokemonProblems:view=>pokemonProblems(view,pokemonLearning(view)),partySlotMarkup,dossierMarkup:view=>dossierMarkup(view,pokemonLearning(view)),pokemonMovesMarkup,pokemonAbilitiesMarkup,pokemonSkillsMarkup,pokeEdgesMarkup,edgeListMarkup,pokeEdgeOptions,pokeEdgeStatus,pokeEdgeProblems,clickPokeEdge,changePokeEdge,learnListMarkup,nextEvolutions,lineage,growthMarkup,evolutionMarkup,evolvePokemon,ownedPokemonFacts,featureUsesMarkup,featureUseOptions,featureUseProblems,featureListMarkup,clickFeatureUse,changeFeatureUse,speciesArt})'].join('\n');
-  return vm.runInNewContext(source, {
-    window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, selectedPokemon: () => records[0], trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
+  const updatePokemon = (id, changes) => { Object.assign(context.state.pokemon.find(pokemon => pokemon.id === id), changes); api.normalizePokemonRoster(); };
+  const context = {
+    refreshPrerequisiteViews() {}, updatePokemon,
+    window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
     equippedGear: () => gear.map(id => ({ item: rules.items.find(item => item.id === id) })), acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
     esc: text => String(text ?? '').replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`), rulesVersionName: id => id,
     state: { rulesVersion, classes, edges, features: features.map(featureId => ({ featureId })), pokemon: records, pokemonParty: records.map(record => record.id), pokemonStorage: [] }
-  });
+  };
+  const api = vm.runInNewContext(`${withCalls([...CONSTANTS, ...TESTED], Object.keys(context))}\n({ ${TESTED} })`, context);
+  api.normalizePokemonRoster();
+  const { pokemonProblems, dossierMarkup, pokemonLearning } = api;
+  return { ...api, state: context.state, pokemonProblems: view => pokemonProblems(view, pokemonLearning(view)), dossierMarkup: view => dossierMarkup(view, pokemonLearning(view)) };
 }
 const cyndaquil = { id: 'a', speciesId: 'cyndaquil', speciesName: 'Cyndaquil', nickname: 'Ignis', gender: 'Male', nature: 'brave', experience: 193, statPoints: { Attack: 5, HP: 2 }, vitamins: { protein: 1 }, heldItem: 'Charcoal' };
 
@@ -45,10 +55,10 @@ test('the Pokémons & Party tab follows Equipment & Moves and has its own panel'
 test('the demo Pokémon are gone, and the Pokémon are saved with the Trainer', () => {
   assert.doesNotMatch(html, /pokemonPartyData/);
   assert.match(app, /pokemon:\[\],pokemonParty:\[\],pokemonStorage:\[\]/);
-  assert.match(between('function applyTrainerData(', 'function preferredRules('), /normalizePokemonRoster\(\);[\s\S]*render\(\);/);
+  assert.match(declaration('applyTrainerData'), /normalizePokemonRoster\(\);[\s\S]*render\(\);/);
   assert.match(line('render'), /renderPokemonParty\(\);/);
-  assert.match(between('function movePokemon(', 'function updatePokemon('), /save\(\)/);
-  assert.match(between('function updatePokemon(', 'function selectPokemon('), /save\(\)/);
+  assert.match(declaration('movePokemon'), /save\(\)/);
+  assert.match(declaration('updatePokemon'), /save\(\)/);
 });
 
 test('a record gives the level, the Stats and the Hit Points', () => {
@@ -243,9 +253,9 @@ test('the Tutor Points count the Level, Heart Booster, Poké Edges, TMs and Feat
 });
 
 test('a TM Move stays paid once it is forgotten, except while the list is open', () => {
-  const update = between('function updatePokemon(', 'function selectPokemon(');
+  const update = declaration('updatePokemon');
   assert.match(update, /tmPoints=learnDialog\.open\?learnPaid:pokemonLearning\(pokemonView\(current\)\)\.tutor\.tm/);
-  assert.match(between('function openLearnDialog(', 'function renderLearnDialog('), /learnPaid=pokemonLearning/);
+  assert.match(declaration('openLearnDialog'), /learnPaid=pokemonLearning/);
   assert.equal(shown({ ...cyndaquil, tmPoints: 2, moves: [link('dig')] }).learning.tutor.tm, 2);
 });
 
@@ -460,7 +470,7 @@ test('the prerequisites about Pokémon read the party, without what the Class it
   assert.equal(facts({ id: 'stat-ace' }).totals.Speed, plain);
   assert.ok(facts({ id: 'type-ace' }).totals.Speed > plain);
   assert.equal(facts({ id: 'x' }).family, 'Charmander');
-  assert.match(between('function updatePokemon(', 'function selectPokemon('), /refreshPrerequisiteViews\(\)/);
+  assert.match(declaration('updatePokemon'), /refreshPrerequisiteViews\(\)/);
 });
 
 test('the list of species shows their names, in alphabetical order', () => {
@@ -555,7 +565,7 @@ test('each Type has its scenery, and two Types blend', () => {
   const sceneries = speciesId => { const page = sheet([{ id: 'a', speciesId }]); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).split('class="pokemon-art"')[1].matchAll(/type-scenery type-(\w+) (is-second)?"/g)].map(([, type, second]) => type + (second ? ' over' : '')); };
   assert.deepEqual(sceneries('cyndaquil'), ['fire']);
   assert.deepEqual(sceneries('charizard'), ['fire', 'flying over']);
-  for (const panel of [between('function partySlotMarkup(', 'function pokemonCounterMarkup('), between('function renderPokemonStorage(', 'function movePokemon('), between('function dossierMarkup(', 'function megaNeeds(')]) assert.match(panel, /panelScenery\(/);
+  for (const panel of [declaration('partySlotMarkup'), declaration('renderPokemonStorage'), declaration('dossierMarkup')]) assert.match(panel, /panelScenery\(/);
 });
 
 test('a Move of the Inheritance Move List is natural, and those beyond the Level are reported', () => {
@@ -643,5 +653,5 @@ test('the eggs have their window, are saved with the Trainer, and get older with
   assert.match(app, /'openNursery' in dataset\)openNurseryDialog\(\)/);
   assert.match(app, /pokemonStorage:\[\],eggs:\[\]/);
   assert.match(line('normalizePokemonRoster'), /normalizeEggs\(state\.eggs\)/);
-  assert.match(between('function newDay(', 'function trainingFacts('), /trained=false[\s\S]*ageEggs[\s\S]*save\(\)/);
+  assert.match(declaration('newDay'), /trained=false[\s\S]*ageEggs[\s\S]*save\(\)/);
 });

@@ -84,8 +84,6 @@ test('declared Capability data uses known keys', () => {
 
 test('the sheet passes effective ranks and acquired Edges, and refreshes the Skill Matrix', () => {
   const app = require('./helpers/app-source.js');
-  const start = app.indexOf('function trainerCapabilities(');
-  const source = app.slice(start, app.indexOf('function renderDerived(', start));
   const context = {
     window,
     state: { edges: [{ name: 'power boost' }, { name: 'Power Boost' }, { name: 'Custom Edge' }, { name: 'Fast' }] },
@@ -98,7 +96,7 @@ test('the sheet passes effective ranks and acquired Edges, and refreshes the Ski
     trainerMoves: () => new Map([[catalog.moves.find(move => move.id === 'splash'), ['Aerialist']]]),
     listFeature: id => catalog.grantedFeatures.find(item => item.id === id)
   };
-  vm.runInNewContext(`${source};result=trainerCapabilities();`, context);
+  vm.runInNewContext(`${require('./helpers/app-functions.js').withCalls(['trainerCapabilities'], Object.keys(context))};result=trainerCapabilities();`, context);
   assert.equal(context.result.power, 7, 'a duplicated Edge applies once');
   assert.equal(context.result.overland, window.PTUCapabilityEngine.calculate(lisa).overland + 3, 'owned Features count too, and the Speed Evasion of 3');
   assert.equal(context.result.longJump, window.PTUCapabilityEngine.calculate(lisa).longJump + 1, 'and so do known Moves');
