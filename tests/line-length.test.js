@@ -9,12 +9,6 @@ const { appScripts } = require('../scripts/site-files.js');
 const LIMIT = 150;
 const TO_SPLIT = [
   'app/class-tree.js',
-  'app/inventory.js',
-  'app/equipment/board.js',
-  'app/equipment/layout-editor.js',
-  'app/equipment/cards.js',
-  'app/equipment/editor.js',
-  'app/equipment/moves.js',
   'app/pokemon/view.js',
   'app/pokemon/art.js',
   'app/pokemon/party.js',

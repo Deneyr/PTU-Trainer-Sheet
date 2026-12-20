@@ -1,29 +1,44 @@
 // EDIT LAYOUT: moves the sockets and their cards on the board, with a pointer or the arrow keys.
+// Places are kept to a tenth of a percent.
+const roundPlace=value=>Math.round(value*10)/10;
 function setEquipmentNodePosition(id,x,y){
- const position={x:Math.round(clampEquipmentCoordinate(x,50)*10)/10,y:Math.round(clampEquipmentCoordinate(y,50)*10)/10};
+ const position={x:roundPlace(clampEquipmentCoordinate(x,50)),y:roundPlace(clampEquipmentCoordinate(y,50))};
  const customCard=state.equipmentLayout.customCards.find(card=>card.id===id);
  if(customCard){customCard.x=position.x;customCard.y=position.y;}
  else if(EQUIPMENT_SLOTS.some(slot=>slot.id===id))state.equipmentLayout.positions[id]=position;
  const node=document.querySelector(`[data-equipment-socket="${id}"]`);
- if(node){node.style.setProperty('--socket-x',`${position.x}%`);node.style.setProperty('--socket-y',`${position.y}%`);}
+ node?.style.setProperty('--socket-x',`${position.x}%`);
+ node?.style.setProperty('--socket-y',`${position.y}%`);
  requestAnimationFrame(renderEquipmentConnectors);
 }
 function setEquipmentCardPosition(id,x,y){
- const position={x:Math.round(clampEquipmentCoordinate(x,50)*10)/10,y:Math.round(clampEquipmentCardY(y,50)*10)/10};
+ const position={x:roundPlace(clampEquipmentCoordinate(x,50)),y:roundPlace(clampEquipmentCardY(y,50))};
  state.equipmentLayout.cardPositions[id]=position;
  const card=document.querySelector(`[data-equipment-card="${id}"]`);
- if(card){card.classList.add('is-positioned');card.style.setProperty('--card-x',`${position.x}%`);card.style.setProperty('--card-y',`${position.y}%`);}
- const baseHeight=Number.parseFloat(equipmentBoard.style.getPropertyValue('--equipment-board-base-height'));
+ if(card){
+  card.classList.add('is-positioned');
+  card.style.setProperty('--card-x',`${position.x}%`);
+  card.style.setProperty('--card-y',`${position.y}%`);
+ }
+ const baseHeight=boardBaseHeight();
  if(Number.isFinite(baseHeight))updateEquipmentBoardHeight(getEquipmentCards(),baseHeight);
  requestAnimationFrame(renderEquipmentConnectors);
 }
+// The height of the board before the cards push it down: a card's place is a share of it.
+function boardBaseHeight(){return Number.parseFloat(equipmentBoard.style.getPropertyValue('--equipment-board-base-height'));}
+// Where a drag starts: the pointer, and how far it is from the centre of what it holds.
+function dragStart(event,element,fields){
+ const bounds=element.getBoundingClientRect();
+ const offsetX=event.clientX-bounds.left-bounds.width/2,offsetY=event.clientY-bounds.top-bounds.height/2;
+ return {...fields,pointerId:event.pointerId,offsetX,offsetY,moved:false};
+}
+const ARROW_STEPS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 let activeEquipmentSocketDrag=null;
 const equipmentSockets=$('equipmentSockets'),equipmentSilhouetteWrap=$('equipmentSilhouetteWrap');
 equipmentSockets.addEventListener('pointerdown',event=>{
  const node=event.target.closest('[data-equipment-socket]');
  if(!equipmentLayoutEditing||!node||event.button!==0)return;
- const bounds=node.getBoundingClientRect();
- activeEquipmentSocketDrag={id:node.dataset.equipmentSocket,pointerId:event.pointerId,offsetX:event.clientX-bounds.left-bounds.width/2,offsetY:event.clientY-bounds.top-bounds.height/2,moved:false,node};
+ activeEquipmentSocketDrag=dragStart(event,node,{id:node.dataset.equipmentSocket,node});
  node.setPointerCapture(event.pointerId);
  event.preventDefault();
 });
@@ -49,8 +64,7 @@ equipmentSockets.addEventListener('pointercancel',finishEquipmentSocketDrag);
 equipmentSockets.addEventListener('keydown',event=>{
  const node=event.target.closest('[data-equipment-socket]');
  if(!equipmentLayoutEditing||!node)return;
- const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
- const direction=directions[event.key];
+ const direction=ARROW_STEPS[event.key];
  if(!direction)return;
  event.preventDefault();
  const card=getEquipmentCards().find(item=>item.id===node.dataset.equipmentSocket);
@@ -63,8 +77,8 @@ let activeEquipmentCardDrag=null;
 equipmentBoard.addEventListener('pointerdown',event=>{
  const handle=event.target.closest('[data-drag-equipment-card]');
  if(!equipmentLayoutEditing||!handle||event.button!==0)return;
- const card=handle.closest('.equipment-slot-card'),bounds=card.getBoundingClientRect();
- activeEquipmentCardDrag={id:card.dataset.equipmentCard,pointerId:event.pointerId,offsetX:event.clientX-bounds.left-bounds.width/2,offsetY:event.clientY-bounds.top-bounds.height/2,card,handle,moved:false};
+ const card=handle.closest('.equipment-slot-card');
+ activeEquipmentCardDrag=dragStart(event,card,{id:card.dataset.equipmentCard,card,handle});
  handle.setPointerCapture(event.pointerId);
  event.preventDefault();
 });
@@ -72,7 +86,7 @@ equipmentBoard.addEventListener('pointermove',event=>{
  const drag=activeEquipmentCardDrag;
  if(!drag||drag.pointerId!==event.pointerId)return;
  const boardBounds=equipmentBoard.getBoundingClientRect(),cardBounds=drag.card.getBoundingClientRect();
- const baseHeight=Number.parseFloat(equipmentBoard.style.getPropertyValue('--equipment-board-base-height'));
+ const baseHeight=boardBaseHeight();
  if(!boardBounds.width||!baseHeight)return;
  const minX=cardBounds.width/2/boardBounds.width*100,minY=cardBounds.height/2/baseHeight*100;
  const x=Math.max(minX,Math.min(100-minX,(event.clientX-boardBounds.left-drag.offsetX)/boardBounds.width*100));
@@ -92,22 +106,23 @@ equipmentBoard.addEventListener('pointercancel',finishEquipmentCardDrag);
 equipmentBoard.addEventListener('keydown',event=>{
  const handle=event.target.closest('[data-drag-equipment-card]');
  if(!equipmentLayoutEditing||!handle)return;
- const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},direction=directions[event.key];
+ const direction=ARROW_STEPS[event.key];
  if(!direction)return;
  event.preventDefault();
  const card=handle.closest('.equipment-slot-card'),cardBounds=card.getBoundingClientRect(),boardBounds=equipmentBoard.getBoundingClientRect();
- const baseHeight=Number.parseFloat(equipmentBoard.style.getPropertyValue('--equipment-board-base-height'));
- const minX=cardBounds.width/2/boardBounds.width*100,minY=cardBounds.height/2/baseHeight*100,step=event.shiftKey?5:1;
+ // A card stays whole inside the board.
+ const minX=cardBounds.width/2/boardBounds.width*100,minY=cardBounds.height/2/boardBaseHeight()*100,step=event.shiftKey?5:1;
  const position=getEquipmentCards().find(item=>item.id===card.dataset.equipmentCard)?.cardPosition;
  if(!position)return;
  const x=position.x+direction[0]*step,y=position.y+direction[1]*step;
- setEquipmentCardPosition(card.dataset.equipmentCard,Math.max(minX,Math.min(100-minX,x)),Math.max(minY,Math.min(100-minY,y)));
+ setEquipmentCardPosition(card.dataset.equipmentCard,clamp(x,minX,100-minX),clamp(y,minY,100-minY));
  save();
 });
 
 // The names of the parts of a card follow its label while it is typed.
 function typeEquipmentCardLabel(id,field){
- const {labels,customCards}=state.equipmentLayout,customCard=customCards.find(card=>card.id===id),slot=EQUIPMENT_SLOTS.find(item=>item.id===id);
+ const {labels,customCards}=state.equipmentLayout,customCard=customCards.find(card=>card.id===id);
+ const slot=EQUIPMENT_SLOTS.find(item=>item.id===id);
  if(!customCard&&!slot)return;
  const label=field.value.slice(0,40),name=label.trim()||slot?.label||'Equipment';
  if(customCard)customCard.label=label;
@@ -146,13 +161,17 @@ function addEquipmentSocket(){
 // Why a socket can't be removed, or an empty text.
 function socketRemovalRefusal(id,slot,customCard){
  const count=state.equipmentCards.filter(card=>card.categoryId===id).length;
- if(slot?state.equipmentSlots[id]:customCard?.item)return 'This socket contains legacy equipment that is waiting to be migrated. Delete some equipment cards and reload before removing this socket.';
- if(count)return `Move or delete all ${count} card${count===1?'':'s'} in ${slot?.label||customCard?.label||'this'} category before removing this socket.`;
+ if(slot?state.equipmentSlots[id]:customCard?.item){
+  return 'This socket contains legacy equipment that is waiting to be migrated. Delete some equipment cards and reload before removing this socket.';
+ }
+ const category=slot?.label||customCard?.label||'this';
+ if(count)return `Move or delete all ${count} card${count===1?'':'s'} in ${category} category before removing this socket.`;
  return getEquipmentCards().length<=1?'At least one equipment socket must remain visible.':'';
 }
 // A socket of the book is only hidden, and can be restored.
 function removeEquipmentSocket(id){
- const layout=state.equipmentLayout,slot=EQUIPMENT_SLOTS.find(item=>item.id===id),customCard=layout.customCards.find(card=>card.id===id);
+ const layout=state.equipmentLayout,slot=EQUIPMENT_SLOTS.find(item=>item.id===id);
+ const customCard=layout.customCards.find(card=>card.id===id);
  const refusal=socketRemovalRefusal(id,slot,customCard);
  if(refusal){alert(refusal);return;}
  if(slot){

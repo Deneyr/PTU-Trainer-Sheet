@@ -68,7 +68,8 @@ test('crafting links follow the printed recipes', () => {
 });
 
 test('the inventory categories of the sheet cover those of the items', () => {
-  const ids = [.../INVENTORY_CATEGORIES=\[(.*)\];/.exec(app)[1].matchAll(/id:'(\w+)'/g)].map(match => match[1]);
+  const categories = require('node:vm').runInNewContext(`${require('./helpers/app-functions.js').declaration('INVENTORY_CATEGORIES')};INVENTORY_CATEGORIES`);
+  const ids = categories.map(({ id }) => id);
   assert.deepEqual([...new Set(items.map(item => item.category))].filter(category => !ids.includes(category)), []);
   for (const old of ['pokeballs', 'medicine', 'resources', 'keyItems']) assert.ok(ids.includes(old), 'saved entries keep their category');
 });

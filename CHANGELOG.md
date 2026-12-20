@@ -1,3 +1,6 @@
+## v0.4.193
+- No visible change: the code of Equipment & Moves and of Inventory & Notes is split into short functions. How an older save gets its equipment is now done step by step, each with its own test.
+
 ## v0.4.192
 - No visible change: the code of the Trainer tab, of the rules and of the Pokédex entries is split into short functions, with one file for the Skills, one for the profile, and one for the rules of each kind of element.
 

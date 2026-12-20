@@ -1,3 +1,6 @@
+'use strict';
+
+// The page of Equipment & Moves and of Inventory & Notes. tests/equipment.test.js runs their code.
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -13,70 +16,16 @@ test('Equipment & Moves is followed by the independent Pokémon & Party tab',()=
  assert.match(app,/const allowed=\['trainerHud','equipmentMoves','partyManagement','trainerClasses'/);
 });
 
-test('equipment socket locations are centralized and all configured slots render',()=>{
- const slotConfig=app.match(/const EQUIPMENT_SLOTS=\[([\s\S]*?)\n\];/);
- assert.ok(slotConfig,'equipment slots have one central configuration');
- const slots=[...slotConfig[1].matchAll(/\{id:'([^']+)',label:'([^']+)',x:(\d+),y:(\d+),side:'(left|right)',accent:'(#[0-9a-f]+)'\}/gi)];
- assert.deepEqual(slots.map(([,id])=>id),['head','body','mainHand','offHand','accessory','feet']);
- assert.ok(slots.every(([,id,label,x,y,side,accent])=>label&&Number(x)>=0&&Number(x)<=100&&Number(y)>=0&&Number(y)<=100&&accent));
- assert.deepEqual(slots.reduce((counts,[,id,label,x,y,side])=>{counts[side]++;return counts},{left:0,right:0}),{left:3,right:3});
- assert.match(app,/data-equipment-socket="\$\{slot\.id\}"/);
- assert.match(app,/data-focus-equipment-slot="\$\{card\.id\}"/);
-});
-
-test('equipment silhouettes are bundled, selectable in edit mode, and persisted',()=>{
+test('equipment silhouettes are bundled, and only offered while the layout is edited',()=>{
  for(const name of ['trainer-silhouette-a.webp','trainer-silhouette-b.webp'])assert.ok(fs.existsSync(`assets/equipment/${name}`),`missing ${name}`);
  assert.match(html,/id="equipmentSilhouette" src="assets\/equipment\/trainer-silhouette-a\.webp"/);
  assert.match(html,/id="equipmentSilhouetteChoices"[^>]*hidden/);
- assert.match(app,/const EQUIPMENT_SILHOUETTES=\[/);
- assert.match(app,/silhouetteId=EQUIPMENT_SILHOUETTES\.some/);
- assert.match(app,/silhouetteChoices\.hidden=!equipmentLayoutEditing/);
- assert.match(app,/data-select-equipment-silhouette="\$\{item\.id\}"/);
 });
 
-test('equipment, trainer moves, and inventory entries are persisted with the Trainer profile',()=>{
- for(const field of ['equipmentSlots','equipmentCards','equipmentLoadout','trainerMoves','equipmentInventory'])assert.match(app,new RegExp(`${field}:`));
- for(const handler of ['data-unequip-equipment','data-trainer-move-name','data-trainer-move-details','data-inventory-name','data-inventory-quantity'])assert.ok(app.includes(handler),`missing ${handler} editing handler`);
- assert.match(app,/localStorage\.setItem\(TRAINER_KEY,JSON\.stringify\(state\)\)/);
-});
-
-test('custom equipment can be created, assigned to sockets, and contributes stat increases',()=>{
- assert.match(html,/id="customEquipmentList"/);
- assert.match(html,/id="equipmentCardDialog"/);
- assert.match(html,/id="equipmentCardForm"/);
- assert.match(html,/id="equipmentEditorCategory"/);
+test('the gear window and the list of the cards are on the page',()=>{
+ for(const id of ['customEquipmentList','equipmentCardDialog','equipmentCardForm','equipmentEditorCategory'])assert.match(html,new RegExp(`id="${id}"`));
  assert.match(html,/data-add-custom-equipment/);
  assert.match(html,/src="equipment-engine\.js"/);
- assert.match(app,/window\.PTUEquipmentEngine\.normalizeCards\(savedEquipmentCards,categoryIds,fallbackCategoryId,legacyCategories\)/);
- assert.match(app,/window\.PTUEquipmentEngine\.normalizeLoadout/);
- assert.match(app,/window\.PTUEquipmentEngine\.calculateBonuses\(state\.equipmentCards,state\.equipmentLoadout/);
- assert.match(app,/data-equipment-editor-stat/);
- assert.match(app,/data-equipment-editor-value/);
- assert.match(app,/data-edit-custom-equipment/);
- assert.match(app,/data-equipment-category="\$\{category\.id\}"/);
- assert.match(app,/card\.categoryId===category\.id/);
- assert.match(app,/legacySocketItems/);
- assert.match(app,/pendingLegacySlotItems\[slot\.id\]\|\|''/);
- assert.match(app,/pendingLegacyCustomItems\.set\(slotId,name\)/);
- assert.match(app,/legacy equipment entr/);
- assert.match(app,/card\.categoryId!==slotId/);
- assert.match(app,/data-unequip-equipment/);
- assert.match(app,/class="equipment-drop-hint"/);
- assert.match(app,/Drag and drop gear here/);
- assert.doesNotMatch(app,/data-equipment-slot-choice/);
- const socketRenderer=app.slice(app.indexOf('function renderEquipmentCard'),app.indexOf('function updateEquipmentBoardHeight'));
- assert.doesNotMatch(socketRenderer,/<small>/);
- assert.match(app,/data-drag-custom-equipment/);
- assert.match(app,/data-custom-equipment-card="\$\{card\.id\}" data-drag-custom-equipment="\$\{card\.id\}" draggable="\$\{canEquip\}" tabindex="\$\{canEquip\?'0':'-1'\}"/);
- assert.doesNotMatch(app,/button class="custom-equipment-drag"/);
- assert.match(app,/customEquipmentList\.addEventListener\('pointerdown'/);
- assert.match(app,/customEquipmentDragSource\?\.closest\('button,input,textarea,select,a,\[contenteditable="true"\]'\)/);
- assert.match(app,/equipmentBoard\.addEventListener\('drop'/);
- assert.match(app,/data-equipment-drop-slot/);
- assert.match(app,/item\.categoryId!==target\.dataset\.equipmentDropSlot/);
- assert.match(app,/stat-equipment-fill/);
- assert.match(app,/custom-equipment-card\$\{equippedSlot\?' is-equipped':''\}/);
- assert.match(app,/NO STAT INCREASES/);
 });
 
 test('gear cards stay by the sockets, with the Abilities; the bag and the notes have their own tab',()=>{
@@ -86,78 +35,16 @@ test('gear cards stay by the sockets, with the Abilities; the bag and the notes 
  for(const id of ['trainerMoveList','trainerAbilityList'])assert.ok(side.includes(`id="${id}"`),id);
  for(const id of ['money','inventoryAdd','inventoryItemGrid','trainerNoteList'])assert.ok(bag.includes(`id="${id}"`),id);
  assert.match(html,/href="#itemsGear">\[INVENTORY & NOTES\]/);
- assert.match(app,/data-equip-custom-equipment/,'gear can be equipped without dragging it');
 });
 
-test('equipment connector paths follow their cards and sockets when the layout changes',()=>{
+test('the lines from the cards to the sockets have their own layer',()=>{
  assert.match(html,/class="equipment-connectors" id="equipmentConnectors"/);
- assert.match(app,/function renderEquipmentConnectors\(\)/);
- assert.match(app,/cardBounds=card\.getBoundingClientRect\(\),nodeBounds=node\.getBoundingClientRect\(\)/);
- assert.match(app,/nodeRadius=Math\.min\(nodeBounds\.width,nodeBounds\.height\)\/2/);
- assert.match(app,/nodeSide=Math\.abs\(nodeToCardX\)>=Math\.abs\(nodeToCardY\)\?nodeToCardX>=0\?'right':'left':nodeToCardY>=0\?'bottom':'top'/);
- for(const side of ['right','left','bottom'])assert.ok(app.includes(`if(nodeSide==='${side}')`),`missing cardinal connector endpoint for ${side}`);
- assert.match(app,/else endY-=nodeRadius/);
- assert.match(app,/data-equipment-card="\$\{card\.id\}"/);
- assert.match(app,/const linkEdge=Math\.abs\(cardToNodeX\)>=Math\.abs\(cardToNodeY\)\?cardToNodeX>=0\?'right':'left':cardToNodeY>=0\?'bottom':'top'/);
- assert.match(app,/nodeDirection=\{right:\[1,0\],left:\[-1,0\],bottom:\[0,1\],top:\[0,-1\]\}\[nodeSide\]/);
- assert.match(app,/new ResizeObserver\(\(\)=>\{[\s\S]*?requestAnimationFrame\(renderEquipmentConnectors\);[\s\S]*?\}\)/);
- assert.match(app,/stop-color':isActive\?activeColor:slot\.accent/);
- assert.match(app,/const isActive=isSelected/);
- assert.match(app,/stroke:`url\(#\$\{gradientId\}\)`/);
- assert.doesNotMatch(app,/equipment-connector-pin/);
- assert.doesNotMatch(app,/equipment-connector-ring/);
 });
 
-test('selection highlights one matching card, connector, and node independently of equipped status',()=>{
- assert.match(app,/let selectedEquipmentSlotId=null/);
- assert.match(app,/function setSelectedEquipmentSlot\(id\)/);
- assert.match(app,/card\.classList\.toggle\('is-selected',card\.dataset\.equipmentCard===selectedEquipmentSlotId\)/);
- assert.match(app,/node\.classList\.toggle\('is-selected',selected\)/);
- assert.match(app,/link\.classList\.toggle\('is-selected',link\.dataset\.equipmentLink===selectedEquipmentSlotId\)/);
- assert.match(app,/document\.addEventListener\('click',event=>[\s\S]*if\(selectedEquipmentSlotId!==null\)setSelectedEquipmentSlot\(null\)/);
- assert.match(app,/aria-pressed="\$\{card\.id===selectedEquipmentSlotId\}"/);
- assert.match(app,/PTUEquipmentEngine\.equip\(state\.equipmentLoadout,slotId,cardId,twoHandedIds\(\)\);\s*setSelectedEquipmentSlot\(slotId\)/);
-});
-
-test('equipment board height expands to contain cards moved lower in the layout',()=>{
- assert.match(app,/function updateEquipmentBoardHeight\(cards,baseHeight\)/);
- const run=(heights,editing)=>{
-  const values={},set=id=>(name,value)=>{values[id]=value;},cards=Object.keys(heights).map((id,index)=>({id,cardPosition:{x:20,y:[15,50,85][index]}}));
-  const source=app.slice(app.indexOf('function updateEquipmentBoardHeight('),app.indexOf('function renderEquipment(){'));
-  new Function('equipmentBoard','equipmentLayoutEditing','document',`${source};return updateEquipmentBoardHeight;`)({clientWidth:500,style:{setProperty:set('board')}},editing,{querySelector:selector=>{const id=/"(.*)"/.exec(selector)[1];return {getBoundingClientRect:()=>({width:160,height:heights[id]}),style:{setProperty:set(id)}};}})(cards,360);
-  const total=parseFloat(values.board);return [total,...cards.map(({id})=>Math.round(parseFloat(values[id])/100*total))];
- };
- assert.deepEqual(run({a:80,b:80,c:80},false),[360,54,180,306],'small cards stay where they are');
- assert.deepEqual(run({a:200,b:80,c:80},false),[396,108,256,344],'a tall one stays under the header and pushes the others');
- assert.equal(run({a:200,b:80,c:80},true)[2],180,'a card follows the pointer while the layout is edited');
- assert.match(app,/equipmentBoard\.style\.setProperty\('--equipment-board-layout-height',`\$\{layoutHeight\}px`\)/);
- assert.match(app,/updateEquipmentBoardHeight\(getEquipmentCards\(\),baseHeight\)/);
- assert.match(app,/function clampEquipmentCardY\(value,fallback\)/);
- assert.match(app,/Math\.min\(MAX_EQUIPMENT_CARD_Y,coordinate\)/);
- assert.match(app,/const y=Math\.max\(minY,\(event\.clientY-boardBounds\.top-drag\.offsetY\)\/baseHeight\*100\)/);
- assert.doesNotMatch(app,/const y=Math\.max\(minY,Math\.min\(100-minY,\(event\.clientY-boardBounds\.top-drag\.offsetY\)/);
-});
-
-test('Equipment layout editor adds persisted cards and repositions every node',()=>{
+test('the layout editor has its buttons, hidden until it is opened, and closes with the tab',()=>{
  assert.match(html,/data-toggle-equipment-editor[^>]*aria-pressed="false"/);
  assert.match(html,/data-add-equipment-card[^>]*hidden/);
- assert.match(html,/id="equipmentSilhouetteWrap"/);
- assert.match(app,/equipmentLayout:\{positions:\{\},customCards:\[\],labels:\{\},hiddenSlots:\[\],cardPositions:\{\},silhouetteId:'trainer-a'\}/);
- assert.match(app,/function getEquipmentCards\(\)/);
- assert.match(app,/function normalizeEquipmentState\(\)/);
- assert.match(app,/function setEquipmentNodePosition\(id,x,y\)/);
- assert.match(app,/data-equipment-card-label/);
- assert.match(app,/data-unequip-equipment/);
- assert.match(app,/card\?\.querySelector\('\.equipment-drop-hint'\)/);
- assert.doesNotMatch(app,/data-equipment-slot-choice/);
- assert.match(app,/data-remove-equipment-card/);
- assert.match(app,/setPointerCapture\(event\.pointerId\)/);
- assert.match(app,/ArrowLeft:\[-1,0\]/);
- assert.match(app,/state\.equipmentLayout\.positions\[id\]=position/);
- assert.match(app,/customCards\.push\(\{/);
- assert.match(app,/state\.equipmentLayout\.cardPositions\[id\]=position/);
- assert.match(app,/data-drag-equipment-card/);
  assert.match(html,/data-restore-equipment-slots/);
- assert.match(app,/const isEquipped=!!String\(slot\.item\|\|''\)\.trim\(\)/);
+ assert.match(html,/id="equipmentSilhouetteWrap"/);
  assert.match(app,/if\(tab!=='equipmentMoves'&&equipmentLayoutEditing\)\{equipmentLayoutEditing=false;renderEquipment\(\);\}/);
 });
