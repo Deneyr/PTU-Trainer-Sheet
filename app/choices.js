@@ -95,7 +95,7 @@ function listedChoiceField({item,entry,type,keys,key,offset,number,attributes}){
  const elsewhere=isSpecialization?optionsElsewhere(item,otherEntriesOf(item,entry)):new Set();
  const isBlocked=option=>elsewhere.has(option.name)||!classChoiceAllowed(item,option)||option.rank>choiceRank(item,offset)
   ||choiceClosed(item,option,entry)||keys.some(other=>other!==key&&entry?.[other]===option.name);
- const list=options.map(option=>optionTag(option.name,[option.name,choiceDetail(option)].filter(Boolean).join(' · '),{
+ const list=options.map(option=>optionTag(option.name,dotted(option.name,choiceFacts(option).join(' ')),{
   selected:entry?.[key]===option.name,disabled:isBlocked(option)
  }));
  const isLast=offset===keys.length-1,notes=[
@@ -106,9 +106,9 @@ function listedChoiceField({item,entry,type,keys,key,offset,number,attributes}){
    <option value="" ${isSpecialization&&entry?.[key]?'disabled':''}>CHOOSE…</option>${list.join('')}
   </select>${notes.filter(Boolean).map(note=>`<small>${esc(note)}</small>`).join('')}`;
 }
-// What an option asks for or gives, beside its name.
-function choiceDetail({rank,classChoice,ability,matches,skills,tags=[]}){
- return [rank&&`Rank ${rank}`,classChoice,ability,matches,skills?.join(' / '),...tags.map(tag=>`[${tag}]`)].filter(Boolean).join(' ');
+// What an option asks for or gives, beside its name: a list of short texts.
+function choiceFacts({rank,classChoice,ability,matches,skills,tags=[]}){
+ return [rank&&`Rank ${rank}`,classChoice,ability,matches,skills?.join(' / '),...tags.map(tag=>`[${tag}]`)].filter(Boolean);
 }
 
 // ---------- Stats

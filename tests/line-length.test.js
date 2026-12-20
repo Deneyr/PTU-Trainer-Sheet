@@ -8,15 +8,7 @@ const { appScripts } = require('../scripts/site-files.js');
 
 const LIMIT = 150;
 const TO_SPLIT = [
-  'app/state.js',
-  'app/lookups.js',
-  'app/wallpaper.js',
-  'app/trainer-elements.js',
-  'app/trainer-values.js',
-  'app/trainer.js',
   'app/class-tree.js',
-  'app/species.js',
-  'app/rules.js',
   'app/inventory.js',
   'app/equipment/board.js',
   'app/equipment/layout-editor.js',

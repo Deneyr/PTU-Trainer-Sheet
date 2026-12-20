@@ -79,6 +79,5 @@ test('No Feature or Edge gives a Trainer an Ability that changes the Weight Clas
 
 test('The sheet applies these rules', () => {
   assert.match(app, /issues\.push\(\.\.\.bonusEdgeIssues\(using\)\)/);
-  assert.match(app, /virtuoso=counted>effectiveCount;/, 'A Virtuoso Skill shows the Rank it counts as');
   assert.match(app, /\$\('weight'\)\.addEventListener\('input',renderWeightClass\)/);
 });

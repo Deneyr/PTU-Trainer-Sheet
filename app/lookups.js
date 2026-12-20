@@ -16,14 +16,27 @@ function elementLists(type){return type==='features'?['features','grantedFeature
 // What an entry is in the newest rules version that has it, even when the one of the Trainer doesn't.
 function knownElement(type,entry){return window.PTUVersionEngine.findElement(rulesCatalog,elementLists(type),{id:entry?.featureId,name:entry?.name});}
 // An entry that only other rules versions have. It is kept on the sheet and flagged.
-function isOutOfRules(type,entry){return !elementLists(type).flatMap(catalogFor).some(element=>entry?.featureId?element.id===entry.featureId:sameName(element.name,entry?.name))&&Boolean(knownElement(type,entry));}
+function isOutOfRules(type,entry){
+ const isEntry=element=>entry?.featureId?element.id===entry.featureId:sameName(element.name,entry?.name);
+ return !elementLists(type).flatMap(catalogFor).some(isEntry)&&Boolean(knownElement(type,entry));
+}
 function rulesVersionName(id){return window.PTUVersionEngine.findVersion(rulesCatalog,id)?.name||id;}
 function catalogFor(type){return (window.PTU_CATALOG?.[type]||[])}
 function sameName(a,b){return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();}
 
-function listFeature(id){return id?catalogFor('features').find(x=>x.id===id)||catalogFor('grantedFeatures').find(x=>x.id===id):undefined}
+function listFeature(id){
+ if(!id)return undefined;
+ const isWanted=feature=>feature.id===id;
+ return catalogFor('features').find(isWanted)||catalogFor('grantedFeatures').find(isWanted);
+}
 // Abilities, Moves, items and Poké Edges are linked by id, or by name in a choice.
-function listElement(kind,{id,name}){return catalogFor({ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',moveKeyword:'moveKeywords',skill:'skills',species:'species',rule:'rules'}[kind]).find(element=>id?element.id===id:sameName(element.name,name));}
+function listElement(kind,{id,name}){
+ const lists={
+  ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',moveKeyword:'moveKeywords',
+  skill:'skills',species:'species',rule:'rules'
+ };
+ return catalogFor(lists[kind]).find(element=>id?element.id===id:sameName(element.name,name));
+}
 
 // Rules version of the new Trainers of this site.
 function preferredRules(){try{return localStorage.getItem(DEFAULT_RULES_KEY)||'';}catch{return '';}}

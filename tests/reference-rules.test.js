@@ -15,7 +15,8 @@ test('the 17 Skills have their rules, and the Edges of their page', () => {
   const groups = category => [...catalog.skills].filter(skill => skill.category === category).length;
   assert.deepEqual(['Body', 'Mind', 'Spirit'].map(groups), [6, 7, 4]);
   for (const skill of catalog.skills) assert.ok(skill.effect.startsWith(`${skill.name} is a ${skill.category} Skill`), skill.name);
-  assert.ok(app.includes(`const SKILLS=[${[...catalog.skills].map(({ name, category }) => `['${name}','${category}']`).join(',')}]`), 'the sheet has the same Skills');
+  const skills = vm.runInNewContext(`${require('./helpers/app-functions.js').declaration('SKILLS')};JSON.stringify(SKILLS)`);
+  assert.equal(skills, JSON.stringify([...catalog.skills].map(({ name, category }) => [name, category])), 'the sheet has the same Skills');
   assert.deepEqual([...catalog.skills.find(skill => skill.name === 'Survival').edges], ['apricorn-balls', 'green-thumb', 'traveler', 'paleontologist', 'survival-drive']);
 });
 
@@ -55,7 +56,7 @@ test('the RULES dialog lists every reference rule and Skill once', () => {
   assert.ok(markup.includes('1/10th of your Maximum Hit Points'));
   assert.doesNotMatch(markup, /<optgroup/);
   context.rulesCatalog = { versions: [{ id: 'base', name: 'Base' }, { id: 'mine', name: 'Mine', author: 'Ann & Bob', from: 'base' }, { id: 'next', name: 'Next' }] };
-  assert.match(vm.runInContext('rulesVersionMarkup()', context), /Base<\/option><option value="next" >Next<\/option><optgroup label="Custom versions"><option value="mine" >Mine<\/option><\/optgroup>/);
+  assert.match(vm.runInContext('rulesVersionMarkup()', context), /Base<\/option><option value="next" >Next<\/option>\s*<optgroup label="Custom versions"><option value="mine" >Mine<\/option><\/optgroup>/);
   assert.doesNotMatch(vm.runInContext('rulesVersionMarkup()', context), /CREATED BY/);
   context.state.rulesVersion = 'mine';
   assert.match(vm.runInContext('rulesVersionMarkup()', context), /CREATED BY[\s\S]*Ann & Bob/);

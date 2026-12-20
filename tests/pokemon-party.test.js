@@ -14,7 +14,7 @@ const app = require('./helpers/app-source.js');
 const { declaration, withCalls } = require('./helpers/app-functions.js');
 const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
-const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
+const line = declaration;
 
 const CONSTANTS = ['pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'selectedPokemonId'];
 const TESTED = [
@@ -475,7 +475,7 @@ test('the prerequisites about Pokémon read the party, without what the Class it
 
 test('the list of species shows their names, in alphabetical order', () => {
   const page = { pokedexCount: {}, speciesNames: { options: [] } };
-  vm.runInNewContext(between('function renderPokedexSearch(', '\n}') + '\n}renderPokedexSearch();', { $: id => page[id], catalogFor: () => [{ name: 'Zubat', types: ['Poison', 'Flying'] }, { name: 'Abra', types: ['Psychic'] }], esc: String });
+  vm.runInNewContext(withCalls(['renderPokedexSearch'], ['$', 'catalogFor', 'esc']) + '\nrenderPokedexSearch();', { $: id => page[id], catalogFor: () => [{ name: 'Zubat', types: ['Poison', 'Flying'] }, { name: 'Abra', types: ['Psychic'] }], esc: String });
   assert.equal(page.speciesNames.innerHTML, '<option value="Abra"></option><option value="Zubat"></option>');
 });
 
@@ -497,7 +497,7 @@ test('the pictures of the Pokémon cover the icon of their Type, which stays for
 test('the training window gives the Experience, once a day for each Pokémon', () => {
   assert.match(html, /data-open-training>TRAINING &amp; EXP</);
   assert.match(app, /'openTraining' in dataset\)openTrainingDialog\(\)/);
-  assert.match(app, /ELEMENT_KINDS=\{[^\n]*rule:\{title:'Rules'/, 'its rules open');
+  assert.match(app, /ELEMENT_KINDS=\{[^;]*rule:\{title:'Rules'/, 'its rules open');
   const { state } = sheet([{ ...cyndaquil, trained: true }, { id: 'b', speciesId: 'cyndaquil', trained: 'yes' }]);
   assert.deepEqual([...state.pokemon].map(pokemon => pokemon.trained), [true, false]);
   const { state: after, giveExperience, training } = trainingSheet([cyndaquil, { id: 'b', speciesId: 'cyndaquil' }]);

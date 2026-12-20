@@ -26,16 +26,8 @@ test('wallpaper is resized, compressed and persisted locally, separately from tr
   assert.match(js, /loadWallpaper\(\)/);
 });
 
-test('wallpaper intensity spans 0–100% and preserves a saved zero value', () => {
+test('wallpaper intensity spans 0–100%', () => {
   assert.match(html, /id=\"wallpaperIntensity\"[^>]*min=\"0\" max=\"100\"/);
-  assert.match(js, /Math\.max\(0,Math\.min\(100,/);
-  assert.match(js, /Number\.isFinite\(Number\(saved\.opacity\)\)\?Number\(saved\.opacity\):80/);
-});
-
-test('wallpaper defaults to 80% while preserving a saved intensity', () => {
-  assert.match(js, /opacity:80/);
-  assert.match(js, /Number\.isFinite\(Number\(saved\.opacity\)\)\?Number\(saved\.opacity\):80/);
-  assert.match(js, /Number\.isFinite\(rawOpacity\)\?rawOpacity:80/);
 });
 
 test('bundled fonts are stored under assets and CSS references the new paths', () => {

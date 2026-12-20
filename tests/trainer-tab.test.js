@@ -1,0 +1,112 @@
+'use strict';
+
+// The Trainer tab as it is drawn: Skill Matrix, Combat Stats, derived values, Hit Points and profile.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const test = require('node:test');
+const vm = require('node:vm');
+const { declaration, withCalls } = require('./helpers/app-functions.js');
+
+const window = {};
+for (const file of ['catalog.js', ...fs.readdirSync('.').filter(name => name.endsWith('-engine.js'))]) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
+const CONSTANTS = ['RANKS', 'SKILLS', 'STAT_NAMES', 'STAT_LABELS', 'RANK_SKILL_EDGES', 'esc'];
+const TESTED = ['renderSkills', 'renderStats', 'renderDerived', 'renderProfile'];
+const ZERO_STATS = { HP: 0, Attack: 0, Defense: 0, 'Special Attack': 0, 'Special Defense': 0, Speed: 0 };
+
+// Draws the tab for a Trainer. Returns the HTML or the text of each part of the page, by its id, and the page itself.
+function draw({ level = 1, ...data } = {}) {
+  const page = {};
+  const element = id => page[id] ??= { innerHTML: '', textContent: '', value: '', style: { setProperty(name, value) { this[name] = value; } } };
+  const skills = Object.fromEntries(window.PTU_CATALOG.skills.map(({ name }) => [name, 'Untrained']));
+  const state = {
+    level, statMilestones: {}, stats: { HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: 5 }, classes: [], edges: [],
+    features: [], pokemon: [], trainerMoves: [], equipmentCards: [], equipmentLoadout: {}, injuries: 0, ap: 5, hp: 100, ...data,
+    skills: { ...skills, ...data.skills }
+  };
+  // The gear has its own tests: a Trainer without any here.
+  const context = {
+    state, window: { ...window }, rulesCatalog: window.PTU_CATALOG, $: element,
+    equipmentEffects: () => ({ skillBonuses: [], evasion: 0, damageReduction: 0 }), equipmentStatBonuses: () => ({ ...ZERO_STATS }),
+    equippedGear: () => [], weaponMoves: () => []
+  };
+  vm.runInNewContext(`${CONSTANTS.map(declaration).join('\n')};${withCalls(TESTED, Object.keys(context))};${TESTED.map(name => `${name}();`).join('')}`, context);
+  const parts = Object.fromEntries(Object.entries(page).map(([id, { innerHTML, textContent }]) => [id, innerHTML || textContent]));
+  return { ...parts, page, state };
+}
+const skillRow = (html, name) => html.slice(html.indexOf(`>${name}</button>`), html.indexOf('</div>\n </div>', html.indexOf(`>${name}</button>`)));
+const readout = row => /skill-rank-readout"[^>]*>\s*([^<]*?)\s*<\/span>/.exec(row)[1];
+
+test('a Skill shows its dice, the Rank that Skill Edges give in gold, and what Virtuoso makes it count as (Core p. 52)', () => {
+  const edged = draw({ level: 2, skills: { Combat: 'Novice' }, edges: [{ name: 'Adept Skills', skillName: 'Combat' }] });
+  const combat = skillRow(edged.skillsGrid, 'Combat');
+  assert.match(combat, /skill-dice"[^>]*>4d6/);
+  assert.equal(readout(combat), 'Adept');
+  assert.equal([...combat.matchAll(/is-edge-boosted/g)].length, 1);
+  assert.match(combat, /title="Adept · Granted by Skill Edge"/);
+  assert.match(edged.skillsGrid, /<div class="skill-category-head"><span class="category-icon">◈<\/span>BODY<\/div>/);
+  const virtuoso = draw({ level: 20, skills: { Combat: 'Master' }, edges: [{ name: 'Virtuoso', skillName: 'Combat' }] });
+  const master = skillRow(virtuoso.skillsGrid, 'Combat');
+  assert.equal(readout(master), 'Master · 8');
+  assert.match(master, /title="Virtuoso: counts as Rank 8[^"]*Skill Checks still roll 6d6\."/);
+  assert.match(master, /skill-dice"[^>]*>6d6</, 'the dice stay those of Master');
+});
+
+test('the starting Skills are only judged at Level 1 (Core p. 13)', () => {
+  const start = draw({ skills: { Combat: 'Adept', Focus: 'Novice', Guile: 'Pathetic', Charm: 'Pathetic', Stealth: 'Pathetic' } });
+  assert.match(start.skillCreationValidation, /^<strong>STARTING SKILLS · VALID<\/strong>/);
+  assert.equal(start.page.skillCreationValidation.className, 'skill-creation-validation is-valid');
+  assert.match(draw().skillCreationValidation, /STARTING SKILLS · INVALID/);
+  assert.equal(draw({ level: 2 }).skillCreationValidation, '');
+});
+
+test('the Combat Stats count the points, and the milestones ask for their choice (Core pp. 15, 19)', () => {
+  const start = draw({ stats: { HP: 12, Attack: 10, Defense: 5, 'Special Attack': 5, 'Special Defense': 6, Speed: 7 } });
+  assert.equal(start.allocatedPoints, '10 / 10');
+  assert.equal(start.allocationMessage, 'ALLOCATION COMPLETE');
+  assert.equal(draw().allocationMessage, 'POINTS REMAINING: 10');
+  const over = draw({ stats: { HP: 10, Attack: 11, Defense: 11, 'Special Attack': 5, 'Special Defense': 5, Speed: 5 } });
+  assert.equal(over.allocationMessage, 'OVER ALLOCATED');
+  assert.match(over.statsValidation, /2 point\(s\) over budget\./);
+  assert.match(over.statsValidation, /Attack: allocation is outside the current per-stat limit of 5 additional points\./);
+  const milestone = draw({ level: 5 });
+  assert.match(milestone.statMilestoneControls, /LEVEL 5 BONUS[\s\S]*<select data-stat-milestone="5">[\s\S]*<option value="feature" >1 General Feature<\/option>/);
+  assert.match(milestone.statsValidation, /Choose the Level 5 Trainer milestone bonus\./);
+  assert.match(start.combatStats, /<label>SP. ATK<\/label>|<label>SP. ATTACK<\/label>/);
+  assert.equal([...start.statRadar.matchAll(/<circle class="radar-dot"/g)].length, 6);
+});
+
+test('the derived values follow the example of the book (Core p. 16)', () => {
+  const trainer = draw({ skills: { Athletics: 'Adept', Acrobatics: 'Novice' }, stats: { HP: 10, Attack: 5, Defense: 15, 'Special Attack': 5, 'Special Defense': 5, Speed: 5 } });
+  assert.equal(trainer.capabilityPower, '5');
+  const metric = id => new RegExp(`data-capability-rules="${id}"[^>]*>[^<]*</button></span><b>([^<]*)</b>`).exec(trainer.derivedGrid)[1];
+  assert.deepEqual(['overland', 'swim', 'high-jump', 'long-jump', 'throwing-range'].map(metric), ['6', '3', '0m', '1m', '8m']);
+  assert.deepEqual([...trainer.derivedGrid.matchAll(/derived-group-title">([^<]*)/g)].map(([, title]) => title), ['EVASION', 'MOVEMENT', 'RANGE']);
+  assert.match(trainer.derivedGrid, /<span>Physical<\/span><b>\+3<\/b>/);
+  assert.match(trainer.derivedGrid, />Throwing<\/button>/);
+});
+
+test('the Injuries lower the Hit Points that can be reached, shown beside the current ones (Core p. 250)', () => {
+  const hurt = draw({ injuries: 2, hp: 40, ap: 9 });
+  assert.deepEqual([hurt.state.hp, hurt.state.ap], [33, 5], 'brought back under the maximums');
+  assert.deepEqual([hurt.hpLimitInline, hurt.page.hpValue.value, hurt.hpBaseLabel, hurt.injuryState], ['33', '33', 'BASE 42', '2 / 9']);
+  assert.equal(hurt.page.hpValue.style['--hp-input-width'], 'calc(2ch + 10px)', 'the field is as wide as its number');
+  assert.equal(hurt.page.hpInjurySegment.style.width, `${(42 - 33) / 42 * 100}%`);
+  assert.deepEqual([hurt.apValue, hurt.profileAP], ['5 / 5', '5 / 5']);
+});
+
+test('the profile tags the Features of each Class, once, after those chosen', () => {
+  const { features, classes } = window.PTU_CATALOG, cls = classes.find(({ name }) => name === 'Ace Trainer');
+  const root = features.find(({ name }) => name === cls.name), other = features.find(({ category }) => category === 'Training');
+  const tags = html => [...html.matchAll(/summary-tag">([^<]*)/g)].map(([, name]) => name);
+  const page = draw({ classes: [{ name: cls.name, classId: cls.id }], features: [{ name: other.name, featureId: other.id }] });
+  assert.deepEqual(tags(page.hudFeatures), [other.name, root.name]);
+  const bought = draw({ classes: [{ name: cls.name, classId: cls.id }], features: [{ name: root.name, featureId: root.id, classId: cls.id }] });
+  assert.deepEqual(tags(bought.hudFeatures), [root.name], 'never twice');
+  assert.equal(draw().hudFeatures, '<span class="summary-empty">NO FEATURES SELECTED</span>');
+  assert.equal(page.classSubtitle, cls.name.toUpperCase());
+  assert.match(draw({ avatarData: '"><script>' }).avatarPreview, /<img src="&quot;&gt;&lt;script&gt;" alt="Trainer portrait">/);
+});
+
+test('the prerequisites read the Rank that Skill Edges give', () => {
+  assert.match(declaration('prerequisiteContext'), /skillRank:rank\b/);
+});

@@ -19,7 +19,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Beyond styles
 
-18. **550 lines of `app/` have over 150 characters** (the longest has 1,084), hard to review.
+18. **419 lines of `app/` have over 150 characters** (the longest has 1,021), hard to review.
 
 ## Speed
 
@@ -38,7 +38,7 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
    2. Done: the Pokémon tab and its windows, moved as they are. The page loads as fast, on a slow network too.
    3. Done: the other tabs and the base, moved as they are. `app.js` is gone, and the tests find functions by name.
    4. Done (v0.4.190): the large shared listeners (clicks, changes, typing) are small functions, kept with their tab and run by `app/actions.js`.
-   5. Readable lines: `renderEntries()` and the other long functions, file by file. `tests/line-length.test.js` refuses lines over 150 characters, and lists the files still to split. Done (v0.4.191): Classes, Features, Edges and prerequisites.
+   5. Readable lines: `renderEntries()` and the other long functions, file by file. `tests/line-length.test.js` refuses lines over 150 characters, and lists the files still to split. Done (v0.4.191): Classes, Features, Edges and prerequisites. Done (v0.4.192): the Trainer tab, the rules, the species, and the state, lookups and wallpaper.
 
 Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.
 

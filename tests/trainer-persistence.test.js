@@ -71,6 +71,6 @@ test('a failed save is reported once, and again only after a success', () => {
 });
 
 test('portraits are compressed before being stored, and escaped when shown', () => {
-  assert.match(app, /'portraitInput'\)\.addEventListener\('change',async e=>\{\s*const dataUrl=await compressImage\(/);
+  assert.match(app, /'portraitInput'\)\.addEventListener\('change',async \(\{target\}\)=>\{\s*const dataUrl=await compressImage\(/);
   assert.match(app, /<img src="\$\{esc\(state\.avatarData\)\}"/);
 });

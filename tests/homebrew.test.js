@@ -22,7 +22,7 @@ test('the homebrew is published after the base version, which an existing save k
 
 test('a source without pages shows none', () => {
   const app = require('./helpers/app-source.js');
-  const pageReference = vm.runInNewContext(`${app.match(/function pageReference.*/)[0]};pageReference`, { sourceName: id => id });
+  const pageReference = vm.runInNewContext(`${require('./helpers/app-functions.js').withCalls(['pageReference'], ['sourceName'])};pageReference`, { sourceName: id => id });
   assert.equal(pageReference({ source: 'homebrew' }), 'homebrew');
   assert.equal(pageReference({ source: 'core', sourcePage: '75' }), 'core · p. 75');
   assert.equal(find('classes', 'backpacker').classFeaturePage, undefined);

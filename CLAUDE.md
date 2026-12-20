@@ -63,11 +63,11 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/acquisitions.js`, `choices.js`, `picks.js` | Entries of the Classes and Features, the options and Ranks chosen with them, and the elements they let pick |
 | `app/prerequisites.js` | `prerequisiteContext()`, `prereqStatus()` |
 | `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion) |
-| `app/trainer.js` | The Trainer tab: Skill Matrix, Combat Stats, derived values, profile |
+| `app/skills.js`, `profile.js`, `trainer.js` | The Trainer tab: Skill Matrix; profile; Experience, Combat Stats, derived values and Hit Points |
 | `app/builds.js` | What the lists of Classes, Edges and General Features share: `renderEntries()`, how an entry is judged (`judgeEntry()`), its card, and adding or removing one |
 | `app/classes.js`, `class-tree.js`, `edges.js`, `general-features.js` | How each list is drawn. Only the selected Class is, with its tree |
 | `app/validation.js` | What is reported above these lists |
-| `app/rules.js`, `species.js` | The window of the rules, and the entry of a species |
+| `app/rules.js`, `element-rules.js`, `feature-rules.js`, `species.js` | The window of the rules and its links; the rules of each kind of element; those of a Feature, a Class or an Edge; the entry of a species |
 | `app/inventory.js` | The Inventory & Notes tab |
 | `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`) |
 | `app/page.js` | `render()` and `refreshPrerequisiteViews()`, which draw several tabs again |

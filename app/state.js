@@ -1,10 +1,24 @@
 // What every file uses: the names of the rules, the Trainer (`state`), and how it is saved, loaded and imported.
 const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
-const SKILLS=[['Acrobatics','Body'],['Athletics','Body'],['Combat','Body'],['Intimidate','Body'],['Stealth','Body'],['Survival','Body'],['General Education','Mind'],['Medicine Education','Mind'],['Occult Education','Mind'],['Pokémon Education','Mind'],['Technology Education','Mind'],['Guile','Mind'],['Perception','Mind'],['Charm','Spirit'],['Command','Spirit'],['Focus','Spirit'],['Intuition','Spirit']];
+const SKILLS=[
+ ['Acrobatics','Body'],['Athletics','Body'],['Combat','Body'],['Intimidate','Body'],['Stealth','Body'],['Survival','Body'],
+ ['General Education','Mind'],['Medicine Education','Mind'],['Occult Education','Mind'],['Pokémon Education','Mind'],
+ ['Technology Education','Mind'],['Guile','Mind'],['Perception','Mind'],
+ ['Charm','Spirit'],['Command','Spirit'],['Focus','Spirit'],['Intuition','Spirit']
+];
 const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
 const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK','Special Defense':'SP. DEF',Speed:'SPD'};
 
-const state={level:1,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},trainerMoves:[],equipmentInventory:[],notes:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}};
+// The Trainer, as it is saved. CLAUDE.md explains the fields that must not be confused.
+// Its order is that of the saved and exported files.
+const state={
+ level:1,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},
+ trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
+ equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},
+ equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},
+ trainerMoves:[],equipmentInventory:[],notes:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],
+ stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}
+};
 
 const TRAINER_KEY='ptu-trainer-sheet-v1';
 
@@ -19,6 +33,8 @@ function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The names given, without those that are false or empty.
 function classNames(...names){return names.filter(Boolean).join(' ');}
+// Texts on one line, without those that are missing.
+function dotted(...parts){return parts.filter(Boolean).join(' · ');}
 // An option of a list. One that is already selected is never disabled.
 function optionTag(value,label,{selected,disabled}={}){
  return `<option value="${esc(value)}" ${selected?'selected':disabled?'disabled':''}>${esc(label)}</option>`;
@@ -26,9 +42,16 @@ function optionTag(value,label,{selected,disabled}={}){
 
 let saveFailureReported=false;
 function save(){
- TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))state[k]=$(k).value});state.experience=+$('experience').value;state.money=+$('money').value;renderProfile();
+ TRAINER_TEXT_FIELDS.forEach(id=>{if($(id))state[id]=$(id).value;});
+ state.experience=+$('experience').value;
+ state.money=+$('money').value;
+ renderProfile();
  try{localStorage.setItem(TRAINER_KEY,JSON.stringify(state));saveFailureReported=false;}
- catch(error){if(!saveFailureReported){saveFailureReported=true;alert('This Trainer could not be saved in the browser: storage is full or blocked. Export the sheet to keep your changes.');}}
+ catch{
+  // Once is enough: every change would report it.
+  if(!saveFailureReported)alert('This Trainer could not be saved in the browser: storage is full or blocked. Export the sheet to keep your changes.');
+  saveFailureReported=true;
+ }
 }
 // Replaces the whole Trainer with saved or imported data. Missing fields return to their defaults.
 function applyTrainerData(data){
@@ -48,7 +71,10 @@ function applyTrainerData(data){
  normalizeNotes();
  TRAINER_TEXT_FIELDS.forEach(k=>{if($(k))$(k).value=state[k]??''});
  render();
- if(pendingEquipmentMigrations)alert(`${pendingEquipmentMigrations} legacy equipment entr${pendingEquipmentMigrations===1?'y was':'ies were'} preserved but could not be migrated because the equipment-card limit was reached. Delete some cards and reload to retry.`);
+ if(pendingEquipmentMigrations){
+  const preserved=`${pendingEquipmentMigrations} legacy equipment entr${pendingEquipmentMigrations===1?'y was':'ies were'} preserved`;
+  alert(`${preserved} but could not be migrated because the equipment-card limit was reached. Delete some cards and reload to retry.`);
+ }
 }
 
 function load(){

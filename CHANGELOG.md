@@ -1,3 +1,6 @@
+## v0.4.192
+- No visible change: the code of the Trainer tab, of the rules and of the Pokédex entries is split into short functions, with one file for the Skills, one for the profile, and one for the rules of each kind of element.
+
 ## v0.4.191
 - Classes, Features and Edges are drawn faster. Their code is now split into short functions.
 

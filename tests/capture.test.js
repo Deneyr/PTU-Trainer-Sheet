@@ -12,7 +12,7 @@ for (const engine of ['pokemon', 'version', 'item', 'capture']) require(`../${en
 const engine = globalThis.PTUCaptureEngine, homebrew = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew');
 const app = require('./helpers/app-source.js'), html = fs.readFileSync('index.html', 'utf8');
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
-const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
+const { declaration: line } = require('./helpers/app-functions.js');
 const item = (id, rules = catalog) => rules.items.find(entry => entry.id === id);
 const feature = (id, rules = catalog) => [...rules.features, ...rules.grantedFeatures].find(entry => entry.id === id);
 const wild = { level: 20, types: ['Normal'], gender: 'Male', family: ['Rattata', 'Raticate'], stones: [], weightClass: 1, movement: 5, owned: false };
@@ -109,7 +109,7 @@ function captureSheet({ rules = homebrew, owned = [], inventory = {}, ranks = {}
     pokemonRoster: () => ({ pokemon: state.pokemon, party: state.pokemonParty, storage: state.pokemonStorage }), setPokemonRoster: ({ pokemon: list, party, storage }) => Object.assign(state, { pokemon: list, pokemonParty: party, pokemonStorage: storage }),
     learnLatestMoves: entry => { entry.learned = true; }, renderInventory() {}, renderPokemonParty() {}, refreshPrerequisiteViews() {}, save() {}, $: () => ({})
   };
-  vm.runInNewContext([line('evolutionEntries'), line('speciesStage'), line('nextEvolutions'), line('ownsSpecies'), between('const captureDialog=', 'captureDialog.addEventListener(')].join('\n') + ';renderCaptureDialog=()=>{};Object.assign(globalThis,{capture,NEW_CAPTURE,captureTarget,captureFacts,captureElements,newCapture,nextThrow,catchPokemon});', context);
+  vm.runInNewContext([line('evolutionEntries'), line('stepName'), line('speciesStage'), line('nextEvolutions'), line('ownsSpecies'), between('const captureDialog=', 'captureDialog.addEventListener(')].join('\n') + ';renderCaptureDialog=()=>{};Object.assign(globalThis,{capture,NEW_CAPTURE,captureTarget,captureFacts,captureElements,newCapture,nextThrow,catchPokemon});', context);
   return context;
 }
 
@@ -153,7 +153,7 @@ test('the Pokémon captured joins the party, or the storage when it is full', ()
 
 test('a new species gives 1 Experience to its Trainer, caught, hatched or evolved', () => {
   const state = { level: 4, experience: 9, pokemon: [{ speciesId: 'raichu' }] }, context = { state, pokemonView: ({ speciesId }) => ({ species: catalog.species.find(({ id }) => id === speciesId) }), render() {}, renderDerived() {}, refreshPrerequisiteViews() {}, save() {} };
-  vm.runInNewContext([line('normalizeTrainerProgression'), line('ownsSpecies'), line('newSpeciesField'), line('gainTrainerExperience')].join('\n') + ';Object.assign(globalThis,{newSpeciesField,gainTrainerExperience});', context);
+  vm.runInNewContext([line('clamp'), line('normalizeTrainerProgression'), line('ownsSpecies'), line('newSpeciesField'), line('gainTrainerExperience')].join('\n') + ';Object.assign(globalThis,{newSpeciesField,gainTrainerExperience});', context);
   context.gainTrainerExperience(1);
   assert.deepEqual([state.level, state.experience], [5, 0]);
   const checked = id => /checked/.test(context.newSpeciesField(catalog.species.find(entry => entry.id === id)));
