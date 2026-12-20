@@ -106,3 +106,10 @@ function pickIssues(){
   return issues;
  })];
 }
+
+onAction('change',{
+ pickFeature:(featureId,{value,dataset})=>{
+  setPick(featureId,dataset.pickId,Number(dataset.pickSlot),value,state.classes[dataset.pickClass]);
+  refreshPrerequisiteViews();save();
+ }
+});

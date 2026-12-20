@@ -56,7 +56,7 @@ test('the demo Pokémon are gone, and the Pokémon are saved with the Trainer', 
   assert.doesNotMatch(html, /pokemonPartyData/);
   assert.match(app, /pokemon:\[\],pokemonParty:\[\],pokemonStorage:\[\]/);
   assert.match(declaration('applyTrainerData'), /normalizePokemonRoster\(\);[\s\S]*render\(\);/);
-  assert.match(line('render'), /renderPokemonParty\(\);/);
+  assert.match(declaration('render'), /renderPokemonParty\(\);/);
   assert.match(declaration('movePokemon'), /save\(\)/);
   assert.match(declaration('updatePokemon'), /save\(\)/);
 });

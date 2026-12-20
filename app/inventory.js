@@ -92,3 +92,44 @@ $('fundsChange').addEventListener('submit',event=>{
  if(left<0){alert(`This Trainer only has ${moneyText(Number(state.money)||0)}.`);return;}
  setMoney(left);field.value='';
 });
+
+function stepInventoryItem(index,delta){
+ const item=state.equipmentInventory[index];
+ item.quantity=clamp(item.quantity+delta,0,999);
+ renderInventory();save();
+ document.querySelector(`[data-inventory-step="${delta}"][data-inventory-index="${index}"]`)?.focus();
+}
+function addNote(){
+ state.notes.push({title:'',text:''});
+ renderNotes();save();
+ document.querySelector(`[data-note-title="${state.notes.length-1}"]`)?.focus();
+}
+function removeNote(index){
+ const {title,text}=state.notes[index];
+ if(text.trim()&&!confirm(`Remove the note “${title||'Untitled'}”?`))return;
+ state.notes.splice(index,1);
+ renderNotes();save();
+}
+onAction('click',{
+ inventoryCategory:id=>{activeInventoryCategory=id;renderInventory();},
+ inventoryStep:(delta,{dataset})=>stepInventoryItem(Number(dataset.inventoryIndex),Number(delta)),
+ removeInventoryItem:index=>{state.equipmentInventory.splice(Number(index),1);renderInventory();save();},
+ addNote,
+ removeNote:index=>removeNote(Number(index))
+});
+// What is typed is saved at once. The list is only drawn again once the field is left, so that typing isn't interrupted.
+onAction('input',{
+ inventoryName:(index,{value})=>{state.equipmentInventory[index].name=value;save();},
+ inventoryQuantity:(index,{value})=>{
+  state.equipmentInventory[index].quantity=clamp(Math.floor(Number(value)||0),0,999);
+  renderInventorySummary();save();
+ },
+ noteTitle:(index,{value})=>{state.notes[index].title=value;save();},
+ noteText:(index,{value})=>{state.notes[index].text=value;save();}
+});
+onAction('change',{
+ inventoryName:index=>sortInventoryItem(state.equipmentInventory[index]),
+ inventorySort:(index,{value})=>{state.equipmentInventory[index].category=value;renderInventory();save();}
+});
+$('money').addEventListener('input',({target})=>{state.money=Number(target.value)||0;renderInventoryOffer();save();});
+$('inventoryAdd').addEventListener('input',renderInventoryOffer);

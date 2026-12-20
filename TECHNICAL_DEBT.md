@@ -19,7 +19,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Beyond styles
 
-18. **680 lines of `app/` have over 150 characters** (the longest has 5,225), hard to review. The listeners of `app/page.js` and `app/equipment/events.js` mix several tabs.
+18. **674 lines of `app/` have over 150 characters** (the longest has 2,242), hard to review.
 
 ## Speed
 
@@ -37,7 +37,7 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
    1. Done: the tests read the source in one place, and the Class trees are placed by one engine.
    2. Done: the Pokémon tab and its windows, moved as they are. The page loads as fast, on a slow network too.
    3. Done: the other tabs and the base, moved as they are. `app.js` is gone, and the tests find functions by name.
-   4. The large shared listeners (clicks, changes, typing) become small functions, kept with their tab.
+   4. Done (v0.4.190): the large shared listeners (clicks, changes, typing) are small functions, kept with their tab and run by `app/actions.js`.
    5. Readable lines: `renderEntries()` and the other long functions, file by file. A test then refuses lines over 150 characters.
 
 Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.

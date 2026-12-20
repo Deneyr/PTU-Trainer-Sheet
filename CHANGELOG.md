@@ -1,3 +1,6 @@
+## v0.4.190
+- Each button and each field now has its own small function, kept with its tab, without any change on the screen.
+
 ## v0.4.189
 - Split the rest of the code into one file for each tab or subject, without any change on the screen.
 

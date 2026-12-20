@@ -94,3 +94,66 @@ $('portraitInput').addEventListener('change',async e=>{
  const dataUrl=await compressImage(e.target.files?.[0],800,1000);e.target.value='';if(!dataUrl)return;
  state.avatarData=dataUrl;renderProfile();save();
 });
+
+function renderExperience(){
+ const experience=state.experience||0;
+ $('levelDisplay').textContent=String(state.level).padStart(2,'0');
+ $('experience').value=experience;
+ $('experienceDisplay').textContent=`${experience} / 10 XP`;
+ $('xpFill').style.width=`${clamp(Number(experience)||0,0,10)*10}%`;
+}
+
+// The Background Rank of a Skill: the one of the box pressed.
+function setSkillRank(name,rankIndex){
+ state.skills[name]=RANKS[rankIndex];
+ refreshPrerequisiteViews();save();
+}
+function stepStat(name,delta){
+ const extra=allocatedStatExtra(name);
+ if(delta>0&&!statAllocation().canRaise(name))return;
+ if(delta<0&&extra<=0)return;
+ state.stats[name]=allocatedStatValue(name)+delta;
+ renderStats();renderDerived();save();
+}
+// 10 Experience give a Level (Core p. 19), and taking one away goes back to the Level before.
+function stepExperience(delta){
+ const experience=clamp(Number(state.experience)||0,0,9)+delta;
+ const level=state.level+Math.floor(experience/10);
+ if(level<1||level>50)return;
+ state.level=level;
+ state.experience=(experience+10)%10;
+ render();save();
+}
+function stepActionPoints(delta){
+ state.ap=clamp(state.ap+delta,0,apMax());
+ renderDerived();save();
+}
+function stepInjuries(delta){
+ state.injuries=clamp(state.injuries+delta,0,9);
+ renderDerived();save();
+}
+// While the player types, only the bar follows: drawing the panel again would rewrite the field.
+function typeHitPoints(){
+ const typed=Number($('hpValue').value),base=maxHP(),limit=effectiveMaxHP();
+ const share=points=>`${base?points/base*100:0}%`;
+ fitHpInput();
+ if(!Number.isFinite(typed))return;
+ state.hp=clamp(Math.floor(typed),0,limit);
+ $('hpCurrentSegment').style.width=share(state.hp);
+ $('hpRecoverableSegment').style.width=share(limit-state.hp);
+ save();
+}
+
+onAction('click',{
+ skillRank:(name,{dataset})=>setSkillRank(name,Number(dataset.rankIndex)),
+ statStep:(name,{dataset})=>stepStat(name,Number(dataset.delta)),
+ xpStep:delta=>stepExperience(Number(delta)),
+ apStep:delta=>stepActionPoints(Number(delta)),
+ injuryStep:delta=>stepInjuries(Number(delta))
+});
+onAction('change',{
+ statMilestone:(level,{value})=>{state.statMilestones[level]=value;refreshPrerequisiteViews();save();}
+});
+$('hpValue').addEventListener('input',typeHitPoints);
+$('hpValue').addEventListener('change',()=>{renderDerived();save();});
+$('weight').addEventListener('input',renderWeightClass);

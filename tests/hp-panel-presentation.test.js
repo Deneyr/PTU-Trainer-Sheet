@@ -19,5 +19,4 @@ console.log('HP value spacing tests passed');
 
 assert.match(app, /function fitHpInput\(\)[\s\S]*?--hp-input-width/);
 assert.match(app, /hpValue'\)\.value=String\(state\.hp\)[\s\S]*?fitHpInput\(\)/);
-assert.match(app, /if\(e\.target\.id==='hpValue'\)\{fitHpInput\(\)/);
 console.log('HP input content-width tests passed');

@@ -75,7 +75,7 @@
     - { pages: 436, topic: Glossary, status: transcribed }
     - { pages: 437–459, topic: "Running the game: campaigns, leagues, Pokémon habitats, sessions, starters", status: none }
     - { pages: 460, topic: Pokémon Experience for an encounter, status: transcribed, also: pokemon-engine.js calculates it }
-    - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app/page.js }
+    - { pages: 461, topic: Trainer levels and Experience, status: applied, where: app/trainer.js }
     - { pages: 462–463, topic: "Money, shops", status: none }
     - { pages: 464, topic: "Tutors, Chefs, Fashionistas and Breeders for hire", status: transcribed, also: only the prices of items made by Classes }
     - { pages: 465–466, topic: Setting Skill Check Difficulties, status: transcribed }

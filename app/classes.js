@@ -64,3 +64,21 @@ const CLASS_ICON_MAP={
  'aura guardian':'✨','channeler':'🔮','hex maniac':'☠️','ninja':'🥷','oracle':'👁','sage':'📖','telekinetic':'🌀','telepath':'🧠','warper':'🪄','berserker':'🪓','rune master':'ᚱ','arcanist':'⚗️','fortress':'🏰','marksman':'🏹','skirmisher':'💨','swarmlord':'🐝','shade caller':'🌑','herald of pride':'🦚','spark master':'⚡','glamour weaver':'🪡','fire bringer':'🔥','wind runner':'🌬','apparition':'👻','druid':'🍃','earth shaker':'⛰','frost touched':'❄️','prism':'🌈','miasmic':'☣️','stone warrior':'🪨','steelheart':'⚙️','maelstrom':'🌊'
 };
 function classIcon(item){const key=String(item?.name||'').toLowerCase();return CLASS_ICON_MAP[key]||((String(item?.group||item?.category||'').toLowerCase().includes('intro'))?'✦':'◈');}
+
+// Takes a Feature from the tree of a Class. What the sheet can't check doesn't prevent it.
+function addClassFeature(id,classEntry){
+ const classItem=classOf(classEntry),feature=listFeature(id);
+ if(!classItem||!feature||acquiredIndex(feature,classEntry)>=0||requiredLevel(feature)>state.level)return;
+ const status=prereqStatus(feature,{scope:classEntry});
+ if(!status.ok&&!status.unknown)return;
+ const isRepeatable=window.PTUSpecializationEngine.isRepeatable(classItem,feature);
+ const specialization=isRepeatable?specializationNames(classEntry)[0]:'';
+ state.features.push({
+  name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(specialization&&{specialization}),level:state.level
+ });
+ refreshPrerequisiteViews();save();
+}
+onAction('click',{
+ treeAdd:(id,{dataset})=>addClassFeature(id,state.classes[Number(dataset.treeClass)]),
+ removeFeature:index=>removeEntry('features',Number(index))
+});

@@ -127,3 +127,25 @@ equipmentBoard.addEventListener('drop',event=>{
  target.classList.remove('is-drop-target');
  equipCustomEquipment(activeCustomEquipmentDragId,target.dataset.equipmentDropSlot);
 });
+
+const focusGearCard=(id,options)=>document.querySelector(`[data-drag-custom-equipment="${id}"]`)?.focus(options);
+function unequipSlot(slotId){
+ const cardId=state.equipmentLoadout[slotId];
+ if(!cardId)return;
+ state.equipmentLoadout[slotId]=null;
+ setSelectedEquipmentSlot(null);
+ refreshEquipmentEffects();
+ focusGearCard(cardId);
+}
+function removeGearCard(id){
+ state.equipmentCards=state.equipmentCards.filter(card=>card.id!==id);
+ for(const [slotId,cardId] of Object.entries(state.equipmentLoadout))if(cardId===id)state.equipmentLoadout[slotId]=null;
+ refreshEquipmentEffects();
+}
+onAction('click',{
+ addCustomEquipment:()=>openEquipmentEditor(),
+ editCustomEquipment:id=>openEquipmentEditor(id),
+ equipCustomEquipment:id=>{const card=getCustomEquipment(id);if(card&&equipCustomEquipment(id,card.categoryId))focusGearCard(id,{preventScroll:true});},
+ unequipEquipment:unequipSlot,
+ removeCustomEquipment:removeGearCard
+});

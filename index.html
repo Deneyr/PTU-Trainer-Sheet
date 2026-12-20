@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.189</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.190</span>
     </div>
   </header>
   <main class="shell">
@@ -69,7 +69,7 @@
               <div class="xp-block"><div class="xp-line"><span>EXPERIENCE</span><strong><span id="experienceDisplay">0 / 10 XP</span><span class="xp-controls"><button type="button" data-xp-step="-1" aria-label="Remove one XP">−</button><button type="button" data-xp-step="1" aria-label="Add one XP">＋</button></span></strong></div><div class="xp-track" role="img" aria-label="Experience progress from zero to ten"><span id="xpFill"></span></div><input id="experience" type="number" min="0" max="9" value="0" aria-hidden="true" tabindex="-1"></div>
               <div class="profile-meta">
                 <div><span>CASH</span><strong id="profileMoney">$5,000</strong></div>
-                <div class="ap-profile"><span>AP</span><strong id="apValue">5 / 5</strong><div class="vital-track"><div id="apBar" class="vital-fill ap-fill"></div></div><div class="ap-controls"><button data-resource="ap" data-delta="-1" aria-label="Spend one Action Point">−</button><button data-resource="ap" data-delta="1" aria-label="Restore one Action Point">＋</button></div></div>
+                <div class="ap-profile"><span>AP</span><strong id="apValue">5 / 5</strong><div class="vital-track"><div id="apBar" class="vital-fill ap-fill"></div></div><div class="ap-controls"><button data-ap-step="-1" aria-label="Spend one Action Point">−</button><button data-ap-step="1" aria-label="Restore one Action Point">＋</button></div></div>
               </div>
             </div>
           </div>
@@ -118,7 +118,7 @@
               <div class="hp-summary">
                 <div class="hp-summary-title"><span>HIT POINTS</span><strong class="hp-value-group"><input id="hpValue" class="hp-current-input" type="number" min="0" max="42" step="1" value="42" inputmode="numeric" title="Edit current Hit Points" aria-label="Current Hit Points"><span class="hp-separator">/</span><b id="hpLimitInline">42</b></strong></div>
                 <div class="hp-capacity-track" aria-label="Unified HP capacity"><div id="hpCurrentSegment" class="hp-capacity-current"></div><div id="hpRecoverableSegment" class="hp-capacity-recoverable"></div><div id="hpInjurySegment" class="hp-capacity-injury"></div></div>
-                <div class="hp-summary-controls"><span>INJURIES <b id="injuryState">0 / 9</b></span><div class="injury-controls"><button id="injuryMinus" aria-label="Remove one Injury">−</button><button id="injuryPlus" aria-label="Add one Injury">＋</button></div><small id="hpBaseLabel">BASE 42</small></div>
+                <div class="hp-summary-controls"><span>INJURIES <b id="injuryState">0 / 9</b></span><div class="injury-controls"><button data-injury-step="-1" aria-label="Remove one Injury">−</button><button data-injury-step="1" aria-label="Add one Injury">＋</button></div><small id="hpBaseLabel">BASE 42</small></div>
               </div>
               <div id="combatStats" class="combat-stats"></div>
             </div>
@@ -268,7 +268,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer">PTU v1.05 · SHEET v0.4.189</footer>
+    <footer class="system-footer">PTU v1.05 · SHEET v0.4.190</footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="window-body">
@@ -408,6 +408,7 @@
   <script src="pokemon-engine.js"></script>
   <script src="capture-engine.js"></script>
   <script src="app/state.js"></script>
+  <script src="app/actions.js"></script>
   <script src="app/lookups.js"></script>
   <script src="app/wallpaper.js"></script>
   <script src="app/acquisitions.js"></script>
@@ -427,7 +428,6 @@
   <script src="app/equipment/cards.js"></script>
   <script src="app/equipment/editor.js"></script>
   <script src="app/equipment/moves.js"></script>
-  <script src="app/equipment/events.js"></script>
   <script src="app/page.js"></script>
   <script src="app/pokemon/view.js"></script>
   <script src="app/pokemon/art.js"></script>

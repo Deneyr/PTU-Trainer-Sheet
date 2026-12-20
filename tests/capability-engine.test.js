@@ -101,5 +101,5 @@ test('the sheet passes effective ranks and acquired Edges, and refreshes the Ski
   assert.equal(context.result.overland, window.PTUCapabilityEngine.calculate(lisa).overland + 3, 'owned Features count too, and the Speed Evasion of 3');
   assert.equal(context.result.longJump, window.PTUCapabilityEngine.calculate(lisa).longJump + 1, 'and so do known Moves');
   assert.equal(context.result.throwing, window.PTUCapabilityEngine.calculate(lisa).throwing + 1, 'and equipped gear');
-  assert.match(app, /function refreshPrerequisiteViews\(\)\{[^}]*renderSkills\(\)/);
+  assert.match(app, /function renderBuild\(\)\{[^}]*renderSkills\(\)/);
 });

@@ -104,3 +104,72 @@ equipmentBoard.addEventListener('keydown',event=>{
  setEquipmentCardPosition(card.dataset.equipmentCard,Math.max(minX,Math.min(100-minX,x)),Math.max(minY,Math.min(100-minY,y)));
  save();
 });
+
+// The names of the parts of a card follow its label while it is typed.
+function typeEquipmentCardLabel(id,field){
+ const {labels,customCards}=state.equipmentLayout,customCard=customCards.find(card=>card.id===id),slot=EQUIPMENT_SLOTS.find(item=>item.id===id);
+ if(!customCard&&!slot)return;
+ const label=field.value.slice(0,40),name=label.trim()||slot?.label||'Equipment';
+ if(customCard)customCard.label=label;
+ else if(label.trim()&&label.trim()!==slot.label)labels[id]=label.trim();
+ else delete labels[id];
+ const card=field.closest('.equipment-slot-card'),gearName=card.querySelector('.equipment-equipped-gear>strong')?.textContent||'equipment';
+ const describe=(element,text)=>element?.setAttribute('aria-label',text);
+ const socket=document.querySelector(`[data-equipment-socket="${id}"]`);
+ describe(socket,`Move ${name} equipment node`);
+ if(socket)socket.title=`${name} · drag to reposition`;
+ describe(card.querySelector('.equipment-drop-hint'),`Empty ${name} socket. Drag and drop equipment here.`);
+ describe(card.querySelector('[data-unequip-equipment]'),`Unequip ${gearName} from ${name}`);
+ describe(card.querySelector('[data-remove-equipment-card]'),`Remove ${name} card`);
+ describe(card.querySelector('[data-drag-equipment-card]'),`Move ${name} card; use arrow keys to position`);
+ renderCustomEquipmentInventory();
+ save();
+}
+function selectEquipmentSilhouette(id){
+ if(!EQUIPMENT_SILHOUETTES.some(item=>item.id===id))return;
+ state.equipmentLayout.silhouetteId=id;
+ renderEquipment();save();
+ document.querySelector(`[data-select-equipment-silhouette="${id}"]`)?.focus();
+}
+// A new socket goes on the side that has the fewest.
+function addEquipmentSocket(){
+ const {customCards}=state.equipmentLayout,index=customCards.length,id=createEquipmentCardId();
+ const cards=getEquipmentCards(),leftCount=cards.filter(card=>card.side==='left').length;
+ customCards.push({
+  id,label:'New Gear',item:'',x:index%2===0?38:62,y:Math.min(90,34+Math.floor(index/2)*12),
+  side:leftCount<=cards.length-leftCount?'left':'right',accent:EQUIPMENT_CARD_ACCENTS[index%EQUIPMENT_CARD_ACCENTS.length]
+ });
+ state.equipmentLoadout[id]=null;
+ renderEquipment();save();
+ document.querySelector(`[data-equipment-card-label="${id}"]`)?.focus();
+}
+// Why a socket can't be removed, or an empty text.
+function socketRemovalRefusal(id,slot,customCard){
+ const count=state.equipmentCards.filter(card=>card.categoryId===id).length;
+ if(slot?state.equipmentSlots[id]:customCard?.item)return 'This socket contains legacy equipment that is waiting to be migrated. Delete some equipment cards and reload before removing this socket.';
+ if(count)return `Move or delete all ${count} card${count===1?'':'s'} in ${slot?.label||customCard?.label||'this'} category before removing this socket.`;
+ return getEquipmentCards().length<=1?'At least one equipment socket must remain visible.':'';
+}
+// A socket of the book is only hidden, and can be restored.
+function removeEquipmentSocket(id){
+ const layout=state.equipmentLayout,slot=EQUIPMENT_SLOTS.find(item=>item.id===id),customCard=layout.customCards.find(card=>card.id===id);
+ const refusal=socketRemovalRefusal(id,slot,customCard);
+ if(refusal){alert(refusal);return;}
+ if(slot){
+  state.equipmentSlots[id]='';
+  layout.hiddenSlots=[...new Set([...layout.hiddenSlots,id])];
+  delete layout.labels[id];
+  delete layout.positions[id];
+ }else layout.customCards=layout.customCards.filter(card=>card!==customCard);
+ delete state.equipmentLoadout[id];
+ delete layout.cardPositions[id];
+ renderEquipment();save();
+}
+onAction('click',{
+ toggleEquipmentEditor:()=>{equipmentLayoutEditing=!equipmentLayoutEditing;renderEquipment();},
+ selectEquipmentSilhouette,
+ addEquipmentCard:addEquipmentSocket,
+ removeEquipmentCard:removeEquipmentSocket,
+ restoreEquipmentSlots:()=>{state.equipmentLayout.hiddenSlots=[];renderEquipment();save();}
+});
+onAction('input',{equipmentCardLabel:typeEquipmentCardLabel});

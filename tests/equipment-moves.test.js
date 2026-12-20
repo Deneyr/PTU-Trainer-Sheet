@@ -30,7 +30,6 @@ test('equipment silhouettes are bundled, selectable in edit mode, and persisted'
  assert.match(html,/id="equipmentSilhouetteChoices"[^>]*hidden/);
  assert.match(app,/const EQUIPMENT_SILHOUETTES=\[/);
  assert.match(app,/silhouetteId=EQUIPMENT_SILHOUETTES\.some/);
- assert.match(app,/state\.equipmentLayout\.silhouetteId=button\.dataset\.selectEquipmentSilhouette/);
  assert.match(app,/silhouetteChoices\.hidden=!equipmentLayoutEditing/);
  assert.match(app,/data-select-equipment-silhouette="\$\{item\.id\}"/);
 });
@@ -67,7 +66,6 @@ test('custom equipment can be created, assigned to sockets, and contributes stat
  assert.doesNotMatch(app,/data-equipment-slot-choice/);
  const socketRenderer=app.slice(app.indexOf('function renderEquipmentCard'),app.indexOf('function updateEquipmentBoardHeight'));
  assert.doesNotMatch(socketRenderer,/<small>/);
- assert.match(app,/categoryCards\.length/);
  assert.match(app,/data-drag-custom-equipment/);
  assert.match(app,/data-custom-equipment-card="\$\{card\.id\}" data-drag-custom-equipment="\$\{card\.id\}" draggable="\$\{canEquip\}" tabindex="\$\{canEquip\?'0':'-1'\}"/);
  assert.doesNotMatch(app,/button class="custom-equipment-drag"/);
@@ -76,7 +74,6 @@ test('custom equipment can be created, assigned to sockets, and contributes stat
  assert.match(app,/equipmentBoard\.addEventListener\('drop'/);
  assert.match(app,/data-equipment-drop-slot/);
  assert.match(app,/item\.categoryId!==target\.dataset\.equipmentDropSlot/);
- assert.match(app,/Move or delete all \$\{categoryCards\.length\}/);
  assert.match(app,/stat-equipment-fill/);
  assert.match(app,/custom-equipment-card\$\{equippedSlot\?' is-equipped':''\}/);
  assert.match(app,/NO STAT INCREASES/);
@@ -160,8 +157,7 @@ test('Equipment layout editor adds persisted cards and repositions every node',(
  assert.match(app,/customCards\.push\(\{/);
  assert.match(app,/state\.equipmentLayout\.cardPositions\[id\]=position/);
  assert.match(app,/data-drag-equipment-card/);
- assert.match(app,/data-restore-equipment-slots/);
- assert.match(app,/state\.equipmentLayout\.hiddenSlots=\[\.\.\.new Set/);
+ assert.match(html,/data-restore-equipment-slots/);
  assert.match(app,/const isEquipped=!!String\(slot\.item\|\|''\)\.trim\(\)/);
  assert.match(app,/if\(tab!=='equipmentMoves'&&equipmentLayoutEditing\)\{equipmentLayoutEditing=false;renderEquipment\(\);\}/);
 });

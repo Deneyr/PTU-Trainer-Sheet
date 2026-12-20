@@ -13,7 +13,10 @@ const DEFAULT_STATE=structuredClone(state);
 // Inputs whose id is also the saved field name.
 const TRAINER_TEXT_FIELDS=['name','background','trainerId','region','sex','age','height','weight'];
 const RANK_SKILL_EDGES=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
-const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+// Makes a text safe to put in HTML.
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let saveFailureReported=false;
 function save(){
@@ -58,3 +61,21 @@ $('importInput').addEventListener('change',async e=>{
  }catch(err){applyTrainerData(previous);alert('Could not import file: '+err.message)}
  e.target.value='';
 });
+
+function exportTrainer(){
+ save();
+ const file=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),link=document.createElement('a');
+ link.href=URL.createObjectURL(file);
+ link.download='ptu-trainer.json';
+ link.click();
+ URL.revokeObjectURL(link.href);
+}
+function resetTrainer(){
+ if(!confirm('Reset this Trainer profile?'))return;
+ localStorage.removeItem(TRAINER_KEY);
+ location.reload();
+}
+$('exportBtn').addEventListener('click',exportTrainer);
+$('resetBtn').addEventListener('click',resetTrainer);
+// save() reads these fields itself.
+TRAINER_TEXT_FIELDS.forEach(id=>$(id)?.addEventListener('input',save));

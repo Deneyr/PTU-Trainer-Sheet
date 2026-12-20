@@ -338,7 +338,6 @@ function renderEquipment(){
  updateEquipmentSummary();
 }
 
-const equipmentWorkspace=$('dashboard');
 const equipmentBoard=document.querySelector('.equipment-board');
 let equipmentLayoutMobile=window.matchMedia('(max-width:620px)').matches;
 if(typeof ResizeObserver==='function'){
@@ -353,4 +352,23 @@ window.addEventListener('resize',()=>{
  const isMobile=window.matchMedia('(max-width:620px)').matches;
  if(isMobile!==equipmentLayoutMobile){equipmentLayoutMobile=isMobile;renderEquipment();}
  else requestAnimationFrame(renderEquipmentConnectors);
+});
+
+// A socket gives the focus to what can be done with its card.
+function focusEquipmentSlot(id){
+ if(equipmentLayoutEditing)return;
+ const card=document.querySelector(`[data-equipment-card="${id}"]`);
+ (card?.querySelector('[data-unequip-equipment]')||card?.querySelector('.equipment-drop-hint'))?.focus();
+}
+onAction('click',{focusEquipmentSlot});
+// A click on a socket or on its card highlights both, and a click elsewhere neither.
+document.addEventListener('click',event=>{
+ const target=event.target instanceof Element?event.target:null;
+ if(!target)return;
+ if(target.closest('[data-unequip-equipment],[data-equip-custom-equipment]'))return;
+ const node=target.closest('[data-equipment-socket]');
+ const card=target.closest('[data-equipment-card]');
+ const slotId=node?.dataset.equipmentSocket||card?.dataset.equipmentCard;
+ if(slotId){setSelectedEquipmentSlot(slotId);return;}
+ if(selectedEquipmentSlotId!==null)setSelectedEquipmentSlot(null);
 });

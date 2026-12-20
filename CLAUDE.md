@@ -57,6 +57,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
 | `app/state.js` | Names of the rules, `state`, `$()`, `esc()`, and how the Trainer is saved, loaded and imported |
+| `app/actions.js` | `onAction()`: the table of what the buttons and the fields do, filled by each file, and the Enter key |
 | `app/lookups.js` | Finds the elements of the catalogue, in the rules version of the Trainer: `useRules()`, `catalogFor()`, `listElement()` |
 | `app/wallpaper.js` | Background image, logo, and the images chosen by the player |
 | `app/acquisitions.js`, `choices.js`, `picks.js` | Entries of the Classes and Features, the options and Ranks chosen with them, and the elements they let pick |
@@ -66,8 +67,8 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/builds.js`, `classes.js` | Cards of the Classes, Features and Edges in their two tabs, with what is reported; the tree of a Class |
 | `app/rules.js`, `species.js` | The window of the rules, and the entry of a species |
 | `app/inventory.js` | The Inventory & Notes tab |
-| `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`), clicks and typing (`events.js`, also for the inventory) |
-| `app/page.js` | `render()`, `refreshPrerequisiteViews()`, and the clicks, changes and typing that several tabs share |
+| `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`) |
+| `app/page.js` | `render()` and `refreshPrerequisiteViews()`, which draw several tabs again |
 | `app/pokemon/view.js` | What the sheet shows about a Pokémon, from its record: `pokemonView()`, `pokemonLearning()` |
 | `app/pokemon/art.js` | Pictures, colours and sceneries of the Types, and marks |
 | `app/pokemon/party.js` | The Pokémons & Party tab: party, storage, dossier and drag and drop |
@@ -88,7 +89,7 @@ There is one mutable global, `state`, saved to localStorage under `ptu-trainer-s
 
 - **Rules version:** `state.rulesVersion` is the id of a version of `data/trunk.yaml`. `catalog.js` holds the first version in full and the `changes` of each other one from its parent. A custom version has a `from` (a trunk version): it stands beside the trunk, nothing builds on it, and it is never the default by itself. `useRules()` sets `window.PTU_CATALOG` to the catalogue of the Trainer's version, and `rulesCatalog` keeps the published one: call it after changing the version, before rendering. A save without a version is on the first one. The default for new Trainers has its own key, `ptu-default-rules-v1`. An entry that only another version has is never deleted: `isOutOfRules()` flags it and it has no effect.
 - **Startup:** `load()` → `applyTrainerData()`, which resets `state` to its defaults, applies the save, then runs `normalizeSpecializations()` → `normalizeTrainerProgression()` → `normalizeEquipmentState()` → `render()`. JSON import uses the same function. Old saves must keep loading, so any change to the state shape needs a migration there.
-- **Change:** delegated `click`/`change`/`input` listeners read `data-*` attributes → mutate `state` → call the relevant `render*()` → `save()`. Rendering replaces `innerHTML`.
+- **Change:** a file registers what its controls do by data attribute, `onAction('click',{statStep:…})` for `data-stat-step` → a small function changes `state` → calls the relevant `render*()` → `save()`. Rendering replaces `innerHTML`. Don't add a listener on `document` for a button; an element has one action of each kind. The windows of the Pokémon and the gear editor have listeners of their own.
 - `refreshPrerequisiteViews()` re-renders everything that depends on prerequisites. Call it after changing level, Skills, Edges, Features or Classes.
 - Store only player choices. Derive everything else on render.
 

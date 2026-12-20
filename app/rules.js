@@ -141,3 +141,7 @@ $('featureRulesDialog').addEventListener('change',e=>{
  if(e.target.matches('[data-default-rules]'))try{localStorage.setItem(DEFAULT_RULES_KEY,e.target.value);}catch{alert('This choice could not be saved in the browser.');}
 });
 $('rulesBtn').addEventListener('click',()=>openRules(referenceMarkup()));
+
+onAction('click',{featureRules:openFeatureRules,itemRules:openItemRules});
+// Items open by name, above, and the other elements by id.
+for(const kind of Object.keys(ELEMENT_KINDS).filter(kind=>kind!=='item'))onAction('click',{[`${kind}Rules`]:id=>openElementRules(kind,id)});

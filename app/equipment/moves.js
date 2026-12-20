@@ -31,3 +31,18 @@ function renderTrainerAbilities(){
  $('trainerAbilityCount').textContent=abilities.length?`${abilities.length} ${abilities.length===1?'ABILITY':'ABILITIES'}`:'';
  $('trainerAbilityList').innerHTML=abilities.map(([ability,sources])=>`<article class="trainer-move-card is-learned"><strong><button type="button" class="feature-rules-link" data-ability-rules="${esc(ability.id)}" aria-label="Read the rules of ${esc(ability.name)}">${esc(ability.name)}</button></strong>${[ability.activation,ability.trigger&&`Trigger: ${ability.trigger}`,ability.target&&`Target: ${ability.target}`].filter(Boolean).map(text=>`<p>${esc(text)}</p>`).join('')}<p class="trainer-ability-effect">${esc(rulesText(ability))}</p><small>${esc(sources.join(', '))}</small></article>`).join('')||'<p class="equipment-empty-state">Abilities given by your Features and Edges appear here.</p>';
 }
+
+function addTrainerMove(){
+ state.trainerMoves.push({name:'',details:''});
+ renderEquipment();save();
+ document.querySelector(`[data-trainer-move-name="${state.trainerMoves.length-1}"]`)?.focus();
+}
+onAction('click',{
+ addTrainerMove,
+ removeTrainerMove:index=>{state.trainerMoves.splice(Number(index),1);refreshPrerequisiteViews();save();}
+});
+onAction('input',{
+ trainerMoveName:(index,{value})=>{state.trainerMoves[index].name=value;save();},
+ trainerMoveDetails:(index,{value})=>{state.trainerMoves[index].details=value;save();}
+});
+onAction('change',{trainerMoveName:()=>refreshPrerequisiteViews()});

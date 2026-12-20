@@ -86,7 +86,7 @@ function renderEntries(type){
    const review=item&&!check.ok&&check.unknown;
    return `<div class="class-tab-item"><button type="button" role="tab" id="class-tab-${i}" aria-controls="classesList" aria-selected="${i===selectedClassIndex}" class="class-select-tab ${i===selectedClassIndex?'is-active':''} ${invalid?'is-invalid':''} ${review?'needs-review':''}" data-class-tab="${i}"><span class="class-tab-emblem">${classIcon(item)}</span><span class="class-tab-copy"><strong>${esc(item?.name||e.name||'NEW CLASS')}</strong><small>${item?esc(specializationNames(e).join(', ').toUpperCase()||`CLASS ${String(i+1).padStart(2,'0')}`):isOutOfRules(type,e)?'NOT IN THESE RULES':'SELECT A CLASS'}</small></span><span class="class-tab-status" aria-hidden="true">${invalid?'!':review?'?':item?'●':'＋'}</span></button><button type="button" class="class-tab-remove" data-remove="classes" data-index="${i}" aria-label="Remove ${esc(item?.name||'Class slot')}" title="Remove Class">×</button></div>`;
   }).join('');
-  const tabsHost=$('classTabs');if(tabsHost)tabsHost.innerHTML=`<div class="class-tabs-track" role="tablist" aria-label="Selected Classes">${tabs}<button type="button" class="class-add-tab" data-add="classes"><span>＋</span><strong>ADD CLASS</strong></button></div>`;
+  const tabsHost=$('classTabs');if(tabsHost)tabsHost.innerHTML=`<div class="class-tabs-track" role="tablist" aria-label="Selected Classes">${tabs}<button type="button" class="class-add-tab" data-add-class><span>＋</span><strong>ADD CLASS</strong></button></div>`;
   const activeCard=renderedCards.find((card,index)=>entries[index]?.i===selectedClassIndex);
   $(type+'List').innerHTML=activeCard?activeCard.html:'<div class="class-tabs-empty"><span>＋</span><strong>NO CLASS SELECTED</strong><small>Add a Class to begin building this Trainer specialization.</small></div>';
  }else if(type==='features'){
@@ -147,3 +147,59 @@ function renderValidation(type){
  }
  $(type+'Validation').innerHTML=issues.map(x=>`<div class="validation-item">${esc(x)}</div>`).join('');
 }
+
+const CLASS_SLOTS=4;
+function addClass(){
+ if(state.classes.length>=CLASS_SLOTS){alert('A Trainer has four Class slots. Remove a Class acquisition before adding another.');return;}
+ state.classes.push({name:'',level:state.level});
+ selectedClassIndex=state.classes.length-1;
+ renderEntries('classes');save();
+}
+/* Adds the element named in a field. A name that isn't in the list, or that the Trainer already has, gives the focus back to the field.
+ * list: what can be added. owned: the entries of the Trainer. refusal(item): why it can't be taken, to tell the player.
+ * entry(item): the entry to save. */
+function addNamed(field,{list,owned,refusal,entry}){
+ const item=list.find(({name})=>sameName(name,field.value));
+ if(!item){field.focus();return;}
+ const reason=refusal?.(item);
+ if(reason){alert(reason);field.focus();return;}
+ if(!item.repeatable&&owned.some(one=>one.featureId===item.id||sameName(one.name,item.name))){field.value='';field.focus();return;}
+ owned.push(entry(item));
+ refreshPrerequisiteViews();save();
+}
+function addFeature(){
+ const list=catalogFor('features').filter(({category})=>category!=='Class Feature');
+ addNamed($('featureToAdd'),{list,owned:state.features,entry:({id,name})=>({name,featureId:id,level:state.level})});
+}
+// Edges that can't be taken together (Core p. 56).
+const EXCLUSIVE_EDGES=['Elemental Connection','Mystic Senses'];
+function exclusiveEdgeRefusal({name}){
+ const other=EXCLUSIVE_EDGES.includes(name)&&EXCLUSIVE_EDGES.find(one=>one!==name);
+ return other&&state.edges.some(edge=>sameName(edge.name,other))?`${name} is mutually exclusive with ${other}.`:'';
+}
+function addEdge(){
+ addNamed($('edgeToAdd'),{list:catalogFor('edges'),owned:state.edges,refusal:exclusiveEdgeRefusal,entry:({name})=>({name})});
+}
+// type: classes, edges or features.
+function removeEntry(type,index){
+ if(type!=='classes')state[type].splice(index,1);
+ else if(!removeClass(index))return;
+ prunePicks();refreshPrerequisiteViews();save();
+}
+// Saves the name or an option of an entry.
+function changeEntry(type,{value,dataset:{index,key}}){
+ const entry=state[type][Number(index)];
+ // A Class, an Edge or a Feature keeps its name once it is taken.
+ if(key==='name'&&String(entry.name||'').trim())return;
+ if(type==='classes'&&key.startsWith('choice')){if(setClassChoice(entry,key,value))prunePicks();}
+ else entry[key]=value;
+ refreshPrerequisiteViews();save();
+}
+onAction('click',{
+ classTab:index=>{selectedClassIndex=Number(index);renderEntries('classes');},
+ addClass,
+ edgeAdd:addEdge,
+ featureAdd:addFeature,
+ remove:(type,{dataset})=>removeEntry(type,Number(dataset.index))
+});
+onAction('change',{entry:changeEntry});

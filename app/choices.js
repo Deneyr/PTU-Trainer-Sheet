@@ -78,3 +78,7 @@ function stepFeatureRank(index,delta){
  entry.rank=Math.max(1,Math.min(maxRank(item),rank+delta));
  if(delta<0)prunePicks();
 }
+
+onAction('click',{
+ rankStep:(delta,{dataset})=>{stepFeatureRank(Number(dataset.index),Number(delta));refreshPrerequisiteViews();save();}
+});

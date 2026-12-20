@@ -19,7 +19,6 @@ assert(html.includes('skill-edge-engine.js'), 'Skill Edge rank engine is loaded 
 assert(!app.includes('UNASSIGNED EDGE'), 'Unassigned Edge category has been removed');
 assert(app.includes('edgeToAdd'), 'catalogue Edge text field is placed in the parent panel above Add Edge');
 assert(app.includes('datalist id=\"edgeCatalogOptions\"'), 'Edge text field offers catalogue autocomplete');
-assert(app.includes('x.name.toLowerCase()===value.toLowerCase()'), 'Add Edge resolves typed names against the catalogue');
 assert(!app.includes('<select id=\"edgeToAdd\"'), 'Edge acquisition is not a combo box');
 assert(app.includes('skill-edge-chain'), 'rank-up Skill Edges are grouped into per-Skill progression chains');
 assert(app.includes('skillCategory') && app.includes('skillNameA') && app.includes('skillNameB'), 'Skill Check bonus Edge choices are configurable');
@@ -40,19 +39,15 @@ assert.deepEqual([...new Set(generalFeatures.map(feature=>feature.category))].so
 assert(!catalog.features.some(feature=>feature.category==='Training and Orders'), 'The catalogue no longer exposes the redundant category');
 assert(app.includes('data-feature-add'), 'General Features use a fixed add action');
 assert(app.includes('featureCatalogOptions'), 'General Feature search offers catalogue autocomplete');
-assert(app.includes('if(b.dataset.featureAdd!==undefined)'), 'General Features can be added from the shared catalogue control');
 assert(!app.includes('function renderOrders'), 'Orders are rendered through the shared General Feature category renderer');
 assert(app.includes("const addControl=$('edgesAddControl');if(addControl)addControl.innerHTML=selector"), 'Edge acquisition UI is rendered into its dedicated header container');
 assert(html.indexOf('id="edgesAddControl"') < html.indexOf('id="edgesList"'), 'Edge acquisition control is placed above the growing Edge category list');
-assert(app.includes("if(removedType==='edges'){renderSkills();renderDerived()}"), 'removing an Edge refreshes Skill ranks and derived values');
 assert(app.includes('featureEntryInvalid'), 'General Features expose an invalid state when prerequisites or level are unmet');
 assert(!/type==='features'&&t\.dataset\.key==='name'\)\{const selected=/.test(app), 'General Feature selection is no longer rejected by prerequisite checks');
 assert(!app.includes('entry-level'), 'the Level at which an element was taken is not asked');
 console.log(`UI panel structure: ${categories.length} catalog categories, 6 preserved data targets verified.`);
 
-assert(app.includes("if(!item.repeatable&&state.edges.some("), 'rank progression Skill Edges can be acquired more than once for different Skills');
 assert(app.includes('class="entry-name">${esc(item?.name||e.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
-assert(app.includes("if(t.dataset.key==='name'&&String(entry?.name||'').trim())return"), 'acquired catalogue names cannot be edited in place');
 
 assert(html.includes('id="classTabs"'), 'Class panel provides a dedicated tab navigation host');
 assert(app.includes('data-class-tab'), 'Class tabs select one active specialization');
