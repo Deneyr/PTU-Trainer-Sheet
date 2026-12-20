@@ -1,3 +1,10 @@
+## v0.4.181
+- Classes & Features: every Class and ADD CLASS stay in sight, on several rows if needed, and their names and specializations are never cut off.
+- The smallest texts and the lists of choices of this tab are larger, and the cards of the General Features use their width better.
+- A prerequisite to review can be read in the tree of the Class, and the requirements that aren't met are in red.
+- The empty space under this tab is gone.
+- The site downloads about 35 KB less.
+
 ## v0.4.180
 - Pokémons & Party: the names, nicknames and held items of the party and the storage are never cut off.
 - On a tablet, the storage goes under the party: both take the whole width.

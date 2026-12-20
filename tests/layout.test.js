@@ -16,7 +16,7 @@ const ROUNDING = 1;
 // Just above each width where the layout changes: this is where it has the least room.
 const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
 // Tabs whose styles are rebuilt: what can be read and pressed there is checked element by element.
-const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment, party: TABS.party };
+const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment, party: TABS.party, classes: TABS.classes };
 
 test('the page in a browser', { skip }, async t => {
   const site = await openSite(path.resolve(__dirname, '..'));
@@ -94,7 +94,7 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('nothing is cut off in the rebuilt tabs, and their text is large enough', async () => {
     const problems = [];
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.feature-category-head *,.features-entry-card *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -170,6 +170,23 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(below(classes, features));
     const cards = await site.run("[...document.querySelectorAll('#classesList>*')].filter(card=>card.getClientRects().length).map(card=>card.getBoundingClientRect().height)");
     assert.ok(cards.length && cards.every(height => height > 100), 'the open Class shows its content');
+    const [footer] = await places('.system-footer');
+    assert.ok(footer.top - features.bottom < 60, 'nothing empty under the last panel');
+  });
+
+  await t.test('every Class stays in sight, with the button that adds one', async () => {
+    for (const width of [1440, 1000, 390, 320]) {
+      await open('trainerClasses', width);
+      assert.ok(await site.run("(()=>{const track=document.querySelector('.class-tabs-track').getBoundingClientRect();return [...document.querySelectorAll('.class-tabs-track>*')].every(tab=>{const {left,right}=tab.getBoundingClientRect();return left>=track.left-1&&right<=track.right+1;});})()"), `Classes at ${width}`);
+    }
+  });
+
+  await t.test('a prerequisite to review can be read in its node', async () => {
+    await open('trainerClasses', 1440);
+    await site.run("window.classesBefore=state.classes;state.classes=[{name:'Type Ace',level:1}];selectedClassIndex=0;renderEntries('classes');undefined");
+    const [node, review] = await places('.tree-node.active-review', '.tree-node .prerequisite-review');
+    await site.run("state.classes=classesBefore;refreshPrerequisiteViews()");
+    assert.ok(review.height > 40 && review.bottom <= node.bottom);
   });
 
   await t.test('the panels of the builds share one look, and so do the badges of their slots', async () => {

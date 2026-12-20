@@ -47,7 +47,7 @@ assert(html.indexOf('id="edgesAddControl"') < html.indexOf('id="edgesList"'), 'E
 assert(app.includes("if(removedType==='edges'){renderSkills();renderDerived()}"), 'removing an Edge refreshes Skill ranks and derived values');
 assert(app.includes('featureEntryInvalid'), 'General Features expose an invalid state when prerequisites or level are unmet');
 assert(!/type==='features'&&t\.dataset\.key==='name'\)\{const selected=/.test(app), 'General Feature selection is no longer rejected by prerequisite checks');
-assert(app.includes("type==='features'?'':`<label class="), 'General Feature rows no longer render an acquisition-level control');
+assert(!app.includes('entry-level'), 'the Level at which an element was taken is not asked');
 console.log(`UI panel structure: ${categories.length} catalog categories, 6 preserved data targets verified.`);
 
 assert(app.includes("if(!item.repeatable&&state.edges.some("), 'rank progression Skill Edges can be acquired more than once for different Skills');
