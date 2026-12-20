@@ -15,8 +15,6 @@ const skip = !findChrome() && !process.env.CI && 'Google Chrome was not found';
 const ROUNDING = 1;
 // Just above each width where the layout changes: this is where it has the least room.
 const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
-// Tabs whose styles are rebuilt: what can be read and pressed there is checked element by element.
-const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment, party: TABS.party, classes: TABS.classes, edges: TABS.edges };
 
 test('the page in a browser', { skip }, async t => {
   const site = await openSite(path.resolve(__dirname, '..'));
@@ -92,9 +90,22 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(beside(profile, beside800) && beside(matrix800, summary800), 'no empty half at 800');
   });
 
-  await t.test('nothing is cut off in the rebuilt tabs, and their text is large enough', async () => {
+  await t.test('Inventory & Notes shows the funds above, and the notes beside the bag where they fit', async () => {
+    const panels = ['.identity-panel', '.funds-panel', '.inventory-bag-panel', '.trainer-notes-panel'];
+    await open('itemsGear', 1440);
+    let [identity, funds, bag, notes] = await places(...panels);
+    assert.ok(beside(identity, funds) && below(funds, bag) && beside(bag, notes));
+    await open('itemsGear', 900);
+    [identity, funds, bag, notes] = await places(...panels);
+    assert.ok(beside(identity, funds) && below(funds, bag) && below(bag, notes));
+    await open('itemsGear', 700);
+    [identity, funds, bag, notes] = await places(...panels);
+    assert.ok(below(identity, funds) && below(funds, bag) && below(bag, notes));
+  });
+
+  await t.test('nothing is cut off in the tabs, and their text is large enough', async () => {
     const problems = [];
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.skill-edge-chain *')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.skill-edge-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -105,7 +116,7 @@ test('the page in a browser', { skip }, async t => {
     const hiddenTabs = `[...document.querySelectorAll('.system-nav a')].filter(link=>{const {left,right}=link.getBoundingClientRect();return left<0||right>innerWidth;}).map(link=>link.textContent)`;
     // Both parts of a line of the Skill Matrix must stay apart.
     const touching = `[...document.querySelectorAll('.skill-row')].filter(row=>row.querySelector('.feature-rules-link').getBoundingClientRect().right>row.querySelector('.skill-dice').getBoundingClientRect().left).map(row=>row.textContent.trim())`;
-    for (const [tabName, tab] of Object.entries(REBUILT_TABS)) for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) {
+    for (const [tabName, tab] of Object.entries(TABS)) for (const width of [...WIDTHS, ...TIGHT_WIDTHS]) {
       await open(tab, width);
       for (const [what, search] of Object.entries({ cut, small, brokenWord, brokenName, hiddenTabs, touching })) {
         for (const text of await site.run(search)) problems.push(`${what} in ${tabName} at ${width}: ${text}`);
@@ -119,8 +130,8 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(await site.run("[...document.querySelectorAll('.skill-row.has-check-bonus')].every(row=>/d6\\+\\d+$/.test(row.querySelector('.skill-dice').textContent))"), 'the bonus follows the dice');
   });
 
-  await t.test('a finger can press every control of the rebuilt tabs', async () => {
-    for (const tab of Object.values(REBUILT_TABS)) {
+  await t.test('a finger can press every control of the tabs', async () => {
+    for (const tab of Object.values(TABS)) {
       await open(tab, 390);
       // 11px above and below the centre is still the same control.
       const missed = await site.run(`[...document.querySelectorAll('.dashboard :is(button,select,summary)')].filter(control=>control.checkVisibility()&&!control.disabled).filter(control=>{

@@ -1,3 +1,6 @@
+## v0.4.183
+- No visible change: the styles of Inventory & Notes are now in one place, which completes the six tabs.
+
 ## v0.4.182
 - Skills & Edges looks like Classes & Features: the cards of the Skill Edges have the same margins, and their fields no longer run over the border.
 - The smallest texts, the ADD EDGE button and the lists of choices of this tab are larger.
