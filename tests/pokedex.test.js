@@ -10,7 +10,7 @@ const vm = require('node:vm');
 const { loadCatalog } = require('../scripts/build-catalog.js');
 const catalog = require('../catalog.json');
 
-const app = fs.readFileSync('app.js', 'utf8');
+const app = require('./helpers/app-source.js');
 const species = name => catalog.species.find(item => item.name === name);
 const LISTS = ['abilities', 'moves', 'capabilities', 'items'];
 const ids = Object.fromEntries(LISTS.map(list => [list, new Set(catalog[list].map(item => item.id))]));

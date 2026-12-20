@@ -10,7 +10,7 @@ const { catalog } = require('./helpers/prerequisites.js');
 globalThis.window = globalThis;
 for (const engine of ['pokemon', 'version', 'item', 'prerequisite', 'specialization']) require(`../${engine}-engine.js`);
 const html = fs.readFileSync('index.html', 'utf8');
-const app = fs.readFileSync('app.js', 'utf8');
+const app = require('./helpers/app-source.js');
 const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));

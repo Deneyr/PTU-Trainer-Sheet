@@ -8,18 +8,18 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..', '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const app = read('app.js');
+const app = require('./app-source.js');
 const window = {};
-for (const file of ['catalog.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 function slice(from, to) {
   const start = app.indexOf(`function ${from}(`), end = app.indexOf(`function ${to}(`, start);
-  assert.ok(start >= 0 && end > start, `app.js functions ${from} to ${to} are present`);
+  assert.ok(start >= 0 && end > start, `functions ${from} to ${to} of the application are present`);
   return app.slice(start, end);
 }
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
-const source = `${line('acquiredIndex')}\n${line('isOrphan')}\n${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('choiceControl', 'milestoneStatControl')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'compactClassTreeGraph')}
+const source = `${line('acquiredIndex')}\n${line('isOrphan')}\n${slice('classChoiceOptions', 'statFeatureBonuses')}\n${slice('choiceControl', 'milestoneStatControl')}\n${slice('sameName', 'missingPrerequisiteMarkup')}\n${slice('classFeatureGraph', 'acquiredIndex')}
 ${slice('listElement', 'rulesText')}
 ${slice('trainerCapabilities', 'renderDerived')}
 ${slice('visibleSlotIds', 'allocatedStatValue')}
@@ -69,7 +69,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     check: (id, context) => api.prereqStatus(item(id), context),
     owns: id => api.ownedFeatureIds().has(id),
     classFeatureCount: (id, scope) => api.classFeatureCount(id, scope),
-    tree: id => api.classFeatureGraph(item(id))
+    tree: (id, names) => api.classFeatureGraph(item(id), names)
   };
 }
 

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const css = fs.readFileSync('styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '');
-const page = css + ['app.js', 'index.html'].map(file => fs.readFileSync(file, 'utf8')).join('');
+const page = css + require('./helpers/app-source.js') + fs.readFileSync('index.html', 'utf8');
 const BREAKPOINTS = [1250, 1100, 900, 700, 620, 440, 380];
 // A value of its own is only for the palette, and for what a colour identifies: a Type, a Class, a group of Edges or a Stat.
 const COLOUR_DEFINITION = /^--(?:(?:black|white|slate|amber|red|green|teal|blue|violet)(?:-|$)|type|class-accent|edge-accent|stat)/;

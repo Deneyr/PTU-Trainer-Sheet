@@ -6,7 +6,7 @@ vm.runInNewContext(fs.readFileSync('catalog.js','utf8'),context);
 const catalog=context.window.PTU_CATALOG;
 const categories=[...new Set(catalog.edges.map(edge=>edge.category||'Other'))].sort();
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(categories.includes(category),`Missing Edge category ${category}`);
-const app=fs.readFileSync('app.js','utf8');
+const app=require('./helpers/app-source.js');
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(app.includes(category==='Pokémon Training'?"'Pokémon Training':":`${category}:`),`No Edge panel metadata for ${category}`);
 const html=fs.readFileSync('index.html','utf8');
 for(const id of ['edgesList','partyManagement','itemsGear','inventoryItemGrid','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);

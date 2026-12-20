@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('fs');
 const assert = require('assert');
-const app = fs.readFileSync(require('path').join(__dirname, '..', 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 
 assert(/\(status==='available'\|\|status==='review'\)\?`<button[^`]*data-tree-add/s.test(app),
   'Class Feature nodes in REVIEW state expose the add action');

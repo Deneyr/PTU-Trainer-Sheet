@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 
 assert.match(app, /featureEntryInvalid=type==='features'&&item&&\(requiredLevel\(item\)>state\.level\|\|\(!check\.ok&&!check\.unknown\)\|\|featureStatChoiceMissing\)/,

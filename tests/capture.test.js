@@ -10,7 +10,7 @@ const { catalog } = require('./helpers/prerequisites.js');
 globalThis.window = globalThis;
 for (const engine of ['pokemon', 'version', 'item', 'capture']) require(`../${engine}-engine.js`);
 const engine = globalThis.PTUCaptureEngine, homebrew = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew');
-const app = fs.readFileSync('app.js', 'utf8'), html = fs.readFileSync('index.html', 'utf8');
+const app = require('./helpers/app-source.js'), html = fs.readFileSync('index.html', 'utf8');
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
 const item = (id, rules = catalog) => rules.items.find(entry => entry.id === id);

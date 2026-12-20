@@ -130,6 +130,7 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── progression-engine.js        # Milestones, Stat points, Edge and Feature slots
 ├── specialization-engine.js     # Class choices and [Branch] Classes
 ├── feature-engine.js            # Feature Ranks, granted Features and picks
+├── class-tree-engine.js         # Links and places of the Features in a Class tree
 ├── capture-engine.js            # Capture Rate, Poké Balls and Capture Rolls
 ├── index.html
 └── styles.css

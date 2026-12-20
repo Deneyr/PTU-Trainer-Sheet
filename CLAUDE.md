@@ -32,7 +32,7 @@ Node 22+, and Google Chrome for the layout test and the visual comparison. On th
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the twelve engines → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the thirteen engines → `app.js`
 
 | File | Role |
 |---|---|
@@ -52,14 +52,16 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
 | `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
+| `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
 | `app.js` | State, persistence, derived values, rendering and events |
 | `styles.css` | All styling |
-| `scripts/build-pages.js` | Copies an explicit file list to `dist/` (git-ignored; never edit it) |
+| `scripts/build-pages.js` | Copies `index.html`, the styles, the scripts and the assets to `dist/` (git-ignored; never edit it) |
+| `scripts/site-files.js` | The scripts of the site, read from `index.html`. Used by the build, the syntax check (`scripts/check-syntax.js`), the visual comparison and the tests |
 | `scripts/visual-check.js` | Compares screenshots and speed before and after a change. `scripts/visual/` holds the browser (`browser.js`, also used by `tests/layout.test.js`), the scenes (`scenes.js`), the demonstration Trainer (`trainer.js`) and the comparison of pictures (`png.js`). Add a new tab or window to `scenes.js` |
 | `scripts/compare-reference.js` | Compares the core and the homebrew of the reference site (`documentation/data`, git-ignored) with each other and with our base. `scripts/reference/` holds its readers (`read-reference.js`, `read-catalog.js`), the pure comparison (`compare.js`) and the pages (`report.js`) |
 
-**Engines are pure**: no DOM, no access to `state`, inputs passed as arguments. Put new rule logic there. A new engine file must be added to `index.html`, the `check` script in `package.json`, and the `files` list in `build-pages.js`.
+**Engines are pure**: no DOM, no access to `state`, inputs passed as arguments. Put new rule logic there. A new script only has to be added to `index.html`: the build, the checks and the tests read their list there.
 
 ### State and data flow
 
@@ -131,7 +133,7 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 - **A new persisted text field** only needs an input whose id is listed in `TRAINER_TEXT_FIELDS`.
 - **A new tab** needs a nav link, `data-tab-panel` (space-separated tab ids) and an entry in `activateTab()`.
 - Escape user and imported text with `esc()` before `innerHTML`.
-- The class-tree layout exists twice: `classFeatureGraph()` and `compactClassTreeGraph()`. Node sizes must match in both.
+- **Tests read the source of the application** with `require('./helpers/app-source.js')`, never from a file by its name.
 - Files use LF and UTF-8 without BOM. Some tests depend on LF.
 - On release, update the version in `package.json`, `package-lock.json` (twice), `index.html` (twice) and `CHANGELOG.md`. `tests/version.test.js` checks that they agree.
 - `documentation/` is git-ignored. The PDFs are copyrighted and large: never commit them.

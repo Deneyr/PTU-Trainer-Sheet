@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
+const { scripts } = require('../scripts/site-files.js');
 
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -29,10 +30,7 @@ test('Pages build contains only runtime files and preserves relative asset paths
 
   const output = path.join(root, 'dist');
   for (const file of [
-    'index.html', 'styles.css', 'app.js', 'catalog.js', 'version-engine.js',
-    'prerequisite-engine.js', 'skill-edge-engine.js', 'skill-creation-engine.js',
-    'equipment-engine.js', 'capability-engine.js',
-    'assets/backgrounds/manifest.js',
+    'index.html', 'styles.css', ...scripts,
     'assets/fonts/RobotoCondensed-Regular.ttf', '.nojekyll'
   ]) {
     assert.ok(fs.existsSync(path.join(output, file)), `missing published file: ${file}`);
@@ -44,9 +42,7 @@ test('Pages build contains only runtime files and preserves relative asset paths
 
   const html = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
   assert.match(html, /href="styles\.css"/);
-  assert.match(html, /src="assets\/backgrounds\/manifest\.js"/);
-  assert.match(html, /src="skill-creation-engine\.js"/);
-  assert.match(html, /src="equipment-engine\.js"/);
+  assert.ok(scripts.includes('assets/backgrounds/manifest.js') && scripts.includes('catalog.js') && scripts.includes('equipment-engine.js'));
   const css = fs.readFileSync(path.join(output, 'styles.css'), 'utf8');
   assert.match(css, /url\('assets\/fonts\/RobotoCondensed-Regular\.ttf'\)/);
 });

@@ -21,7 +21,7 @@ test('the homebrew is published after the base version, which an existing save k
 });
 
 test('a source without pages shows none', () => {
-  const app = fs.readFileSync('app.js', 'utf8');
+  const app = require('./helpers/app-source.js');
   const pageReference = vm.runInNewContext(`${app.match(/function pageReference.*/)[0]};pageReference`, { sourceName: id => id });
   assert.equal(pageReference({ source: 'homebrew' }), 'homebrew');
   assert.equal(pageReference({ source: 'core', sourcePage: '75' }), 'core · p. 75');
@@ -455,7 +455,7 @@ test('the homebrew adds the species of generations 7 to 9 and of Hisui, in the f
 });
 
 test('the entry of a homebrew species shows its forms, its Moves learned on evolving and its TM/Tutor list', () => {
-  const app = fs.readFileSync('app.js', 'utf8'), line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
+  const app = require('./helpers/app-source.js'), line = name => app.split('\n').find(text => text.startsWith(`function ${name}(`));
   const source = [line('sameName'), line('listElement'), app.slice(app.indexOf('function rulesLine('), app.indexOf('// What each kind of linked element is called'))].join('\n');
   const sheet = vm.runInNewContext(`${source};({ speciesRulesMarkup })`, { catalogFor: type => homebrew[type] || [], esc: value => String(value ?? ''), window: { PTU_CATALOG: homebrew } });
   const entry = id => sheet.speciesRulesMarkup(find('species', id));

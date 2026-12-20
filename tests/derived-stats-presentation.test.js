@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const app = fs.readFileSync('app.js', 'utf8');
+const app = require('./helpers/app-source.js');
 
 test('Derived Stats uses consistent labeled metric groups', () => {
   for (const label of ['EVASION', 'MOVEMENT', 'RANGE', 'Physical', 'Special', 'Speed', "metric('overland'", "metric('swim'", "metric('high-jump'", "metric('long-jump'", 'Throwing']) {

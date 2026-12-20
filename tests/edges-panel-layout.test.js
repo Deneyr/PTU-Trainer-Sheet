@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 
 test('Edge acquisition control remains above the growing category list', () => {
   const panel = html.match(/<section class="panel build-panel edges-panel"[\s\S]*?<\/section>/)?.[0];

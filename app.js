@@ -527,57 +527,14 @@ function prerequisiteLinks(item){
 }
 function missingPrerequisiteMarkup(check){const items=[...new Set((check?.missing||[]).filter(Boolean))];return items.length?`<div class="prerequisite-missing"><span>MISSING</span>${items.map(x=>`<strong>${esc(x)}</strong>`).join('')}</div>`:'';}
 function prerequisiteReviewMarkup(check){const items=[...new Set((check?.review||[]).filter(Boolean))];return items.length?`<div class="prerequisite-review"><span>REVIEW</span>${items.map(x=>`<strong>${esc(x)}</strong>`).join('')}</div>`:'';}
-function classFeatureGraph(classItem){
- const ids=window.PTU_CATALOG.classFeatureTrees?.[classItem.id]||[];
- const all=ids.map(id=>listFeature(id)).filter(Boolean);
- const root=all.find(f=>f.name.toLowerCase()===classItem.name.toLowerCase())||all[0];
+// Tree of the Features of a Class. names: the specializations to show in a [Branch] Class, or all of them without it.
+function classFeatureGraph(classItem,names){
+ const {links,layout}=window.PTUClassTreeEngine;
+ const features=(window.PTU_CATALOG.classFeatureTrees?.[classItem.id]||[]).map(listFeature).filter(Boolean);
+ const root=features.find(feature=>sameName(feature.name,classItem.name))||features[0];
  if(!root)return {nodes:[],links:[],error:null};
- const links=[];
- for(const feature of all){
-  if(feature.id===root.id)continue;
-  // What another Feature of the Class gives, such as an Archive, is linked to the first one giving it.
-  const refs=prerequisiteLinks(feature).map(ref=>all.some(candidate=>candidate.id===ref.id)?ref:{...ref,id:all.find(candidate=>givesFeature(candidate,ref.id))?.id}).filter((ref,index,list)=>ref.id!==feature.id&&all.some(candidate=>candidate.id===ref.id)&&list.findIndex(other=>other.id===ref.id)===index);
-  // The Class root is implied by any more specific dependency.
-  const specific=refs.filter(ref=>ref.id!==root.id);
-  (specific.length?specific:refs).forEach(ref=>links.push({from:ref.id,to:feature.id,rank:ref.rank,operator:ref.operator}));
- }
- // Structural class-membership links keep branches with skill-only prerequisites attached.
- for(const feature of all){if(feature.id!==root.id&&!links.some(link=>link.to===feature.id))links.push({from:root.id,to:feature.id});}
- const parentMap=new Map(all.map(f=>[f.id,links.filter(x=>x.to===f.id).map(x=>x.from)]));
- const depthMap=new Map(),visiting=new Set();
- function depth(id){
-  if(depthMap.has(id))return depthMap.get(id);
-  if(visiting.has(id))throw new Error(`Dependency cycle at ${id}`);
-  visiting.add(id);
-  const parents=parentMap.get(id)||[];
-  const value=parents.length?Math.max(...parents.map(depth))+1:(id===root.id?0:1);
-  visiting.delete(id);depthMap.set(id,value);return value;
- }
- try{all.forEach(f=>depth(f.id));}catch(error){return {nodes:all,links:[],error:error.message};}
- const nodeW=184,nodeH=156,gapX=44,gapY=18,padX=22,padY=24;
- const columns=new Map();
- all.forEach((f,index)=>{const d=depthMap.get(f.id);if(!columns.has(d))columns.set(d,[]);columns.get(d).push({...f,sourceIndex:index,depth:d});});
- const maxDepth=Math.max(0,...columns.keys());
- const maxRows=Math.max(1,...[...columns.values()].map(col=>col.length));
- const height=padY*2+maxRows*nodeH+(maxRows-1)*gapY;
- const width=padX*2+(maxDepth+1)*nodeW+maxDepth*gapX;
- const positions=new Map(),rankById=new Map();
- // Stable barycentric ordering keeps related branches close while avoiding clipped nodes.
- for(let d=0;d<=maxDepth;d++){
-  const items=columns.get(d)||[];
-  const sorted=[...items].sort((a,b)=>{
-   const bary=f=>{const ps=parentMap.get(f.id)||[];return ps.length?ps.reduce((sum,id)=>sum+(rankById.get(id)??0),0)/ps.length:f.sourceIndex;};
-   return bary(a)-bary(b)||a.sourceIndex-b.sourceIndex;
-  });
-  const total=sorted.length*nodeH+Math.max(0,sorted.length-1)*gapY;
-  const startY=(height-total)/2;
-  sorted.forEach((f,i)=>{
-   const y=startY+i*(nodeH+gapY);
-   positions.set(f.id,{x:padX+d*(nodeW+gapX),y,width:nodeW,height:nodeH});
-   rankById.set(f.id,i);
-  });
- }
- return {nodes:all.map(f=>({...f,...positions.get(f.id),depth:depthMap.get(f.id),unmapped:f.id!==root.id&&!(parentMap.get(f.id)||[]).length})),links,rootId:root.id,width,height,error:null};
+ const shown=names?features.filter(({specialization})=>!specialization||names.includes(specialization)):features;
+ return layout(shown,links(features,root.id,{needed:prerequisiteLinks,gives:givesFeature}),root.id);
 }
 let selectedClassIndex=0;
 const ELEMENTAL_TYPES=['Bug','Dark','Dragon','Electric','Fairy','Fighting','Fire','Flying','Ghost','Grass','Ground','Ice','Normal','Poison','Psychic','Rock','Steel','Water'];
@@ -603,46 +560,11 @@ function setClassChoice(entry,key,value){
  }
  entry[key]=value;return true;
 }
-function compactClassTreeGraph(graph){
- const nodes=graph.nodes, nodeIds=new Set(nodes.map(n=>n.id));
- const parentMap=new Map(nodes.map(n=>[n.id,graph.links.filter(link=>link.to===n.id&&nodeIds.has(link.from)).map(link=>link.from)]));
- const depthMap=new Map(),visiting=new Set();
- function depth(id){
-  if(depthMap.has(id))return depthMap.get(id);
-  if(visiting.has(id))throw new Error(`Dependency cycle at ${id}`);
-  visiting.add(id);
-  const parents=parentMap.get(id)||[];
-  const value=id===graph.rootId?0:parents.length?Math.max(...parents.map(depth))+1:1;
-  visiting.delete(id);depthMap.set(id,value);return value;
- }
- try{nodes.forEach(node=>depth(node.id));}catch(error){return {...graph,error:error.message};}
- const nodeW=184,nodeH=156,gapX=44,gapY=18,padX=22,padY=24;
- const columns=new Map();
- nodes.forEach((node,index)=>{const d=depthMap.get(node.id);if(!columns.has(d))columns.set(d,[]);columns.get(d).push({...node,sourceIndex:index});});
- const maxDepth=Math.max(0,...columns.keys()),maxRows=Math.max(1,...[...columns.values()].map(col=>col.length));
- const height=padY*2+maxRows*nodeH+(maxRows-1)*gapY;
- const width=padX*2+(maxDepth+1)*nodeW+maxDepth*gapX;
- const positions=new Map(),rankById=new Map();
- for(let d=0;d<=maxDepth;d++){
-  const sorted=[...(columns.get(d)||[])].sort((a,b)=>{
-   const bary=node=>{const parents=parentMap.get(node.id)||[];return parents.length?parents.reduce((sum,id)=>sum+(rankById.get(id)??0),0)/parents.length:node.sourceIndex;};
-   return bary(a)-bary(b)||a.sourceIndex-b.sourceIndex;
-  });
-  const total=sorted.length*nodeH+Math.max(0,sorted.length-1)*gapY;
-  const startY=(height-total)/2;
-  sorted.forEach((node,index)=>{positions.set(node.id,{x:padX+d*(nodeW+gapX),y:startY+index*(nodeH+gapY),width:nodeW,height:nodeH});rankById.set(node.id,index);});
- }
- return {...graph,nodes:nodes.map(node=>({...node,...positions.get(node.id),depth:depthMap.get(node.id),unmapped:node.id!==graph.rootId&&!(parentMap.get(node.id)||[]).length})),width,height};
-}
 // Index of a Feature acquired in a Class entry, or -1.
 function acquiredIndex(feature,classEntry){return state.features.findIndex(entry=>featureOf(entry)?.id===feature.id&&classEntryOf(feature,entry)===classEntry);}
 function renderClassTree(classItem,classIndex){
- let graph=classFeatureGraph(classItem);
- const classEntry=state.classes[classIndex],{isBranch,isRepeatable}=window.PTUSpecializationEngine,branch=isBranch(classItem),names=specializationNames(classEntry);
- if(branch){
-  const keep=new Set(graph.nodes.filter(node=>!node.specialization||names.includes(node.specialization)).map(node=>node.id));
-  graph=compactClassTreeGraph({...graph,nodes:graph.nodes.filter(node=>keep.has(node.id)),links:graph.links.filter(link=>keep.has(link.from)&&keep.has(link.to))});
- }
+ const classEntry=state.classes[classIndex],{isBranch,isRepeatable}=window.PTUSpecializationEngine;
+ const branch=isBranch(classItem),names=specializationNames(classEntry),graph=classFeatureGraph(classItem,branch?names:undefined);
  const ownedIndexOf=node=>acquiredIndex(node,classEntry);
  if(!graph.nodes.length)return '<div class="tree-empty">No Class Feature tree is available in the catalogue.</div>';
  if(graph.error)return `<div class="tree-error">Class Feature dependency graph could not be rendered: ${esc(graph.error)}</div>`;
@@ -729,7 +651,6 @@ function renderEntries(type){
   const edgeEntryInvalid=type==='edges'&&item&&(requiredLevel(item)>state.level||!check.ok);
   let content='';
   if(type==='classes'&&item){
-   const graph=classFeatureGraph(item);
    const tree=renderClassTree(item,i);
    const classLevelInvalid=requiredLevel(item)>state.level;const choiceIssue=classChoiceIssue(item,e);const classStatChoiceMissing=statChoiceMissing(item,e);const classInvalid=classLevelInvalid||Boolean(choiceIssue)||classStatChoiceMissing||(!check.ok&&!check.unknown);const unmet=classInvalid?'<span class="class-requirement-status unmet">REQUIREMENTS NOT MET</span>':!check.ok?'<span class="class-requirement-status review">MANUAL REVIEW REQUIRED</span>':'<span class="class-requirement-status met">REQUIREMENTS MET</span>';const classMissing=missingPrerequisiteMarkup({...check,missing:[...(check.missing||[]),...(classLevelInvalid?[`Trainer Level ${requiredLevel(item)}`]:[]),...(choiceIssue?[choiceIssue]:[]),...(classStatChoiceMissing?['Choose the Stat increased by this Class Feature']:[])]})+prerequisiteReviewMarkup(check); 
    const description=item.description?`<p class="class-card-description">${esc(item.description)}</p>`:'';const introduction=item.introduction?`<details class="class-introduction"><summary>ABOUT THIS CLASS</summary><p>${esc(item.introduction)}</p></details>`:'';const roles=`<div class="class-card-skills"><span>ROLES</span><strong>${Object.entries(item.roles||{}).map(([role,points])=>`${esc(role)} ${points}/5`).join(' · ')}</strong></div>`;

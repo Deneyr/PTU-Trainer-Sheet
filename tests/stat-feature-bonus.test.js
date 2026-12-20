@@ -1,7 +1,7 @@
 const fs=require('fs');
 const vm=require('vm');
 const assert=require('assert');
-const app=fs.readFileSync('app.js','utf8');
+const app=require('./helpers/app-source.js');
 const start=app.indexOf('function statTagOptions(');
 const end=app.indexOf('\nfunction progressionSlots',start);
 assert(start>=0&&end>start,'Stat bonus model helpers are present');

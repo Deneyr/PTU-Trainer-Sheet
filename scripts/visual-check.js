@@ -10,6 +10,7 @@
  * The result is .visual/index.html, with both pictures of each difference. */
 const fs = require('node:fs');
 const path = require('node:path');
+const { scripts } = require('./site-files.js');
 const { openSite } = require('./visual/browser.js');
 const { compare } = require('./visual/png.js');
 const { scenes, TABS, RESET, show } = require('./visual/scenes.js');
@@ -76,7 +77,7 @@ async function measure(site) {
   await site.run(`${show('trainerHud')};undefined`);
   milliseconds['full render'] = await timed('render()');
   milliseconds.prerequisites = await timed('refreshPrerequisiteViews()');
-  const code = fs.readdirSync(root).filter(file => /\.(js|css|html)$/.test(file));
+  const code = ['index.html', 'styles.css', ...scripts];
   return { milliseconds, bytes: code.reduce((sum, file) => sum + fs.statSync(path.join(root, file)).size, 0) };
 }
 

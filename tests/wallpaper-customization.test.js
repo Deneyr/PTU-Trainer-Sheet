@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const js = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const js = require('./helpers/app-source.js');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('wallpaper customization is exposed through a dedicated dialog', () => {

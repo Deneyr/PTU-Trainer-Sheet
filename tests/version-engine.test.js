@@ -174,7 +174,7 @@ test('a custom draft hides nothing else', t => {
 
 // The functions of the page that depend on the version, on real data.
 function sheet(catalog, state) {
-  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8'), stored = {};
+  const app = require('./helpers/app-source.js'), stored = {};
   const slice = (from, to) => app.slice(app.indexOf(from), app.indexOf(to, app.indexOf(from)));
   const source = [slice('// Loads the rules version of the Trainer.', 'function classOf('), slice('function pickById(', '// scope: Class entry the pick'), slice('// A pick that this rules version', '// Saves made before picks existed')].join('\n');
   const context = { state, rulesCatalog: catalog, structuredClone, $: () => null, pickSources: () => [], listFeature: id => [...context.window.PTU_CATALOG.features, ...context.window.PTU_CATALOG.grantedFeatures].find(item => item.id === id), window: { PTU_CATALOG: catalog, PTUVersionEngine: globalThis.PTUVersionEngine }, stored };

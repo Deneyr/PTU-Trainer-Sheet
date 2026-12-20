@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 if (/MAX WITH INJURIES|hpLimitLabel|hp-limit-label/.test(html + app)) {
   throw new Error('Redundant MAX WITH INJURIES label/reference remains');
 }

@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 const profileStart = app.indexOf('function renderProfile()');
 const profileEnd = app.indexOf('\nfunction render()', profileStart);
 assert(profileStart >= 0 && profileEnd > profileStart, 'renderProfile is available');

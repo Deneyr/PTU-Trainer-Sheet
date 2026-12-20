@@ -2,27 +2,10 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { root, scripts } = require('./site-files.js');
 
-const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
-const files = [
-  'index.html',
-  'styles.css',
-  'app.js',
-  'catalog.js',
-  'version-engine.js',
-  'prerequisite-engine.js',
-  'skill-edge-engine.js',
-  'skill-creation-engine.js',
-  'equipment-engine.js',
-  'capability-engine.js',
-  'progression-engine.js',
-  'specialization-engine.js',
-  'feature-engine.js',
-  'item-engine.js',
-  'pokemon-engine.js',
-  'capture-engine.js'
-];
+const files = ['index.html', 'styles.css', ...scripts];
 
 function copyRequiredFile(relativePath) {
   const source = path.join(root, relativePath);

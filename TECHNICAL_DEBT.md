@@ -19,8 +19,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Beyond styles
 
-17. **The class tree layout exists twice**: `classFeatureGraph()` and `compactClassTreeGraph()`.
-18. **`app.js` is one file of 3,429 lines, 186 of them over 300 characters** (the longest has 5,266), hard to review. 18 test files cut it by function name or read its exact text.
+18. **`app.js` is one file of 3,400 lines**, 687 of them over 150 characters (the longest has 5,266), hard to review. About 30 test files cut it by function name or read its exact text.
 
 ## Speed
 
@@ -34,7 +33,12 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
 1. **Safety net**, done: `npm run visual` compares the look and the speed before and after a change, and `tests/layout.test.js` checks the layout in a browser instead of the text of `styles.css`.
 2. **Shared colours and breakpoints**, done: one palette and a short list of widths, at the top of `styles.css`. The declarations that a later one replaced are gone. `tests/styles.test.js` keeps it so.
 3. **Styles rebuilt panel by panel**, done: one section for each tab, one for the windows and one for the base. `tests/layout.test.js` checks every text and control of the tabs and of the windows.
-4. **`app.js` split**, one file for each tab or window, with readable lines and a single layout of the class tree (17, 18). It stays plain JavaScript, without a build tool.
+4. **`app.js` split** (18), one file for each tab or window, in `app/`, with readable lines. It stays plain JavaScript, without a build tool. Moving code and rewriting it stay apart. Five steps:
+   1. Done: the tests read the source in one place, and the Class trees are placed by one engine.
+   2. The Pokémon tab and its windows, moved as they are. The loading time is measured.
+   3. The other tabs and the base, moved as they are. `app.js` is gone.
+   4. The large shared listeners (clicks, changes, typing) become small functions, kept with their tab.
+   5. Readable lines: `renderEntries()` and the other long functions, file by file. A test then refuses lines over 150 characters.
 
 Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.
 

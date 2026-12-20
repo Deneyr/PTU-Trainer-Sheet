@@ -151,7 +151,7 @@ test('Elite Trainer offers a [Branch] Feature once per specialization', () => {
 });
 
 test('the tabs of two specializations are told apart', () => {
-  const app = require('node:fs').readFileSync('app.js', 'utf8'), tab = app.slice(app.indexOf('class-tab-copy'), app.indexOf('class-tab-status'));
+  const app = require('./helpers/app-source.js'), tab = app.slice(app.indexOf('class-tab-copy'), app.indexOf('class-tab-status'));
   assert.match(tab, /<small>[^<]*specializationNames\(e\)/, 'long names are cut, so the specialization has its own line');
 });
 

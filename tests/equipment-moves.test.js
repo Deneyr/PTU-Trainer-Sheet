@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 
 const html=fs.readFileSync('index.html','utf8');
-const app=fs.readFileSync('app.js','utf8');
+const app=require('./helpers/app-source.js');
 
 test('Equipment & Moves is followed by the independent Pokémon & Party tab',()=>{
  assert.match(html,/href="#trainerHud"[\s\S]*href="#equipmentMoves"[\s\S]*href="#partyManagement"[\s\S]*href="#trainerClasses"/);

@@ -8,7 +8,7 @@ globalThis.window = globalThis;
 require('../item-engine.js');
 const { findItem, itemNames, variantsOf, costText } = globalThis.PTUItemEngine;
 const catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
-const { items, itemSections, relations } = catalog, app = fs.readFileSync('app.js', 'utf8');
+const { items, itemSections, relations } = catalog, app = require('./helpers/app-source.js');
 const byId = id => items.find(item => item.id === id), found = name => { const match = findItem(items, name); return match && [match.item.id, match.variant?.name || null]; };
 
 test('every item of the books is there, section by section', () => {

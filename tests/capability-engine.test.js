@@ -83,7 +83,7 @@ test('declared Capability data uses known keys', () => {
 });
 
 test('the sheet passes effective ranks and acquired Edges, and refreshes the Skill Matrix', () => {
-  const app = read('app.js');
+  const app = require('./helpers/app-source.js');
   const start = app.indexOf('function trainerCapabilities(');
   const source = app.slice(start, app.indexOf('function renderDerived(', start));
   const context = {

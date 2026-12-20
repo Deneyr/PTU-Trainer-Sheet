@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const app=fs.readFileSync(require('node:path').join(__dirname,'..','app.js'),'utf8');
+const app=require('./helpers/app-source.js');
 assert.match(app,/data-skill-rank="\$\{esc\(name\)\}" data-rank-index="\$\{index\}"/,'each rank compartment is an interactive rank target');
 assert.match(app,/state\.skills\[skill\]=RANKS\[index\]/,'clicking a compartment updates the stored base Skill rank');
 assert.match(app,/refreshPrerequisiteViews\(\);save\(\);return;/,'rank changes refresh prerequisite views and persist');

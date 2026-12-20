@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 require('../version-engine.js');
-const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 const start = app.indexOf('let saveFailureReported='), end = app.indexOf('document.addEventListener(', start);
 const choices = app.slice(app.indexOf('function normalizeClassChoices('), app.indexOf('function normalizeTrainerProgression('));
 const source = `${choices}\n${app.slice(start, end)}\n({ save, load, applyTrainerData })`;

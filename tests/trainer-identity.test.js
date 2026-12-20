@@ -1,6 +1,6 @@
 const fs = require('fs');
 const html = fs.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
-const js = fs.readFileSync(require('path').join(__dirname, '..', 'app.js'), 'utf8');
+const js = require('./helpers/app-source.js');
 const fields = ['trainerId', 'region', 'sex', 'age', 'height', 'weight', 'background'];
 for (const id of fields) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing Trainer Identity field: ${id}`);

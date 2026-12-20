@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const app = fs.readFileSync('app.js', 'utf8'), html = fs.readFileSync('index.html', 'utf8');
+const app = require('./helpers/app-source.js'), html = fs.readFileSync('index.html', 'utf8');
 const source = app.slice(app.indexOf('const SHINY_LOGO='), app.indexOf('const WALLPAPER_KEY='));
 
 test('the shiny logo replaces the default one once in 100 visits', () => {

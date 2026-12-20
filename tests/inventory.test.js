@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const app = fs.readFileSync('app.js', 'utf8'), catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
+const app = require('./helpers/app-source.js'), catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
 const part = (from, to) => app.slice(app.indexOf(from), app.indexOf(to, app.indexOf(from)));
 
 // The inventory functions of the sheet, with a page reduced to the fields they read.

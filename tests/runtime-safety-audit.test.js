@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const app = require('./helpers/app-source.js');
 const start = app.indexOf('function sameName(');
 const end = app.indexOf('\nfunction classFeatureCount(', start);
 assert.ok(start >= 0 && end > start, 'Feature ownership implementation is present');

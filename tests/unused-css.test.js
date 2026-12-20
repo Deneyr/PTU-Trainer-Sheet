@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('every class styled in styles.css is used by the page', () => {
-  const code = read('index.html') + read('app.js');
+  const code = read('index.html') + require('./helpers/app-source.js');
   // Class names completed at run time, such as `edge-category-${tone}`.
   const prefixes = [...new Set([...code.matchAll(/([\w-]+-)\$\{/g)].map(match => match[1]))];
   const css = read('styles.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '').replace(/@import[^;]*;/g, '');

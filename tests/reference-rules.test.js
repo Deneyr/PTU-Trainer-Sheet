@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const { catalog } = require('./helpers/prerequisites.js');
 
 require('../version-engine.js');
-const app = fs.readFileSync('app.js', 'utf8');
+const app = require('./helpers/app-source.js');
 const explained = (kind, value) => [...catalog.rules].filter(rule => rule.explains?.[kind] && new RegExp(rule.explains[kind]).test(value)).map(rule => rule.name);
 
 test('the 17 Skills have their rules, and the Edges of their page', () => {

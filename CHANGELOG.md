@@ -1,3 +1,6 @@
+## v0.4.187
+- Reworked how the Class trees are placed, without any change on the screen.
+
 ## v0.4.186
 - Enter confirms what is typed in every field. It also adds the Edge or the General Feature named in its field, which is then ready for the next one. In a text of several lines, Enter still starts a new line.
 
