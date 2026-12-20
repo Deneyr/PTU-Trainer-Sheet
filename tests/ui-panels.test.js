@@ -11,7 +11,7 @@ for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other'])
 const html=fs.readFileSync('index.html','utf8');
 for(const id of ['edgesList','partyManagement','itemsGear','inventoryItemGrid','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
 assert(html.includes('pokemon-party-view'));
-const generalPanel=html.match(/<section class=\"panel general-features-panel\"[\s\S]*?<\/section>/)?.[0]||'';
+const generalPanel=html.match(/<section class=\"panel build-panel general-features-panel\"[\s\S]*?<\/section>/)?.[0]||'';
 assert(generalPanel.includes('id=\"featuresAddControl\"'), 'General Features owns a fixed catalogue acquisition control');
 assert(generalPanel.includes('id=\"featuresList\"'), 'General Features owns the category list');
 assert(!html.includes('id=\"ordersPanel\"')&&!html.includes('id=\"ordersList\"'), 'Orders no longer has a standalone panel');
@@ -51,7 +51,7 @@ assert(!app.includes('entry-level'), 'the Level at which an element was taken is
 console.log(`UI panel structure: ${categories.length} catalog categories, 6 preserved data targets verified.`);
 
 assert(app.includes("if(!item.repeatable&&state.edges.some("), 'rank progression Skill Edges can be acquired more than once for different Skills');
-assert(app.includes('class="entry-name">${esc(item.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
+assert(app.includes('class="entry-name">${esc(item?.name||e.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
 assert(app.includes("if(t.dataset.key==='name'&&String(entry?.name||'').trim())return"), 'acquired catalogue names cannot be edited in place');
 
 assert(html.includes('id="classTabs"'), 'Class panel provides a dedicated tab navigation host');

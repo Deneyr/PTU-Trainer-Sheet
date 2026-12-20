@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.181</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.182</span>
     </div>
   </header>
   <main class="shell">
@@ -103,7 +103,7 @@
       </div>
 
       <div class="skill-matrix-stack">
-        <section class="panel skills-panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">
+        <section class="panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">
           <div class="card-title">SKILL MATRIX</div><div id="skillsGrid" class="skills-grid"></div><div id="skillCreationValidation" class="skill-creation-validation" aria-live="polite"></div>
         </section>
         <section class="panel hud-build-summary" data-tab-panel="trainerHud"><div class="card-title">FEATURES, EDGES & ABILITIES</div><div class="summary-block"><span>FEATURES</span><div id="hudFeatures" class="summary-tags">NO FEATURES SELECTED</div></div><div class="summary-block"><span>EDGES</span><div id="hudEdges" class="summary-tags">NO EDGES SELECTED</div></div><div class="summary-block"><span>ABILITIES</span><div id="hudAbilities" class="summary-tags">NO ABILITIES</div></div><div class="summary-block"><span>SPECIAL CAPABILITIES</span><div id="hudCapabilities" class="summary-tags">NO SPECIAL CAPABILITIES</div></div></section>
@@ -135,9 +135,9 @@
       </section>
 
       <aside class="right-column" id="skillsAndEdges">
-        <section class="panel classes-build-panel" id="trainerClasses" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / CLASS PATH</div><h2>Classes & Class Features</h2></div><span class="section-code">CLASS CATALOGUE</span></div><div id="classTabs" class="class-tabs" aria-label="Class navigation"></div><div id="classesList" role="tabpanel" aria-live="polite"></div><div id="classesValidation" class="validation"></div></section>
-        <section class="panel general-features-panel" id="generalFeatures" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / GENERAL OPTIONS</div><h2>General Features <span class="feature-slot-count" id="featureSlotCount">4 + 1 TRAINING</span></h2></div><span class="section-code">GENERAL FEATURE CATALOGUE</span></div><div id="featuresValidation" class="group-validation validation" aria-live="polite"></div><div id="featuresAddControl"></div><div id="featuresList"></div><small class="catalog-count">General, Training & Orders · Core 1.05</small></section>
-        <section class="panel edges-panel" data-tab-panel="skillsAndEdges"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD</div><h2>Edges <span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE</span></h2></div><span class="section-code">GENERAL & SKILL EDGES</span></div><div id="edgesValidation" class="group-validation validation" aria-live="polite"></div><div id="edgesAddControl" class="edges-add-header"></div><div id="edgesList" class="compact-list"></div><small class="catalog-count">Core 1.05 · progression slots</small></section>
+        <section class="panel build-panel classes-build-panel" id="trainerClasses" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / CLASS PATH</div><h2>Classes & Class Features</h2></div><span class="section-code">CLASS CATALOGUE</span></div><div id="classTabs" class="class-tabs" aria-label="Class navigation"></div><div id="classesList" role="tabpanel" aria-live="polite"></div><div id="classesValidation" class="validation" aria-live="polite"></div></section>
+        <section class="panel build-panel general-features-panel" id="generalFeatures" data-tab-panel="trainerClasses"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD / GENERAL OPTIONS</div><h2>General Features <span class="feature-slot-count" id="featureSlotCount">4 + 1 TRAINING</span></h2></div><span class="section-code">GENERAL FEATURE CATALOGUE</span></div><div id="featuresValidation" class="validation" aria-live="polite"></div><div id="featuresAddControl"></div><div id="featuresList"></div><small class="catalog-count">General, Training & Orders · Core 1.05</small></section>
+        <section class="panel build-panel edges-panel" data-tab-panel="skillsAndEdges"><div class="section-head"><div><div class="eyebrow">TRAINER BUILD</div><h2>Edges <span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE</span></h2></div><span class="section-code">GENERAL & SKILL EDGES</span></div><div id="edgesValidation" class="validation" aria-live="polite"></div><div id="edgesAddControl"></div><div id="edgesList"></div><small class="catalog-count">Core 1.05 · progression slots</small></section>
       </aside>
 
       <div class="equipment-main-stack" data-tab-panel="equipmentMoves">
@@ -268,7 +268,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.181</span></div></footer>
+    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.182</span></div></footer>
   </main>
   <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="equipment-card-form">

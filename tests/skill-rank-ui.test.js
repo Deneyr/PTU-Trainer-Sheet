@@ -6,8 +6,7 @@ assert.match(app,/state\.skills\[skill\]=RANKS\[index\]/,'clicking a compartment
 assert.match(app,/refreshPrerequisiteViews\(\);save\(\);return;/,'rank changes refresh prerequisite views and persist');
 assert.match(app,/class="skill-rank-readout"/,'the selected base rank is displayed as a readout');
 assert.doesNotMatch(app,/data-skill="\$\{esc\(name\)\}"[^`]*<select/,'the old editable Skill-rank combo box is removed');
-assert.match(app,/type==='edges'\?`<div class="entry-row edge-entry-row">/,'Edge entry controls use the compact no-level row');
 assert.match(app,/delete edge\.level/,'legacy Edge acquisition-level values are discarded on load/import');
 assert.match(app,/b\.dataset\.add==='edges'\?\{name:''\}/,'new Edge records are created without an acquisition level');
-const edgeStart=app.indexOf(":type==='edges'?",app.indexOf('const header=type===')); const edgeEnd=app.indexOf(':`<div class=\"entry-row\">',edgeStart); const edgeHeader=app.slice(edgeStart,edgeEnd); assert.doesNotMatch(edgeHeader,/data-key=\"level\"|>LVL</,'Edge acquisition-level inputs are removed from Edge entry controls');
-console.log('Skill rank UI: 9 assertions passed.');
+assert.doesNotMatch(app,/data-key="level"|>LVL</,'no entry of the build asks for its acquisition level');
+console.log('Skill rank UI: 8 assertions passed.');

@@ -16,7 +16,7 @@ const ROUNDING = 1;
 // Just above each width where the layout changes: this is where it has the least room.
 const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
 // Tabs whose styles are rebuilt: what can be read and pressed there is checked element by element.
-const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment, party: TABS.party, classes: TABS.classes };
+const REBUILT_TABS = { trainer: TABS.trainer, equipment: TABS.equipment, party: TABS.party, classes: TABS.classes, edges: TABS.edges };
 
 test('the page in a browser', { skip }, async t => {
   const site = await openSite(path.resolve(__dirname, '..'));
@@ -94,7 +94,7 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('nothing is cut off in the rebuilt tabs, and their text is large enough', async () => {
     const problems = [];
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.feature-category-head *,.features-entry-card *')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.skill-edge-chain *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -152,6 +152,14 @@ test('the page in a browser', { skip }, async t => {
     const [identity, matrix, edges] = await places('.identity-panel', '.skill-matrix-card', '.edges-panel');
     assert.ok(below(identity, matrix) && beside(matrix, edges));
     assert.equal(await columns('.skills-grid'), 1);
+    // The Skills use two columns where they fit, but a Rank always stays wide enough to click.
+    for (const [width, expected] of [[1440, 1], [900, 2], [620, 2], [390, 2]]) {
+      await open('skillsAndEdges', width);
+      assert.equal(await columns('.skill-category-items'), expected, `Skills at ${width}`);
+      const [segment] = await places('.skill-rank-segment');
+      assert.ok(segment.width >= 11, `a Rank at ${width}: ${segment.width}px`);
+    }
+    await open('skillsAndEdges', 1440);
     // The short categories share two columns, and the Skill Edges take the whole width.
     const [list, skills] = await places('#edgesList', '#edgesList>.edge-category-skill');
     assert.ok(await columns('#edgesList') === 2 && Math.abs(list.width - skills.width) <= ROUNDING);
@@ -200,9 +208,11 @@ test('the page in a browser', { skip }, async t => {
   await t.test('a problem stands out from what is right', async () => {
     await open('trainerClasses', 1440);
     const border = async selector => (await style(selector, 'borderTopColor')).borderTopColor;
-    const [invalid, valid] = [await border('.general-features-panel .entry-card.is-invalid'), await border('.general-features-panel .entry-card:not(.is-invalid):not(.needs-review)')];
+    const [invalid, valid] = [await border('.general-features-panel .build-card.is-invalid'), await border('.general-features-panel .build-card:not(.is-invalid):not(.needs-review)')];
     assert.notEqual(invalid, valid);
     await open('trainerHud', 1440);
+    const { backgroundColor, borderLeftWidth } = await style('#statsValidation', ['backgroundColor', 'borderLeftWidth']);
+    assert.ok(backgroundColor !== 'rgba(0, 0, 0, 0)' && borderLeftWidth !== '0px', 'what is wrong in the Combat Stats');
     const segment = async extra => (await style(`.skill-rank-segment${extra}`, 'backgroundImage')).backgroundImage;
     assert.notEqual(await segment('.is-edge-boosted'), await segment(':not(.is-edge-boosted)'), 'a Rank given by an Edge');
   });

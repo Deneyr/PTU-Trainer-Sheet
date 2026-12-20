@@ -1,3 +1,9 @@
+## v0.4.182
+- Skills & Edges looks like Classes & Features: the cards of the Skill Edges have the same margins, and their fields no longer run over the border.
+- The smallest texts, the ADD EDGE button and the lists of choices of this tab are larger.
+- On a phone and a tablet, the Skill Matrix of this tab uses two columns where they fit, which makes the page shorter.
+- The site downloads about 30 KB less.
+
 ## v0.4.181
 - Classes & Features: every Class and ADD CLASS stay in sight, on several rows if needed, and their names and specializations are never cut off.
 - The smallest texts and the lists of choices of this tab are larger, and the cards of the General Features use their width better.

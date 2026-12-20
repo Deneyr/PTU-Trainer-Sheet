@@ -27,7 +27,7 @@ test('Derived Stats is a separate sibling panel directly below Trainer Identity'
 
 test('the Skill Matrix comes before the summary of the build', () => {
   const matrixStackStart = html.indexOf('<div class="skill-matrix-stack">');
-  const matrixStart = html.indexOf('<section class="panel skills-panel skill-matrix-card"', matrixStackStart);
+  const matrixStart = html.indexOf('<section class="panel skill-matrix-card"', matrixStackStart);
   const summaryStart = html.indexOf('<section class="panel hud-build-summary"', matrixStackStart);
   assert.ok(matrixStackStart >= 0 && matrixStart > matrixStackStart && summaryStart > matrixStart);
 });
@@ -36,19 +36,19 @@ test('COMBAT PROFILE and SKILLS & EDGES wrappers are removed; their child panels
   assert.doesNotMatch(html, /<h2>COMBAT PROFILE<\/h2>/);
   assert.doesNotMatch(html, /<h2>SKILLS &amp; EDGES<\/h2>/);
   assert.match(html, /<section class="panel attributes-panel combat-card"[^>]*>[\s\S]*?<div class="card-title">COMBAT STATS<\/div>/);
-  assert.match(html, /<section class="panel skills-panel skill-matrix-card"[^>]*>[\s\S]*?<div class="card-title">SKILL MATRIX<\/div>/);
+  assert.match(html, /<section class="panel skill-matrix-card"[^>]*>[\s\S]*?<div class="card-title">SKILL MATRIX<\/div>/);
   assert.doesNotMatch(html, /<div class="combat-card">/);
   assert.doesNotMatch(html, /<div class="skill-matrix-card">/);
 });
 
 test('the single Skill Matrix is shown below Trainer Identity in Skills & Edges', () => {
-  const matrixPanels = html.match(/<section class="panel skills-panel skill-matrix-card"/g) || [];
+  const matrixPanels = html.match(/<section class="panel skill-matrix-card"/g) || [];
   const leftColumnStart = html.indexOf('<div class="skills-identity-column">');
   const identityStackStart = html.indexOf('<div class="identity-stack">', leftColumnStart);
-  const matrixStart = html.indexOf('<section class="panel skills-panel skill-matrix-card"', leftColumnStart);
+  const matrixStart = html.indexOf('<section class="panel skill-matrix-card"', leftColumnStart);
   const leftColumnClose = html.indexOf('</div>\n\n      <section class="panel attributes-panel combat-card"', matrixStart);
   assert.equal(matrixPanels.length, 1, 'Skill Matrix is not duplicated');
-  assert.match(html, /<section class="panel skills-panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">/);
+  assert.match(html, /<section class="panel skill-matrix-card" data-tab-panel="trainerHud skillsAndEdges">/);
   assert.ok(leftColumnStart >= 0 && identityStackStart > leftColumnStart);
   assert.ok(matrixStart > identityStackStart && leftColumnClose > matrixStart);
 });

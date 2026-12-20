@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('every class styled in styles.css is used by the page', () => {
   const code = read('index.html') + read('app.js');
-  // Class names completed at run time, such as `feature-category-${tone}`.
+  // Class names completed at run time, such as `edge-category-${tone}`.
   const prefixes = [...new Set([...code.matchAll(/([\w-]+-)\$\{/g)].map(match => match[1]))];
   const css = read('styles.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '').replace(/@import[^;]*;/g, '');
   const styled = new Set([...css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map(match => match[1]));
