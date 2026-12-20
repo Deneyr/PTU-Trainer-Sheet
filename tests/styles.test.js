@@ -29,3 +29,8 @@ test('every variable is defined and used', () => {
   const own = new Set([...css.matchAll(/(--[a-z][\w-]*)\s*:/g)].map(([, name]) => name));
   assert.deepEqual([...own].filter(name => !used.has(name)), []);
 });
+
+test('the styles ask nothing from another site', () => {
+  // The page would wait for it before it shows.
+  assert.doesNotMatch(fs.readFileSync('styles.css', 'utf8'), /@import|url\(['"]?(?:https?:)?\/\//);
+});

@@ -1,3 +1,14 @@
+## v0.4.186
+- Enter confirms what is typed in every field. It also adds the Edge or the General Feature named in its field, which is then ready for the next one. In a text of several lines, Enter still starts a new line.
+
+## v0.4.185
+- The fields and some notes use the same font as the rest of the site, which no longer asks anything from Google Fonts.
+
+## v0.4.184
+- All the windows share one look, and their labels, notes and buttons are larger.
+- On a phone, the boxes to tick, the lines to open and the links of the windows are easier to press.
+- A file that leaves out some Skills gets them all when it is loaded: the training window could show NaN.
+
 ## v0.4.183
 - No visible change: the styles of Inventory & Notes are now in one place, which completes the six tabs.
 

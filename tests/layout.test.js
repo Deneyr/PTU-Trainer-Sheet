@@ -142,6 +142,23 @@ test('the page in a browser', { skip }, async t => {
     }
   });
 
+  await t.test('the text of every window is large enough, and a finger can press its controls', async () => {
+    const problems = [];
+    for (const [name, show] of Object.entries(DIALOGS)) {
+      await site.resize(390);
+      await site.run(`${RESET};${show};document.querySelectorAll('dialog[open] details').forEach(details=>{details.open=true;});undefined`);
+      await site.settle();
+      problems.push(...await site.run(`[...document.querySelectorAll('dialog[open] *')].filter(element=>element.checkVisibility()&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())&&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>'small in ${name}: '+element.className+' '+element.textContent.trim().slice(0,40))`));
+      problems.push(...await site.run(`[...document.querySelectorAll('dialog[open] :is(button,select,summary,input:not([type=range]))')].filter(control=>control.checkVisibility()&&!control.disabled).filter(control=>{
+        // The label of a box to tick is pressed with it.
+        control.scrollIntoView({block:'center'});const target=control.closest('label')||control,{left,top,width,height}=control.getBoundingClientRect();
+        return [-11,11].some(offset=>!target.contains(document.elementFromPoint(left+width/2,top+height/2+offset)));
+      }).slice(0,5).map(control=>'hard to press in ${name}: '+control.className+' '+(control.getAttribute('aria-label')||control.name||control.textContent).slice(0,40))`));
+    }
+    await site.run(RESET);
+    assert.deepEqual(problems, []);
+  });
+
   await t.test('what a pointer explains can also be opened', async () => {
     await open('trainerHud', 390);
     const rules = selector => site.run(`document.querySelector('${selector}').click();(text=>{$('featureRulesDialog').close();return text;})($('featureRulesContent').textContent)`);
@@ -320,6 +337,57 @@ test('the page in a browser', { skip }, async t => {
     const opacity = async value => { await site.run(`wallpaper.opacity=${value};applyWallpaper()`); return Number((await style('body', 'opacity', '::before')).opacity); };
     assert.deepEqual([await opacity(0), await opacity(80)], [0, 0.8]);
     assert.match((await style('body', 'backgroundImage', '::after')).backgroundImage, /gradient/);
+  });
+
+  await t.test('Enter confirms what is typed in a field', async () => {
+    // Types a text in a field with the keyboard, then Enter, and waits for what it does.
+    async function enter(selector, text) {
+      await site.run(`(field=>{field.focus();field.select();})(document.querySelector(${JSON.stringify(selector)}))`);
+      await site.send('Input.insertText', { text });
+      const key = { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 };
+      await site.send('Input.dispatchKeyEvent', { type: 'keyDown', text: '\r', ...key });
+      await site.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+      await site.settle();
+    }
+    const focused = () => site.run("document.activeElement.id||document.activeElement.tagName");
+
+    await open('trainerHud', 1440);
+    await enter('#hpValue', '12');
+    assert.deepEqual([await site.run('state.hp'), await focused()], [12, 'BODY']);
+
+    // The panel is drawn again, and would give the focus back to the field.
+    await open('partyManagement', 1440);
+    await enter('[data-pokemon-value=hp]', '9');
+    assert.deepEqual([await site.run('pokemonView(selectedPokemon()).hp'), await focused()], [9, 'BODY']);
+
+    await open('skillsAndEdges', 1440);
+    const edges = await site.run('state.edges.length');
+    await enter('#edgeToAdd', 'Traveler');
+    assert.deepEqual([await site.run('state.edges.length'), await site.run('state.edges.at(-1).name'), await focused()], [edges + 1, 'Traveler', 'edgeToAdd']);
+    await enter('#edgeToAdd', 'No such Edge');
+    assert.equal(await site.run('state.edges.length'), edges + 1);
+
+    await open('trainerClasses', 1440);
+    await enter('#featureToAdd', 'Dive');
+    assert.deepEqual([await site.run('state.features.at(-1).name'), await focused()], ['Dive', 'featureToAdd']);
+
+    // A form is sent once, by its own button.
+    await open('itemsGear', 1440);
+    const items = await site.run('state.equipmentInventory.length');
+    await enter('#inventoryAddName', 'Antidote');
+    assert.equal(await site.run('state.equipmentInventory.length'), items + 1);
+    await enter('[data-note-text]', 'First line');
+    assert.equal(await site.run('state.notes[0].text'), 'First line\n');
+
+    await site.run(`${RESET};${DIALOGS['pokemon-form']};undefined`);
+    await enter('#pokemonForm [name=nickname]', 'Ember');
+    assert.deepEqual(await site.run("[selectedPokemon().nickname,$('pokemonDialog').open]"), ['Ember', false]);
+
+    // The throw has no submit button: Enter only confirms the field.
+    await site.run(`${RESET};${DIALOGS.capture};undefined`);
+    await enter('#captureDialog [name=level]', '7');
+    assert.deepEqual([await site.run("[capture.values.level,$('captureDialog').open]"), await focused()], [['7', true], 'BODY']);
+    await site.run(RESET);
   });
 
   assert.deepEqual(site.errors, [], 'errors of the page');

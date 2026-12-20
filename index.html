@@ -39,8 +39,8 @@
       <button class="ghost" id="wallpaperBtn" type="button" aria-haspopup="dialog">WALLPAPER</button>
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
-      <label class="ghost import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.183</span>
+      <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
+      <span class="version">PTU v1.05 · SHEET v0.4.186</span>
     </div>
   </header>
   <main class="shell">
@@ -268,124 +268,128 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><div class="device-status"><span class="version-footer">PTU v1.05 · SHEET v0.4.183</span></div></footer>
+    <footer class="system-footer">PTU v1.05 · SHEET v0.4.186</footer>
   </main>
-  <dialog id="equipmentCardDialog" class="equipment-card-dialog" aria-labelledby="equipmentCardDialogTitle">
-    <form id="equipmentCardForm" class="equipment-card-form">
-      <header class="equipment-card-form-head">
+  <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
+    <form id="equipmentCardForm" class="window-body">
+      <header class="window-head">
         <div><span class="eyebrow">INVENTORY WORKSHOP</span><h2 id="equipmentCardDialogTitle">Create Equipment</h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-equipment-editor aria-label="Close equipment editor">×</button>
+        <button class="window-close" type="button" data-close-equipment-editor aria-label="Close equipment editor">×</button>
       </header>
-      <label class="equipment-editor-field"><span>NAME</span><input id="equipmentEditorName" type="text" maxlength="60" required autocomplete="off" placeholder="e.g. Reinforced Field Coat"></label>
-      <label class="equipment-editor-field"><span>BOOK ITEM · OPTIONAL</span><input id="equipmentEditorItem" type="text" list="gearNames" autocomplete="off" placeholder="Leave empty for your own design"><small>Adds the effects of an item of the books to this card. Its name, description and Stat increases stay yours.</small></label><datalist id="gearNames"></datalist>
-      <label class="equipment-editor-field" id="equipmentEditorVariantField" hidden><span id="equipmentEditorVariantLabel"></span><select id="equipmentEditorVariant"></select></label>
-      <label class="equipment-editor-field"><span>DESCRIPTION</span><textarea id="equipmentEditorDescription" rows="3" maxlength="500" placeholder="Describe this equipment…"></textarea></label>
-      <label class="equipment-editor-field"><span>SOCKET CATEGORY</span><select id="equipmentEditorCategory" required></select><small id="equipmentEditorCategoryNote"></small></label>
-      <section class="equipment-editor-bonus-section" aria-labelledby="equipmentEditorBonusTitle">
-        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">COMBAT PROFILE</span><h3 id="equipmentEditorBonusTitle">Stat Increases</h3></div><button class="equipment-editor-add-bonus" type="button" data-add-editor-bonus>＋ ADD STAT</button></div>
+      <label class="form-field"><span>NAME</span><input id="equipmentEditorName" type="text" maxlength="60" required autocomplete="off" placeholder="e.g. Reinforced Field Coat"></label>
+      <label class="form-field"><span>BOOK ITEM · OPTIONAL</span><input id="equipmentEditorItem" type="text" list="gearNames" autocomplete="off" placeholder="Leave empty for your own design"><small>Adds the effects of an item of the books to this card. Its name, description and Stat increases stay yours.</small></label><datalist id="gearNames"></datalist>
+      <label class="form-field" id="equipmentEditorVariantField" hidden><span id="equipmentEditorVariantLabel"></span><select id="equipmentEditorVariant"></select></label>
+      <label class="form-field"><span>DESCRIPTION</span><textarea id="equipmentEditorDescription" rows="3" maxlength="500" placeholder="Describe this equipment…"></textarea></label>
+      <label class="form-field"><span>SOCKET CATEGORY</span><select id="equipmentEditorCategory" required></select><small id="equipmentEditorCategoryNote"></small></label>
+      <section class="form-section" aria-labelledby="equipmentEditorBonusTitle">
+        <div class="form-section-head"><div><span class="eyebrow">COMBAT PROFILE</span><h3 id="equipmentEditorBonusTitle">Stat Increases</h3></div><button class="equipment-editor-add-bonus" type="button" data-add-editor-bonus>＋ ADD STAT</button></div>
         <div id="equipmentEditorBonuses"></div>
       </section>
-      <section class="equipment-editor-bonus-section" aria-labelledby="equipmentEditorWeaponTitle">
-        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">ATTACKS</span><h3 id="equipmentEditorWeaponTitle">Weapon</h3></div></div>
+      <section class="form-section" aria-labelledby="equipmentEditorWeaponTitle">
+        <div class="form-section-head"><div><span class="eyebrow">ATTACKS</span><h3 id="equipmentEditorWeaponTitle">Weapon</h3></div></div>
         <div class="equipment-editor-weapon" id="equipmentEditorWeapon"></div>
       </section>
       <p class="equipment-editor-error" id="equipmentEditorError" role="alert" hidden></p>
-      <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-equipment-editor>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE EQUIPMENT</button></footer>
+      <footer class="window-actions"><button type="button" data-close-equipment-editor>CANCEL</button><button type="submit" class="is-primary">SAVE EQUIPMENT</button></footer>
     </form>
   </dialog>
-  <dialog id="pokemonDialog" class="equipment-card-dialog" aria-labelledby="pokemonDialogTitle">
-    <form id="pokemonForm" class="equipment-card-form" novalidate>
-      <header class="equipment-card-form-head">
+  <dialog id="pokemonDialog" class="window" aria-labelledby="pokemonDialogTitle">
+    <form id="pokemonForm" class="window-body" novalidate>
+      <header class="window-head">
         <div><span class="eyebrow">POKÉMON RECORD</span><h2 id="pokemonDialogTitle">New Pokémon</h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-pokemon-form aria-label="Close the Pokémon form">×</button>
+        <button class="window-close" type="button" data-close-pokemon-form aria-label="Close the Pokémon form">×</button>
       </header>
-      <div class="pokemon-form-grid">
-        <label class="equipment-editor-field"><span>SPECIES</span><input name="species" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"></label>
-        <label class="equipment-editor-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
-        <label class="equipment-editor-field"><span>LEVEL</span><input name="level" type="number" inputmode="numeric" min="1" max="100"></label>
-        <label class="equipment-editor-field"><span>TOTAL EXPERIENCE</span><input name="experience" type="number" inputmode="numeric" min="0"></label>
-        <div class="equipment-editor-field"><label for="pokemonNature">NATURE</label><span class="pokemon-nature-field"><select name="nature" id="pokemonNature"></select><button type="button" class="pokemon-action" data-roll-nature>ROLL 2D6</button></span></div>
-        <label class="equipment-editor-field"><span>GENDER</span><select name="gender"></select></label>
-        <label class="equipment-editor-field"><span>HELD ITEM</span><input name="heldItem" type="text" list="itemNames" maxlength="60" autocomplete="off"></label>
-        <label class="equipment-editor-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6"></label>
+      <div class="form-grid">
+        <label class="form-field"><span>SPECIES</span><input name="species" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"></label>
+        <label class="form-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
+        <label class="form-field"><span>LEVEL</span><input name="level" type="number" inputmode="numeric" min="1" max="100"></label>
+        <label class="form-field"><span>TOTAL EXPERIENCE</span><input name="experience" type="number" inputmode="numeric" min="0"></label>
+        <div class="form-field"><label for="pokemonNature">NATURE</label><span class="field-with-button"><select name="nature" id="pokemonNature"></select><button type="button" class="pokemon-action" data-roll-nature>ROLL 2D6</button></span></div>
+        <label class="form-field"><span>GENDER</span><select name="gender"></select></label>
+        <label class="form-field"><span>HELD ITEM</span><input name="heldItem" type="text" list="itemNames" maxlength="60" autocomplete="off"></label>
+        <label class="form-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6"></label>
       </div>
-      <label class="pokemon-check-field is-shiny"><input name="shiny" type="checkbox"> Shiny</label>
-      <section class="equipment-editor-bonus-section" aria-labelledby="pokemonVitaminsTitle">
-        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">BASE STATS · 5 PER POKÉMON</span><h3 id="pokemonVitaminsTitle">Vitamins used</h3></div></div>
+      <label class="check-field is-shiny"><input name="shiny" type="checkbox"> Shiny</label>
+      <section class="form-section" aria-labelledby="pokemonVitaminsTitle">
+        <div class="form-section-head"><div><span class="eyebrow">BASE STATS · 5 PER POKÉMON</span><h3 id="pokemonVitaminsTitle">Vitamins used</h3></div></div>
         <div class="pokemon-vitamins" id="pokemonVitamins"></div>
       </section>
-      <section class="equipment-editor-bonus-section" aria-labelledby="pokemonBackgroundTitle">
-        <div class="equipment-editor-bonus-head"><div><span class="eyebrow">ONE TO THREE SKILLS EACH WAY · OPTIONAL</span><h3 id="pokemonBackgroundTitle">Skill Background</h3></div></div>
-        <label class="equipment-editor-field"><span>BACKGROUND NAME</span><input name="backgroundName" type="text" maxlength="60" autocomplete="off"></label>
-        <div class="pokemon-form-grid pokemon-background" id="pokemonBackground"></div>
+      <section class="form-section" aria-labelledby="pokemonBackgroundTitle">
+        <div class="form-section-head"><div><span class="eyebrow">ONE TO THREE SKILLS EACH WAY · OPTIONAL</span><h3 id="pokemonBackgroundTitle">Skill Background</h3></div></div>
+        <label class="form-field"><span>BACKGROUND NAME</span><input name="backgroundName" type="text" maxlength="60" autocomplete="off"></label>
+        <div class="form-grid pokemon-background" id="pokemonBackground"></div>
         <details class="rules-entry" id="pokemonAssigned"><summary>Skills assigned by the Game Master</summary><div class="pokemon-vitamins" id="pokemonAssignedSkills"></div></details>
       </section>
       <details class="rules-entry" id="pokemonInheritanceSection"><summary>Inheritance Move List <small>for a Pokémon hatched from an egg</small></summary><div class="inheritance-field" id="pokemonInheritance"></div></details>
-      <label class="equipment-editor-field"><span>PICTURE · OPTIONAL</span><input name="image" type="url" pattern="https://.+" maxlength="500" autocomplete="off" placeholder="https://…" title="An address that starts with https://"><small>The address of your own picture. Leave it empty for the one of the species.</small></label>
-      <label class="equipment-editor-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
-      <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-close-pokemon-form>CANCEL</button><button type="submit" class="equipment-editor-save">SAVE POKÉMON</button></footer>
+      <label class="form-field"><span>PICTURE · OPTIONAL</span><input name="image" type="url" pattern="https://.+" maxlength="500" autocomplete="off" placeholder="https://…" title="An address that starts with https://"><small>The address of your own picture. Leave it empty for the one of the species.</small></label>
+      <label class="form-field"><span>NOTES</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+      <footer class="window-actions"><button type="button" data-close-pokemon-form>CANCEL</button><button type="submit" class="is-primary">SAVE POKÉMON</button></footer>
     </form>
   </dialog>
-  <dialog id="growthDialog" class="equipment-card-dialog" aria-labelledby="growthTitle">
-    <div class="growth-body">
-      <header class="equipment-card-form-head">
+  <dialog id="growthDialog" class="window" aria-labelledby="growthTitle">
+    <div class="window-body">
+      <header class="window-head">
         <div><span class="eyebrow">EXPERIENCE & EVOLUTION</span><h2 id="growthTitle"></h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-growth aria-label="Close">×</button>
+        <button class="window-close" type="button" data-close-growth aria-label="Close">×</button>
       </header>
       <div id="growthContent"></div>
     </div>
   </dialog>
-  <dialog id="trainingDialog" class="equipment-card-dialog" aria-labelledby="trainingTitle">
-    <div class="growth-body">
-      <header class="equipment-card-form-head">
+  <dialog id="trainingDialog" class="window" aria-labelledby="trainingTitle">
+    <div class="window-body">
+      <header class="window-head">
         <div><span class="eyebrow">POKÉMON EXPERIENCE</span><h2 id="trainingTitle">Training &amp; Experience</h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-training aria-label="Close">×</button>
+        <button class="window-close" type="button" data-close-training aria-label="Close">×</button>
       </header>
       <div class="training-content" id="trainingContent"></div>
     </div>
   </dialog>
-  <dialog id="nurseryDialog" class="equipment-card-dialog" aria-labelledby="nurseryTitle">
-    <div class="growth-body">
-      <header class="equipment-card-form-head">
+  <dialog id="nurseryDialog" class="window" aria-labelledby="nurseryTitle">
+    <div class="window-body">
+      <header class="window-head">
         <div><span class="eyebrow">EGGS &amp; BREEDING</span><h2 id="nurseryTitle">Eggs</h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-nursery aria-label="Close">×</button>
+        <button class="window-close" type="button" data-close-nursery aria-label="Close">×</button>
       </header>
       <div class="training-content" id="nurseryContent"></div>
     </div>
   </dialog>
-  <dialog id="captureDialog" class="equipment-card-dialog" aria-labelledby="captureTitle">
-    <div class="growth-body">
-      <header class="equipment-card-form-head">
+  <dialog id="captureDialog" class="window" aria-labelledby="captureTitle">
+    <div class="window-body">
+      <header class="window-head">
         <div><span class="eyebrow">WILD POKÉMON</span><h2 id="captureTitle">Capture</h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-capture aria-label="Close">×</button>
+        <button class="window-close" type="button" data-close-capture aria-label="Close">×</button>
       </header>
       <div class="training-content" id="captureContent"></div>
     </div>
   </dialog>
-  <dialog id="learnDialog" class="equipment-card-dialog learn-dialog" aria-labelledby="learnTitle">
+  <dialog id="learnDialog" class="window learn-dialog" aria-labelledby="learnTitle">
     <div class="learn-body">
-      <header class="equipment-card-form-head">
+      <header class="window-head">
         <div><span class="eyebrow" id="learnEyebrow">MOVES</span><h2 id="learnTitle"></h2></div>
-        <button class="equipment-card-form-close" type="button" data-close-learn aria-label="Close the list">×</button>
+        <button class="window-close" type="button" data-close-learn aria-label="Close the list">×</button>
       </header>
-      <label class="equipment-editor-field"><span id="learnCount" aria-live="polite"></span><input id="learnSearch" type="search" autocomplete="off" aria-label="Search"><small id="learnHint">A search also finds what isn't in the lists of the species, for what a Feature or the Game Master gives.</small></label>
+      <label class="form-field"><span id="learnCount" aria-live="polite"></span><input id="learnSearch" type="search" autocomplete="off" aria-label="Search"><small id="learnHint">A search also finds what isn't in the lists of the species, for what a Feature or the Game Master gives.</small></label>
       <div class="learn-list" id="learnList"></div>
     </div>
   </dialog>
-  <dialog id="featureRulesDialog" class="wallpaper-dialog feature-rules-dialog" aria-labelledby="featureRulesTitle">
-    <form method="dialog" class="wallpaper-dialog-head"><span class="eyebrow" id="featureRulesTitle">RULES</span><button type="button" class="ghost feature-rules-back" id="featureRulesBack" hidden>‹ BACK</button><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
-    <div id="featureRulesContent"></div>
+  <dialog id="featureRulesDialog" class="window feature-rules-dialog" aria-labelledby="featureRulesTitle">
+    <div class="window-body">
+      <form method="dialog" class="window-head"><span class="eyebrow" id="featureRulesTitle">RULES</span><button type="button" class="feature-rules-back" id="featureRulesBack" hidden>‹ BACK</button><button class="window-close" value="close" aria-label="Close">×</button></form>
+      <div id="featureRulesContent"></div>
+    </div>
   </dialog>
-  <dialog id="wallpaperDialog" class="wallpaper-dialog" aria-labelledby="wallpaperTitle">
-    <form method="dialog" class="wallpaper-dialog-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="ghost wallpaper-close" value="close" aria-label="Close">×</button></form>
-    <div class="wallpaper-preview" id="wallpaperPreview"><span id="wallpaperPreviewEmpty">NO CUSTOM BACKGROUND</span></div>
-    <p class="wallpaper-description">Browse the built-in background library or choose a personal image. A layered dark gradient blends it into the interface while keeping panels readable.</p>
-    <label class="wallpaper-search"><span>BACKGROUND LIBRARY</span><input id="wallpaperSearch" type="search" placeholder="Search by name, category or tag…" autocomplete="off"></label>
-    <div class="wallpaper-gallery" id="wallpaperGallery" aria-live="polite"></div><p class="wallpaper-gallery-empty" id="wallpaperGalleryEmpty">NO BACKGROUNDS IN THE LIBRARY YET</p>
-    <div class="wallpaper-controls">
-      <label class="wallpaper-upload primary" for="wallpaperInput">＋ CHOOSE IMAGE<input id="wallpaperInput" type="file" accept="image/*" hidden></label>
-      <label class="wallpaper-intensity"><span>IMAGE INTENSITY <strong id="wallpaperIntensityValue">26%</strong></span><input id="wallpaperIntensity" type="range" min="0" max="100" value="26" step="1"></label>
-      <button class="ghost wallpaper-reset" id="wallpaperReset" type="button">RESTORE DEFAULT</button>
+  <dialog id="wallpaperDialog" class="window wallpaper-dialog" aria-labelledby="wallpaperTitle">
+    <div class="window-body">
+      <form method="dialog" class="window-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="window-close" value="close" aria-label="Close">×</button></form>
+      <div class="wallpaper-preview" id="wallpaperPreview"><span id="wallpaperPreviewEmpty">NO CUSTOM BACKGROUND</span></div>
+      <p class="wallpaper-description">Browse the built-in background library or choose a personal image. A layered dark gradient blends it into the interface while keeping panels readable.</p>
+      <label class="form-field"><span>BACKGROUND LIBRARY</span><input id="wallpaperSearch" type="search" placeholder="Search by name, category or tag…" autocomplete="off"></label>
+      <div class="wallpaper-gallery" id="wallpaperGallery" aria-live="polite"></div><p class="wallpaper-gallery-empty" id="wallpaperGalleryEmpty">NO BACKGROUNDS IN THE LIBRARY YET</p>
+      <div class="wallpaper-controls">
+        <label class="wallpaper-upload" for="wallpaperInput">＋ CHOOSE IMAGE<input id="wallpaperInput" type="file" accept="image/*" hidden></label>
+        <label class="wallpaper-intensity"><span>IMAGE INTENSITY <strong id="wallpaperIntensityValue">26%</strong></span><input id="wallpaperIntensity" type="range" min="0" max="100" value="26" step="1"></label>
+        <button class="wallpaper-reset" id="wallpaperReset" type="button">RESTORE DEFAULT</button>
+      </div>
     </div>
   </dialog>
   <script src="assets/backgrounds/manifest.js"></script>

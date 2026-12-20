@@ -18,7 +18,7 @@ function sheet({ stored = null, full = false } = {}) {
   const state = { name: 'Old', avatarData: 'old', classes: [{ name: 'Druid' }], leftover: true };
   const api = vm.runInNewContext(source, {
     state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
-    DEFAULT_STATE: { avatarData: '', classes: [], skills: {} },
+    DEFAULT_STATE: { avatarData: '', classes: [], skills: { Combat: 'Untrained', Command: 'Untrained' } },
     $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
     DEFAULT_RULES_KEY: 'rules', rulesCatalog: { versions: [{ id: 'base' }] }, window: { PTUVersionEngine: globalThis.PTUVersionEngine }, useRules() {},
     normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0, normalizePokemonRoster() {}, normalizeNotes() {},
@@ -33,11 +33,17 @@ function sheet({ stored = null, full = false } = {}) {
 test('applying a Trainer keeps nothing from the previous one', () => {
   const { applyTrainerData, state, inputs } = sheet();
   applyTrainerData({ name: 'Lisa' });
-  assert.deepEqual(JSON.parse(JSON.stringify(state)), { avatarData: '', classes: [], skills: {}, name: 'Lisa', statMilestones: {}, rulesVersion: 'base' });
+  assert.deepEqual(JSON.parse(JSON.stringify(state)), { avatarData: '', classes: [], skills: { Combat: 'Untrained', Command: 'Untrained' }, name: 'Lisa', statMilestones: {}, rulesVersion: 'base' });
   assert.equal(inputs.name.value, 'Lisa');
   state.classes.push({ name: 'Rider' });
   applyTrainerData({});
   assert.equal(state.classes.length, 0, 'defaults are copied, never shared');
+});
+
+test('a file that leaves out some Skills gets them all', () => {
+  const { applyTrainerData, state } = sheet();
+  applyTrainerData({ skills: { Combat: 'Adept' } });
+  assert.deepEqual({ ...state.skills }, { Combat: 'Adept', Command: 'Untrained' });
 });
 
 test('a Druid Oath saved before Class choices were shared is kept', () => {

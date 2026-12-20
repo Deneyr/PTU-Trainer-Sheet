@@ -237,7 +237,7 @@ function renderStats(){
   const detailTitle=`Stat points: ${allocated} allocated${bonuses[n]?`, +${bonuses[n]} from Features`:''}${equipmentBonuses[n]?`, +${equipmentBonuses[n]} from equipped gear`:''}`;
   return `<div class="combat-stat ${bad?'invalid':''}" style="--stat-fill:${userFill+featureFill+equipmentFill}%"><div class="combat-stat-top"><label>${label}</label><strong title="${detailTitle}">${effective[n]}</strong></div><div class="stat-control-row"><div class="stat-track" role="meter" aria-label="${esc(n)} effective value; ${allocated} allocated, ${bonuses[n]} from Features, and ${equipmentBonuses[n]} from equipped gear" aria-valuemin="0" aria-valuemax="${highest}" aria-valuenow="${effective[n]}"><span class="stat-user-fill" style="width:${userFill}%"></span><span class="stat-feature-fill" style="left:${userFill}%;width:${featureFill}%"></span><span class="stat-equipment-fill" style="left:${userFill+featureFill}%;width:${equipmentFill}%"></span></div><div class="stat-stepper"><button type="button" data-stat-step="${n}" data-delta="-1" aria-label="Decrease ${esc(n)}" ${extra<=0?'disabled':''}>−</button><button type="button" data-stat-step="${n}" data-delta="1" aria-label="Increase ${esc(n)}" ${allocation.canRaise(n)?'':'disabled'}>+</button></div></div></div>`;
  }).join('');
- $('allocatedPoints').textContent=`${used} / ${budget}`;$('allocationMessage').textContent=used===budget?'ALLOCATION COMPLETE':used>budget?'OVER ALLOCATED':`POINTS REMAINING: ${budget-used}${attackLeft?` · ${attackLeft} FOR ATTACK OR SP. ATTACK`:''}`;$('allocationMessage').style.color=used>budget?'var(--red)':'var(--muted)';renderRadar();
+ $('allocatedPoints').textContent=`${used} / ${budget}`;$('allocationMessage').textContent=used===budget?'ALLOCATION COMPLETE':used>budget?'OVER ALLOCATED':`POINTS REMAINING: ${budget-used}${attackLeft?` · ${attackLeft} FOR ATTACK OR SP. ATTACK`:''}`;$('allocationMessage').style.color=used>budget?'var(--red-67)':'var(--slate-84)';renderRadar();
  const milestoneHtml=milestoneChoices().map(m=>`<label class="stat-milestone"><span>LEVEL ${m.level} BONUS</span><select data-stat-milestone="${m.level}"><option value="">CHOOSE BONUS…</option>${m.choices.map(v=>`<option value="${v}" ${state.statMilestones?.[m.level]===v?'selected':''}>${v==='stats'?'Additional Stat Points':v==='edges'?'2 Edges':'1 General Feature'}</option>`).join('')}</select></label>`).join('');
  const box=$('statMilestoneControls');if(box)box.innerHTML=milestoneHtml;
  $('statsValidation').innerHTML=(used!==budget?`<div class="validation-item">${used>budget?`${used-budget} point(s) over budget`:`${budget-used} additional points unallocated`}.</div>`:'')+(freeExcess?`<div class="validation-item">The ${allocation.attack} Stat points of your milestones must go to Attack or Special Attack: ${freeExcess} point(s) too many are spent on the other Stats.</div>`:'')+STAT_NAMES.filter(n=>allocatedStatExtra(n)>limits[n]||allocatedStatExtra(n)<0).map(n=>`<div class="validation-item">${esc(n)}: allocation is outside the current per-stat limit of ${limits[n]} additional points.</div>`).join('')+milestoneChoices().filter(m=>!state.statMilestones?.[m.level]).map(m=>`<div class="validation-item">Choose the Level ${m.level} Trainer milestone bonus.</div>`).join('');
@@ -1440,8 +1440,8 @@ function renderEquipmentEditorVariant(selected=''){
 }
 function renderEquipmentEditorWeapon(){
  const {WEAPON_TYPES,weaponRanks}=window.PTUEquipmentEngine,weapon=equipmentEditorWeapon,{skill,ranks}=weaponRanks(weapon,catalogFor('moves'));
- const moveField=(rank,index)=>`<label class="equipment-editor-field"><span>${rank.toUpperCase()} MOVE</span><select data-editor-weapon-move="${index}"><option value="">NONE</option>${catalogFor('moves').filter(move=>move.weaponRank===rank&&Boolean(move.arcane)===weapon.arcane).map(move=>`<option value="${esc(move.id)}" ${weapon.moves[index]===move.id?'selected':''}>${esc(move.name)}${move.limitation&&move.limitation!=='None'?` · ${esc(move.limitation)}`:''}</option>`).join('')}</select></label>`;
- $('equipmentEditorWeapon').innerHTML=`<label class="equipment-editor-field"><span>WEAPON TYPE</span><select data-editor-weapon-type><option value="">NOT A WEAPON</option>${WEAPON_TYPES.map(type=>`<option value="${type}" ${weapon?.type===type?'selected':''}>${type}</option>`).join('')}</select></label>${weapon?`<label class="equipment-editor-field"><span>KIND</span><select data-editor-weapon-kind><option value="">Weapon</option><option value="arcane" ${weapon.arcane?'selected':''}>Arcane Weapon</option></select></label>${ranks.map(moveField).join('')}<p>A Simple Weapon grants one Move, at ${ranks[0]} ${skill}, and a Fine Weapon a second one, at ${ranks[1]}.${weapon.arcane?' Wielding it requires the Feature Arcane Training (GoT p. 44).':''}</p>`:''}`;
+ const moveField=(rank,index)=>`<label class="form-field"><span>${rank.toUpperCase()} MOVE</span><select data-editor-weapon-move="${index}"><option value="">NONE</option>${catalogFor('moves').filter(move=>move.weaponRank===rank&&Boolean(move.arcane)===weapon.arcane).map(move=>`<option value="${esc(move.id)}" ${weapon.moves[index]===move.id?'selected':''}>${esc(move.name)}${move.limitation&&move.limitation!=='None'?` · ${esc(move.limitation)}`:''}</option>`).join('')}</select></label>`;
+ $('equipmentEditorWeapon').innerHTML=`<label class="form-field"><span>WEAPON TYPE</span><select data-editor-weapon-type><option value="">NOT A WEAPON</option>${WEAPON_TYPES.map(type=>`<option value="${type}" ${weapon?.type===type?'selected':''}>${type}</option>`).join('')}</select></label>${weapon?`<label class="form-field"><span>KIND</span><select data-editor-weapon-kind><option value="">Weapon</option><option value="arcane" ${weapon.arcane?'selected':''}>Arcane Weapon</option></select></label>${ranks.map(moveField).join('')}<p>A Simple Weapon grants one Move, at ${ranks[0]} ${skill}, and a Fine Weapon a second one, at ${ranks[1]}.${weapon.arcane?' Wielding it requires the Feature Arcane Training (GoT p. 44).':''}</p>`:''}`;
 }
 // Starts the card from the item: whatever the player already wrote is kept.
 function fillEquipmentEditor(){
@@ -1496,7 +1496,7 @@ function openEquipmentEditor(cardId=null){
  categorySelect.disabled=equipped;
  $('equipmentEditorCategoryNote').textContent=equipped?'Unequip this card before changing its category.':'Categories follow the sockets currently on the Trainer.';
  $('equipmentEditorError').hidden=true;
- document.querySelector('.equipment-editor-save').textContent=card?'SAVE CHANGES':'SAVE EQUIPMENT';
+ $('equipmentCardForm').querySelector('[type=submit]').textContent=card?'SAVE CHANGES':'SAVE EQUIPMENT';
  renderEquipmentEditorBonuses();
  $('equipmentCardDialog').showModal();
  $('equipmentEditorName').focus();
@@ -1736,6 +1736,8 @@ function applyTrainerData(data){
  Object.keys(state).forEach(key=>delete state[key]);
  Object.assign(state,structuredClone(DEFAULT_STATE),data);
  state.statMilestones=state.statMilestones||{};
+ // A file may leave out some Skills: every rule needs them all.
+ state.skills={...DEFAULT_STATE.skills,...state.skills};
  state.rulesVersion=window.PTUVersionEngine.startingVersion(rulesCatalog,data,preferredRules());
  useRules();
  normalizeClassChoices();
@@ -1758,6 +1760,22 @@ function load(){
 }
 document.addEventListener('change',e=>{let t=e.target;if(t.dataset.trainerMoveName!==undefined){refreshPrerequisiteViews();return;}if(t.dataset.inventoryName!==undefined){sortInventoryItem(state.equipmentInventory[t.dataset.inventoryName]);return;}if(t.dataset.inventorySort!==undefined){state.equipmentInventory[t.dataset.inventorySort].category=t.value;renderInventory();save();return;}if(t.dataset.pickFeature){setPick(t.dataset.pickFeature,t.dataset.pickId,Number(t.dataset.pickSlot),t.value,state.classes[t.dataset.pickClass]);refreshPrerequisiteViews();save();return;}if(t.id==='hpValue'){renderDerived();save()}if(t.dataset.statMilestone){state.statMilestones=state.statMilestones||{};state.statMilestones[t.dataset.statMilestone]=t.value;renderStats();renderProgressionCounts();['classes','edges','features'].forEach(renderEntries);save()}if(t.dataset.skill){state.skills[t.dataset.skill]=t.value;renderSkills();renderDerived();refreshPrerequisiteViews();save()}if(t.dataset.stat){let n=t.dataset.stat,base=n==='HP'?10:5,extra=+t.value;state.stats[n]=base+extra;renderStats();renderDerived()}if(t.dataset.entry){const collection=state[t.dataset.entry],entry=collection[+t.dataset.index];if(t.dataset.key==='name'&&String(entry?.name||'').trim())return;if(t.dataset.entry==='classes'&&/^choice/.test(t.dataset.key)){if(setClassChoice(entry,t.dataset.key,t.value))prunePicks();}else entry[t.dataset.key]=t.dataset.key==='level'?Math.max(1,+t.value):t.value;if(/^(choice|statChoice|milestoneStat)/.test(t.dataset.key)){renderStats();renderDerived();refreshPrerequisiteViews()}else if(t.dataset.key==='name'&&t.dataset.entry==='features')refreshPrerequisiteViews();else if(t.dataset.key==='name'&&(t.dataset.entry==='classes'||t.dataset.entry==='edges')){refreshPrerequisiteViews();if(t.dataset.entry==='edges'){renderSkills();renderDerived()}}else if(t.dataset.entry==='edges'&&['skillName','skillCategory','skillNameA','skillNameB','type'].includes(t.dataset.key)){refreshPrerequisiteViews();renderSkills();renderDerived()}else if(t.dataset.key==='name')renderEntries(t.dataset.entry)}save()});
 document.addEventListener('input',e=>{if(e.target.id==='hpValue'){fitHpInput();const n=Number(e.target.value);if(Number.isFinite(n)){state.hp=Math.max(0,Math.min(effectiveMaxHP(),Math.floor(n)));const base=maxHP(),limit=effectiveMaxHP();$('hpCurrentSegment').style.width=`${base?state.hp/base*100:0}%`;$('hpRecoverableSegment').style.width=`${base?(limit-state.hp)/base*100:0}%`;save();}}if(e.target.id==='money'||TRAINER_TEXT_FIELDS.includes(e.target.id)){save();if(e.target.id==='weight')renderWeightClass()}});
+// Enter confirms the field it is typed in. A form with a submit button already does it, and a text area keeps Enter for its new lines.
+const TYPED_FIELDS='input:not([type=checkbox],[type=radio],[type=range],[type=file])';
+function confirmField(field){
+ const addButton=field.closest('.build-add')?.querySelector('button');
+ // The list is drawn again: the new field is ready for the next name.
+ if(addButton){addButton.click();$(field.id)?.focus({preventScroll:true});return;}
+ // Leaving a field saves it. The active one can be its copy, when its panel was just drawn again.
+ if(document.activeElement?.matches(TYPED_FIELDS))document.activeElement.blur();
+}
+document.addEventListener('keydown',event=>{
+ const field=event.target;
+ if(event.key!=='Enter'||event.repeat||event.isComposing||event.defaultPrevented)return;
+ if(!field.matches?.(TYPED_FIELDS)||field.form?.querySelector('[type=submit]'))return;
+ // The browser first fills the field with the suggestion that Enter chose in its list.
+ setTimeout(()=>confirmField(field));
+});
 const equipmentWorkspace=$('dashboard');
 const equipmentBoard=document.querySelector('.equipment-board');
 let equipmentLayoutMobile=window.matchMedia('(max-width:620px)').matches;
@@ -2504,7 +2522,7 @@ function openPokemonForm(pokemon,speciesName=''){
  const fields=pokemonForm.elements,chart=window.PTU_CATALOG.experienceChart,experience=pokemon?.experience??0;
  $('pokemonDialogTitle').textContent=pokemon?`Edit ${pokemon.nickname||pokemonView(pokemon).name}`:'New Pokémon';
  fields.nature.innerHTML=`<option value="">Choose a Nature…</option>${catalogFor('natures').map(nature=>`<option value="${esc(nature.id)}">${esc(natureLabel(nature))}</option>`).join('')}`;
- $('pokemonVitamins').innerHTML=catalogFor('items').filter(item=>item.baseStat||item.tutorPoints).map(item=>`<label class="equipment-editor-field"><span>${esc(item.name)} · ${item.baseStat?esc(STAT_LABELS[item.baseStat]):`${item.tutorPoints} TP`}</span><input type="number" inputmode="numeric" min="0" max="99" data-vitamin="${esc(item.id)}" value="${Number(pokemon?.vitamins[item.id])||0}"></label>`).join('');
+ $('pokemonVitamins').innerHTML=catalogFor('items').filter(item=>item.baseStat||item.tutorPoints).map(item=>`<label class="form-field"><span>${esc(item.name)} · ${item.baseStat?esc(STAT_LABELS[item.baseStat]):`${item.tutorPoints} TP`}</span><input type="number" inputmode="numeric" min="0" max="99" data-vitamin="${esc(item.id)}" value="${Number(pokemon?.vitamins[item.id])||0}"></label>`).join('');
  Object.entries({species:pokemon?pokemonView(pokemon).name:speciesName,nickname:pokemon?.nickname??'',level:pokemonEngine.levelFor(chart,experience),experience,nature:pokemon?.nature??'',loyalty:pokemon?.loyalty??pokemonEngine.LOYALTY.start,heldItem:pokemon?.heldItem??'',image:pokemon?.image??'',notes:pokemon?.notes??''}).forEach(([name,value])=>{fields[name].value=value;});
  fillPokemonSkills(pokemon);fillInheritance(pokemon);fields.shiny.checked=Boolean(pokemon?.shiny);renderPokemonGenders(pokemon?.gender);fields.species.setCustomValidity('');
  pokemonDialog.showModal();(pokemon||speciesName?fields.nickname:fields.species).focus();
@@ -2514,8 +2532,8 @@ function fillPokemonSkills(pokemon){
  const names=SKILLS.map(([name])=>name),background=pokemon?.background,printed=pokemon&&pokemonView(pokemon).species?.skills||{};
  const select=(kind,index)=>`<select name="${kind}" aria-label="Skill ${kind} ${index+1}"><option value="">—</option>${names.map(name=>`<option ${background?.[kind][index]===name?'selected':''}>${name}</option>`).join('')}</select>`;
  pokemonForm.elements.backgroundName.value=background?.name||'';
- $('pokemonBackground').innerHTML=[['raised','RAISED BY ONE RANK'],['lowered','LOWERED BY ONE RANK']].map(([kind,label])=>`<div class="equipment-editor-field"><span>${label}</span>${[0,1,2].map(index=>select(kind,index)).join('')}</div>`).join('');
- $('pokemonAssignedSkills').innerHTML=names.filter(name=>!['Athletics','Acrobatics','Combat','Stealth','Perception','Focus'].includes(name)).map(name=>`<label class="equipment-editor-field"><span>${name}</span><input type="text" data-assigned-skill="${name}" maxlength="6" pattern="[1-6]d6([+\\-]\\d+)?" title="A roll such as 3d6+2" placeholder="${esc(printed[name]||'—')}" value="${esc(pokemon?.skills[name]||'')}"></label>`).join('');
+ $('pokemonBackground').innerHTML=[['raised','RAISED BY ONE RANK'],['lowered','LOWERED BY ONE RANK']].map(([kind,label])=>`<div class="form-field"><span>${label}</span>${[0,1,2].map(index=>select(kind,index)).join('')}</div>`).join('');
+ $('pokemonAssignedSkills').innerHTML=names.filter(name=>!['Athletics','Acrobatics','Combat','Stealth','Perception','Focus'].includes(name)).map(name=>`<label class="form-field"><span>${name}</span><input type="text" data-assigned-skill="${name}" maxlength="6" pattern="[1-6]d6([+\\-]\\d+)?" title="A roll such as 3d6+2" placeholder="${esc(printed[name]||'—')}" value="${esc(pokemon?.skills[name]||'')}"></label>`).join('');
  $('pokemonAssigned').open=Boolean(pokemon&&Object.keys(pokemon.skills).length);
 }
 // The Inheritance Move List of a Pokémon (Core p. 213). Each Move is ticked, and one is added from the lists of the species.
@@ -2523,7 +2541,7 @@ function inheritanceChip({id,name}){return `<label class="inheritance-move"><inp
 function inheritanceMarkup(species,moves){
  const family=lineage(species),named=ids=>[...new Set(ids)].map(id=>listElement('move',{id})).sort((a,b)=>a.name.localeCompare(b.name));
  const groups=[['Egg Moves','eggMoves'],['TM Moves','tmMoves'],['TM/Tutor Moves','tmTutorMoves'],['Tutor Moves','tutorMoves']].map(([label,list])=>{const entries=named(family.flatMap(entry=>entry[list]||[]));return entries.length?`<optgroup label="${label}">${entries.map(({id,name})=>`<option value="${esc(id)}">${esc(name)}</option>`).join('')}</optgroup>`:'';}).join('');
- return `<div class="inheritance-moves" data-inheritance-list>${moves.map(inheritanceChip).join('')}</div><label class="equipment-editor-field"><span>ADD A MOVE</span><select data-add-inheritance ${groups?'':'disabled'}><option value="">${groups?'Choose…':'Choose a species first'}</option>${groups}</select></label>`;
+ return `<div class="inheritance-moves" data-inheritance-list>${moves.map(inheritanceChip).join('')}</div><label class="form-field"><span>ADD A MOVE</span><select data-add-inheritance ${groups?'':'disabled'}><option value="">${groups?'Choose…':'Choose a species first'}</option>${groups}</select></label>`;
 }
 function readInheritance(root){return [...root.querySelectorAll('[name=inheritance]:checked')].map(({value,dataset})=>({id:value,name:dataset.moveName}));}
 function addInheritance(select){
@@ -2535,7 +2553,7 @@ function addInheritance(select){
 function earlyInheritance(){return catalogFor('items').find(item=>item.firstInheritance);}
 function earlyInheritanceMarkup(level=pokemonEngine.FIRST_INHERITANCE){
  const book=earlyInheritance(),early=level<pokemonEngine.FIRST_INHERITANCE;
- return book||early?`<label class="pokemon-check-field"><input type="checkbox" name="firstInheritance" value="${early?level:book.firstInheritance}" ${early?'checked':''}> First one at Level ${early?level:book.firstInheritance}${book?` <small>${esc(book.name)}</small>`:''}</label>`:'';
+ return book||early?`<label class="check-field"><input type="checkbox" name="firstInheritance" value="${early?level:book.firstInheritance}" ${early?'checked':''}> First one at Level ${early?level:book.firstInheritance}${book?` <small>${esc(book.name)}</small>`:''}</label>`:'';
 }
 function fillInheritance(pokemon,moves=pokemon?.inheritance||[]){
  $('pokemonInheritance').innerHTML=inheritanceMarkup(editedSpecies(),moves)+earlyInheritanceMarkup(pokemon?.firstInheritance);
@@ -2663,7 +2681,7 @@ function pokeEdgeProblems(view,learning){
 function pokeEdgeCardMarkup(edge,index,view,learning){
  const {element,outOfRules,rank,granted}=edge,name=element?.name||edge.name,options=outOfRules?[]:pokeEdgeOptions(element,view,learning),value=pokeEdgeChoice(edge),known=options.some(option=>option.value===value),status=outOfRules||granted?null:pokeEdgeStatus(element,rank,view,learning);
  const cost=element?element.tutorPoints*rank:0,select=!outOfRules&&element.choice?`<select data-edge-choice="${index}" data-focus-key="edge-choice-${index}" aria-label="${esc(`${element.choice.label} of ${name}`)}"><option value="">Choose a ${esc(element.choice.label)}…</option>${value&&!known?`<option value="${esc(value)}" selected>${esc(value.split('|').at(-1))}: no longer qualifies</option>`:''}${options.map(option=>`<option value="${esc(option.value)}" ${option.value===value?'selected':''}>${esc(option.label)}</option>`).join('')}</select>`:'';
- return `<article class="pokemon-ability-card poke-edge-card"><p><strong>${outOfRules?esc(name):elementLink('pokeEdge',element.id)}</strong> ${esc([element?.tags&&`Rank ${rank}`,granted?'Free':`${cost} TP`,outOfRules&&'Not in these rules'].filter(Boolean).join(' · '))}</p>${select}<small>${esc(element?.effect||'')}</small>${status&&!status.ok?`<small class="${status.invalid?'is-unmet':'is-review'}">${esc(status.invalid?status.reason:`To check: ${status.review.join('; ')}`)}</small>`:''}<label class="pokemon-check-field"><input type="checkbox" data-edge-granted="${index}" data-focus-key="edge-granted-${index}" ${granted?'checked':''}> <small>Given by a Feature: free, without prerequisites</small></label><button type="button" class="pokemon-forget" data-edge-remove="${index}" aria-label="Remove ${esc(name)}" title="Remove ${esc(name)}">×</button></article>`;
+ return `<article class="pokemon-ability-card poke-edge-card"><p><strong>${outOfRules?esc(name):elementLink('pokeEdge',element.id)}</strong> ${esc([element?.tags&&`Rank ${rank}`,granted?'Free':`${cost} TP`,outOfRules&&'Not in these rules'].filter(Boolean).join(' · '))}</p>${select}<small>${esc(element?.effect||'')}</small>${status&&!status.ok?`<small class="${status.invalid?'is-unmet':'is-review'}">${esc(status.invalid?status.reason:`To check: ${status.review.join('; ')}`)}</small>`:''}<label class="check-field"><input type="checkbox" data-edge-granted="${index}" data-focus-key="edge-granted-${index}" ${granted?'checked':''}> <small>Given by a Feature: free, without prerequisites</small></label><button type="button" class="pokemon-forget" data-edge-remove="${index}" aria-label="Remove ${esc(name)}" title="Remove ${esc(name)}">×</button></article>`;
 }
 function pokeEdgesMarkup(view,learning){
  const {tutor}=learning,counter=(key,label,value,min)=>`<span class="tutor-counter">${label} <strong>${value}</strong><span class="counter-steps"><button type="button" data-tutor-step="${key}" data-delta="-1" data-focus-key="${key}-1" aria-label="Lower ${label}" ${value<=min?'disabled':''}>−</button><button type="button" data-tutor-step="${key}" data-delta="1" data-focus-key="${key}1" aria-label="Raise ${label}">＋</button></span></span>`;
@@ -2826,12 +2844,12 @@ function growthMarkup(view,learning,from){
  const inheriting=pokemon.inheritance.length?learning.inherited.limit-pokemonEngine.inheritanceLimit(from,pokemon.firstInheritance):0;
  const gained=level<=from?'':`<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),gains.abilities.length&&plural(gains.abilities.length,'Ability slot'),inheriting&&plural(inheriting,'Inheritance Move')].filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}${learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':''}${inheriting?'<button type="button" class="pokemon-action" data-learn="move">CHOOSE AN INHERITANCE MOVE</button>':''}</p>${moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${learning.moves.limit} known</small></h4><ul class="learn-rows">${moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('')}</ul>`:''}</section>`;
  const ready=({minLevel=0,move})=>!view.effects.stopsEvolution&&minLevel<=level&&(!move||known.some(({id})=>id===move));
- return `<form class="growth-experience" data-growth-experience><p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${progress.next===null?' MAX':` / ${progress.next}`}</strong></p><label class="equipment-editor-field"><span>EXPERIENCE GAINED</span><input name="amount" type="number" inputmode="numeric" step="1" required></label><button type="submit" class="pokemon-action is-primary">ADD</button></form>${gained}
+ return `<form class="growth-experience" data-growth-experience><p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${progress.next===null?' MAX':` / ${progress.next}`}</strong></p><label class="form-field"><span>EXPERIENCE GAINED</span><input name="amount" type="number" inputmode="numeric" step="1" required></label><button type="submit" class="pokemon-action is-primary">ADD</button></form>${gained}
  <section><h3>EVOLUTION</h3>${view.effects.stopsEvolution&&evolutions.length?`<p class="growth-stopped">With ${esc(view.effects.stopsEvolution)}, it may no longer undergo Evolution (Core p. 204).</p>`:''}${evolutions.map(({step,species:next,variant},index)=>`<article class="growth-evolution ${typeClass(next.types[0])}">${speciesArt(next.id,next.types[0],{shiny:pokemon.shiny,small:true})}<div><p><strong>${elementLink('species',next.id)}</strong> ${next.types.map(pokemonTypeTag).join(' ')}</p><small>${[...evolutionNeeds(step,view,known),variant&&`${elementLink('rule',next.rule)}: if the Game Master allows it`].filter(Boolean).join(' · ')||'No condition'}</small></div><button type="button" class="pokemon-action ${ready(step)?'is-primary':''}" data-evolve="${index}" aria-label="Evolve into ${esc(next.name)}">EVOLVE…</button></article>`).join('')||'<p class="pokemon-panel-empty">This species has no further evolution.</p>'}</section>`;
 }
 // The only automatic Experience of a Trainer: catching, hatching or evolving a species they did not own before (Core p. 461).
 function ownsSpecies(species){return state.pokemon.some(pokemon=>{const own=pokemonView(pokemon).species;return own&&(own.species||own.name)===(species?.species||species?.name);});}
-function newSpeciesField(species){return `<label class="pokemon-check-field"><input name="newSpecies" type="checkbox" ${ownsSpecies(species)?'':'checked'}> +1 Trainer Experience <small>For a species you did not own before (Core p. 461)</small></label>`;}
+function newSpeciesField(species){return `<label class="check-field"><input name="newSpecies" type="checkbox" ${ownsSpecies(species)?'':'checked'}> +1 Trainer Experience <small>For a species you did not own before (Core p. 461)</small></label>`;}
 function gainTrainerExperience(amount){state.experience=(Number(state.experience)||0)+amount;normalizeTrainerProgression();render();renderDerived();refreshPrerequisiteViews();save();}
 // Conditions of an evolution. The sheet checks the Level and the Move; the rest is for the Game Master.
 function evolutionNeeds(step,{level},known){
@@ -2850,11 +2868,11 @@ function evolutionMarkup(view,{moves},{step,species:next}){
  return `<form class="growth-form" data-growth-evolution>
  <p class="growth-needs">${evolutionNeeds(step,view,moves.entries).join(' · ')||'No condition'}</p>
  <h3>BASE STATS</h3><dl class="growth-stats">${STAT_NAMES.map(stat=>`<div><dt>${STAT_LABELS[stat]}</dt><dd>${stats[stat].base} → <strong>${after.stats[stat].base}</strong></dd></div>`).join('')}</dl>
- ${view.used?`<label class="pokemon-check-field"><input name="restat" type="checkbox" checked> Take back the ${view.used} Stat Points spent, to spread them again</label>`:''}
+ ${view.used?`<label class="check-field"><input name="restat" type="checkbox" checked> Take back the ${view.used} Stat Points spent, to spread them again</label>`:''}
  <h3>ABILITIES</h3>${changes?`<ul class="growth-abilities">${changes}</ul>`:'<p class="pokemon-panel-empty">No Ability chosen yet.</p>'}
- <h3>MOVES TO LEARN NOW <small>${moves.count} / ${moves.limit} known</small></h3>${offered.map(entry=>`<label class="pokemon-check-field"><input type="checkbox" name="move" value="${esc(entry.id)}"> ${esc(entry.element.name)} <small>${esc([moveOrigin(entry,after),entry.element.type,entry.element.damageClass].filter(Boolean).join(' · '))}</small></label>`).join('')||'<p class="pokemon-panel-empty">None.</p>'}${offered.length&&!step.minLevel?'<p class="pokemon-panel-empty">This evolution has no minimum Level: the Game Master says which of these it can learn.</p>':''}
+ <h3>MOVES TO LEARN NOW <small>${moves.count} / ${moves.limit} known</small></h3>${offered.map(entry=>`<label class="check-field"><input type="checkbox" name="move" value="${esc(entry.id)}"> ${esc(entry.element.name)} <small>${esc([moveOrigin(entry,after),entry.element.type,entry.element.damageClass].filter(Boolean).join(' · '))}</small></label>`).join('')||'<p class="pokemon-panel-empty">None.</p>'}${offered.length&&!step.minLevel?'<p class="pokemon-panel-empty">This evolution has no minimum Level: the Game Master says which of these it can learn.</p>':''}
  ${newSpeciesField(next)}
- <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-growth-back>BACK</button><button type="submit" class="equipment-editor-save">EVOLVE</button></footer></form>`;
+ <footer class="window-actions"><button type="button" data-growth-back>BACK</button><button type="submit" class="is-primary">EVOLVE</button></footer></form>`;
 }
 function evolvePokemon(pokemon,{species:next},{restat,abilityPlaces,moves}){
  const {species}=pokemonView(pokemon),link=(kind,{id,choice=''})=>({id,name:listElement(kind,{id}).name,choice});
@@ -2914,7 +2932,7 @@ function trainingRowMarkup(id,kind,extra){
 function trainingMarkup({rules:{limit,bonus,extras}}){
  const trainee=id=>trainingRowMarkup(id,'trainee',`<b data-training-gain="${esc(id)}"></b>`),by=({skill,source})=>source?`${skill}, ${source}`:skill;
  const fighter=id=>trainingRowMarkup(id,'fighter',`<input type="number" inputmode="numeric" min="0" data-fighter-amount="${esc(id)}" aria-label="Experience for ${esc(pokemonById(id).nickname||pokemonView(pokemonById(id)).name)}"><b data-fighter-gain="${esc(id)}"></b>`);
- const field=(name,label,value,more='')=>`<label class="equipment-editor-field"><span>${label}</span><input name="${name}" type="number" inputmode="decimal" value="${value}" ${more}></label>`;
+ const field=(name,label,value,more='')=>`<label class="form-field"><span>${label}</span><input name="${name}" type="number" inputmode="decimal" value="${value}" ${more}></label>`;
  const results=training.results.map(({id,name,amount,from,to})=>`<li><strong>${esc(name)}</strong> +${amount} EXP${to>from?` · Level ${from} → ${to} <button type="button" class="pokemon-action" data-see-growth="${esc(id)}" data-from="${from}">SEE THE LEVEL</button>`:''}</li>`).join('');
  return `${results?`<section class="growth-gains" role="status"><h3>EXPERIENCE GIVEN</h3><ul class="training-results">${results}</ul></section>`:''}
  <div class="training-percent">${field('percent','OTHER BONUS, IN %',0,'step="5"')}<small>For the Pokémon ticked, on top of the Edges and Features of this Trainer: Baby Food gives 20% at Level 15 or lower.</small></div>
@@ -2926,7 +2944,7 @@ function trainingMarkup({rules:{limit,bonus,extras}}){
   <div class="training-actions"><button type="button" class="pokemon-action" data-new-day title="Every Pokémon can be trained again, and the eggs are one day older">NEW DAY</button><button type="button" class="pokemon-action is-primary" data-train></button></div>
  </section>
  <section><h3>AFTER AN ENCOUNTER ${ruleLink('pokemon-experience')}</h3>
-  <div class="training-fields">${field('foes','DEFEATED POKÉMON · TOTAL LEVELS',0,'min="0"')}${field('foeTrainers','DEFEATED TRAINERS · TOTAL LEVELS',0,'min="0"')}${field('significance','SIGNIFICANCE · ×1 TO ×5',1,'min="0" step="0.5"')}${field('players','PLAYERS',1,'min="1"')}${field('share','YOUR EXPERIENCE','','min="0"')}</div>
+  <div class="form-grid">${field('foes','DEFEATED POKÉMON · TOTAL LEVELS',0,'min="0"')}${field('foeTrainers','DEFEATED TRAINERS · TOTAL LEVELS',0,'min="0"')}${field('significance','SIGNIFICANCE · ×1 TO ×5',1,'min="0" step="0.5"')}${field('players','PLAYERS',1,'min="1"')}${field('share','YOUR EXPERIENCE','','min="0"')}</div>
   <p class="training-note">The Levels of Trainers count double. Your Experience is calculated: type another amount if the Game Master gives one.</p>
   ${state.pokemonParty.length?`<ul class="learn-rows">${state.pokemonParty.map(fighter).join('')}</ul>`:''}
   <p class="is-review" id="shareWarning" hidden></p>
@@ -3033,16 +3051,16 @@ function changeDraft(changes){
 }
 function parentFieldMarkup(role,draft){
  const unfit=role==='mother'?'Male':'Female',own=state.pokemon.filter(pokemon=>pokemon.gender!==unfit),value=draft[role];
- return `<div class="equipment-editor-field"><label for="egg-${role}">${role==='mother'?'FEMALE':'MALE'}, OR THE ONE IN ITS ROLE</label><select id="egg-${role}" data-draft="${role}" data-focus-key="egg-${role}"><option value="">Choose…</option>${own.map(pokemon=>{const view=pokemonView(pokemon),mark={Female:' ♀',Male:' ♂'}[pokemon.gender]||'';return `<option value="${esc(pokemon.id)}" ${pokemon.id===value?'selected':''}>${esc(pokemon.nickname?`${pokemon.nickname} (${view.name})`:view.name)}${mark}</option>`;}).join('')}<option value="other" ${value==='other'?'selected':''}>Another Pokémon…</option></select>${value==='other'?`<input type="text" list="speciesNames" autocomplete="off" data-draft="${role}Species" data-focus-key="egg-${role}-species" value="${esc(draft[`${role}Species`])}" placeholder="Its species" aria-label="Species of the other Pokémon">`:''}</div>`;
+ return `<div class="form-field"><label for="egg-${role}">${role==='mother'?'FEMALE':'MALE'}, OR THE ONE IN ITS ROLE</label><select id="egg-${role}" data-draft="${role}" data-focus-key="egg-${role}"><option value="">Choose…</option>${own.map(pokemon=>{const view=pokemonView(pokemon),mark={Female:' ♀',Male:' ♂'}[pokemon.gender]||'';return `<option value="${esc(pokemon.id)}" ${pokemon.id===value?'selected':''}>${esc(pokemon.nickname?`${pokemon.nickname} (${view.name})`:view.name)}${mark}</option>`;}).join('')}<option value="other" ${value==='other'?'selected':''}>Another Pokémon…</option></select>${value==='other'?`<input type="text" list="speciesNames" autocomplete="off" data-draft="${role}Species" data-focus-key="egg-${role}-species" value="${esc(draft[`${role}Species`])}" placeholder="Its species" aria-label="Species of the other Pokémon">`:''}</div>`;
 }
 function newEggMarkup(draft){
  const element=eggSource(draft.source),breeding=element?.egg.parents,parents=['mother','father'].map(role=>breeding&&eggParentFacts(role,draft)),choices=eggChoices(element,parents),species=listElement('species',{id:draft.speciesId});
- const speciesField=choices?`<div class="equipment-editor-field"><label for="egg-species">SPECIES OF THE EGG</label><span class="pokemon-nature-field"><select id="egg-species" data-draft="speciesId" data-focus-key="egg-species" ${choices.length?'':'disabled'}>${choices.map(({id,name})=>`<option value="${esc(id)}" ${id===draft.speciesId?'selected':''}>${esc(name)}</option>`).join('')||'<option value="">Parents first</option>'}</select>${breeding?`<button type="button" class="pokemon-action" data-roll-egg data-focus-key="egg-roll" ${parents.every(Boolean)?'':'disabled'}>ROLL 1D20</button>`:''}</span>${draft.roll?`<small role="status">${esc(draft.roll)}</small>`:''}</div>`
-  :`<label class="equipment-editor-field"><span>SPECIES OF THE EGG</span><input type="text" list="speciesNames" autocomplete="off" data-draft="species" data-focus-key="egg-species" value="${esc(species?.name||'')}" placeholder="Search a species…"></label>`;
+ const speciesField=choices?`<div class="form-field"><label for="egg-species">SPECIES OF THE EGG</label><span class="field-with-button"><select id="egg-species" data-draft="speciesId" data-focus-key="egg-species" ${choices.length?'':'disabled'}>${choices.map(({id,name})=>`<option value="${esc(id)}" ${id===draft.speciesId?'selected':''}>${esc(name)}</option>`).join('')||'<option value="">Parents first</option>'}</select>${breeding?`<button type="button" class="pokemon-action" data-roll-egg data-focus-key="egg-roll" ${parents.every(Boolean)?'':'disabled'}>ROLL 1D20</button>`:''}</span>${draft.roll?`<small role="status">${esc(draft.roll)}</small>`:''}</div>`
+  :`<label class="form-field"><span>SPECIES OF THE EGG</span><input type="text" list="speciesNames" autocomplete="off" data-draft="species" data-focus-key="egg-species" value="${esc(species?.name||'')}" placeholder="Search a species…"></label>`;
  return `<section><h3>NEW EGG ${element?elementRuleLink(element):''}</h3>
-  <label class="equipment-editor-field"><span>WHERE IT COMES FROM</span><select data-draft="source" data-focus-key="egg-source">${eggSources().map(({id,name,egg})=>`<option value="${esc(id)}" ${id===draft.source?'selected':''}>${esc(egg.parents?`Two Pokémon (${name})`:egg.from?`A ${listElement('item',{id:egg.from}).name} (${name})`:name)}</option>`).join('')}<option value="" ${draft.source?'':'selected'}>Found, given or any other way</option></select></label>
+  <label class="form-field"><span>WHERE IT COMES FROM</span><select data-draft="source" data-focus-key="egg-source">${eggSources().map(({id,name,egg})=>`<option value="${esc(id)}" ${id===draft.source?'selected':''}>${esc(egg.parents?`Two Pokémon (${name})`:egg.from?`A ${listElement('item',{id:egg.from}).name} (${name})`:name)}</option>`).join('')}<option value="" ${draft.source?'':'selected'}>Found, given or any other way</option></select></label>
   ${element?`<p class="egg-needs">${needsMarkup(eggNeeds(element,parents))}</p>`:''}
-  <div class="training-fields">${breeding?parentFieldMarkup('mother',draft)+parentFieldMarkup('father',draft):''}${speciesField}<label class="equipment-editor-field"><span>DAYS TO HATCH, ON AVERAGE</span><input type="number" inputmode="decimal" min="0" step="any" name="hatchDays" value="${esc(draft.hatchDays)}" placeholder="Ask the Game Master"></label></div>
+  <div class="form-grid">${breeding?parentFieldMarkup('mother',draft)+parentFieldMarkup('father',draft):''}${speciesField}<label class="form-field"><span>DAYS TO HATCH, ON AVERAGE</span><input type="number" inputmode="decimal" min="0" step="any" name="hatchDays" value="${esc(draft.hatchDays)}" placeholder="Ask the Game Master"></label></div>
   <details class="rules-entry" data-egg-inheritance ${draft.inheritance.length?'open':''}><summary>Inheritance Move List <small>${draft.inheritance.length}</small></summary><div class="inheritance-field">${breeding?'<p class="training-note">The Egg Moves of the child, and those a TM teaches it, that either parent knows. Add those of a parent that isn’t on this sheet.</p>':''}${inheritanceMarkup(species,draft.inheritance)}</div></details>
   <div class="training-actions"><button type="button" class="pokemon-action is-primary" data-add-egg data-focus-key="egg-add" ${species?'':'disabled'}>ADD THE EGG</button></div></section>`;
 }
@@ -3053,7 +3071,7 @@ function eggMarkup(egg){
  const field=(key,label)=>`<label><span>${label}</span><input type="number" inputmode="decimal" min="0" step="any" data-egg="${esc(egg.id)}" data-egg-value="${key}" data-focus-key="${key}-${esc(egg.id)}" value="${egg[key]||(key==='days'?0:'')}"></label>`;
  return `<li class="learn-row egg-row ${typeClass(type)} ${ready?'is-known':''}"><span class="storage-mon-mark ${typeClass(type)}">${speciesArt(species?.id,type,{small:true})}</span>
   <div><p><strong>${species?elementLinkOrName(species):esc(name)}</strong> ${ready?'Ready to hatch':egg.hatchDays?`${left} day${left===1?'':'s'} left`:'Hatch Rate unknown: ask the Game Master'}</p>${egg.parents?`<small>${esc(egg.parents)}</small>`:''}${egg.inheritance.length?`<small>Inheritance: ${esc(egg.inheritance.map(move=>move.name).join(', '))}</small>`:''}
-   <div class="egg-days">${field('days','DAY')}${field('hatchDays','OF')}${warmer?`<label class="pokemon-check-field"><input type="checkbox" data-egg="${esc(egg.id)}" data-egg-value="warmer" data-focus-key="warmer-${esc(egg.id)}" ${egg.warmer?'checked':''}> ${esc(warmer.name)}</label>`:''}</div></div>
+   <div class="egg-days">${field('days','DAY')}${field('hatchDays','OF')}${warmer?`<label class="check-field"><input type="checkbox" data-egg="${esc(egg.id)}" data-egg-value="warmer" data-focus-key="warmer-${esc(egg.id)}" ${egg.warmer?'checked':''}> ${esc(warmer.name)}</label>`:''}</div></div>
   <span class="egg-actions"><button type="button" class="pokemon-action ${ready?'is-primary':''}" data-hatch="${esc(egg.id)}" data-focus-key="hatch-${esc(egg.id)}">HATCH…</button><button type="button" class="pokemon-action is-danger" data-remove-egg="${esc(egg.id)}" aria-label="Remove the egg of ${esc(name)}">REMOVE</button></span></li>`;
 }
 function elementLinkOrName(species){return listElement('species',{id:species.id})?elementLink('species',species.id):esc(species.name);}
@@ -3071,7 +3089,7 @@ function traitRule(element,trait){
 }
 // A trait that is chosen or rolled. text: who decides, and yours when it is the player. none: what it says without any option.
 function traitField(id,name,label,options,roll,{yours=false,text='',none='',value=''}={}){
- return `<div class="equipment-editor-field"><label for="${id}">${label}</label><span class="pokemon-nature-field"><select id="${id}" name="${name}" ${options.length?'':'disabled'}><option value="">${options.length?'Choose…':esc(none||'—')}</option>${options.map(([key,label])=>`<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('')}</select>${options.length?`<button type="button" class="pokemon-action" data-roll-trait="${name}">${roll}</button>`:''}</span><small class="${yours?'is-met':''}" data-trait-note="${name}">${esc(options.length?text:'')}</small></div>`;
+ return `<div class="form-field"><label for="${id}">${label}</label><span class="field-with-button"><select id="${id}" name="${name}" ${options.length?'':'disabled'}><option value="">${options.length?'Choose…':esc(none||'—')}</option>${options.map(([key,label])=>`<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('')}</select>${options.length?`<button type="button" class="pokemon-action" data-roll-trait="${name}">${roll}</button>`:''}</span><small class="${yours?'is-met':''}" data-trait-note="${name}">${esc(options.length?text:'')}</small></div>`;
 }
 function natureOptions(){return catalogFor('natures').map(nature=>[nature.id,natureLabel(nature)]);}
 function abilityOption(option){return [`${option.id}|${option.choice}`,abilityName({...option,element:listElement('ability',option)})];}
@@ -3079,19 +3097,19 @@ function hatchMarkup(egg){
  const species=eggSpecies(egg),element=eggSource(egg.source),genders=pokemonEngine.genders(species?.genderRatio),abilities=pokemonEngine.abilityOptions({basic:species?.abilities.basic}),atHatching=ownedWith('onPokemon').filter(({onPokemon})=>onPokemon.atHatching&&onPokemon.atHatching===egg.source);
  const trait=(name,label,options,roll)=>traitField(`hatch-${name}`,name,label,options,roll,{...traitRule(element,name),none:species?.genderRatio});
  return `<form class="growth-form" data-hatching>
- <div class="training-fields">
-  <label class="equipment-editor-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
-  <label class="equipment-editor-field"><span>LEVEL ON HATCHING</span><input name="level" type="number" inputmode="numeric" min="1" max="100" value="${egg.level}" required></label>
+ <div class="form-grid">
+  <label class="form-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
+  <label class="form-field"><span>LEVEL ON HATCHING</span><input name="level" type="number" inputmode="numeric" min="1" max="100" value="${egg.level}" required></label>
   ${trait('nature','NATURE',natureOptions(),'ROLL 2D6')}
   ${trait('ability','ABILITY',abilities.map(abilityOption),'ROLL')}
   ${trait('gender','GENDER',genders.map(gender=>[gender,gender]),'ROLL 1D100')}
-  <label class="equipment-editor-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6" value="${pokemonEngine.LOYALTY.hatched}"><small>Most hatchlings begin at ${pokemonEngine.LOYALTY.hatched} (Core p. 211).</small></label>
+  <label class="form-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="6" value="${pokemonEngine.LOYALTY.hatched}"><small>Most hatchlings begin at ${pokemonEngine.LOYALTY.hatched} (Core p. 211).</small></label>
  </div>
- <div class="hatch-shiny"><label class="pokemon-check-field is-shiny"><input name="shiny" type="checkbox"> Shiny</label><button type="button" class="pokemon-action" data-roll-trait="shiny">ROLL 1D100</button><small data-trait-note="shiny">On 1 or 100, it is special in some way: the Game Master decides.</small></div>
+ <div class="hatch-shiny"><label class="check-field is-shiny"><input name="shiny" type="checkbox"> Shiny</label><button type="button" class="pokemon-action" data-roll-trait="shiny">ROLL 1D100</button><small data-trait-note="shiny">On 1 or 100, it is special in some way: the Game Master decides.</small></div>
  ${newSpeciesField(species)}
- ${atHatching.map(({id,name,onPokemon})=>`<label class="pokemon-check-field"><input name="feature" type="checkbox" value="${esc(id)}"> Use ${esc(name)} <small>${onPokemon.tutorPoints||0} Tutor Points</small></label>`).join('')}
+ ${atHatching.map(({id,name,onPokemon})=>`<label class="check-field"><input name="feature" type="checkbox" value="${esc(id)}"> Use ${esc(name)} <small>${onPokemon.tutorPoints||0} Tutor Points</small></label>`).join('')}
  <details class="rules-entry" ${egg.inheritance.length?'open':''}><summary>Inheritance Move List <small>${egg.inheritance.length}</small></summary><div class="inheritance-field">${inheritanceMarkup(species,egg.inheritance)}${earlyInheritanceMarkup()}</div></details>
- <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-nursery-back>BACK</button><button type="submit" class="equipment-editor-save">HATCH</button></footer></form>`;
+ <footer class="window-actions"><button type="button" data-nursery-back>BACK</button><button type="submit" class="is-primary">HATCH</button></footer></form>`;
 }
 function renderNurseryDialog(){
  const key=document.activeElement?.dataset?.focusKey,egg=state.eggs.find(({id})=>id===nursery.hatching);
@@ -3194,29 +3212,29 @@ function ballOptions(chosen){
  return owned.length?`<optgroup label="In the bag">${owned.map(option).join('')}</optgroup><optgroup label="Others">${balls.filter(item=>!owned.includes(item)).map(option).join('')}</optgroup>`:balls.map(option).join('');
 }
 function captureMarkup(values){
- const number=(name,label,more='')=>`<label class="equipment-editor-field"><span>${label}</span><input name="${name}" type="number" inputmode="numeric" value="${esc(values[name])}" ${more}></label>`,check=(name,label,kind='')=>`<label class="pokemon-check-field ${kind}"><input name="${name}" type="checkbox" ${values[name]?'checked':''}> ${label}</label>`;
- const select=(name,label,options)=>`<label class="equipment-editor-field"><span>${label}</span><select name="${name}">${options}</select></label>`,option=(value,label,chosen)=>`<option value="${esc(value)}" ${value===chosen?'selected':''}>${esc(label)}</option>`;
+ const number=(name,label,more='')=>`<label class="form-field"><span>${label}</span><input name="${name}" type="number" inputmode="numeric" value="${esc(values[name])}" ${more}></label>`,check=(name,label,kind='')=>`<label class="check-field ${kind}"><input name="${name}" type="checkbox" ${values[name]?'checked':''}> ${label}</label>`;
+ const select=(name,label,options)=>`<label class="form-field"><span>${label}</span><select name="${name}">${options}</select></label>`,option=(value,label,chosen)=>`<option value="${esc(value)}" ${value===chosen?'selected':''}>${esc(label)}</option>`;
  const condition=name=>`<label class="inheritance-move"><input type="checkbox" name="conditions" value="${esc(name)}" ${values.conditions.includes(name)?'checked':''}> ${esc(name)}</label>`;
  return `<form class="capture-form" data-capture autocomplete="off">
  <section><h3>THE WILD POKÉMON ${ruleLink('capturing-pokemon')}</h3>
-  <div class="capture-target"><span class="storage-mon-mark" id="captureArt"></span><label class="equipment-editor-field"><span>SPECIES</span><input name="species" type="text" list="speciesNames" value="${esc(values.species)}" placeholder="Search a species…"></label>${number('level','LEVEL',`min="1" max="${pokemonEngine.MAX_LEVEL}"`)}</div>
-  <div class="training-fields">${select('hitPoints','HIT POINTS',captureEngine.HIT_POINTS.map(({id,label})=>option(id,label,values.hitPoints)).join(''))}${select('gender','GENDER',['','Male','Female'].map(gender=>option(gender,gender||'Unknown',values.gender)).join(''))}${number('injuries','INJURIES','min="0" max="10"')}${number('adjustment','CAPTURE RATE · GAME MASTER','step="5"')}</div>
+  <div class="capture-target"><span class="storage-mon-mark" id="captureArt"></span><label class="form-field"><span>SPECIES</span><input name="species" type="text" list="speciesNames" value="${esc(values.species)}" placeholder="Search a species…"></label>${number('level','LEVEL',`min="1" max="${pokemonEngine.MAX_LEVEL}"`)}</div>
+  <div class="form-grid">${select('hitPoints','HIT POINTS',captureEngine.HIT_POINTS.map(({id,label})=>option(id,label,values.hitPoints)).join(''))}${select('gender','GENDER',['','Male','Female'].map(gender=>option(gender,gender||'Unknown',values.gender)).join(''))}${number('injuries','INJURIES','min="0" max="10"')}${number('adjustment','CAPTURE RATE · GAME MASTER','step="5"')}</div>
   <div class="capture-checks">${check('shiny','Shiny','is-shiny')}${check('legendary','Legendary')}</div>
   <div class="inheritance-moves" role="group" aria-label="Conditions">${captureEngine.CONDITIONS.flatMap(({names})=>names).map(condition).join('')}</div>
   <div class="capture-figures"><p>CAPTURE RATE <strong id="captureRate"></strong></p><ul id="captureRateLines"></ul></div>
  </section>
  <section><h3>THE POKÉ BALL</h3>
-  <div class="training-fields">${select('ball','BALL',ballOptions(values.ball))}${select('active','YOUR ACTIVE POKÉMON',option('','None',values.active)+state.pokemonParty.map(id=>{const view=pokemonView(pokemonById(id));return option(id,`${view.pokemon.nickname||view.name} · Lv. ${view.level}`,values.active);}).join(''))}${number('rounds','ROUNDS SINCE THE ENCOUNTER BEGAN','min="0"')}${number('other','OTHER MODIFIER TO THE ROLL')}</div>
+  <div class="form-grid">${select('ball','BALL',ballOptions(values.ball))}${select('active','YOUR ACTIVE POKÉMON',option('','None',values.active)+state.pokemonParty.map(id=>{const view=pokemonView(pokemonById(id));return option(id,`${view.pokemon.nickname||view.name} · Lv. ${view.level}`,values.active);}).join(''))}${number('rounds','ROUNDS SINCE THE ENCOUNTER BEGAN','min="0"')}${number('other','OTHER MODIFIER TO THE ROLL')}</div>
   <p class="training-note" id="captureBallNote"></p>
   <div class="capture-asks" id="captureAsks"></div>
   <div class="capture-figures"><p>CAPTURE ROLL <strong id="captureModifier"></strong></p><ul id="captureModifierLines"></ul></div>
  </section>
  <section><h3>THE THROW</h3>
   <p class="training-note" id="captureAim"></p>
-  <div class="capture-rolls"><label class="equipment-editor-field"><span>OTHER BONUS TO ACCURACY</span><span class="pokemon-nature-field"><input name="accuracy" type="number" inputmode="numeric" value="${esc(values.accuracy)}"><button type="button" class="pokemon-action" data-capture-throw>ROLL 1D20</button></span></label>
-   <label class="equipment-editor-field"><span>CAPTURE ROLL · 1D100</span><span class="pokemon-nature-field"><input name="roll" type="number" inputmode="numeric" min="1" max="100" value="${esc(values.roll)}" placeholder="Once it hits"><button type="button" class="pokemon-action" data-capture-roll>ROLL 1D100</button></span></label></div>
+  <div class="capture-rolls"><label class="form-field"><span>OTHER BONUS TO ACCURACY</span><span class="field-with-button"><input name="accuracy" type="number" inputmode="numeric" value="${esc(values.accuracy)}"><button type="button" class="pokemon-action" data-capture-throw>ROLL 1D20</button></span></label>
+   <label class="form-field"><span>CAPTURE ROLL · 1D100</span><span class="field-with-button"><input name="roll" type="number" inputmode="numeric" min="1" max="100" value="${esc(values.roll)}" placeholder="Once it hits"><button type="button" class="pokemon-action" data-capture-roll>ROLL 1D100</button></span></label></div>
   <p class="training-note" id="captureThrowNote" role="status"></p>
-  <div class="capture-checks">${check('critical','Natural 20 on the Accuracy Roll <small>−10</small>')}<label class="pokemon-check-field" id="captureSpend"><input name="spend" type="checkbox" ${values.spend?'checked':''}> Take the Ball out of the bag</label></div>
+  <div class="capture-checks">${check('critical','Natural 20 on the Accuracy Roll <small>−10</small>')}<label class="check-field" id="captureSpend"><input name="spend" type="checkbox" ${values.spend?'checked':''}> Take the Ball out of the bag</label></div>
   <p class="capture-result" id="captureResult" role="status"></p>
   <div class="training-actions"><button type="button" class="pokemon-action" data-capture-reset>NEW TARGET</button><button type="button" class="pokemon-action" data-capture-swap hidden></button><button type="button" class="pokemon-action" data-capture-next>NEXT THROW</button><button type="button" class="pokemon-action" data-capture-caught></button></div>
  </section></form>`;
@@ -3231,8 +3249,8 @@ function signed(value){return value<0?`−${-value}`:`+${value}`;}
 // The questions about the Ball and what the Trainer has. Only one of each group applies.
 function captureAsks({ball,others,throwing},values){
  const asks=[ball,...others.map(({element})=>element)].filter(element=>element?.capture?.ask);
- return asks.map(({id,name,capture:{ask,group=''}})=>`<label class="pokemon-check-field"><input type="checkbox" name="asked" value="${esc(id)}" data-group="${esc(group)}" ${values.asked.includes(id)?'checked':''}> ${esc(name)} <small>${esc(ask)}</small></label>`).join('')
-  +(throwing.stacks?`<label class="equipment-editor-field"><span>${esc(others.find(({element})=>element.capture.stacks).element.name)} · STACKS SPENT, UP TO ${throwing.stacks}</span><input name="stacks" type="number" inputmode="numeric" min="0" max="${throwing.stacks}" value="${esc(values.stacks)}"></label>`:'');
+ return asks.map(({id,name,capture:{ask,group=''}})=>`<label class="check-field"><input type="checkbox" name="asked" value="${esc(id)}" data-group="${esc(group)}" ${values.asked.includes(id)?'checked':''}> ${esc(name)} <small>${esc(ask)}</small></label>`).join('')
+  +(throwing.stacks?`<label class="form-field"><span>${esc(others.find(({element})=>element.capture.stacks).element.name)} · STACKS SPENT, UP TO ${throwing.stacks}</span><input name="stacks" type="number" inputmode="numeric" min="0" max="${throwing.stacks}" value="${esc(values.stacks)}"></label>`:'');
 }
 // Updates what depends on the fields without drawing them again, so that typing isn't interrupted.
 function refreshCapture(){
@@ -3258,19 +3276,19 @@ function caughtMarkup(values){
  const loyalty=Math.min(pokemonEngine.LOYALTY.max,pokemonEngine.LOYALTY.start+throwing.loyalty),ball=captureBalls().find(({id})=>id===values.ball),injuries=Math.min(pokemonEngine.MAX_INJURIES,Math.max(0,Number(values.injuries)||0)+throwing.injuries);
  return `<form class="growth-form" data-caught>
  <div class="capture-target"><span class="storage-mon-mark ${typeClass(species.types[0])}">${speciesArt(species.id,species.types[0],{shiny:values.shiny,small:true})}</span><p><strong>${elementLink('species',species.id)}</strong> Level ${level} ${species.types.map(pokemonTypeTag).join(' ')}</p></div>
- <div class="training-fields">
-  <label class="equipment-editor-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
+ <div class="form-grid">
+  <label class="form-field"><span>NICKNAME</span><input name="nickname" type="text" maxlength="40" autocomplete="off"></label>
   ${traitField('caught-nature','nature','NATURE',natureOptions(),'ROLL 2D6',{text})}
   ${slots.map((tier,index)=>traitField(`caught-ability-${index}`,`ability${index}`,slots.length>1?`ABILITY ${index+1} · ${index?'UP TO ':''}${tier.toUpperCase()}`:'ABILITY',options.filter(option=>tiers.indexOf(option.tier)<=index).map(abilityOption),'ROLL',{text})).join('')}
   ${traitField('caught-gender','gender','GENDER',genders.map(gender=>[gender,gender]),'ROLL 1D100',{text,none:species.genderRatio,value:values.gender})}
-  <label class="equipment-editor-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="${pokemonEngine.LOYALTY.max}" value="${loyalty}"><small>Most caught Pokémon begin at ${pokemonEngine.LOYALTY.start} (Core p. 211)${throwing.loyalty?`, and +${throwing.loyalty} with this Ball`:''}.</small></label>
-  <label class="equipment-editor-field"><span>INJURIES</span><input name="injuries" type="number" inputmode="numeric" min="0" max="${pokemonEngine.MAX_INJURIES}" value="${injuries}"></label>
-  <label class="equipment-editor-field"><span>HIT POINTS LOST</span><input name="damage" type="number" inputmode="numeric" min="0" value="0"><small>${throwing.heals?'This Ball heals it to its maximum.':'The damage it took in the encounter.'}</small></label>
+  <label class="form-field"><span>LOYALTY · 0 TO 6</span><input name="loyalty" type="number" inputmode="numeric" min="0" max="${pokemonEngine.LOYALTY.max}" value="${loyalty}"><small>Most caught Pokémon begin at ${pokemonEngine.LOYALTY.start} (Core p. 211)${throwing.loyalty?`, and +${throwing.loyalty} with this Ball`:''}.</small></label>
+  <label class="form-field"><span>INJURIES</span><input name="injuries" type="number" inputmode="numeric" min="0" max="${pokemonEngine.MAX_INJURIES}" value="${injuries}"></label>
+  <label class="form-field"><span>HIT POINTS LOST</span><input name="damage" type="number" inputmode="numeric" min="0" value="0"><small>${throwing.heals?'This Ball heals it to its maximum.':'The damage it took in the encounter.'}</small></label>
  </div>
  ${ball?.effect?`<p class="training-note">${esc(ball.name)}: ${esc(ball.effect)}</p>`:''}
- <label class="pokemon-check-field"><input name="moves" type="checkbox" checked> Learn the latest Moves of its Level</label>
+ <label class="check-field"><input name="moves" type="checkbox" checked> Learn the latest Moves of its Level</label>
  ${newSpeciesField(species)}
- <footer class="equipment-card-form-actions"><button type="button" class="equipment-editor-cancel" data-capture-back>BACK</button><button type="submit" class="equipment-editor-save">ADD TO THE ${state.pokemonParty.length<pokemonEngine.PARTY_LIMIT?'PARTY':'STORAGE'}</button></footer></form>`;
+ <footer class="window-actions"><button type="button" data-capture-back>BACK</button><button type="submit" class="is-primary">ADD TO THE ${state.pokemonParty.length<pokemonEngine.PARTY_LIMIT?'PARTY':'STORAGE'}</button></footer></form>`;
 }
 function renderCaptureDialog(){
  $('captureTitle').textContent=capture.caught?`Captured: ${captureTarget(capture.values).species.name}`:'Capture';
