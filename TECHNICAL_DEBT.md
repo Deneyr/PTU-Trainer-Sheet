@@ -19,7 +19,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Beyond styles
 
-18. **`app.js` is one file of 3,400 lines**, 687 of them over 150 characters (the longest has 5,266), hard to review. About 30 test files cut it by function name or read its exact text.
+18. **`app.js` is still one file of 2,095 lines**, 337 of them over 150 characters (the longest has 5,225), hard to review. The Pokémon have their own files, in `app/pokemon/`. About 30 test files cut the source by function name or read its exact text.
 
 ## Speed
 
@@ -35,7 +35,7 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
 3. **Styles rebuilt panel by panel**, done: one section for each tab, one for the windows and one for the base. `tests/layout.test.js` checks every text and control of the tabs and of the windows.
 4. **`app.js` split** (18), one file for each tab or window, in `app/`, with readable lines. It stays plain JavaScript, without a build tool. Moving code and rewriting it stay apart. Five steps:
    1. Done: the tests read the source in one place, and the Class trees are placed by one engine.
-   2. The Pokémon tab and its windows, moved as they are. The loading time is measured.
+   2. Done: the Pokémon tab and its windows, moved as they are. The page loads as fast, on a slow network too.
    3. The other tabs and the base, moved as they are. `app.js` is gone.
    4. The large shared listeners (clicks, changes, typing) become small functions, kept with their tab.
    5. Readable lines: `renderEntries()` and the other long functions, file by file. A test then refuses lines over 150 characters.

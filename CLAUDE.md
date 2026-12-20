@@ -32,7 +32,9 @@ Node 22+, and Google Chrome for the layout test and the visual comparison. On th
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the thirteen engines → `app.js`
+`assets/backgrounds/manifest.js` → `catalog.js` → the thirteen engines → `app.js` → `app/pokemon/` → `app/start.js`
+
+The functions of one file can call those of any other, as everything is loaded before `app/start.js` starts the page. Only what runs while a file loads (constants, `addEventListener`) needs the files before it. `app.js` is being split into `app/`, one file for each tab or window (`TECHNICAL_DEBT.md`).
 
 | File | Role |
 |---|---|
@@ -54,7 +56,13 @@ Classic scripts share one global scope. Load order in `index.html` matters:
 | `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
-| `app.js` | State, persistence, derived values, rendering and events |
+| `app.js` | State, persistence, derived values, rendering and events of everything but the Pokémon |
+| `app/pokemon/view.js` | What the sheet shows about a Pokémon, from its record: `pokemonView()`, `pokemonLearning()` |
+| `app/pokemon/art.js` | Pictures, colours and sceneries of the Types, and marks |
+| `app/pokemon/party.js` | The Pokémons & Party tab: party, storage, dossier and drag and drop |
+| `app/pokemon/form.js`, `learn.js`, `growth.js`, `training.js`, `eggs.js`, `capture.js` | One window each: the form of a Pokémon, its Abilities and Moves, Experience and evolution, training, eggs, captures |
+| `app/pokemon/poke-edges.js`, `features.js` | Poké Edges, and Features used on a Pokémon: shown in the dossier and in the window of `learn.js` |
+| `app/start.js` | `activateTab()` and the start of the page. Always the last script |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies `index.html`, the styles, the scripts and the assets to `dist/` (git-ignored; never edit it) |
 | `scripts/site-files.js` | The scripts of the site, read from `index.html`. Used by the build, the syntax check (`scripts/check-syntax.js`), the visual comparison and the tests |
@@ -124,7 +132,7 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 
 ## Pitfalls
 
-- **Tests slice `app.js` source by function name** (`app.indexOf('function prereqStatus(')` up to the next function) and run it in `vm`. Renaming, reordering or reformatting functions can break them, as can calling a new helper from inside a sliced range. Others assert exact HTML strings. Search `tests/` first, and update a test only when the intent really changed.
+- **Tests slice the source of the application by function name** (`app.indexOf('function prereqStatus(')` up to the next function, in the order of the scripts) and run it in `vm`. Renaming, reordering or reformatting functions can break them, as can calling a new helper from inside a sliced range. Others assert exact HTML strings. Search `tests/` first, and update a test only when the intent really changed.
 - **Never test the text of `styles.css`**, except for the rules that all of it must respect (`tests/styles.test.js`): check the result in `tests/layout.test.js`. It is skipped without Chrome, except on the CI.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.
 - **Catalogue ids are permanent**: saves refer to them.

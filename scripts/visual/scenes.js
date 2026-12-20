@@ -28,8 +28,8 @@ const DIALOGS = {
   'species-entry': inParty("openSpecies('Charizard')"),
   wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`
 };
-// Goes back to the start between two scenes: no window open, and the first Pokémon selected.
-const RESET = "document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
+// Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
+const RESET = "if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
 
 const tabs = Object.entries(TABS);
 const scenes = [

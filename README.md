@@ -121,6 +121,8 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── scripts/visual/              # Browser, scenes and picture comparison of that tool
 ├── tests/                       # Node.js regression tests
 ├── app.js                       # Application behavior and UI rendering
+├── app/pokemon/                 # The same for the Pokémon: one file for each part of the tab and each window
+├── app/start.js                 # Tabs and start of the page
 ├── catalog.js / catalog.json    # Generated from data/; do not edit
 ├── prerequisite-engine.js       # Prerequisite evaluation
 ├── skill-edge-engine.js         # Skill and Edge calculations

@@ -1,3 +1,6 @@
+## v0.4.188
+- Split the code of the Pokémon into one file for each part of the tab and each window, without any change on the screen.
+
 ## v0.4.187
 - Reworked how the Class trees are placed, without any change on the screen.
 
