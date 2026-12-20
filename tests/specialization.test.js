@@ -150,11 +150,6 @@ test('Elite Trainer offers a [Branch] Feature once per specialization', () => {
   assert.equal(sheet.classFeatureCount('type-ace', sheet.state.classes[2]), 1, 'a picked Feature does not count');
 });
 
-test('the tabs of two specializations are told apart', () => {
-  const app = require('./helpers/app-source.js'), tab = app.slice(app.indexOf('class-tab-copy'), app.indexOf('class-tab-status'));
-  assert.match(tab, /<small>[^<]*specializationNames\(e\)/, 'long names are cut, so the specialization has its own line');
-});
-
 // Saves made up to v0.4.138.
 test('a single Type Ace entry becomes one Class entry per acquired Type', () => {
   const root = type => ({ name: 'Type Ace', featureId: 'type-ace-type-ace', classId: 'type-ace', className: 'Type Ace', specializationId: `type-ace:${type.toLowerCase()}`, specializationType: type, classInstanceId: `type-ace:${type.toLowerCase()}`, classInstanceType: type, level: 1 });

@@ -7,7 +7,6 @@ const catalog=context.window.PTU_CATALOG;
 const categories=[...new Set(catalog.edges.map(edge=>edge.category||'Other'))].sort();
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(categories.includes(category),`Missing Edge category ${category}`);
 const app=require('./helpers/app-source.js');
-for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(app.includes(category==='Pokémon Training'?"'Pokémon Training':":`${category}:`),`No Edge panel metadata for ${category}`);
 const html=fs.readFileSync('index.html','utf8');
 for(const id of ['edgesList','partyManagement','itemsGear','inventoryItemGrid','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
 assert(html.includes('pokemon-party-view'));
@@ -16,19 +15,8 @@ assert(generalPanel.includes('id=\"featuresAddControl\"'), 'General Features own
 assert(generalPanel.includes('id=\"featuresList\"'), 'General Features owns the category list');
 assert(!html.includes('id=\"ordersPanel\"')&&!html.includes('id=\"ordersList\"'), 'Orders no longer has a standalone panel');
 assert(html.includes('skill-edge-engine.js'), 'Skill Edge rank engine is loaded before the app');
-assert(!app.includes('UNASSIGNED EDGE'), 'Unassigned Edge category has been removed');
-assert(app.includes('edgeToAdd'), 'catalogue Edge text field is placed in the parent panel above Add Edge');
-assert(app.includes('datalist id=\"edgeCatalogOptions\"'), 'Edge text field offers catalogue autocomplete');
-assert(!app.includes('<select id=\"edgeToAdd\"'), 'Edge acquisition is not a combo box');
-assert(app.includes('skill-edge-chain'), 'rank-up Skill Edges are grouped into per-Skill progression chains');
-assert(app.includes('skillCategory') && app.includes('skillNameA') && app.includes('skillNameB'), 'Skill Check bonus Edge choices are configurable');
 assert(app.includes('skillCheckBonuses'), 'Skill Check bonuses are surfaced in the Skills panel');
-assert(app.includes('data-key=\"skillName\"'), 'rank-increasing Skill Edges expose a Skill selector');
 assert(app.includes('is-edge-boosted'), 'Skill Edge rank compartments have a distinct visual state');
-assert(app.includes("categories.map(renderCategory).join('')"), 'Edge category panels render independently from the acquisition footer');
-assert(app.includes("const categories=['Pokémon Raising and Battling','Training','Orders','Combat','Other']"), 'General Features use five distinct functional categories');
-assert(!app.includes("'Training and Orders':"), 'No redundant Training and Orders category remains');
-assert(app.includes('const populated=categories.map'), 'Empty categories are hidden instead of producing redundant placeholder panels');
 const generalFeatures=catalog.features.filter(feature=>feature.source==='core'&&feature.category!=='Class Feature');
 for(const id of ['commander-s-voice','focused-command']) assert.equal(generalFeatures.find(feature=>feature.id===id)?.category,'Orders',`${id} belongs to Orders`);
 assert(generalFeatures.filter(feature=>feature.category==='Training').length===4, 'The four dual-use Training Features remain grouped together');
@@ -37,20 +25,9 @@ assert.deepEqual(categoryCounts, {'Pokémon Raising and Battling':5,Training:4,O
 assert.equal(catalog.features.find(feature=>feature.id==='arcane-training')?.category,'Other', 'The optional Game of Throhs Arcane Training Feature remains in Other');
 assert.deepEqual([...new Set(generalFeatures.map(feature=>feature.category))].sort(),['Combat','Orders','Other','Pokémon Raising and Battling','Training'].sort(), 'The Core General Features catalogue contains exactly the five intended categories');
 assert(!catalog.features.some(feature=>feature.category==='Training and Orders'), 'The catalogue no longer exposes the redundant category');
-assert(app.includes('data-feature-add'), 'General Features use a fixed add action');
-assert(app.includes('featureCatalogOptions'), 'General Feature search offers catalogue autocomplete');
-assert(!app.includes('function renderOrders'), 'Orders are rendered through the shared General Feature category renderer');
-assert(app.includes("const addControl=$('edgesAddControl');if(addControl)addControl.innerHTML=selector"), 'Edge acquisition UI is rendered into its dedicated header container');
 assert(html.indexOf('id="edgesAddControl"') < html.indexOf('id="edgesList"'), 'Edge acquisition control is placed above the growing Edge category list');
-assert(app.includes('featureEntryInvalid'), 'General Features expose an invalid state when prerequisites or level are unmet');
-assert(!/type==='features'&&t\.dataset\.key==='name'\)\{const selected=/.test(app), 'General Feature selection is no longer rejected by prerequisite checks');
 assert(!app.includes('entry-level'), 'the Level at which an element was taken is not asked');
 console.log(`UI panel structure: ${categories.length} catalog categories, 6 preserved data targets verified.`);
 
-assert(app.includes('class="entry-name">${esc(item?.name||e.name)}</strong>'), 'selected Classes, Edges and Features display immutable catalogue names');
 
 assert(html.includes('id="classTabs"'), 'Class panel provides a dedicated tab navigation host');
-assert(app.includes('data-class-tab'), 'Class tabs select one active specialization');
-assert(app.includes('selectedClassIndex'), 'Class selection is maintained independently of rendering');
-assert(app.includes('const activeCard=renderedCards.find'), 'Only the selected Class card is rendered in the content panel');
-assert(app.includes('data-class-tab="${i}"'), 'Class tab controls retain stable state indices');

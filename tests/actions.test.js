@@ -64,7 +64,7 @@ test('every action of the page belongs to a control, and no control has two', ()
   const { names, kinds } = registeredActions();
   assert.ok(names.click.length > 30 && kinds.length > 3, 'the actions are found');
   const attribute = name => `data-${name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`;
-  const isOn = (name, text) => new RegExp(`${attribute(name)}(?=[=\\s>])`).test(text);
+  const isOn = (name, text) => new RegExp(`${attribute(name)}(?=[=\\s>'])`).test(text);
   for (const name of Object.values(names).flat()) {
     // elementLink() writes the attribute from the kind of the element.
     assert.ok(kinds.some(kind => name === `${kind}Rules`) || isOn(name, html + app), `${attribute(name)} is drawn`);

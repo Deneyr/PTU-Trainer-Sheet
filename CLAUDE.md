@@ -56,7 +56,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
-| `app/state.js` | Names of the rules, `state`, `$()`, `esc()`, and how the Trainer is saved, loaded and imported |
+| `app/state.js` | Names of the rules, `state`, the small helpers (`$()`, `esc()`, `classNames()`, `optionTag()`), and how the Trainer is saved, loaded and imported |
 | `app/actions.js` | `onAction()`: the table of what the buttons and the fields do, filled by each file, and the Enter key |
 | `app/lookups.js` | Finds the elements of the catalogue, in the rules version of the Trainer: `useRules()`, `catalogFor()`, `listElement()` |
 | `app/wallpaper.js` | Background image, logo, and the images chosen by the player |
@@ -64,7 +64,9 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/prerequisites.js` | `prerequisiteContext()`, `prereqStatus()` |
 | `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion) |
 | `app/trainer.js` | The Trainer tab: Skill Matrix, Combat Stats, derived values, profile |
-| `app/builds.js`, `classes.js` | Cards of the Classes, Features and Edges in their two tabs, with what is reported; the tree of a Class |
+| `app/builds.js` | What the lists of Classes, Edges and General Features share: `renderEntries()`, how an entry is judged (`judgeEntry()`), its card, and adding or removing one |
+| `app/classes.js`, `class-tree.js`, `edges.js`, `general-features.js` | How each list is drawn. Only the selected Class is, with its tree |
+| `app/validation.js` | What is reported above these lists |
 | `app/rules.js`, `species.js` | The window of the rules, and the entry of a species |
 | `app/inventory.js` | The Inventory & Notes tab |
 | `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`) |
@@ -145,6 +147,8 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 ## Pitfalls
 
 - **Tests run functions of the application without a page**: `withCalls(names, given)` of `tests/helpers/app-functions.js` finds them by name, with those they call, whatever their file. `given` are the names the test provides itself. Some tests still assert the exact text of the code or of the HTML. Search `tests/` before renaming or reformatting, and update a test only when the intent really changed.
+- **No line of `app/` is over 150 characters**, except in the files that `tests/line-length.test.js` lists until they are split. A file that is done leaves the list.
+- **The space between two tags shows** when both are inline: compare the screenshots after splitting HTML over several lines.
 - **Never test the text of `styles.css`**, except for the rules that all of it must respect (`tests/styles.test.js`): check the result in `tests/layout.test.js`. It is skipped without Chrome, except on the CI.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.
 - **Catalogue ids are permanent**: saves refer to them.

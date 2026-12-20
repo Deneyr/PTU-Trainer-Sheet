@@ -1,3 +1,6 @@
+## v0.4.191
+- Classes, Features and Edges are drawn faster. Their code is now split into short functions.
+
 ## v0.4.190
 - Each button and each field now has its own small function, kept with its tab, without any change on the screen.
 

@@ -1,0 +1,107 @@
+// What is reported above the lists of Classes, Edges and Features. Nothing here prevents a choice.
+
+function renderValidation(type){
+ const issues={classes:classIssues,edges:edgeIssues,features:featureIssues}[type]();
+ $(`${type}Validation`).innerHTML=issues.map(issue=>problemLine(issue)).join('');
+}
+// How far a number of entries is from the slots of the Trainer.
+function slotDifference(count,allowed){
+ return count<allowed?`${allowed-count} missing`:`${count-allowed} over the limit`;
+}
+
+function classIssues(){
+ const issues=[],named=state.classes.filter(entry=>String(entry.name||'').trim());
+ for(const entry of state.classes){
+  const cls=classOf(entry),problem=classChoiceIssue(cls,entry);
+  if(problem)issues.push(`${classLabel(entry)}: ${problem}.`);
+  if(cls&&statChoiceMissing(cls,entry))issues.push(`${cls.name}: choose the Stat granted by its Class Feature.`);
+ }
+ if(named.length>CLASS_SLOTS)issues.push('A Trainer may have no more than four Class acquisitions.');
+ return [...issues,...pickIssues()];
+}
+
+function edgeIssues(){
+ const issues=[],using=state.edges.filter(entry=>String(entry.name||'').trim()&&!entry.grantedBy);
+ const count=using.length,allowed=progressionSlots().edges;
+ if(count!==allowed){
+  issues.push(`Trainer Level ${state.level} grants ${allowed} Edge slots; ${count} currently entered (${slotDifference(count,allowed)}).`);
+ }
+ issues.push(...bonusEdgeIssues(using));
+ const [elemental,mystic]=EXCLUSIVE_EDGES.map(name=>state.edges.find(entry=>sameName(entry.name,name)));
+ if(elemental&&!elemental.type)issues.push('Elemental Connection requires a selected Type.');
+ if(elemental&&mystic)issues.push('Elemental Connection and Mystic Senses are mutually exclusive.');
+ for(const entry of state.edges){
+  const item=namedItem('edges',entry),problem=choiceIssue(item,entry);
+  if(problem)issues.push(`${item.name}: ${problem}.`);
+ }
+ return issues;
+}
+// The bonus Skill Edges of Levels 2, 6 and 12 that the Edges using a slot can't fill.
+function bonusEdgeIssues(entries){
+ const edges=entries.map(entry=>namedItem('edges',entry)).map(item=>({skill:item?.category==='Skill',requiredLevel:item?requiredLevel(item):1}));
+ const {open,excess}=window.PTUProgressionEngine.bonusEdgeProblem(edges,state.level,state.statMilestones);
+ if(!excess)return [];
+ const slots=open.map(({level,rank})=>`Level ${level}, not up to ${rank}`).join('; ');
+ const rule='Bonus Edges must be Skill Edges that don\'t reach the Rank opened at that Level';
+ return [`${excess} Edge(s) can't use a bonus slot. ${rule}: ${slots}.`];
+}
+
+function featureIssues(){
+ const {taken,issues}=takenFeatures();
+ grantedFeatureIds().forEach((source,id)=>{
+  if(taken.has(id))issues.push(`${listFeature(id).name} is already given by ${listFeature(source).name} and doesn't need a slot.`);
+ });
+ return [...issues,...featureSlotIssues([...taken.values()])];
+}
+/* The Features of the Trainer, each one once, with what is reported about them: Map of key → {entry, meta}.
+ * Class Features and General Features share the same slots, and the Features of the Classes themselves count too. */
+function takenFeatures(){
+ const taken=new Map(),issues=[];
+ state.features.filter(entry=>String(entry.name||'').trim()).forEach((entry,index)=>{
+  const meta=catalogFor('features').find(item=>item.id===entry.featureId||sameName(item.name,entry.name));
+  issues.push(...featureEntryIssues(entry,meta));
+  const key=takenKey(entry,meta,index),other=taken.get(key);
+  if(other&&Boolean(other.entry.grantedBy)!==Boolean(entry.grantedBy))issues.push(`${entry.name} is both given by a Feature and taken with a slot.`);
+  // The one that uses a slot is the one to count.
+  if(!other||other.entry.grantedBy&&!entry.grantedBy)taken.set(key,{entry,meta});
+ });
+ state.classes.forEach((entry,index)=>{
+  const cls=classOf(entry),meta=classRootFeature(cls);
+  if(!meta)return;
+  // A [Branch] Class gives it once per specialization.
+  const key=window.PTUSpecializationEngine.isBranch(cls)?`${meta.id}:${index}`:meta.id;
+  if(!taken.has(key))taken.set(key,{entry:{name:meta.name,featureId:meta.id,classId:cls.id,className:cls.name},meta});
+ });
+ return {taken,issues};
+}
+// Two entries with the same key are the same Feature. A repeatable one is another Feature each time.
+function takenKey(entry,meta,index){
+ if(meta&&entry.specialization)return `${meta.id}:${entry.specialization}`;
+ const name=`${String(entry.name).trim().toLowerCase()}|${entry.classId||entry.className||''}`;
+ return `${entry.featureId||meta?.id||name}${meta?.repeatable?`#${index}`:''}`;
+}
+function featureEntryIssues(entry,meta){
+ const issues=[],item=featureOf(entry),choiceProblem=choiceIssue(item,entry);
+ if(meta&&statChoiceMissing(meta,entry))issues.push(`${meta.name}: choose the Stat granted by this Feature.`);
+ if(choiceProblem)issues.push(`${featureLabel(item,entry)}: ${choiceProblem}.`);
+ for(const level of milestoneStatLevels(meta)){
+  const isChosen=meta.milestoneStats.options.includes(entry[`milestoneStat${level}`]);
+  if(!isChosen)issues.push(`${meta.name}: choose the Stat increased for the Level ${level} milestone.`);
+ }
+ if(!entry.grantedBy&&catalogFor('grantedFeatures').some(({id})=>id===item?.id)){
+  issues.push(`${entry.name} is only given by other Features. Remove it, then choose it in the options of its Class.`);
+ }
+ return issues;
+}
+function featureSlotIssues(taken){
+ const issues=[],{features:allowed,trainingFeatures}=progressionSlots(),training=freeTrainingEntry()?1:0;
+ // Each Rank uses a Feature slot (Core p. 58), except the one given by another Feature.
+ const slotsOf=({entry,meta})=>window.PTUFeatureEngine.rankOf(meta,entry)-(entry.grantedBy?1:0);
+ const regular=taken.reduce((sum,feature)=>sum+slotsOf(feature),0)-training;
+ const slots=`${allowed} regular Feature slots (General and/or Class Features)`;
+ if(regular!==allowed)issues.push(`Trainer Level ${state.level} grants ${slots}; ${regular} currently entered (${slotDifference(regular,allowed)}).`);
+ if(training<trainingFeatures){
+  issues.push(`Character creation grants ${trainingFeatures} Training Feature, which ignores prerequisites: none is entered.`);
+ }
+ return issues;
+}

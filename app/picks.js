@@ -1,47 +1,107 @@
 // The elements that a Feature lets the Trainer pick (Elite Trainer, Dilettante…): entries with `grantedBy` and `pick`.
+
 function pickById(featureId,pickId){return listFeature(featureId)?.picks?.find(pick=>pick.id===pickId);}
 // scope: Class entry the pick is made in, for those that follow a specialization.
-function pickOptions(pick,scope){return window.PTUFeatureEngine.pickOptions(pick,catalogFor(window.PTUFeatureEngine.pickType(pick)),{conditionsOf:prerequisiteConditions,chosen:scope&&{classId:classOf(scope).id,names:specializationNames(scope)}});}
-function pickedItem(type,entry){return type==='edges'?catalogFor('edges').find(edge=>sameName(edge.name,entry?.name)):featureOf(entry);}
-
+function pickOptions(pick,scope){
+ const chosen=scope&&{classId:classOf(scope).id,names:specializationNames(scope)},{pickType}=window.PTUFeatureEngine;
+ return window.PTUFeatureEngine.pickOptions(pick,catalogFor(pickType(pick)),{conditionsOf:prerequisiteConditions,chosen});
+}
+function pickedItem(type,entry){return type==='edges'?namedItem('edges',entry):featureOf(entry);}
+function pickableItem(type,id){return type==='edges'?catalogFor('edges').find(edge=>edge.id===id):listFeature(id);}
 // A lasting pick also waives the prerequisites of its options when the Trainer takes one later in the usual way (Movement Mastery).
 function lastingWaiver(item){
- const pick=item&&[...acquiredFeatureIds()].flatMap(id=>listFeature(id)?.picks||[]).find(pick=>pick.lasting&&pickOptions(pick).some(option=>option.id===item.id));
+ const picks=item?[...acquiredFeatureIds()].flatMap(id=>listFeature(id)?.picks||[]):[];
+ const pick=picks.find(pick=>pick.lasting&&pickOptions(pick).some(option=>option.id===item.id));
  return pick?{waive:pick.waive}:{};
 }
+
+// ---------- What is open
+
 // Every pick open to the Trainer: [{feature, pick, allowed, entries: [{entry, index}], scope}].
 // scope: the Class entry, for a pick made in each specialization of a [Branch] Class.
 function pickSources(){
- const {rankOf,pickType,pickAllowance,isPick,followsSpecialization}=window.PTUFeatureEngine,times=new Map();
- const milestones=milestoneChoices().filter(m=>state.statMilestones?.[m.level]==='stats').length;
- state.features.forEach(entry=>{const item=featureOf(entry);if(item)times.set(item.id,(times.get(item.id)||0)+rankOf(item,entry));});
- // A [Branch] Class gives its Class Feature once per specialization.
- state.classes.map(classOf).filter(window.PTUSpecializationEngine.isBranch).map(classRootFeature).filter(Boolean).forEach(root=>times.set(root.id,(times.get(root.id)||0)+1));
- ownedFeatureIds().forEach(id=>{if(!times.has(id))times.set(id,1);});
- return [...times].flatMap(([id,count])=>{
+ const {pickType,pickAllowance,isPick,followsSpecialization}=window.PTUFeatureEngine;
+ const milestones=milestoneChoices().filter(({level})=>state.statMilestones?.[level]==='stats').length;
+ return [...timesTaken()].flatMap(([id,count])=>{
   const feature=listFeature(id);
   return (feature.picks||[]).flatMap(pick=>{
    const entries=state[pickType(pick)].map((entry,index)=>({entry,index})).filter(({entry})=>isPick(entry,id,pick.id));
    if(!followsSpecialization(pick))return [{feature,pick,allowed:pickAllowance(pick,count,milestones),entries}];
-   return state.classes.filter(scope=>classOf(scope)?.id===feature.classId).map(scope=>({feature,pick,scope,allowed:pickAllowance(pick,1,milestones),entries:entries.filter(({entry})=>classEntryOf(featureOf(entry),entry)===scope)}));
+   return state.classes.filter(scope=>classOf(scope)?.id===feature.classId).map(scope=>({
+    feature,pick,scope,allowed:pickAllowance(pick,1,milestones),
+    entries:entries.filter(({entry})=>classEntryOf(featureOf(entry),entry)===scope)
+   }));
   });
  });
 }
+// How many times the Trainer has each Feature: Map of id → number. Each Rank counts.
+function timesTaken(){
+ const times=new Map(),add=(id,count)=>times.set(id,(times.get(id)||0)+count);
+ state.features.forEach(entry=>{
+  const item=featureOf(entry);
+  if(item)add(item.id,window.PTUFeatureEngine.rankOf(item,entry));
+ });
+ // A [Branch] Class gives its Class Feature once per specialization.
+ const branches=state.classes.map(classOf).filter(window.PTUSpecializationEngine.isBranch);
+ branches.map(classRootFeature).filter(Boolean).forEach(root=>add(root.id,1));
+ ownedFeatureIds().forEach(id=>{if(!times.has(id))times.set(id,1);});
+ return times;
+}
+// Ways to take a Feature: none without its Class, one per specialization when it is tagged [Branch].
+function openAcquisitions(item){
+ const {id,classId,specialization}=item,cls=catalogFor('classes').find(candidate=>candidate.id===classId);
+ if(!cls)return [{id}];
+ if(!window.PTUSpecializationEngine.isRepeatable(cls,item))return classEntryOf(item,{specialization})?[{id}]:[];
+ return state.classes.filter(entry=>classOf(entry)?.id===classId).flatMap(specializationNames).map(name=>({id,specialization:name}));
+}
+// Options of one pick for the slot of an entry, with what prevents each one.
+function pickChoices(source,current){
+ const type=window.PTUFeatureEngine.pickType(source.pick),{options,waive}=openPickOptions(source,type);
+ const others=state[type].filter(entry=>entry!==current?.entry);
+ const times=(id,specialization='')=>
+  others.filter(entry=>pickedItem(type,entry)?.id===id&&(entry.specialization||'')===specialization).length;
+ return options.map(({id,requires,specialization})=>{
+  const item=pickableItem(type,id),limit=item.repeatable?Infinity:item.maxTimes||1;
+  const check=prereqStatus(item,{waive,requires,scope:specialization&&classEntryOf(item,{specialization})});
+  const isTaken=times(id,specialization)>=limit,missing=check.ok||check.unknown?'':check.missing.join(', ');
+  return {item,specialization,value:specialization?`${id}::${specialization}`:id,blocked:isTaken?'already acquired':missing};
+ });
+}
+// A pick with a fallback opens to every Feature once the Trainer has all its options, and then no longer waives prerequisites.
+function openPickOptions({pick,entries,scope},type){
+ const options=pickOptions(pick,scope);
+ if(!pick.fallback)return {options,waive:pick.waive};
+ const elsewhere=state[type].filter(entry=>!entries.some(used=>used.entry===entry)).map(entry=>pickedItem(type,entry)?.id);
+ if(!options.every(option=>elsewhere.includes(option.id)))return {options,waive:pick.waive};
+ return {options:catalogFor(type).filter(item=>!item.tags?.includes('Class')).flatMap(openAcquisitions),waive:undefined};
+}
+
+// ---------- Changes
+
 // value: id of the picked element, with "::specialization" for a [Branch] Feature. scope: as in pickSources.
 function setPick(featureId,pickId,slot,value,scope){
- const source=pickSources().find(source=>source.feature.id===featureId&&source.pick.id===pickId&&source.scope===scope);if(!source)return;
- const [itemId,specialization]=value.split('::'),type=window.PTUFeatureEngine.pickType(source.pick),item=type==='edges'?catalogFor('edges').find(edge=>edge.id===itemId):listFeature(itemId),current=source.entries[slot];
+ const source=pickSources().find(({feature,pick,scope:own})=>feature.id===featureId&&pick.id===pickId&&own===scope);
+ if(!source)return;
+ const [itemId,specialization]=value.split('::'),type=window.PTUFeatureEngine.pickType(source.pick);
+ const item=pickableItem(type,itemId),current=source.entries[slot];
  if(item){
-  const link={grantedBy:featureId,pick:pickId},entry=type==='edges'?{name:item.name,...link}:{name:item.name,featureId:item.id,...(item.classId?{classId:item.classId,className:item.className}:{}),...(specialization?{specialization}:{}),level:state.level,...link};
-  if(current)state[type][current.index]=entry;else state[type].push(entry);
+  const entry={...pickedEntry(type,item,specialization),grantedBy:featureId,pick:pickId};
+  if(current)state[type][current.index]=entry;
+  else state[type].push(entry);
  }else if(current)state[type].splice(current.index,1);
  prunePicks();
+}
+function pickedEntry(type,{id,name,classId,className},specialization){
+ if(type==='edges')return {name};
+ return {name,featureId:id,...(classId&&{classId,className}),...(specialization&&{specialization}),level:state.level};
 }
 // A pick that this rules version doesn't have, on a source the Trainer still holds: it stays, like any element of another version.
 function isPickOutOfRules(entry){
  if(pickById(entry.grantedBy,entry.pick))return false;
  const source=knownElement('features',{featureId:entry.grantedBy});
- return Boolean(source)&&(state.features.some(feature=>feature.featureId===source.id)||state.classes.some(cls=>sameName(cls.name,source.className)&&sameName(source.name,source.className)));
+ if(!source)return false;
+ const isRoot=sameName(source.name,source.className);
+ return state.features.some(feature=>feature.featureId===source.id)||isRoot&&state.classes.some(cls=>sameName(cls.name,source.className));
 }
 // Drops the picks whose source is gone or gives fewer of them. A dropped Feature may itself have picks.
 function prunePicks(){
@@ -54,57 +114,62 @@ function prunePicks(){
 }
 // Saves made before picks existed bought granted-only Features like any other: give them their source.
 function normalizeGrantedPicks(){
- const {pickType}=window.PTUFeatureEngine,grantedOnly=new Set(catalogFor('grantedFeatures').map(item=>item.id));
+ const {pickType}=window.PTUFeatureEngine,grantedOnly=new Set(catalogFor('grantedFeatures').map(({id})=>id));
  const isPlain=entry=>!entry.grantedBy&&grantedOnly.has(featureOf(entry)?.id);
+ const offers=({pick,allowed,entries},id)=>
+  pickType(pick)==='features'&&entries.length<allowed&&pickOptions(pick).some(option=>option.id===id);
  state.features.filter(isPlain).forEach(entry=>{
-  const id=featureOf(entry).id,source=pickSources().find(({pick,allowed,entries})=>pickType(pick)==='features'&&entries.length<allowed&&pickOptions(pick).some(option=>option.id===id));
+  const id=featureOf(entry).id,source=pickSources().find(source=>offers(source,id));
   if(source)Object.assign(entry,{grantedBy:source.feature.id,pick:source.pick.id});
  });
- const automatic=new Set([...acquiredFeatureIds()].flatMap(id=>window.PTU_CATALOG.relations?.grants?.[id]||[]).map(grant=>grant.feature));
+ const grants=window.PTU_CATALOG.relations?.grants||{};
+ const automatic=new Set([...acquiredFeatureIds()].flatMap(id=>grants[id]||[]).map(grant=>grant.feature));
  state.features=state.features.filter(entry=>!(isPlain(entry)&&automatic.has(featureOf(entry).id)));
 }
-// Ways to take a Feature: none without its Class, one per specialization when it is tagged [Branch].
-function openAcquisitions(item){
- const {id,classId,specialization}=item,cls=catalogFor('classes').find(candidate=>candidate.id===classId);
- if(!cls)return [{id}];
- if(!window.PTUSpecializationEngine.isRepeatable(cls,item))return classEntryOf(item,{specialization})?[{id}]:[];
- return state.classes.filter(entry=>classOf(entry)?.id===classId).flatMap(specializationNames).map(name=>({id,specialization:name}));
-}
-// Options of one pick for the slot of an entry, with what prevents each one.
-function pickChoices({pick,entries,scope},current){
- const {pickType,isPick}=window.PTUFeatureEngine,type=pickType(pick),others=state[type].filter(entry=>entry!==current?.entry);
- const times=(id,specialization='')=>others.filter(entry=>pickedItem(type,entry)?.id===id&&(entry.specialization||'')===specialization).length;
- let options=pickOptions(pick,scope),waive=pick.waive;
- if(pick.fallback){
-  const elsewhere=new Set(state[type].filter(entry=>!entries.some(used=>used.entry===entry)).map(entry=>pickedItem(type,entry)?.id));
-  if(options.every(option=>elsewhere.has(option.id))){
-   waive=undefined;
-   options=catalogFor(type).filter(item=>!item.tags?.includes('Class')).flatMap(openAcquisitions);
-  }
- }
- return options.map(({id,requires,specialization})=>{
-  const item=type==='edges'?catalogFor('edges').find(edge=>edge.id===id):listFeature(id);
-  const limit=item.repeatable?Infinity:item.maxTimes||1,check=prereqStatus(item,{waive,requires,scope:specialization&&classEntryOf(item,{specialization})});
-  return {item,specialization,value:specialization?`${id}::${specialization}`:id,blocked:times(id,specialization)>=limit?'already acquired':check.ok||check.unknown?'':check.missing.join(', ')};
- });
-}
+
+// ---------- What is shown
+
+// One field for each pick of a source, with those that its source no longer gives.
 function pickControl(source){
- const {feature,pick,allowed,entries,scope}=source,{pickType}=window.PTUFeatureEngine,type=pickType(pick);
- return Array.from({length:Math.max(allowed,entries.length)},(_,slot)=>{
-  const current=entries[slot],picked=current?pickedItem(type,current.entry):null,isCurrent=({item,specialization=''})=>item.id===picked?.id&&specialization===(current.entry.specialization||''),choices=pickChoices(source,current),problem=slot>=allowed?'no longer available':picked?choices.find(choice=>isCurrent(choice))?.blocked:'';
-  const label=`${pick.label}${allowed>1?` ${slot+1}`:''}`;
-  return `<div class="feature-pick ${problem?'is-invalid':''}"><label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span><select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" ${scope?`data-pick-class="${state.classes.indexOf(scope)}"`:''} aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${choices.map(choice=>{const {item,specialization,value,blocked}=choice;return `<option value="${esc(value)}" ${isCurrent(choice)?'selected':blocked?'disabled':''}>${esc(featureLabel(item,{specialization}))}${blocked?` · ${esc(blocked)}`:''}</option>`;}).join('')}</select></label>${picked&&type==='features'?choiceControl(picked,current.entry,type,current.index)+rulesButton(picked):''}${problem?`<small>${esc(problem)}</small>`:''}</div>`;
- }).join('');
+ const {allowed,entries}=source;
+ return Array.from({length:Math.max(allowed,entries.length)},(_,slot)=>pickField(source,slot)).join('');
+}
+function pickField(source,slot){
+ const {feature,pick,allowed,entries,scope}=source,type=window.PTUFeatureEngine.pickType(pick);
+ const current=entries[slot],picked=current&&pickedItem(type,current.entry),choices=pickChoices(source,current);
+ const isCurrent=({item,specialization=''})=>item.id===picked?.id&&specialization===(current.entry.specialization||'');
+ const problem=slot>=allowed?'no longer available':picked?choices.find(isCurrent)?.blocked:'';
+ const label=`${pick.label}${allowed>1?` ${slot+1}`:''}`,ownScope=scope?`data-pick-class="${state.classes.indexOf(scope)}"`:'';
+ const options=choices.map(choice=>{
+  const name=featureLabel(choice.item,choice),text=choice.blocked?`${name} · ${choice.blocked}`:name;
+  return optionTag(choice.value,text,{selected:isCurrent(choice),disabled:choice.blocked});
+ });
+ const details=picked&&type==='features'?choiceControl(picked,current.entry,type,current.index)+rulesButton(picked):'';
+ return `<div class="${classNames('feature-pick',problem&&'is-invalid')}">
+  <label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span>
+   <select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" ${ownScope}
+    aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${options.join('')}</select>
+  </label>${details}${problem?`<small>${esc(problem)}</small>`:''}
+ </div>`;
 }
 function pickIssues(){
- const {pickType}=window.PTUFeatureEngine,sources=pickSources();
- const known=new Set(sources.flatMap(source=>source.entries.map(({entry})=>entry)));
- const lost=[...state.features,...state.edges].filter(entry=>entry.grantedBy&&!known.has(entry)).map(entry=>`${entry.name} came from ${listFeature(entry.grantedBy)?.name||'a Feature'}, which is no longer acquired.`);
- return [...lost,...sources.flatMap(({feature,pick,allowed,entries})=>{
-  const left=allowed-entries.length,issues=left?[`${feature.name}: ${left>0?`choose ${left} more`:`remove ${-left}`} (${pick.label}).`]:[];
-  entries.forEach(({entry})=>{const item=pickedItem(pickType(pick),entry),check=item?prereqStatus(item,{...acquisitionContext(entry),scope:classEntryOf(item,entry)}):null;if(check?.invalid)issues.push(`${featureLabel(item,entry)} (${feature.name}): ${check.reason}`);});
-  return issues;
- })];
+ const sources=pickSources(),known=new Set(sources.flatMap(({entries})=>entries.map(({entry})=>entry)));
+ const lost=[...state.features,...state.edges].filter(entry=>entry.grantedBy&&!known.has(entry));
+ const sourceOf=entry=>listFeature(entry.grantedBy)?.name||'a Feature';
+ return [
+  ...lost.map(entry=>`${entry.name} came from ${sourceOf(entry)}, which is no longer acquired.`),
+  ...sources.flatMap(pickSourceIssues)
+ ];
+}
+function pickSourceIssues({feature,pick,allowed,entries}){
+ const left=allowed-entries.length,type=window.PTUFeatureEngine.pickType(pick);
+ const issues=left?[`${feature.name}: ${left>0?`choose ${left} more`:`remove ${-left}`} (${pick.label}).`]:[];
+ for(const {entry} of entries){
+  const item=pickedItem(type,entry);
+  const check=item&&prereqStatus(item,{...acquisitionContext(entry),scope:classEntryOf(item,entry)});
+  if(check?.invalid)issues.push(`${featureLabel(item,entry)} (${feature.name}): ${check.reason}`);
+ }
+ return issues;
 }
 
 onAction('change',{

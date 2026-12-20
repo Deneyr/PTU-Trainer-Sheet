@@ -30,7 +30,7 @@ test('a Feature can ask for an Ability, stored on its own entry (Core pp. 134, 1
     assert.equal(sheet.choiceIssue(item(id), { featureId: id, choice: 'Guts' }), 'Choose one Ability');
     assert.equal(sheet.choiceIssue(item(id), { featureId: id, choice: ability }), '');
     const control = sheet.choiceControl(item(id), { choice: ability }, 'features', 4);
-    assert.match(control, new RegExp(`data-entry="features" data-index="4" data-key="choice".*value="${ability}" selected`));
+    assert.match(control, new RegExp(`data-entry="features" data-index="4" data-key="choice"[^]*value="${ability}" selected`));
   }
   assert.equal(sheet.choiceIssue(item('rogue-cutthroat'), {}), '');
   assert.equal(sheet.choiceControl(item('rogue-cutthroat'), {}, 'features', 0), '');

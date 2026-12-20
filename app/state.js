@@ -14,9 +14,15 @@ const DEFAULT_STATE=structuredClone(state);
 const TRAINER_TEXT_FIELDS=['name','background','trainerId','region','sex','age','height','weight'];
 const RANK_SKILL_EDGES=['Basic Skills','Adept Skills','Expert Skills','Master Skills'];
 const $=id=>document.getElementById(id);
-const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
 // Makes a text safe to put in HTML.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// The names given, without those that are false or empty.
+function classNames(...names){return names.filter(Boolean).join(' ');}
+// An option of a list. One that is already selected is never disabled.
+function optionTag(value,label,{selected,disabled}={}){
+ return `<option value="${esc(value)}" ${selected?'selected':disabled?'disabled':''}>${esc(label)}</option>`;
+}
 
 let saveFailureReported=false;
 function save(){
