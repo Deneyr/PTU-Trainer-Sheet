@@ -21,7 +21,7 @@ const TESTED = [
   'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
   'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup',
   'pokeEdgesMarkup', 'edgeListMarkup', 'pokeEdgeOptions', 'pokeEdgeStatus', 'pokeEdgeProblems', 'clickPokeEdge', 'changePokeEdge',
-  'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse'
+  'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse', 'inheritanceMarkup'
 ];
 // The part of the application that turns a record into what is shown, without a page. trainer: Capabilities by name.
 // owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
@@ -565,7 +565,15 @@ test('each Type has its scenery, and two Types blend', () => {
   const sceneries = speciesId => { const page = sheet([{ id: 'a', speciesId }]); return [...page.dossierMarkup(page.pokemonView(page.state.pokemon[0])).split('class="pokemon-art"')[1].matchAll(/type-scenery type-(\w+) (is-second)?"/g)].map(([, type, second]) => type + (second ? ' over' : '')); };
   assert.deepEqual(sceneries('cyndaquil'), ['fire']);
   assert.deepEqual(sceneries('charizard'), ['fire', 'flying over']);
-  for (const panel of [declaration('partySlotMarkup'), declaration('renderPokemonStorage'), declaration('dossierMarkup')]) assert.match(panel, /panelScenery\(/);
+  for (const panel of [declaration('partySlotMarkup'), declaration('storageEntryMarkup'), declaration('dossierMarkup')]) assert.match(panel, /panelScenery\(/);
+});
+
+test('the Inheritance Move List of a species from another rules version offers only the Moves of the Trainer', () => {
+  const homebrew = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew');
+  const foreign = homebrew.species.find(species => !catalog.species.some(own => own.id === species.id) && species.tmMoves?.length);
+  const offered = [...sheet([]).inheritanceMarkup(foreign, []).matchAll(/<option value="([^"]+)"/g)].map(([, id]) => id);
+  assert.ok(offered.length > 0);
+  assert.ok(offered.every(id => catalog.moves.some(move => move.id === id)), 'a Move unknown to these rules is left out');
 });
 
 test('a Move of the Inheritance Move List is natural, and those beyond the Level are reported', () => {

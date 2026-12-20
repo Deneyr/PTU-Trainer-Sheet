@@ -73,7 +73,8 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/page.js` | `render()` and `refreshPrerequisiteViews()`, which draw several tabs again |
 | `app/pokemon/view.js` | What the sheet shows about a Pokémon, from its record: `pokemonView()`, `pokemonLearning()` |
 | `app/pokemon/art.js` | Pictures, colours and sceneries of the Types, and marks |
-| `app/pokemon/party.js` | The Pokémons & Party tab: party, storage, dossier and drag and drop |
+| `app/pokemon/party.js` | The Pokémons & Party tab: party, storage, the party on the Trainer tab, and drag and drop |
+| `app/pokemon/dossier.js` | The dossier of the selected Pokémon: profile, Stats, forms of a Scene, problems, and the panels of its Moves, Abilities and Skills |
 | `app/pokemon/form.js`, `learn.js`, `growth.js`, `training.js`, `eggs.js`, `capture.js` | One window each: the form of a Pokémon, its Abilities and Moves, Experience and evolution, training, eggs, captures |
 | `app/pokemon/poke-edges.js`, `features.js` | Poké Edges, and Features used on a Pokémon: shown in the dossier and in the window of `learn.js` |
 | `app/start.js` | `activateTab()` and the start of the page. Always the last script |

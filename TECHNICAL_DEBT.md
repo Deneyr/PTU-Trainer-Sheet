@@ -10,6 +10,8 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Readability and touch
 
+26. **A Pokémon whose species only another rules version has** (a Trainer moved from the homebrew to the base version): a Feature used on it that teaches a Move of its lists, such as Move Tutor, stops the drawing of the tab, as these Moves aren't in the rules of the Trainer (`featureUseOptions()`, `app/pokemon/features.js`). To fix with that file. The same fault in its form is fixed (v0.4.194).
+
 12. **Explanations only in a `title`**, out of reach on a touch screen: how Power is worked out.
 23. **The end of a long name** typed for an item out of the books is hidden in its field (Inventory & Notes), as a field has only one line.
 
@@ -19,7 +21,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Beyond styles
 
-18. **344 lines of `app/` have over 150 characters** (the longest has 1,021), hard to review.
+18. **211 lines of `app/` have over 150 characters** (the longest has 943), hard to review.
 
 ## Speed
 
@@ -38,7 +40,7 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
    2. Done: the Pokémon tab and its windows, moved as they are. The page loads as fast, on a slow network too.
    3. Done: the other tabs and the base, moved as they are. `app.js` is gone, and the tests find functions by name.
    4. Done (v0.4.190): the large shared listeners (clicks, changes, typing) are small functions, kept with their tab and run by `app/actions.js`.
-   5. Readable lines: `renderEntries()` and the other long functions, file by file. `tests/line-length.test.js` refuses lines over 150 characters, and lists the files still to split. Done (v0.4.191): Classes, Features, Edges and prerequisites. Done (v0.4.192): the Trainer tab, the rules, the species, and the state, lookups and wallpaper. Done (v0.4.193): Equipment & Moves, and Inventory & Notes.
+   5. Readable lines: `renderEntries()` and the other long functions, file by file. `tests/line-length.test.js` refuses lines over 150 characters, and lists the files still to split. Done (v0.4.191): Classes, Features, Edges and prerequisites. Done (v0.4.192): the Trainer tab, the rules, the species, and the state, lookups and wallpaper. Done (v0.4.193): Equipment & Moves, and Inventory & Notes. Done (v0.4.194): the Pokémons & Party tab, with the dossier in a file of its own, the form of a Pokémon, and the Class tree.
 
 Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.
 

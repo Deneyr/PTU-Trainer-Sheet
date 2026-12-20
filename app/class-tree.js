@@ -117,7 +117,8 @@ function nodeAction({node,isRoot,ownedIndex,status},{classIndex}){
   return `<button type="button" class="tree-node-action remove" data-remove-feature="${ownedIndex}" title="Remove ${esc(node.name)}">×</button>`;
  }
  const hint=status==='review'?'Add with prerequisites requiring manual review':`Add ${node.name}`;
- return `<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" title="${esc(hint)}">＋</button>`;
+ return `<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" `
+  +`title="${esc(hint)}">＋</button>`;
 }
 
 // The Ranks, Stats, options and picks of the acquired Features. They stay out of the boxes of the tree, which have a fixed size.

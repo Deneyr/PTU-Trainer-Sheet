@@ -1,3 +1,7 @@
+## v0.4.194
+- No visible change: the code of the Pokémons & Party tab, of the form of a Pokémon and of the Class tree is split into short functions, with the dossier of the selected Pokémon in a file of its own.
+- Fixed: the form of a Pokémon whose species only another rules version has no longer stops when its Inheritance Move List lists Moves that the rules of the Trainer don’t have.
+
 ## v0.4.193
 - No visible change: the code of Equipment & Moves and of Inventory & Notes is split into short functions. How an older save gets its equipment is now done step by step, each with its own test.
 
