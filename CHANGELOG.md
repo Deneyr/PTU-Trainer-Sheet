@@ -1,3 +1,5 @@
+## v0.4.198
+- No visible change: the rules engines say what a Trainer still has to choose (Background Skills at Level 1, milestones, Stat points, Edges and their bonus Skill Edges, Features) and what a Pokémon still has to choose (Stat points, Ability slots, Moves offered by its Level). The reports of the sheet now come from them, ready for the CREATION and LEVEL UP windows.
 ## v0.4.197
 - The rules window of Power, High Jump, Long Jump, Overland and Swim says how a Trainer works it out, in the words of the Core book (p. 16). It was only shown when the pointer stayed on Power, out of reach on a touch screen.
 - A long name typed for an item of the inventory now goes onto a second line instead of being cut. Enter still confirms it.

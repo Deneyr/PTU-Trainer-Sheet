@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = require('./app-source.js');
 const { withCalls } = require('./app-functions.js');
 const window = {};
-for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'skill-creation-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 // What a test can call.
@@ -20,7 +20,7 @@ const API = [
   'pickSources', 'pickChoices', 'pickIssues', 'setPick', 'prunePicks', 'normalizeGrantedPicks', 'acquisitionContext', 'freeTrainingEntry',
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
-  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards'
+  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues'
 ];
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
@@ -54,7 +54,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     effectiveStats: () => ({ HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }),
     statFeatureBonuses: () => ({ Speed: 0 })
   };
-  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex'], Object.keys(context))}\n({ ${API} })`, context);
+  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES'],Object.keys(context))}\n({ ${API} })`, context);
   const item = id => {
     const found = [...rules.classes, ...rules.edges, ...rules.features].find(entry => entry.id === id);
     assert.ok(found, `unknown catalogue id: ${id}`);

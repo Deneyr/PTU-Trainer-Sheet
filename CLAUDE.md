@@ -46,10 +46,10 @@ The functions of one file can call those of any other, as everything is loaded b
 | `catalog.json` | Generated. Same data as plain JSON. Used by a test, not published |
 | `prerequisite-engine.js` | `PTUPrerequisiteEngine`: evaluates prerequisite conditions, also used by the data build |
 | `skill-edge-engine.js` | `PTUSkillEdgeEngine`: rank-up Edge chains per Skill, Virtuoso, and flat Skill Check bonuses |
-| `skill-creation-engine.js` | `PTUSkillCreationEngine`: level 1 Background allocation |
+| `skill-creation-engine.js` | `PTUSkillCreationEngine`: level 1 Background allocation, and the Skills left to raise or lower |
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses, applies the effects of linked items, and gives the attacks of Weapons |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement, Throwing Range and Weight Class. Edges declare `capabilityBonuses`, `capabilityPerEvasion` or `capabilitySkillSubstitute` in the catalogue |
-| `progression-engine.js` | `PTUProgressionEngine`: milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges |
+| `progression-engine.js` | `PTUProgressionEngine`: milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, and what is left to choose |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
@@ -128,6 +128,7 @@ Values that must not be confused:
 - **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate, and stay by the sockets in Equipment & Moves (decided by the user).
 - **Notes** are `state.notes`, `{title, text}`. `normalizeNotes()` turns the two free texts of older saves into notes.
 - **Gear cards** are the player's own design: name, description, socket and Stat bonuses. `itemId`, `itemVariant` and `weapon` (`{type, arcane, moves}`) are optional, and a name alone never links a card. `equipmentEffects()` sums the `equipped` effects of the linked items worn, and `weaponMoves()` derives the Moves of equipped Weapons.
+- **What is left to choose** is derived by `trainerChoicesLeft()` and `pokemonChoicesLeft()`, from `choicesLeft()` of the progression and Pokémon engines: only what is missing, as what is over a limit is a problem, not a choice. The reports of the sheet use them, and the CREATION and LEVEL UP windows will offer it (plan agreed with the user, in five lots: lot 1 done).
 - **Free Training Feature:** derived by `freeTrainingEntry()`, never stored. It is the first Training Feature whose prerequisites are unmet, or else the first one.
 - **Repeatable elements** (`repeatable: true`, such as Skill Stunt or Tutoring) have one entry each time they are taken, and each uses a slot.
 - **Recipes** are granted Features of category `Recipe`, given "if qualified" by the Feature that opens them. They are listed under the Class tree, not on the profile.

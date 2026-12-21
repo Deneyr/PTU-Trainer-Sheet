@@ -110,9 +110,20 @@ function effectiveStats(){
  const bonuses=statFeatureBonuses(),gear=equipmentStatBonuses();
  return Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatValue(stat)+bonuses[stat]+gear[stat]]));
 }
-function statAllocation(){
- const extras=Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatExtra(stat)]));
- return window.PTUProgressionEngine.allocation(extras,state.level,state.statMilestones);
+// The Stat points spent in each Stat, above what it starts from.
+function statExtras(){return Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatExtra(stat)]));}
+function statAllocation(){return window.PTUProgressionEngine.allocation(statExtras(),state.level,state.statMilestones);}
+
+/* What the Trainer still has to choose (Core pp. 13–21): the Background Skills at Level 1, then milestones, Stat points, Edges and
+ * Features. The slots used are counted as the lists of Edges and Features count them, so both say the same. */
+function trainerChoicesLeft(){
+ const {regular,training}=featureSlotUse(takenFeatures().taken),background=backgroundCheck();
+ const left=window.PTUProgressionEngine.choicesLeft({
+  level:state.level,chosen:state.statMilestones,extras:statExtras(),
+  edges:edgeSlotFacts(edgesUsingSlots()),features:regular,training
+ });
+ const skills=background.applicable?background.left:{Adept:0,Novice:0,Pathetic:0};
+ return {...left,skills,count:left.count+skills.Adept+skills.Novice+skills.Pathetic};
 }
 
 // ---------- Hit Points, Action Points, Capabilities and Evasion (Core p. 16)

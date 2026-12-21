@@ -199,6 +199,14 @@
       moves:Object.entries(species?.levelUpMoves||{}).filter(([at])=>gained(Number(at))).flatMap(([at,ids])=>ids.map(id=>({id,group:'level',at,species:species.name})))
     };
   }
+  /* What a Pokémon still has to choose (Core p. 202): Stat points to spend, Ability slots open (abilityPlan().open), and the Moves
+   * learned by Level since `seen`, the Level up to which its player saw them, that it doesn't know. Learning a Move is never
+   * required, so those it was offered before `seen` aren't asked again. points: its Stat points, used: those spent. */
+  function choicesLeft({species,level,seen=level,points=0,used=0,abilitiesOpen=0,known=[]}){
+    const moves=levelGains(species,Math.min(seen,level),level).moves.filter(({id})=>!known.some(move=>move.id===id));
+    const left={statPoints:Math.max(0,points-used),abilities:abilitiesOpen,moves};
+    return {...left,count:left.statPoints+left.abilities+moves.length};
+  }
   /* What each Ability becomes on evolving: the one in the same place of the new form (Core p. 202), as {ability, tier, options}.
    * Several options are left to the player: a place with a choice, or any of the tier when the new form doesn't have this place.
    * An Ability outside the lists of the species has none and stays. */
@@ -460,7 +468,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,evolveAbilities,evolutionMoves,
+    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,choicesLeft,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

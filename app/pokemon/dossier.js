@@ -211,12 +211,12 @@ function pokemonProblems(view,learning){
  const missing=[...uses,...edges,...abilities.entries,...moves.entries].filter(entry=>entry.outOfRules).map(entry=>entry.element?.name||entry.name);
  const tooEarly=moves.entries.filter(({group,feature})=>group==='later'&&!feature);
  const vitamins=Object.values(pokemon.vitamins).reduce((sum,count)=>sum+count,0),vitaminLimit=pokemonEngine.VITAMIN_LIMIT+applied.vitaminLimit;
- const version=rulesVersionName(state.rulesVersion);
+ const version=rulesVersionName(state.rulesVersion),left=pokemonChoicesLeft(view,learning);
  return [
   outOfRules&&(species?`${name} isn't in the rules of this Trainer (${version}). Its entry comes from another version.`
    :`${name} isn't in any rules version of this site: its Base Stats are unknown.`),
   species&&!pokemon.nature&&'Choose a Nature with EDIT.',
-  used>points?`${used-points} Stat point(s) over budget.`:used<points&&`${points-used} Stat point(s) to spend.`,
+  used>points&&`${used-points} Stat point(s) over budget.`,left.statPoints>0&&`${left.statPoints} Stat point(s) to spend.`,
   ...pokemonEngine.relationProblems(stats,effects.freed,applied.inflated)
    .map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`),
   misplaced>0&&`${misplaced} Stat point(s) too many outside ${effects.restricted.stats.join(', ')}: `

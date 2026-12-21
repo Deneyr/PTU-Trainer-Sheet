@@ -143,6 +143,10 @@ function lineage(species){
 
 // ---------- What a Pokémon can learn
 
+// What the player still has to choose for a Pokémon: Stat points to spend and Ability slots open (Core p. 202).
+function pokemonChoicesLeft({species,level,points,used},{abilities,moves}){
+ return pokemonEngine.choicesLeft({species,level,points,used,abilitiesOpen:abilities.open.length,known:moves.entries});
+}
 // What a Pokémon can learn and what it knows. Only worked out for the one shown.
 function pokemonLearning(view){
  const {pokemon,species,level,abilities,effects,edges,useResults,applied}=view;

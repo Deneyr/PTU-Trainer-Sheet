@@ -14,6 +14,12 @@ test('requires exactly one Adept, one Novice, and three Pathetic Skills',()=>{
  assert.equal(result.valid,false);assert.ok(result.issues.some(x=>x.includes('exactly 1 different Skill at Novice')));
  assert.ok(result.issues.some(x=>x.includes('exactly 3 different Skills to Pathetic')));
 });
+test('says which Background Skills are still to raise or lower, never a negative number',()=>{
+ assert.deepEqual(validate({skills:{},skillNames:names,level:1}).left,{Adept:1,Novice:1,Pathetic:3});
+ assert.deepEqual(validate({skills:validSkills(),skillNames:names,level:1}).left,{Adept:0,Novice:0,Pathetic:0});
+ const skills=validSkills();skills.Survival='Adept';skills.Combat='Untrained';
+ assert.deepEqual(validate({skills,skillNames:names,level:1}).left,{Adept:0,Novice:0,Pathetic:1},'a second Adept is an issue, not a choice');
+});
 test('does not apply starting allocation validation after level 1',()=>{
  const result=validate({skills:{},skillNames:names,level:2});
  assert.equal(result.applicable,false);assert.equal(result.valid,true);assert.deepEqual(result.issues,[]);

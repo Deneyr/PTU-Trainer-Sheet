@@ -58,10 +58,11 @@ function skillRankBox(name,index,base,dice){
   title="${RANKS[index]}${isBoosted?' · Granted by Skill Edge':''}"></button>`;
 }
 // The Background Skills are only judged at Level 1.
+function backgroundCheck(){
+ return window.PTUSkillCreationEngine.validate({skills:state.skills,skillNames:SKILLS.map(([name])=>name),level:state.level});
+}
 function renderSkillCreation(){
- const {applicable,valid,summary,issues}=window.PTUSkillCreationEngine.validate({
-  skills:state.skills,skillNames:SKILLS.map(([name])=>name),level:state.level
- });
+ const {applicable,valid,summary,issues}=backgroundCheck();
  const panel=$('skillCreationValidation'),rule='One Adept, one Novice, three Pathetic; all remaining Skills Untrained.';
  const report=valid?`<span>${esc(summary)} ${rule}</span>`:issues.map(issue=>problemLine(issue)).join('');
  panel.className=`skill-creation-validation ${valid?'is-valid':'is-invalid'}`;

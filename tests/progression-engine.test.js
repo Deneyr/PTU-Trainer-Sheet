@@ -6,7 +6,7 @@ require('../progression-engine.js');
 require('../capability-engine.js');
 const { trainer, catalog, app } = require('./helpers/prerequisites.js');
 
-const { milestones, statPoints, allocation, slots, bonusEdgeProblem } = globalThis.PTUProgressionEngine;
+const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft } = globalThis.PTUProgressionEngine;
 const { weightClass } = globalThis.PTUCapabilityEngine;
 const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
 const spend = values => Object.fromEntries(STATS.map(name => [name, values[name] || 0]));
@@ -61,6 +61,36 @@ test('Bonus Edges are Skill Edges that do not reach the Rank just opened (Core p
   assert.deepEqual(problem(12, { 'Skill Stunt': 1, 'Adept Skills': 1, 'Expert Skills': 1, Scholar: 10 }), [[], 0]);
   assert.deepEqual(problem(12, { 'Skill Stunt': 1, 'Adept Skills': 1, 'Master Skills': 1, Scholar: 10 }), [[12], 1]);
   assert.deepEqual(problem(10, { 'Basic Skills': 2, Scholar: 11 }, { 10: 'edges' }), [[], 0], 'Milestone Edges are free');
+});
+
+test('What is left to choose is only what is missing (Core pp. 13-21)', () => {
+  const left = (options) => { const { count, ...rest } = choicesLeft(options); return { ...rest, count }; };
+  const edges = (count, facts = { skill: false, requiredLevel: 1 }) => Array.from({ length: count }, () => facts);
+  assert.deepEqual(left({ level: 1 }), { milestones: [], stats: 10, attackStats: 0, edges: 4, bonusEdges: [], features: 4, trainingFeatures: 1, count: 19 });
+  const done = left({ level: 1, extras: spend({ HP: 5, Speed: 5 }), edges: edges(4), features: 4, training: 1 });
+  assert.equal(done.count, 0, 'a finished Trainer of Level 1 has nothing left');
+  assert.equal(left({ level: 1, extras: spend({ HP: 5, Speed: 9 }), edges: edges(6), features: 7, training: 1 }).count, 0, 'what is over a limit is no choice');
+  // Level 2: one more Edge, and the bonus Skill Edge, which can't reach Adept.
+  assert.deepEqual(left({ level: 2, edges: edges(5) }).bonusEdges, [{ level: 2, rank: 'Adept' }]);
+  assert.deepEqual(left({ level: 2, edges: edges(5, { skill: true, requiredLevel: 1 }) }).bonusEdges, [], 'a Skill Edge of Level 1 fills it');
+  assert.deepEqual(left({ level: 2, edges: edges(6) }).bonusEdges, [], 'no Edge left to take');
+  // Level 5: its bonus is still to choose, until chosen; with Stat points, 2 of those left must go to the Attacks.
+  assert.deepEqual(left({ level: 5 }).milestones, [5]);
+  assert.deepEqual(left({ level: 5, chosen: { 5: 'unknown' } }).milestones, [5], 'only a bonus the book offers counts');
+  const stats = left({ level: 5, chosen: { 5: 'stats' }, extras: spend({ HP: 5, Speed: 5 }) });
+  assert.deepEqual([stats.milestones, stats.stats, stats.attackStats], [[], 6, 2]);
+});
+
+test('The sheet counts what is left as its lists count their slots', () => {
+  const names = catalog.edges.filter(edge => edge.category !== 'Skill' && !edge.repeatable).slice(0, 4).map(edge => edge.name);
+  const sheet = trainer({ level: 2, edges: names });
+  // The sheet runs in a context of its own: its arrays are compared once copied.
+  const left = JSON.parse(JSON.stringify(sheet.trainerChoicesLeft()));
+  assert.deepEqual([left.edges, left.bonusEdges.map(bonus => bonus.level), left.features, left.trainingFeatures], [2, [2], 4, 1]);
+  assert.ok(sheet.edgeIssues().some(issue => issue.includes('(2 missing)')));
+  assert.ok(sheet.featureIssues().some(issue => issue.includes('(4 missing)')));
+  assert.deepEqual({ ...left.skills }, { Adept: 0, Novice: 0, Pathetic: 0 }, 'the Background is only asked at Level 1');
+  assert.deepEqual({ ...trainer().trainerChoicesLeft().skills }, { Adept: 1, Novice: 1, Pathetic: 3 });
 });
 
 test('Weight Class follows Core pp. 16 and 342', () => {

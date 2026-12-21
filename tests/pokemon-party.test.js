@@ -18,7 +18,7 @@ const line = declaration;
 
 const CONSTANTS = ['pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'selectedPokemonId'];
 const TESTED = [
-  'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
+  'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'pokemonChoicesLeft', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
   'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup',
   'pokeEdgesMarkup', 'edgeListMarkup', 'pokeEdgeOptions', 'pokeEdgeStatus', 'pokeEdgeProblems', 'clickPokeEdge', 'changePokeEdge',
   'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse', 'inheritanceMarkup'
@@ -62,7 +62,7 @@ test('the demo Pokémon are gone, and the Pokémon are saved with the Trainer', 
 });
 
 test('a record gives the level, the Stats and the Hit Points', () => {
-  const { state, pokemonView, pokemonProblems } = sheet([cyndaquil]), view = pokemonView(state.pokemon[0]);
+  const { state, pokemonView, pokemonProblems, pokemonChoicesLeft, pokemonLearning } = sheet([cyndaquil]), view = pokemonView(state.pokemon[0]);
   // Base Stats 4, 5, 4, 6, 5, 7. Brave: +2 Attack and -2 Speed. Protein: +1 Attack.
   assert.equal(view.level, 14);
   assert.deepEqual({ ...view.totals }, { HP: 6, Attack: 13, Defense: 4, 'Special Attack': 6, 'Special Defense': 5, Speed: 5 });
@@ -70,6 +70,8 @@ test('a record gives the level, the Stats and the Hit Points', () => {
   assert.deepEqual([view.used, view.points], [7, 24]);
   const problems = [...pokemonProblems(view)];
   assert.ok(problems.includes('17 Stat point(s) to spend.'));
+  const left = pokemonChoicesLeft(view, pokemonLearning(view));
+  assert.deepEqual([left.statPoints, left.abilities, left.moves.length], [17, 1, 0], 'what is left says the same, with its Ability to choose');
   assert.ok(problems.includes('Base Relations: Special Attack must stay higher than HP (Core p. 198).'));
   assert.ok(!problems.some(text => /Nature|Vitamins|rules of this Trainer/.test(text)));
 });

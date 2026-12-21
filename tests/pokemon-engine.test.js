@@ -169,6 +169,16 @@ test('a Level brings a Stat Point, its Moves, an Ability at 20 and 40, and a Tut
   assert.deepEqual([1, 4, 5, 100].map(engine.tutorPoints), [1, 1, 2, 21]);
 });
 
+test('what a Pokémon has left to choose: Stat points, Ability slots, and the Moves offered since it was last seen (Core p. 202)', () => {
+  const charmander = species('Charmander');
+  const left = options => { const { moves, ...others } = engine.choicesLeft({ species: charmander, level: 10, ...options }); return { ...others, moves: moves.map(({ id }) => id) }; };
+  assert.deepEqual(left({ points: 20, used: 12, abilitiesOpen: 1 }), { statPoints: 8, abilities: 1, moves: [], count: 9 });
+  assert.deepEqual(left({ points: 20, used: 25 }).statPoints, 0, 'points over the budget are a problem, not a choice');
+  assert.deepEqual(left({ seen: 6 }).moves, ['ember', 'smokescreen']);
+  assert.deepEqual(left({ seen: 6, known: [{ id: 'ember' }] }), { statPoints: 0, abilities: 0, moves: ['smokescreen'], count: 1 });
+  assert.deepEqual(left({ seen: 12 }).moves, [], 'seen beyond its Level, as after a Level lost');
+});
+
 test('on evolving, an Ability becomes the one in the same place (Core p. 202)', () => {
   const become = (from, to, ...known) => engine.evolveAbilities(from, to, known.map(id => ({ id }))).map(({ options }) => options.map(({ id }) => id));
   const from = { basic: ['a', 'b'], advanced: ['c', { options: ['d', 'e'] }], high: ['f'] };

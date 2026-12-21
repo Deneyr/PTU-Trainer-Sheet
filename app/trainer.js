@@ -46,9 +46,9 @@ function milestoneField({level,choices}){
  </label>`;
 }
 function statIssues({used,total,limits,freeExcess,attack}){
- const issues=[];
+ const issues=[],left=trainerChoicesLeft();
  if(used>total)issues.push(`${used-total} point(s) over budget.`);
- if(used<total)issues.push(`${total-used} additional points unallocated.`);
+ if(left.stats)issues.push(`${left.stats} additional points unallocated.`);
  if(freeExcess){
   const rule=`The ${attack} Stat points of your milestones must go to Attack or Special Attack`;
   issues.push(`${rule}: ${freeExcess} point(s) too many are spent on the other Stats.`);
@@ -57,8 +57,7 @@ function statIssues({used,total,limits,freeExcess,attack}){
   const extra=allocatedStatExtra(stat);
   if(extra>limits[stat]||extra<0)issues.push(`${stat}: allocation is outside the current per-stat limit of ${limits[stat]} additional points.`);
  }
- const open=milestoneChoices().filter(({level})=>!state.statMilestones?.[level]);
- return [...issues,...open.map(({level})=>`Choose the Level ${level} Trainer milestone bonus.`)];
+ return [...issues,...left.milestones.map(level=>`Choose the Level ${level} Trainer milestone bonus.`)];
 }
 function stepStat(name,delta){
  const extra=allocatedStatExtra(name);

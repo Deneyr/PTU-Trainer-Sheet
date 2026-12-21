@@ -2,7 +2,7 @@
 
 This site is a character sheet for **Pokémon Tabletop United 1.05**. Its purpose is to give players a pleasant, automated sheet to write a Trainer with: it applies the rules and shows what breaks them, without locking anything. It knows nothing of the projects that use it, and none of them shapes it: what they can reuse is what the sheet needs anyway, kept in a form another program can load.
 
-This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.197.
+This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.198.
 
 ## Stability
 
@@ -41,15 +41,15 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 | Global | File | What it does | Core pages |
 |---|---|---|---|
 | `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person) | — |
-| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges | 13–15, 19–21 |
+| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, and what is left to choose (`choicesLeft`) | 13–15, 19–21 |
 | `PTUSkillEdgeEngine` | `skill-edge-engine.js` | Skill Ranks raised by Edges, Virtuoso, flat Skill Check bonuses | 33–34 |
-| `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer | 13–14 |
+| `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer, and those left to choose | 13–14 |
 | `PTUCapabilityEngine` | `capability-engine.js` | Power, jumps, movement, Throwing Range, Weight Class | 16 |
 | `PTUFeatureEngine` | `feature-engine.js` | Feature Ranks, Features given by others, picked elements | 58 |
 | `PTUSpecializationEngine` | `specialization-engine.js` | Options chosen with a Class, `[Branch]` Classes | 58, 65 |
 | `PTUEquipmentEngine` | `equipment-engine.js` | Gear cards, Stat bonuses of gear, Weapon Moves | 286–295 |
 | `PTUItemEngine` | `item-engine.js` | Finds an item from a typed name, with its variant and price | — |
-| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training | 198–206 |
+| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training, and what is left to choose (`choicesLeft`) | 198–206 |
 | `PTUCaptureEngine` | `capture-engine.js` | Capture Rate, modifiers, Accuracy and Capture Rolls | 214, 271–273 |
 | `PTUClassTreeEngine` | `class-tree-engine.js` | Links between the Features of a Class, and where each node is drawn | — |
 | `PTUVersionEngine` | `version-engine.js` | Builds the catalogue of a rules version, compares two catalogues | — |
