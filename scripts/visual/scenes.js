@@ -26,7 +26,9 @@ const DIALOGS = {
   rules: `${show('trainerHud')};openRules(referenceMarkup())`,
   'feature-rules': `${show('trainerClasses')};openFeatureRules('elite-trainer-ace-trainer')`,
   'species-entry': inParty("openSpecies('Charizard')"),
-  wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`
+  wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`,
+  // Its step of Features has the longest lists.
+  creation: `${show('trainerHud')};openAdvance();showAdvanceStep(2)`
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
 const RESET = "if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
@@ -37,7 +39,9 @@ const scenes = [
   ...tabs.flatMap(([name, tab]) => ['hover', 'focus'].map(state => ({ name: `${name}-${state}`, save: trainer, open: show(tab), full: true, widths: [1440], state }))),
   ...[1, 2, 3].map(index => ({ name: `class-${index + 1}`, save: trainer, open: `${show('trainerClasses')};selectedClassIndex=${index};renderEntries('classes')`, full: true, widths: FEW_WIDTHS })),
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
-  ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS }))
+  ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS })),
+  // A new Trainer opens the CREATION window on its first step.
+  { name: 'new-creation', save: null, open: `${show('trainerHud')};openAdvance()`, full: false, widths: FEW_WIDTHS }
 ];
 
 module.exports = { scenes, WIDTHS, TABS, DIALOGS, RESET, show };

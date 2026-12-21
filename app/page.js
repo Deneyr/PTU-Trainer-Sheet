@@ -7,6 +7,7 @@ function renderBuild(){
  renderSkills();
  renderStats();
  renderDerived();
+ renderAdvance();
 }
 // Everything that depends on prerequisites: to call after a change of level, Skills, Edges, Features, Classes or Pokémon.
 function refreshPrerequisiteViews(){

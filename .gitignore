@@ -3,6 +3,8 @@ node_modules/
 dist/
 .visual/
 coverage/
+# Mock-ups shown to the user before a visual change, deleted once it is decided
+.mockups/
 
 # Local operating-system/editor files
 .DS_Store

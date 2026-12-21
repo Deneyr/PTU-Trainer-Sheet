@@ -78,7 +78,7 @@ test('every action of the page belongs to a control, and no control has two', ()
 function page(names, { state, given = {}, values = {} }) {
   const drawn = [], fields = {}, alerts = [];
   const record = name => () => { drawn.push(name); };
-  const stubs = Object.fromEntries(['render', 'renderDerived', 'renderStats', 'renderEntries', 'refreshPrerequisiteViews', 'prunePicks', 'fitHpInput', 'save'].map(name => [name, record(name)]));
+  const stubs = Object.fromEntries(['render', 'renderDerived', 'renderStats', 'renderAdvance', 'renderEntries', 'refreshPrerequisiteViews', 'prunePicks', 'fitHpInput', 'save'].map(name => [name, record(name)]));
   const field = id => fields[id] ??= { value: values[id] ?? '', style: {}, focused: false, focus() { this.focused = true; } };
   const context = { state, $: field, alert: text => alerts.push(text), selectedClassIndex: 0, ...stubs, ...given };
   const constants = ['clamp', 'CLASS_SLOTS', 'EXCLUSIVE_EDGES', 'RANKS'].map(declaration);

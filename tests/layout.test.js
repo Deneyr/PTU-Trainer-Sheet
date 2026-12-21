@@ -422,5 +422,35 @@ test('the page in a browser', { skip }, async t => {
     await site.run(RESET);
   });
 
+  await t.test('a new Trainer is guided through the creation, and each choice is saved at once', async () => {
+    const button = () => site.run("document.querySelector('[data-open-advance]')?.textContent||''");
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
+    await site.load(null);
+    await open('trainerHud', 1440);
+    assert.match(await button(), /24 CHOICES LEFT/);
+    await click('[data-open-advance]');
+    // The Background uses the action of the Skill Matrix, and an Edge keeps the fields of its card.
+    await click('#advanceDialog [data-skill-rank="Athletics"][data-rank-index="3"]');
+    await click('[data-advance-step="1"]');
+    await click('[data-advance-take="edges"][data-advance-id="basic-skills"]');
+    const skill = "#advanceDialog [data-entry='edges'][data-key='skillName']";
+    await site.run(`(select=>{select.value='Command';select.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector("${skill}"))`);
+    assert.deepEqual(await site.run("[state.skills.Athletics,state.edges[0].skillName,$('advanceDialog').open]"), ['Adept', 'Command', true]);
+    assert.match(await button(), /22 CHOICES LEFT/);
+    // Novice Command opens Ace Trainer; a Class the Trainer doesn't qualify for is only in the folded list, with what it needs.
+    await click('[data-advance-step="2"]');
+    assert.ok(await site.run("Boolean(document.querySelector('[data-advance-take=classes][data-advance-id=ace-trainer]'))"));
+    assert.match(await site.run("document.querySelector('.advance-locked').textContent"), /CLASSES NOT OPEN YET[\s\S]*Needs/);
+    await click('[data-advance-take="classes"][data-advance-id="ace-trainer"]');
+    assert.equal(await site.run('state.classes[0].name'), 'Ace Trainer');
+    // The search keeps its field, and the focus in it.
+    await site.run("(field=>{field.focus();field.value='Agility';field.dispatchEvent(new Event('input',{bubbles:true}));})(document.querySelector('[data-advance-search]'))");
+    assert.deepEqual(await site.run("[document.activeElement.dataset.advanceSearch,document.activeElement.value]"), ['', 'Agility']);
+    await site.run("$('advanceDialog').close()");
+    await site.load(trainer);
+    await open('trainerHud', 1440);
+    assert.equal(await button(), '', 'after Level 1, the creation is over');
+  });
+
   assert.deepEqual(site.errors, [], 'errors of the page');
 });

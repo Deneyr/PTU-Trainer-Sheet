@@ -1,3 +1,5 @@
+## v0.4.199
+- A new Trainer gets a START CREATION button under its Experience, which says how many choices of the creation are left. It opens a window that follows the order of the Core book (pp. 12–15): Background Skills, Edges, Features (Classes, their Features and the free Training Feature), then Stats. Each step quotes the rule, lists what is open with its rules a click away, and folds what isn't open yet with what it needs. Each choice is saved at once, so the window can be closed at any time, and the tabs stay free. The button glows softly, except for a person who asked their system for less motion.
 ## v0.4.198
 - No visible change: the rules engines say what a Trainer still has to choose (Background Skills at Level 1, milestones, Stat points, Edges and their bonus Skill Edges, Features) and what a Pokémon still has to choose (Stat points, Ability slots, Moves offered by its Level). The reports of the sheet now come from them, ready for the CREATION and LEVEL UP windows.
 ## v0.4.197

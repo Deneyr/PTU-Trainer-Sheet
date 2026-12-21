@@ -11,6 +11,7 @@ Automated Trainer character sheet for **Pokémon Tabletop United (PTU) 1.05**. I
 - **No regression and no slowdown.** Before changing the styles or the rendering, run `npm run visual:save`; after it, `npm run visual` lists each screenshot that differs and each time that got slower. Look at every difference, and explain it.
 - **Write for the next reader**, human or AI: short functions and lines, names that say what things are, and a comment for the reason or the rule behind the code rather than for what it does.
 - Don't claim a visual result you haven't seen in a browser. `tests/layout.test.js` is the only test that draws the page.
+- **Mock-ups** of a visual change are screenshots in `.mockups/` (git-ignored), given to the user by their path. Delete those of a change once it is decided or done, so that the folder only holds what is still being discussed.
 - **Other projects reuse this one** (catalogue, engines, and later the panels), but it knows nothing of them: its purpose stays a pleasant, automated sheet for PTU players. Keep rule logic in pure engines, and update `INTERFACE.md`, which documents what they can take, whenever a part of it changes.
 
 ## Commands
@@ -68,6 +69,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/builds.js` | What the lists of Classes, Edges and General Features share: `renderEntries()`, how an entry is judged (`judgeEntry()`), its card, and adding or removing one |
 | `app/classes.js`, `class-tree.js`, `edges.js`, `general-features.js` | How each list is drawn. Only the selected Class is, with its tree |
 | `app/validation.js` | What is reported above these lists |
+| `app/advance.js` | The START CREATION button and its window, step by step. It takes through the same functions as the tabs |
 | `app/rules.js`, `element-rules.js`, `feature-rules.js`, `species.js` | The window of the rules and its links; the rules of each kind of element; those of a Feature, a Class or an Edge; the entry of a species |
 | `app/inventory.js` | The Inventory & Notes tab |
 | `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`) |
@@ -128,7 +130,7 @@ Values that must not be confused:
 - **Inventory items** store only `{name, category, quantity}`. `findItem()` links the name to the catalogue on render, so `Type Booster (Fire)` or `Old Rod` works and any other name is kept as typed. Gear cards are separate, and stay by the sockets in Equipment & Moves (decided by the user).
 - **Notes** are `state.notes`, `{title, text}`. `normalizeNotes()` turns the two free texts of older saves into notes.
 - **Gear cards** are the player's own design: name, description, socket and Stat bonuses. `itemId`, `itemVariant` and `weapon` (`{type, arcane, moves}`) are optional, and a name alone never links a card. `equipmentEffects()` sums the `equipped` effects of the linked items worn, and `weaponMoves()` derives the Moves of equipped Weapons.
-- **What is left to choose** is derived by `trainerChoicesLeft()` and `pokemonChoicesLeft()`, from `choicesLeft()` of the progression and Pokémon engines: only what is missing, as what is over a limit is a problem, not a choice. The reports of the sheet use them, and the CREATION and LEVEL UP windows will offer it (plan agreed with the user, in five lots: lot 1 done).
+- **What is left to choose** is derived by `trainerChoicesLeft()` and `pokemonChoicesLeft()`, from `choicesLeft()` of the progression and Pokémon engines: only what is missing, as what is over a limit is a problem, not a choice. The reports of the sheet use them, and the CREATION and LEVEL UP windows offer it (plan agreed with the user, in five lots: lots 1 and 2 done). The CREATION window (`app/advance.js`) only shows at Level 1. Lot 3, decided by the user: Experience goes into a bank that can pass 10, and LEVEL UP spends 10 of it (Core p. 461), one Level at a time; the Level number opens a Milestone level up (free) or a correction.
 - **Free Training Feature:** derived by `freeTrainingEntry()`, never stored. It is the first Training Feature whose prerequisites are unmet, or else the first one.
 - **Repeatable elements** (`repeatable: true`, such as Skill Stunt or Tutoring) have one entry each time they are taken, and each uses a slot.
 - **Recipes** are granted Features of category `Recipe`, given "if qualified" by the Feature that opens them. They are listed under the Class tree, not on the profile.

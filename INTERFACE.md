@@ -2,7 +2,7 @@
 
 This site is a character sheet for **Pokémon Tabletop United 1.05**. Its purpose is to give players a pleasant, automated sheet to write a Trainer with: it applies the rules and shows what breaks them, without locking anything. It knows nothing of the projects that use it, and none of them shapes it: what they can reuse is what the sheet needs anyway, kept in a form another program can load.
 
-This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.198.
+This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.199.
 
 ## Stability
 

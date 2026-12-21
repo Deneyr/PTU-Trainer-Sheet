@@ -759,6 +759,48 @@ body::after{background:
 .growth-abilities :is(span,em){color:var(--slate-84)}
 .growth-abilities select{max-width:100%;height:32px;padding:3px 8px;font:14px var(--display)}
 
+/* CREATION: its steps, the words of the book, and lists of rows as in the window of the Abilities and Moves of a Pokémon. */
+.advance-window{--window-width:860px}
+.advance-content{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.advance-steps{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.advance-steps li{flex:1 1 0;min-width:0}
+.advance-steps button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;height:100%;padding:7px 9px;text-align:left}
+.advance-steps small{color:var(--slate-78);font:500 11px var(--display);text-transform:none}
+.advance-steps .is-current button{border-color:var(--amber-77);background:var(--amber-38);color:var(--amber-92)}
+.advance-steps .is-done small{color:var(--green-79)}
+.advance-rule{margin:0;color:var(--slate-84);font:13px/1.45 var(--display)}
+.advance-rule small{color:var(--slate-73);font-size:12px}
+.advance-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.advance-counts span{padding:3px 8px;border:1px solid var(--slate-54);border-radius:3px;background:var(--slate-29);font:600 12px var(--display)}
+.advance-counts .is-done{border-color:var(--green-59);color:var(--green-84)}
+.advance-list-title{margin:6px 0 4px;color:var(--amber-84);font:700 12px var(--display);letter-spacing:.5px;text-transform:uppercase}
+.advance-content .learn-rows{grid-template-columns:minmax(0,1fr)}
+.advance-row .feature-rules-link{margin-right:3px;color:var(--white);font:700 15px/1.2 var(--display)}
+.advance-locked summary{padding:6px 2px;color:var(--slate-84);font:700 12px var(--display);letter-spacing:.5px;cursor:pointer}
+.advance-locked .learn-rows{margin-top:4px;opacity:.8}
+.advance-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.advance-skill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--slate-39);font-size:13px}
+.advance-ranks{display:flex;flex:none}
+.advance-ranks button{min-width:30px;padding:4px 6px;border-radius:0;font-size:11px}
+.advance-ranks button:first-child{border-radius:3px 0 0 3px}
+.advance-ranks button:last-child{border-radius:0 3px 3px 0}
+.advance-ranks button[aria-pressed=true]{border-color:var(--amber-77);background:var(--amber-49);color:var(--amber-96)}
+.advance-content .window-actions{flex-wrap:wrap}
+.advance-note{margin-right:auto;align-self:center;color:var(--slate-78);font-size:12px}
+/* On a narrow screen, only the step shown keeps its name. */
+@media(max-width:620px){
+  .advance-steps small{display:none}
+  .advance-steps li{flex:none;min-width:40px}
+  .advance-steps li.is-current{flex:1 1 auto}
+  .advance-steps li:not(.is-current) .advance-step-name{display:none}
+  .advance-steps button{align-items:center;padding:8px 6px}
+  .advance-note{flex-basis:100%}
+  /* A taken one gives its options the whole width, and its button goes under them. */
+  .advance-row.is-known{flex-wrap:wrap}
+  .advance-row.is-known>div{flex-basis:100%}
+  .advance-row.is-known>.pokemon-action{margin-left:auto}
+}
+
 /* Training, eggs and captures: parts in boxes, with their rows, figures and buttons. */
 .training-content,.training-content>section,.capture-form,.capture-form>section{display:grid;gap:10px;min-width:0}
 .training-content h3{margin:0;color:var(--amber-80);font:700 16px/1.2 var(--display);letter-spacing:.4px}
@@ -1529,6 +1571,18 @@ body::after{background:
   box-shadow:0 0 8px color-mix(in srgb,var(--amber-77) 50%,transparent);transition:width .18s ease;
 }
 #experience{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* START CREATION asks to be pressed: bright, with a light that breathes, until every choice of the creation is made. */
+.advance-button{
+  display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:9px 12px;border-color:var(--amber-84);
+  background:linear-gradient(135deg,var(--amber-72),var(--amber-58));color:var(--white);font:800 15px var(--display);letter-spacing:.8px;
+  box-shadow:0 0 0 1px var(--black-a35),0 0 14px color-mix(in srgb,var(--amber-77) 55%,transparent);animation:advance-glow 2.4s ease-in-out infinite;
+}
+.advance-button:hover{border-color:var(--amber-96);background:linear-gradient(135deg,var(--amber-77),var(--amber-67));color:var(--white)}
+.advance-icon{display:grid;flex:none;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--black-a25);font-size:14px}
+.advance-button small{margin-left:auto;color:var(--amber-96);font:600 11px var(--display);letter-spacing:.3px}
+.advance-arrow{font-size:20px;line-height:1}
+@keyframes advance-glow{50%{box-shadow:0 0 0 1px var(--black-a35),0 0 24px color-mix(in srgb,var(--amber-84) 80%,transparent)}}
+@media(prefers-reduced-motion:reduce){.advance-button{animation:none}}
 .profile-meta{
   display:grid;grid-template-columns:1fr 1.15fr;gap:9px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--slate-59) 50%,transparent);
   border-radius:5px;background:color-mix(in srgb,var(--slate-29) 95%,transparent);box-shadow:inset 0 1px 0 var(--white-a04);

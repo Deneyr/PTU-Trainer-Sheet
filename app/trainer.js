@@ -4,9 +4,7 @@
 
 function renderStats(){
  const allocation=statAllocation(),{used,total,attackLeft}=allocation;
- const values={features:statFeatureBonuses(),gear:equipmentStatBonuses(),effective:effectiveStats()};
- values.highest=Math.max(1,...STAT_NAMES.map(stat=>Number(values.effective[stat])||0));
- $('combatStats').innerHTML=STAT_NAMES.map(stat=>statCard(stat,values,allocation)).join('');
+ $('combatStats').innerHTML=statCardsMarkup(allocation);
  $('allocatedPoints').textContent=`${used} / ${total}`;
  const left=`POINTS REMAINING: ${total-used}${attackLeft?` · ${attackLeft} FOR ATTACK OR SP. ATTACK`:''}`;
  $('allocationMessage').textContent=used===total?'ALLOCATION COMPLETE':used>total?'OVER ALLOCATED':left;
@@ -14,6 +12,12 @@ function renderStats(){
  $('statMilestoneControls').innerHTML=milestoneChoices().map(milestoneField).join('');
  $('statsValidation').innerHTML=statIssues(allocation).map(issue=>problemLine(issue)).join('');
  renderRadar();
+}
+// The six Stats, also drawn in the CREATION window.
+function statCardsMarkup(allocation){
+ const values={features:statFeatureBonuses(),gear:equipmentStatBonuses(),effective:effectiveStats()};
+ values.highest=Math.max(1,...STAT_NAMES.map(stat=>Number(values.effective[stat])||0));
+ return STAT_NAMES.map(stat=>statCard(stat,values,allocation)).join('');
 }
 // values: the bonuses and totals of every Stat. The bar stacks the points, the Features and the gear.
 function statCard(stat,{features,gear,effective,highest},{limits,canRaise}){
@@ -64,7 +68,7 @@ function stepStat(name,delta){
  if(delta>0&&!statAllocation().canRaise(name))return;
  if(delta<0&&extra<=0)return;
  state.stats[name]=allocatedStatValue(name)+delta;
- renderStats();renderDerived();save();
+ renderStats();renderDerived();renderAdvance();save();
 }
 
 function renderRadar(){

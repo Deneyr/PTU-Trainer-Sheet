@@ -17,9 +17,17 @@ test('colours come from the palette', () => {
   assert.deepEqual(own.map(({ name, value }) => `${name}:${value}`), []);
 });
 
+// Besides the widths, one condition: a person who asked their system for less motion sees nothing that moves on its own.
+const LESS_MOTION = '@media(prefers-reduced-motion:reduce)';
 test('the layout changes at a short list of widths', () => {
-  const widths = [...css.matchAll(/@media[^{]*/g)].map(([rule]) => rule.trim());
+  const widths = [...css.matchAll(/@media[^{]*/g)].map(([rule]) => rule.trim()).filter(rule => rule !== LESS_MOTION);
   assert.deepEqual(widths.filter(rule => !BREAKPOINTS.some(width => rule === `@media(max-width:${width}px)`)), []);
+});
+
+test('what moves on its own stops for a person who asked for less motion', () => {
+  const looping = [...css.matchAll(/animation:[^;}]*infinite/g)];
+  const stopped = css.slice(css.indexOf(LESS_MOTION));
+  assert.ok(looping.length === 0 || (css.includes(LESS_MOTION) && /animation:none/.test(stopped)), 'an endless animation has a way to stop');
 });
 
 test('every variable is defined and used', () => {
