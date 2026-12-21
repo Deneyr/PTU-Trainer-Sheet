@@ -1,0 +1,73 @@
+# Using this site as a dependency
+
+This site is a character sheet for **Pokémon Tabletop United 1.05**. Its purpose is to give players a pleasant, automated sheet to write a Trainer with: it applies the rules and shows what breaks them, without locking anything. It knows nothing of the projects that use it, and none of them shapes it: what they can reuse is what the sheet needs anyway, kept in a form another program can load.
+
+This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.197.
+
+## Stability
+
+Nothing is stable yet: until version 1.0, any release may change a name, a field or a signature. `CHANGELOG.md` says what changed in each one. The parts marked **planned** don't exist yet.
+
+The repository has no licence file yet. The catalogue holds the text of the PTU books, which belong to their authors. Ask the owner of this repository before reusing anything.
+
+## What there is to reuse
+
+| Part | Files | State |
+|---|---|---|
+| Rules data | `catalog.js` (browser), `catalog.json` (plain JSON) | Usable |
+| Rules engines | the thirteen `*-engine.js` at the root | Usable, pure functions |
+| Saved Trainer | the JSON that EXPORT writes | Usable, not yet versioned |
+| Panels (markup and styles) | `app/`, `styles.css` | **Planned**: not separable yet |
+| Who may change what | `app/actions.js` | **Planned** |
+
+## The catalogue
+
+`catalog.js` sets `window.PTU_CATALOG`; `catalog.json` holds the same data. Both are generated from `data/` by `npm run build:data`, and never edited by hand. `data/README.md` describes every field.
+
+The catalogue holds the first rules version in full, and `versions` lists every version, oldest first, each with the `changes` from its parent. To get the full catalogue of one version:
+
+```js
+const rules = PTUVersionEngine.catalogAt(PTU_CATALOG, 'homebrew');
+```
+
+The ids of elements are permanent: saves refer to them. Prerequisites and links between elements are not on the elements but in `relations` (`requires`, `requiresByRank`, `grants`, `crafts`), keyed by element id.
+
+## The engines
+
+Each engine is a classic script with no dependency, wrapped in a function that puts one frozen object on `window` or, outside a browser, on `globalThis`. They touch neither the page nor any saved state: everything they need is passed as an argument. In Node, `require('./progression-engine.js')` and then `globalThis.PTUProgressionEngine`.
+
+Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in Node, set `globalThis.window = globalThis` first.
+
+| Global | File | What it does | Core pages |
+|---|---|---|---|
+| `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person) | — |
+| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges | 13–15, 19–21 |
+| `PTUSkillEdgeEngine` | `skill-edge-engine.js` | Skill Ranks raised by Edges, Virtuoso, flat Skill Check bonuses | 33–34 |
+| `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer | 13–14 |
+| `PTUCapabilityEngine` | `capability-engine.js` | Power, jumps, movement, Throwing Range, Weight Class | 16 |
+| `PTUFeatureEngine` | `feature-engine.js` | Feature Ranks, Features given by others, picked elements | 58 |
+| `PTUSpecializationEngine` | `specialization-engine.js` | Options chosen with a Class, `[Branch]` Classes | 58, 65 |
+| `PTUEquipmentEngine` | `equipment-engine.js` | Gear cards, Stat bonuses of gear, Weapon Moves | 286–295 |
+| `PTUItemEngine` | `item-engine.js` | Finds an item from a typed name, with its variant and price | — |
+| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training | 198–206 |
+| `PTUCaptureEngine` | `capture-engine.js` | Capture Rate, modifiers, Accuracy and Capture Rolls | 214, 271–273 |
+| `PTUClassTreeEngine` | `class-tree-engine.js` | Links between the Features of a Class, and where each node is drawn | — |
+| `PTUVersionEngine` | `version-engine.js` | Builds the catalogue of a rules version, compares two catalogues | — |
+
+The comment at the top of each file, and the one above each function, say what it takes and what it returns. `pokemon-engine.js` describes the record of a Pokémon and of an egg there.
+
+### What a person decides
+
+Some rules depend on the Game Master or on the situation. The engines never decide them: a prerequisite they can't judge is `unknown`, and an effect that needs an answer from a person is an `ask` (as in `PTUCaptureEngine`). A program that uses them must answer these itself; turning `unknown` into a pass or a fail is its own choice, not the engine's.
+
+### Rules still in the sheet
+
+Some rules still live in `app/` and read the sheet's saved Trainer instead of an argument: Trainer Hit Points and Action Points, effective Stats, the Abilities, Moves and Capabilities of a Trainer, the context of prerequisites, and the view of a Pokémon (`app/trainer-values.js`, `app/trainer-elements.js`, `app/prerequisites.js`, `app/pokemon/view.js`). **Planned**: they will move into engines, one at a time.
+
+## The saved Trainer
+
+EXPORT writes the whole Trainer as JSON, and IMPORT reads it back. The same object is kept in the browser's `localStorage` under `ptu-trainer-sheet-v1`. Its fields and their meaning are those of `state` in `app/state.js`; `CLAUDE.md` explains those that must not be confused (base and effective Skill Ranks, Stat allocation and effective Stats, acquisitions, picks).
+
+It stores only the player's choices: everything else is worked out from them and the catalogue. `rulesVersion` names the rules version of the Trainer. A save without it is on the first version.
+
+The format has no version number of its own yet. Older saves keep loading because `applyTrainerData()` in `app/state.js` migrates them: a program that writes this JSON should load it the same way. **Planned**: a version number and a documented migration path.

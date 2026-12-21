@@ -11,6 +11,7 @@ Automated Trainer character sheet for **Pokémon Tabletop United (PTU) 1.05**. I
 - **No regression and no slowdown.** Before changing the styles or the rendering, run `npm run visual:save`; after it, `npm run visual` lists each screenshot that differs and each time that got slower. Look at every difference, and explain it.
 - **Write for the next reader**, human or AI: short functions and lines, names that say what things are, and a comment for the reason or the rule behind the code rather than for what it does.
 - Don't claim a visual result you haven't seen in a browser. `tests/layout.test.js` is the only test that draws the page.
+- **Other projects reuse this one** (catalogue, engines, and later the panels), but it knows nothing of them: its purpose stays a pleasant, automated sheet for PTU players. Keep rule logic in pure engines, and update `INTERFACE.md`, which documents what they can take, whenever a part of it changes.
 
 ## Commands
 

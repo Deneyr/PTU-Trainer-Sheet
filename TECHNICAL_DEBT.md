@@ -6,7 +6,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Readability and touch
 
-27. **Explanations only in a `title`**, out of reach on a touch screen. Each needs a visual choice, shown to the user first: where the points of a Stat come from (`app/trainer.js`), how a Virtuoso Skill counts and which Rank a Skill Edge gives (`app/skills.js`), the state of a node of a Class tree and why a Feature can't be added (`app/class-tree.js`, `app/choices.js`), what gives an Ability or a Capability of the profile (`app/profile.js`, also in its rules window), and what NEW DAY does (`app/pokemon/eggs.js`, `training.js`).
+27. **Explanations only in a `title`**, out of reach on a touch screen. Each needs a visual choice, shown to the user first: where the points of a Stat come from (`app/trainer.js`), how a Virtuoso Skill counts and which Rank a Skill Edge gives (`app/skills.js`), the state of a node of a Class tree and why a Feature can't be added (`app/class-tree.js`, `app/choices.js`), what gives an Ability or a Capability of the profile (`app/profile.js`, also in its rules window), and what NEW DAY does (`app/pokemon/eggs.js`, `training.js`). Set aside (decided by the user, v0.4.197): touch screens are not a priority for now.
 
 ## Speed
 
