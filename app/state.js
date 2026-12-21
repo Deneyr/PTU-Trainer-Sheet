@@ -39,6 +39,13 @@ function dotted(...parts){return parts.filter(Boolean).join(' · ');}
 function optionTag(value,label,{selected,disabled}={}){
  return `<option value="${esc(value)}" ${selected?'selected':disabled?'disabled':''}>${esc(label)}</option>`;
 }
+// The options of a list, [{value, label}], with the chosen one selected.
+function optionTags(options,chosen){return options.map(({value,label})=>optionTag(value,label,{selected:value===chosen})).join('');}
+// The foot of a window's form: BACK, and the button that sends it. back: the data attribute of BACK.
+function windowFooter(back,label){
+ return `<footer class="window-actions"><button type="button" ${back}>BACK</button>`
+  +`<button type="submit" class="is-primary">${label}</button></footer>`;
+}
 
 let saveFailureReported=false;
 function save(){

@@ -148,7 +148,7 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 ## Pitfalls
 
 - **Tests run functions of the application without a page**: `withCalls(names, given)` of `tests/helpers/app-functions.js` finds them by name, with those they call, whatever their file. `given` are the names the test provides itself. Some tests still assert the exact text of the code or of the HTML. Search `tests/` before renaming or reformatting, and update a test only when the intent really changed.
-- **No line of `app/` is over 150 characters**, except in the files that `tests/line-length.test.js` lists until they are split. A file that is done leaves the list.
+- **No line of `app/` is over 150 characters** (`tests/line-length.test.js`). Split long markup between two tags, by joining strings, so that no space is added between them.
 - **The space between two tags shows** when both are inline: compare the screenshots after splitting HTML over several lines.
 - **Never test the text of `styles.css`**, except for the rules that all of it must respect (`tests/styles.test.js`): check the result in `tests/layout.test.js`. It is skipped without Chrome, except on the CI.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.

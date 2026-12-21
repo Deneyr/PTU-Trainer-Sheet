@@ -269,6 +269,11 @@ function abilityName({element,name,choice}){return (element?.name||name)+(choice
 function learnedLink(kind,entry){
  return entry.outOfRules?esc(abilityName(entry)):elementLink(kind,entry.element.id,entry.choice?`(${entry.choice})`:'');
 }
+// The × button that removes a Poké Edge or a Feature used. attribute: the data attribute that says which.
+function forgetMarkup(attribute,index,name){
+ const label=`Remove ${esc(name)}`;
+ return `<button type="button" class="pokemon-forget" ${attribute}="${index}" aria-label="${label}" title="${label}">×</button>`;
+}
 function forgetButton(kind,entry){
  const name=esc(abilityName(entry));
  return `<button type="button" class="pokemon-forget" data-forget="${kind}" data-learn-id="${esc(entry.id)}" data-learn-name="${esc(entry.name)}" `

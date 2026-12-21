@@ -595,6 +595,20 @@ test('an Egg Move taught by a Feature keeps its way, even when a TM teaches it t
   assert.ok([...page.featureUseOptions({ element, chosen: [] }, page.view, page.learning)].some(({ value, label }) => value === 'swords-dance' && /Egg Move/.test(label)));
 });
 
+test('a Feature that teaches a Move to a species from another rules version offers only the Moves of the Trainer', () => {
+  const homebrew = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew'), known = id => catalog.moves.some(move => move.id === id);
+  const lists = ['eggMoves', 'heartScaleMoves', 'tmMoves', 'tutorMoves', 'tmTutorMoves'];
+  const unknownMoves = species => lists.flatMap(list => species[list] || []).filter(id => !known(id));
+  const foreign = homebrew.species.find(species => !catalog.species.some(own => own.id === species.id) && unknownMoves(species).length > 0);
+  const page = shown({ id: 'a', speciesId: foreign.id, speciesName: foreign.name });
+  const teaching = catalog.features.filter(feature => feature.onPokemon?.choice?.of === 'learn');
+  assert.ok(teaching.length > 0);
+  for (const element of teaching) {
+    const offered = [...page.featureUseOptions({ element, chosen: [] }, page.view, page.learning)].map(({ value }) => value);
+    assert.ok(offered.every(known), `${element.name}: a Move unknown to these rules is left out`);
+  }
+});
+
 // What makes and hatches the eggs, around the party of sheet(). ranks: Skill → Rank from 1 to 6. inventory: names.
 function nurserySheet(records, { owned = [], ranks = {}, inventory = [] } = {}) {
   const page = sheet(records), { state } = page;

@@ -1,3 +1,7 @@
+## v0.4.195
+- No visible change: the code of the windows of the Pokémon (Abilities and Moves, Poké Edges, Features, Experience and evolution, training, eggs, captures) is split into short functions. No line of the code of the site is now over 150 characters.
+- Fixed: the Pokémons & Party tab no longer stops for a Pokémon whose species only another rules version has, when a Feature used on it teaches Moves of its lists (such as Move Tutor): only the Moves that the rules of the Trainer have are offered.
+
 ## v0.4.194
 - No visible change: the code of the Pokémons & Party tab, of the form of a Pokémon and of the Class tree is split into short functions, with the dossier of the selected Pokémon in a file of its own.
 - Fixed: the form of a Pokémon whose species only another rules version has no longer stops when its Inheritance Move List lists Moves that the rules of the Trainer don’t have.
