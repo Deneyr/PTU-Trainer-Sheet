@@ -56,9 +56,9 @@ The functions of one file can call those of any other, as everything is loaded b
 | `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
-| `app/state.js` | Names of the rules, `state`, the small helpers (`$()`, `esc()`, `classNames()`, `optionTag()`), and how the Trainer is saved, loaded and imported |
+| `app/state.js` | Names of the rules, `state`, the small helpers (`$()`, `esc()`, `classNames()`, `optionTag()`, `optionTags()`, `windowFooter()`), and how the Trainer is saved, loaded and imported |
 | `app/actions.js` | `onAction()`: the table of what the buttons and the fields do, filled by each file, and the Enter key |
-| `app/lookups.js` | Finds the elements of the catalogue, in the rules version of the Trainer: `useRules()`, `catalogFor()`, `listElement()` |
+| `app/lookups.js` | Finds the elements of the catalogue, in the rules version of the Trainer: `useRules()`, `catalogFor()`, `listElement()`, and `byId()` and `byName()`, which index each list |
 | `app/wallpaper.js` | Background image, logo, and the images chosen by the player |
 | `app/acquisitions.js`, `choices.js`, `picks.js` | Entries of the Classes and Features, the options and Ranks chosen with them, and the elements they let pick |
 | `app/prerequisites.js` | `prerequisiteContext()`, `prereqStatus()` |
@@ -151,6 +151,7 @@ Plan agreed with the user, in seven lots. Done: 1 (data, engine, save), 2 (creat
 - **No line of `app/` is over 150 characters** (`tests/line-length.test.js`). Split long markup between two tags, by joining strings, so that no space is added between them.
 - **The space between two tags shows** when both are inline: compare the screenshots after splitting HTML over several lines.
 - **Never test the text of `styles.css`**, except for the rules that all of it must respect (`tests/styles.test.js`): check the result in `tests/layout.test.js`. It is skipped without Chrome, except on the CI.
+- **Never change a list of the catalogue in place**: `byId()` and `byName()` (`app/lookups.js`) index each list the first time, and `skillEdgeEffects()` keeps its result until the Skills, Edges, Level or rules version change. Never change that result either: it is shared.
 - **Never edit `catalog.js` or `catalog.json`.** Edit `data/`, run `npm run build:data` and commit the result. `npm run check` fails if they are out of date.
 - **Catalogue ids are permanent**: saves refer to them.
 - **`styles.css` has one `====` section for each tab**, plus the base, the windows, the profile, and what several tabs share (“Builds”, “Choices”). One rule for each thing: edit the one that applies instead of adding an override. A window is a `dialog.window` with a `.window-body` and a `.window-head`; its fields are `.form-field`, in a `.form-grid`. A test rejects classes that the page never uses.

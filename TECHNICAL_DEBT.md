@@ -19,7 +19,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 ## Speed
 
-19. **A full render, or a change that affects prerequisites, takes 60 to 80 ms** with a level 20 Trainer (more than 100 ms until v0.4.191), against 5 to 20 ms for opening a tab (`npm run visual` measures them).
+19. **A full render takes about 32 ms, and a change that affects prerequisites 23 ms**, with a level 20 Trainer (70 and 59 ms until v0.4.195, more than 100 ms until v0.4.191), against 5 to 20 ms for opening a tab (`npm run visual` measures them). Most of what is left is the browser reading the HTML of every tab, the hidden ones too: drawing only the tab on screen, and the others when they open, would be the next step. Low priority (decided by the user, v0.4.196): the sheet already loads and responds well.
 20. **A visit downloads 6.9 MB of code and data** before compression, 5.9 MB of it being the catalogue.
 
 ## Plan

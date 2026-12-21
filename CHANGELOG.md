@@ -1,3 +1,6 @@
+## v0.4.196
+- The sheet is drawn twice as fast after a change: about 32 ms instead of 70 for a level 20 Trainer. The elements of the rules are found through an index instead of a search of their whole list, and the Skill Ranks are worked out once until the Skills, Edges or Level change.
+
 ## v0.4.195
 - No visible change: the code of the windows of the Pokémon (Abilities and Moves, Poké Edges, Features, Experience and evolution, training, eggs, captures) is split into short functions. No line of the code of the site is now over 150 characters.
 - Fixed: the Pokémons & Party tab no longer stops for a Pokémon whose species only another rules version has, when a Feature used on it teaches Moves of its lists (such as Move Tutor): only the Moves that the rules of the Trainer have are offered.

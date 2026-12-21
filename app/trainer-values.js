@@ -20,9 +20,15 @@ function levelAvailable(item){return requiredLevel(item)<=state.level;}
 function baseSkillIndex(name){return Math.max(0,RANKS.indexOf(state.skills[name]||'Untrained'));}
 // The entries whose Edge is in the rules of this Trainer keep their index.
 function edgesInRules(){return state.edges.map(entry=>isOutOfRules('edges',entry)?{}:entry);}
+// A render reads it for each prerequisite on a Skill: it is worked out again only when what it depends on has changed,
+// the Skills, Edges and Level of the Trainer or the Edges of its rules version. Its result is shared: never change it.
 function skillEdgeEffects(){
- const requiredLevels=Object.fromEntries(catalogFor('edges').map(item=>[item.name,requiredLevel(item)]));
- return window.PTUSkillEdgeEngine.calculate(state.skills,edgesInRules(),state.level,requiredLevels);
+ const edges=catalogFor('edges'),key=JSON.stringify([state.skills,state.edges,state.level]),last=skillEdgeEffects.last;
+ if(last?.key===key&&last.edges===edges)return last.effects;
+ const requiredLevels=Object.fromEntries(edges.map(item=>[item.name,requiredLevel(item)]));
+ const effects=window.PTUSkillEdgeEngine.calculate(state.skills,edgesInRules(),state.level,requiredLevels);
+ skillEdgeEffects.last={key,edges,effects};
+ return effects;
 }
 // The flat bonuses of the Skill Checks, from the Edges and the equipped gear.
 function skillCheckBonuses(){

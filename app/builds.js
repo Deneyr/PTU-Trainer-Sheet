@@ -30,7 +30,7 @@ function fillNameList(type){
 function nameListId(type){return `${type}Catalog`;}
 function nameOptions(items){return items.map(({name})=>`<option value="${esc(name)}"></option>`).join('');}
 // The catalogue element of an entry, found by its name.
-function namedItem(type,entry){return catalogFor(type).find(item=>sameName(item.name,entry?.name));}
+function namedItem(type,entry){return byName(catalogFor(type),entry?.name);}
 
 // ---------- How an entry is judged
 

@@ -1,5 +1,5 @@
 // The Classes and Features of the Trainer: what each entry of the save is, what it belongs to and what it gives.
-function classOf(entry){return catalogFor('classes').find(cls=>sameName(cls.name,entry?.name));}
+function classOf(entry){return byName(catalogFor('classes'),entry?.name);}
 // The Class Feature carrying the name of its Class. Taking the Class gives it.
 function classRootFeature(cls){
  const features=(window.PTU_CATALOG.classFeatureTrees?.[cls?.id]||[]).map(listFeature);

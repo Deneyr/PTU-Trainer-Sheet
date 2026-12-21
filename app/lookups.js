@@ -22,12 +22,33 @@ function isOutOfRules(type,entry){
 }
 function rulesVersionName(id){return window.PTUVersionEngine.findVersion(rulesCatalog,id)?.name||id;}
 function catalogFor(type){return (window.PTU_CATALOG?.[type]||[])}
-function sameName(a,b){return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();}
+// Names are compared without case or the spaces around them.
+function nameKey(name){return String(name||'').trim().toLowerCase();}
+function sameName(a,b){return nameKey(a)===nameKey(b);}
+
+// The element of a list of the catalogue with this id, or with this name (as sameName() compares them).
+function byId(list,id){return catalogIndex(list,'id').get(id);}
+function byName(list,name){return catalogIndex(list,'name').get(nameKey(name));}
+// A render looks up thousands of elements, so each list is indexed the first time: a catalogue never changes once built,
+// and useRules() gives new lists. The first element of an id or a name wins, as with find().
+// The indexes are kept on the function, so that tests that take it without the rest of the file have them too.
+function catalogIndex(list,field){
+ const indexes=catalogIndex.indexes||={id:new WeakMap(),name:new WeakMap()};
+ let index=indexes[field].get(list);
+ if(!index){
+  index=new Map();
+  for(const element of list){
+   const key=field==='name'?nameKey(element.name):element.id;
+   if(!index.has(key))index.set(key,element);
+  }
+  indexes[field].set(list,index);
+ }
+ return index;
+}
 
 function listFeature(id){
  if(!id)return undefined;
- const isWanted=feature=>feature.id===id;
- return catalogFor('features').find(isWanted)||catalogFor('grantedFeatures').find(isWanted);
+ return byId(catalogFor('features'),id)||byId(catalogFor('grantedFeatures'),id);
 }
 // Abilities, Moves, items and Poké Edges are linked by id, or by name in a choice.
 function listElement(kind,{id,name}){
@@ -35,7 +56,8 @@ function listElement(kind,{id,name}){
   ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',moveKeyword:'moveKeywords',
   skill:'skills',species:'species',rule:'rules'
  };
- return catalogFor(lists[kind]).find(element=>id?element.id===id:sameName(element.name,name));
+ const list=catalogFor(lists[kind]);
+ return id?byId(list,id):byName(list,name);
 }
 
 // Rules version of the new Trainers of this site.

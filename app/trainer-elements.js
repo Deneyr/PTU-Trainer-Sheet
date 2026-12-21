@@ -23,7 +23,8 @@ function chosenInFeature(item){
 // What the Features and Edges of the Trainer give them for good: [{…link, element, source}], with the name of each one.
 // temporary: also what they only give for a time.
 function trainerLinks(kind,temporary=false){
- const edges=catalogFor('edges').filter(edge=>state.edges.some(entry=>sameName(entry?.name,edge.name)));
+ const names=new Set(state.edges.map(entry=>nameKey(entry?.name)));
+ const edges=catalogFor('edges').filter(edge=>names.has(nameKey(edge.name)));
  const isOwned=link=>link.element&&link.chosen&&!link.pokemon&&(temporary||!link.temporary);
  return [...edges,...[...ownedFeatureIds()].map(listFeature)].flatMap(item=>
   elementsOf(kind,item).filter(isOwned).map(link=>({...link,source:item.name})));
