@@ -1,3 +1,8 @@
+## v0.4.197
+- The rules window of Power, High Jump, Long Jump, Overland and Swim says how a Trainer works it out, in the words of the Core book (p. 16). It was only shown when the pointer stayed on Power, out of reach on a touch screen.
+- A long name typed for an item of the inventory now goes onto a second line instead of being cut. Enter still confirms it.
+- Fixed: on Equipment & Moves, a card that changes height on its own (as when the font of the page arrives late) now pushes the cards under it, and its line follows it. Its line could start from its old place.
+- No visible change: the styles no longer force the corners and the surface of every button and field with `!important`. The declarations of the sections that this used to cancel are gone, and a test keeps `!important` for what hides an element.
 ## v0.4.196
 - The sheet is drawn twice as fast after a change: about 32 ms instead of 70 for a level 20 Trainer. The elements of the rules are found through an index instead of a search of their whole list, and the Skill Ranks are worked out once until the Skills, Edges or Level change.
 

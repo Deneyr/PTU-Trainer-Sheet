@@ -93,8 +93,8 @@ function renderInventoryItem({item,index}){
  const icon=INVENTORY_CATEGORIES.find(category=>category.id===item.category)?.icon||'◆';
  return `<article class="${classNames('inventory-item',!item.quantity&&'is-used-up')}">
   <span class="inventory-item-icon" aria-hidden="true">${icon}</span>
-  <label class="inventory-item-name"><span class="visually-hidden">Item name</span><input type="text" list="itemNames" autocomplete="off"
-   value="${esc(item.name)}" placeholder="Item name" data-inventory-name="${index}" aria-label="Inventory item name"></label>
+  <label class="inventory-item-name"><span class="visually-hidden">Item name</span><textarea rows="1" autocomplete="off"
+   placeholder="Item name" data-inventory-name="${index}" data-one-line aria-label="Inventory item name">${esc(item.name)}</textarea></label>
   <div class="inventory-quantity"><button type="button" data-inventory-step="-1" data-inventory-index="${index}" aria-label="One ${name} less"
    ${item.quantity?'':'disabled'}>−</button><input type="number" min="0" max="999" step="1" value="${item.quantity}"
    data-inventory-quantity="${index}" aria-label="Quantity"><button type="button" data-inventory-step="1" data-inventory-index="${index}"
@@ -197,7 +197,11 @@ onAction('click',{
 });
 // What is typed is saved at once. The list is only drawn again once the field is left, so that typing isn't interrupted.
 onAction('input',{
- inventoryName:(index,{value})=>{state.equipmentInventory[index].name=value;save();},
+ // The field wraps a long name, but a name has one line: a pasted line break is a space.
+ inventoryName:(index,field)=>{
+  if(/\n/.test(field.value))field.value=field.value.replace(/\s*\n\s*/g,' ');
+  state.equipmentInventory[index].name=field.value;save();
+ },
  inventoryQuantity:(index,{value})=>{
   state.equipmentInventory[index].quantity=clamp(Math.floor(Number(value)||0),0,999);
   renderInventorySummary();save();

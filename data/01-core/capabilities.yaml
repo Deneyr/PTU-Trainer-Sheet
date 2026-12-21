@@ -36,6 +36,10 @@ capabilities:
     value: power
     effect: Power represents a Pokémon or Trainer’s physical strength. The chart below shows how much weight a Pokémon or
       Trainer can bear, depending on their power value.
+    trainer:
+      text: A Trainer’s Power starts at 4 but is changed by several factors. If your Athletics Skills is at Novice Rank or
+        higher, increase Power by +1. If your Combat Skill is at Adept Rank or higher, increase Power by +1
+      sourcePage: "16"
     details:
       - title: Heavy Lifting / Staggering Weight Limit / Drag Weight Limit
         text: The Chart above shows various weight limits based on Power Value.
@@ -102,12 +106,22 @@ capabilities:
     name: High Jump
     group: Jumping
     value: highJump
+    trainer:
+      text: A Trainer’s High Jump starts at 0, but is raised by several factors. If your Acrobatics is Adept, raise High
+        Jump by +1. If your Acrobatics is Master, raise High Jump by an additional +1. If you have a running start when
+        jumping, raise High Jump by +1. Note that a High Jump of 0 doesn’t mean you can’t jump; it just means you have to
+        make a Skill Check to determine how high you can jump and whether you breach 1 meter.
+      sourcePage: "16"
     sourcePage: "223"
 
   - id: long-jump
     name: Long Jump
     group: Jumping
     value: longJump
+    trainer:
+      text: Long Jump is how much horizontal distance a Trainer or Pokémon can jump in meters. This value for Trainers is
+        equal to half of their Acrobatics Rank.
+      sourcePage: "16"
     sourcePage: "223"
 
   - id: overland
@@ -116,6 +130,10 @@ capabilities:
     value: overland
     effect: Overland is a Movement Capability that defines how many meters the Pokémon may shift while on dry land. Most
       Pokémon and Trainers will use Overland as their primary movement capability.
+    trainer:
+      text: For Trainers, this value is equal to three plus half the sum of their Athletics and Acrobatics Ranks. By
+        default, this value is 5. Overland = 3 + [(Athl + Acro)/2]
+      sourcePage: "16"
     sourcePage: "223"
 
   - id: swim
@@ -125,6 +143,9 @@ capabilities:
     effect: Swim is a Movement Capability that defines how quickly the Pokémon can move underwater. If a Pokémon learns the
       Move Dive and does not have the Swim Capability, they gain Swim 3. If they already have the Underwater Capability,
       the Swim value is raised 3.
+    trainer:
+      text: Swimming Speed for a Trainer is equal to half of their Overland Speed.
+      sourcePage: "16"
     sourcePage: "223"
 
   - id: sky

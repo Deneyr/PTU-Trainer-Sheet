@@ -4,23 +4,14 @@ Display defects and styling debt, being fixed before the next rules (see the roa
 
 Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 800, 700, 620, 390 and 320 px wide, with a level 20 Trainer.
 
-## Seen once
-
-22. **The lines of the equipment board** (Equipment & Moves) started from old places of the cards, in one screenshot at 390 px. Not reproduced in 168 tries, with a slow processor too. If it comes back, see `renderEquipmentConnectors()`, which draws them a frame after `updateEquipmentBoardHeight()` moves the cards.
-
 ## Readability and touch
 
-12. **Explanations only in a `title`**, out of reach on a touch screen: how Power is worked out.
-23. **The end of a long name** typed for an item out of the books is hidden in its field (Inventory & Notes), as a field has only one line.
-
-## Styles
-
-25. **28 `!important`**, most of them to keep the same corners and surface on every button and field. `styles.css` is clean otherwise: 1,807 lines and 38 media queries (v0.4.185), against 2,887 lines, 326 `!important` and 81 media queries at first.
+27. **Explanations only in a `title`**, out of reach on a touch screen. Each needs a visual choice, shown to the user first: where the points of a Stat come from (`app/trainer.js`), how a Virtuoso Skill counts and which Rank a Skill Edge gives (`app/skills.js`), the state of a node of a Class tree and why a Feature can't be added (`app/class-tree.js`, `app/choices.js`), what gives an Ability or a Capability of the profile (`app/profile.js`, also in its rules window), and what NEW DAY does (`app/pokemon/eggs.js`, `training.js`).
 
 ## Speed
 
 19. **A full render takes about 32 ms, and a change that affects prerequisites 23 ms**, with a level 20 Trainer (70 and 59 ms until v0.4.195, more than 100 ms until v0.4.191), against 5 to 20 ms for opening a tab (`npm run visual` measures them). Most of what is left is the browser reading the HTML of every tab, the hidden ones too: drawing only the tab on screen, and the others when they open, would be the next step. Low priority (decided by the user, v0.4.196): the sheet already loads and responds well.
-20. **A visit downloads 6.9 MB of code and data** before compression, 5.9 MB of it being the catalogue.
+20. **A visit downloads 6.6 MB of code and data**, 1.2 MB once compressed as GitHub Pages sends it (v0.4.197). The catalogue is 5.9 MB of it (0.9 MB compressed), half of it the changes of the homebrew version.
 
 ## Plan
 

@@ -14,7 +14,7 @@
     - { pages: 1–9, topic: "Cover, credits, contents, introduction", status: none }
     - { pages: 10–11, topic: What is Pokémon?, status: none }
     - { pages: 12–15, topic: "Trainer creation: Background, Edges, Features, Combat Stats", status: applied, where: "skill-creation-engine.js, progression-engine.js" }
-    - { pages: 16, topic: Derived Stats and Weight Class, status: applied, where: "capability-engine.js, app/trainer-values.js, app/trainer.js" }
+    - { pages: 16, topic: Derived Stats and Weight Class, status: applied, where: "capability-engine.js, app/trainer-values.js, app/trainer.js, data/01-core/capabilities.yaml" }
     - { pages: 17–18, topic: "Description, starting Pokémon and money, quick-start steps", status: applied, where: "app/state.js, app/trainer.js" }
     - { pages: 19–21, topic: Character Advancement, status: applied, where: progression-engine.js }
     - { pages: 22, topic: Retraining, status: missing, until: retraining }

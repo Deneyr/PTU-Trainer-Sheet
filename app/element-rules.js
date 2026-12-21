@@ -118,10 +118,13 @@ function itemSectionRules(item){
  const {name,effect,details=[]}=itemSection(item.section),rules=[...(effect?[{title:name,text:effect}]:[]),...details];
  return rules.map(({title,text,items})=>rulesEntry(title,'section rules',{effect:text,items})).join('');
 }
+// trainer: how the figure of a Trainer is worked out, where the book gives it apart (Power, the jumps, Overland, Swim).
 function capabilityRulesMarkup(capability){
- const group=window.PTU_CATALOG.capabilityGroups.find(({name})=>name===capability.group);
+ const group=window.PTU_CATALOG.capabilityGroups.find(({name})=>name===capability.group),{trainer}=capability;
+ const trainerLabel=trainer&&`FOR A TRAINER · ${pageReference({source:capability.source,sourcePage:trainer.sourcePage}).toUpperCase()}`;
  return `<dl>${rulesLines([
-  ['EFFECT',capability.effect],[`${group.name.toUpperCase()} CAPABILITIES`,group.effect],['SOURCE NOTE',capability.dataNote]
+  ['EFFECT',capability.effect],[trainerLabel,trainer?.text],[`${group.name.toUpperCase()} CAPABILITIES`,group.effect],
+  ['SOURCE NOTE',capability.dataNote]
  ])}</dl>${detailsMarkup(capability)}${sourceLine(capability)}`;
 }
 // Rules of a Poké Edge. They all share the rules printed before their list (Core p. 204).

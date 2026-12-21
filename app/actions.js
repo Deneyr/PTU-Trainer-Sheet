@@ -17,8 +17,9 @@ document.addEventListener('click',({target})=>runAction('click',target.closest('
 document.addEventListener('change',({target})=>runAction('change',target));
 document.addEventListener('input',({target})=>runAction('input',target));
 
-// Enter confirms the field it is typed in. A form with a submit button already does it, and a text area keeps Enter for its new lines.
-const TYPED_FIELDS='input:not([type=checkbox],[type=radio],[type=range],[type=file])';
+// Enter confirms the field it is typed in. A form with a submit button already does it, and a text area keeps Enter for its new lines,
+// except one marked data-one-line: a text of one line that wraps, such as a long name.
+const TYPED_FIELDS='input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea[data-one-line]';
 function confirmField(field){
  const addButton=field.closest('.build-add')?.querySelector('button');
  // The list is drawn again: the new field is ready for the next name.
@@ -30,6 +31,7 @@ document.addEventListener('keydown',event=>{
  const field=event.target;
  if(event.key!=='Enter'||event.repeat||event.isComposing||event.defaultPrevented)return;
  if(!field.matches?.(TYPED_FIELDS)||field.form?.querySelector('[type=submit]'))return;
+ if(field.tagName==='TEXTAREA')event.preventDefault();
  // The browser first fills the field with the suggestion that Enter chose in its list.
  setTimeout(()=>confirmField(field));
 });

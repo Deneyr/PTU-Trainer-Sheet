@@ -164,6 +164,7 @@ test('the page in a browser', { skip }, async t => {
     const rules = selector => site.run(`document.querySelector('${selector}').click();(text=>{$('featureRulesDialog').close();return text;})($('featureRulesContent').textContent)`);
     assert.match(await rules('[data-move-keyword-rules="weight-class"]'), /55 – 110 lbs/);
     assert.match(await rules('.skill-row.has-check-bonus [data-skill-rules]'), /YOUR TRAINER.*\dd6\+\d+\. \+\d+ from acquired Edges/);
+    assert.match(await rules('[data-capability-rules="power"]'), /FOR A TRAINER · CORE 1\.05 · P\. 16.*Power starts at 4/);
     await open('partyManagement', 390);
     assert.match(await rules('.pokemon-derived [data-move-keyword-rules="weight-class"]'), /110 – 220 lbs/);
   });
@@ -296,6 +297,31 @@ test('the page in a browser', { skip }, async t => {
     }
   });
 
+  await t.test('a card of the gear that grows on its own pushes the others, and its line follows it', async () => {
+    // How far each line starts from the edge of its card, and the pairs of cards that overlap.
+    const board = () => site.run(`(()=>{
+      const svg=document.getElementById('equipmentConnectors').getBoundingClientRect();
+      const cards=[...document.querySelectorAll('[data-equipment-card]')].map(card=>card.getBoundingClientRect());
+      const gaps=[...document.querySelectorAll('[data-equipment-link]')].map(link=>{
+        const card=document.querySelector('[data-equipment-card="'+link.dataset.equipmentLink+'"]').getBoundingClientRect();
+        const [x,y]=link.querySelector('path').getAttribute('d').match(/-?[\\d.]+/g).map(Number);
+        const left=x+svg.left-card.left,right=card.right-x-svg.left,top=y+svg.top-card.top,bottom=card.bottom-y-svg.top;
+        const outX=Math.max(0,-left,-right),outY=Math.max(0,-top,-bottom);
+        return outX||outY?Math.hypot(outX,outY):Math.min(left,right,top,bottom);
+      });
+      const overlaps=cards.filter((a,i)=>cards.slice(i+1).some(b=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1));
+      return {gap:Math.round(Math.max(...gaps)),overlaps:overlaps.length};
+    })()`);
+    for (const width of [1440, 390]) {
+      await open('equipmentMoves', width);
+      // As when the font of the page arrives after the first drawing.
+      await site.run("document.querySelectorAll('.equipment-slot-label').forEach(label=>{label.style.paddingBottom='60px';})");
+      await site.settle();
+      assert.deepEqual(await board(), { gap: 0, overlaps: 0 }, `at ${width}`);
+      await site.run('renderEquipment()');
+    }
+  });
+
   await t.test('the party has its storage beside it, then under it', async () => {
     await open('partyManagement', 1440);
     const [deck, storage] = await places('.party-deck-slots', '.pokemon-storage');
@@ -378,6 +404,12 @@ test('the page in a browser', { skip }, async t => {
     assert.equal(await site.run('state.equipmentInventory.length'), items + 1);
     await enter('[data-note-text]', 'First line');
     assert.equal(await site.run('state.notes[0].text'), 'First line\n');
+    // A long name wraps in its field, but stays one line: Enter confirms it.
+    const name = 'A strange stone that nobody could identify, found by the harbor';
+    await enter('[data-inventory-name]', name);
+    assert.deepEqual([await site.run(`state.equipmentInventory.some(item => item.name === ${JSON.stringify(name)})`), await focused()], [true, 'BODY']);
+    const seen = `[...document.querySelectorAll('[data-inventory-name]')].find(field => field.value === ${JSON.stringify(name)})`;
+    assert.ok(await site.run(`(field => field.scrollHeight <= field.clientHeight + 1)(${seen})`), 'the whole name is seen');
 
     await site.run(`${RESET};${DIALOGS['pokemon-form']};undefined`);
     await enter('#pokemonForm [name=nickname]', 'Ember');

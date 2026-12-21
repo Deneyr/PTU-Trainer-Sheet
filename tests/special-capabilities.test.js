@@ -16,6 +16,19 @@ test('every Capability is there, by group and page', () => {
   assert.equal(catalog.capabilities[0].details[0].items.length, 16, 'Power values 1 to 16');
 });
 
+// A title can't be read on a touch screen: the rules window of each figure says how a Trainer's is worked out.
+test('the rules window of Power, the jumps, Overland and Swim says how a Trainer works it out (Core p. 16)', () => {
+  const vm = require('node:vm'), { withCalls } = require('./helpers/app-functions.js');
+  const context = { window: { PTU_CATALOG: catalog }, esc: String, sourceLine: () => '', detailsMarkup: () => '', sourceName: () => 'Core 1.05' };
+  const markup = vm.runInNewContext(`${withCalls(['capabilityRulesMarkup'], Object.keys(context))}\ncapabilityRulesMarkup`, context);
+  const ruled = catalog.capabilities.filter(item => item.trainer).map(item => item.id);
+  assert.deepEqual(plain(ruled), ['power', 'high-jump', 'long-jump', 'overland', 'swim']);
+  const power = markup(catalog.capabilities.find(item => item.id === 'power'));
+  assert.match(power, /FOR A TRAINER · CORE 1\.05 · P\. 16/);
+  assert.match(power, /Power starts at 4[\s\S]*Novice Rank[\s\S]*Adept Rank/);
+  assert.doesNotMatch(require('node:fs').readFileSync('index.html', 'utf8'), /title="Base 4/);
+});
+
 test('a Feature that gives a Capability for good is linked to it', () => {
   const names = catalog.capabilities.filter(item => item.group === 'Special').map(item => item.name);
   for (const item of [...catalog.features, ...catalog.grantedFeatures, ...catalog.edges]) {

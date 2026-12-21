@@ -21,7 +21,9 @@ test('Derived Stats is a separate sibling panel directly below Trainer Identity'
   assert.ok(combatStart > capabilitiesClose);
   assert.match(html.slice(derivedStart, derivedClose), /id="derivedGrid"/);
   assert.match(html.slice(capabilitiesStart, capabilitiesClose), /id="capabilityPower"/);
-  assert.match(html.slice(capabilitiesStart, capabilitiesClose), /title="Base 4; \+1 at Novice Athletics and \+1 at Adept Combat\."/);
+  // How Power is worked out is in its rules window, which a finger can open too (Core p. 16).
+  assert.match(html.slice(capabilitiesStart, capabilitiesClose), /data-capability-rules="power"/);
+  assert.doesNotMatch(html.slice(capabilitiesStart, capabilitiesClose), / title="/);
   assert.doesNotMatch(html.slice(capabilitiesStart, capabilitiesClose), /<small>/);
 });
 

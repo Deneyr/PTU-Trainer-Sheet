@@ -30,6 +30,12 @@ test('every variable is defined and used', () => {
   assert.deepEqual([...own].filter(name => !used.has(name)), []);
 });
 
+test('only what hides an element is !important', () => {
+  // Elsewhere it cancels what a section declares without saying so, and the next rule needs one too to win.
+  const important = [...css.matchAll(/([^{}]+)\{[^{}]*!important[^{}]*\}/g)].map(([, selector]) => selector.trim());
+  assert.deepEqual(important, ['[hidden]', '.visually-hidden']);
+});
+
 test('the styles ask nothing from another site', () => {
   // The page would wait for it before it shows.
   assert.doesNotMatch(fs.readFileSync('styles.css', 'utf8'), /@import|url\(['"]?(?:https?:)?\/\//);

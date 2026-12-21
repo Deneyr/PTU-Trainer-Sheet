@@ -347,6 +347,7 @@ function renderEquipment(){
  $('equipmentLeftSlots').innerHTML=cards.filter(card=>card.side==='left').map(renderEquipmentCard).join('');
  $('equipmentRightSlots').innerHTML=cards.filter(card=>card.side==='right').map(renderEquipmentCard).join('');
  updateEquipmentBoardHeight(cards,baseHeight);
+ observeEquipmentBoard();
  $('equipmentSockets').innerHTML=cards.map(socketButton).join('');
  renderTrainerMoves();
  renderTrainerAbilities();
@@ -398,14 +399,21 @@ function socketButton(card){
 const equipmentBoard=document.querySelector('.equipment-board');
 // The board draws its cards in two places on a phone: crossing that width draws it again.
 let equipmentLayoutMobile=window.matchMedia('(max-width:620px)').matches;
-if(typeof ResizeObserver==='function'){
- const equipmentResizeObserver=new ResizeObserver(()=>{
-  const baseHeight=Number.parseFloat(equipmentBoard.style.getPropertyValue('--equipment-board-base-height'));
-  if(Number.isFinite(baseHeight))updateEquipmentBoardHeight(getEquipmentCards(),baseHeight);
-  requestAnimationFrame(renderEquipmentConnectors);
- });
+/* When the board or one of its cards changes size, the cards under it move and the lines follow. A card grows on its own
+ * when the font of the page arrives after the first drawing (font-display: swap). */
+const equipmentResizeObserver=typeof ResizeObserver==='function'&&new ResizeObserver(()=>{
+ const baseHeight=Number.parseFloat(equipmentBoard.style.getPropertyValue('--equipment-board-base-height'));
+ if(Number.isFinite(baseHeight))updateEquipmentBoardHeight(getEquipmentCards(),baseHeight);
+ requestAnimationFrame(renderEquipmentConnectors);
+});
+// Drawing the board replaces its cards: the new ones are watched instead.
+function observeEquipmentBoard(){
+ if(!equipmentResizeObserver)return;
+ equipmentResizeObserver.disconnect();
  equipmentResizeObserver.observe(equipmentBoard);
+ document.querySelectorAll('[data-equipment-card]').forEach(card=>equipmentResizeObserver.observe(card));
 }
+observeEquipmentBoard();
 window.addEventListener('resize',()=>{
  const isMobile=window.matchMedia('(max-width:620px)').matches;
  if(isMobile!==equipmentLayoutMobile){equipmentLayoutMobile=isMobile;renderEquipment();}

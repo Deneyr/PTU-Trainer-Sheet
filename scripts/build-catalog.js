@@ -67,7 +67,8 @@ const FIELDS = {
   },
   capabilityFile: { groups: 'array!', capabilities: 'array!' },
   capability: {
-    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', terrains: 'array', megaWithMove: 'string', effect: 'string', details: 'array', dataNote: 'string', sourcePage: 'string!'
+    id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', group: 'string!', value: 'string', terrains: 'array', megaWithMove: 'string', effect: 'string', trainer: 'object', details: 'array', dataNote: 'string',
+    sourcePage: 'string!'
   },
   // The first pack gives the rules they share. A patch only adds Poké Edges.
   pokeEdgeFile: { effect: 'string', sourcePage: 'string', categories: 'array', pokeEdges: 'array!' },
@@ -636,6 +637,11 @@ function loadVersion(dataDir, index) {
       const where = `${file} › ${record.id}`, group = capabilityGroups.find(({ name }) => name === record.group);
       if (!group || !(record.effect || group.effect || record.placeholder)) report(where, `unknown group "${record.group}", or no effect`);
       if ((record.value === undefined) !== (record.group === 'Special') || (record.value !== undefined && !CAPABILITIES.includes(record.value))) report(where, `invalid "value" ${JSON.stringify(record.value)}`);
+      // How a Trainer's figure is worked out, where the book gives it apart from the Capability.
+      if (record.trainer) {
+        const { text, sourcePage, ...unknown } = record.trainer;
+        if (!text || !sourcePage || Object.keys(unknown).length || record.value === undefined) report(where, 'invalid "trainer": {text, sourcePage}, for a Capability with a figure');
+      }
       checkDetails(record.details, where);
     }
     // "Grants Threaded" after the "Special" of a Move. Those with a figure are in its capabilityBonuses.
