@@ -427,7 +427,7 @@ test('the page in a browser', { skip }, async t => {
     const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
     await site.load(null);
     await open('trainerHud', 1440);
-    assert.match(await button(), /24 CHOICES LEFT/);
+    assert.match(await button(), /START CREATION\s*24 LEFT/);
     await click('[data-open-advance]');
     // The Background uses the action of the Skill Matrix, and an Edge keeps the fields of its card.
     await click('#advanceDialog [data-skill-rank="Athletics"][data-rank-index="3"]');
@@ -436,7 +436,7 @@ test('the page in a browser', { skip }, async t => {
     const skill = "#advanceDialog [data-entry='edges'][data-key='skillName']";
     await site.run(`(select=>{select.value='Command';select.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector("${skill}"))`);
     assert.deepEqual(await site.run("[state.skills.Athletics,state.edges[0].skillName,$('advanceDialog').open]"), ['Adept', 'Command', true]);
-    assert.match(await button(), /22 CHOICES LEFT/);
+    assert.match(await button(), /22 LEFT/);
     // Novice Command opens Ace Trainer; a Class the Trainer doesn't qualify for is only in the folded list, with what it needs.
     await click('[data-advance-step="2"]');
     assert.ok(await site.run("Boolean(document.querySelector('[data-advance-take=classes][data-advance-id=ace-trainer]'))"));
@@ -449,7 +449,53 @@ test('the page in a browser', { skip }, async t => {
     await site.run("$('advanceDialog').close()");
     await site.load(trainer);
     await open('trainerHud', 1440);
-    assert.equal(await button(), '', 'after Level 1, the creation is over');
+    assert.doesNotMatch(await button(), /START CREATION/, 'after Level 1, the creation is over');
+  });
+
+  await t.test('the button of the creation or the Level up lengthens the portrait: nothing above it moves', async () => {
+    // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer has choices left.
+    const measure = `(()=>{const card=document.querySelector('.trainer-portrait').getBoundingClientRect();
+      const top=selector=>Math.round(document.querySelector(selector).getBoundingClientRect().top-card.top);
+      return {name:top('.portrait-name-input'),symbol:top('.avatar-symbol'),height:Math.round(card.height)};})()`;
+    const moved = [];
+    await site.load(trainer);
+    for (const tab of [TABS.trainer, TABS.classes]) for (const width of [1440, 1100, 900, 390]) {
+      await open(tab, width);
+      assert.ok(await site.run("Boolean(document.querySelector('#advanceAction .advance-button'))"), 'a button shows');
+      const shown = await site.run(measure);
+      await site.run("$('advanceAction').innerHTML='';undefined");
+      const hidden = await site.run(measure);
+      await site.run('renderAdvance();undefined');
+      const room = await site.run("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--advance-height'))+parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--advance-gap'))");
+      if (shown.name !== hidden.name || shown.symbol !== hidden.symbol || Math.abs(shown.height - hidden.height - room) > 1) {
+        moved.push(`${tab} at ${width}: ${JSON.stringify({ shown, hidden })}`);
+      }
+    }
+    assert.deepEqual(moved, []);
+  });
+
+  await t.test('the Experience Bank passes 10, and LEVEL UP or a Milestone gives one Level at a time (Core p. 461)', async () => {
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
+    const facts = "[state.level,state.experience,$('levelDisplay').textContent,$('experience').value]";
+    await site.load(trainer);
+    await open('trainerHud', 1440);
+    await site.run("(field=>{field.value='23';field.dispatchEvent(new Event('change',{bubbles:true}));})($('experience'))");
+    assert.deepEqual(await site.run(facts), [20, 23, '20', '23'], 'the Level waits for the button');
+    assert.match(await site.run("$('advanceAction').textContent"), /LEVEL UP\s*TO LEVEL 21/);
+    await click('[data-level-up]');
+    assert.deepEqual(await site.run(facts), [21, 13, '21', '13']);
+    assert.deepEqual(await site.run("[$('advanceDialog').open,$('advanceTitle').textContent]"), [true, 'Level 21'], 'what the Level gives');
+    assert.match(await site.run("document.querySelector('.advance-steps').textContent"), /MILESTONES[\s\S]*EDGES[\s\S]*FEATURES[\s\S]*STATS/);
+    await site.run("$('advanceDialog').close()");
+    // The Level opens its window: a Milestone keeps the bank, a correction only sets the Level.
+    await click('#levelDisplay');
+    assert.equal(await site.run("$('levelDialog').open"), true);
+    await click('[data-milestone-level-up]');
+    assert.deepEqual(await site.run(facts), [22, 13, '22', '13']);
+    await site.run("$('advanceDialog').close()");
+    await click('#levelDisplay');
+    await site.run("(form=>{form.elements.level.value='20';form.requestSubmit();})($('levelForm'))");
+    assert.deepEqual(await site.run(`[...${facts},$('levelDialog').open,$('advanceDialog').open]`), [20, 13, '20', '13', false, false]);
   });
 
   assert.deepEqual(site.errors, [], 'errors of the page');

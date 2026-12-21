@@ -30,6 +30,8 @@
 @font-face{font-family:PTURobotoCondensed;src:url('assets/fonts/RobotoCondensed-Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
 @font-face{font-family:PTURobotoCondensed;src:url('assets/fonts/RobotoCondensed-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
 :root{--display:'PTURobotoCondensed','Roboto Condensed','Arial Narrow',sans-serif;}
+/* The START CREATION and LEVEL UP button has a fixed height: the portrait grows by exactly its room, and nothing above it moves. */
+:root{--advance-height:52px;--advance-gap:11px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{font-family:var(--display);font-size:14px;letter-spacing:0}
@@ -787,6 +789,16 @@ body::after{background:
 .advance-ranks button[aria-pressed=true]{border-color:var(--amber-77);background:var(--amber-49);color:var(--amber-96)}
 .advance-content .window-actions{flex-wrap:wrap}
 .advance-note{margin-right:auto;align-self:center;color:var(--slate-78);font-size:12px}
+.advance-milestones{display:grid;gap:8px}
+/* The Level window: a Milestone, or a correction. */
+.level-window{--window-width:480px}
+.level-content{display:grid;gap:16px}
+.level-section{display:grid;gap:8px}
+.level-section h3{margin:0;color:var(--amber-84);font:700 13px var(--display);letter-spacing:.5px}
+.level-section .advance-note{margin:0}
+.level-section .advance-button{margin-top:0}
+.level-correction{display:flex;align-items:flex-end;gap:8px}
+.level-correction .form-field{width:110px}
 /* On a narrow screen, only the step shown keeps its name. */
 @media(max-width:620px){
   .advance-steps small{display:none}
@@ -1510,22 +1522,29 @@ body::after{background:
   box-shadow:0 0 0 1px color-mix(in srgb,var(--amber-80) 20%,transparent),inset 0 1px 0 var(--white-a10),0 8px 20px color-mix(in srgb,var(--slate-21) 35%,transparent);
 }
 .dashboard[data-active-tab="trainerHud"] .identity-panel{grid-column:1/-1;grid-row:auto;gap:0}
+/* At least this high, plus the room of the button of the creation or the Level up when it shows. It grows when the overlay needs more. */
 .trainer-portrait{
-  position:relative;height:clamp(430px,39vw,540px);overflow:hidden;border:1px solid var(--slate-66);border-radius:8px;background:var(--slate-29);
+  --portrait-height:clamp(430px,39vw,540px);
+  position:relative;display:grid;grid-template-rows:1fr auto;min-height:calc(var(--portrait-height) + var(--advance-room,0px));overflow:hidden;border:1px solid var(--slate-66);border-radius:8px;background:var(--slate-29);
   box-shadow:inset 0 0 0 2px var(--slate-29),0 3px 10px color-mix(in srgb,var(--slate-21) 50%,transparent);
 }
+.trainer-portrait:has(.advance-button){--advance-room:calc(var(--advance-height) + var(--advance-gap))}
+/* The picture fills the whole card, behind the overlay. It shares the rows of the card: the + takes the one the overlay leaves free. */
 .avatar{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--amber-80);
+  position:relative;grid-area:1/1/-1/-1;display:grid;grid-template-rows:subgrid;justify-items:center;color:var(--amber-80);
   background:radial-gradient(ellipse at 50% 30%,var(--slate-48) 0,var(--slate-35) 52%,var(--slate-29) 100%);
 }
 /* Two corners of a frame. */
 .avatar:before,.avatar:after{content:"";position:absolute;width:30px;height:30px;border:0 solid var(--amber-80);opacity:.8}
 .avatar:before{top:6px;left:6px;border-width:1px 0 0 1px}
 .avatar:after{right:6px;bottom:6px;border-width:0 1px 1px 0}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .avatar span{display:none}
-/* In the middle of the part that the name and the Classes leave free. */
-.avatar-symbol{margin-bottom:270px;font-size:48px;text-shadow:0 0 18px color-mix(in srgb,var(--amber-80) 35%,transparent)}
+/* In the middle of the part that the name and the Classes leave free: its row, and the 68px where the overlay only fades in. */
+.avatar-symbol{
+  grid-row:1;align-self:center;transform:translateY(34px);font-size:48px;
+  text-shadow:0 0 18px color-mix(in srgb,var(--amber-80) 35%,transparent);
+}
 .portrait-upload{
   position:absolute;z-index:4;top:7px;right:7px;padding:6px 9px;border:1px solid var(--slate-66);
   background:color-mix(in srgb,var(--teal-26) 70%,transparent);color:var(--amber-84);font:12px var(--display);letter-spacing:.5px;
@@ -1533,7 +1552,7 @@ body::after{background:
 }
 .trainer-portrait:hover .portrait-upload,.portrait-upload:focus-within{opacity:1}
 .portrait-overlay{
-  position:absolute;right:0;bottom:0;left:0;z-index:2;display:flex;flex-direction:column;gap:8px;padding:68px 13px 11px;container-type:inline-size;
+  position:relative;grid-area:2/1;z-index:2;display:flex;flex-direction:column;gap:8px;padding:68px 13px 11px;container-type:inline-size;
   background:linear-gradient(0deg,color-mix(in srgb,var(--slate-29) 98%,transparent) 0%,color-mix(in srgb,var(--slate-29) 90%,transparent) 34%,color-mix(in srgb,var(--slate-29) 50%,transparent) 66%,transparent 100%);
 }
 /* The name has the whole width, and a size that keeps about 20 letters in it. The Classes and the Level are under it. */
@@ -1557,7 +1576,12 @@ body::after{background:
   border-left:1px solid color-mix(in srgb,var(--slate-73) 50%,transparent);
 }
 .level-badge>span{font:600 12px var(--display);letter-spacing:1px;color:var(--slate-84)}
-.level-badge>strong{font:800 34px/.9 var(--display);color:var(--white);text-shadow:0 2px 4px var(--slate-21)}
+/* The Level is a button: a Milestone or a correction. It keeps the look of a figure, and shows its frame when pointed at. */
+.level-number{
+  padding:2px 3px 1px;border-color:transparent;background:transparent;box-shadow:none;
+  font:800 34px/.9 var(--display);color:var(--white);text-shadow:0 2px 4px var(--slate-21);
+}
+.level-number:hover,.level-number:focus-visible{border-color:var(--amber-77);background:var(--black-a25);color:var(--amber-96)}
 .portrait-data{display:flex;flex-direction:column;gap:7px}
 .xp-block{padding:6px 0 7px;border-bottom:1px solid color-mix(in srgb,var(--slate-73) 40%,transparent)}
 .xp-line{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--slate-89);font:600 12px var(--display);letter-spacing:.45px}
@@ -1570,18 +1594,69 @@ body::after{background:
   display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--amber-67),var(--amber-84));
   box-shadow:0 0 8px color-mix(in srgb,var(--amber-77) 50%,transparent);transition:width .18s ease;
 }
-#experience{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-/* START CREATION asks to be pressed: bright, with a light that breathes, until every choice of the creation is made. */
+/* The Experience Bank is typed in, and can pass 10 (Core p. 461). */
+.xp-bank{width:5ch;height:24px;padding:2px 4px;font:700 13px var(--display);text-align:right;appearance:textfield}
+.xp-bank::-webkit-inner-spin-button,.xp-bank::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
+.xp-goal{margin-left:-4px;white-space:nowrap}
+/* START CREATION and LEVEL UP ask to be pressed: a gold plate with light across it, a frame with cut corners, and a glow that
+   breathes. The frame is drawn outside the plate, by ::before. */
 .advance-button{
-  display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:9px 12px;border-color:var(--amber-84);
-  background:linear-gradient(135deg,var(--amber-72),var(--amber-58));color:var(--white);font:800 15px var(--display);letter-spacing:.8px;
-  box-shadow:0 0 0 1px var(--black-a35),0 0 14px color-mix(in srgb,var(--amber-77) 55%,transparent);animation:advance-glow 2.4s ease-in-out infinite;
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;width:100%;height:var(--advance-height);
+  margin-top:var(--advance-gap);padding:0 10px 0 7px;
+  border-color:var(--amber-88);border-radius:4px;color:var(--white);font:800 clamp(14px,5.4cqi,17px) var(--display);letter-spacing:.8px;
+  background:
+    repeating-linear-gradient(115deg,transparent 0 46px,var(--white-a07) 46px 78px,transparent 78px 120px),
+    linear-gradient(90deg,var(--amber-49),var(--amber-58) 20%,var(--amber-72) 45%,var(--amber-77) 55%,var(--amber-72) 70%,var(--amber-58) 88%,var(--amber-49));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber-96) 30%,transparent),inset 0 1px 0 var(--white-a40),
+    0 0 14px color-mix(in srgb,var(--amber-77) 55%,transparent);
+  animation:advance-glow 2.4s ease-in-out infinite;
 }
-.advance-button:hover{border-color:var(--amber-96);background:linear-gradient(135deg,var(--amber-77),var(--amber-67));color:var(--white)}
-.advance-icon{display:grid;flex:none;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--black-a25);font-size:14px}
-.advance-button small{margin-left:auto;color:var(--amber-96);font:600 11px var(--display);letter-spacing:.3px}
-.advance-arrow{font-size:20px;line-height:1}
-@keyframes advance-glow{50%{box-shadow:0 0 0 1px var(--black-a35),0 0 24px color-mix(in srgb,var(--amber-84) 80%,transparent)}}
+.advance-button::before{
+  content:"";position:absolute;inset:-5px;z-index:-1;border:1px solid color-mix(in srgb,var(--amber-84) 75%,transparent);
+  border-radius:6px;pointer-events:none;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+}
+.advance-button:hover{
+  border-color:var(--amber-96);color:var(--white);
+  background:
+    repeating-linear-gradient(115deg,transparent 0 46px,var(--white-a10) 46px 78px,transparent 78px 120px),
+    linear-gradient(90deg,var(--amber-58),var(--amber-72) 20%,var(--amber-77) 45%,var(--amber-84) 55%,var(--amber-77) 70%,var(--amber-72) 88%,var(--amber-58));
+}
+/* A hexagon: a gold edge (::before) around a darker plate (::after), with its drawing on top. */
+.advance-icon{
+  position:relative;isolation:isolate;display:grid;flex:none;place-items:center;width:34px;height:38px;color:var(--amber-96);
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--amber-84) 70%,transparent));
+}
+.advance-icon::before,.advance-icon::after{
+  content:"";position:absolute;z-index:-1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+.advance-icon::before{inset:0;background:linear-gradient(160deg,var(--amber-96),var(--amber-77) 50%,var(--amber-58))}
+.advance-icon::after{inset:2px;background:linear-gradient(160deg,var(--amber-72),var(--amber-49))}
+.advance-icon svg{width:18px;height:18px}
+.advance-label{
+  flex:1 0 auto;text-align:left;white-space:nowrap;color:var(--amber-96);
+  filter:drop-shadow(0 1px 0 var(--amber-49)) drop-shadow(0 2px 3px var(--black-a35));
+}
+.advance-detail{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:3px 7px;min-width:0}
+.advance-detail small{color:var(--white);font:800 12px var(--display);letter-spacing:.3px;text-align:right;text-shadow:0 1px 2px var(--black-a35)}
+.advance-cost{
+  padding:2px 7px;border:1px solid var(--amber-88);border-radius:5px;background:var(--black-a20);color:var(--amber-96);
+  font:700 11px var(--display);white-space:nowrap;box-shadow:0 0 6px color-mix(in srgb,var(--amber-84) 50%,transparent);
+}
+.advance-arrow{display:grid;flex:none;color:var(--amber-96);filter:drop-shadow(0 0 3px var(--amber-84))}
+.advance-arrow svg{width:18px;height:18px}
+@keyframes advance-glow{50%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber-96) 30%,transparent),inset 0 1px 0 var(--white-a40),
+  0 0 24px color-mix(in srgb,var(--amber-84) 80%,transparent)}}
+/* The choices left after Level 1 are a reminder: the same shape, calm, without the light. */
+.advance-button.is-quiet{
+  border-color:var(--amber-67);background:var(--slate-29);color:var(--amber-92);box-shadow:none;animation:none;font-size:13px;
+}
+.advance-button.is-quiet::before{display:none}
+.advance-button.is-quiet:hover{border-color:var(--amber-84);background:var(--slate-35);color:var(--amber-96)}
+.advance-button.is-quiet .advance-label{color:inherit;filter:none}
+.advance-button.is-quiet :is(.advance-icon,.advance-arrow){filter:none}
+.advance-button.is-quiet .advance-icon::before{background:var(--amber-67)}
+.advance-button.is-quiet .advance-icon::after{background:var(--slate-29)}
 @media(prefers-reduced-motion:reduce){.advance-button{animation:none}}
 .profile-meta{
   display:grid;grid-template-columns:1fr 1.15fr;gap:9px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--slate-59) 50%,transparent);
@@ -1612,16 +1687,16 @@ body::after{background:
 }
 /* Beside another tab: smaller, and in sight while the page scrolls. */
 :where(.dashboard:not([data-active-tab="trainerHud"])) .identity-panel{position:sticky;top:10px}
-.dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:clamp(390px,48vh,520px)}
+.dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{--portrait-height:clamp(390px,48vh,520px)}
 .dashboard:not([data-active-tab="trainerHud"]) .profile-details{margin-top:5px}
 @media(max-width:1250px){
-  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:450px}
+  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{--portrait-height:450px}
 }
 @media(max-width:900px){
-  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:420px}
+  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{--portrait-height:420px}
 }
 @media(max-width:620px){
-  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{height:390px}
+  .dashboard:not([data-active-tab="trainerHud"]) .trainer-portrait{--portrait-height:390px}
 }
 
 /* ==== Derived Stats and Capabilities ==== */

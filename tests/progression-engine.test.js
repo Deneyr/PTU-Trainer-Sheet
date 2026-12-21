@@ -18,6 +18,8 @@ test('Totals follow the Trainer Progression Chart (Core pp. 20-21)', () => {
     assert.deepEqual(slots(level), { edges, features, trainingFeatures: 1 }, `slots at Level ${level}`);
     assert.deepEqual(statPoints(level), { total: stats, attack: 0 }, `Stat points at Level ${level}`);
   }
+  assert.equal(globalThis.PTUProgressionEngine.MAX_LEVEL, 50, 'Trainers have a Maximum Level of 50 (Core p. 19)');
+  assert.deepEqual(slots(60), slots(50));
 });
 
 test('Milestone bonuses only count when the book offers them (Core p. 19)', () => {

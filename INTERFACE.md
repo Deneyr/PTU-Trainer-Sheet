@@ -2,7 +2,7 @@
 
 This site is a character sheet for **Pokémon Tabletop United 1.05**. Its purpose is to give players a pleasant, automated sheet to write a Trainer with: it applies the rules and shows what breaks them, without locking anything. It knows nothing of the projects that use it, and none of them shapes it: what they can reuse is what the sheet needs anyway, kept in a form another program can load.
 
-This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.199.
+This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.200.
 
 ## Stability
 
@@ -41,7 +41,7 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 | Global | File | What it does | Core pages |
 |---|---|---|---|
 | `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person) | — |
-| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, and what is left to choose (`choicesLeft`) | 13–15, 19–21 |
+| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, what is left to choose (`choicesLeft`), and the Maximum Level (`MAX_LEVEL`) | 13–15, 19–21 |
 | `PTUSkillEdgeEngine` | `skill-edge-engine.js` | Skill Ranks raised by Edges, Virtuoso, flat Skill Check bonuses | 33–34 |
 | `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer, and those left to choose | 13–14 |
 | `PTUCapabilityEngine` | `capability-engine.js` | Power, jumps, movement, Throwing Range, Weight Class | 16 |
@@ -68,6 +68,6 @@ Some rules still live in `app/` and read the sheet's saved Trainer instead of an
 
 EXPORT writes the whole Trainer as JSON, and IMPORT reads it back. The same object is kept in the browser's `localStorage` under `ptu-trainer-sheet-v1`. Its fields and their meaning are those of `state` in `app/state.js`; `CLAUDE.md` explains those that must not be confused (base and effective Skill Ranks, Stat allocation and effective Stats, acquisitions, picks).
 
-It stores only the player's choices: everything else is worked out from them and the catalogue. `rulesVersion` names the rules version of the Trainer. A save without it is on the first version.
+It stores only the player's choices: everything else is worked out from them and the catalogue. `rulesVersion` names the rules version of the Trainer. A save without it is on the first version. `experience` is the Experience Bank, which can hold more than 10: the Level only goes up when the player spends 10 of it (Core p. 461).
 
 The format has no version number of its own yet. Older saves keep loading because `applyTrainerData()` in `app/state.js` migrates them: a program that writes this JSON should load it the same way. **Planned**: a version number and a documented migration path.

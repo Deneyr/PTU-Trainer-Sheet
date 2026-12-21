@@ -78,11 +78,8 @@ function newSpeciesField(species){
  return `<label class="check-field"><input name="newSpecies" type="checkbox" ${ownsSpecies(species)?'':'checked'}> +1 Trainer Experience `
   +'<small>For a species you did not own before (Core p. 461)</small></label>';
 }
-function gainTrainerExperience(amount){
- state.experience=(Number(state.experience)||0)+amount;
- normalizeTrainerProgression();
- render();renderDerived();refreshPrerequisiteViews();save();
-}
+// It goes into the Experience Bank: LEVEL UP shows once it holds 10 (Core p. 461).
+function gainTrainerExperience(amount){setExperience(experienceBank()+amount);}
 
 // ---------- Evolution
 

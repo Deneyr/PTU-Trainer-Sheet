@@ -27,8 +27,9 @@ const DIALOGS = {
   'feature-rules': `${show('trainerClasses')};openFeatureRules('elite-trainer-ace-trainer')`,
   'species-entry': inParty("openSpecies('Charizard')"),
   wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`,
-  // Its step of Features has the longest lists.
-  creation: `${show('trainerHud')};openAdvance();showAdvanceStep(2)`
+  // After Level 1, the window of the Level up. Its step of Features has the longest lists.
+  creation: `${show('trainerHud')};openAdvance();showAdvanceStep(2)`,
+  level: `${show('trainerHud')};openLevel()`
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
 const RESET = "if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";

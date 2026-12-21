@@ -78,7 +78,7 @@ test('every action of the page belongs to a control, and no control has two', ()
 function page(names, { state, given = {}, values = {} }) {
   const drawn = [], fields = {}, alerts = [];
   const record = name => () => { drawn.push(name); };
-  const stubs = Object.fromEntries(['render', 'renderDerived', 'renderStats', 'renderAdvance', 'renderEntries', 'refreshPrerequisiteViews', 'prunePicks', 'fitHpInput', 'save'].map(name => [name, record(name)]));
+  const stubs = Object.fromEntries(['render', 'renderDerived', 'renderStats', 'renderAdvance', 'renderExperience', 'renderEntries', 'refreshPrerequisiteViews', 'prunePicks', 'fitHpInput', 'save'].map(name => [name, record(name)]));
   const field = id => fields[id] ??= { value: values[id] ?? '', style: {}, focused: false, focus() { this.focused = true; } };
   const context = { state, $: field, alert: text => alerts.push(text), selectedClassIndex: 0, ...stubs, ...given };
   const constants = ['clamp', 'CLASS_SLOTS', 'EXCLUSIVE_EDGES', 'RANKS'].map(declaration);
@@ -87,17 +87,29 @@ function page(names, { state, given = {}, values = {} }) {
   return { ...run, state, drawn, fields, alerts };
 }
 
-test('10 Experience give a Level, from 1 to 50 (Core p. 19)', () => {
-  const after = (level, experience, delta) => {
-    const { state, stepExperience } = page(['stepExperience'], { state: { level, experience } });
-    stepExperience(delta);
+test('the Experience Bank passes 10 without changing the Level: LEVEL UP spends it (Core p. 461)', () => {
+  const after = (level, experience, change) => {
+    const trainer = page(['stepExperience', 'setExperience'], { state: { level, experience } });
+    change(trainer);
+    return [trainer.state.level, trainer.state.experience, trainer.drawn.includes('renderAdvance'), trainer.drawn.at(-1)];
+  };
+  assert.deepEqual(after(3, 9, ({ stepExperience }) => stepExperience(1)), [3, 10, true, 'save'], 'the button is drawn again');
+  assert.deepEqual(after(3, 12, ({ stepExperience }) => stepExperience(1)), [3, 13, true, 'save']);
+  assert.deepEqual(after(4, 0, ({ stepExperience }) => stepExperience(-1)), [4, 0, true, 'save'], 'no Experience under 0');
+  assert.deepEqual(after(2, 0, ({ setExperience }) => setExperience('25.7')), [2, 25, true, 'save'], 'typed, as a whole number');
+  assert.deepEqual(after(2, 5, ({ setExperience }) => setExperience('')), [2, 0, true, 'save']);
+});
+
+test('a loaded Trainer keeps its Experience Bank, and a Level from 1 to 50 (Core pp. 19, 461)', () => {
+  const loaded = trainer => {
+    const { state, normalizeTrainerProgression } = page(['normalizeTrainerProgression'], { state: trainer });
+    normalizeTrainerProgression();
     return [state.level, state.experience];
   };
-  assert.deepEqual(after(3, 4, 1), [3, 5]);
-  assert.deepEqual(after(3, 9, 1), [4, 0]);
-  assert.deepEqual(after(4, 0, -1), [3, 9]);
-  assert.deepEqual(after(1, 0, -1), [1, 0], 'no Level 0');
-  assert.deepEqual(after(50, 9, 1), [50, 9], 'nothing after Level 50');
+  assert.deepEqual(loaded({ level: 3, experience: 25 }), [3, 25], 'LEVEL UP spends it, not the loading');
+  assert.deepEqual(loaded({ level: 0, experience: -4 }), [1, 0]);
+  assert.deepEqual(loaded({ level: 70, experience: '7.5' }), [50, 7]);
+  assert.deepEqual(loaded({}), [1, 0]);
 });
 
 test('Action Points and Injuries stay in their limits', () => {

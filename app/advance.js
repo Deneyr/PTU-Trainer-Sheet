@@ -1,7 +1,8 @@
-// The CREATION window: what a new Trainer still has to choose, step by step, in the order of the book (Core pp. 12–15).
-// Each choice is saved at once, through the same functions as the tabs: closing the window loses nothing, and the tabs stay free.
+/* The CREATION and LEVEL UP window: what the Trainer still has to choose, step by step, in the order of the book: the creation at
+ * Level 1 (Core pp. 12–15), the Level up after it (Core p. 19). Each choice is saved at once, through the same functions as the tabs:
+ * closing the window loses nothing, and the tabs stay free. The Level window beside it gives a Level by a Milestone, or corrects it. */
 
-const advanceDialog=$('advanceDialog');
+const advanceDialog=$('advanceDialog'),levelDialog=$('levelDialog');
 // step: the index of the step shown. search: what the lists of Edges and Features are filtered by. Neither is saved.
 const advance={step:0,search:''};
 
@@ -22,41 +23,86 @@ const CREATION_STEPS=[
   rule:'Starting Trainers begin with 10 HP and 5 points each in the rest of their Combat Stats. '
    +'You may distribute 10 additional points among your Combat Stats, but no more than 5 points into any single stat.'}
 ];
+// After Level 1, what each Level up gives (Core p. 19). The milestones only show once one is reached.
+const LEVEL_STEPS=[
+ {title:'Milestones',page:19,draw:milestonesStep,left:({milestones})=>milestones.length,unit:count=>`${count} to choose`,
+  isOpen:()=>milestoneChoices().length>0,
+  rule:'In addition to the usual bonuses on every Level up, Trainers qualify for certain Skill Ranks '
+   +'and gain other bonuses at Level milestones.'},
+ {title:'Edges',page:19,draw:edgesStep,left:({edges})=>edges,unit:count=>`${count} of ${progressionSlots().edges} left`,
+  rule:'Every even Level you gain an Edge.'},
+ {title:'Features',page:19,draw:featuresStep,left:({features,trainingFeatures})=>features+trainingFeatures,
+  unit:count=>`${count} left`,
+  rule:'Every odd Level you gain a Feature. Note: Unless a Feature or Edge EXPLICITLY says that you may take it multiple times, '
+   +'such as a Ranked Feature, then you can only take it once!'},
+ {title:'Stats',page:19,draw:statsStep,left:({stats})=>stats,unit:count=>`${count} point${count===1?'':'s'} left`,
+  rule:'Every Level you gain a Stat Point. Trainers don’t follow Base Relations, so feel free to spend these freely.'}
+];
+function advanceSteps(){return (state.level===1?CREATION_STEPS:LEVEL_STEPS).filter(step=>!step.isOpen||step.isOpen());}
+const MAX_TRAINER_LEVEL=window.PTUProgressionEngine.MAX_LEVEL;
 
 // ---------- The button
 
-// It stays until every choice of the creation is made. It is drawn with what depends on the build.
-// Past Level 1 the button stays hidden: what is left is only worked out when it can be shown.
+/* One button under the Experience, drawn with what depends on the build: LEVEL UP once the bank holds 10 Experience (Core p. 461),
+ * or else the choices left. At Level 1 these are the creation, which comes first, and the only ones that ask to be pressed. */
 function renderAdvance(){
- if(state.level!==1&&!advanceDialog.open){$('advanceAction').innerHTML='';return;}
- const left=trainerChoicesLeft(),isShown=state.level===1&&left.count>0;
- $('advanceAction').innerHTML=isShown?advanceButton(left.count):'';
+ const left=trainerChoicesLeft();
+ $('advanceAction').innerHTML=advanceButton(advanceOffer(left));
  if(advanceDialog.open)renderAdvanceDialog(left);
 }
-function advanceButton(count){
- return '<button type="button" class="advance-button" data-open-advance>'
-  +'<span class="advance-icon" aria-hidden="true">✎</span>START CREATION'
-  +`<small>${count} CHOICE${count===1?'':'S'} LEFT</small><span class="advance-arrow" aria-hidden="true">›</span></button>`;
+function advanceOffer(left){
+ const choices=`${left.count} CHOICE${left.count===1?'':'S'} LEFT`;
+ if(state.level===1&&left.count)return {action:'data-open-advance',icon:'edit',label:'START CREATION',cost:`${left.count} LEFT`};
+ if(experienceBank()>=10&&state.level<MAX_TRAINER_LEVEL){
+  return {action:'data-level-up',icon:'up',label:'LEVEL UP',detail:`TO LEVEL ${state.level+1}`,cost:'−10 XP'};
+ }
+ if(left.count)return {action:'data-open-advance',icon:'edit',label:choices,isQuiet:true};
+ return null;
+}
+// The drawings of the button: its emblem (stacked chevrons, or a pencil) and its arrow.
+const ADVANCE_ICONS={
+ up:'<path d="M6 11l6-6 6 6M6 16l6-6 6 6M6 21l6-6 6 6"/>',
+ edit:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
+ arrow:'<path d="M5 5l7 7-7 7M12 5l7 7-7 7"/>'
+};
+function advanceIcon(name){
+ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" `
+  +`stroke-linejoin="round">${ADVANCE_ICONS[name]}</svg>`;
+}
+/* isQuiet: a reminder, which doesn't breathe. detail and cost (in a pill) are optional: on a narrow panel the cost goes under the
+ * detail. */
+function advanceButton(offer){
+ if(!offer)return '';
+ const {action,icon,label,detail,cost,isQuiet}=offer;
+ const details=`${detail?`<small>${detail}</small>`:''}${cost?`<b class="advance-cost">${cost}</b>`:''}`;
+ return `<button type="button" class="${classNames('advance-button',isQuiet&&'is-quiet')}" ${action}>`
+  +`<span class="advance-icon" aria-hidden="true">${advanceIcon(icon)}</span><span class="advance-label">${label}</span>`
+  +`${details?`<span class="advance-detail">${details}</span>`:''}`
+  +`<span class="advance-arrow" aria-hidden="true">${advanceIcon('arrow')}</span></button>`;
 }
 
 // ---------- The window
 
 function openAdvance(){
- const left=trainerChoicesLeft(),first=CREATION_STEPS.findIndex(step=>step.left(left)>0);
+ const left=trainerChoicesLeft(),first=advanceSteps().findIndex(step=>step.left(left)>0);
  Object.assign(advance,{step:Math.max(0,first),search:''});
  renderAdvanceDialog(left);
  advanceDialog.showModal();
 }
 // Drawn again after each choice. The focus and the scroll stay where they were.
 function renderAdvanceDialog(left=trainerChoicesLeft()){
- const key=document.activeElement?.dataset?.focusKey,top=advanceDialog.scrollTop,step=CREATION_STEPS[advance.step];
- $('advanceContent').innerHTML=advanceStepsMarkup(left)
-  +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${step.draw(left)}${advanceFooter()}`;
+ const key=document.activeElement?.dataset?.focusKey,top=advanceDialog.scrollTop,steps=advanceSteps();
+ advance.step=Math.min(advance.step,steps.length-1);
+ const step=steps[advance.step],isCreation=state.level===1;
+ $('advanceEyebrow').textContent=isCreation?'CHARACTER CREATION · CORE PP. 12–15':'LEVEL UP · CORE P. 19';
+ $('advanceTitle').textContent=isCreation?'New Trainer':`Level ${state.level}`;
+ $('advanceContent').innerHTML=advanceStepsMarkup(steps,left)
+  +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${step.draw(left)}${advanceFooter(steps)}`;
  advanceDialog.scrollTop=top;
  if(key)advanceDialog.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
 // The steps can be taken in any order: each one says what it still asks for.
-function advanceStepsMarkup(left){
+function advanceStepsMarkup(steps,left){
  const item=(step,index)=>{
   const count=step.left(left),isCurrent=index===advance.step;
   return `<li class="${classNames(isCurrent&&'is-current',!count&&'is-done')}">`
@@ -64,10 +110,10 @@ function advanceStepsMarkup(left){
    +`<span>${index+1}.<span class="advance-step-name"> ${esc(step.title.toUpperCase())}</span></span>`
    +`<small>${count?esc(step.unit(count)):'✓ Done'}</small></button></li>`;
  };
- return `<ol class="advance-steps">${CREATION_STEPS.map(item).join('')}</ol>`;
+ return `<ol class="advance-steps">${steps.map(item).join('')}</ol>`;
 }
-function advanceFooter(){
- const last=advance.step===CREATION_STEPS.length-1,next=CREATION_STEPS[advance.step+1];
+function advanceFooter(steps){
+ const last=advance.step===steps.length-1,next=steps[advance.step+1];
  const back=advance.step?`<button type="button" data-advance-step="${advance.step-1}" data-focus-key="back">BACK</button>`:'';
  const forward=last?'<button type="button" class="is-primary" data-close-advance data-focus-key="next">DONE</button>'
   :`<button type="button" class="is-primary" data-advance-step="${advance.step+1}" data-focus-key="next">`
@@ -144,9 +190,21 @@ function backgroundRow(name){
  return `<div class="advance-skill"><span>${esc(name)}</span><span class="advance-ranks">${buttons}</span></div>`;
 }
 
+// ---------- Milestones, after Level 1
+
+// The same field as Combat Stats: its action saves the bonus and draws the sheet again.
+function milestonesStep(){
+ return `<div class="advance-milestones">${milestoneChoices().map(milestoneField).join('')}</div>`;
+}
+
 // ---------- Step 2: Edges
 
-function edgesStep(){
+// The bonus Skill Edges of Levels 2, 6 and 12 are among the Edges left, in the book's words (Core p. 19).
+function bonusEdgeRules({bonusEdges}){
+ return bonusEdges.map(({level,rank})=>`<p class="advance-rule">Level ${level}: You gain one Skill Edge for which you qualify. `
+  +`It may not be used to Rank Up a Skill to ${rank} Rank. <small>(Core p. 19)</small></p>`).join('');
+}
+function edgesStep(left){
  const problems=skillEdgeProblems(),taken=edgesUsingSlots(),slots=progressionSlots().edges;
  const takenRows=state.edges.map((entry,index)=>({entry,index})).filter(({entry})=>taken.includes(entry))
   .map(({entry,index})=>takenEdgeRow(judgeEntry('edges',entry,index),problems[index]));
@@ -157,7 +215,7 @@ function edgesStep(){
   id:item.id,name:item.name,facts:`${item.category||'Edge'}${checkNote(check)}`,text:rulesText(item),
   button:takeButton(`data-advance-take="edges" data-advance-id="${esc(item.id)}"`,item.name,`take-${item.id}`)
  }));
- return advanceCounts([[`EDGES ${taken.length} / ${slots}`,taken.length>=slots]])+advanceSearchField()
+ return bonusEdgeRules(left)+advanceCounts([[`EDGES ${taken.length} / ${slots}`,taken.length>=slots]])+advanceSearchField()
   +advanceList('Taken',takenRows)+advanceList('You qualify for',rows)+lockedList('Edges',locked);
 }
 function namedEdge(item){return state.edges.find(entry=>sameName(entry.name,item.name));}
@@ -255,9 +313,11 @@ function entrySourceText({entry,item}){
 // ---------- Step 4: Stats
 
 // The same cards as Combat Stats: their buttons run the same action.
+// The points of a milestone must go to Attack or Special Attack (Core p. 19): their count shows while some are left.
 function statsStep(){
- const allocation=statAllocation(),{used,total}=allocation;
- return advanceCounts([[`STAT POINTS ${used} / ${total}`,used>=total]])+`<div class="combat-stats">${statCardsMarkup(allocation)}</div>`;
+ const allocation=statAllocation(),{used,total,attackLeft}=allocation;
+ const counts=[[`STAT POINTS ${used} / ${total}`,used>=total],attackLeft&&[`${attackLeft} FOR ATTACK OR SP. ATTACK`,false]];
+ return advanceCounts(counts.filter(Boolean))+`<div class="combat-stats">${statCardsMarkup(allocation)}</div>`;
 }
 
 // ---------- Taking an element
@@ -284,12 +344,60 @@ function showAdvanceStep(index){
  advanceDialog.scrollTop=0;
 }
 
+// ---------- The Level
+
+/* “Whenever a Trainer reaches 10 Experience or higher, they immediately subtract 10 Experience from their Experience Bank and gain
+ * 1 Level. Leveling Up through a Milestone does not affect your Experience Bank.” (Core p. 461). One Level at a time: the window
+ * then offers what this Level gives. */
+function levelUp({byMilestone=false}={}){
+ if(state.level>=MAX_TRAINER_LEVEL||!byMilestone&&experienceBank()<10)return;
+ if(!byMilestone)state.experience=experienceBank()-10;
+ state.level++;
+ render();save();
+ if(trainerChoicesLeft().count)openAdvance();
+}
+// A correction only sets the Level: the bank and every choice stay as they are, and the sheet reports what no longer fits.
+function correctLevel(level){
+ state.level=clamp(Math.floor(Number(level)||state.level),1,MAX_TRAINER_LEVEL);
+ render();save();
+}
+
+const MILESTONE_RULE='Milestones are the most straight forward way of leveling up. A Milestone represents meeting a significant goal. '
+ +'For example, gaining a Badge or a Ribbon in a contest should be causes for a Milestone Level-Up. '
+ +'Leveling Up through a Milestone does not affect your Experience Bank.';
+function openLevel(){
+ $('levelTitle').textContent=`Level ${state.level}`;
+ $('levelContent').innerHTML=levelWindowMarkup();
+ levelDialog.showModal();
+}
+function levelWindowMarkup(){
+ const isMax=state.level>=MAX_TRAINER_LEVEL;
+ const milestone=isMax?`<p class="advance-note">Trainers have a Maximum Level of ${MAX_TRAINER_LEVEL}. <small>(Core p. 19)</small></p>`
+  :advanceButton({action:'data-milestone-level-up',icon:'up',label:'MILESTONE',detail:`TO LEVEL ${state.level+1}`,cost:'XP KEPT'});
+ return `<section class="level-section"><h3>MILESTONE</h3><p class="advance-rule">${esc(MILESTONE_RULE)} <small>(Core p. 461)</small></p>`
+  +`${milestone}</section>`
+  +'<form class="level-section" id="levelForm"><h3>CORRECTION</h3>'
+  +'<p class="advance-note">Sets the Level to fix a mistake. The Experience Bank and every choice stay as they are.</p>'
+  +`<div class="level-correction"><label class="form-field"><span>LEVEL</span><input name="level" type="number" min="1" `
+  +`max="${MAX_TRAINER_LEVEL}" step="1" value="${state.level}" inputmode="numeric" required></label>`
+  +'<button type="submit">SET LEVEL</button></div></form>';
+}
+
 onAction('click',{
  openAdvance,
  advanceStep:showAdvanceStep,
  advanceTake:(type,{dataset})=>takeFromAdvance(type,dataset.advanceId),
- closeAdvance:()=>advanceDialog.close()
+ closeAdvance:()=>advanceDialog.close(),
+ levelUp:()=>levelUp(),
+ openLevel,
+ milestoneLevelUp:()=>{levelDialog.close();levelUp({byMilestone:true});},
+ closeLevel:()=>levelDialog.close()
 });
 onAction('input',{advanceSearch:(_,{value})=>{advance.search=value;renderAdvanceDialog();}});
+levelDialog.addEventListener('submit',event=>{
+ event.preventDefault();
+ levelDialog.close();
+ correctLevel(new FormData(event.target).get('level'));
+});
 // A click on the backdrop closes the window, as the other windows do.
-advanceDialog.addEventListener('click',({target})=>{if(target===advanceDialog)advanceDialog.close();});
+for(const dialog of [advanceDialog,levelDialog])dialog.addEventListener('click',({target})=>{if(target===dialog)dialog.close();});

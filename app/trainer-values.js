@@ -1,11 +1,9 @@
 // The figures of the Trainer: Skill Ranks, Stats, slots, Hit Points, Capabilities and Evasion.
 
-// Saves may hold more Experience than a Level asks for: it gives the Levels it is worth, up to Level 50 (Core p. 19).
+// The Level goes from 1 to 50 (Core p. 19). The Experience Bank keeps all it holds: LEVEL UP spends it (Core p. 461).
 function normalizeTrainerProgression(){
- const level=clamp(Math.floor(Number(state.level)||1),1,50),experience=Math.max(0,Math.floor(Number(state.experience)||0));
- state.level=Math.min(50,level+Math.floor(experience/10));
- const left=experience-(state.level-level)*10;
- state.experience=Math.min(9,left);
+ state.level=clamp(Math.floor(Number(state.level)||1),1,50);
+ state.experience=Math.max(0,Math.floor(Number(state.experience)||0));
  // Older saves recorded the Level each Edge was taken at.
  (state.edges||[]).forEach(edge=>{if(edge&&typeof edge==='object')delete edge.level;});
 }

@@ -18,26 +18,48 @@ function page(names, state, left = { count: 0 }) {
   const context = {
     state, catalogFor: list => catalog[list], trainerChoicesLeft: () => left, alert: text => alerts.push(text),
     $: id => fields[id] ??= { innerHTML: '' }, advanceDialog: { open: false }, selectedClassIndex: 0, sameName: (a, b) => a === b,
-    refreshPrerequisiteViews: () => drawn.push('refreshPrerequisiteViews'), save: () => drawn.push('save')
+    MAX_TRAINER_LEVEL: 50, ...Object.fromEntries(['refreshPrerequisiteViews', 'render', 'save', 'openAdvance'].map(name => [name, () => drawn.push(name)]))
   };
-  const constants = ['CLASS_SLOTS', 'EXCLUSIVE_EDGES'].map(declaration).join('\n');
+  const constants = ['CLASS_SLOTS', 'EXCLUSIVE_EDGES', 'ADVANCE_ICONS'].map(declaration).join('\n');
   const run = vm.runInNewContext(`${constants}\n${withCalls(names, Object.keys(context))};({${names.join()}})`, context);
   return { ...run, state, drawn, alerts, fields };
 }
 
-test('START CREATION shows at Level 1 while a choice of the creation is left (Core pp. 12-15)', () => {
-  let worked = 0;
-  const button = (level, count) => {
-    const trainer = page(['renderAdvance'], { level }, { get count() { worked++; return count; } });
+test('one button: START CREATION at Level 1, LEVEL UP from 10 Experience, then the choices left (Core pp. 12-19, 461)', () => {
+  const button = (level, count, experience = 0) => {
+    const trainer = page(['renderAdvance'], { level, experience }, { count });
     trainer.renderAdvance();
     return trainer.fields.advanceAction.innerHTML;
   };
-  assert.match(button(1, 24), /START CREATION<small>24 CHOICES LEFT<\/small>/);
-  assert.match(button(1, 1), /1 CHOICE LEFT/);
+  const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.match(button(1, 24), /data-open-advance>/);
+  assert.equal(text(button(1, 24)), 'START CREATION 24 LEFT');
+  assert.equal(text(button(1, 1)), 'START CREATION 1 LEFT');
+  assert.match(button(1, 3, 12), /START CREATION/, 'the creation comes first');
   assert.equal(button(1, 0), '', 'every choice is made');
-  const before = worked;
-  assert.equal(button(2, 5), '', 'after Level 1, LEVEL UP will take its place');
-  assert.equal(worked, before, 'what is left is not worked out at each render when the button cannot show');
+  assert.match(button(1, 0, 10), /data-level-up>/);
+  assert.equal(text(button(1, 0, 10)), 'LEVEL UP TO LEVEL 2 −10 XP');
+  assert.match(text(button(20, 5, 14)), /LEVEL UP TO LEVEL 21/, 'before the choices left');
+  assert.match(button(20, 5, 9), /class="advance-button is-quiet" data-open-advance>/);
+  assert.equal(text(button(20, 5, 9)), '5 CHOICES LEFT');
+  assert.equal(button(50, 0, 30), '', 'Trainers have a Maximum Level of 50');
+  assert.equal(button(20, 0, 9), '');
+});
+
+test('LEVEL UP spends 10 Experience, a Milestone none, and a correction only sets the Level (Core pp. 19, 461)', () => {
+  const after = (trainer, change, left = 3) => {
+    const run = page(['levelUp', 'correctLevel'], { ...trainer }, { count: left });
+    change(run);
+    return [run.state.level, run.state.experience, run.drawn.join()];
+  };
+  assert.deepEqual(after({ level: 4, experience: 23 }, ({ levelUp }) => levelUp()), [5, 13, 'render,save,openAdvance'], 'one Level at a time');
+  assert.deepEqual(after({ level: 4, experience: 23 }, ({ levelUp }) => levelUp(), 0), [5, 13, 'render,save'], 'nothing to choose');
+  assert.deepEqual(after({ level: 4, experience: 9 }, ({ levelUp }) => levelUp()), [4, 9, ''], 'not before 10');
+  assert.deepEqual(after({ level: 4, experience: 9 }, ({ levelUp }) => levelUp({ byMilestone: true })), [5, 9, 'render,save,openAdvance']);
+  assert.deepEqual(after({ level: 50, experience: 40 }, ({ levelUp }) => levelUp({ byMilestone: true })), [50, 40, '']);
+  assert.deepEqual(after({ level: 12, experience: 3 }, ({ correctLevel }) => correctLevel('7')), [7, 3, 'render,save']);
+  assert.deepEqual(after({ level: 12, experience: 3 }, ({ correctLevel }) => correctLevel('80')), [50, 3, 'render,save']);
+  assert.deepEqual(after({ level: 12, experience: 3 }, ({ correctLevel }) => correctLevel('')), [12, 3, 'render,save']);
 });
 
 test('the window takes a Class, an Edge or a Feature as the tabs do', () => {

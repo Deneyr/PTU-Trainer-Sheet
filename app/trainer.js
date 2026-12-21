@@ -190,22 +190,22 @@ function stepInjuries(delta){
 
 // ---------- Experience
 
+/* The Experience Bank can hold more than 10: the Level only goes up when the player presses LEVEL UP, which takes 10 from it
+ * (Core p. 461). The bar is full from 10. */
 function renderExperience(){
- const experience=state.experience||0;
+ const experience=experienceBank();
  $('levelDisplay').textContent=String(state.level).padStart(2,'0');
+ $('levelDisplay').setAttribute('aria-label',`Level ${state.level}: level up by a Milestone, or correct it`);
  $('experience').value=experience;
- $('experienceDisplay').textContent=`${experience} / 10 XP`;
- $('xpFill').style.width=`${clamp(Number(experience)||0,0,10)*10}%`;
+ $('xpFill').style.width=`${Math.min(experience,10)*10}%`;
 }
-// 10 Experience give a Level, up to Level 50 (Core p. 19), and taking one away goes back to the Level before.
-function stepExperience(delta){
- const experience=clamp(Number(state.experience)||0,0,9)+delta;
- const level=state.level+Math.floor(experience/10);
- if(level<1||level>50)return;
- state.level=level;
- state.experience=(experience+10)%10;
- render();save();
+function experienceBank(){return Math.max(0,Math.floor(Number(state.experience)||0));}
+// Typed or stepped, the bank only changes the bank: what it allows is LEVEL UP.
+function setExperience(value){
+ state.experience=Math.max(0,Math.floor(Number(value)||0));
+ renderExperience();renderAdvance();save();
 }
+function stepExperience(delta){setExperience(experienceBank()+delta);}
 
 onAction('click',{
  statStep:(name,{dataset})=>stepStat(name,Number(dataset.delta)),
@@ -216,6 +216,7 @@ onAction('click',{
 onAction('change',{
  statMilestone:(level,{value})=>{state.statMilestones[level]=value;refreshPrerequisiteViews();save();}
 });
+$('experience').addEventListener('change',({target})=>setExperience(target.value));
 $('hpValue').addEventListener('input',typeHitPoints);
 $('hpValue').addEventListener('change',()=>{renderDerived();save();});
 $('weight').addEventListener('input',renderWeightClass);

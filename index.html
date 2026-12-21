@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.199</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.200</span>
     </div>
   </header>
   <main class="shell">
@@ -63,10 +63,10 @@
           <div class="portrait-overlay">
             <div class="portrait-title-row">
               <div class="portrait-name-block"><input id="name" class="portrait-name-input" aria-label="Trainer name" placeholder="TRAINER" autocomplete="off"><div id="classSubtitle" class="class-subtitle">UNASSIGNED TRAINER</div></div>
-              <div class="level-badge"><span>LEVEL</span><strong id="levelDisplay">01</strong></div>
+              <div class="level-badge"><span>LEVEL</span><button type="button" id="levelDisplay" class="level-number" data-open-level>01</button></div>
             </div>
             <div class="portrait-data">
-              <div class="xp-block"><div class="xp-line"><span>EXPERIENCE</span><strong><span id="experienceDisplay">0 / 10 XP</span><span class="xp-controls"><button type="button" data-xp-step="-1" aria-label="Remove one XP">−</button><button type="button" data-xp-step="1" aria-label="Add one XP">＋</button></span></strong></div><div class="xp-track" role="img" aria-label="Experience progress from zero to ten"><span id="xpFill"></span></div><input id="experience" type="number" min="0" max="9" value="0" aria-hidden="true" tabindex="-1"><div id="advanceAction"></div></div>
+              <div class="xp-block"><div class="xp-line"><label for="experience">EXPERIENCE BANK</label><strong><input id="experience" class="xp-bank" type="number" min="0" step="1" value="0" inputmode="numeric"><span class="xp-goal">/ 10 XP</span><span class="xp-controls"><button type="button" data-xp-step="-1" aria-label="Remove one XP">−</button><button type="button" data-xp-step="1" aria-label="Add one XP">＋</button></span></strong></div><div class="xp-track" role="img" aria-label="Experience progress from zero to ten"><span id="xpFill"></span></div><div id="advanceAction"></div></div>
               <div class="profile-meta">
                 <div><span>CASH</span><strong id="profileMoney">$5,000</strong></div>
                 <div class="ap-profile"><span>AP</span><strong id="apValue">5 / 5</strong><div class="vital-track"><div id="apBar" class="vital-fill ap-fill"></div></div><div class="ap-controls"><button data-ap-step="-1" aria-label="Spend one Action Point">−</button><button data-ap-step="1" aria-label="Restore one Action Point">＋</button></div></div>
@@ -268,7 +268,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer">PTU v1.05 · SHEET v0.4.199</footer>
+    <footer class="system-footer">PTU v1.05 · SHEET v0.4.200</footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="window-body">
@@ -326,10 +326,19 @@
       <footer class="window-actions"><button type="button" data-close-pokemon-form>CANCEL</button><button type="submit" class="is-primary">SAVE POKÉMON</button></footer>
     </form>
   </dialog>
+  <dialog id="levelDialog" class="window level-window" aria-labelledby="levelTitle">
+    <div class="window-body">
+      <header class="window-head">
+        <div><span class="eyebrow">TRAINER LEVEL · CORE PP. 19, 461</span><h2 id="levelTitle">Level</h2></div>
+        <button class="window-close" type="button" data-close-level aria-label="Close">×</button>
+      </header>
+      <div id="levelContent" class="level-content"></div>
+    </div>
+  </dialog>
   <dialog id="advanceDialog" class="window advance-window" aria-labelledby="advanceTitle">
     <div class="window-body">
       <header class="window-head">
-        <div><span class="eyebrow">CHARACTER CREATION · CORE PP. 12–15</span><h2 id="advanceTitle">New Trainer</h2></div>
+        <div><span id="advanceEyebrow" class="eyebrow">CHARACTER CREATION · CORE PP. 12–15</span><h2 id="advanceTitle">New Trainer</h2></div>
         <button class="window-close" type="button" data-close-advance aria-label="Close">×</button>
       </header>
       <div id="advanceContent" class="advance-content"></div>

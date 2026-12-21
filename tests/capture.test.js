@@ -152,10 +152,10 @@ test('the Pokémon captured joins the party, or the storage when it is full', ()
 });
 
 test('a new species gives 1 Experience to its Trainer, caught, hatched or evolved', () => {
-  const state = { level: 4, experience: 9, pokemon: [{ speciesId: 'raichu' }] }, context = { state, pokemonView: ({ speciesId }) => ({ species: catalog.species.find(({ id }) => id === speciesId) }), render() {}, renderDerived() {}, refreshPrerequisiteViews() {}, save() {} };
-  vm.runInNewContext([line('clamp'), line('normalizeTrainerProgression'), line('ownsSpecies'), line('newSpeciesField'), line('gainTrainerExperience')].join('\n') + ';Object.assign(globalThis,{newSpeciesField,gainTrainerExperience});', context);
+  const state = { level: 4, experience: 9, pokemon: [{ speciesId: 'raichu' }] }, context = { state, pokemonView: ({ speciesId }) => ({ species: catalog.species.find(({ id }) => id === speciesId) }), renderExperience() {}, renderAdvance() {}, save() {} };
+  vm.runInNewContext([line('experienceBank'), line('setExperience'), line('ownsSpecies'), line('newSpeciesField'), line('gainTrainerExperience')].join('\n') + ';Object.assign(globalThis,{newSpeciesField,gainTrainerExperience});', context);
   context.gainTrainerExperience(1);
-  assert.deepEqual([state.level, state.experience], [5, 0]);
+  assert.deepEqual([state.level, state.experience], [4, 10], 'into the Experience Bank: LEVEL UP spends it (Core p. 461)');
   const checked = id => /checked/.test(context.newSpeciesField(catalog.species.find(entry => entry.id === id)));
   assert.deepEqual([checked('raichu'), checked('pikachu')], [false, true]);
   assert.match(between('function caughtMarkup(', 'function renderCaptureDialog('), /newSpeciesField\(species\)/);

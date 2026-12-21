@@ -81,6 +81,6 @@
     return {...left,count:left.milestones.length+stats+edgesLeft+left.features+left.trainingFeatures};
   }
   root.PTUProgressionEngine=Object.freeze({
-    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,ATTACK_STATS:Object.freeze(ATTACK_STATS)
+    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,MAX_LEVEL,ATTACK_STATS:Object.freeze(ATTACK_STATS)
   });
 })(typeof window!=='undefined'?window:globalThis);

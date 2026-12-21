@@ -1,3 +1,10 @@
+## v0.4.200
+- Experience now goes into an Experience Bank, typed in or stepped, which can hold more than 10 (Core p. 461). Once it holds 10, a LEVEL UP button takes 10 from it and gives one Level, then opens a window with what the new Level gives, in the words of the book (Core p. 19): the milestone bonuses, the Edges (with the bonus Skill Edge of Levels 2, 6 and 12), the Features and the Stat points. The Level no longer goes up on its own, and taking Experience away no longer lowers it.
+- The Level number opens a window: a Milestone gives one Level without touching the Experience Bank, and a correction sets the Level to fix a mistake.
+- After Level 1, the same button reminds of the choices left, calmly. At Level 1, START CREATION stays first.
+- START CREATION and LEVEL UP have a new look: a gold plate with light across it, a hexagonal emblem, a frame with cut corners, and what they cost or count in a small tag.
+- Experience for a new species (on a capture, a hatching or an evolution) goes into the bank too.
+- When the button shows, the Trainer panel grows downward by its height: the portrait, the name and everything above the button keep their size and place. The portrait also grows when its overlay needs more room, and its + stays above the name.
 ## v0.4.199
 - A new Trainer gets a START CREATION button under its Experience, which says how many choices of the creation are left. It opens a window that follows the order of the Core book (pp. 12–15): Background Skills, Edges, Features (Classes, their Features and the free Training Feature), then Stats. Each step quotes the rule, lists what is open with its rules a click away, and folds what isn't open yet with what it needs. Each choice is saved at once, so the window can be closed at any time, and the tabs stay free. The button glows softly, except for a person who asked their system for less motion.
 ## v0.4.198
