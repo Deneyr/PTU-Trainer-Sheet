@@ -1,3 +1,6 @@
+## v0.4.206
+- ⇪ IMPORT, on the Pokémons & Party tab, reads one or several Pokémon files exported from another site (JSON). Each Pokémon keeps its species, nickname, gender, Nature, Stat points, Abilities, Moves, Skills set by the GM, held item and damage, and joins the party, or the storage once it is full. What the file leaves out is assumed as for a Pokémon caught: the least Experience of its Level (Core p. 203), Loyalty 2 (Core p. 210) and no Injury.
+- A report lists, for each one, what was taken, what was assumed and what was left out (Poké Edges, the changes the other site makes to a Move, its Stat bonuses), with SELECT to open its dossier. A file whose species isn't in the rules of the Trainer is refused, and named.
 ## v0.4.205
 - Retraining (Core p. 22): the Level window has a RETRAINING section, which lists by Level the choices made while their Level was guided, each with its cost in Trainer Experience. One that another choice still needs is LOCKED, with what needs it.
 - RETRAIN opens a window that quotes the book, asks whether the GM agrees and whether the choice was used for a permanent effect, and lists what could take its place at that Level. Once answered and chosen, the Experience Bank pays, and the replacement takes the place and the Level of the choice. The choices made freely are changed in the tabs, as before.

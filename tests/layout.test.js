@@ -553,5 +553,22 @@ test('the page in a browser', { skip }, async t => {
     await site.run("$('levelDialog').close()");
   });
 
+  await t.test('Pokémon files of another site are imported, a wrong one refused, and SELECT opens the dossier of one', async () => {
+    const file = JSON.stringify({ name: 'Sneasel', level: 16, nickname: 'Frost', nature: { name: 'Relaxed' },
+      abilities: [{ name: 'Inner Focus' }], moves: [{ name: 'Icy Wind' }], hitPoints: 35, hitPointsMax: 59 });
+    await site.load(trainer);
+    await open('partyManagement', 1440);
+    const before = await site.run('state.pokemon.length');
+    await site.run(`importPokemonFiles([new File([${JSON.stringify(file)}],'frost.json'),new File(['not json'],'notes.json')])`);
+    const [count, imported, title, text] = await site.run('[state.pokemon.length,state.pokemon.at(-1),'
+      + "$('pokemonImportTitle').textContent,$('pokemonImportContent').textContent]");
+    assert.equal(count, before + 1);
+    assert.deepEqual([imported.nickname, imported.speciesName, imported.damage], ['Frost', 'Sneasel', 24]);
+    assert.equal(title, '1 Pokémon imported');
+    assert.match(text, /Frost · Sneasel · Lv\. 16[\s\S]*Assumed: [\d,]+ Experience[\s\S]*notes\.json: not imported, as it isn't a JSON file\./);
+    await site.run("document.querySelector('[data-import-select]').click();undefined");
+    assert.deepEqual(await site.run("[$('pokemonImportDialog').open,selectedPokemonId===state.pokemon.at(-1).id]"), [false, true]);
+  });
+
   assert.deepEqual(site.errors, [], 'errors of the page');
 });

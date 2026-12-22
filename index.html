@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.205</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.206</span>
     </div>
   </header>
   <main class="shell">
@@ -222,6 +222,7 @@
             <label for="pokedexName">POKÉDEX · <span id="pokedexCount"></span></label>
             <input id="pokedexName" type="text" list="speciesNames" autocomplete="off" placeholder="Search a species…"><datalist id="speciesNames"></datalist>
             <button class="pokemon-action" type="submit">OPEN ENTRY</button>
+            <button class="pokemon-action" type="button" data-import-pokemon>⇪ IMPORT</button><input id="pokemonImportInput" type="file" accept=".json,application/json" multiple hidden>
             <button class="pokemon-action is-primary" type="button" data-new-pokemon>＋ NEW POKÉMON</button>
           </form>
         </div>
@@ -268,7 +269,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer">PTU v1.05 · SHEET v0.4.205</footer>
+    <footer class="system-footer">PTU v1.05 · SHEET v0.4.206</footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="window-body">
@@ -380,6 +381,15 @@
       <div class="training-content" id="nurseryContent"></div>
     </div>
   </dialog>
+  <dialog id="pokemonImportDialog" class="window advance-window" aria-labelledby="pokemonImportTitle">
+    <div class="window-body">
+      <header class="window-head">
+        <div><span class="eyebrow">IMPORT · POKÉMON FILES</span><h2 id="pokemonImportTitle">Import</h2></div>
+        <button class="window-close" type="button" data-close-pokemon-import aria-label="Close">×</button>
+      </header>
+      <div id="pokemonImportContent" class="advance-content"></div>
+    </div>
+  </dialog>
   <dialog id="captureDialog" class="window" aria-labelledby="captureTitle">
     <div class="window-body">
       <header class="window-head">
@@ -480,6 +490,7 @@
   <script src="app/pokemon/training.js"></script>
   <script src="app/pokemon/eggs.js"></script>
   <script src="app/pokemon/capture.js"></script>
+  <script src="app/pokemon/import.js"></script>
   <script src="app/start.js"></script>
 </body>
 </html>

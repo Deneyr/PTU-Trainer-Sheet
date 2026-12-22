@@ -13,6 +13,18 @@ const TABS = { trainer: 'trainerHud', equipment: 'equipmentMoves', party: 'party
 const show = tab => `activateTab('${tab}')`;
 const inParty = open => `${show('partyManagement')};${open}`;
 
+/* The report of an import, from a file of another site and a refused one. It is shown on the first Pokémon of the party, without
+ * adding one, so that the scenes after it see the same Trainer. */
+const IMPORTED = JSON.stringify({
+  name: 'Sneasel', level: 16, nickname: 'Frost', gender: 'Male', nature: { name: 'Relaxed' }, item: 'Never-Melt Ice',
+  abilities: [{ name: 'Inner Focus' }], moves: [{ name: 'Icy Wind' }, { name: 'Feint Attack', db: 8 }, { name: 'Quick Attack' }],
+  baseWithNature: { HP: 6, atk: 10, def: 8, spA: 4, spD: 8, spe: 10 }, stats: { HP: 11, atk: 15, def: 13, spA: 6, spD: 12, spe: 15 },
+  hitPoints: 35, hitPointsMax: 59, pokeEdges: [{ name: 'Advanced Mobility' }]
+});
+const IMPORT_REPORT = `pokemonImportReport={rows:[{...pokemonFromFile(${IMPORTED},PTU_CATALOG),id:state.pokemonParty[0]}],`
+  + "refused:[refusalText('ghost.json',{refusal:'its species, Spectrier, isn\\'t in the rules of this Trainer',rules:true})]};"
+  + 'openImportReport()';
+
 // Each window of the site, with the expression that opens it.
 const DIALOGS = {
   'pokemon-form': inParty('openPokemonForm(selectedPokemon())'),
@@ -22,6 +34,7 @@ const DIALOGS = {
   training: inParty('openTrainingDialog()'),
   eggs: inParty('openNurseryDialog()'),
   capture: inParty('openCaptureDialog()'),
+  import: inParty(IMPORT_REPORT),
   gear: `${show('equipmentMoves')};openEquipmentEditor('gear-3')`,
   rules: `${show('trainerHud')};openRules(referenceMarkup())`,
   'feature-rules': `${show('trainerClasses')};openFeatureRules('elite-trainer-ace-trainer')`,
