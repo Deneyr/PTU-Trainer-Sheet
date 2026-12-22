@@ -1,3 +1,6 @@
+## v0.4.203
+- In the CREATION and LEVEL UP window, the Classes are counted as a limit (`CLASSES 1 · MAX 4`), no longer as something left to do: a Trainer may take none, one or up to four. The Features step quotes the advice of the book: start with one or two Classes (Core p. 14).
+- No visible change yet: the sheet knows what Retraining costs (Core p. 22), which choices made while their Level was guided can be retrained, and what still needs each one, Edges that raise a Skill to the Rank another choice needs included.
 ## v0.4.202
 - A choice made while its Level is guided (after START CREATION or LEVEL UP, in its window or in the tabs) keeps that Level: Classes, Edges, Features and each of their Ranks, and Stat points. A choice made freely keeps none, and counts as made before them, so that a Trainer built partly by hand is never judged on a guess.
 - The sheet checks the order of the dated choices with the Trainer of their Level: the Edges, Features and Stat points each Level gives (Core pp. 13–15, 19), what is open at that Level, and the prerequisites met then. A Feature dated before the one it needs is reported, above its list, and blocks LEVEL UP as any other problem.

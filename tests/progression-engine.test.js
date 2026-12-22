@@ -6,7 +6,7 @@ require('../progression-engine.js');
 require('../capability-engine.js');
 const { trainer, catalog, app } = require('./helpers/prerequisites.js');
 
-const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft, datedProblems } = globalThis.PTUProgressionEngine;
+const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft, datedProblems, retrainCost } = globalThis.PTUProgressionEngine;
 const { weightClass } = globalThis.PTUCapabilityEngine;
 const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
 const spend = values => Object.fromEntries(STATS.map(name => [name, values[name] || 0]));
@@ -132,4 +132,11 @@ test('dated choices are judged Level by Level: no Level gives more than its slot
   assert.deepEqual(judge({ level: 5, chosen: { 5: 'feature' }, features: [5, 5] }), [], 'the milestone Feature');
   // A Level above the Trainer's comes from before a correction: the sheet names those choices.
   assert.deepEqual(judge({ level: 3, edges: [4, 4, 4], stats: points(4, 'HP', 'HP') }), []);
+});
+test('Retraining costs 2 Experience for a Feature or a Class, 1 for an Edge or a Stat point, paid from the bank (Core p. 22)', () => {
+  assert.deepEqual(retrainCost('features', 2), { cost: 2, affordable: true });
+  assert.deepEqual(retrainCost('classes', 1), { cost: 2, affordable: false });
+  assert.deepEqual(retrainCost('edges', 1), { cost: 1, affordable: true });
+  assert.deepEqual(retrainCost('stats', 0), { cost: 1, affordable: false });
+  assert.throws(() => retrainCost('skills', 10), /Nothing of kind skills/);
 });

@@ -20,7 +20,8 @@ const API = [
   'pickSources', 'pickChoices', 'pickIssues', 'setPick', 'prunePicks', 'normalizeGrantedPicks', 'acquisitionContext', 'freeTrainingEntry',
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
-  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory'
+  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
+  'retrainChoices', 'retrainStatus'
 ];
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
@@ -28,24 +29,26 @@ const GEAR_SLOTS = ['head', 'body', 'mainHand', 'offHand', 'accessory', 'feet'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 
 // Ranks and names are the ones shown in the app; features are catalogue ids. rules: the catalogue of another rules version.
-function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {}, rules = catalog, statLog = [] } = {}) {
+// realRanks: the Skill Ranks of the sheet, raised by Skill Edges, instead of the ranks given.
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {}, rules = catalog, statLog = [], experience = 0, realRanks = false } = {}) {
   // gear: slot id → card, as saved by the sheet.
   const cards = Object.entries(gear).map(([slotId, card]) => ({ id: slotId, name: slotId, categoryId: slotId, ...card }));
   const state = {
     equipmentCards: window.PTUEquipmentEngine.normalizeCards(cards, GEAR_SLOTS), equipmentLoadout: Object.fromEntries(cards.map(card => [card.categoryId, card.id])),
     trainerMoves: moves.map(name => ({ name, details: '' })),
-    level, statMilestones: milestones, statLog, stats: { HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
+    level, experience, statMilestones: milestones, statLog, stats: { HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
     features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
     edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
   };
   if (legacy) state.classSpecializations = legacy;
+  if (realRanks) state.skills = Object.fromEntries(SKILLS.map(name => [name, skills[name] || 'Untrained']));
   const rank = name => RANKS.indexOf(skills[name] || 'Untrained') + 1;
   const context = {
     EQUIPMENT_SLOTS: GEAR_SLOTS.map(id => ({ id })), STAT_NAMES: ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'],
-    effectRanks: () => Object.fromEntries(SKILLS.map(name => [name, rank(name)])), moveLine: move => `${move.type}|${move.damageClass}|AC ${move.ac}|DB ${move.damageBase}|${move.range}`,
+    moveLine: move => `${move.type}|${move.damageClass}|AC ${move.ac}|DB ${move.damageBase}|${move.range}`,
     confirm, esc: String,
     window: { ...window, PTU_CATALOG: rules }, state, SKILLS: SKILLS.map(name => [name]),
-    rank,
+    ...(realRanks ? { RANKS } : { rank, effectRanks: () => Object.fromEntries(SKILLS.map(name => [name, rank(name)])) }),
     RANK_SKILL_EDGES: ['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'],
     milestoneChoices: () => [5, 10, 20, 30, 40].filter(value => value <= level).map(value => ({ level: value })),
     catalogFor: type => rules[type] || [],

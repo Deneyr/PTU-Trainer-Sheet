@@ -105,3 +105,12 @@ test('the window takes a Class, an Edge or a Feature as the tabs do', () => {
   assert.equal(state.edges.length, 4);
   assert.deepEqual(trainer.drawn.slice(0, 2), ['refreshPrerequisiteViews', 'save'], 'each choice is drawn and saved at once');
 });
+
+test('the Classes are a limit of the window, never a goal: a Trainer may start with none, or with four (Core pp. 13-14)', () => {
+  const { advanceCounts, advanceAdvice } = page(['advanceCounts', 'advanceAdvice', 'esc'], {});
+  const counts = advanceCounts([['CLASSES 4 · MAX 4'], ['FEATURES 4 / 4', true], ['TRAINING 0 / 1', false]]);
+  assert.deepEqual(counts.match(/<span[^>]*>[^<]*/g), ['<span>CLASSES 4 · MAX 4', '<span class="is-done">FEATURES 4 / 4', '<span>TRAINING 0 / 1']);
+  assert.match(declaration('featuresStep'), /\[`CLASSES [^`]*`\],/, 'the count of the Classes has no goal');
+  assert.match(advanceAdvice({ page: 14, text: 'Consider starting with just one or two Classes' }), /<p class="advance-note">.*\(Core p\. 14\)/);
+  assert.equal(advanceAdvice(undefined), '');
+});

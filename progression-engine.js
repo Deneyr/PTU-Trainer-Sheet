@@ -107,7 +107,17 @@
     }
     return problems;
   }
+  /* What Retraining costs in Trainer Experience (Core p. 22): 2 for a Feature (a Class is one, Core p. 58), 1 for an Edge, 1 to move
+   * a Stat point. kind: classes, features, edges or stats. bank: the Experience Bank, which pays it: "You must have the appropriate
+   * amount of Trainer Experience to spend; you cannot 'go back' a level to do so." Returns {cost, affordable}. */
+  const RETRAIN_COSTS=Object.freeze({classes:2,features:2,edges:1,stats:1});
+  function retrainCost(kind,bank=0){
+    const cost=RETRAIN_COSTS[kind];
+    if(!cost)throw Error(`Nothing of kind ${kind} is retrained`);
+    return {cost,affordable:(Number(bank)||0)>=cost};
+  }
   root.PTUProgressionEngine=Object.freeze({
-    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,datedProblems,MAX_LEVEL,ATTACK_STATS:Object.freeze(ATTACK_STATS)
+    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,datedProblems,retrainCost,MAX_LEVEL,
+    ATTACK_STATS:Object.freeze(ATTACK_STATS),RETRAIN_COSTS
   });
 })(typeof window!=='undefined'?window:globalThis);

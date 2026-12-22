@@ -18,7 +18,9 @@ const CREATION_STEPS=[
  {title:'Features',page:13,draw:featuresStep,left:({features,trainingFeatures})=>features+trainingFeatures,
   unit:count=>`${count} left, Training included`,
   rule:'Starting Trainers begin with four Features to distribute as they see fit. '
-   +'They also choose one Training Feature to gain, regardless of prerequisites.'},
+   +'They also choose one Training Feature to gain, regardless of prerequisites.',
+  // Advice, not a rule: a Trainer may start without a Class, or with four.
+  advice:{page:14,text:'Consider starting with just one or two Classes and developing within them and perhaps a General Feature.'}},
  {title:'Stats',page:15,draw:statsStep,left:({stats})=>stats,unit:count=>`${count} point${count===1?'':'s'} left`,
   rule:'Starting Trainers begin with 10 HP and 5 points each in the rest of their Combat Stats. '
    +'You may distribute 10 additional points among your Combat Stats, but no more than 5 points into any single stat.'}
@@ -115,7 +117,8 @@ function renderAdvanceDialog(left=trainerChoicesLeft()){
  $('advanceEyebrow').textContent=isCreation?'CHARACTER CREATION · CORE PP. 12–15':'LEVEL UP · CORE P. 19';
  $('advanceTitle').textContent=isCreation?'New Trainer':`Level ${state.level}`;
  $('advanceContent').innerHTML=advanceStepsMarkup(steps,left)
-  +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${step.draw(left)}${advanceFooter(steps)}`;
+  +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${advanceAdvice(step.advice)}`
+  +`${step.draw(left)}${advanceFooter(steps)}`;
  advanceDialog.scrollTop=top;
  trees().forEach((tree,index)=>{tree.scrollLeft=treeLefts[index]||0;});
  if(key)advanceDialog.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
@@ -139,9 +142,13 @@ function advanceFooter(steps){
    +`NEXT: ${esc(next.title.toUpperCase())}</button>`;
  return `<footer class="window-actions"><span class="advance-note">Each choice is saved at once: close at any time.</span>${back}${forward}</footer>`;
 }
-// Counts shown above a list. done: whether the count is reached.
+// What the book only advises, under the rule of a step.
+function advanceAdvice(advice){
+ return advice?`<p class="advance-note">${esc(advice.text)} <small>(Core p. ${advice.page})</small></p>`:'';
+}
+// The counts of a step: [text, done]. A count without done is a limit, not a goal: it is never shown as done.
 function advanceCounts(counts){
- return `<p class="advance-counts">${counts.map(([text,done])=>`<span class="${done?'is-done':''}">${esc(text)}</span>`).join('')}</p>`;
+ return `<p class="advance-counts">${counts.map(([text,done])=>`<span${done?' class="is-done"':''}>${esc(text)}</span>`).join('')}</p>`;
 }
 // A line of a list: the element, its kind, and its button. extra: the options of a taken one, and what is reported about it.
 function advanceRow({id,name,facts,text,button,extra='',taken=false}){
@@ -256,7 +263,8 @@ function featuresStep(left){
  const classes=state.classes.map((entry,index)=>({entry,index})).filter(({entry})=>classOf(entry));
  const {features:slots,trainingFeatures}=progressionSlots(),used=slots-left.features,training=trainingFeatures-left.trainingFeatures;
  return advanceCounts([
-  [`CLASSES ${classes.length} / ${CLASS_SLOTS}`,classes.length>=CLASS_SLOTS],[`FEATURES ${used} / ${slots}`,used>=slots],
+  // A Trainer takes as many Classes as it likes, up to four (Core pp. 13–14, 58).
+  [`CLASSES ${classes.length} · MAX ${CLASS_SLOTS}`],[`FEATURES ${used} / ${slots}`,used>=slots],
   [`TRAINING ${training} / ${trainingFeatures}`,training>=trainingFeatures]
  ])+advanceSearchField()+classesSection(classes)+classes.map(classTreeSection).join('')+generalFeaturesSection(left);
 }
