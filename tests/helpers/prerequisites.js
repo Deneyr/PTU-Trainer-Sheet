@@ -21,7 +21,7 @@ const API = [
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
   'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
-  'retrainChoices', 'retrainStatus'
+  'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain'
 ];
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
@@ -53,11 +53,13 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     milestoneChoices: () => [5, 10, 20, 30, 40].filter(value => value <= level).map(value => ({ level: value })),
     catalogFor: type => rules[type] || [],
     listFeature: id => [...rules.features, ...rules.grantedFeatures].find(item => item.id === id),
-    allocatedStatValue: name => name === 'Speed' ? speed : 5,
+    allocatedStatValue: name => state.stats[name],
+    // A Retraining draws and saves the sheet: here, nothing to draw.
+    render: () => {}, save: () => {},
     effectiveStats: () => ({ HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }),
     statFeatureBonuses: () => ({ Speed: 0 })
   };
-  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES'],Object.keys(context))}\n({ ${API} })`, context);
+  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS'],Object.keys(context))}\n({ ${API} })`, context);
   const item = id => {
     const found = [...rules.classes, ...rules.edges, ...rules.features].find(entry => entry.id === id);
     assert.ok(found, `unknown catalogue id: ${id}`);

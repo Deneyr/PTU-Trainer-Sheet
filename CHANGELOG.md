@@ -1,3 +1,5 @@
+## v0.4.204
+- No visible change yet: the sheet can retrain a dated choice (Core p. 22). What takes its place is judged with the Trainer of its Level: an Edge for an Edge; a Class, a Feature of a Class, a General Feature or one more Rank for a Feature; another Stat for a Stat point, which keeps the limits of its Level. The replacement keeps the place and the Level of the choice, the Experience Bank pays, and what was picked through a Feature goes with it. The player first answers the question of the book: was it used for a permanent effect, and does the GM agree?
 ## v0.4.203
 - In the CREATION and LEVEL UP window, the Classes are counted as a limit (`CLASSES 1 · MAX 4`), no longer as something left to do: a Trainer may take none, one or up to four. The Features step quotes the advice of the book: start with one or two Classes (Core p. 14).
 - No visible change yet: the sheet knows what Retraining costs (Core p. 22), which choices made while their Level was guided can be retrained, and what still needs each one, Edges that raise a Skill to the Rank another choice needs included.

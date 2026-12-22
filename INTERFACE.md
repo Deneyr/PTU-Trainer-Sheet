@@ -41,7 +41,7 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 | Global | File | What it does | Core pages |
 |---|---|---|---|
 | `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person) | — |
-| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, what is left to choose (`choicesLeft`), what the Levels of the dated choices break (`datedProblems`), what Retraining costs (`retrainCost`, `RETRAIN_COSTS`), and the Maximum Level (`MAX_LEVEL`) | 13–15, 19–22 |
+| `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, what is left to choose (`choicesLeft`), what the Levels of the dated choices break (`datedProblems`), what Retraining costs (`retrainCost`, `RETRAIN_COSTS`) and where a dated Stat point can move (`statMoveTargets`), and the Maximum Level (`MAX_LEVEL`) | 13–15, 19–22 |
 | `PTUSkillEdgeEngine` | `skill-edge-engine.js` | Skill Ranks raised by Edges, Virtuoso, flat Skill Check bonuses | 33–34 |
 | `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer, and those left to choose | 13–14 |
 | `PTUCapabilityEngine` | `capability-engine.js` | Power, jumps, movement, Throwing Range, Weight Class | 16 |

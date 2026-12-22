@@ -116,8 +116,25 @@
     if(!cost)throw Error(`Nothing of kind ${kind} is retrained`);
     return {cost,affordable:(Number(bank)||0)>=cost};
   }
+  /* The Stats a dated Stat point can move to by Retraining (Core p. 22). Its Level keeps what it gave: a milestone point still goes
+   * to Attack or Special Attack (Core p. 19, decided by the user for Retraining), and the creation keeps at most 5 in one Stat
+   * (Core p. 15). No Stat passes its limit. extras: the points of each Stat above its base. log: the dated points, {stat, level}.
+   * index: the point moved. A move never adds a problem to its Level or to the whole allocation. */
+  function statMoveTargets({level=1,chosen={},extras={},log=[],index}={}){
+    const point=log[index];
+    if(!point)return [];
+    const problemsAt=points=>datedProblems({level,chosen,stats:points}).filter(problem=>problem.level===point.level).length;
+    const before=allocation(extras,level,chosen),problems=problemsAt(log);
+    return Object.keys(extras).filter(stat=>{
+      if(stat===point.stat)return false;
+      const moved={...extras,[point.stat]:extras[point.stat]-1,[stat]:(Number(extras[stat])||0)+1};
+      const after=allocation(moved,level,chosen);
+      const dated=log.map((one,at)=>at===index?{...one,stat}:one);
+      return moved[stat]<=before.limits[stat]&&after.freeExcess<=before.freeExcess&&problemsAt(dated)<=problems;
+    });
+  }
   root.PTUProgressionEngine=Object.freeze({
-    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,datedProblems,retrainCost,MAX_LEVEL,
+    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,datedProblems,retrainCost,statMoveTargets,MAX_LEVEL,
     ATTACK_STATS:Object.freeze(ATTACK_STATS),RETRAIN_COSTS
   });
 })(typeof window!=='undefined'?window:globalThis);

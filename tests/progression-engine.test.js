@@ -6,7 +6,7 @@ require('../progression-engine.js');
 require('../capability-engine.js');
 const { trainer, catalog, app } = require('./helpers/prerequisites.js');
 
-const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft, datedProblems, retrainCost } = globalThis.PTUProgressionEngine;
+const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft, datedProblems, retrainCost, statMoveTargets } = globalThis.PTUProgressionEngine;
 const { weightClass } = globalThis.PTUCapabilityEngine;
 const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
 const spend = values => Object.fromEntries(STATS.map(name => [name, values[name] || 0]));
@@ -139,4 +139,17 @@ test('Retraining costs 2 Experience for a Feature or a Class, 1 for an Edge or a
   assert.deepEqual(retrainCost('edges', 1), { cost: 1, affordable: true });
   assert.deepEqual(retrainCost('stats', 0), { cost: 1, affordable: false });
   assert.throws(() => retrainCost('skills', 10), /Nothing of kind skills/);
+});
+test('a dated Stat point moves where its Level still gives what it gave (Core pp. 15, 19, 22)', () => {
+  // Level 5 with the Stat milestone: 1 point of the Level, and 2 for the two Attacks, given for Levels 2 and 4.
+  const extras = { HP: 2, Attack: 4, Defense: 2, 'Special Attack': 4, 'Special Defense': 2, Speed: 2 };
+  const log = [{ stat: 'Attack', level: 5 }, { stat: 'Special Attack', level: 5 }, { stat: 'Speed', level: 5 }];
+  const targets = index => statMoveTargets({ level: 5, chosen: { 5: 'stats' }, extras, log, index });
+  assert.deepEqual(targets(0), ['Special Attack'], 'a milestone point stays on the two Attacks');
+  assert.deepEqual(targets(2), ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense']);
+  // At creation, no Stat takes more than 5 points.
+  const creation = [...Array(5).fill({ stat: 'Speed', level: 1 }), { stat: 'HP', level: 1 }];
+  const moves = statMoveTargets({ level: 3, extras: { HP: 1, Attack: 0, Defense: 0, 'Special Attack': 0, 'Special Defense': 0, Speed: 5 }, log: creation, index: 5 });
+  assert.deepEqual(moves, ['Attack', 'Defense', 'Special Attack', 'Special Defense']);
+  assert.deepEqual(statMoveTargets({ log, index: 9 }), []);
 });
