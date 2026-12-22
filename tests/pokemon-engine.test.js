@@ -179,6 +179,17 @@ test('what a Pokémon has left to choose: Stat points, Ability slots, and the Mo
   assert.deepEqual(left({ seen: 12 }).moves, [], 'seen beyond its Level, as after a Level lost');
 });
 
+test('the Levels a Pokémon gained wait to be seen; a save without seenLevel has nothing to see', () => {
+  const saved = list => engine.normalizeRoster({ pokemon: list }).pokemon.map(({ seenLevel }) => seenLevel);
+  assert.deepEqual(saved([{ speciesName: 'Charmander' }, { speciesName: 'Charmander', seenLevel: 7 }, { speciesName: 'Charmander', seenLevel: 'x' }]), [0, 7, 0]);
+  assert.deepEqual([[0, 10], [7, 10], [12, 10]].map(([seen, level]) => engine.seenFrom(seen, level)), [10, 7, 10]);
+  assert.equal(engine.seenAfter(0, 6, 9), 6, 'Levels gained');
+  assert.equal(engine.seenAfter(4, 6, 9), 4, 'more Levels gained before they were seen');
+  assert.equal(engine.seenAfter(4, 6, 5), 4, 'a Level lost above what was seen');
+  assert.equal(engine.seenAfter(4, 6, 3), 0, 'a Level lost under what was seen');
+  assert.equal(engine.seenAfter(0, 6, 6), 0, 'Experience without a Level');
+});
+
 test('on evolving, an Ability becomes the one in the same place (Core p. 202)', () => {
   const become = (from, to, ...known) => engine.evolveAbilities(from, to, known.map(id => ({ id }))).map(({ options }) => options.map(({ id }) => id));
   const from = { basic: ['a', 'b'], advanced: ['c', { options: ['d', 'e'] }], high: ['f'] };

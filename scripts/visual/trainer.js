@@ -23,7 +23,9 @@ const PARTY = [
     statPoints: { HP: 8, Attack: 12, 'Special Attack': 14, Speed: 10 }, vitamins: { protein: 1 }, notes: 'Hatched from an egg of the Day Care.\nAfraid of the rain.'
   }),
   pokemon(2, 'kabutops-outsider-ghost', 40, { abilities: ['phase-shift'], moves: ['shadow-sneak'] }),
-  pokemon(3, 'lampent', 36, { nickname: 'A very long nickname for a lamp', gender: 'Female', nature: 'modest', shiny: true, loyalty: 4 }),
+  pokemon(3, 'lampent', 36, { nickname: 'A very long nickname for a lamp', gender: 'Female', nature: 'modest', shiny: true, loyalty: 4,
+    // Two Levels gained and not seen yet: its window is a LEVEL UP.
+    seenLevel: 34 }),
   pokemon(4, 'eevee', 18, { gender: 'Female', nature: 'hardy' }),
   pokemon(5, 'reuniclus-homunculus-power', 36),
   pokemon(6, 'unown', 10)

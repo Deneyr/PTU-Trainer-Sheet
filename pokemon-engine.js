@@ -5,6 +5,7 @@
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
  *    form and formAbility: the form of this Scene, by its name in the species, and the Ability ("id|choice") that replaces one it already had,
  *    trained: whether it had its Experience Training today,
+ *    seenLevel: the Level up to which its player saw what its Levels bring, or 0 when nothing is left to see (seenFrom()),
  *    inheritance: [{id, name}], its Inheritance Move List, and firstInheritance: the Level of the first one it can learn,
  *    features: [{id, name, choice, choice2}], the Features used on it,
  *    tmPoints and otherPoints: Tutor Points spent on TMs and in any other way, skills: {Skill the GM assigned: roll},
@@ -198,6 +199,15 @@
       abilities:Object.keys(ABILITY_TIERS).filter(tier=>gained(ABILITY_TIERS[tier])),
       moves:Object.entries(species?.levelUpMoves||{}).filter(([at])=>gained(Number(at))).flatMap(([at,ids])=>ids.map(id=>({id,group:'level',at,species:species.name})))
     };
+  }
+  /* The Level from which a Pokémon has Levels to see: seenLevel, or its own Level when nothing is left to see (0). A save made before
+   * seenLevel existed has none, so that the past of a Pokémon is never offered at once. */
+  function seenFrom(seenLevel,level){return Math.min(seenLevel||level,level);}
+  // seenLevel after its Experience took a Pokémon from Level `before` to `after`: the Levels gained wait to be seen, and a Level lost
+  // under what was seen leaves nothing to see.
+  function seenAfter(seenLevel,before,after){
+    const from=seenFrom(seenLevel,before);
+    return after>from?from:0;
   }
   /* What a Pokémon still has to choose (Core p. 202): Stat points to spend, Ability slots open (abilityPlan().open), and the Moves
    * learned by Level since `seen`, the Level up to which its player saw them, that it doesn't know. Learning a Move is never
@@ -415,7 +425,7 @@
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
-      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,form:text(saved.form),formAbility:text(saved.formAbility),inheritance:normalizeLinks(saved.inheritance,['id','name']),firstInheritance:whole(saved.firstInheritance,1,FIRST_INHERITANCE,FIRST_INHERITANCE),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
+      pokeEdges:normalizeEdges(saved.pokeEdges),features:normalizeUses(saved.features),trained:saved.trained===true,seenLevel:whole(saved.seenLevel,0,MAX_LEVEL,0),form:text(saved.form),formAbility:text(saved.formAbility),inheritance:normalizeLinks(saved.inheritance,['id','name']),firstInheritance:whole(saved.firstInheritance,1,FIRST_INHERITANCE,FIRST_INHERITANCE),tmPoints:whole(saved.tmPoints,0,99),otherPoints:whole(saved.otherPoints,-99,99,0),
       skills:Object.fromEntries(Object.entries(isObject(saved.skills)?saved.skills:{}).filter(([,roll])=>SKILL_ROLL.test(roll))),
       background:{name:text(background.name),raised:names(background.raised).slice(0,3),lowered:names(background.lowered).slice(0,3)}
     };
@@ -468,7 +478,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,choicesLeft,evolveAbilities,evolutionMoves,
+    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

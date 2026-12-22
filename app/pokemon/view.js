@@ -99,7 +99,8 @@ function pokemonView(pokemon,always=alwaysOnPokemon()){
   types:pokemonEngine.changeTypes(form?.types||species?.types||[],applied.types),nature,progress,level,stats,totals,maxHp,
   hp:pokemonEngine.currentHitPoints(maxHp,pokemon),hpLimit:pokemonEngine.injuredHitPoints(maxHp,pokemon.injuries),
   evasion:pokemonEngine.evasion(totals,evasionBonus),
-  points:pokemonEngine.statPoints(level)+effects.statPoints,used:STAT_NAMES.reduce((sum,stat)=>sum+stats[stat].added,0)
+  points:pokemonEngine.statPoints(level)+effects.statPoints,used:STAT_NAMES.reduce((sum,stat)=>sum+stats[stat].added,0),
+  seen:pokemonEngine.seenFrom(pokemon.seenLevel,level)
  };
 }
 // What the Features of the Trainer change on a Pokémon: those used on it, and those that always apply to its species.
@@ -143,9 +144,10 @@ function lineage(species){
 
 // ---------- What a Pokémon can learn
 
-// What the player still has to choose for a Pokémon: Stat points to spend and Ability slots open (Core p. 202).
-function pokemonChoicesLeft({species,level,points,used},{abilities,moves}){
- return pokemonEngine.choicesLeft({species,level,points,used,abilitiesOpen:abilities.open.length,known:moves.entries});
+// What the player still has to choose for a Pokémon (Core p. 202): Stat points to spend, Ability slots open, and the Moves learned
+// by the Levels it gained since `seen`.
+function pokemonChoicesLeft({species,level,seen,points,used},{abilities,moves}){
+ return pokemonEngine.choicesLeft({species,level,seen,points,used,abilitiesOpen:abilities.open.length,known:moves.entries});
 }
 // What a Pokémon can learn and what it knows. Only worked out for the one shown.
 function pokemonLearning(view){

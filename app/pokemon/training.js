@@ -47,7 +47,7 @@ function trainingField(name,label,value,more=''){
 // What was just given. A Pokémon that gained a Level can show what it brings.
 function trainingResultsMarkup(){
  const results=training.results.map(({id,name,amount,from,to})=>{
-  const see=`<button type="button" class="pokemon-action" data-see-growth="${esc(id)}" data-from="${from}">SEE THE LEVEL</button>`;
+  const see=`<button type="button" class="pokemon-action" data-see-growth="${esc(id)}">SEE THE LEVEL</button>`;
   const level=to>from?` · Level ${from} → ${to} ${see}`:'';
   return `<li><strong>${esc(name)}</strong> +${amount} EXP${level}</li>`;
  }).join('');
@@ -166,7 +166,7 @@ function showTrainingWarning(id,text){
 function giveExperience(amounts,changes={}){
  training.results=[...amounts].filter(([,amount])=>amount>0||changes.trained).map(([id,amount])=>{
   const pokemon=pokemonById(id),view=pokemonView(pokemon);
-  updatePokemon(id,{...changes,experience:pokemon.experience+amount});
+  updatePokemon(id,{...changes,...experienceChange(pokemon,pokemon.experience+amount)});
   return {id,name:pokemon.nickname||view.name,amount,from:view.level,to:pokemonView(pokemonById(id)).level};
  });
  training.trainees.clear();
@@ -205,7 +205,7 @@ trainingDialog.addEventListener('click',event=>{
   renderTrainingDialog();
  }else if(button?.dataset.seeGrowth){
   selectPokemon(button.dataset.seeGrowth);
-  openGrowthDialog(Number(button.dataset.from));
+  openGrowthDialog();
  }
 });
 // An evolution or a nickname may have changed what the window shows.

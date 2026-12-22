@@ -15,7 +15,7 @@ function dossierMarkup(view,learning){
   ${profileHeadMarkup(view)}
   ${profileFactsMarkup(view)}
   ${sceneFormMarkup(view)}${shiftMarkup(view)}
-  ${pokemonVitalsMarkup(view)}
+  ${pokemonVitalsMarkup(view)}${pokemonLevelUpButton(view,learning)}
  </div>
  <div class="pokemon-stat-visual">${radar}</div>
  ${statBarsMarkup(view)}
@@ -205,7 +205,7 @@ function shiftMarkup({species}){
 
 // What doesn't follow the rules. The sheet reports it and changes nothing.
 function pokemonProblems(view,learning){
- const {pokemon,name,species,outOfRules,stats,points,used,level,effects,edges,applied,uses}=view,{moves,abilities,skills,tutor}=learning;
+ const {pokemon,name,species,outOfRules,points,used,effects,edges,applied,uses}=view,{moves,abilities,skills,tutor}=learning;
  const background=pokemonEngine.backgroundProblem(pokemon.background,skills.map(skill=>skill.name));
  const misplaced=pokemonEngine.misplacedPoints(points,pokemon.statPoints,effects.restricted);
  const missing=[...uses,...edges,...abilities.entries,...moves.entries].filter(entry=>entry.outOfRules).map(entry=>entry.element?.name||entry.name);
@@ -217,8 +217,7 @@ function pokemonProblems(view,learning){
    :`${name} isn't in any rules version of this site: its Base Stats are unknown.`),
   species&&!pokemon.nature&&'Choose a Nature with EDIT.',
   used>points&&`${used-points} Stat point(s) over budget.`,left.statPoints>0&&`${left.statPoints} Stat point(s) to spend.`,
-  ...pokemonEngine.relationProblems(stats,effects.freed,applied.inflated)
-   .map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`),
+  ...relationProblemTexts(view),
   misplaced>0&&`${misplaced} Stat point(s) too many outside ${effects.restricted.stats.join(', ')}: `
    +'those of Mixed Sweeper only go there (Core p. 204).',
   background&&`Skill Background: ${background} (Core p. 201).`,
@@ -233,6 +232,11 @@ function pokemonProblems(view,learning){
   ...tooEarly.map(({element,at})=>`${element.name} is learned at Level ${at}: it must come from another effect.`),
   missing.length>0&&`Not in the rules of this Trainer (${version}): ${missing.join(', ')}.`
  ].filter(Boolean);
+}
+// Stats that break the Base Relations, after the Nature and what frees them (Core p. 198).
+function relationProblemTexts({stats,effects,applied}){
+ return pokemonEngine.relationProblems(stats,effects.freed,applied.inflated)
+  .map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`);
 }
 // Abilities left to choose, and those without a slot (Core p. 200).
 function abilityProblems({species,level},abilities){

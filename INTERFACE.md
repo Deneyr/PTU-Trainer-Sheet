@@ -2,7 +2,7 @@
 
 This site is a character sheet for **Pokémon Tabletop United 1.05**. Its purpose is to give players a pleasant, automated sheet to write a Trainer with: it applies the rules and shows what breaks them, without locking anything. It knows nothing of the projects that use it, and none of them shapes it: what they can reuse is what the sheet needs anyway, kept in a form another program can load.
 
-This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.200.
+This document lists what another project can take, how to load it, and how stable each part is. It describes version 0.4.201.
 
 ## Stability
 
@@ -49,7 +49,7 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 | `PTUSpecializationEngine` | `specialization-engine.js` | Options chosen with a Class, `[Branch]` Classes | 58, 65 |
 | `PTUEquipmentEngine` | `equipment-engine.js` | Gear cards, Stat bonuses of gear, Weapon Moves | 286–295 |
 | `PTUItemEngine` | `item-engine.js` | Finds an item from a typed name, with its variant and price | — |
-| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training, and what is left to choose (`choicesLeft`) | 198–206 |
+| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training, what is left to choose (`choicesLeft`), and the Levels gained that its player hasn't seen yet (`seenFrom`, `seenAfter`) | 198–206 |
 | `PTUCaptureEngine` | `capture-engine.js` | Capture Rate, modifiers, Accuracy and Capture Rolls | 214, 271–273 |
 | `PTUClassTreeEngine` | `class-tree-engine.js` | Links between the Features of a Class, and where each node is drawn | — |
 | `PTUVersionEngine` | `version-engine.js` | Builds the catalogue of a rules version, compares two catalogues | — |

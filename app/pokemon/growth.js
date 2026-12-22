@@ -1,29 +1,47 @@
-// Experience and evolution of the selected Pokémon. `from` is its Level before the Experience just gained, and `evolution` the index of
-// the evolution being prepared, or null.
+// Experience, Levels and evolution of the selected Pokémon. `evolution` is the index of the evolution being prepared, or null.
 const growthDialog=$('growthDialog');
-const growth={from:1,evolution:null};
-function openGrowthDialog(from=pokemonView(selectedPokemon()).level){
- Object.assign(growth,{from,evolution:null});
+const growth={evolution:null};
+function openGrowthDialog(){
+ growth.evolution=null;
  renderGrowthDialog();
  growthDialog.showModal();
 }
+// With Levels gained that its player hasn't seen yet, the window is a LEVEL UP.
 function renderGrowthDialog(){
  const pokemon=selectedPokemon(),view=pokemonView(pokemon),learning=pokemonLearning(view),evolution=nextEvolutions(view.species)[growth.evolution];
+ $('growthEyebrow').textContent=!evolution&&view.level>view.seen?'LEVEL UP · CORE P. 202':'EXPERIENCE & EVOLUTION';
  $('growthTitle').textContent=evolution?`${view.name} → ${evolution.species.name}`:pokemon.nickname||view.name;
- $('growthContent').innerHTML=evolution?evolutionMarkup(view,learning,evolution):growthMarkup(view,learning,growth.from);
+ $('growthContent').innerHTML=evolution?evolutionMarkup(view,learning,evolution):growthMarkup(view,learning);
+}
+// A new Experience total, and the Levels it gives to see.
+function experienceChange(pokemon,experience){
+ const levelOf=total=>pokemonEngine.levelFor(window.PTU_CATALOG.experienceChart,total);
+ return {experience,seenLevel:pokemonEngine.seenAfter(pokemon.seenLevel,levelOf(pokemon.experience),levelOf(experience))};
 }
 // Level gained by a Pokémon: the window lists what it brings.
 function gainExperience(pokemon,amount){
  const {level}=pokemonView(pokemon);
- updatePokemon(pokemon.id,{experience:Math.max(0,pokemon.experience+amount)});
+ updatePokemon(pokemon.id,experienceChange(pokemon,Math.max(0,pokemon.experience+amount)));
  if(growthDialog.open)renderGrowthDialog();
- else if(pokemonView(selectedPokemon()).level>level)openGrowthDialog(level);
+ else if(pokemonView(selectedPokemon()).level>level)openGrowthDialog();
+}
+// DONE: what the Levels gained bring has been seen. Stat points and Abilities left stay reported on the dossier.
+function seeLevels(pokemon){
+ updatePokemon(pokemon.id,{seenLevel:0});
+ renderGrowthDialog();
+}
+// The LEVEL UP button of the dossier, while Levels gained wait to be seen. It counts what is left to choose.
+function pokemonLevelUpButton(view,learning){
+ if(view.level<=view.seen)return '';
+ const {count}=pokemonChoicesLeft(view,learning);
+ const detail=`LV. ${view.seen} → ${view.level}`;
+ return advanceButton({action:'data-grow',icon:'up',label:'LEVEL UP',detail,cost:count?`${count} LEFT`:''});
 }
 
 // ---------- Experience
 
 // The Experience to add, what the Levels gained since `from` bring, and the evolutions of the species.
-function growthMarkup(view,learning,from){
+function growthMarkup(view,learning,from=view.seen){
  const {pokemon,level,progress}=view,next=progress.next===null?' MAX':` / ${progress.next}`;
  const form='<form class="growth-experience" data-growth-experience>'
   +`<p>LEVEL <strong>${level}</strong> · EXP <strong>${pokemon.experience}${next}</strong></p>`
@@ -32,20 +50,45 @@ function growthMarkup(view,learning,from){
  return `${form}${level<=from?'':levelGainsMarkup(view,learning,from)}
  ${evolutionsMarkup(view,learning.moves.entries)}`;
 }
-// Stat Points, Tutor Points, Ability slots and Inheritance Moves gained, and the Moves learned by Level, to learn at once.
+// Each Level up, in the order and the words of Core p. 202.
+const LEVEL_UP_RULES={
+ stats:'First, it gains +1 Stat Point. As always, added Stat points must adhere to the Base Relations Rule.',
+ moves:'Next, there is the possibility your Pokémon may learn a Move or Evolve. Check its Pokédex Entry to see if either of these happens. '
+  +'You may choose not to Evolve your Pokémon if you wish.',
+ abilities:'Finally, your Pokémon may gain a new Ability. This happens at Level 20 and Level 40, as detailed in the Managing Pokémon: '
+  +'Abilities section (page 200).'
+};
+// What the Levels gained since `from` bring: what they add, then the Stats, the Moves and the Abilities to choose. DONE marks them as seen.
 function levelGainsMarkup(view,learning,from){
  const {pokemon,level,species}=view,gains=pokemonEngine.levelGains(species,from,level),plural=(count,name)=>`+${count} ${name}${count>1?'s':''}`;
- const moves=learnedElements('move',gains.moves),known=learning.moves.entries;
  const inheriting=pokemon.inheritance.length?learning.inherited.limit-pokemonEngine.inheritanceLimit(from,pokemon.firstInheritance):0;
  const counts=[plural(gains.statPoints,'Stat Point'),gains.tutorPoints&&plural(gains.tutorPoints,'Tutor Point'),
   gains.abilities.length&&plural(gains.abilities.length,'Ability slot'),inheriting&&plural(inheriting,'Inheritance Move')];
- const ability=learning.abilities.open.length?'<button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button>':'';
- const inherit=inheriting?'<button type="button" class="pokemon-action" data-learn="move">CHOOSE AN INHERITANCE MOVE</button>':'';
- const rows=moves.map(entry=>learnRowMarkup('move',entry,view,known)).join('');
- const learned=moves.length?`<h4>Moves learned by Level <small>${learning.moves.count} / ${learning.moves.limit} known</small></h4>`
-  +`<ul class="learn-rows">${rows}</ul>`:'';
- return `<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3><p>${counts.filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}`
-  +`${ability}${inherit}</p>${learned}</section>`;
+ const step=(title,rule,body)=>`<h4>${title}</h4><p class="advance-rule">${rule} <small>(Core p. 202)</small></p>${body}`;
+ const abilities=gains.abilities.length||learning.abilities.open.length?step('ABILITIES',LEVEL_UP_RULES.abilities,abilityGainsMarkup(learning)):'';
+ const done=view.level>view.seen?'<button type="button" class="pokemon-action is-primary growth-done" data-growth-seen>DONE</button>':'';
+ return `<section class="growth-gains"><h3>LEVEL ${from} → ${level}</h3>`
+  +`<p class="growth-counts">${counts.filter(Boolean).map(text=>`<strong>${text}</strong>`).join(' ')}</p>`
+  +step('STATS',LEVEL_UP_RULES.stats,statBarsMarkup(view)+statNotesMarkup(view))
+  +step('MOVES',LEVEL_UP_RULES.moves,moveGainsMarkup(view,learning,gains,inheriting))
+  +`${abilities}${done}</section>`;
+}
+// Base Relations broken by the points just spread (Core p. 198).
+function statNotesMarkup(view){
+ return relationProblemTexts(view).map(text=>`<div class="validation-item">${esc(text)}</div>`).join('');
+}
+// The Moves these Levels teach, to learn at once, and the Inheritance Move they open. The evolutions follow the window.
+function moveGainsMarkup(view,learning,gains,inheriting){
+ const moves=learnedElements('move',gains.moves),rows=moves.map(entry=>learnRowMarkup('move',entry,view,learning.moves.entries)).join('');
+ const inherit=inheriting?'<p><button type="button" class="pokemon-action" data-learn="move">CHOOSE AN INHERITANCE MOVE</button></p>':'';
+ const known=`<p class="growth-known">${learning.moves.count} / ${learning.moves.limit} Moves known</p>`;
+ const learned=moves.length?`${known}<ul class="learn-rows">${rows}</ul>`
+  :'<p class="pokemon-panel-empty">No Move learned by these Levels.</p>';
+ return learned+inherit;
+}
+function abilityGainsMarkup({abilities}){
+ return abilities.open.length?'<p><button type="button" class="pokemon-action" data-learn="ability">CHOOSE AN ABILITY</button></p>'
+  :'<p class="pokemon-panel-empty">Every Ability slot is filled.</p>';
 }
 // Each evolution of the species, with what it needs. The sheet never blocks one.
 function evolutionsMarkup(view,known){
@@ -152,7 +195,6 @@ function evolvePokemon(pokemon,{species:next},{restat,abilityPlaces,moves}){
 function addGrowthExperience(form,pokemon){
  const amount=Math.trunc(Number(form.elements.amount.value));
  if(!amount)return;
- growth.from=pokemonView(pokemon).level;
  gainExperience(pokemon,amount);
  growthDialog.querySelector('[name=amount]').focus();
 }
@@ -179,7 +221,12 @@ growthDialog.addEventListener('submit',event=>{
 growthDialog.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(event.target===growthDialog||button?.matches('[data-close-growth]'))growthDialog.close();
- else if(button?.matches('[data-learn-toggle]'))chooseLearned(button,'move',growthDialog,renderGrowthDialog);
+ else if(button?.matches('[data-growth-seen]'))seeLevels(selectedPokemon());
+ else if(button?.dataset.pokemonStat){
+  stepPokemonStat(selectedPokemon(),button.dataset.pokemonStat,Number(button.dataset.delta));
+  renderGrowthDialog();
+  growthDialog.querySelector(`[data-focus-key="${CSS.escape(button.dataset.focusKey)}"]`)?.focus();
+ }else if(button?.matches('[data-learn-toggle]'))chooseLearned(button,'move',growthDialog,renderGrowthDialog);
  else if(button?.dataset.learn)openLearnDialog(button.dataset.learn);
  else if(button?.dataset.evolve||button?.matches('[data-growth-back]'))showEvolution(button.dataset.evolve?Number(button.dataset.evolve):null);
 });

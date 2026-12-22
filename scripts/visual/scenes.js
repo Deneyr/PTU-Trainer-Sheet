@@ -18,7 +18,7 @@ const DIALOGS = {
   'pokemon-form': inParty('openPokemonForm(selectedPokemon())'),
   'learn-ability': inParty("openLearnDialog('ability')"),
   'learn-move': inParty("openLearnDialog('move')"),
-  evolution: inParty("selectPokemon('pokemon-3');openGrowthDialog(34)"),
+  evolution: inParty("selectPokemon('pokemon-3');openGrowthDialog()"),
   training: inParty('openTrainingDialog()'),
   eggs: inParty('openNurseryDialog()'),
   capture: inParty('openCaptureDialog()'),

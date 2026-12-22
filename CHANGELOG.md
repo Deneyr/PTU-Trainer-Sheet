@@ -1,3 +1,6 @@
+## v0.4.201
+- A Pokémon that gains Levels shows a LEVEL UP button on its dossier, under its Experience, with the Levels gained and the number of choices left. It stays until its player presses DONE in its window, so that nothing a Level brings goes unseen. A Pokémon saved before, or whose Experience is corrected in EDIT, has nothing to see.
+- That window follows the order of the Core book (p. 202), in its words: the Stat points, spread there with the Base Relations checked; the Moves learned by these Levels, and the evolutions; then the Abilities of Levels 20 and 40.
 ## v0.4.200
 - Experience now goes into an Experience Bank, typed in or stepped, which can hold more than 10 (Core p. 461). Once it holds 10, a LEVEL UP button takes 10 from it and gives one Level, then opens a window with what the new Level gives, in the words of the book (Core p. 19): the milestone bonuses, the Edges (with the bonus Skill Edge of Levels 2, 6 and 12), the Features and the Stat points. The Level no longer goes up on its own, and taking Experience away no longer lowers it.
 - The Level number opens a window: a Milestone gives one Level without touching the Experience Bank, and a correction sets the Level to fix a mistake.

@@ -16,10 +16,10 @@ const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = declaration;
 
-const CONSTANTS = ['pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'selectedPokemonId'];
+const CONSTANTS = ['pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'LEVEL_UP_RULES', 'ADVANCE_ICONS', 'selectedPokemonId'];
 const TESTED = [
   'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'pokemonChoicesLeft', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
-  'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup',
+  'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup', 'experienceChange',
   'pokeEdgesMarkup', 'edgeListMarkup', 'pokeEdgeOptions', 'pokeEdgeStatus', 'pokeEdgeProblems', 'clickPokeEdge', 'changePokeEdge',
   'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse', 'inheritanceMarkup'
 ];
@@ -160,6 +160,22 @@ test('the list to choose from holds the Moves of the species, and a search finds
   assert.match(learnListMarkup('move', view, learning, '<nothing>'), /Nothing has this name/);
   const abilities = learnListMarkup('ability', view, learning);
   assert.match(abilities, /Advanced Abilities <small>\d+ · from Level 20/);
+});
+
+test('the Levels a Pokémon gained make a LEVEL UP, in the order of Core p. 202, until DONE', () => {
+  const unseen = shown({ ...cyndaquil, seenLevel: 9 }), { view, learning } = unseen;
+  assert.equal(view.seen, 9);
+  // 17 Stat points to spend, its first Ability, and Ember and Quick Attack, learned at Levels 10 and 13.
+  assert.deepEqual(unseen.pokemonChoicesLeft(view, learning).moves.map(({ id }) => id), ['ember', 'quick-attack']);
+  assert.match(unseen.dossierMarkup(view), /data-grow>[\s\S]*LEVEL UP[\s\S]*LV\. 9 → 14[\s\S]*20 LEFT/);
+  const markup = unseen.growthMarkup(view, learning);
+  assert.match(markup, /LEVEL 9 → 14[\s\S]*<h4>STATS[\s\S]*Base Relations Rule[\s\S]*data-pokemon-stat=[\s\S]*<h4>MOVES[\s\S]*data-learn-id="ember"/);
+  assert.match(markup, /data-growth-seen>DONE/);
+  const seen = shown({ ...cyndaquil });
+  assert.doesNotMatch(seen.dossierMarkup(seen.view), /LEVEL UP/, 'an older save has nothing to see');
+  assert.doesNotMatch(seen.growthMarkup(seen.view, seen.learning), /growth-gains/);
+  assert.match(app, /data-growth-seen\]'\)\)seeLevels\(selectedPokemon\(\)\)/);
+  assert.match(declaration('seeLevels'), /updatePokemon\(pokemon\.id,\{seenLevel:0\}\)/);
 });
 
 test('a level gained lists what it brings, and the evolutions with their conditions', () => {
@@ -505,6 +521,7 @@ test('the training window gives the Experience, once a day for each Pokémon', (
   const { state: after, giveExperience, training } = trainingSheet([cyndaquil, { id: 'b', speciesId: 'cyndaquil' }]);
   giveExperience(new Map([['a', 60], ['b', 0]]), { trained: true });
   assert.deepEqual([...after.pokemon].map(({ experience, trained }) => [experience, trained]), [[253, true], [0, true]]);
+  assert.deepEqual([...after.pokemon].map(({ seenLevel }) => seenLevel), [14, 0], 'the Levels gained wait to be seen');
   assert.deepEqual([...training.results].map(({ id, amount, from, to }) => [id, amount, from < to]), [['a', 60, true], ['b', 0, false]]);
   giveExperience(new Map([['a', 5], ['b', 0]]));
   assert.deepEqual([...training.results].map(({ id }) => id), ['a'], 'those that gain nothing are left out');
@@ -512,8 +529,8 @@ test('the training window gives the Experience, once a day for each Pokémon', (
 
 // What gives the Experience, with the party of sheet() around it.
 function trainingSheet(records) {
-  const { state, pokemonView } = sheet(records), pokemonById = id => state.pokemon.find(pokemon => pokemon.id === id);
-  const context = { state, pokemonView, pokemonById, training: { trainees: new Set(), fighters: new Map(), results: [] }, updatePokemon: (id, changes) => Object.assign(pokemonById(id), changes), renderTrainingDialog() {}, trainingDialog: {} };
+  const { state, pokemonView, experienceChange } = sheet(records), pokemonById = id => state.pokemon.find(pokemon => pokemon.id === id);
+  const context = { state, pokemonView, experienceChange, pokemonById, training: { trainees: new Set(), fighters: new Map(), results: [] }, updatePokemon: (id, changes) => Object.assign(pokemonById(id), changes), renderTrainingDialog() {}, trainingDialog: {} };
   vm.runInNewContext(between('function giveExperience(', 'trainingDialog.addEventListener('), context);
   return context;
 }

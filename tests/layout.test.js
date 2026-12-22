@@ -505,5 +505,32 @@ test('the page in a browser', { skip }, async t => {
     assert.deepEqual(await site.run(`[...${facts},$('levelDialog').open,$('advanceDialog').open]`), [20, 13, '20', '13', false, false]);
   });
 
+  await t.test('a Pokémon that gains a Level shows LEVEL UP on its dossier until its player is DONE (Core p. 202)', async () => {
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
+    const button = "document.querySelector('#pokemonDossier .advance-button')?.textContent||''";
+    await site.load(trainer);
+    await open('partyManagement', 1440);
+    assert.equal(await site.run(button), '', 'a save from before has nothing to see');
+    // Typed on the dossier, Experience for one more Level opens the window.
+    await site.run(`(field=>{const pokemon=selectedPokemon(),next=pokemonView(pokemon).progress.next;
+      field.value=String(next);field.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector('[data-pokemon-value=experience]'))`);
+    assert.deepEqual(await site.run("[$('growthDialog').open,$('growthEyebrow').textContent]"), [true, 'LEVEL UP · CORE P. 202']);
+    const points = "Object.values(selectedPokemon().statPoints).reduce((sum,value)=>sum+value,0)";
+    const before = await site.run(points);
+    await click('#growthContent [data-pokemon-stat="HP"][data-delta="1"]');
+    assert.deepEqual(await site.run(`[${points},$('growthDialog').open]`), [before + 1, true], 'a Stat point spent in the window');
+    await site.run("$('growthDialog').close()");
+    assert.match(await site.run(button), /LEVEL UP\s*LV\. \d+ → \d+/);
+    for (const width of [700, 390]) {
+      await open('partyManagement', width);
+      assert.ok(await site.run('document.documentElement.scrollWidth<=innerWidth'), `nothing overflows at ${width}`);
+    }
+    await click('#pokemonDossier .advance-button');
+    await click('[data-growth-seen]');
+    assert.equal(await site.run("$('growthEyebrow').textContent"), 'EXPERIENCE & EVOLUTION');
+    await site.run("$('growthDialog').close()");
+    assert.equal(await site.run(button), '');
+  });
+
   assert.deepEqual(site.errors, [], 'errors of the page');
 });

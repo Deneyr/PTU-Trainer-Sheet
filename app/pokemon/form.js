@@ -153,9 +153,9 @@ function savePokemonForm(){
  const values=pokemonFormValues();
  if(!values)return;
  if(editedPokemonId){
-  // Vitamins that don't raise a Base Stat aren't in the form.
-  const {id,vitamins}=pokemonById(editedPokemonId);
-  updatePokemon(id,{...values,vitamins:{...vitamins,...values.vitamins}});
+  // Vitamins that don't raise a Base Stat aren't in the form. Experience typed here is a correction: it leaves no Level to see.
+  const {id,vitamins,experience}=pokemonById(editedPokemonId),corrected=Number(values.experience)!==experience;
+  updatePokemon(id,{...values,vitamins:{...vitamins,...values.vitamins},...(corrected&&{seenLevel:0})});
  }else{
   setPokemonRoster(pokemonEngine.add(pokemonRoster(),values));
   selectedPokemonId=state.pokemon.at(-1).id;
