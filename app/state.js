@@ -13,7 +13,8 @@ const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK'
 // Its order is that of the saved and exported files.
 const state={
  // guidedLevel: the Level whose choices the player opened from the button of the creation or the Level up (app/advance.js), else 0.
- level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},
+ // statLog: the Stat points spent while their Level was guided, as {stat, level} (app/history.js).
+ level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},statLog:[],skills:{},
  trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
  equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},
  equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},

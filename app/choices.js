@@ -171,6 +171,7 @@ function stepFeatureRank(index,delta){
   if(item.choice)choiceKeys(item,current).slice(choiceKeys(item,current-1).length).forEach(key=>delete entry[key]);
  }
  entry.rank=clamp(current+delta,1,maxRank(item));
+ datedRanks(entry,entry.rank);
  if(delta<0)prunePicks();
 }
 

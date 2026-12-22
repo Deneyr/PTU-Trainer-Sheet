@@ -27,7 +27,7 @@ function classIssues(){
   if(cls&&statChoiceMissing(cls,entry))issues.push(`${cls.name}: choose the Stat granted by its Class Feature.`);
  }
  if(named.length>CLASS_SLOTS)issues.push('A Trainer may have no more than four Class acquisitions.');
- return [...issues,...pickIssues()];
+ return [...issues,...pickIssues(),...datedIssues().classes];
 }
 
 // The Edges that use a slot: a picked one doesn't.
@@ -50,7 +50,7 @@ function edgeIssues(){
   const item=namedItem('edges',entry),problem=choiceIssue(item,entry);
   if(problem)issues.push(`${item.name}: ${problem}.`);
  }
- return issues;
+ return [...issues,...datedIssues().edges];
 }
 // The bonus Skill Edges of Levels 2, 6 and 12 that the Edges using a slot can't fill.
 function bonusEdgeIssues(entries){
@@ -66,7 +66,7 @@ function featureIssues(){
  grantedFeatureIds().forEach((source,id)=>{
   if(taken.has(id))issues.push(`${listFeature(id).name} is already given by ${listFeature(source).name} and doesn't need a slot.`);
  });
- return [...issues,...featureSlotIssues([...taken.values()])];
+ return [...issues,...featureSlotIssues([...taken.values()]),...datedIssues().features];
 }
 /* The Features of the Trainer, each one once, with what is reported about them: Map of key → {entry, meta}.
  * Class Features and General Features share the same slots, and the Features of the Classes themselves count too. */

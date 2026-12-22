@@ -85,7 +85,7 @@ function setPick(featureId,pickId,slot,value,scope){
  const [itemId,specialization]=value.split('::'),type=window.PTUFeatureEngine.pickType(source.pick);
  const item=pickableItem(type,itemId),current=source.entries[slot];
  if(item){
-  const entry={...pickedEntry(type,item,specialization),grantedBy:featureId,pick:pickId};
+  const entry=dated({...pickedEntry(type,item,specialization),grantedBy:featureId,pick:pickId});
   if(current)state[type][current.index]=entry;
   else state[type].push(entry);
  }else if(current)state[type].splice(current.index,1);
@@ -93,7 +93,7 @@ function setPick(featureId,pickId,slot,value,scope){
 }
 function pickedEntry(type,{id,name,classId,className},specialization){
  if(type==='edges')return {name};
- return {name,featureId:id,...(classId&&{classId,className}),...(specialization&&{specialization}),level:state.level};
+ return {name,featureId:id,...(classId&&{classId,className}),...(specialization&&{specialization})};
 }
 // A pick that this rules version doesn't have, on a source the Trainer still holds: it stays, like any element of another version.
 function isPickOutOfRules(entry){

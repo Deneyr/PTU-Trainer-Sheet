@@ -33,7 +33,7 @@ function drawGeneralFeatures(entries){
 }
 
 function addFeature(){
- const entry=({id,name})=>({name,featureId:id,level:state.level});
+ const entry=({id,name})=>({name,featureId:id});
  addNamed($('featureToAdd'),{list:generalFeatures(),owned:state.features,entry});
 }
 onAction('click',{featureAdd:addFeature});

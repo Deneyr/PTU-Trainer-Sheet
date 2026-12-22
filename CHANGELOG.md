@@ -1,3 +1,9 @@
+## v0.4.202
+- A choice made while its Level is guided (after START CREATION or LEVEL UP, in its window or in the tabs) keeps that Level: Classes, Edges, Features and each of their Ranks, and Stat points. A choice made freely keeps none, and counts as made before them, so that a Trainer built partly by hand is never judged on a guess.
+- The sheet checks the order of the dated choices with the Trainer of their Level: the Edges, Features and Stat points each Level gives (Core pp. 13–15, 19), what is open at that Level, and the prerequisites met then. A Feature dated before the one it needs is reported, above its list, and blocks LEVEL UP as any other problem.
+- A correction that lowers the Level deletes nothing: the choices dated above it are reported.
+- The Level window says how many choices are dated, under ORDER OF CHOICES.
+- Older saves recorded a Level on every Edge and Feature, even those taken freely: it is dropped, as nothing says it was right.
 ## v0.4.201
 - A Pokémon that gains Levels shows a LEVEL UP button on its dossier, under its Experience, with the Levels gained and the number of choices left. It stays until its player presses DONE in its window, so that nothing a Level brings goes unseen. A Pokémon saved before, or whose Experience is corrected in EDIT, has nothing to see.
 - That window follows the order of the Core book (p. 202), in its words: the Stat points, spread there with the Base Relations checked; the Moves learned by these Levels, and the evolutions; then the Abilities of Levels 20 and 40.

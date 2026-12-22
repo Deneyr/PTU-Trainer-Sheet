@@ -4,8 +4,7 @@
 function normalizeTrainerProgression(){
  state.level=clamp(Math.floor(Number(state.level)||1),1,50);
  state.experience=Math.max(0,Math.floor(Number(state.experience)||0));
- // Older saves recorded the Level each Edge was taken at.
- (state.edges||[]).forEach(edge=>{if(edge&&typeof edge==='object')delete edge.level;});
+ normalizeHistory();
 }
 function milestoneChoices(){return window.PTUProgressionEngine.milestones(state.level);}
 function progressionSlots(){return window.PTUProgressionEngine.slots(state.level,state.statMilestones);}

@@ -6,7 +6,7 @@ require('../progression-engine.js');
 require('../capability-engine.js');
 const { trainer, catalog, app } = require('./helpers/prerequisites.js');
 
-const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft } = globalThis.PTUProgressionEngine;
+const { milestones, statPoints, allocation, slots, bonusEdgeProblem, choicesLeft, datedProblems } = globalThis.PTUProgressionEngine;
 const { weightClass } = globalThis.PTUCapabilityEngine;
 const STATS = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'];
 const spend = values => Object.fromEntries(STATS.map(name => [name, values[name] || 0]));
@@ -112,4 +112,24 @@ test('No Feature or Edge gives a Trainer an Ability that changes the Weight Clas
 test('The sheet applies these rules', () => {
   assert.match(app, /issues\.push\(\.\.\.bonusEdgeIssues\(using\)\)/);
   assert.match(app, /\$\('weight'\)\.addEventListener\('input',renderWeightClass\)/);
+});
+
+test('dated choices are judged Level by Level: no Level gives more than its slots and its Stat points (Core pp. 13-15, 19)', () => {
+  const judge = options => datedProblems(options).map(({ kind, level, count, allowed }) => `${kind}@${level}:${count}/${allowed}`);
+  const points = (level, ...stats) => stats.map(stat => ({ stat, level }));
+  // Creation: 4 Edges, 4 Features and the free Training Feature, 10 Stat points with at most 5 in one Stat.
+  const creation = { edges: [1, 1, 1, 1], features: [1, 1, 1, 1, 1], stats: points(1, ...Array(5).fill('HP'), ...Array(5).fill('Speed')) };
+  assert.deepEqual(judge({ level: 1, ...creation }), []);
+  assert.deepEqual(judge({ level: 1, ...creation, stats: points(1, ...Array(6).fill('HP')) }), ['creationStat@1:6/5']);
+  // Level 2: one Edge, the bonus Skill Edge, one Stat point, and no Feature.
+  assert.deepEqual(judge({ level: 2, edges: [2, 2], stats: points(2, 'HP') }), []);
+  assert.deepEqual(judge({ level: 2, edges: [2, 2, 2], features: [2], stats: points(2, 'HP', 'Speed') }),
+    ['edges@2:3/2', 'features@2:1/0', 'stats@2:2/1', 'freeStats@2:2/1']);
+  // Level 5 with its Stat points: 1 point anywhere, and 2 more for the two Attacks only (Levels 2 and 4).
+  const chosen = { 5: 'stats' };
+  assert.deepEqual(judge({ level: 5, chosen, features: [5], stats: points(5, 'HP', 'Attack', 'Special Attack') }), []);
+  assert.deepEqual(judge({ level: 5, chosen, stats: points(5, 'HP', 'Speed', 'Attack') }), ['freeStats@5:2/1']);
+  assert.deepEqual(judge({ level: 5, chosen: { 5: 'feature' }, features: [5, 5] }), [], 'the milestone Feature');
+  // A Level above the Trainer's comes from before a correction: the sheet names those choices.
+  assert.deepEqual(judge({ level: 3, edges: [4, 4, 4], stats: points(4, 'HP', 'HP') }), []);
 });

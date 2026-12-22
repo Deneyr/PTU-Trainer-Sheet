@@ -177,7 +177,7 @@ function restoreRenderScroll({left,top,trees,ancestors}){
 const CLASS_SLOTS=4;
 function addClass(){
  if(state.classes.length>=CLASS_SLOTS){alert('A Trainer has four Class slots. Remove a Class acquisition before adding another.');return;}
- state.classes.push({name:'',level:state.level});
+ state.classes.push(dated({name:''}));
  selectedClassIndex=state.classes.length-1;
  renderEntries('classes');save();
 }
@@ -190,7 +190,7 @@ function addNamed(field,{list,owned,refusal,entry}){
  const reason=refusal?.(item);
  if(reason){alert(reason);field.focus();return;}
  if(!item.repeatable&&owned.some(one=>one.featureId===item.id||sameName(one.name,item.name))){field.value='';field.focus();return;}
- owned.push(entry(item));
+ owned.push(dated(entry(item)));
  refreshPrerequisiteViews();save();
 }
 // type: classes, edges or features.

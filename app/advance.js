@@ -337,12 +337,12 @@ function takeFromAdvance(type,id){
  if(type==='edges'){
   const refusal=exclusiveEdgeRefusal(item);
   if(refusal){alert(refusal);return;}
-  state.edges.push({name:item.name});
+  state.edges.push(dated({name:item.name}));
  }else if(type==='classes'){
   if(state.classes.filter(entry=>String(entry.name||'').trim()).length>=CLASS_SLOTS)return;
-  state.classes.push({name:item.name,level:state.level});
+  state.classes.push(dated({name:item.name}));
   selectedClassIndex=state.classes.length-1;
- }else state.features.push({name:item.name,featureId:item.id,level:state.level});
+ }else state.features.push(dated({name:item.name,featureId:item.id}));
  refreshPrerequisiteViews();save();
 }
 function showAdvanceStep(index){
@@ -387,7 +387,7 @@ function levelWindowMarkup(){
   +'<p class="advance-note">Sets the Level to fix a mistake. The Experience Bank and every choice stay as they are.</p>'
   +`<div class="level-correction"><label class="form-field"><span>LEVEL</span><input name="level" type="number" min="1" `
   +`max="${MAX_TRAINER_LEVEL}" step="1" value="${state.level}" inputmode="numeric" required></label>`
-  +'<button type="submit">SET LEVEL</button></div></form>';
+  +'<button type="submit">SET LEVEL</button></div></form>'+datedShareMarkup();
 }
 
 onAction('click',{

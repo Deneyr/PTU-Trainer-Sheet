@@ -61,13 +61,14 @@ function statIssues({used,total,limits,freeExcess,attack}){
   const extra=allocatedStatExtra(stat);
   if(extra>limits[stat]||extra<0)issues.push(`${stat}: allocation is outside the current per-stat limit of ${limits[stat]} additional points.`);
  }
- return [...issues,...left.milestones.map(level=>`Choose the Level ${level} Trainer milestone bonus.`)];
+ return [...issues,...left.milestones.map(level=>`Choose the Level ${level} Trainer milestone bonus.`),...datedIssues().stats];
 }
 function stepStat(name,delta){
  const extra=allocatedStatExtra(name);
  if(delta>0&&!statAllocation().canRaise(name))return;
  if(delta<0&&extra<=0)return;
  state.stats[name]=allocatedStatValue(name)+delta;
+ logStatPoint(name,delta);
  renderStats();renderDerived();renderAdvance();save();
 }
 

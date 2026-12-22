@@ -167,9 +167,9 @@ function addClassFeature(id,classEntry){
  if(!status.ok&&!status.unknown)return;
  const isRepeatable=window.PTUSpecializationEngine.isRepeatable(classItem,feature);
  const specialization=isRepeatable?specializationNames(classEntry)[0]:'';
- state.features.push({
-  name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(specialization&&{specialization}),level:state.level
- });
+ state.features.push(dated({
+  name:feature.name,featureId:feature.id,classId:classItem.id,className:classItem.name,...(specialization&&{specialization})
+ }));
  refreshPrerequisiteViews();save();
 }
 onAction('click',{

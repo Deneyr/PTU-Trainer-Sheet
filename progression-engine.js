@@ -80,7 +80,34 @@
     };
     return {...left,count:left.milestones.length+stats+edgesLeft+left.features+left.trainingFeatures};
   }
+  /* What the dated choices take at each Level beyond what that Level gives (Core pp. 13-15, 19). A choice is dated with the Level it
+   * was made at when that Level was guided; the others count as made before, so they are never judged.
+   *   edges, features: the Levels of the Edges and of the Feature Ranks that use a slot, the free Training Feature included.
+   *   stats: the Stat points, as {stat, level}.
+   * Each problem is {kind, level, count, allowed}: kind is edges, features, stats, freeStats (points that milestone Stat points
+   * leave to the two Attacks) or creationStat (more than 5 in one Stat at creation, with `stat`). A Level above the Trainer's isn't
+   * judged: its choices come from before a correction lowered the Level, which the sheet reports by their names. */
+  function datedProblems({level=1,chosen={},edges=[],features=[],stats=[]}={}){
+    const problems=[];
+    // What a Level adds to a figure. Level 1 gives the whole creation.
+    const gained=(figure,at)=>figure(at)-(at>1?figure(at-1):0);
+    const levels=[...new Set([...edges,...features,...stats.map(point=>point.level)])].filter(at=>at<=level).sort((a,b)=>a-b);
+    for(const at of levels){
+      const count=list=>list.filter(one=>one===at).length,points=stats.filter(point=>point.level===at);
+      const over=(kind,used,allowed)=>{if(used>allowed)problems.push({kind,level:at,count:used,allowed});};
+      over('edges',count(edges),gained(l=>slots(l,chosen).edges,at));
+      over('features',count(features),gained(l=>slots(l,chosen).features+slots(l,chosen).trainingFeatures,at));
+      const total=gained(l=>statPoints(l,chosen).total,at),attack=gained(l=>statPoints(l,chosen).attack,at);
+      over('stats',points.length,total);
+      over('freeStats',points.filter(point=>!ATTACK_STATS.includes(point.stat)).length,total-attack);
+      if(at===1)for(const stat of new Set(points.map(point=>point.stat))){
+        const spent=points.filter(point=>point.stat===stat).length;
+        if(spent>CREATION_STAT_CAP)problems.push({kind:'creationStat',level:1,stat,count:spent,allowed:CREATION_STAT_CAP});
+      }
+    }
+    return problems;
+  }
   root.PTUProgressionEngine=Object.freeze({
-    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,MAX_LEVEL,ATTACK_STATS:Object.freeze(ATTACK_STATS)
+    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,datedProblems,MAX_LEVEL,ATTACK_STATS:Object.freeze(ATTACK_STATS)
   });
 })(typeof window!=='undefined'?window:globalThis);

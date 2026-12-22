@@ -102,7 +102,7 @@ test('the Experience Bank passes 10 without changing the Level: LEVEL UP spends 
 
 test('a loaded Trainer keeps its Experience Bank, and a Level from 1 to 50 (Core pp. 19, 461)', () => {
   const loaded = trainer => {
-    const { state, normalizeTrainerProgression } = page(['normalizeTrainerProgression'], { state: trainer });
+    const { state, normalizeTrainerProgression } = page(['normalizeTrainerProgression'], { state: { classes: [], edges: [], features: [], statLog: [], ...trainer }, given: { normalizeHistory() {} } });
     normalizeTrainerProgression();
     return [state.level, state.experience];
   };
@@ -122,7 +122,7 @@ test('Action Points and Injuries stay in their limits', () => {
 
 test('a Stat can be raised as far as the rules allow, and lowered to its base', () => {
   const trainer = page(['stepStat'], {
-    state: { stats: { HP: 10, Attack: 7 } },
+    state: { stats: { HP: 10, Attack: 7 }, statLog: [], level: 4, guidedLevel: 0 },
     given: { allocatedStatValue: name => trainer.state.stats[name], allocatedStatExtra: name => trainer.state.stats[name] - (name === 'HP' ? 10 : 5), statAllocation: () => ({ canRaise: name => name !== 'Attack' }) }
   });
   trainer.stepStat('HP', -1); trainer.stepStat('Attack', 1);
@@ -130,6 +130,13 @@ test('a Stat can be raised as far as the rules allow, and lowered to its base', 
   assert.deepEqual(trainer.drawn, []);
   trainer.stepStat('HP', 1); trainer.stepStat('Attack', -1);
   assert.deepEqual(trainer.state.stats, { HP: 11, Attack: 6 });
+  assert.deepEqual(plain(trainer.state.statLog), [], 'a free point has no Level');
+  // While its Level is guided, a point is dated; taken back, it forgets its date.
+  trainer.state.guidedLevel = 4;
+  trainer.stepStat('HP', 1);
+  assert.deepEqual(plain(trainer.state.statLog), [{ stat: 'HP', level: 4 }]);
+  trainer.stepStat('HP', -1);
+  assert.deepEqual(plain(trainer.state.statLog), []);
 });
 
 test('the Hit Points typed stay under the maximum, and the bar follows them', () => {
@@ -162,7 +169,7 @@ test('a Skill Rank, a Class, an Edge and a Feature are added from the page', () 
   assert.deepEqual(alerts, ['Mystic Senses is mutually exclusive with Elemental Connection.'], 'Core p. 56');
   trainer.addFeature();
   for (const name of ['Press', 'Press', 'Ace']) add('featureToAdd', name, trainer.addFeature);
-  assert.deepEqual(plain(state.features), [{ name: 'Press', featureId: 'press', level: 3 }], 'a Class Feature is taken from its tree');
+  assert.deepEqual(plain(state.features), [{ name: 'Press', featureId: 'press' }], 'a Class Feature is taken from its tree');
   for (let count = 0; count < 5; count++) trainer.addClass();
   assert.equal(state.classes.length, 4);
   assert.match(alerts[1], /four Class slots/);
@@ -170,14 +177,14 @@ test('a Skill Rank, a Class, an Edge and a Feature are added from the page', () 
 
 test('a Class Feature is taken from its tree, also when its prerequisites need a review', () => {
   const take = (status, requiredLevel = 1, owned = -1) => {
-    const trainer = page(['addClassFeature'], { state: { level: 3, features: [] }, given: {
+    const trainer = page(['addClassFeature'], { state: { level: 3, guidedLevel: 3, features: [] }, given: {
       classOf: () => ({ id: 'ace', name: 'Ace' }), listFeature: id => ({ id, name: 'Perseverance' }), acquiredIndex: () => owned, requiredLevel: () => requiredLevel,
       prereqStatus: () => status, specializationNames: () => ['Fire'], window: { PTUSpecializationEngine: { isRepeatable: () => true } }
     } });
     trainer.addClassFeature('perseverance', {});
     return plain(trainer.state.features);
   };
-  const taken = [{ name: 'Perseverance', featureId: 'perseverance', classId: 'ace', className: 'Ace', specialization: 'Fire', level: 3 }];
+  const taken = [{ name: 'Perseverance', featureId: 'perseverance', classId: 'ace', className: 'Ace', specialization: 'Fire', takenAt: 3 }];
   assert.deepEqual(take({ ok: true }), taken);
   assert.deepEqual(take({ ok: false, unknown: true }), taken, 'to review');
   assert.deepEqual(take({ ok: false }), [], 'unmet');

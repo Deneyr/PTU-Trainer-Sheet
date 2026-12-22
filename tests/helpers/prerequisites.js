@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = require('./app-source.js');
 const { withCalls } = require('./app-functions.js');
 const window = {};
-for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'skill-creation-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 // What a test can call.
@@ -20,7 +20,7 @@ const API = [
   'pickSources', 'pickChoices', 'pickIssues', 'setPick', 'prunePicks', 'normalizeGrantedPicks', 'acquisitionContext', 'freeTrainingEntry',
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
-  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues'
+  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory'
 ];
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
@@ -28,13 +28,13 @@ const GEAR_SLOTS = ['head', 'body', 'mainHand', 'offHand', 'accessory', 'feet'];
 const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 
 // Ranks and names are the ones shown in the app; features are catalogue ids. rules: the catalogue of another rules version.
-function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {}, rules = catalog } = {}) {
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {}, rules = catalog, statLog = [] } = {}) {
   // gear: slot id → card, as saved by the sheet.
   const cards = Object.entries(gear).map(([slotId, card]) => ({ id: slotId, name: slotId, categoryId: slotId, ...card }));
   const state = {
     equipmentCards: window.PTUEquipmentEngine.normalizeCards(cards, GEAR_SLOTS), equipmentLoadout: Object.fromEntries(cards.map(card => [card.categoryId, card.id])),
     trainerMoves: moves.map(name => ({ name, details: '' })),
-    level, statMilestones: milestones, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
+    level, statMilestones: milestones, statLog, stats: { HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
     features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
     edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
   };

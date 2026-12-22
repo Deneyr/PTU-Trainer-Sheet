@@ -95,10 +95,13 @@ test('the window takes a Class, an Edge or a Feature as the tabs do', () => {
   assert.deepEqual(plain(state.edges), [{ name: 'Basic Skills' }, { name: 'Basic Skills' }, { name: 'Elemental Connection' }]);
   assert.deepEqual(trainer.alerts, ['Mystic Senses is mutually exclusive with Elemental Connection.'], 'Core p. 56');
   takeFromAdvance('features', 'press');
-  assert.deepEqual(plain(state.features), [{ name: 'Press', featureId: 'press', level: 1 }]);
+  assert.deepEqual(plain(state.features), [{ name: 'Press', featureId: 'press' }], 'taken freely: no Level');
+  state.guidedLevel = 1;
+  takeFromAdvance('edges', 'basic-skills');
+  assert.deepEqual(plain(state.edges.at(-1)), { name: 'Basic Skills', takenAt: 1 }, 'its Level guided: dated');
   for (let count = 0; count < 5; count++) takeFromAdvance('classes', 'ace-trainer');
   assert.equal(state.classes.length, 4, 'four Class slots');
   takeFromAdvance('edges', 'no-such-edge');
-  assert.equal(state.edges.length, 3);
+  assert.equal(state.edges.length, 4);
   assert.deepEqual(trainer.drawn.slice(0, 2), ['refreshPrerequisiteViews', 'save'], 'each choice is drawn and saved at once');
 });
