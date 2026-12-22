@@ -1540,9 +1540,10 @@ body::after{background:
 .avatar:after{right:6px;bottom:6px;border-width:0 1px 1px 0}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .avatar span{display:none}
-/* In the middle of the part that the name and the Classes leave free: its row, and the 68px where the overlay only fades in. */
+/* In the middle of the part that the name and the Classes leave free: its row, and the 68px where the overlay only fades in.
+   Its box has no height, so that it never makes the card taller: a short portrait lets it reach into the fade, as the overlay lets it. */
 .avatar-symbol{
-  grid-row:1;align-self:center;transform:translateY(34px);font-size:48px;
+  grid-row:1;align-self:center;display:flex;align-items:center;height:0;transform:translateY(34px);font-size:48px;
   text-shadow:0 0 18px color-mix(in srgb,var(--amber-80) 35%,transparent);
 }
 .portrait-upload{
@@ -1576,9 +1577,10 @@ body::after{background:
   border-left:1px solid color-mix(in srgb,var(--slate-73) 50%,transparent);
 }
 .level-badge>span{font:600 12px var(--display);letter-spacing:1px;color:var(--slate-84)}
-/* The Level is a button: a Milestone or a correction. It keeps the look of a figure, and shows its frame when pointed at. */
+/* The Level is a button: a Milestone or a correction. It keeps the look and the place of a figure, and shows its frame when pointed at:
+   the margin takes back the room of its padding and border. */
 .level-number{
-  padding:2px 3px 1px;border-color:transparent;background:transparent;box-shadow:none;
+  margin:-3px -4px -2px;padding:2px 3px 1px;border-color:transparent;background:transparent;box-shadow:none;
   font:800 34px/.9 var(--display);color:var(--white);text-shadow:0 2px 4px var(--slate-21);
 }
 .level-number:hover,.level-number:focus-visible{border-color:var(--amber-77);background:var(--black-a25);color:var(--amber-96)}
@@ -1647,16 +1649,6 @@ body::after{background:
 .advance-arrow svg{width:18px;height:18px}
 @keyframes advance-glow{50%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber-96) 30%,transparent),inset 0 1px 0 var(--white-a40),
   0 0 24px color-mix(in srgb,var(--amber-84) 80%,transparent)}}
-/* The choices left after Level 1 are a reminder: the same shape, calm, without the light. */
-.advance-button.is-quiet{
-  border-color:var(--amber-67);background:var(--slate-29);color:var(--amber-92);box-shadow:none;animation:none;font-size:13px;
-}
-.advance-button.is-quiet::before{display:none}
-.advance-button.is-quiet:hover{border-color:var(--amber-84);background:var(--slate-35);color:var(--amber-96)}
-.advance-button.is-quiet .advance-label{color:inherit;filter:none}
-.advance-button.is-quiet :is(.advance-icon,.advance-arrow){filter:none}
-.advance-button.is-quiet .advance-icon::before{background:var(--amber-67)}
-.advance-button.is-quiet .advance-icon::after{background:var(--slate-29)}
 @media(prefers-reduced-motion:reduce){.advance-button{animation:none}}
 .profile-meta{
   display:grid;grid-template-columns:1fr 1.15fr;gap:9px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--slate-59) 50%,transparent);

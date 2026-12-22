@@ -25,25 +25,50 @@ function page(names, state, left = { count: 0 }) {
   return { ...run, state, drawn, alerts, fields };
 }
 
-test('one button: START CREATION at Level 1, LEVEL UP from 10 Experience, then the choices left (Core pp. 12-19, 461)', () => {
-  const button = (level, count, experience = 0) => {
-    const trainer = page(['renderAdvance'], { level, experience }, { count });
-    trainer.renderAdvance();
-    return trainer.fields.advanceAction.innerHTML;
+/* The button of a Trainer. untouched: nothing of the build is chosen yet. guided: the Level opened from the button. problems: what
+ * the sheet reports. Returns its text and action, and whether the problems were worked out. */
+function offer({ level = 20, count = 0, experience = 0, untouched = false, guided = 0, problems = [] }) {
+  let judged = false;
+  const button = { innerHTML: '' }, context = {
+    state: { level, experience, guidedLevel: guided }, trainerChoicesLeft: () => ({ count }), $: () => button,
+    advanceDialog: { open: false }, MAX_TRAINER_LEVEL: 50, isUntouchedBuild: () => untouched,
+    trainerProblems: () => { judged = true; return problems; }
   };
-  const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  assert.match(button(1, 24), /data-open-advance>/);
-  assert.equal(text(button(1, 24)), 'START CREATION 24 LEFT');
-  assert.equal(text(button(1, 1)), 'START CREATION 1 LEFT');
-  assert.match(button(1, 3, 12), /START CREATION/, 'the creation comes first');
-  assert.equal(button(1, 0), '', 'every choice is made');
-  assert.match(button(1, 0, 10), /data-level-up>/);
-  assert.equal(text(button(1, 0, 10)), 'LEVEL UP TO LEVEL 2 −10 XP');
-  assert.match(text(button(20, 5, 14)), /LEVEL UP TO LEVEL 21/, 'before the choices left');
-  assert.match(button(20, 5, 9), /class="advance-button is-quiet" data-open-advance>/);
-  assert.equal(text(button(20, 5, 9)), '5 CHOICES LEFT');
-  assert.equal(button(50, 0, 30), '', 'Trainers have a Maximum Level of 50');
-  assert.equal(button(20, 0, 9), '');
+  const source = `${declaration('ADVANCE_ICONS')}\n${withCalls(['renderAdvance'], Object.keys(context))};renderAdvance`;
+  vm.runInNewContext(source, context)();
+  const html = button.innerHTML;
+  return { text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), action: html.match(/data-([a-z-]+)>/)?.[1] || '', judged };
+}
+
+test('START CREATION for an untouched Trainer, then CONTINUE for the Level the player opened from it (Core pp. 12-19)', () => {
+  assert.deepEqual(offer({ level: 1, count: 24, untouched: true }), { text: 'START CREATION 24 LEFT', action: 'open-advance', judged: false });
+  assert.equal(offer({ level: 1, count: 24, untouched: true, experience: 12 }).text, 'START CREATION 24 LEFT', 'the creation comes first');
+  assert.equal(offer({ level: 1, count: 20, guided: 1 }).text, 'CONTINUE CREATION 20 LEFT');
+  assert.deepEqual(offer({ level: 21, count: 3, guided: 21, experience: 15 }), { text: 'CONTINUE LEVEL 21 3 LEFT', action: 'open-advance', judged: false });
+  assert.equal(offer({ level: 1, count: 20 }).text, '', 'a Trainer built freely has no button while choices are left');
+  assert.equal(offer({ level: 22, count: 3, guided: 21, experience: 15 }).text, '', 'another Level than the one opened');
+});
+
+test('a Trainer is untouched until a Class, an Edge, a Feature, a Skill or a Stat point is chosen', () => {
+  const untouched = (trainer, extras = {}) => vm.runInNewContext(`${withCalls(['isUntouchedBuild'], ['state', 'SKILLS', 'statExtras'])};isUntouchedBuild()`, {
+    state: { classes: [], edges: [], features: [], skills: { Athletics: 'Untrained', Charm: 'Untrained' }, ...trainer },
+    SKILLS: [['Athletics', 'Body'], ['Charm', 'Spirit']], statExtras: () => ({ HP: 0, Attack: 0, ...extras })
+  });
+  assert.equal(untouched({}), true);
+  assert.equal(untouched({ classes: [{ name: '' }] }), true, 'an empty Class slot chooses nothing');
+  assert.equal(untouched({ edges: [{ name: 'Basic Skills' }] }), false);
+  assert.equal(untouched({ features: [{ name: 'Press' }] }), false);
+  assert.equal(untouched({ skills: { Athletics: 'Adept', Charm: 'Untrained' } }), false);
+  assert.equal(untouched({}, { Attack: 1 }), false);
+});
+
+test('LEVEL UP needs 10 Experience and a valid sheet; what the sheet reports holds it back (Core p. 461)', () => {
+  assert.deepEqual(offer({ experience: 10 }), { text: 'LEVEL UP TO LEVEL 21 −10 XP', action: 'level-up', judged: true });
+  assert.deepEqual(offer({ experience: 10, guided: 20 }).action, 'level-up', 'a guided Level done');
+  assert.deepEqual(offer({ experience: 10, problems: ['HP: allocation is outside the current per-stat limit.'] }), { text: '', action: '', judged: true });
+  assert.deepEqual(offer({ experience: 14, count: 2 }), { text: '', action: '', judged: false }, 'choices left: the problems are not worked out');
+  assert.deepEqual(offer({ experience: 9 }), { text: '', action: '', judged: false });
+  assert.equal(offer({ level: 50, experience: 30 }).text, '', 'Trainers have a Maximum Level of 50');
 });
 
 test('LEVEL UP spends 10 Experience, a Milestone none, and a correction only sets the Level (Core pp. 19, 461)', () => {

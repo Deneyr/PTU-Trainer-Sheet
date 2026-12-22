@@ -68,6 +68,6 @@ Some rules still live in `app/` and read the sheet's saved Trainer instead of an
 
 EXPORT writes the whole Trainer as JSON, and IMPORT reads it back. The same object is kept in the browser's `localStorage` under `ptu-trainer-sheet-v1`. Its fields and their meaning are those of `state` in `app/state.js`; `CLAUDE.md` explains those that must not be confused (base and effective Skill Ranks, Stat allocation and effective Stats, acquisitions, picks).
 
-It stores only the player's choices: everything else is worked out from them and the catalogue. `rulesVersion` names the rules version of the Trainer. A save without it is on the first version. `experience` is the Experience Bank, which can hold more than 10: the Level only goes up when the player spends 10 of it (Core p. 461).
+It stores only the player's choices: everything else is worked out from them and the catalogue. `rulesVersion` names the rules version of the Trainer. A save without it is on the first version. `experience` is the Experience Bank, which can hold more than 10: the Level only goes up when the player spends 10 of it (Core p. 461). `guidedLevel` is only for the sheet: the Level whose choices its button guides, with no rule behind it.
 
 The format has no version number of its own yet. Older saves keep loading because `applyTrainerData()` in `app/state.js` migrates them: a program that writes this JSON should load it the same way. **Planned**: a version number and a documented migration path.

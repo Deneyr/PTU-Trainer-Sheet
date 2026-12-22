@@ -4,6 +4,16 @@ function renderValidation(type){
  const issues={classes:classIssues,edges:edgeIssues,features:featureIssues}[type]();
  $(`${type}Validation`).innerHTML=issues.map(issue=>problemLine(issue)).join('');
 }
+/* Every confirmed problem of the build: what the Trainer tab and the lists report, the Skill Edges that break a rule, and the entries
+ * whose prerequisites are confirmed unmet or whose Level isn't reached. What the sheet can't judge (“to check”) isn't one. */
+function trainerProblems(){
+ const edgeProblems=skillEdgeProblems();
+ const entries=['classes','edges','features'].flatMap(type=>state[type].map((entry,index)=>judgeEntry(type,entry,index)));
+ const unmet=entries.filter(judged=>judged.item&&(isUnmet(judged)||judged.tooEarly)).map(({item})=>`${item.name}: prerequisites not met.`);
+ return [
+  ...statIssues(statAllocation()),...classIssues(),...edgeIssues(),...featureIssues(),...edgeProblems.filter(Boolean),...unmet
+ ];
+}
 // How far a number of entries is from the slots of the Trainer.
 function slotDifference(count,allowed){
  return count<allowed?`${allowed-count} missing`:`${count-allowed} over the limit`;

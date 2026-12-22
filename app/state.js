@@ -12,7 +12,8 @@ const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK'
 // The Trainer, as it is saved. CLAUDE.md explains the fields that must not be confused.
 // Its order is that of the saved and exported files.
 const state={
- level:1,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},
+ // guidedLevel: the Level whose choices the player opened from the button of the creation or the Level up (app/advance.js), else 0.
+ level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},skills:{},
  trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
  equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},
  equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},

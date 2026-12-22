@@ -43,21 +43,36 @@ const MAX_TRAINER_LEVEL=window.PTUProgressionEngine.MAX_LEVEL;
 
 // ---------- The button
 
-/* One button under the Experience, drawn with what depends on the build: LEVEL UP once the bank holds 10 Experience (Core p. 461),
- * or else the choices left. At Level 1 these are the creation, which comes first, and the only ones that ask to be pressed. */
+/* One button under the Experience, drawn with what depends on the build. Two ways to build a Trainer live side by side (decided by
+ * the user): Level by Level through the window, or freely in the tabs. A player who never presses the button sees none until the
+ * sheet is valid. state.guidedLevel is the Level whose choices were opened from the button: until they are made, it offers to go on. */
 function renderAdvance(){
  const left=trainerChoicesLeft();
  $('advanceAction').innerHTML=advanceButton(advanceOffer(left));
  if(advanceDialog.open)renderAdvanceDialog(left);
 }
 function advanceOffer(left){
- const choices=`${left.count} CHOICE${left.count===1?'':'S'} LEFT`;
- if(state.level===1&&left.count)return {action:'data-open-advance',icon:'edit',label:'START CREATION',cost:`${left.count} LEFT`};
- if(experienceBank()>=10&&state.level<MAX_TRAINER_LEVEL){
+ const count=`${left.count} LEFT`;
+ if(state.level===1&&isUntouchedBuild())return {action:'data-open-advance',icon:'edit',label:'START CREATION',cost:count};
+ if(state.guidedLevel===state.level&&left.count){
+  const label=state.level===1?'CONTINUE CREATION':`CONTINUE LEVEL ${state.level}`;
+  return {action:'data-open-advance',icon:'edit',label,cost:count};
+ }
+ if(canLevelUp(left)){
   return {action:'data-level-up',icon:'up',label:'LEVEL UP',detail:`TO LEVEL ${state.level+1}`,cost:'−10 XP'};
  }
- if(left.count)return {action:'data-open-advance',icon:'edit',label:choices,isQuiet:true};
  return null;
+}
+// LEVEL UP needs 10 Experience (Core p. 461) and a valid sheet: nothing left to choose, and no confirmed problem. What the sheet
+// can't judge doesn't hold it back. The problems are only worked out when the rest allows it.
+function canLevelUp(left){
+ return experienceBank()>=10&&state.level<MAX_TRAINER_LEVEL&&!left.count&&!trainerProblems().length;
+}
+// Nothing of the build is chosen yet: no Class, Edge or Feature, and the Skills and Stats of a new Trainer.
+function isUntouchedBuild(){
+ const named=list=>list.some(entry=>String(entry.name||'').trim());
+ if(named(state.classes)||named(state.edges)||named(state.features))return false;
+ return SKILLS.every(([name])=>(state.skills[name]||'Untrained')==='Untrained')&&Object.values(statExtras()).every(extra=>!extra);
 }
 // The drawings of the button: its emblem (stacked chevrons, or a pencil) and its arrow.
 const ADVANCE_ICONS={
@@ -69,13 +84,12 @@ function advanceIcon(name){
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" `
   +`stroke-linejoin="round">${ADVANCE_ICONS[name]}</svg>`;
 }
-/* isQuiet: a reminder, which doesn't breathe. detail and cost (in a pill) are optional: on a narrow panel the cost goes under the
- * detail. */
+// detail and cost (in a pill) are optional: on a narrow panel the cost goes under the detail.
 function advanceButton(offer){
  if(!offer)return '';
- const {action,icon,label,detail,cost,isQuiet}=offer;
+ const {action,icon,label,detail,cost}=offer;
  const details=`${detail?`<small>${detail}</small>`:''}${cost?`<b class="advance-cost">${cost}</b>`:''}`;
- return `<button type="button" class="${classNames('advance-button',isQuiet&&'is-quiet')}" ${action}>`
+ return `<button type="button" class="advance-button" ${action}>`
   +`<span class="advance-icon" aria-hidden="true">${advanceIcon(icon)}</span><span class="advance-label">${label}</span>`
   +`${details?`<span class="advance-detail">${details}</span>`:''}`
   +`<span class="advance-arrow" aria-hidden="true">${advanceIcon('arrow')}</span></button>`;
@@ -83,15 +97,19 @@ function advanceButton(offer){
 
 // ---------- The window
 
+// Opening the window makes this Level a guided one: the button then offers to go on with it.
 function openAdvance(){
+ state.guidedLevel=state.level;
+ save();
  const left=trainerChoicesLeft(),first=advanceSteps().findIndex(step=>step.left(left)>0);
  Object.assign(advance,{step:Math.max(0,first),search:''});
  renderAdvanceDialog(left);
  advanceDialog.showModal();
 }
-// Drawn again after each choice. The focus and the scroll stay where they were.
+// Drawn again after each choice. The focus and the scroll stay where they were, in the window and in each Class tree.
 function renderAdvanceDialog(left=trainerChoicesLeft()){
  const key=document.activeElement?.dataset?.focusKey,top=advanceDialog.scrollTop,steps=advanceSteps();
+ const trees=()=>[...advanceDialog.querySelectorAll('.class-tree-viewport')],treeLefts=trees().map(tree=>tree.scrollLeft);
  advance.step=Math.min(advance.step,steps.length-1);
  const step=steps[advance.step],isCreation=state.level===1;
  $('advanceEyebrow').textContent=isCreation?'CHARACTER CREATION · CORE PP. 12–15':'LEVEL UP · CORE P. 19';
@@ -99,6 +117,7 @@ function renderAdvanceDialog(left=trainerChoicesLeft()){
  $('advanceContent').innerHTML=advanceStepsMarkup(steps,left)
   +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${step.draw(left)}${advanceFooter(steps)}`;
  advanceDialog.scrollTop=top;
+ trees().forEach((tree,index)=>{tree.scrollLeft=treeLefts[index]||0;});
  if(key)advanceDialog.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
 // The steps can be taken in any order: each one says what it still asks for.
@@ -239,7 +258,12 @@ function featuresStep(left){
  return advanceCounts([
   [`CLASSES ${classes.length} / ${CLASS_SLOTS}`,classes.length>=CLASS_SLOTS],[`FEATURES ${used} / ${slots}`,used>=slots],
   [`TRAINING ${training} / ${trainingFeatures}`,training>=trainingFeatures]
- ])+advanceSearchField()+classesSection(classes)+classes.map(classFeaturesSection).join('')+generalFeaturesSection(left);
+ ])+advanceSearchField()+classesSection(classes)+classes.map(classTreeSection).join('')+generalFeaturesSection(left);
+}
+// The Features of a Class taken are chosen in its tree, as in the Classes tab: the same drawing, the same actions.
+function classTreeSection({entry,index}){
+ return `<h4 class="advance-list-title">${esc(classLabel(entry))} Features</h4>`
+  +`<div class="class-tree-shell">${renderClassTree(classOf(entry),index)}</div>`;
 }
 // A Class uses a Feature slot, and gives its Class Feature (Core p. 58).
 function classesSection(classes){
@@ -263,23 +287,6 @@ function classesSection(classes){
 // A [Branch] Class can be taken again with another specialization (Core p. 58).
 function canTakeClass(item){
  return window.PTUSpecializationEngine.isBranch(item)||!state.classes.some(entry=>sameName(entry.name,item.name));
-}
-// The Features of the tree of one Class, after its Class Feature.
-function classFeaturesSection({entry,index}){
- const item=classOf(entry),root=classRootFeature(item);
- const tree=(window.PTU_CATALOG.classFeatureTrees?.[item.id]||[]).map(listFeature).filter(feature=>feature&&feature!==root);
- const taken=state.features.map((own,at)=>({own,at})).filter(({own})=>{
-  const feature=featureOf(own);
-  return tree.includes(feature)&&classEntryOf(feature,own)===entry;
- }).map(({own,at})=>takenFeatureRow(judgeEntry('features',own,at)));
- const {open,locked}=byQualification(tree.filter(feature=>acquiredIndex(feature,entry)<0&&levelAvailable(feature)&&matchesSearch(feature))
-  .map(feature=>({item:feature,check:prereqStatus(feature,{scope:entry})})));
- const rows=open.map(({item:feature,check})=>advanceRow({
-  id:feature.id,name:feature.name,facts:`${item.name}${checkNote(check)}`,text:rulesText(feature),
-  button:takeButton(`data-tree-add="${esc(feature.id)}" data-tree-class="${index}"`,feature.name,`take-${feature.id}-${index}`)
- }));
- return advanceList(`${item.name} Features taken`,taken)
-  +advanceList(`${item.name} Features you qualify for`,rows)+lockedList(`${item.name} Features`,locked);
 }
 // The free Training Feature ignores prerequisites: while it isn't taken, every Training Feature is offered.
 function generalFeaturesSection(left){

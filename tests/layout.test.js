@@ -436,29 +436,33 @@ test('the page in a browser', { skip }, async t => {
     const skill = "#advanceDialog [data-entry='edges'][data-key='skillName']";
     await site.run(`(select=>{select.value='Command';select.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector("${skill}"))`);
     assert.deepEqual(await site.run("[state.skills.Athletics,state.edges[0].skillName,$('advanceDialog').open]"), ['Adept', 'Command', true]);
-    assert.match(await button(), /22 LEFT/);
+    assert.match(await button(), /CONTINUE CREATION\s*22 LEFT/, 'the creation opened from the button goes on');
     // Novice Command opens Ace Trainer; a Class the Trainer doesn't qualify for is only in the folded list, with what it needs.
     await click('[data-advance-step="2"]');
     assert.ok(await site.run("Boolean(document.querySelector('[data-advance-take=classes][data-advance-id=ace-trainer]'))"));
     assert.match(await site.run("document.querySelector('.advance-locked').textContent"), /CLASSES NOT OPEN YET[\s\S]*Needs/);
     await click('[data-advance-take="classes"][data-advance-id="ace-trainer"]');
     assert.equal(await site.run('state.classes[0].name'), 'Ace Trainer');
+    // Its Features are chosen in its tree, as in the Classes tab.
+    assert.ok(await site.run("Boolean(document.querySelector('#advanceDialog .class-tree-viewport[data-tree-class-id=ace-trainer] .tree-node'))"));
     // The search keeps its field, and the focus in it.
     await site.run("(field=>{field.focus();field.value='Agility';field.dispatchEvent(new Event('input',{bubbles:true}));})(document.querySelector('[data-advance-search]'))");
     assert.deepEqual(await site.run("[document.activeElement.dataset.advanceSearch,document.activeElement.value]"), ['', 'Agility']);
     await site.run("$('advanceDialog').close()");
     await site.load(trainer);
     await open('trainerHud', 1440);
-    assert.doesNotMatch(await button(), /START CREATION/, 'after Level 1, the creation is over');
+    assert.equal(await button(), '', 'built freely, with choices left: no button');
   });
 
   await t.test('the button of the creation or the Level up lengthens the portrait: nothing above it moves', async () => {
-    // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer has choices left.
+    // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer has choices left: guided, it goes on.
     const measure = `(()=>{const card=document.querySelector('.trainer-portrait').getBoundingClientRect();
       const top=selector=>Math.round(document.querySelector(selector).getBoundingClientRect().top-card.top);
-      return {name:top('.portrait-name-input'),symbol:top('.avatar-symbol'),height:Math.round(card.height)};})()`;
+      const planned=parseFloat(getComputedStyle(document.querySelector('.trainer-portrait')).minHeight);
+      return {name:top('.portrait-name-input'),symbol:top('.avatar-symbol'),height:Math.round(card.height),planned};})()`;
     const moved = [];
     await site.load(trainer);
+    await site.run('state.guidedLevel=state.level;renderAdvance();undefined');
     for (const tab of [TABS.trainer, TABS.classes]) for (const width of [1440, 1100, 900, 390]) {
       await open(tab, width);
       assert.ok(await site.run("Boolean(document.querySelector('#advanceAction .advance-button'))"), 'a button shows');
@@ -467,7 +471,8 @@ test('the page in a browser', { skip }, async t => {
       const hidden = await site.run(measure);
       await site.run('renderAdvance();undefined');
       const room = await site.run("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--advance-height'))+parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--advance-gap'))");
-      if (shown.name !== hidden.name || shown.symbol !== hidden.symbol || Math.abs(shown.height - hidden.height - room) > 1) {
+      // Without the button, the + and the Level never make it taller than planned (v0.4.199).
+      if (Math.abs(hidden.height - hidden.planned) > 1 || shown.name !== hidden.name || shown.symbol !== hidden.symbol || Math.abs(shown.height - hidden.height - room) > 1) {
         moved.push(`${tab} at ${width}: ${JSON.stringify({ shown, hidden })}`);
       }
     }
@@ -479,6 +484,8 @@ test('the page in a browser', { skip }, async t => {
     const facts = "[state.level,state.experience,$('levelDisplay').textContent,$('experience').value]";
     await site.load(trainer);
     await open('trainerHud', 1440);
+    // The demonstration Trainer isn't a valid sheet: what makes one is checked in advance.test.js.
+    await site.run('canLevelUp=()=>experienceBank()>=10&&state.level<MAX_TRAINER_LEVEL;undefined');
     await site.run("(field=>{field.value='23';field.dispatchEvent(new Event('change',{bubbles:true}));})($('experience'))");
     assert.deepEqual(await site.run(facts), [20, 23, '20', '23'], 'the Level waits for the button');
     assert.match(await site.run("$('advanceAction').textContent"), /LEVEL UP\s*TO LEVEL 21/);

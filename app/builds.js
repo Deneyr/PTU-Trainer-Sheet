@@ -150,7 +150,8 @@ function renderProgressionCounts(){
 
 // ---------- Where the page is scrolled, as drawing a list again would lose it
 
-function classTreeViewports(){return [...document.querySelectorAll('.class-tree-viewport[data-tree-class-id]')];}
+// Those of the Classes tab: the CREATION window keeps the scroll of its own trees.
+function classTreeViewports(){return [...$('classesList').querySelectorAll('.class-tree-viewport[data-tree-class-id]')];}
 function captureRenderScroll(){
  const position=element=>({element,left:element.scrollLeft,top:element.scrollTop}),ancestors=[];
  for(let element=$('classesList').parentElement;element&&element!==document.body;element=element.parentElement){
