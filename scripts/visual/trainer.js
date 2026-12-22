@@ -37,19 +37,21 @@ const trainer = {
   name: 'Alexandra Montgomery', trainerId: '#PTU-00042', region: 'HOENN', sex: 'Female', age: '24', height: '1.72 m', weight: '63 kg',
   background: 'Grew up on a boat between the islands, and learned to fish before learning to read.',
   skills: { Athletics: 'Novice', Survival: 'Adept', Charm: 'Pathetic', Guile: 'Pathetic', 'Technology Education': 'Pathetic' },
-  stats: { HP: 18, Attack: 14, Defense: 9, 'Special Attack': 5, 'Special Defense': 8, Speed: 12 },
+  stats: { HP: 18, Attack: 14, Defense: 9, 'Special Attack': 5, 'Special Defense': 8, Speed: 12 }, statLog: [{ stat: 'Speed', level: LEVEL }],
   classes: [
     classEntry('ace-trainer'), classEntry('survivalist', { choice: 'Forest', choice2: 'Cave' }),
     classEntry('researcher', { choice: 'General Research Field', choice2: 'Occultism Research Field' }), classEntry('druid', { choice: 'Wood Oath' })
   ],
   features: [
     feature('perseverance-ace-trainer'), feature('elite-trainer-ace-trainer'), feature('survivalist-natural-fighter'), feature('survivalist-wilderness-guide'), feature('researcher-breadth-of-knowledge'),
-    feature('agility-training'), feature('commander-s-voice'), feature('type-expertise', { rank: 2, statChoice: 'HP', statChoice2: 'Speed' }), feature('walk-it-off'), feature('multi-tasking'), feature('arcane-training')
+    feature('agility-training'), feature('commander-s-voice'), feature('type-expertise', { rank: 2, statChoice: 'HP', statChoice2: 'Speed' }), feature('walk-it-off'), feature('multi-tasking'),
+    // The last choices were made while their Level was guided: they can be retrained (app/retraining.js).
+    feature('arcane-training', { takenAt: LEVEL - 1 })
   ],
   edges: [
     edge('basic-skills', { skillName: 'Focus' }), edge('adept-skills', { skillName: 'Athletics' }), edge('expert-skills', { skillName: 'Survival' }), edge('master-skills', { skillName: 'Command' }),
     edge('skill-stunt'), edge('categoric-inclination', { skillCategory: 'Body' }), edge('skill-enhancement', { skillNameA: 'Focus', skillNameB: 'Perception' }), edge('basic-balls'), edge('breeder'),
-    edge('groomer'), edge('acrobat'), edge('power-boost'), edge('elemental-connection', { type: 'Fire' }), edge('kip-up')
+    edge('groomer'), edge('acrobat'), edge('power-boost'), edge('elemental-connection', { type: 'Fire' }), edge('kip-up', { takenAt: LEVEL })
   ],
   equipmentCards: [
     { id: 'gear-1', name: 'Dark Vision Goggles', description: 'Found in the ruins under the lighthouse.', categoryId: 'head', bonuses: [] },

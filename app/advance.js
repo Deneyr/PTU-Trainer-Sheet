@@ -395,7 +395,7 @@ function levelWindowMarkup(){
   +'<p class="advance-note">Sets the Level to fix a mistake. The Experience Bank and every choice stay as they are.</p>'
   +`<div class="level-correction"><label class="form-field"><span>LEVEL</span><input name="level" type="number" min="1" `
   +`max="${MAX_TRAINER_LEVEL}" step="1" value="${state.level}" inputmode="numeric" required></label>`
-  +'<button type="submit">SET LEVEL</button></div></form>'+datedShareMarkup();
+  +'<button type="submit">SET LEVEL</button></div></form>'+retrainSectionMarkup();
 }
 
 onAction('click',{

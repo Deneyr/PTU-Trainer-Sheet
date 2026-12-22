@@ -40,7 +40,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.204</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.205</span>
     </div>
   </header>
   <main class="shell">
@@ -268,7 +268,7 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer">PTU v1.05 · SHEET v0.4.204</footer>
+    <footer class="system-footer">PTU v1.05 · SHEET v0.4.205</footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="window-body">
@@ -333,6 +333,15 @@
         <button class="window-close" type="button" data-close-level aria-label="Close">×</button>
       </header>
       <div id="levelContent" class="level-content"></div>
+    </div>
+  </dialog>
+  <dialog id="retrainDialog" class="window advance-window" aria-labelledby="retrainTitle">
+    <div class="window-body">
+      <header class="window-head">
+        <div><span class="eyebrow">RETRAINING · CORE P. 22</span><h2 id="retrainTitle">Retraining</h2></div>
+        <button class="window-close" type="button" data-close-retrain aria-label="Close">×</button>
+      </header>
+      <div id="retrainContent" class="advance-content"></div>
     </div>
   </dialog>
   <dialog id="advanceDialog" class="window advance-window" aria-labelledby="advanceTitle">
@@ -447,6 +456,7 @@
   <script src="app/history.js"></script>
   <script src="app/retraining.js"></script>
   <script src="app/advance.js"></script>
+  <script src="app/retrain-window.js"></script>
   <script src="app/species.js"></script>
   <script src="app/element-rules.js"></script>
   <script src="app/feature-rules.js"></script>

@@ -1,3 +1,6 @@
+## v0.4.205
+- Retraining (Core p. 22): the Level window has a RETRAINING section, which lists by Level the choices made while their Level was guided, each with its cost in Trainer Experience. One that another choice still needs is LOCKED, with what needs it.
+- RETRAIN opens a window that quotes the book, asks whether the GM agrees and whether the choice was used for a permanent effect, and lists what could take its place at that Level. Once answered and chosen, the Experience Bank pays, and the replacement takes the place and the Level of the choice. The choices made freely are changed in the tabs, as before.
 ## v0.4.204
 - No visible change yet: the sheet can retrain a dated choice (Core p. 22). What takes its place is judged with the Trainer of its Level: an Edge for an Edge; a Class, a Feature of a Class, a General Feature or one more Rank for a Feature; another Stat for a Stat point, which keeps the limits of its Level. The replacement keeps the place and the Level of the choice, the Experience Bank pays, and what was picked through a Feature goes with it. The player first answers the question of the book: was it used for a permanent effect, and does the GM agree?
 ## v0.4.203

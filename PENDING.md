@@ -10,7 +10,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 `data/coverage.yaml` lists them page by page, with what each one waits for:
 
-- **retraining**, **combat**, **contests**: to transcribe with that part of the sheet.
+- **combat**, **contests**: to transcribe with that part of the sheet.
 
 ## Once Trainers record their own Moves
 

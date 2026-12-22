@@ -167,10 +167,3 @@ function datedShare(){
  const dated=datedTypes().flatMap(type=>state[type].filter(usesSlot).flatMap(entryLevels)).length+state.statLog.length;
  return {dated,total:edgesUsingSlots().length+regular+training+points};
 }
-// In the Level window: how much of the order the sheet can check.
-function datedShareMarkup(){
- const {dated,total}=datedShare();
- return '<section class="level-section"><h3>ORDER OF CHOICES</h3>'
-  +`<p class="advance-note">${dated} of ${total} choices are dated: those made while their Level was guided, after START CREATION `
-  +'or LEVEL UP. The sheet checks their order; the others count as made before them.</p></section>';
-}

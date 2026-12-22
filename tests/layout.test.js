@@ -532,5 +532,26 @@ test('the page in a browser', { skip }, async t => {
     assert.equal(await site.run(button), '');
   });
 
+  await t.test('a dated choice is retrained from the Level window, once the question of the book is answered (Core p. 22)', async () => {
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
+    const apply = "document.querySelector('[data-retrain-apply]').disabled";
+    // The demonstration Trainer has three dated choices: Arcane Training at Level 19, Kip Up and a point of Speed at Level 20.
+    await site.load(trainer);
+    await open('trainerHud', 1440);
+    await click('#levelDisplay');
+    assert.match(await site.run("$('levelContent').textContent"), /RETRAINING[\s\S]*BANK 4 XP[\s\S]*Level 19[\s\S]*Arcane Training[\s\S]*Level 20/);
+    await click('[data-retrain-open="0"]');
+    assert.deepEqual(await site.run(`[$('retrainDialog').open,$('levelDialog').open,$('retrainTitle').textContent,${apply}]`),
+      [true, false, 'Arcane Training · Level 19', true], 'nothing is retrained before an answer and a choice');
+    await click('[data-retrain-pick="0"]');
+    assert.equal(await site.run(apply), true, 'a replacement alone is not enough');
+    await click('[data-retrain-confirm]');
+    const replacement = await site.run('retraining.offer[0].name');
+    await click('[data-retrain-apply]');
+    assert.deepEqual(await site.run("[state.experience,state.features.at(-1).name,state.features.at(-1).takenAt,$('levelDialog').open]"),
+      [2, replacement, 19, true], 'the bank pays, and the replacement takes the Level of the choice');
+    await site.run("$('levelDialog').close()");
+  });
+
   assert.deepEqual(site.errors, [], 'errors of the page');
 });

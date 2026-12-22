@@ -17,7 +17,7 @@
     - { pages: 16, topic: Derived Stats and Weight Class, status: applied, where: "capability-engine.js, app/trainer-values.js, app/trainer.js, data/01-core/capabilities.yaml" }
     - { pages: 17–18, topic: "Description, starting Pokémon and money, quick-start steps", status: applied, where: "app/state.js, app/trainer.js" }
     - { pages: 19–21, topic: Character Advancement, status: applied, where: progression-engine.js }
-    - { pages: 22, topic: Retraining, status: missing, until: retraining }
+    - { pages: 22, topic: Retraining, status: applied, where: "progression-engine.js, app/retraining.js, app/retrain-window.js" }
     - { pages: 23–32, topic: "Tips for new players, Trainer archetypes", status: none }
     - { pages: 33–34, topic: "Skills: Ranks, dice and Difficulty Checks", status: transcribed, also: Ranks are applied by skill-edge-engine.js }
     - { pages: 35–51, topic: "The 17 Skills: their uses and Edges", status: transcribed }

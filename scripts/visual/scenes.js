@@ -29,7 +29,10 @@ const DIALOGS = {
   wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`,
   // After Level 1, the window of the Level up. Its step of Features has the longest lists.
   creation: `${show('trainerHud')};openAdvance();showAdvanceStep(2)`,
-  level: `${show('trainerHud')};openLevel()`
+  level: `${show('trainerHud')};openLevel()`,
+  // The Retraining of the first dated choice that can be retrained, a replacement chosen.
+  retrain: `${show('trainerHud')};openRetrain(retrainChoices().findIndex(choice=>!retrainStatus(choice).blockers.length));`
+    + 'retraining.pick=0;retraining.confirmed=true;renderRetrainDialog()'
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
 const RESET = "if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
