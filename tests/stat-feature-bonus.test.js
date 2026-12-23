@@ -2,7 +2,7 @@ const fs=require('fs');
 const vm=require('vm');
 const assert=require('assert');
 const {withCalls}=require('./helpers/app-functions.js');
-const engine={window:{}};for(const file of ['specialization-engine.js','feature-engine.js','progression-engine.js'])vm.runInNewContext(fs.readFileSync(file,'utf8'),engine);
+const engine={window:{}};for(const file of ['specialization-engine.js','feature-engine.js','progression-engine.js','trainer-engine.js'])vm.runInNewContext(fs.readFileSync(file,'utf8'),engine);
 const STAT_NAMES=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
 const classes=[
  {id:'capture-specialist',name:'Capture Specialist',tags:['Class','+Speed']},
@@ -42,8 +42,10 @@ const state={level:3,stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special
 ]};
 const equipmentBonuses=Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]));
 const ctx={prunePicks(){},rank:()=>6,STAT_NAMES,EQUIPMENT_SLOTS:[{id:'head'}],state,catalogFor:kind=>kind==='classes'?classes:features,listFeature:id=>features.find(x=>x.id===id),window:{...engine.window,PTU_CATALOG:{classFeatureTrees:{'capture-specialist':['capture-specialist-root'],'aura-guardian':['aura-guardian-root'],'type-ace':['type-ace-root'],'druid':['druid-root']}},PTUEquipmentEngine:{calculateBonuses:()=>equipmentBonuses,equipmentEffects:()=>({stats:Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]))})}},esc:String,prereqStatus:(item,{rank})=>({ok:rank<3,missing:[],reason:'Rank '+rank+' refused'}),milestoneChoices:()=>[]};
-const tested='statTagOptions,statTagBonuses,statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,statAllocation,statChoiceMissing,statChoiceControl,classChoiceIssue,rankControl,stepFeatureRank';
-const helpers=vm.runInNewContext(`${withCalls(tested.split(','),Object.keys(ctx))}\n({${tested}})`,ctx);
+const tested='statFeatureBonuses,effectiveStats,allocatedStatValue,allocatedStatExtra,statAllocation,statChoiceMissing,statChoiceControl,classChoiceIssue,rankControl,stepFeatureRank';
+// The tags are read by the engine, and the Trainer by the sheet.
+const helpers={...vm.runInNewContext(`${withCalls(tested.split(','),Object.keys(ctx))}\n({${tested}})`,ctx),
+  statTagOptions:engine.window.PTUTrainerEngine.statTagOptions,statTagBonuses:engine.window.PTUTrainerEngine.statTagBonuses};
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Any Stat'])),STAT_NAMES,'+Any Stat exposes all six Trainer Combat Stats');
 assert.deepStrictEqual(Array.from(helpers.statTagOptions(['+Attack or Special Attack'])),['Attack','Special Attack'],'alternative Stat tags expose only the two allowed Stats');
 const bonuses=helpers.statFeatureBonuses();

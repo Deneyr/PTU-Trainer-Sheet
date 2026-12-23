@@ -9,7 +9,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const window = {};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'equipment-engine.js'), 'utf8'), { window });
+for (const file of ['equipment-engine.js', 'trainer-engine.js']) vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), { window });
 const engine = window.PTUEquipmentEngine;
 const plain = value => JSON.parse(JSON.stringify(value));
 const item = id => { const found = catalog.items.find(entry => entry.id === id); assert.ok(found, id); return found; };

@@ -1,3 +1,6 @@
+## v0.4.207
+- With 8 or 9 Injuries, the Trainer's Hit Points could lose one point too many: 8 Injuries on 50 Hit Points left 9 instead of 10 (Core p. 250).
+- No other visible change: the figures of the Trainer (Stat tags, Stats with their bonuses, Hit Points, Action Points and Evasion) are worked out by a new engine, `trainer-engine.js`, that other projects can use.
 ## v0.4.206
 - ⇪ IMPORT, on the Pokémons & Party tab, reads one or several Pokémon files exported from another site (JSON). Each Pokémon keeps its species, nickname, gender, Nature, Stat points, Abilities, Moves, Skills set by the GM, held item and damage, and joins the party, or the storage once it is full. What the file leaves out is assumed as for a Pokémon caught: the least Experience of its Level (Core p. 203), Loyalty 2 (Core p. 210) and no Injury.
 - A report lists, for each one, what was taken, what was assumed and what was left out (Poké Edges, the changes the other site makes to a Move, its Stat bonuses), with SELECT to open its dossier. A file whose species isn't in the rules of the Trainer is refused, and named.

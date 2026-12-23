@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const window = {};
-for (const file of ['catalog.js', 'capability-engine.js', 'skill-edge-engine.js']) {
+for (const file of ['catalog.js', 'capability-engine.js', 'skill-edge-engine.js', 'trainer-engine.js']) {
   vm.runInNewContext(read(file), { window });
 }
 const { PTUCapabilityEngine: engine, PTUSkillEdgeEngine: skillEngine, PTU_CATALOG: catalog } = window;

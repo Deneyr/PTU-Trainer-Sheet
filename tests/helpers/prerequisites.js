@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = require('./app-source.js');
 const { withCalls } = require('./app-functions.js');
 const window = {};
-for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'trainer-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 // What a test can call.

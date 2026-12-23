@@ -115,7 +115,7 @@ function choiceFacts({rank,classChoice,ability,matches,skills,tags=[]}){
 
 // The Stat chosen at each Rank is stored under its own key.
 function statChoiceMissing(item,entry){
- const options=statTagOptions(item?.tags),{rankOf,statChoiceKey}=window.PTUFeatureEngine;
+ const options=window.PTUTrainerEngine.statTagOptions(item?.tags),{rankOf,statChoiceKey}=window.PTUFeatureEngine;
  if(!options.length)return false;
  const chosen=Array.from({length:rankOf(item,entry)},(_,offset)=>entry?.[statChoiceKey(offset+1)]);
  return chosen.some(stat=>!options.includes(stat));
@@ -128,7 +128,7 @@ function statField({type,index,key,caption,hint,stats,amount,chosen}){
  </label>`;
 }
 function statChoiceControl(item,entry,type,index){
- const stats=statTagOptions(item?.tags);
+ const stats=window.PTUTrainerEngine.statTagOptions(item?.tags);
  if(!stats.length)return '';
  const {maxRank,rankOf,statChoiceKey}=window.PTUFeatureEngine,isRanked=maxRank(item)>1;
  return Array.from({length:rankOf(item,entry)},(_,offset)=>{

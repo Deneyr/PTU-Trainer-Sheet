@@ -44,68 +44,37 @@ function virtuosoText(counted,dice){
 
 // ---------- Stats
 
-// The Stats that a tag such as [+Speed], [+Attack or Special Attack] or [+Any Stat] names.
-function statsOfTag(tag){
- const text=String(tag).replace(/[\[\]]/g,'').trim();
- if(!text.startsWith('+'))return [];
- if(/^\+Any Stat$/i.test(text))return STAT_NAMES;
- const stats=text.slice(1).split(/\s+or\s+/i).map(name=>STAT_NAMES.find(stat=>sameName(stat,name)));
- return stats.every(Boolean)?stats:[];
-}
-// The Stats to choose from, when a tag leaves the choice.
-function statTagOptions(tags){
- return [...new Set((tags||[]).map(statsOfTag).filter(stats=>stats.length>1).flat())];
-}
-function statTagBonuses(tags,choice){
- const bonuses=Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]));
- for(const stats of (tags||[]).map(statsOfTag)){
-  const raised=stats.length===1?stats[0]:stats.find(stat=>stat===choice);
-  if(raised)bonuses[raised]++;
- }
- return bonuses;
-}
 // Milestones where the Trainer took something else than Stat points, for Features that then give a Stat bonus.
 function milestoneStatLevels(item){
  if(!item?.milestoneStats)return [];
  return milestoneChoices().map(({level})=>level).filter(level=>['edges','feature'].includes(state.statMilestones?.[level]));
 }
+// What the Stat tags of the Classes and Features add (Core p. 58), worked out by the engine from the catalogue elements of the Trainer.
 function statFeatureBonuses(){
- const {rankOf,statChoiceKey}=window.PTUFeatureEngine,total=Object.fromEntries(STAT_NAMES.map(stat=>[stat,0]));
- const add=(tags,choice)=>{
-  const bonuses=statTagBonuses(tags,choice);
-  STAT_NAMES.forEach(stat=>{total[stat]+=bonuses[stat];});
- };
- // The tags of a Class choice apply to every Feature of that Class, and each Rank applies all tags again.
- const rootIds=new Set(),choiceTags=new Map();
+ const {rankOf,statChoiceKey}=window.PTUFeatureEngine,rootIds=new Set(),classes=[],classIndex=new Map();
  for(const entry of state.classes){
   const cls=classOf(entry);
   if(!cls)continue;
   rootIds.add(classRootFeature(cls)?.id);
-  choiceTags.set(entry,classChoiceOptions(cls,entry).flatMap(option=>option.tags||[]));
-  add([...cls.tags,...choiceTags.get(entry)],entry.statChoice||'');
+  classIndex.set(entry,classes.length);
+  classes.push({tags:cls.tags,choiceTags:classChoiceOptions(cls,entry).flatMap(option=>option.tags||[]),statChoice:entry.statChoice});
  }
- for(const entry of state.features){
-  const item=featureOf(entry);
-  if(!item||rootIds.has(item.id))continue;
-  const tags=[...(item.tags||[]),...(choiceTags.get(classEntryOf(item,entry))||[])];
-  for(let number=1;number<=rankOf(item,entry);number++)add(tags,entry[statChoiceKey(number)]||'');
-  for(const level of milestoneStatLevels(item)){
-   const stat=entry[`milestoneStat${level}`],{options,amount}=item.milestoneStats;
-   if(options.includes(stat))total[stat]+=amount;
-  }
- }
- return total;
+ const features=state.features.map(entry=>({entry,item:featureOf(entry)})).filter(({item})=>item&&!rootIds.has(item.id))
+  .map(({entry,item})=>({
+   tags:item.tags,classIndex:classIndex.get(classEntryOf(item,entry)),
+   statChoices:Array.from({length:rankOf(item,entry)},(_,index)=>entry[statChoiceKey(index+1)]),
+   milestoneStats:milestoneStatLevels(item).map(level=>({...item.milestoneStats,stat:entry[`milestoneStat${level}`]}))
+  }));
+ return window.PTUTrainerEngine.featureStatBonuses({classes,features});
 }
-// What a Stat starts from, before any point (Core pp. 12–15).
-function baseStat(name){return name==='HP'?10:5;}
 function allocatedStatValue(name){
  const value=Number(state.stats?.[name]);
- return Number.isFinite(value)?value:baseStat(name);
+ return Number.isFinite(value)?value:window.PTUTrainerEngine.baseStat(name);
 }
-function allocatedStatExtra(name){return allocatedStatValue(name)-baseStat(name);}
+function allocatedStatExtra(name){return allocatedStatValue(name)-window.PTUTrainerEngine.baseStat(name);}
 function effectiveStats(){
- const bonuses=statFeatureBonuses(),gear=equipmentStatBonuses();
- return Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatValue(stat)+bonuses[stat]+gear[stat]]));
+ const allocated=Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatValue(stat)]));
+ return window.PTUTrainerEngine.effectiveStats(allocated,statFeatureBonuses(),equipmentStatBonuses());
 }
 // The Stat points spent in each Stat, above what it starts from.
 function statExtras(){return Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatExtra(stat)]));}
@@ -125,23 +94,17 @@ function trainerChoicesLeft(){
 
 // ---------- Hit Points, Action Points, Capabilities and Evasion (Core p. 16)
 
-function maxHP(){return state.level*2+effectiveStats().HP*3+10;}
-// Each Injury takes away a tenth of the maximum (Core p. 250).
-function effectiveMaxHP(){
- const injuries=clamp(Math.floor(Number(state.injuries)||0),0,9);
- return Math.max(0,Math.floor(maxHP()*(1-injuries/10)));
-}
-function apMax(){return 5+Math.floor(state.level/5);}
+function maxHP(){return window.PTUTrainerEngine.hitPoints(state.level,effectiveStats().HP);}
+function effectiveMaxHP(){return window.PTUTrainerEngine.injuredHitPoints(maxHP(),state.injuries);}
+function apMax(){return window.PTUTrainerEngine.actionPoints(state.level);}
 function trainerCapabilities(){
  const edges=catalogFor('edges').filter(item=>state.edges.some(entry=>sameName(entry?.name,item.name)));
  const features=[...ownedFeatureIds()].map(listFeature);
  const sources=[...edges,...features,...trainerAbilities().keys(),...trainerMoves().keys(),equipmentEffects()];
  return window.PTUCapabilityEngine.calculate(effectRanks(),sources,trainerEvasion(effectiveStats()));
 }
-// Stats give at most +6 Evasion. An Ability such as Instinct or a Shield adds to it, but Evasion from all sources never raises an
-// Accuracy Check by more than +9 (Core p. 234).
+// Abilities such as Instinct and the equipped gear add to the Evasion that the Stats give.
 function trainerEvasion(stats){
  const bonus=[...trainerAbilities().keys()].reduce((sum,ability)=>sum+(ability.evasionBonus||0),equipmentEffects().evasion);
- const evasion=name=>Math.min(9,Math.min(6,Math.floor(stats[name]/5))+bonus);
- return {physical:evasion('Defense'),special:evasion('Special Defense'),speed:evasion('Speed')};
+ return window.PTUTrainerEngine.evasion(stats,bonus);
 }

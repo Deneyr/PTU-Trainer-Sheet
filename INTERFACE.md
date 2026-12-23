@@ -15,7 +15,7 @@ The repository has no licence file yet. The catalogue holds the text of the PTU 
 | Part | Files | State |
 |---|---|---|
 | Rules data | `catalog.js` (browser), `catalog.json` (plain JSON) | Usable |
-| Rules engines | the thirteen `*-engine.js` at the root | Usable, pure functions |
+| Rules engines | the fourteen `*-engine.js` at the root | Usable, pure functions |
 | Saved Trainer | the JSON that EXPORT writes | Usable, not yet versioned |
 | Panels (markup and styles) | `app/`, `styles.css` | **Planned**: not separable yet |
 | Who may change what | `app/actions.js` | **Planned** |
@@ -42,6 +42,7 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 |---|---|---|---|
 | `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person) | — |
 | `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, what is left to choose (`choicesLeft`), what the Levels of the dated choices break (`datedProblems`), what Retraining costs (`retrainCost`, `RETRAIN_COSTS`) and where a dated Stat point can move (`statMoveTargets`), and the Maximum Level (`MAX_LEVEL`) | 13–15, 19–22 |
+| `PTUTrainerEngine` | `trainer-engine.js` | The figures of a Trainer from numbers and tags: the Stats of a Stat tag (`statsOfTag`, `statTagOptions`, `statTagBonuses`), what the tags of Classes and Features add (`featureStatBonuses`), the Stats with their bonuses, Hit Points and Injuries, Action Points, Evasion |
 | `PTUSkillEdgeEngine` | `skill-edge-engine.js` | Skill Ranks raised by Edges, Virtuoso, flat Skill Check bonuses | 33–34 |
 | `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer, and those left to choose | 13–14 |
 | `PTUCapabilityEngine` | `capability-engine.js` | Power, jumps, movement, Throwing Range, Weight Class | 16 |
@@ -62,7 +63,7 @@ Some rules depend on the Game Master or on the situation. The engines never deci
 
 ### Rules still in the sheet
 
-Some rules still live in `app/` and read the sheet's saved Trainer instead of an argument: Trainer Hit Points and Action Points, effective Stats, the Abilities, Moves and Capabilities of a Trainer, the context of prerequisites, and the view of a Pokémon (`app/trainer-values.js`, `app/trainer-elements.js`, `app/prerequisites.js`, `app/pokemon/view.js`). **Planned**: they will move into engines, one at a time.
+Some rules still live in `app/` and read the sheet's saved Trainer instead of an argument: the Abilities, Moves and Capabilities of a Trainer, the context of prerequisites, and the view of a Pokémon (`app/trainer-values.js`, `app/trainer-elements.js`, `app/prerequisites.js`, `app/pokemon/view.js`). **Planned**: they will move into engines, one at a time.
 
 ## The saved Trainer
 

@@ -34,7 +34,7 @@ Node 22+, and Google Chrome for the layout test and the visual comparison. On th
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the thirteen engines → `app/` (`state.js` first, `start.js` last)
+`assets/backgrounds/manifest.js` → `catalog.js` → the fourteen engines → `app/` (`state.js` first, `start.js` last)
 
 The functions of one file can call those of any other, as everything is loaded before `app/start.js` starts the page. Only what runs while a file loads (constants, `addEventListener`) needs the files before it.
 
@@ -51,6 +51,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses, applies the effects of linked items, and gives the attacks of Weapons |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement, Throwing Range and Weight Class. Edges declare `capabilityBonuses`, `capabilityPerEvasion` or `capabilitySkillSubstitute` in the catalogue |
 | `progression-engine.js` | `PTUProgressionEngine`: milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, and what is left to choose |
+| `trainer-engine.js` | `PTUTrainerEngine`: Stat tags, the Stats with their bonuses, Hit Points and Injuries, Action Points and Evasion of a Trainer |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
@@ -64,7 +65,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/wallpaper.js` | Background image, logo, and the images chosen by the player |
 | `app/acquisitions.js`, `choices.js`, `picks.js` | Entries of the Classes and Features, the options and Ranks chosen with them, and the elements they let pick |
 | `app/prerequisites.js` | `prerequisiteContext()`, `prereqStatus()` |
-| `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion) |
+| `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion), read from `state` and the catalogue for the engines |
 | `app/skills.js`, `profile.js`, `trainer.js` | The Trainer tab: Skill Matrix; profile; Experience, Combat Stats, derived values and Hit Points |
 | `app/builds.js` | What the lists of Classes, Edges and General Features share: `renderEntries()`, how an entry is judged (`judgeEntry()`), its card, and adding or removing one |
 | `app/classes.js`, `class-tree.js`, `edges.js`, `general-features.js` | How each list is drawn. Only the selected Class is, with its tree |
@@ -185,7 +186,7 @@ Objects and relations share a file but are separate concepts: a link is written 
 5. In progress: custom versions (`from` in `data/trunk.yaml`, guide in `data/README.md`). Two friends of the user each have one, based on the homebrew and unrelated to each other. They add, change and remove anything the database holds, are written in YAML by hand or transcribed here from their text, and are public (decided by the user). One version per character, and no custom version on another. Their texts are still to come. Custom ids are prefixed with the version id; the build refuses the same new id in two versions.
 6. Formulas in the data, such as that of the Hit Points, so that a version can replace them. Until then, a custom rule of this kind goes in `PENDING.md`.
 
-The technical debt comes before the next rules (decided by the user): `TECHNICAL_DEBT.md` lists it, with its plan in four lots. Add to that list any display defect you notice.
+The technical debt comes before the next rules (decided by the user): `TECHNICAL_DEBT.md` lists it, with its plan: its first four lots are done, and the next one moves the rules still in `app/` into engines (agreed with the user, in four lots). Add to that list any display defect you notice.
 
 Each character stores its rules version; the site setting is only the default for new ones. Packs will be stacked in the browser by a pure engine. Elements removed by a version are flagged on the character, never deleted.
 

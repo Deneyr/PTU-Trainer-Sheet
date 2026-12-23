@@ -26,6 +26,11 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
    3. Done: the other tabs and the base, moved as they are. `app.js` is gone, and the tests find functions by name.
    4. Done (v0.4.190): the large shared listeners (clicks, changes, typing) are small functions, kept with their tab and run by `app/actions.js`.
    5. Done: readable lines, file by file. `tests/line-length.test.js` refuses lines over 150 characters (there were 211, the longest of 943). Done (v0.4.191): Classes, Features, Edges and prerequisites. Done (v0.4.192): the Trainer tab, the rules, the species, and the state, lookups and wallpaper. Done (v0.4.193): Equipment & Moves, and Inventory & Notes. Done (v0.4.194): the Pokémons & Party tab, with the dossier in a file of its own, the form of a Pokémon, and the Class tree. Done (v0.4.195): the windows of the Pokémon (Abilities and Moves, Poké Edges, Features, growth, training, eggs, captures).
+5. **The rules still in `app/` move into engines**, so that other projects can use them and a rules version can later replace a formula (step 6 of the roadmap). Each step moves without rewriting, and the functions of `app/` only read the Trainer and the catalogue for the engine. Four steps:
+   1. Done (v0.4.207): the figures of the Trainer (`app/trainer-values.js`), in `trainer-engine.js`: Stat tags, the Stats with their bonuses, Hit Points and Injuries, Action Points and Evasion. The Injuries are counted in whole numbers: 8 of them on 50 Hit Points left 9 instead of 10.
+   2. The Abilities, Moves and Special Capabilities of the Trainer (`app/trainer-elements.js`), in the same engine.
+   3. The context of prerequisites (`app/prerequisites.js`), built from a given Trainer instead of `state`.
+   4. The rules of the view of a Pokémon (`app/pokemon/view.js`) and the conversion of an imported file, in `pokemon-engine.js`.
 
 Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.
 

@@ -11,7 +11,7 @@ const { catalogAt, startingVersion } = globalThis.PTUVersionEngine;
 
 const published = loadCatalog(), homebrew = catalogAt(published, 'homebrew');
 const window = {};
-vm.runInNewContext(fs.readFileSync('capability-engine.js', 'utf8'), { window });
+for (const file of ['capability-engine.js', 'trainer-engine.js']) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
 const find = (kind, id, catalog = homebrew) => catalog[kind].find(item => item.id === id);
 
 test('the homebrew is published after the base version, which an existing save keeps', () => {
