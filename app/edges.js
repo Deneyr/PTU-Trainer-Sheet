@@ -27,6 +27,10 @@ const SKILL_EDGE_FIELDS={
   {key:'skillNameB',caption:'SECOND SKILL · +2',hint:'Second Skill receiving +2',prompt:'Choose Skill…'}
  ]
 };
+// Where an entry keeps what its Edge asks for: the fields above, or the Type of Elemental Connection (elementalTypeField()).
+function edgeOptionKeys(item){
+ return item?.name==='Elemental Connection'?['type']:(SKILL_EDGE_FIELDS[item?.name]||[]).map(({key})=>key);
+}
 
 function drawEdges(entries){
  $('edgesList').innerHTML=Object.keys(EDGE_CATEGORIES).map(category=>edgeCategory(category,entries)).join('');

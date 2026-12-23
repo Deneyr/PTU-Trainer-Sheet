@@ -91,8 +91,35 @@ test('The sheet counts what is left as its lists count their slots', () => {
   assert.deepEqual([left.edges, left.bonusEdges.map(bonus => bonus.level), left.features, left.trainingFeatures], [2, [2], 4, 1]);
   assert.ok(sheet.edgeIssues().some(issue => issue.includes('(2 missing)')));
   assert.ok(sheet.featureIssues().some(issue => issue.includes('(4 missing)')));
-  assert.deepEqual({ ...left.skills }, { Adept: 0, Novice: 0, Pathetic: 0 }, 'the Background is only asked at Level 1');
+  assert.deepEqual({ ...left.skills }, { Adept: 1, Novice: 1, Pathetic: 3 }, 'the Background is asked at every Level (decided by the user)');
   assert.deepEqual({ ...trainer().trainerChoicesLeft().skills }, { Adept: 1, Novice: 1, Pathetic: 3 });
+});
+
+test('An option still empty in what is taken is a choice left; a wrong one is a problem', () => {
+  const options = sheet => ({ ...sheet.trainerChoicesLeft().options });
+  const sheet = trainer({
+    edges: ['Basic Skills', 'Elemental Connection'], classes: ['Mentor', 'Aura Guardian'],
+    features: [{ name: 'The Power of Aura', featureId: 'aura-guardian-the-power-of-aura', rank: 2 }]
+  });
+  /* The Skill and the Type of the Edges. The two Mentor Skills; the Stat and the two Moves of Aura Guardian; for each of the two
+   * Ranks of The Power of Aura, a Stat and an Ability. */
+  assert.deepEqual(options(sheet), { edges: 2, features: 9 });
+  // 2 Edges, the Training Feature, 10 Stat points, 5 Background Skills and 11 options.
+  assert.equal(sheet.trainerChoicesLeft().count, 29, 'they count in what is left');
+  Object.assign(sheet.state.edges[0], { skillName: 'Combat' });
+  Object.assign(sheet.state.classes[0], { choice: 'Charm', choice2: 'Intimidate', choice3: 'Intuition' });
+  Object.assign(sheet.state.classes[1], { statChoice: 'Attack' });
+  Object.assign(sheet.state.features[0], { statChoice: 'Attack' });
+  assert.deepEqual(options(sheet), { edges: 1, features: 5 }, 'a third Mentor Skill is no choice left');
+});
+
+test('A wrong Background is a problem at every Level, which holds LEVEL UP back (decided by the user)', () => {
+  const background = { Combat: 'Adept', Focus: 'Novice', Guile: 'Pathetic', Charm: 'Pathetic', Stealth: 'Pathetic' };
+  const problems = skills => [...trainer({ level: 12, skills, realRanks: true }).trainerProblemGroups().skills];
+  assert.deepEqual(problems(background), []);
+  assert.deepEqual(problems({ ...background, Focus: 'Adept' }), [
+    'Background: choose exactly 1 Skill at Adept Rank (currently 2).', 'Background: choose exactly 1 different Skill at Novice Rank (currently 0).'
+  ]);
 });
 
 test('Weight Class follows Core pp. 16 and 342', () => {

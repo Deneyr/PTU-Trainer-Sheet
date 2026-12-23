@@ -57,16 +57,16 @@ function skillRankBox(name,index,base,dice){
   aria-label="Set ${esc(name)} base rank to ${RANKS[index]}" aria-pressed="${index===base-1}"
   title="${RANKS[index]}${isBoosted?' · Granted by Skill Edge':''}"></button>`;
 }
-// The Background Skills are only judged at Level 1.
+// The base Ranks chosen in the matrix are the Background, judged at every Level (decided by the user).
 function backgroundCheck(){
- return window.PTUSkillCreationEngine.validate({skills:state.skills,skillNames:SKILLS.map(([name])=>name),level:state.level});
+ return window.PTUSkillCreationEngine.validate({skills:state.skills,skillNames:SKILLS.map(([name])=>name)});
 }
 function renderSkillCreation(){
- const {applicable,valid,summary,issues}=backgroundCheck();
+ const {valid,summary,issues}=backgroundCheck();
  const panel=$('skillCreationValidation'),rule='One Adept, one Novice, three Pathetic; all remaining Skills Untrained.';
  const report=valid?`<span>${esc(summary)} ${rule}</span>`:issues.map(issue=>problemLine(issue)).join('');
  panel.className=`skill-creation-validation ${valid?'is-valid':'is-invalid'}`;
- panel.innerHTML=applicable?`<strong>STARTING SKILLS · ${valid?'VALID':'INVALID'}</strong>${report}`:'';
+ panel.innerHTML=`<strong>BACKGROUND SKILLS · ${valid?'VALID':'INVALID'}</strong>${report}`;
 }
 
 // The Background Rank of a Skill: the one of the box pressed.

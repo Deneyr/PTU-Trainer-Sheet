@@ -9,7 +9,7 @@ const { declaration, withCalls } = require('./helpers/app-functions.js');
 
 const window = {};
 for (const file of ['catalog.js', ...fs.readdirSync('.').filter(name => name.endsWith('-engine.js'))]) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
-const CONSTANTS = ['RANKS', 'SKILLS', 'STAT_NAMES', 'STAT_LABELS', 'RANK_SKILL_EDGES', 'esc'];
+const CONSTANTS = ['RANKS', 'SKILLS', 'STAT_NAMES', 'STAT_LABELS', 'RANK_SKILL_EDGES', 'RANK_EDGE_FIELDS', 'SKILL_EDGE_FIELDS', 'esc'];
 const TESTED = ['renderSkills', 'renderStats', 'renderDerived', 'renderProfile'];
 const ZERO_STATS = { HP: 0, Attack: 0, Defense: 0, 'Special Attack': 0, 'Special Defense': 0, Speed: 0 };
 
@@ -51,12 +51,15 @@ test('a Skill shows its dice, the Rank that Skill Edges give in gold, and what V
   assert.match(master, /skill-dice"[^>]*>6d6</, 'the dice stay those of Master');
 });
 
-test('the starting Skills are only judged at Level 1 (Core p. 13)', () => {
-  const start = draw({ skills: { Combat: 'Adept', Focus: 'Novice', Guile: 'Pathetic', Charm: 'Pathetic', Stealth: 'Pathetic' } });
-  assert.match(start.skillCreationValidation, /^<strong>STARTING SKILLS · VALID<\/strong>/);
+test('the base Ranks of the matrix are the Background, judged at every Level (Core p. 13, decided by the user)', () => {
+  const background = { Combat: 'Adept', Focus: 'Novice', Guile: 'Pathetic', Charm: 'Pathetic', Stealth: 'Pathetic' };
+  const start = draw({ skills: background });
+  assert.match(start.skillCreationValidation, /^<strong>BACKGROUND SKILLS · VALID<\/strong>/);
   assert.equal(start.page.skillCreationValidation.className, 'skill-creation-validation is-valid');
-  assert.match(draw().skillCreationValidation, /STARTING SKILLS · INVALID/);
-  assert.equal(draw({ level: 2 }).skillCreationValidation, '');
+  assert.match(draw().skillCreationValidation, /BACKGROUND SKILLS · INVALID/);
+  assert.match(draw({ level: 2 }).skillCreationValidation, /BACKGROUND SKILLS · INVALID/);
+  assert.match(draw({ level: 12, skills: { ...background, Combat: 'Expert' } }).skillCreationValidation, /no Skill may start above Adept/);
+  assert.match(draw({ level: 12, skills: background }).skillCreationValidation, /BACKGROUND SKILLS · VALID/);
 });
 
 test('the Combat Stats count the points, and the milestones ask for their choice (Core pp. 15, 19)', () => {

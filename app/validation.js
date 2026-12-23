@@ -6,13 +6,19 @@ function renderValidation(type){
 }
 /* Every confirmed problem of the build: what the Trainer tab and the lists report, the Skill Edges that break a rule, and the entries
  * whose prerequisites are confirmed unmet or whose Level isn't reached. What the sheet can't judge (“to check”) isn't one. */
-function trainerProblems(){
- const edgeProblems=skillEdgeProblems();
- const entries=['classes','edges','features'].flatMap(type=>state[type].map((entry,index)=>judgeEntry(type,entry,index)));
- const unmet=entries.filter(judged=>judged.item&&(isUnmet(judged)||judged.tooEarly)).map(({item})=>`${item.name}: prerequisites not met.`);
- return [
-  ...statIssues(statAllocation()),...classIssues(),...edgeIssues(),...featureIssues(),...edgeProblems.filter(Boolean),...unmet
- ];
+function trainerProblems(){return Object.values(trainerProblemGroups()).flat();}
+/* The same, by the step of the CREATION and LEVEL UP windows that shows them: skills (the Background), milestones, edges, features
+ * and stats. The Combat Stats panel shows the milestones with the stats. */
+function trainerProblemGroups(){
+ const unmet=type=>state[type].map((entry,index)=>judgeEntry(type,entry,index))
+  .filter(judged=>judged.item&&(isUnmet(judged)||judged.tooEarly)).map(({item})=>`${item.name}: prerequisites not met.`);
+ const milestones=milestoneIssues();
+ return {
+  skills:backgroundCheck().issues,milestones,
+  edges:[...edgeIssues(),...skillEdgeProblems().filter(Boolean),...unmet('edges')],
+  features:[...classIssues(),...featureIssues(),...unmet('classes'),...unmet('features')],
+  stats:statIssues(statAllocation()).filter(issue=>!milestones.includes(issue))
+ };
 }
 // How far a number of entries is from the slots of the Trainer.
 function slotDifference(count,allowed){

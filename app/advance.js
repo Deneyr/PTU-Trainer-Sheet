@@ -3,42 +3,60 @@
  * closing the window loses nothing, and the tabs stay free. The Level window beside it gives a Level by a Milestone, or corrects it. */
 
 const advanceDialog=$('advanceDialog'),levelDialog=$('levelDialog');
-// step: the index of the step shown. search: what the lists of Edges and Features are filtered by. Neither is saved.
-const advance={step:0,search:''};
+/* step: the index of the step shown. search: what the lists of Edges and Features are filtered by. background: after Level 1, the
+ * Background was wrong when the window opened: its step stays until the window closes, so that the steps don't move. Nothing is saved. */
+const advance={step:0,search:'',background:false};
 
-// The book's own words for each step, with their page.
+/* The book's own words for each step, with their page. left(left): what it still asks for, as a number; unit(left): the same in
+ * words. problems: the group of trainerProblemGroups() that it shows: a step is only done once nothing is left and none is reported. */
+function countedWord(count,word){return `${count} ${word}${count===1?'':'s'}`;}
+// The slots left of a step, then the options still empty in what it took.
+function stepUnit(slots,options){return [slots,options&&`${countedWord(options,'option')} to choose`].filter(Boolean).join(' · ');}
+const BACKGROUND_STEP={
+ title:'Background',page:13,draw:backgroundStep,problems:'skills',left:({skills})=>skills.Adept+skills.Novice+skills.Pathetic,
+ unit:left=>`${countedWord(BACKGROUND_STEP.left(left),'Skill')} left`,
+ rule:'Simply choose 1 Skill to raise to Adept Rank and 1 Skill to raise to Novice Rank. Then choose 3 Skills to lower one Rank, '
+  +'down to Pathetic. These Pathetic Skills cannot be raised above Pathetic during character creation.'
+};
+const EDGES_STEP={
+ title:'Edges',draw:edgesStep,problems:'edges',left:({edges,options})=>edges+options.edges,
+ unit:({edges,options})=>stepUnit(edges&&`${edges} of ${progressionSlots().edges} left`,options.edges)
+};
+const FEATURES_STEP={
+ title:'Features',draw:featuresStep,problems:'features',
+ left:({features,trainingFeatures,options})=>features+trainingFeatures+options.features
+};
+const STATS_STEP={
+ title:'Stats',draw:statsStep,problems:'stats',left:({stats})=>stats,unit:({stats})=>`${countedWord(stats,'point')} left`
+};
 const CREATION_STEPS=[
- {title:'Background',page:13,draw:backgroundStep,left:({skills})=>skills.Adept+skills.Novice+skills.Pathetic,
-  unit:count=>`${count} Skill${count===1?'':'s'} left`,
-  rule:'Simply choose 1 Skill to raise to Adept Rank and 1 Skill to raise to Novice Rank. Then choose 3 Skills to lower one Rank, '
-   +'down to Pathetic. These Pathetic Skills cannot be raised above Pathetic during character creation.'},
- {title:'Edges',page:13,draw:edgesStep,left:({edges})=>edges,unit:count=>`${count} of ${progressionSlots().edges} left`,
-  rule:'Starting Trainers begin with four Edges to distribute as they see fit. '
-   +'Keep in mind you cannot raise Skills above Novice at your starting level!'},
- {title:'Features',page:13,draw:featuresStep,left:({features,trainingFeatures})=>features+trainingFeatures,
-  unit:count=>`${count} left, Training included`,
+ BACKGROUND_STEP,
+ {...EDGES_STEP,page:13,rule:'Starting Trainers begin with four Edges to distribute as they see fit. '
+  +'Keep in mind you cannot raise Skills above Novice at your starting level!'},
+ {...FEATURES_STEP,page:13,
+  unit:({features,trainingFeatures,options})=>stepUnit(features+trainingFeatures&&`${features+trainingFeatures} left, Training included`,
+   options.features),
   rule:'Starting Trainers begin with four Features to distribute as they see fit. '
    +'They also choose one Training Feature to gain, regardless of prerequisites.',
   // Advice, not a rule: a Trainer may start without a Class, or with four.
   advice:{page:14,text:'Consider starting with just one or two Classes and developing within them and perhaps a General Feature.'}},
- {title:'Stats',page:15,draw:statsStep,left:({stats})=>stats,unit:count=>`${count} point${count===1?'':'s'} left`,
-  rule:'Starting Trainers begin with 10 HP and 5 points each in the rest of their Combat Stats. '
-   +'You may distribute 10 additional points among your Combat Stats, but no more than 5 points into any single stat.'}
+ {...STATS_STEP,page:15,rule:'Starting Trainers begin with 10 HP and 5 points each in the rest of their Combat Stats. '
+  +'You may distribute 10 additional points among your Combat Stats, but no more than 5 points into any single stat.'}
 ];
-// After Level 1, what each Level up gives (Core p. 19). The milestones only show once one is reached.
+/* After Level 1, what each Level up gives (Core p. 19). The milestones only show once one is reached, and the Background only while
+ * it is wrong: the base Ranks stay the Background at every Level (decided by the user). */
 const LEVEL_STEPS=[
- {title:'Milestones',page:19,draw:milestonesStep,left:({milestones})=>milestones.length,unit:count=>`${count} to choose`,
-  isOpen:()=>milestoneChoices().length>0,
+ {...BACKGROUND_STEP,isOpen:()=>advance.background},
+ {title:'Milestones',page:19,draw:milestonesStep,problems:'milestones',left:({milestones})=>milestones.length,
+  unit:({milestones})=>`${milestones.length} to choose`,isOpen:()=>milestoneChoices().length>0,
   rule:'In addition to the usual bonuses on every Level up, Trainers qualify for certain Skill Ranks '
    +'and gain other bonuses at Level milestones.'},
- {title:'Edges',page:19,draw:edgesStep,left:({edges})=>edges,unit:count=>`${count} of ${progressionSlots().edges} left`,
-  rule:'Every even Level you gain an Edge.'},
- {title:'Features',page:19,draw:featuresStep,left:({features,trainingFeatures})=>features+trainingFeatures,
-  unit:count=>`${count} left`,
+ {...EDGES_STEP,page:19,rule:'Every even Level you gain an Edge.'},
+ {...FEATURES_STEP,page:19,
+  unit:({features,trainingFeatures,options})=>stepUnit(features+trainingFeatures&&`${features+trainingFeatures} left`,options.features),
   rule:'Every odd Level you gain a Feature. Note: Unless a Feature or Edge EXPLICITLY says that you may take it multiple times, '
    +'such as a Ranked Feature, then you can only take it once!'},
- {title:'Stats',page:19,draw:statsStep,left:({stats})=>stats,unit:count=>`${count} point${count===1?'':'s'} left`,
-  rule:'Every Level you gain a Stat Point. Trainers don’t follow Base Relations, so feel free to spend these freely.'}
+ {...STATS_STEP,page:19,rule:'Every Level you gain a Stat Point. Trainers don’t follow Base Relations, so feel free to spend these freely.'}
 ];
 function advanceSteps(){return (state.level===1?CREATION_STEPS:LEVEL_STEPS).filter(step=>!step.isOpen||step.isOpen());}
 const MAX_TRAINER_LEVEL=window.PTUProgressionEngine.MAX_LEVEL;
@@ -103,6 +121,7 @@ function advanceButton(offer){
 function openAdvance(){
  state.guidedLevel=state.level;
  save();
+ advance.background=!backgroundCheck().valid;
  const left=trainerChoicesLeft(),first=advanceSteps().findIndex(step=>step.left(left)>0);
  Object.assign(advance,{step:Math.max(0,first),search:''});
  renderAdvanceDialog(left);
@@ -116,21 +135,23 @@ function renderAdvanceDialog(left=trainerChoicesLeft()){
  const step=steps[advance.step],isCreation=state.level===1;
  $('advanceEyebrow').textContent=isCreation?'CHARACTER CREATION · CORE PP. 12–15':'LEVEL UP · CORE P. 19';
  $('advanceTitle').textContent=isCreation?'New Trainer':`Level ${state.level}`;
- $('advanceContent').innerHTML=advanceStepsMarkup(steps,left)
+ $('advanceContent').innerHTML=advanceStepsMarkup(steps,left,trainerProblemGroups())
   +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${advanceAdvice(step.advice)}`
   +`${step.draw(left)}${advanceFooter(steps)}`;
  advanceDialog.scrollTop=top;
  trees().forEach((tree,index)=>{tree.scrollLeft=treeLefts[index]||0;});
  if(key)advanceDialog.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
-// The steps can be taken in any order: each one says what it still asks for.
-function advanceStepsMarkup(steps,left){
+/* The steps can be taken in any order: each one says what it still asks for, then what is wrong in it, such as a second Adept
+ * Skill or an Edge too many. problems: trainerProblemGroups(). */
+function advanceStepsMarkup(steps,left,problems){
  const item=(step,index)=>{
-  const count=step.left(left),isCurrent=index===advance.step;
-  return `<li class="${classNames(isCurrent&&'is-current',!count&&'is-done')}">`
+  const count=step.left(left),wrong=!count&&(problems[step.problems]||[]).length,isCurrent=index===advance.step;
+  const status=count?esc(step.unit(left)):wrong?`⚠ ${countedWord(wrong,'problem')}`:'✓ Done';
+  return `<li class="${classNames(isCurrent&&'is-current',!count&&!wrong&&'is-done',wrong&&'has-problem')}">`
    +`<button type="button" data-advance-step="${index}" data-focus-key="step-${index}" ${isCurrent?'aria-current="step"':''}>`
    +`<span>${index+1}.<span class="advance-step-name"> ${esc(step.title.toUpperCase())}</span></span>`
-   +`<small>${count?esc(step.unit(count)):'✓ Done'}</small></button></li>`;
+   +`<small>${status}</small></button></li>`;
  };
  return `<ol class="advance-steps">${steps.map(item).join('')}</ol>`;
 }
@@ -201,12 +222,14 @@ function byQualification(judged,isOpen=({check})=>check.ok||check.unknown){
 // ---------- Step 1: Background
 
 const BACKGROUND_RANKS=[['P','Pathetic'],['U','Untrained'],['N','Novice'],['A','Adept']];
-function backgroundStep(){
- const {counts}=backgroundCheck(),wanted={Adept:1,Novice:1,Pathetic:3};
+/* Once nothing is missing, what is still wrong is told above the Skills, such as a Skill above Adept, which the four Ranks of a row
+ * can't show. Before, the counts say it. */
+function backgroundStep(left){
+ const {counts,issues:wrong}=backgroundCheck(),wanted={Adept:1,Novice:1,Pathetic:3},issues=BACKGROUND_STEP.left(left)?[]:wrong;
  const groups=['Body','Mind','Spirit'].map(group=>`<div><h4 class="advance-list-title">${group.toUpperCase()}</h4>`
   +SKILLS.filter(([,category])=>category===group).map(([name])=>backgroundRow(name)).join('')+'</div>');
  return advanceCounts(Object.entries(wanted).map(([rank,count])=>[`${rank.toUpperCase()} ${counts[rank]} / ${count}`,counts[rank]===count]))
-  +`<div class="advance-skills">${groups.join('')}</div>`;
+  +issues.map(issue=>problemLine(issue)).join('')+`<div class="advance-skills">${groups.join('')}</div>`;
 }
 // The Background only moves a Skill between these four Ranks, through the same action as the Skill Matrix.
 function backgroundRow(name){

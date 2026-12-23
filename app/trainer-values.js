@@ -80,16 +80,43 @@ function effectiveStats(){
 function statExtras(){return Object.fromEntries(STAT_NAMES.map(stat=>[stat,allocatedStatExtra(stat)]));}
 function statAllocation(){return window.PTUProgressionEngine.allocation(statExtras(),state.level,state.statMilestones);}
 
-/* What the Trainer still has to choose (Core pp. 13–21): the Background Skills at Level 1, then milestones, Stat points, Edges and
- * Features. The slots used are counted as the lists of Edges and Features count them, so both say the same. */
+/* What the Trainer still has to choose (Core pp. 13–21): the Background Skills, milestones, Stat points, Edges and Features, and
+ * the options of what is taken. The slots used are counted as the lists of Edges and Features count them, so both say the same. */
 function trainerChoicesLeft(){
- const {regular,training}=featureSlotUse(takenFeatures().taken),background=backgroundCheck();
+ const {regular,training}=featureSlotUse(takenFeatures().taken),skills=backgroundCheck().left,options=optionsLeft();
  const left=window.PTUProgressionEngine.choicesLeft({
   level:state.level,chosen:state.statMilestones,extras:statExtras(),
   edges:edgeSlotFacts(edgesUsingSlots()),features:regular,training
  });
- const skills=background.applicable?background.left:{Adept:0,Novice:0,Pathetic:0};
- return {...left,skills,count:left.count+skills.Adept+skills.Novice+skills.Pathetic};
+ const count=left.count+skills.Adept+skills.Novice+skills.Pathetic+options.edges+options.features;
+ return {...left,skills,options,count};
+}
+/* The options still empty in what is taken, as a number of fields: an empty field is a choice left, while a wrong one is a problem
+ * (validation.js). The options of the Edges, and those of the Classes, Features and their picks, which the Features step shows. */
+function optionsLeft(){
+ const sum=(list,count)=>list.reduce((total,entry)=>total+count(entry),0);
+ const picks=sum(pickSources(),({allowed,entries})=>Math.max(0,allowed-entries.length));
+ const edges=sum(state.edges,entry=>{
+  const item=namedItem('edges',entry);
+  return item?edgeOptionKeys(item).filter(key=>!entry[key]).length+entryOptionsLeft(item,entry):0;
+ });
+ const classes=sum(state.classes,entry=>entryOptionsLeft(classOf(entry),entry));
+ const features=sum(state.features,entry=>{
+  const item=featureOf(entry),milestones=milestoneStatLevels(item);
+  return entryOptionsLeft(item,entry)+milestones.filter(level=>!item.milestoneStats.options.includes(entry[`milestoneStat${level}`])).length;
+ });
+ return {edges,features:classes+features+picks};
+}
+// The Stat of each Rank, and the options of its choice, still empty in an entry.
+function entryOptionsLeft(item,entry){
+ if(!item)return 0;
+ const stats=window.PTUTrainerEngine.statTagOptions(item.tags),{rankOf,statChoiceKey}=window.PTUFeatureEngine;
+ const ranks=Array.from({length:rankOf(item,entry)},(_,offset)=>entry[statChoiceKey(offset+1)]);
+ const statsLeft=stats.length?ranks.filter(stat=>!stats.includes(stat)).length:0;
+ if(!item.choice)return statsLeft;
+ const {writtenOptions,chosenOptions}=window.PTUSpecializationEngine;
+ const chosen=item.choice.text?writtenOptions(item,entry):chosenOptions(item,entry);
+ return statsLeft+Math.max(0,choiceCount(item,entry)-chosen.length);
 }
 
 // ---------- Hit Points, Action Points, Capabilities and Evasion (Core p. 16)

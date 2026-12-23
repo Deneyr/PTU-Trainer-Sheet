@@ -830,6 +830,7 @@ body::after{background:
 .advance-steps small{color:var(--slate-78);font:500 11px var(--display);text-transform:none}
 .advance-steps .is-current button{border-color:var(--amber-77);background:var(--amber-38);color:var(--amber-92)}
 .advance-steps .is-done small{color:var(--green-79)}
+.advance-steps .has-problem small{color:var(--red-82)}
 .advance-rule{margin:0;color:var(--slate-84);font:13px/1.45 var(--display)}
 .advance-rule small{color:var(--slate-73);font-size:12px}
 .advance-counts{display:flex;flex-wrap:wrap;gap:6px;margin:0}

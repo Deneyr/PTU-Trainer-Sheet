@@ -1,3 +1,7 @@
+## v0.4.211
+- The base Ranks chosen in the Skill Matrix are the Background at every Level: BACKGROUND SKILLS is judged after Level 1 too (one Adept, one Novice, three Pathetic, none above Adept; Core p. 13), and a wrong Background holds LEVEL UP back. The LEVEL UP window then shows a Background step.
+- In the CREATION and LEVEL UP window, a step is only ✓ Done once nothing is left in it and nothing is wrong in it: a second Adept Skill, or an Edge too many, shows ⚠ and the number of problems.
+- The options still empty in what is taken count as choices left, in the step of their element: the Skill of a Skill Edge, the Type of Elemental Connection, the options of a Class (Oath, Mentor Skills…), the Stat of a [+Stat] Feature, the Abilities and Moves a Feature asks for, and its picks. CONTINUE stays until they are chosen.
 ## v0.4.210
 - No visible change: what the Features of the Trainer and the Poké Edges give a Pokémon, its Stats, Hit Points and Evasion, what it learns and its Capabilities are worked out in `pokemon-engine.js`, and the conversion of an imported file in `pokemon-import-engine.js`. Every Pokémon is shown as before.
 ## v0.4.209

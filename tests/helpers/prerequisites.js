@@ -20,7 +20,7 @@ const API = [
   'pickSources', 'pickChoices', 'pickIssues', 'setPick', 'prunePicks', 'normalizeGrantedPicks', 'acquisitionContext', 'freeTrainingEntry',
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
-  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
+  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
   'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain'
 ];
 
@@ -59,7 +59,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     effectiveStats: () => ({ HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }),
     statFeatureBonuses: () => ({ Speed: 0 })
   };
-  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS'],Object.keys(context))}\n({ ${API} })`, context);
+  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS', 'SKILL_EDGE_FIELDS', 'RANK_EDGE_FIELDS'],Object.keys(context))}\n({ ${API} })`, context);
   const item = id => {
     const found = [...rules.classes, ...rules.edges, ...rules.features].find(entry => entry.id === id);
     assert.ok(found, `unknown catalogue id: ${id}`);

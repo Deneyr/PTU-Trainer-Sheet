@@ -20,9 +20,12 @@ test('says which Background Skills are still to raise or lower, never a negative
  const skills=validSkills();skills.Survival='Adept';skills.Combat='Untrained';
  assert.deepEqual(validate({skills,skillNames:names,level:1}).left,{Adept:0,Novice:0,Pathetic:1},'a second Adept is an issue, not a choice');
 });
-test('does not apply starting allocation validation after level 1',()=>{
- const result=validate({skills:{},skillNames:names,level:2});
- assert.equal(result.applicable,false);assert.equal(result.valid,true);assert.deepEqual(result.issues,[]);
+test('the base ranks stay the Background at every Level: one above Adept is an issue (decided by the user)',()=>{
+ assert.equal(validate({skills:{},skillNames:names}).valid,false,'an empty Background is judged whatever the Level');
+ const skills=validSkills();skills.Combat='Expert';skills.Stealth='Untrained';
+ const result=validate({skills,skillNames:names});
+ assert.equal(result.valid,false);assert.ok(result.issues.includes('Background: no Skill may start above Adept Rank.'));
+ assert.deepEqual(result.left,{Adept:0,Novice:0,Pathetic:2});
 });
 test('treats omitted Skill keys as Untrained for counting',()=>{
  const skills=validSkills();delete skills.Intuition;

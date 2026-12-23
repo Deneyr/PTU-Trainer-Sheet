@@ -106,6 +106,18 @@ test('the window takes a Class, an Edge or a Feature as the tabs do', () => {
   assert.deepEqual(trainer.drawn.slice(0, 2), ['refreshPrerequisiteViews', 'save'], 'each choice is drawn and saved at once');
 });
 
+test('a step is done once nothing is left and nothing is wrong in it, such as a second Adept Skill (Core p. 13)', () => {
+  const source = `${declaration('advance')}\n${withCalls(['advanceStepsMarkup', 'esc'], [])};advanceStepsMarkup`;
+  const markup = vm.runInNewContext(source, {});
+  const step = (title, left, problems) => ({ title, left: () => left, unit: () => `${left} left`, problems });
+  const steps = [step('Background', 0, 'skills'), step('Edges', 0, 'edges'), step('Features', 2, 'features'), step('Milestones', 0)];
+  const html = markup(steps, {}, { skills: ['Background: choose exactly 1 Skill at Adept Rank (currently 2).'], edges: [], features: ['over'] });
+  const status = [...html.matchAll(/<li class="([^"]*)">.*?<small>([^<]*)<\/small>/g)].map(([, look, text]) => [look, text]);
+  assert.deepEqual(status, [
+    ['is-current has-problem', '⚠ 1 problem'], ['is-done', '✓ Done'], ['', '2 left'], ['is-done', '✓ Done']
+  ], 'what is left comes first; a step without a group of problems is done once nothing is left');
+});
+
 test('the Classes are a limit of the window, never a goal: a Trainer may start with none, or with four (Core pp. 13-14)', () => {
   const { advanceCounts, advanceAdvice } = page(['advanceCounts', 'advanceAdvice', 'esc'], {});
   const counts = advanceCounts([['CLASSES 4 · MAX 4'], ['FEATURES 4 / 4', true], ['TRAINING 0 / 1', false]]);

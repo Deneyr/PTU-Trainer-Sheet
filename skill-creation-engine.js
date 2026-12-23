@@ -1,15 +1,13 @@
-/* PTU 1.05 starting Skill allocation validation.
- * Character Creation, Core Rulebook pp. 13-14 and Quick-Start p. 18.
- * Background ranks are stored as base ranks; Skill Edges are evaluated separately.
+/* PTU 1.05 Background Skills: Character Creation, Core Rulebook pp. 13-14 and Quick-Start p. 18.
+ * The base ranks are the Background, whatever the Level (decided by the user): Skill Edges raise them later, and are evaluated
+ * separately. So a base rank above Adept is an issue at every Level.
  */
 (function(root){
   'use strict';
   const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
   // A Background raises 1 Skill to Adept and 1 to Novice, and lowers 3 to Pathetic (Core p. 13).
   const BACKGROUND={Adept:1,Novice:1,Pathetic:3};
-  function validate({skills={},skillNames=[],level=1}={}){
-    const trainerLevel=Math.max(1,Number(level)||1);
-    if(trainerLevel!==1)return {applicable:false,valid:true,issues:[],summary:'Starting Skill allocation rules apply at Trainer Level 1.'};
+  function validate({skills={},skillNames=[]}={}){
     const issues=[];
     const names=[...new Set([...Object.keys(skills||{}),...(Array.isArray(skillNames)?skillNames:[])])];
     const counts=Object.fromEntries(RANKS.map(rank=>[rank,0]));
@@ -26,7 +24,7 @@
 
     // The Skills still to raise or lower: only what is missing, as one too many is an issue, not a choice.
     const left=Object.fromEntries(Object.entries(BACKGROUND).map(([rank,count])=>[rank,Math.max(0,count-counts[rank])]));
-    return {applicable:true,valid:issues.length===0,issues,counts,left,summary:issues.length?'Starting Skill allocation needs attention.':'Background Skill allocation is valid.'};
+    return {valid:issues.length===0,issues,counts,left,summary:issues.length?'Background Skill allocation needs attention.':'Background Skill allocation is valid.'};
   }
   root.PTUSkillCreationEngine={validate,RANKS};
 })(typeof window!=='undefined'?window:globalThis);
