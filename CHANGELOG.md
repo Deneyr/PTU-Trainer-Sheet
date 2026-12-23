@@ -1,3 +1,6 @@
+## v0.4.212
+- The Feature of the Level 5, 30 and 40 milestones must be a General Feature: "Gain one General Feature for which you qualify" (Core p. 19). A Class or a Class Feature in its place is reported, and holds LEVEL UP back.
+- The CREATION and LEVEL UP window only offers what the slots left can take: once every Edge or Feature slot is taken, its lists are empty, the Class trees offer no Feature and no Rank, until one is removed. With only the bonus Edges of Levels 2, 6 and 12 left, only Skill Edges are offered; with only the free Training Feature left, only Training Features; with only a milestone's General Feature left, no Class or Class Feature. The tabs stay free, and report what is over.
 ## v0.4.211
 - The base Ranks chosen in the Skill Matrix are the Background at every Level: BACKGROUND SKILLS is judged after Level 1 too (one Adept, one Novice, three Pathetic, none above Adept; Core p. 13), and a wrong Background holds LEVEL UP back. The LEVEL UP window then shows a Background step.
 - In the CREATION and LEVEL UP window, a step is only ✓ Done once nothing is left in it and nothing is wrong in it: a second Adept Skill, or an Edge too many, shows ⚠ and the number of problems.

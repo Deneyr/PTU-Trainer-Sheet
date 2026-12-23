@@ -114,16 +114,22 @@ function featureEntryIssues(entry,meta){
  }
  return issues;
 }
-/* The Feature slots used by the Features taken (takenFeatures()): regular ones, and the free Training Feature of creation.
- * Each Rank uses a slot (Core p. 58), except the one given by another Feature. */
+/* The Feature slots used by the Features taken (takenFeatures()): regular ones, general of them by General Features, and the free
+ * Training Feature of creation, a General one. Each Rank uses a slot (Core p. 58), except the one given by another Feature. */
 function featureSlotUse(taken){
  const training=freeTrainingEntry()?1:0,slotsOf=({entry,meta})=>window.PTUFeatureEngine.rankOf(meta,entry)-(entry.grantedBy?1:0);
- return {regular:[...taken.values()].reduce((sum,feature)=>sum+slotsOf(feature),0)-training,training};
+ const sum=features=>features.reduce((total,feature)=>total+slotsOf(feature),0),all=[...taken.values()];
+ const general=sum(all.filter(({entry})=>isGeneralFeatureEntry(entry)))-training;
+ return {regular:sum(all)-training,general,training};
 }
 function featureSlotIssues(taken){
- const issues=[],{features:allowed,trainingFeatures}=progressionSlots(),{regular,training}=featureSlotUse(taken);
+ const issues=[],{features:allowed,trainingFeatures}=progressionSlots(),{regular,general,training}=featureSlotUse(taken);
  const slots=`${allowed} regular Feature slots (General and/or Class Features)`;
  if(regular!==allowed)issues.push(`Trainer Level ${state.level} grants ${slots}; ${regular} currently entered (${slotDifference(regular,allowed)}).`);
+ const {excess}=window.PTUProgressionEngine.classFeatureSlots(regular,general,state.level,state.statMilestones);
+ if(excess){
+  issues.push(`${excess} Class Feature slot(s) too many: the Feature of a Level milestone must be a General Feature (Core p. 19).`);
+ }
  if(training<trainingFeatures){
   issues.push(`Character creation grants ${trainingFeatures} Training Feature, which ignores prerequisites: none is entered.`);
  }

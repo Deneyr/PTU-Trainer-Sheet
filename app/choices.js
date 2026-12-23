@@ -146,12 +146,13 @@ function milestoneStatControl(item,entry,index){
 
 // ---------- Ranks
 
-// Rank stepper of an acquired [Ranked X] Feature.
-function rankControl(item,entry,index,context){
+// Rank stepper of an acquired [Ranked X] Feature. canRaise: whether a Feature slot is left for one more Rank, in the window.
+function rankControl(item,entry,index,context,canRaise=true){
  const {maxRank,rankOf}=window.PTUFeatureEngine,max=maxRank(item),current=rankOf(item,entry);
  if(max<2)return '';
- const next=current<max?prereqStatus(item,{...context,rank:current+1}):null,isBlocked=!next||!next.ok&&!next.unknown;
- const hint=!next?'Highest Rank reached':isBlocked?next.reason:`Take Rank ${current+1}${next.unknown?' (needs manual review)':''}`;
+ const next=current<max&&canRaise?prereqStatus(item,{...context,rank:current+1}):null,isBlocked=!next||!next.ok&&!next.unknown;
+ const hint=current<max&&!canRaise?'No Feature slot left':!next?'Highest Rank reached':isBlocked?next.reason
+  :`Take Rank ${current+1}${next.unknown?' (needs manual review)':''}`;
  const name=esc(item.name);
  return `<div class="feature-rank" role="group" aria-label="${name} Rank">
   <button type="button" data-rank-step="-1" data-index="${index}" aria-label="Lower the Rank of ${name}" ${current<=1?'disabled':''}>−</button>

@@ -454,6 +454,35 @@ test('the page in a browser', { skip }, async t => {
     assert.equal(await button(), '', 'built freely, with choices left: no button');
   });
 
+  await t.test('the window offers only what the slots left can take; the tabs stay free (decided by the user)', async () => {
+    const count = selector => site.run(`document.querySelectorAll(${JSON.stringify(selector)}).length`);
+    const step = index => site.run(`showAdvanceStep(${index});undefined`);
+    await site.load(null);
+    await open('trainerHud', 1440);
+    // Four Edges: none is offered, until one is removed.
+    await site.run("state.edges=Array.from({length:4},()=>({name:'Basic Skills',skillName:'Combat'}));openAdvance();undefined");
+    await step(1);
+    assert.equal(await count('[data-advance-take=edges]'), 0);
+    assert.match(await site.run("$('advanceContent').textContent"), /Every Edge slot is taken/);
+    await site.run("document.querySelector('[data-remove=edges]').click();undefined");
+    assert.ok(await count('[data-advance-take=edges]') > 0, 'removing one brings the list back');
+    // A Class and three General Features fill the regular slots: only the free Training Feature is left (Core p. 13).
+    await site.run(`state.classes=[{name:'Ace Trainer'}];
+      state.features=generalFeatures().filter(item=>item.category!=='Training'&&!item.repeatable).slice(0,3)
+       .map(item=>({name:item.name,featureId:item.id}));refreshPrerequisiteViews();undefined`);
+    await step(2);
+    assert.equal(await count('[data-advance-take=classes]'), 0, 'a Class would use a Feature slot');
+    assert.equal(await count('#advanceDialog .tree-node-action.add'), 0, 'so would a Class Feature');
+    const offered = await site.run("[...document.querySelectorAll('[data-advance-take=features]')].map(button=>featureOf({featureId:button.dataset.advanceId})?.category)");
+    assert.ok(offered.length && offered.every(category => category === 'Training'), offered.join());
+    await site.run("document.querySelector('[data-advance-take=features]').click();undefined");
+    assert.equal(await count('[data-advance-take]'), 0);
+    assert.match(await site.run("$('advanceContent').textContent"), /Every Feature slot is taken/);
+    await site.run("$('advanceDialog').close()");
+    await open(TABS.classes, 1440);
+    assert.ok(await count('#classesList .tree-node-action.add') > 0, 'the Classes tab still offers them');
+  });
+
   await t.test('the button of the creation or the Level up lengthens the portrait: nothing above it moves', async () => {
     // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer has choices left: guided, it goes on.
     const measure = `(()=>{const card=document.querySelector('.trainer-portrait').getBoundingClientRect();

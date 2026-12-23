@@ -65,18 +65,30 @@
     return {open,excess:Math.max(0,Math.min(open.length,excess))};
   }
 
+  /* The Feature slot of a Level 5, 30 or 40 milestone only takes a General Feature: "Gain one General Feature for which you qualify"
+   * (Core p. 19). features: the regular Feature slots used; general: those of them that General Features use. Returns the slots that
+   * Classes and Class Features may use, and excess: how many of them use a milestone's slot. */
+  function classFeatureSlots(features=0,general=0,level=1,chosen={}){
+    const open=slots(level,chosen).features-taken(level,chosen,'feature').length;
+    return {open,excess:Math.max(0,features-general-open)};
+  }
+
   /* What the Trainer still has to choose at this Level: only what is missing, as what is over a limit is a problem, not a choice.
-   *   edges: those that use a slot, as in bonusEdgeProblem(). features: the regular Feature slots used. training: Training Features taken.
+   *   edges: those that use a slot, as in bonusEdgeProblem(). features: the regular Feature slots used, general of them by General
+   *   Features. training: Training Features taken.
    * milestones: the Levels whose bonus isn't chosen. stats: the points to spend, attackStats of them only for the two Attacks.
-   * bonusEdges: the bonus Skill Edges among the Edges to take, as {level, rank}. count: every choice left, 0 when all is done. */
-  function choicesLeft({level=1,chosen={},extras={},edges=[],features=0,training=0}={}){
+   * bonusEdges: the bonus Skill Edges among the Edges to take, as {level, rank}. classFeatures: the Features left that a Class or a
+   * Class Feature may take, the others being General ones (classFeatureSlots()). count: every choice left, 0 when all is done. */
+  function choicesLeft({level=1,chosen={},extras={},edges=[],features=0,general=0,training=0}={}){
     const slot=slots(level,chosen),points=allocation(extras,level,chosen),edgesLeft=Math.max(0,slot.edges-edges.length);
-    const stats=Math.max(0,points.total-points.used);
+    const stats=Math.max(0,points.total-points.used),featuresLeft=Math.max(0,slot.features-features);
+    const classOpen=classFeatureSlots(features,general,level,chosen).open-(features-general);
     const left={
       milestones:milestones(level).filter(milestone=>!milestone.choices.includes(chosen?.[milestone.level])).map(milestone=>milestone.level),
       stats,attackStats:Math.min(stats,points.attackLeft),
       edges:edgesLeft,bonusEdges:bonusEdgeProblem(edges,level,chosen).open.slice(0,edgesLeft),
-      features:Math.max(0,slot.features-features),trainingFeatures:Math.max(0,slot.trainingFeatures-training)
+      features:featuresLeft,classFeatures:Math.max(0,Math.min(featuresLeft,classOpen)),
+      trainingFeatures:Math.max(0,slot.trainingFeatures-training)
     };
     return {...left,count:left.milestones.length+stats+edgesLeft+left.features+left.trainingFeatures};
   }
@@ -134,7 +146,7 @@
     });
   }
   root.PTUProgressionEngine=Object.freeze({
-    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,choicesLeft,datedProblems,retrainCost,statMoveTargets,MAX_LEVEL,
+    milestones,statPoints,allocation,slots,bonusEdges,bonusEdgeProblem,classFeatureSlots,choicesLeft,datedProblems,retrainCost,statMoveTargets,MAX_LEVEL,
     ATTACK_STATS:Object.freeze(ATTACK_STATS),RETRAIN_COSTS
   });
 })(typeof window!=='undefined'?window:globalThis);

@@ -68,7 +68,7 @@ test('Bonus Edges are Skill Edges that do not reach the Rank just opened (Core p
 test('What is left to choose is only what is missing (Core pp. 13-21)', () => {
   const left = (options) => { const { count, ...rest } = choicesLeft(options); return { ...rest, count }; };
   const edges = (count, facts = { skill: false, requiredLevel: 1 }) => Array.from({ length: count }, () => facts);
-  assert.deepEqual(left({ level: 1 }), { milestones: [], stats: 10, attackStats: 0, edges: 4, bonusEdges: [], features: 4, trainingFeatures: 1, count: 19 });
+  assert.deepEqual(left({ level: 1 }), { milestones: [], stats: 10, attackStats: 0, edges: 4, bonusEdges: [], features: 4, classFeatures: 4, trainingFeatures: 1, count: 19 });
   const done = left({ level: 1, extras: spend({ HP: 5, Speed: 5 }), edges: edges(4), features: 4, training: 1 });
   assert.equal(done.count, 0, 'a finished Trainer of Level 1 has nothing left');
   assert.equal(left({ level: 1, extras: spend({ HP: 5, Speed: 9 }), edges: edges(6), features: 7, training: 1 }).count, 0, 'what is over a limit is no choice');
@@ -81,6 +81,24 @@ test('What is left to choose is only what is missing (Core pp. 13-21)', () => {
   assert.deepEqual(left({ level: 5, chosen: { 5: 'unknown' } }).milestones, [5], 'only a bonus the book offers counts');
   const stats = left({ level: 5, chosen: { 5: 'stats' }, extras: spend({ HP: 5, Speed: 5 }) });
   assert.deepEqual([stats.milestones, stats.stats, stats.attackStats], [[], 6, 2]);
+});
+
+test('The Feature of a Level 5, 30 or 40 milestone must be a General one (Core p. 19)', () => {
+  const { classFeatureSlots } = globalThis.PTUProgressionEngine;
+  const chosen = { 5: 'feature' };
+  // Level 5: 7 regular slots, one of them General only.
+  assert.deepEqual(classFeatureSlots(7, 1, 5, chosen), { open: 6, excess: 0 });
+  assert.deepEqual(classFeatureSlots(7, 0, 5, chosen), { open: 6, excess: 1 }, 'seven Class Features');
+  assert.deepEqual(classFeatureSlots(6, 0, 5, { 5: 'stats' }), { open: 6, excess: 0 }, 'Stat points chosen: no such slot');
+  assert.equal(choicesLeft({ level: 5, chosen, features: 6, general: 0 }).classFeatures, 0, 'the slot left takes a General Feature');
+  const filled = choicesLeft({ level: 5, chosen, features: 6, general: 1 });
+  assert.deepEqual([filled.features, filled.classFeatures], [1, 1], 'once a General Feature took it, any Feature may take the last one');
+  // Level 40: 25 regular slots, two of them General only. 20 are taken, one by a General Feature: 5 left, 4 for a Class.
+  assert.equal(choicesLeft({ level: 40, chosen: { 30: 'feature', 40: 'feature' }, features: 20, general: 1 }).classFeatures, 4);
+  // In the sheet: Ace Trainer and its six Features at Level 5, whose milestone gave a General Feature.
+  const features = catalog.classFeatureTrees['ace-trainer'].slice(1).map(id => ({ name: catalog.features.find(item => item.id === id).name, featureId: id, classId: 'ace-trainer' }));
+  const sheet = trainer({ level: 5, milestones: chosen, classes: ['Ace Trainer'], features });
+  assert.ok(sheet.featureIssues().some(issue => issue.startsWith('1 Class Feature slot(s) too many')), sheet.featureIssues().join('\n'));
 });
 
 test('The sheet counts what is left as its lists count their slots', () => {

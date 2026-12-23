@@ -253,18 +253,22 @@ function bonusEdgeRules({bonusEdges}){
  return bonusEdges.map(({level,rank})=>`<p class="advance-rule">Level ${level}: You gain one Skill Edge for which you qualify. `
   +`It may not be used to Rank Up a Skill to ${rank} Rank. <small>(Core p. 19)</small></p>`).join('');
 }
+/* Once every slot is taken, no Edge is offered until one is removed; when only the bonus Edges are left, only Skill Edges are
+ * (Core p. 19). The window keeps to the slots (decided by the user): the Edges tab stays free, and reports what is over. */
 function edgesStep(left){
  const problems=skillEdgeProblems(),taken=edgesUsingSlots(),slots=progressionSlots().edges;
+ const onlySkill=left.bonusEdges.length>=left.edges,fits=item=>left.edges>0&&(!onlySkill||item.category==='Skill');
  const takenRows=state.edges.map((entry,index)=>({entry,index})).filter(({entry})=>taken.includes(entry))
   .map(({entry,index})=>takenEdgeRow(judgeEntry('edges',entry,index),problems[index]));
  const {open,locked}=byQualification(catalogFor('edges')
-  .filter(item=>levelAvailable(item)&&matchesSearch(item)&&(item.repeatable||!namedEdge(item)))
+  .filter(item=>fits(item)&&levelAvailable(item)&&matchesSearch(item)&&(item.repeatable||!namedEdge(item)))
   .map(item=>({item,check:prereqStatus(item)})));
  const rows=open.map(({item,check})=>advanceRow({
   id:item.id,name:item.name,facts:`${item.category||'Edge'}${checkNote(check)}`,text:rulesText(item),
   button:takeButton(`data-advance-take="edges" data-advance-id="${esc(item.id)}"`,item.name,`take-${item.id}`)
  }));
- return bonusEdgeRules(left)+advanceCounts([[`EDGES ${taken.length} / ${slots}`,taken.length>=slots]])+advanceSearchField()
+ return bonusEdgeRules(left)+advanceCounts([[`EDGES ${taken.length} / ${slots}`,taken.length>=slots]])+slotsFull(!left.edges,'Edge')
+  +advanceSearchField()
   +advanceList('Taken',takenRows)+advanceList('You qualify for',rows)+lockedList('Edges',locked);
 }
 function namedEdge(item){return state.edges.find(entry=>sameName(entry.name,item.name));}
@@ -289,15 +293,21 @@ function featuresStep(left){
   // A Trainer takes as many Classes as it likes, up to four (Core pp. 13–14, 58).
   [`CLASSES ${classes.length} · MAX ${CLASS_SLOTS}`],[`FEATURES ${used} / ${slots}`,used>=slots],
   [`TRAINING ${training} / ${trainingFeatures}`,training>=trainingFeatures]
- ])+advanceSearchField()+classesSection(classes)+classes.map(classTreeSection).join('')+generalFeaturesSection(left);
+ ])+slotsFull(!left.features&&!left.trainingFeatures,'Feature')+advanceSearchField()+classesSection(classes,left)
+  +classes.map(entry=>classTreeSection(entry,left)).join('')+generalFeaturesSection(left);
 }
-// The Features of a Class taken are chosen in its tree, as in the Classes tab: the same drawing, the same actions.
-function classTreeSection({entry,index}){
+// Why nothing more is offered. kind: what the slots are for.
+function slotsFull(isFull,kind){
+ return isFull?`<p class="advance-note">Every ${kind} slot is taken: remove one to choose another.</p>`:'';
+}
+/* The Features of a Class taken are chosen in its tree, as in the Classes tab: the same drawing, the same actions. Without a slot left
+ * for a Class Feature, the tree offers none (classFeatures of trainerChoicesLeft()). */
+function classTreeSection({entry,index},left){
  return `<h4 class="advance-list-title">${esc(classLabel(entry))} Features</h4>`
-  +`<div class="class-tree-shell">${renderClassTree(classOf(entry),index)}</div>`;
+  +`<div class="class-tree-shell">${renderClassTree(classOf(entry),index,{canAdd:left.classFeatures>0})}</div>`;
 }
-// A Class uses a Feature slot, and gives its Class Feature (Core p. 58).
-function classesSection(classes){
+// A Class uses a Feature slot that a Class Feature may take, and gives its Class Feature (Core pp. 19, 58).
+function classesSection(classes,left){
  const taken=classes.map(({entry,index})=>{
   const judged=judgeEntry('classes',entry,index),{item}=judged,root=classRootFeature(item);
   return advanceRow({
@@ -306,7 +316,7 @@ function classesSection(classes){
    button:takenButton(`data-remove="classes" data-index="${index}"`,item.name,`class-${index}`)
   });
  });
- const isFull=state.classes.filter(entry=>String(entry.name||'').trim()).length>=CLASS_SLOTS;
+ const isFull=!left.classFeatures||state.classes.filter(entry=>String(entry.name||'').trim()).length>=CLASS_SLOTS;
  const {open,locked}=byQualification(isFull?[]:catalogFor('classes')
   .filter(item=>levelAvailable(item)&&matchesSearch(item)&&canTakeClass(item)).map(item=>({item,check:prereqStatus(item)})));
  const rows=open.map(({item,check})=>advanceRow({
@@ -319,13 +329,15 @@ function classesSection(classes){
 function canTakeClass(item){
  return window.PTUSpecializationEngine.isBranch(item)||!state.classes.some(entry=>sameName(entry.name,item.name));
 }
-// The free Training Feature ignores prerequisites: while it isn't taken, every Training Feature is offered.
+/* The free Training Feature ignores prerequisites: while it isn't taken, every Training Feature is offered. Once the regular slots
+ * are taken, only the Training Features are, while that one is left. */
 function generalFeaturesSection(left){
  const taken=state.features.map((entry,index)=>({entry,index}))
   .filter(({entry})=>!entry.grantedBy&&String(entry.name||'').trim()&&isGeneralFeatureEntry(entry))
-  .map(({entry,index})=>takenFeatureRow(judgeEntry('features',entry,index)));
+  .map(({entry,index})=>takenFeatureRow(judgeEntry('features',entry,index),left));
  const owned=item=>state.features.some(entry=>featureOf(entry)?.id===item.id);
- const offered=generalFeatures().filter(item=>levelAvailable(item)&&matchesSearch(item)&&(item.repeatable||!owned(item)))
+ const fits=item=>left.features>0||left.trainingFeatures>0&&item.category==='Training';
+ const offered=generalFeatures().filter(item=>fits(item)&&levelAvailable(item)&&matchesSearch(item)&&(item.repeatable||!owned(item)))
   .map(item=>({item,check:prereqStatus(item),free:left.trainingFeatures>0&&item.category==='Training'}));
  const {open,locked}=byQualification(offered,({check,free})=>free||check.ok||check.unknown);
  const rows=open.map(({item,check,free})=>advanceRow({
@@ -334,10 +346,10 @@ function generalFeaturesSection(left){
  }));
  return advanceList('General Features taken',taken)+advanceList('General Features you qualify for',rows)+lockedList('General Features',locked);
 }
-// A taken Feature keeps the fields of its card: its Rank, its Stat and its options.
-function takenFeatureRow(judged){
+// A taken Feature keeps the fields of its card: its Rank, raised while a slot is left, its Stat and its options.
+function takenFeatureRow(judged,left){
  const {entry,index,item}=judged,name=item?.name||entry.name;
- const fields=item?rankControl(item,entry,index,acquisitionContext(entry))+statChoiceControl(item,entry,'features',index)
+ const fields=item?rankControl(item,entry,index,acquisitionContext(entry),left.features>0)+statChoiceControl(item,entry,'features',index)
   +choiceControl(item,entry,'features',index):'';
  return advanceRow({
   id:item?.id,name,facts:`${entrySourceText(judged)||item?.category||'Feature'}`,taken:true,extra:`${fields}${advanceProblem(judged)}`,

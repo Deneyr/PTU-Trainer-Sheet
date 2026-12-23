@@ -10,12 +10,14 @@ function classFeatureGraph(classItem,names){
  return layout(shown,links(features,root.id,{needed:prerequisiteLinks,gives:givesFeature}),root.id);
 }
 
-function renderClassTree(classItem,classIndex){
+/* canAdd: whether a Feature may be added, or a Rank raised. The CREATION and LEVEL UP window stops offering them once the Feature
+ * slots are full (decided by the user); the Classes tab stays free. */
+function renderClassTree(classItem,classIndex,{canAdd=true}={}){
  const classEntry=state.classes[classIndex],isBranch=window.PTUSpecializationEngine.isBranch(classItem),names=specializationNames(classEntry);
  const graph=classFeatureGraph(classItem,isBranch?names:undefined);
  if(!graph.nodes.length)return '<div class="tree-empty">No Class Feature tree is available in the catalogue.</div>';
  if(graph.error)return `<div class="tree-error">Class Feature dependency graph could not be rendered: ${esc(graph.error)}</div>`;
- const tree={classItem,classIndex,classEntry,names,isBranch,graph};
+ const tree={classItem,classIndex,classEntry,names,isBranch,graph,canAdd};
  const nodes=graph.nodes.map(node=>judgeTreeNode(node,tree)),{width,height}=graph;
  const title=!isBranch?'CLASS SPECIALIZATION':names.length?classLabel(classEntry).toUpperCase():`CHOOSE A ${classItem.choice.label.toUpperCase()}`;
  return `<div class="class-tree-block">
@@ -111,33 +113,34 @@ function nodeNote(node,{classItem,names}){
  const note=names.length&&isSpecialized?(node.specialization||names.join(', ')).toUpperCase():node.unmapped?'PREREQUISITES NOT MAPPED':'';
  return note?`<span class="tree-node-note">${esc(note)}</span>`:'';
 }
-function nodeAction({node,isRoot,ownedIndex,status},{classIndex}){
+function nodeAction({node,isRoot,ownedIndex,status},{classIndex,canAdd}){
  if(isRoot||status==='locked')return '';
  if(ownedIndex>=0){
   return `<button type="button" class="tree-node-action remove" data-remove-feature="${ownedIndex}" title="Remove ${esc(node.name)}">×</button>`;
  }
+ if(!canAdd)return '';
  const hint=status==='review'?'Add with prerequisites requiring manual review':`Add ${node.name}`;
  return `<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" `
   +`title="${esc(hint)}">＋</button>`;
 }
 
 // The Ranks, Stats, options and picks of the acquired Features. They stay out of the boxes of the tree, which have a fixed size.
-function treeOptions(nodes,{classItem,classEntry,names}){
+function treeOptions(nodes,{classItem,classEntry,names,canAdd}){
  const sources=pickSources().filter(({feature,scope})=>
   feature.classId===classItem.id&&(!scope||scope===classEntry)&&(!feature.specialization||names.includes(feature.specialization)));
  const option=(feature,controls)=>controls?`<div class="feature-option"><strong>${esc(feature.name)}</strong>${controls}</div>`:'';
  const ofNodes=nodes.map(judged=>{
   const picks=sources.filter(({feature})=>feature.id===judged.node.id).map(pickControl);
-  return option(judged.node,acquiredControls(judged,classEntry)+picks.join(''));
+  return option(judged.node,acquiredControls(judged,classEntry,canAdd)+picks.join(''));
  });
  const outside=sources.filter(({feature})=>!nodes.some(({node})=>node.id===feature.id)).map(source=>option(source.feature,pickControl(source)));
  const options=[...ofNodes,...outside].join('');
  return options&&`<section class="feature-options" aria-label="Feature options"><h4>FEATURE OPTIONS</h4>${options}</section>`;
 }
-function acquiredControls({node,isRoot,ownedIndex},classEntry){
+function acquiredControls({node,isRoot,ownedIndex},classEntry,canAdd){
  const entry=state.features[ownedIndex];
  if(!entry||isRoot)return '';
- return rankControl(node,entry,ownedIndex,{scope:classEntry})+statChoiceControl(node,entry,'features',ownedIndex)
+ return rankControl(node,entry,ownedIndex,{scope:classEntry},canAdd)+statChoiceControl(node,entry,'features',ownedIndex)
   +choiceControl(node,entry,'features',ownedIndex)+milestoneStatControl(node,entry,ownedIndex);
 }
 

@@ -83,10 +83,10 @@ function statAllocation(){return window.PTUProgressionEngine.allocation(statExtr
 /* What the Trainer still has to choose (Core pp. 13–21): the Background Skills, milestones, Stat points, Edges and Features, and
  * the options of what is taken. The slots used are counted as the lists of Edges and Features count them, so both say the same. */
 function trainerChoicesLeft(){
- const {regular,training}=featureSlotUse(takenFeatures().taken),skills=backgroundCheck().left,options=optionsLeft();
+ const {regular,general,training}=featureSlotUse(takenFeatures().taken),skills=backgroundCheck().left,options=optionsLeft();
  const left=window.PTUProgressionEngine.choicesLeft({
   level:state.level,chosen:state.statMilestones,extras:statExtras(),
-  edges:edgeSlotFacts(edgesUsingSlots()),features:regular,training
+  edges:edgeSlotFacts(edgesUsingSlots()),features:regular,general,training
  });
  const count=left.count+skills.Adept+skills.Novice+skills.Pathetic+options.edges+options.features;
  return {...left,skills,options,count};
