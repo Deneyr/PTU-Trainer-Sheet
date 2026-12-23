@@ -51,7 +51,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `equipment-engine.js` | `PTUEquipmentEngine`: normalises gear cards and loadout, sums Stat bonuses, applies the effects of linked items, and gives the attacks of Weapons |
 | `capability-engine.js` | `PTUCapabilityEngine`: Power, jumps, movement, Throwing Range and Weight Class. Edges declare `capabilityBonuses`, `capabilityPerEvasion` or `capabilitySkillSubstitute` in the catalogue |
 | `progression-engine.js` | `PTUProgressionEngine`: milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, and what is left to choose |
-| `trainer-engine.js` | `PTUTrainerEngine`: Stat tags, the Stats with their bonuses, Hit Points and Injuries, Action Points and Evasion of a Trainer |
+| `trainer-engine.js` | `PTUTrainerEngine`: Stat tags, the Stats with their bonuses, Hit Points and Injuries, Action Points and Evasion of a Trainer, and which Abilities, Moves and Special Capabilities it has from what gives them |
 | `specialization-engine.js` | `PTUSpecializationEngine`: options chosen with a Class, `[Branch]` specializations, and migration of older saves |
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
@@ -65,7 +65,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/wallpaper.js` | Background image, logo, and the images chosen by the player |
 | `app/acquisitions.js`, `choices.js`, `picks.js` | Entries of the Classes and Features, the options and Ranks chosen with them, and the elements they let pick |
 | `app/prerequisites.js` | `prerequisiteContext()`, `prereqStatus()` |
-| `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion), read from `state` and the catalogue for the engines |
+| `app/trainer-elements.js`, `trainer-values.js` | What the Trainer has for good (Abilities, Moves, Special Capabilities), and their figures (Stats, Hit Points, slots, Evasion), read from `state` and the catalogue for `trainer-engine.js` |
 | `app/skills.js`, `profile.js`, `trainer.js` | The Trainer tab: Skill Matrix; profile; Experience, Combat Stats, derived values and Hit Points |
 | `app/builds.js` | What the lists of Classes, Edges and General Features share: `renderEntries()`, how an entry is judged (`judgeEntry()`), its card, and adding or removing one |
 | `app/classes.js`, `class-tree.js`, `edges.js`, `general-features.js` | How each list is drawn. Only the selected Class is, with its tree |

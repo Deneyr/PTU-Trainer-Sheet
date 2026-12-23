@@ -52,6 +52,44 @@ test('the Stat tags of Classes and Features add up, each Rank applying them agai
   assert.deepEqual(plain(total), { HP: 1, Attack: 3, Defense: 1, 'Special Attack': 0, 'Special Defense': 0, Speed: 3 });
 });
 
+test('the Trainer has what is chosen for it, for good, with each source once', () => {
+  const blur = { name: 'Blur' }, guts = { name: 'Guts' };
+  const links = [
+    { element: blur, chosen: true, source: 'Acrobat' }, { element: blur, chosen: true, source: 'Ninja' }, { element: blur, chosen: true, source: 'Acrobat' },
+    { element: guts, chosen: false, source: 'Martial Artist' }, { element: guts, chosen: true, pokemon: true, source: 'Type Ace' },
+    { element: guts, chosen: true, temporary: true, source: 'Juggler' }, { chosen: true, source: 'an element not in the rules' }
+  ];
+  assert.deepEqual(engine.ownedLinks(links).map(({ source }) => source), ['Acrobat', 'Ninja', 'Acrobat']);
+  assert.deepEqual(engine.ownedLinks(links, { temporary: true }).map(({ source }) => source), ['Acrobat', 'Ninja', 'Acrobat', 'Juggler']);
+  assert.deepEqual([...engine.elementSources(engine.ownedLinks(links))], [[blur, ['Acrobat', 'Ninja']]]);
+});
+
+test('an Ability with Connection teaches its Move (Core p. 310)', () => {
+  const tackle = { name: 'Tackle' }, moves = new Map([[tackle, ['Brawler']]]);
+  const all = engine.withConnections(moves, [{ name: 'Sturdy' }, { name: 'Bodyguard', connection: 'Tackle' }, { name: 'Lost', connection: 'Nothing' }],
+    name => (name === 'Tackle' ? tackle : undefined));
+  assert.deepEqual([...all], [[tackle, ['Brawler', 'Bodyguard']]]);
+  assert.deepEqual([...moves], [[tackle, ['Brawler']]], 'the Map given is left as it is');
+});
+
+test('Special Capabilities gather their sources and terrains, and a Naturewalk to choose gives nothing yet', () => {
+  const naturewalk = { name: 'Naturewalk' }, sky = { name: 'Sky' };
+  const owned = engine.specialCapabilities([
+    { element: naturewalk, source: 'Survivalist', terrains: ['Forest'] }, { element: naturewalk, source: 'Ranger', terrains: ['Forest', 'Grassland'] },
+    { element: naturewalk, source: 'Druid', terrains: [] }, { element: sky, source: 'Jetpack' }
+  ]);
+  assert.deepEqual([...owned], [[naturewalk, { sources: ['Survivalist', 'Ranger'], terrains: ['Forest', 'Grassland'] }], [sky, { sources: ['Jetpack'], terrains: [] }]]);
+  assert.equal(engine.hasCapability('Sky', [sky], []), true);
+  assert.equal(engine.hasCapability('Sky', [], [sky]), undefined, 'only for a time');
+  assert.equal(engine.hasCapability('Sky', [], []), false);
+});
+
+test('the Moves written on the sheet are known once each, and never twice with those learned', () => {
+  const pound = { name: 'Pound' }, swift = { name: 'Swift' };
+  const { learned, written } = engine.knownMoves([pound], [pound, swift, { name: ' swift ' }, { name: 'Wild Swing' }]);
+  assert.deepEqual([learned, written], [[pound], [swift, { name: 'Wild Swing' }]]);
+});
+
 test('effective Stats are the allocation and every bonus given', () => {
   assert.deepEqual(plain(engine.effectiveStats(stats(), { HP: 1 }, { HP: 2, Speed: 5 }, undefined)), stats({ HP: 13, Speed: 10 }));
   assert.equal(engine.baseStat('HP'), 10);

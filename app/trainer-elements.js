@@ -25,48 +25,31 @@ function chosenInFeature(item){
 function trainerLinks(kind,temporary=false){
  const names=new Set(state.edges.map(entry=>nameKey(entry?.name)));
  const edges=catalogFor('edges').filter(edge=>names.has(nameKey(edge.name)));
- const isOwned=link=>link.element&&link.chosen&&!link.pokemon&&(temporary||!link.temporary);
- return [...edges,...[...ownedFeatureIds()].map(listFeature)].flatMap(item=>
-  elementsOf(kind,item).filter(isOwned).map(link=>({...link,source:item.name})));
+ const links=[...edges,...[...ownedFeatureIds()].map(listFeature)].flatMap(item=>elementsOf(kind,item).map(link=>({...link,source:item.name})));
+ return window.PTUTrainerEngine.ownedLinks(links,{temporary});
 }
 // Abilities or Moves of the Trainer: Map of each one → names of the Features and Edges giving it.
-function trainerElements(kind){
- const owned=new Map();
- trainerLinks(kind).forEach(({element,source})=>owned.set(element,[...new Set([...(owned.get(element)||[]),source])]));
- return owned;
-}
+function trainerElements(kind){return window.PTUTrainerEngine.elementSources(trainerLinks(kind));}
 function trainerAbilities(){return trainerElements('ability');}
-// Moves the Trainer learns, with those that the keyword Connection of an Ability teaches (Core p. 310).
+// Moves the Trainer learns, with those that the keyword Connection of an Ability teaches.
 function trainerMoves(){
- const moves=trainerElements('move');
- for(const ability of trainerAbilities().keys()){
-  const move=ability.connection&&listElement('move',{name:ability.connection});
-  if(move)moves.set(move,[...(moves.get(move)||[]),ability.name]);
- }
- return moves;
+ return window.PTUTrainerEngine.withConnections(trainerElements('move'),trainerAbilities().keys(),name=>listElement('move',{name}));
 }
 // Special Capabilities of the Trainer: Map of each one → {sources, terrains}, from Features, Edges, Abilities, Moves and equipped gear.
 // Those that last for a time are only shown in the rules.
 function trainerSpecialCapabilities(){
- const owned=new Map(),lasting=(links,source)=>
+ const lasting=(links,source)=>
   (links||[]).filter(link=>!link.temporary).map(link=>({...link,element:listElement('capability',{id:link.capability}),source}));
- const given=[
+ return window.PTUTrainerEngine.specialCapabilities([
   ...trainerLinks('capability'),
   ...[...trainerAbilities().keys(),...trainerMoves().keys()].flatMap(({capabilities,name})=>lasting(capabilities,name)),
   ...equippedGear().flatMap(({card,item})=>lasting(item?.equipped?.capabilities,card.name))
- ];
- for(const {element,terrains,source} of given){
-  // The terrains of a Naturewalk may still have to be chosen.
-  if(terrains&&!terrains.length)continue;
-  const known=owned.get(element)||{sources:[],terrains:[]};
-  owned.set(element,{sources:[...new Set([...known.sources,source])],terrains:[...new Set([...known.terrains,...(terrains||[])])]});
- }
- return owned;
+ ]);
 }
 // Whether the Trainer has a Special Capability: undefined when it is only for a time.
 function trainerHasCapability(name){
- if([...trainerSpecialCapabilities().keys()].some(element=>element.name===name))return true;
- return trainerLinks('capability',true).some(({element})=>element.name===name)?undefined:false;
+ const lasting=[...trainerSpecialCapabilities().keys()],temporary=trainerLinks('capability',true).map(({element})=>element);
+ return window.PTUTrainerEngine.hasCapability(name,lasting,temporary);
 }
 function capabilityLabel(capability,terrains=[]){return capability.name+(terrains.length?` (${terrains.join(', ')})`:'');}
 
@@ -76,9 +59,7 @@ function isKnownMove(name){
 }
 // learned: from the sheet. written: those of the equipped Weapons and the ones entered by hand; without a Frequency when unknown.
 function knownMoves(){
- const learned=[...trainerMoves().keys()],typed=(state.trainerMoves||[]).map(move=>String(move.name||'').trim());
+ const typed=(state.trainerMoves||[]).map(move=>String(move.name||'').trim());
  const names=[...weaponMoves().map(({move})=>move.name),...typed].filter(Boolean);
- const isFirst=(move,index,list)=>list.findIndex(other=>sameName(other.name,move.name))===index;
- const written=names.map(name=>listElement('move',{name})||{name}).filter((move,index,list)=>!learned.includes(move)&&isFirst(move,index,list));
- return {learned,written};
+ return window.PTUTrainerEngine.knownMoves([...trainerMoves().keys()],names.map(name=>listElement('move',{name})||{name}));
 }

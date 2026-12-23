@@ -1,3 +1,5 @@
+## v0.4.208
+- No visible change: which Abilities, Moves and Special Capabilities the Trainer has, from the Edges, Features, Abilities and gear that give them, is worked out by `trainer-engine.js`.
 ## v0.4.207
 - With 8 or 9 Injuries, the Trainer's Hit Points could lose one point too many: 8 Injuries on 50 Hit Points left 9 instead of 10 (Core p. 250).
 - No other visible change: the figures of the Trainer (Stat tags, Stats with their bonuses, Hit Points, Action Points and Evasion) are worked out by a new engine, `trainer-engine.js`, that other projects can use.
