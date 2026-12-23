@@ -136,7 +136,7 @@ test('A wrong Background is a problem at every Level, which holds LEVEL UP back 
   const problems = skills => [...trainer({ level: 12, skills, realRanks: true }).trainerProblemGroups().skills];
   assert.deepEqual(problems(background), []);
   assert.deepEqual(problems({ ...background, Focus: 'Adept' }), [
-    'Background: choose exactly 1 Skill at Adept Rank (currently 2).', 'Background: choose exactly 1 different Skill at Novice Rank (currently 0).'
+    'Choose exactly 1 Skill at Adept Rank (currently 2).', 'Choose exactly 1 different Skill at Novice Rank (currently 0).'
   ]);
 });
 

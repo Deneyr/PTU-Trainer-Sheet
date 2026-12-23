@@ -727,7 +727,8 @@ body::after{background:
 .window-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid var(--slate-48)}
 .window-actions button{padding:9px 13px;border-color:var(--slate-66);font:700 12px var(--display)}
 .window-actions .is-primary{border-color:var(--amber-67);background:linear-gradient(135deg,var(--amber-45),var(--slate-39));color:var(--amber-96)}
-.window-actions .is-primary:hover{border-color:var(--amber-84)}
+.window-actions .is-primary:hover:not(:disabled){border-color:var(--amber-84)}
+.window-actions button:disabled{opacity:.45;cursor:not-allowed}
 /* A field: its label, then the field, then a note. */
 .form-field{display:grid;gap:5px;align-content:start;min-width:0;color:var(--slate-89);font:700 11px var(--display);letter-spacing:.5px}
 .form-field :is(input,textarea,select){width:100%;min-width:0;font:14px var(--display)}
@@ -839,6 +840,23 @@ body::after{background:
 .advance-list-title{margin:6px 0 4px;color:var(--amber-84);font:700 12px var(--display);letter-spacing:.5px;text-transform:uppercase}
 .advance-content .learn-rows{grid-template-columns:minmax(0,1fr)}
 .advance-row .feature-rules-link{margin-right:3px;color:var(--white);font:700 15px/1.2 var(--display)}
+/* A taken one stands as in the Class trees: active, to check, or invalid. */
+.advance-row.is-taken{
+  border-left-color:var(--amber-80);background:linear-gradient(135deg,color-mix(in srgb,var(--amber-75) 14%,var(--slate-39)),var(--slate-39) 70%);
+}
+.advance-row.is-taken.needs-review{
+  border-color:var(--amber-62);border-left-color:var(--amber-75);background:linear-gradient(140deg,var(--amber-45),var(--slate-39) 62%,var(--slate-35));
+}
+.advance-row.is-taken.has-problem{
+  border-color:var(--red-67);border-left-color:var(--red-67);background:linear-gradient(140deg,var(--red-41),var(--red-36) 60%,var(--slate-35));
+}
+/* The tabs of the Features step: the lists, then each Class taken with its tree. They are drawn as those of the Classes tab. */
+.advance-tabs{display:flex;gap:8px}
+.advance-tabs>.class-tab-item{flex:1 1 0;min-width:0}
+.advance-tabs>.advance-tab-first{flex-grow:1.25}
+.advance-tab-separator{flex:none;width:1px;margin:4px;background:var(--slate-54)}
+.advance-tabs .class-select-tab{padding-right:24px}
+.advance-tabs .class-tab-copy small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .advance-locked summary{padding:6px 2px;color:var(--slate-84);font:700 12px var(--display);letter-spacing:.5px;cursor:pointer}
 .advance-locked .learn-rows{margin-top:4px;opacity:.8}
 .advance-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
@@ -860,6 +878,13 @@ body::after{background:
 .level-section .advance-button{margin-top:0}
 .level-correction{display:flex;align-items:flex-end;gap:8px}
 .level-correction .form-field{width:110px}
+/* The lists take a line of their own, and the Classes go two by two. */
+@media(max-width:700px){
+  .advance-tabs{flex-wrap:wrap}
+  .advance-tabs>.class-tab-item{flex:1 1 140px}
+  .advance-tabs>.advance-tab-first{flex-basis:100%}
+  .advance-tab-separator{display:none}
+}
 /* On a narrow screen, only the step shown keeps its name. */
 @media(max-width:620px){
   .advance-steps small{display:none}
@@ -869,9 +894,9 @@ body::after{background:
   .advance-steps button{align-items:center;padding:8px 6px}
   .advance-note{flex-basis:100%}
   /* A taken one gives its options the whole width, and its button goes under them. */
-  .advance-row.is-known{flex-wrap:wrap}
-  .advance-row.is-known>div{flex-basis:100%}
-  .advance-row.is-known>.pokemon-action{margin-left:auto}
+  .advance-row.is-taken{flex-wrap:wrap}
+  .advance-row.is-taken>div{flex-basis:100%}
+  .advance-row.is-taken>.pokemon-action{margin-left:auto}
 }
 
 /* Training, eggs and captures: parts in boxes, with their rows, figures and buttons. */

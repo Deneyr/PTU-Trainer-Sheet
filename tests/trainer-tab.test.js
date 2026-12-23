@@ -58,7 +58,7 @@ test('the base Ranks of the matrix are the Background, judged at every Level (Co
   assert.equal(start.page.skillCreationValidation.className, 'skill-creation-validation is-valid');
   assert.match(draw().skillCreationValidation, /BACKGROUND SKILLS · INVALID/);
   assert.match(draw({ level: 2 }).skillCreationValidation, /BACKGROUND SKILLS · INVALID/);
-  assert.match(draw({ level: 12, skills: { ...background, Combat: 'Expert' } }).skillCreationValidation, /no Skill may start above Adept/);
+  assert.match(draw({ level: 12, skills: { ...background, Combat: 'Expert' } }).skillCreationValidation, /No Skill may start above Adept/);
   assert.match(draw({ level: 12, skills: background }).skillCreationValidation, /BACKGROUND SKILLS · VALID/);
 });
 

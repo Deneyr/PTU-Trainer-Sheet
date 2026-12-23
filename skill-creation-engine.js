@@ -8,6 +8,7 @@
   // A Background raises 1 Skill to Adept and 1 to Novice, and lowers 3 to Pathetic (Core p. 13).
   const BACKGROUND={Adept:1,Novice:1,Pathetic:3};
   function validate({skills={},skillNames=[]}={}){
+    // The issues are shown under the name of the Background: they don't repeat it.
     const issues=[];
     const names=[...new Set([...Object.keys(skills||{}),...(Array.isArray(skillNames)?skillNames:[])])];
     const counts=Object.fromEntries(RANKS.map(rank=>[rank,0]));
@@ -15,10 +16,10 @@
       const rank=RANKS.includes(skills[name])?skills[name]:'Untrained';
       counts[rank]++;
     });
-    if(counts.Adept!==1)issues.push(`Background: choose exactly 1 Skill at Adept Rank (currently ${counts.Adept}).`);
-    if(counts.Novice!==1)issues.push(`Background: choose exactly 1 different Skill at Novice Rank (currently ${counts.Novice}).`);
-    if(counts.Pathetic!==3)issues.push(`Background: lower exactly 3 different Skills to Pathetic Rank (currently ${counts.Pathetic}).`);
-    if(counts.Expert||counts.Master)issues.push('Background: no Skill may start above Adept Rank.');
+    if(counts.Adept!==1)issues.push(`Choose exactly 1 Skill at Adept Rank (currently ${counts.Adept}).`);
+    if(counts.Novice!==1)issues.push(`Choose exactly 1 different Skill at Novice Rank (currently ${counts.Novice}).`);
+    if(counts.Pathetic!==3)issues.push(`Lower exactly 3 different Skills to Pathetic Rank (currently ${counts.Pathetic}).`);
+    if(counts.Expert||counts.Master)issues.push('No Skill may start above Adept Rank.');
     const validRanks=new Set(RANKS);
     Object.entries(skills||{}).forEach(([name,rank])=>{if(!validRanks.has(rank))issues.push(`${name}: unknown Skill Rank “${rank}”.`);});
 

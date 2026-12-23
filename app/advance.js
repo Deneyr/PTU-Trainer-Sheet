@@ -3,9 +3,10 @@
  * closing the window loses nothing, and the tabs stay free. The Level window beside it gives a Level by a Milestone, or corrects it. */
 
 const advanceDialog=$('advanceDialog'),levelDialog=$('levelDialog');
-/* step: the index of the step shown. search: what the lists of Edges and Features are filtered by. background: after Level 1, the
- * Background was wrong when the window opened: its step stays until the window closes, so that the steps don't move. Nothing is saved. */
-const advance={step:0,search:'',background:false};
+/* step: the index of the step shown. search: what the lists of Edges and Features are filtered by. tab: in the Features step, the
+ * index in state.classes of the Class whose tree is shown, or -1 for the lists. background: after Level 1, the Background was wrong
+ * when the window opened: its step stays until the window closes, so that the steps don't move. Nothing is saved. */
+const advance={step:0,search:'',tab:-1,background:false};
 
 /* The book's own words for each step, with their page. left(left): what it still asks for, as a number; unit(left): the same in
  * words. problems: the group of trainerProblemGroups() that it shows: a step is only done once nothing is left and none is reported. */
@@ -123,7 +124,7 @@ function openAdvance(){
  save();
  advance.background=!backgroundCheck().valid;
  const left=trainerChoicesLeft(),first=advanceSteps().findIndex(step=>step.left(left)>0);
- Object.assign(advance,{step:Math.max(0,first),search:''});
+ Object.assign(advance,{step:Math.max(0,first),search:'',tab:-1});
  renderAdvanceDialog(left);
  advanceDialog.showModal();
 }
@@ -132,33 +133,44 @@ function renderAdvanceDialog(left=trainerChoicesLeft()){
  const key=document.activeElement?.dataset?.focusKey,top=advanceDialog.scrollTop,steps=advanceSteps();
  const trees=()=>[...advanceDialog.querySelectorAll('.class-tree-viewport')],treeLefts=trees().map(tree=>tree.scrollLeft);
  advance.step=Math.min(advance.step,steps.length-1);
- const step=steps[advance.step],isCreation=state.level===1;
+ const step=steps[advance.step],isCreation=state.level===1,problems=trainerProblemGroups();
  $('advanceEyebrow').textContent=isCreation?'CHARACTER CREATION · CORE PP. 12–15':'LEVEL UP · CORE P. 19';
  $('advanceTitle').textContent=isCreation?'New Trainer':`Level ${state.level}`;
- $('advanceContent').innerHTML=advanceStepsMarkup(steps,left,trainerProblemGroups())
+ const states=steps.map(one=>stepState(one,left,problems));
+ $('advanceContent').innerHTML=advanceStepsMarkup(steps,states)
   +`<p class="advance-rule">${esc(step.rule)} <small>(Core p. ${step.page})</small></p>${advanceAdvice(step.advice)}`
-  +`${step.draw(left)}${advanceFooter(steps)}`;
+  +`${step.draw(left)}${advanceFooter(steps,states)}`;
  advanceDialog.scrollTop=top;
  trees().forEach((tree,index)=>{tree.scrollLeft=treeLefts[index]||0;});
  if(key)advanceDialog.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
-/* The steps can be taken in any order: each one says what it still asks for, then what is wrong in it, such as a second Adept
- * Skill or an Edge too many. problems: trainerProblemGroups(). */
-function advanceStepsMarkup(steps,left,problems){
+/* What a step still asks for, then what is wrong in it, such as a second Adept Skill or an Edge too many: {text, done, wrong}.
+ * problems: trainerProblemGroups(). */
+function stepState(step,left,problems){
+ const count=step.left(left),wrong=count?0:(problems[step.problems]||[]).length;
+ const text=count?step.unit(left):wrong?`⚠ ${countedWord(wrong,'problem')}`:'✓ Done';
+ return {text,wrong,done:!count&&!wrong};
+}
+// The steps can be taken in any order: each one says where it stands. states: stepState() of each one.
+function advanceStepsMarkup(steps,states){
  const item=(step,index)=>{
-  const count=step.left(left),wrong=!count&&(problems[step.problems]||[]).length,isCurrent=index===advance.step;
-  const status=count?esc(step.unit(left)):wrong?`⚠ ${countedWord(wrong,'problem')}`:'✓ Done';
-  return `<li class="${classNames(isCurrent&&'is-current',!count&&!wrong&&'is-done',wrong&&'has-problem')}">`
+  const {text,wrong,done}=states[index],isCurrent=index===advance.step;
+  return `<li class="${classNames(isCurrent&&'is-current',done&&'is-done',wrong&&'has-problem')}">`
    +`<button type="button" data-advance-step="${index}" data-focus-key="step-${index}" ${isCurrent?'aria-current="step"':''}>`
    +`<span>${index+1}.<span class="advance-step-name"> ${esc(step.title.toUpperCase())}</span></span>`
-   +`<small>${status}</small></button></li>`;
+   +`<small>${esc(text)}</small></button></li>`;
  };
  return `<ol class="advance-steps">${steps.map(item).join('')}</ol>`;
 }
-function advanceFooter(steps){
+/* DONE only once every step is done (decided by the user); the × closes the window at any time, as each choice is saved at once.
+ * states: stepState() of each step. */
+function advanceFooter(steps,states){
  const last=advance.step===steps.length-1,next=steps[advance.step+1];
+ const open=states.map((_,index)=>index+1).filter(number=>!states[number-1].done);
+ const which=open.length>1?`Steps ${open.slice(0,-1).join(', ')} and ${open.at(-1)} are`:`Step ${open[0]} is`;
+ const unfinished=open.length?`disabled title="${which} not done yet"`:'';
  const back=advance.step?`<button type="button" data-advance-step="${advance.step-1}" data-focus-key="back">BACK</button>`:'';
- const forward=last?'<button type="button" class="is-primary" data-close-advance data-focus-key="next">DONE</button>'
+ const forward=last?`<button type="button" class="is-primary" data-close-advance data-focus-key="next" ${unfinished}>DONE</button>`
   :`<button type="button" class="is-primary" data-advance-step="${advance.step+1}" data-focus-key="next">`
    +`NEXT: ${esc(next.title.toUpperCase())}</button>`;
  return `<footer class="window-actions"><span class="advance-note">Each choice is saved at once: close at any time.</span>${back}${forward}</footer>`;
@@ -171,11 +183,12 @@ function advanceAdvice(advice){
 function advanceCounts(counts){
  return `<p class="advance-counts">${counts.map(([text,done])=>`<span${done?' class="is-done"':''}>${esc(text)}</span>`).join('')}</p>`;
 }
-// A line of a list: the element, its kind, and its button. extra: the options of a taken one, and what is reported about it.
-function advanceRow({id,name,facts,text,button,extra='',taken=false}){
+/* A line of a list: the element, its kind, and its button. extra: the options of a taken one, and what is reported about it.
+ * look: how a taken one stands, as in the Class trees: has-problem, needs-review, or '' when it is valid (takenLook()). */
+function advanceRow({id,name,facts,text,button,extra='',taken=false,look=''}){
  const title=id?`<button type="button" class="feature-rules-link" data-feature-rules="${esc(id)}">${esc(name)}</button>`
   :`<strong>${esc(name)}</strong>`;
- return `<li class="${classNames('learn-row','advance-row',taken&&'is-known')}"><div><p>${title} <span>${esc(facts)}</span></p>`
+ return `<li class="${classNames('learn-row','advance-row',taken&&'is-taken',taken&&look)}"><div><p>${title} <span>${esc(facts)}</span></p>`
   +`${text?`<small>${esc(text.length>160?`${text.slice(0,157)}…`:text)}</small>`:''}${extra}</div>${button}</li>`;
 }
 function takeButton(attributes,name,focus){
@@ -184,6 +197,11 @@ function takeButton(attributes,name,focus){
 function takenButton(attributes,name,focus){
  return `<button type="button" class="pokemon-action is-primary" ${attributes} data-focus-key="${esc(focus)}" `
   +`aria-label="Remove ${esc(name)}">✓ TAKEN</button>`;
+}
+// How a taken one stands: a confirmed problem, prerequisites to check by hand, or valid. judged: judgeEntry().
+function takenLook(judged,edgeProblem=''){
+ if(edgeProblem||judged.tooEarly||isUnmet(judged))return 'has-problem';
+ return needsReview(judged)?'needs-review':'';
 }
 // What may still be wrong with a taken one: unmet prerequisites, one to check by hand, or a rule of the Skill Edges.
 function advanceProblem(judged,edgeProblem=''){
@@ -275,10 +293,12 @@ function namedEdge(item){return state.edges.find(entry=>sameName(entry.name,item
 // A taken Edge keeps the fields of its card in the Edges tab: its Skill, its Type or its options.
 function takenEdgeRow(judged,edgeProblem){
  const {entry,index,item}=judged,remove=`data-remove="edges" data-index="${index}"`;
- if(!item)return advanceRow({name:entry.name,facts:'Not in these rules',taken:true,button:takenButton(remove,entry.name,`edge-${index}`)});
+ if(!item){
+  return advanceRow({name:entry.name,facts:'Not in these rules',taken:true,look:'has-problem',button:takenButton(remove,entry.name,`edge-${index}`)});
+ }
  const fields=item.category==='Skill'?skillEdgeFields(judged):item.name==='Elemental Connection'?elementalTypeField(judged):'';
  return advanceRow({
-  id:item.id,name:item.name,facts:item.category||'Edge',taken:true,
+  id:item.id,name:item.name,facts:item.category||'Edge',taken:true,look:takenLook(judged,edgeProblem),
   extra:`${fields}${choiceControl(item,entry,'edges',index)}${advanceProblem(judged,edgeProblem)}`,
   button:takenButton(remove,item.name,`edge-${index}`)
  });
@@ -293,25 +313,55 @@ function featuresStep(left){
   // A Trainer takes as many Classes as it likes, up to four (Core pp. 13–14, 58).
   [`CLASSES ${classes.length} · MAX ${CLASS_SLOTS}`],[`FEATURES ${used} / ${slots}`,used>=slots],
   [`TRAINING ${training} / ${trainingFeatures}`,training>=trainingFeatures]
- ])+slotsFull(!left.features&&!left.trainingFeatures,'Feature')+advanceSearchField()+classesSection(classes,left)
-  +classes.map(entry=>classTreeSection(entry,left)).join('')+generalFeaturesSection(left);
+ ])+slotsFull(!left.features&&!left.trainingFeatures,'Feature')+advanceTabs(classes,left)+featuresTabContent(classes,left);
+}
+// The tab shown: the tree of a Class taken, or the lists of the Classes and General Features. A Class removed leaves its tab.
+function featuresTabContent(classes,left){
+ const shown=classes.find(({index})=>index===advance.tab);
+ if(!shown)advance.tab=-1;
+ return shown?classTreeSection(shown,left):advanceSearchField()+classesSection(classes,left)+generalFeaturesSection(left);
+}
+/* The tabs of the Features step (decided by the user): CLASSES & FEATURES, then one for each Class taken, with its status as in the
+ * Classes tab. None without a Class. */
+function advanceTabs(classes,left){
+ if(!classes.length)return '';
+ const {features:slots}=progressionSlots(),used=slots-left.features;
+ const first=advanceTab({index:-1,emblem:'☰',name:'Classes & Features',detail:`${used} / ${slots} FEATURES`,look:'advance-tab-first'});
+ return `<div class="advance-tabs" role="tablist" aria-label="Classes and Features">${first}`
+  +'<span class="advance-tab-separator" aria-hidden="true"></span>'
+  +classes.map(({entry,index})=>classAdvanceTab(judgeEntry('classes',entry,index))).join('')+'</div>';
+}
+function classAdvanceTab(judged){
+ const {entry,index,item}=judged,status=classStatus(judged),count=classFeatureCount(item.id,entry);
+ const detail=specializationNames(entry).join(', ').toUpperCase()||countedWord(count,'FEATURE');
+ return advanceTab({index,emblem:classIcon(item),name:item.name,detail,status,mark:{invalid:'!',review:'?',met:'●'}[status]});
+}
+// One tab. index: the Class it shows, -1 for the lists. status: invalid or review, which colour its mark.
+function advanceTab({index,emblem,name,detail,status='',mark='',look=''}){
+ const isSelected=index===advance.tab;
+ const button=classNames('class-select-tab',isSelected&&'is-active',status==='invalid'&&'is-invalid',status==='review'&&'needs-review');
+ return `<div class="${classNames('class-tab-item',look)}"><button type="button" role="tab" class="${button}" `
+  +`data-advance-tab="${index}" data-focus-key="tab-${index}" aria-selected="${isSelected}">`
+  +`<span class="class-tab-emblem">${emblem}</span>`
+  +`<span class="class-tab-copy"><strong>${esc(name)}</strong><small>${esc(detail)}</small></span>`
+  +`<span class="class-tab-status" aria-hidden="true">${mark}</span></button></div>`;
 }
 // Why nothing more is offered. kind: what the slots are for.
 function slotsFull(isFull,kind){
  return isFull?`<p class="advance-note">Every ${kind} slot is taken: remove one to choose another.</p>`:'';
 }
 /* The Features of a Class taken are chosen in its tree, as in the Classes tab: the same drawing, the same actions. Without a slot left
- * for a Class Feature, the tree offers none (classFeatures of trainerChoicesLeft()). */
+ * for a Class Feature, the tree offers none (classFeatures of trainerChoicesLeft()). Its tab names it. */
 function classTreeSection({entry,index},left){
- return `<h4 class="advance-list-title">${esc(classLabel(entry))} Features</h4>`
-  +`<div class="class-tree-shell">${renderClassTree(classOf(entry),index,{canAdd:left.classFeatures>0})}</div>`;
+ return `<div class="class-tree-shell">${renderClassTree(classOf(entry),index,{canAdd:left.classFeatures>0})}</div>`;
 }
 // A Class uses a Feature slot that a Class Feature may take, and gives its Class Feature (Core pp. 19, 58).
 function classesSection(classes,left){
  const taken=classes.map(({entry,index})=>{
-  const judged=judgeEntry('classes',entry,index),{item}=judged,root=classRootFeature(item);
+  const judged=judgeEntry('classes',entry,index),{item}=judged,root=classRootFeature(item),status=classStatus(judged);
   return advanceRow({
    id:root?.id,name:item.name,facts:specializationNames(entry).join(', ')||'Class',taken:true,
+   look:{invalid:'has-problem',review:'needs-review'}[status]||'',
    extra:`${statChoiceControl(item,entry,'classes',index)}${choiceControl(item,entry,'classes',index)}${advanceProblem(judged)}`,
    button:takenButton(`data-remove="classes" data-index="${index}"`,item.name,`class-${index}`)
   });
@@ -352,7 +402,8 @@ function takenFeatureRow(judged,left){
  const fields=item?rankControl(item,entry,index,acquisitionContext(entry),left.features>0)+statChoiceControl(item,entry,'features',index)
   +choiceControl(item,entry,'features',index):'';
  return advanceRow({
-  id:item?.id,name,facts:`${entrySourceText(judged)||item?.category||'Feature'}`,taken:true,extra:`${fields}${advanceProblem(judged)}`,
+  id:item?.id,name,facts:`${entrySourceText(judged)||item?.category||'Feature'}`,taken:true,look:item?takenLook(judged):'has-problem',
+  extra:`${fields}${advanceProblem(judged)}`,
   button:takenButton(`data-remove="features" data-index="${index}"`,name,`feature-${index}`)
  });
 }
@@ -436,6 +487,7 @@ function levelWindowMarkup(){
 onAction('click',{
  openAdvance,
  advanceStep:showAdvanceStep,
+ advanceTab:index=>{advance.tab=Number(index);renderAdvanceDialog();},
  advanceTake:(type,{dataset})=>takeFromAdvance(type,dataset.advanceId),
  closeAdvance:()=>advanceDialog.close(),
  levelUp:()=>levelUp(),

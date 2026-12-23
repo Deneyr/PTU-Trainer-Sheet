@@ -1,3 +1,8 @@
+## v0.4.213
+- In the CREATION and LEVEL UP window, what is taken no longer has a red background when it is valid: it looks as the active Features of the Class trees, brown-amber when its prerequisites are to check by hand, and red only with a problem.
+- The Features step has tabs: CLASSES & FEATURES (the Classes and General Features), then one for each Class taken, with its tree and its status, as in the Classes tab. The trees are no longer stacked under the lists.
+- DONE, on the last step, waits for every step to be done; the close button still closes the window at any time.
+- BACKGROUND SKILLS no longer repeats 'Background:' on each of its lines.
 ## v0.4.212
 - The Feature of the Level 5, 30 and 40 milestones must be a General Feature: "Gain one General Feature for which you qualify" (Core p. 19). A Class or a Class Feature in its place is reported, and holds LEVEL UP back.
 - The CREATION and LEVEL UP window only offers what the slots left can take: once every Edge or Feature slot is taken, its lists are empty, the Class trees offer no Feature and no Rank, until one is removed. With only the bonus Edges of Levels 2, 6 and 12 left, only Skill Edges are offered; with only the free Training Feature left, only Training Features; with only a milestone's General Feature left, no Class or Class Feature. The tabs stay free, and report what is over.

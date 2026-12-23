@@ -24,7 +24,7 @@ test('the base ranks stay the Background at every Level: one above Adept is an i
  assert.equal(validate({skills:{},skillNames:names}).valid,false,'an empty Background is judged whatever the Level');
  const skills=validSkills();skills.Combat='Expert';skills.Stealth='Untrained';
  const result=validate({skills,skillNames:names});
- assert.equal(result.valid,false);assert.ok(result.issues.includes('Background: no Skill may start above Adept Rank.'));
+ assert.equal(result.valid,false);assert.ok(result.issues.includes('No Skill may start above Adept Rank.'));
  assert.deepEqual(result.left,{Adept:0,Novice:0,Pathetic:2});
 });
 test('treats omitted Skill keys as Untrained for counting',()=>{

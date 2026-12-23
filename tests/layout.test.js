@@ -437,17 +437,24 @@ test('the page in a browser', { skip }, async t => {
     await site.run(`(select=>{select.value='Command';select.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector("${skill}"))`);
     assert.deepEqual(await site.run("[state.skills.Athletics,state.edges[0].skillName,$('advanceDialog').open]"), ['Adept', 'Command', true]);
     assert.match(await button(), /CONTINUE CREATION\s*22 LEFT/, 'the creation opened from the button goes on');
+    assert.equal(await site.run("document.querySelector('#advanceDialog .advance-row.is-taken').className"), 'learn-row advance-row is-taken', 'valid: no red');
     // Novice Command opens Ace Trainer; a Class the Trainer doesn't qualify for is only in the folded list, with what it needs.
     await click('[data-advance-step="2"]');
     assert.ok(await site.run("Boolean(document.querySelector('[data-advance-take=classes][data-advance-id=ace-trainer]'))"));
     assert.match(await site.run("document.querySelector('.advance-locked').textContent"), /CLASSES NOT OPEN YET[\s\S]*Needs/);
     await click('[data-advance-take="classes"][data-advance-id="ace-trainer"]');
     assert.equal(await site.run('state.classes[0].name'), 'Ace Trainer');
-    // Its Features are chosen in its tree, as in the Classes tab.
+    // Its Features are chosen in its tree, as in the Classes tab, in a tab of its own.
+    assert.equal(await site.run("document.querySelectorAll('#advanceDialog .class-tree-viewport').length"), 0, 'the lists have no tree');
+    await click('[data-advance-tab="0"]');
     assert.ok(await site.run("Boolean(document.querySelector('#advanceDialog .class-tree-viewport[data-tree-class-id=ace-trainer] .tree-node'))"));
+    await click('[data-advance-tab="-1"]');
     // The search keeps its field, and the focus in it.
     await site.run("(field=>{field.focus();field.value='Agility';field.dispatchEvent(new Event('input',{bubbles:true}));})(document.querySelector('[data-advance-search]'))");
     assert.deepEqual(await site.run("[document.activeElement.dataset.advanceSearch,document.activeElement.value]"), ['', 'Agility']);
+    // DONE waits for every step; the × still closes the window.
+    await click('[data-advance-step="3"]');
+    assert.deepEqual(await site.run("(button=>[button.disabled,button.title])(document.querySelector('#advanceContent [data-close-advance]'))"), [true, 'Steps 1, 2, 3 and 4 are not done yet']);
     await site.run("$('advanceDialog').close()");
     await site.load(trainer);
     await open('trainerHud', 1440);
@@ -472,7 +479,9 @@ test('the page in a browser', { skip }, async t => {
        .map(item=>({name:item.name,featureId:item.id}));refreshPrerequisiteViews();undefined`);
     await step(2);
     assert.equal(await count('[data-advance-take=classes]'), 0, 'a Class would use a Feature slot');
+    await site.run("document.querySelector('[data-advance-tab=\"0\"]').click();undefined");
     assert.equal(await count('#advanceDialog .tree-node-action.add'), 0, 'so would a Class Feature');
+    await site.run("document.querySelector('[data-advance-tab=\"-1\"]').click();undefined");
     const offered = await site.run("[...document.querySelectorAll('[data-advance-take=features]')].map(button=>featureOf({featureId:button.dataset.advanceId})?.category)");
     assert.ok(offered.length && offered.every(category => category === 'Training'), offered.join());
     await site.run("document.querySelector('[data-advance-take=features]').click();undefined");
