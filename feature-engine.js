@@ -71,6 +71,11 @@
     return (pick.count||1)*times*(pick.per==='statMilestone'?statMilestones:1);
   }
   const isPick=(entry,featureId,pickId)=>entry?.grantedBy===featureId&&entry.pick===pickId;
-
-  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,linkedElements,pickType,followsSpecialization,pickOptions,pickAllowance,isPick});
+  /* Whether a Feature gives another one: in its grants (relations.grants of the catalogue), or as an option of one of its picks.
+   * For drawing the links of a Class tree. */
+  function givesFeature(source,id,grants=[]){
+    const options=(source.picks||[]).flatMap(pick=>pick.features||[]);
+    return grants.some(grant=>grant.feature===id)||options.some(option=>option===id||option.feature===id);
+  }
+  root.PTUFeatureEngine=Object.freeze({maxRank,rankOf,statChoiceKey,grantedFeatures,linkedElements,pickType,followsSpecialization,pickOptions,pickAllowance,isPick,givesFeature});
 })(typeof window!=='undefined'?window:globalThis);

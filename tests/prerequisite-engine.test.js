@@ -77,3 +77,49 @@ test('conditions on the Pokémon of the Trainer count those on the sheet', () =>
   assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'ember'] }), fact({ moves: ['dig'] })]), 'invalid');
   assert.equal(judge({ ownedPokemon: 1 }, undefined), 'unknown', 'no Pokémon on the sheet');
 });
+
+// ---------- The conditions of an element, their waivers, and the facts the context works out
+
+const engine = globalThis.PTUPrerequisiteEngine;
+const relations = {
+  requires: { plain: [{ level: 5 }] },
+  requiresByRank: { ranked: { 1: [{ feature: 'base' }], 2: [{ skill: 'Focus', rank: 'Adept' }], 3: [{ feature: 'top', rank: 2 }] } }
+};
+
+test('a Rank needs its own conditions and those of the Ranks before it (data/README.md)', () => {
+  assert.deepEqual(engine.conditionsOf(relations, 'plain', 3), [{ level: 5 }]);
+  assert.deepEqual(engine.conditionsOf(relations, 'ranked'), [{ feature: 'base' }]);
+  assert.deepEqual(engine.conditionsOf(relations, 'ranked', 2), [{ feature: 'base' }, { skill: 'Focus', rank: 'Adept' }]);
+  assert.equal(engine.conditionsOf(relations, 'ranked', 3).length, 3);
+  assert.deepEqual(engine.conditionsOf(relations, 'unknown'), []);
+  assert.deepEqual(engine.conditionsOf(undefined, 'plain'), []);
+});
+
+test('the links of an element mark those needed from a later Rank', () => {
+  assert.deepEqual(engine.prerequisiteLinks(relations, 'ranked'), [
+    { id: 'base', rank: null, operator: 'AND' }, { id: 'top', rank: 3, operator: 'RANK' }
+  ]);
+  assert.deepEqual(engine.prerequisiteLinks(relations, 'plain'), []);
+});
+
+test('a waiver passes every condition, or counts every Skill as Master, and leaves the context as it is', () => {
+  const given = { ...context, skillRank: () => 1 }, conditions = [{ skill: 'Focus', rank: 'Master' }];
+  assert.equal(engine.judgeConditions(conditions, given).invalid, true);
+  assert.equal(engine.judgeConditions(conditions, given, 'skills').ok, true);
+  assert.equal(engine.judgeConditions([{ level: 50 }], given, 'skills').invalid, true, 'only the Skills are waived');
+  assert.equal(engine.judgeConditions([{ level: 50 }, { manual: 'GM' }], given, 'all').ok, true);
+  assert.equal(given.skillRank('Focus'), 1);
+});
+
+test('a Feature taken in two specializations counts as two [Tag] Features', () => {
+  const orders = id => ({ id, tags: ['Orders'] }), other = { id: 'blur', tags: ['+Speed'] };
+  assert.equal(engine.taggedFeatureCount([orders('a'), orders('b'), other, undefined], [], 'Orders'), 2);
+  assert.equal(engine.taggedFeatureCount([orders('a')], [orders('a'), orders('a'), undefined], 'Orders'), 2);
+  assert.equal(engine.taggedFeatureCount([orders('a'), orders('b')], [orders('a'), orders('a')], 'Orders', ['a']), 1, 'except leaves it out');
+});
+
+test('the Types of the Type-Linked Classes, and whether one is still to choose', () => {
+  assert.deepEqual(engine.linkedTypes([{ linkedType: 'Grass' }, { linkedType: 'chosen', chosen: ['Fire'] }]), { types: ['Grass', 'Fire'], open: false });
+  assert.deepEqual(engine.linkedTypes([{ linkedType: 'Water' }, { linkedType: 'chosen', chosen: [] }]), { types: ['Water'], open: true });
+  assert.deepEqual(engine.linkedTypes([]), { types: [], open: false });
+});

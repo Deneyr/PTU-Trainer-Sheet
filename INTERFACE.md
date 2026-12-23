@@ -40,13 +40,13 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 
 | Global | File | What it does | Core pages |
 |---|---|---|---|
-| `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person) | — |
+| `PTUPrerequisiteEngine` | `prerequisite-engine.js` | Judges a prerequisite condition: `ok`, `invalid` (confirmed unmet) or `unknown` (left to a person). The comment at its top lists what the context must give for each kind of condition. `conditionsOf` and `prerequisiteLinks` read the conditions of an element at a Rank and its links in the catalogue's `relations`; `judgeConditions` applies a waiver; `taggedFeatureCount` and `linkedTypes` work out two facts of the context | — |
 | `PTUProgressionEngine` | `progression-engine.js` | Milestones, Stat points and their allocation, Edge and Feature slots, bonus Skill Edges, what is left to choose (`choicesLeft`), what the Levels of the dated choices break (`datedProblems`), what Retraining costs (`retrainCost`, `RETRAIN_COSTS`) and where a dated Stat point can move (`statMoveTargets`), and the Maximum Level (`MAX_LEVEL`) | 13–15, 19–22 |
 | `PTUTrainerEngine` | `trainer-engine.js` | The figures of a Trainer from numbers and tags: the Stats of a Stat tag (`statsOfTag`, `statTagOptions`, `statTagBonuses`), what the tags of Classes and Features add (`featureStatBonuses`), the Stats with their bonuses, Hit Points and Injuries, Action Points, Evasion; what the Trainer has of the links an Edge or a Feature gives (`ownedLinks`, `elementSources`), the Move of an Ability with Connection (`withConnections`), its Special Capabilities with their terrains (`specialCapabilities`, `hasCapability`), and the Moves it knows (`knownMoves`) |
 | `PTUSkillEdgeEngine` | `skill-edge-engine.js` | Skill Ranks raised by Edges, Virtuoso, flat Skill Check bonuses | 33–34 |
 | `PTUSkillCreationEngine` | `skill-creation-engine.js` | The Background Skills of a level 1 Trainer, and those left to choose | 13–14 |
 | `PTUCapabilityEngine` | `capability-engine.js` | Power, jumps, movement, Throwing Range, Weight Class | 16 |
-| `PTUFeatureEngine` | `feature-engine.js` | Feature Ranks, Features given by others, picked elements | 58 |
+| `PTUFeatureEngine` | `feature-engine.js` | Feature Ranks, Features given by others, picked elements, whether a Feature gives another one (`givesFeature`) | 58 |
 | `PTUSpecializationEngine` | `specialization-engine.js` | Options chosen with a Class, `[Branch]` Classes | 58, 65 |
 | `PTUEquipmentEngine` | `equipment-engine.js` | Gear cards, Stat bonuses of gear, Weapon Moves | 286–295 |
 | `PTUItemEngine` | `item-engine.js` | Finds an item from a typed name, with its variant and price | — |
@@ -63,7 +63,9 @@ Some rules depend on the Game Master or on the situation. The engines never deci
 
 ### Rules still in the sheet
 
-Some rules still live in `app/` and read the sheet's saved Trainer instead of an argument: the context of prerequisites, and the view of a Pokémon (`app/prerequisites.js`, `app/pokemon/view.js`). **Planned**: they will move into engines, one at a time.
+Some rules still live in `app/` and read the sheet's saved Trainer instead of an argument: the view of a Pokémon (`app/pokemon/view.js`). **Planned**: it will move into `pokemon-engine.js`.
+
+The context of prerequisites (`app/prerequisites.js`) reads the sheet's Trainer, through functions that all read its `state`. A program with a Trainer of its own builds its own context, as the top of `prerequisite-engine.js` describes it, and judges with `judgeConditions`.
 
 ## The saved Trainer
 

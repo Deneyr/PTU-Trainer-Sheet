@@ -43,3 +43,13 @@ test('picks list their options in order and count each Rank', () => {
   assert.equal(pickAllowance({ count: 2 }, 3), 6);
   assert.equal(pickAllowance({ per: 'statMilestone' }, 1, 2), 2);
 });
+
+test('a Feature gives another one through its grants or as an option of its picks', () => {
+  const { givesFeature } = globalThis.PTUFeatureEngine;
+  const source = { id: 'elite', picks: [{ id: 'pick', features: ['blur', { feature: 'agility-training' }] }] };
+  assert.ok(givesFeature(source, 'blur'));
+  assert.ok(givesFeature(source, 'agility-training'));
+  assert.ok(givesFeature({ id: 'x' }, 'recipe', [{ feature: 'recipe' }, { ability: 'guts' }]));
+  assert.equal(givesFeature(source, 'recipe', [{ ability: 'recipe' }]), false);
+  assert.equal(givesFeature({ id: 'x' }, 'blur'), false);
+});

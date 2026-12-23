@@ -1,3 +1,5 @@
+## v0.4.209
+- No visible change: `prerequisite-engine.js` now says what a program must give to judge prerequisites, and works out the conditions of an element at a Rank, their links, what a waiver lets pass, the count of [Tag] Features and the Types of the Type-Linked Classes. The sheet judges every element as before.
 ## v0.4.208
 - No visible change: which Abilities, Moves and Special Capabilities the Trainer has, from the Edges, Features, Abilities and gear that give them, is worked out by `trainer-engine.js`.
 ## v0.4.207

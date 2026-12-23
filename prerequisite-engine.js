@@ -2,6 +2,26 @@
  * A condition is an object whose first known key names its kind, for example
  *   {feature:'sage-sage'}  {skill:['Focus','Command'],rank:'Master'}  {any:[…]}
  * Results have three states: ok, invalid (confirmed unmet) and unknown (manual review).
+ *
+ * The context is what the program knows of the Trainer. Each kind reads only its own members, so a context may leave out those of the
+ * kinds it never meets. Ids are those of the catalogue.
+ *   feature       featureName(id), hasFeature(id): owned or given by another Feature, featureRank(id): its Rank, or null if unknown
+ *   edge          edgeName(id), hasEdge(id), edgeChoices(id): the names chosen with each copy of it, edgeChoiceIsText(id): a free text
+ *   skill         skillNames: the 17 Skills, skillRank(name): 1 (Pathetic) to 6 (Master)
+ *   level         trainerLevel
+ *   classFeatures className(id), classFeatureCount(id): the Features of that Class, each Rank counted
+ *   taggedFeatures taggedFeatureCount(tag, except): see taggedFeatureCount() below
+ *   chosenOption  chosenOptions(classId): {names, label, plural, allowed}: the options chosen with a Class, and how many it allows now
+ *   knownMoves    knownMoves(): {learned, written}: Moves {frequency, type}; written ones may be known for a time only.
+ *                 ownChoices: the options chosen with the judged element, such as Types
+ *   stat          statValue(name)
+ *   specialization, specializationSkill, matchingSpecialization: specialization: {label, count, options: [{name, skills}]} of the
+ *                 judged Class entry, or null; classChoices(classId): {taken, options, all}; className(id)
+ *   typeLinkedClass linkedTypes(): see linkedTypes() below; edgeChoices(id), edgeName(id), hasEdge(id)
+ *   ownedPokemon  ownedPokemon(): [{types, totals, speciesId, abilityKeywords, family, moves}], or undefined when none is recorded;
+ *                 speciesName(id); specialization for 'chosen'
+ *   pokemonLevel, pokeEdge, capability, trainerCapability, abilityKeyword, investedStat: pokemon: {level, edgeName(id), hasEdge(id),
+ *                 hasCapability(name), trainerHas(name): true, false or undefined (for a time), hasAbilityKeyword(name), statPoints(stat)}
  */
 (function(root){
   'use strict';
@@ -156,5 +176,41 @@
     return [];
   }
 
-  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,kinds:Object.freeze(Object.keys(KINDS)),pokemonKinds:Object.freeze(POKEMON_KINDS),RANKS:Object.freeze(RANKS)});
+  // ---------- The conditions of an element (data/README.md)
+
+  /* Its conditions up to a Rank. relations: those of the catalogue, {requires, requiresByRank}. requiresByRank has one list for each
+   * Rank of a Ranked Feature, and a Rank also needs the conditions of the Ranks before it. */
+  function conditionsOf(relations,id,rank=1){
+    if(relations?.requires?.[id])return relations.requires[id];
+    return Object.entries(relations?.requiresByRank?.[id]||{}).filter(([number])=>Number(number)<=rank).flatMap(([,conditions])=>conditions);
+  }
+  // The Features it depends on, for drawing links. Those needed only from Rank 2 upwards are marked RANK, with that Rank.
+  function prerequisiteLinks(relations,id){
+    const links=conditions=>featureLinks({all:conditions});
+    const ofRank=([number,conditions])=>links(conditions).map(link=>Number(number)>1?{...link,rank:Number(number),operator:'RANK'}:link);
+    return [...links(relations?.requires?.[id]||[]),...Object.entries(relations?.requiresByRank?.[id]||{}).flatMap(ofRank)];
+  }
+  /* Judges conditions, with what waives them. 'all': none applies, as for the Training Feature given at creation "regardless of
+   * prerequisites" (Core p. 13) or a pick that waives them all. 'skills': every Skill counts as Master, for a pick such as Dilettante. */
+  function judgeConditions(conditions,context,waive){
+    if(waive==='all')return met();
+    return evaluate({all:conditions},waive==='skills'?{...context,skillRank:()=>RANKS.length}:context);
+  }
+
+  // ---------- Facts that the context works out
+
+  /* How many [Tag] Features the Trainer has. owned: its Features, from the catalogue. specialized: the Feature of each entry taken in
+   * a specialization of a [Branch] Class: one taken in two specializations is two Features. except: ids not counted. */
+  function taggedFeatureCount(owned,specialized,tag,except=[]){
+    const isCounted=item=>item?.tags?.includes(tag)&&!except.includes(item.id);
+    const repeated=specialized.filter(isCounted).map(item=>item.id);
+    return owned.filter(isCounted).length+repeated.length-new Set(repeated).size;
+  }
+  /* The Types of the Trainer's Type-Linked Classes. classes: [{linkedType, chosen}], where linkedType is a Type, or 'chosen' for the
+   * Type chosen with the Class (chosen: its names). open: one of them has no Type yet. */
+  function linkedTypes(classes){
+    const lists=classes.map(({linkedType,chosen=[]})=>linkedType==='chosen'?chosen:[linkedType]);
+    return {types:lists.flat(),open:lists.some(list=>!list.length)};
+  }
+  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,conditionsOf,prerequisiteLinks,judgeConditions,taggedFeatureCount,linkedTypes,kinds:Object.freeze(Object.keys(KINDS)),pokemonKinds:Object.freeze(POKEMON_KINDS),RANKS:Object.freeze(RANKS)});
 })(typeof window!=='undefined'?window:globalThis);

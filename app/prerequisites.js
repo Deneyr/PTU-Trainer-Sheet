@@ -1,5 +1,6 @@
-// Judges prerequisites with what the sheet knows. The conditions themselves are in prerequisite-engine.js.
-// scope: Class entry the judged element belongs to, if any. knownIds: owned Features, when already computed.
+/* Judges prerequisites with what the sheet knows. The conditions, their rules and what a context must give are in
+ * prerequisite-engine.js: this file reads the Trainer from `state` and the catalogue for it.
+ * scope: Class entry the judged element belongs to, if any. knownIds: owned Features, when already computed. */
 function prerequisiteContext(cls,scope,knownIds){
  const item=(type,id)=>catalogFor(type).find(x=>x.id===id);
  const acquired=(list,id,type)=>list.find(entry=>entry.featureId===id||!entry.featureId&&sameName(entry.name,item(type,id)?.name));
@@ -20,24 +21,19 @@ function prerequisiteContext(cls,scope,knownIds){
   trainerLevel:state.level,
   className:id=>item('classes',id)?.name||id,
   classFeatureCount:id=>classFeatureCount(id,scope),
-  // A Feature taken in two specializations is two Features.
-  taggedFeatureCount:(tag,except=[])=>{
-   const isCounted=item=>item?.tags?.includes(tag)&&!except.includes(item.id);
-   const ids=[...(knownIds||ownedFeatureIds())].filter(id=>isCounted(listFeature(id)));
-   const repeated=state.features.filter(entry=>entry.specialization&&isCounted(featureOf(entry))).map(entry=>featureOf(entry).id);
-   return ids.length+repeated.length-new Set(repeated).size;
-  },
+  taggedFeatureCount:(tag,except)=>window.PTUPrerequisiteEngine.taggedFeatureCount(
+   [...(knownIds||ownedFeatureIds())].map(listFeature),state.features.filter(entry=>entry.specialization).map(featureOf),tag,except),
   statValue:name=>allocatedStatValue(name)+statFeatureBonuses()[name],
   knownMoves,
   chosenOptions:id=>{
    const cls=item('classes',id),entry=state.classes.find(({name})=>sameName(name,cls.name)),{label,plural=`${label}s`}=cls.choice;
    return {names:classChoiceOptions(cls,entry).map(option=>option.name),label,plural,allowed:choiceCount(cls,entry)};
   },
-  // Types of the Trainer's Type-Linked Classes. open: one of them has no Type yet.
   linkedTypes:()=>{
-   const typesOf=(cls,entry)=>cls.linkedType==='chosen'?classChoiceOptions(cls,entry).map(option=>option.name):[cls.linkedType];
-   const lists=state.classes.filter(entry=>classOf(entry)?.linkedType).map(entry=>typesOf(classOf(entry),entry));
-   return {types:lists.flat(),open:lists.some(list=>!list.length)};
+   const linked=state.classes.map(entry=>({entry,cls:classOf(entry)})).filter(({cls})=>cls?.linkedType);
+   // Only a Class whose Type is chosen with it has options to read.
+   const chosen=({entry,cls})=>cls.linkedType==='chosen'?classChoiceOptions(cls,entry).map(({name})=>name):[];
+   return window.PTUPrerequisiteEngine.linkedTypes(linked.map(one=>({linkedType:one.cls.linkedType,chosen:chosen(one)})));
   },
   classChoices:id=>{
    const other=item('classes',id),entries=state.classes.filter(entry=>classOf(entry)?.id===id);
@@ -48,39 +44,27 @@ function prerequisiteContext(cls,scope,knownIds){
    :null
  };
 }
-// Conditions of a catalogue item up to the given Rank; each Rank also requires the previous ones.
+// Conditions of a catalogue item up to the given Rank.
 function prerequisiteConditions(item,targetRank=1){
- const {requires,requiresByRank}=window.PTU_CATALOG?.relations||{};
- if(requires?.[item?.id])return requires[item.id];
- return Object.entries(requiresByRank?.[item?.id]||{}).filter(([number])=>Number(number)<=targetRank).flatMap(([,conditions])=>conditions);
+ return window.PTUPrerequisiteEngine.conditionsOf(window.PTU_CATALOG?.relations,item?.id,targetRank);
 }
 // context.scope: Class entry the item is judged in; needed for what a [Branch] Class repeats.
 function prereqStatus(item,context={}){
- const {evaluate,RANKS:ranks}=window.PTUPrerequisiteEngine;
  const entry=state.features.find(one=>one.featureId&&one.featureId===item?.id&&inScope(item,one,context.scope));
  const cls=catalogFor('classes').find(({id})=>id===(item?.classId||item?.id));
  const scope=context.scope||(item?.classId?classEntryOf(item,entry):undefined);
  const {waive,requires}='waive' in context?context:acquisitionContext(entry,item);
- const conditions=waive==='all'?[]:requires||prerequisiteConditions(item,Math.max(1,Number(context.rank||entry?.rank)||1));
  const evaluation=prerequisiteContext(cls,scope,context.ownedIds);
  evaluation.ownChoices=item?.choice&&entry?classChoiceOptions(item,entry).map(option=>option.name):[];
- if(waive==='skills')evaluation.skillRank=()=>ranks.length;
  evaluation.ownedPokemon=()=>state.pokemon?.length?ownedPokemonFacts(item):undefined;
  evaluation.speciesName=id=>catalogFor('species').find(species=>species.id===id)?.name;
- return evaluate({all:conditions},evaluation);
+ const conditions=requires||prerequisiteConditions(item,Math.max(1,Number(context.rank||entry?.rank)||1));
+ return window.PTUPrerequisiteEngine.judgeConditions(conditions,evaluation,waive);
 }
 // Whether a Feature gives another one, directly or as an option.
-function givesFeature(source,id){
- const grants=window.PTU_CATALOG.relations?.grants?.[source.id]||[],options=(source.picks||[]).flatMap(pick=>pick.features||[]);
- return grants.some(grant=>grant.feature===id)||options.some(option=>option===id||option.feature===id);
-}
+function givesFeature(source,id){return window.PTUFeatureEngine.givesFeature(source,id,window.PTU_CATALOG.relations?.grants?.[source.id]);}
 // Features this item depends on. Links needed only from Rank 2 upwards are marked RANK.
-function prerequisiteLinks(item){
- const {requires,requiresByRank}=window.PTU_CATALOG?.relations||{};
- const links=conditions=>window.PTUPrerequisiteEngine.featureLinks({all:conditions});
- const ofRank=([number,conditions])=>links(conditions).map(link=>Number(number)>1?{...link,rank:Number(number),operator:'RANK'}:link);
- return [...links(requires?.[item.id]||[]),...Object.entries(requiresByRank?.[item.id]||{}).flatMap(ofRank)];
-}
+function prerequisiteLinks(item){return window.PTUPrerequisiteEngine.prerequisiteLinks(window.PTU_CATALOG?.relations,item.id);}
 function prerequisiteList(texts,label,look){
  const items=[...new Set((texts||[]).filter(Boolean))].map(text=>`<strong>${esc(text)}</strong>`);
  return items.length?`<div class="${look}"><span>${label}</span>${items.join('')}</div>`:'';
