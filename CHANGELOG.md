@@ -1,3 +1,5 @@
+## v0.4.210
+- No visible change: what the Features of the Trainer and the Poké Edges give a Pokémon, its Stats, Hit Points and Evasion, what it learns and its Capabilities are worked out in `pokemon-engine.js`, and the conversion of an imported file in `pokemon-import-engine.js`. Every Pokémon is shown as before.
 ## v0.4.209
 - No visible change: `prerequisite-engine.js` now says what a program must give to judge prerequisites, and works out the conditions of an element at a Rank, their links, what a waiver lets pass, the count of [Tag] Features and the Types of the Type-Linked Classes. The sheet judges every element as before.
 ## v0.4.208

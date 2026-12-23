@@ -5,13 +5,12 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const vm = require('node:vm');
 const fs = require('node:fs');
-const { withCalls } = require('./helpers/app-functions.js');
 
 const window = {};
-for (const file of ['catalog.js', 'version-engine.js']) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
+for (const file of ['catalog.js', 'version-engine.js', 'pokemon-import-engine.js']) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
 const catalog = window.PTUVersionEngine.catalogAt(window.PTU_CATALOG, 'homebrew');
 const core = window.PTUVersionEngine.catalogAt(window.PTU_CATALOG, window.PTU_CATALOG.versions?.[0]?.id);
-const { pokemonFromFile } = vm.runInNewContext(`${withCalls(['pokemonFromFile'])};({pokemonFromFile})`, {});
+const { pokemonFromFile } = window.PTUPokemonImportEngine;
 const plain = value => JSON.parse(JSON.stringify(value));
 
 // The fields of two files the user exported from that site, without their ids.

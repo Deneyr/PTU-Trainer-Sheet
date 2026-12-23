@@ -21,7 +21,7 @@ const IMPORTED = JSON.stringify({
   baseWithNature: { HP: 6, atk: 10, def: 8, spA: 4, spD: 8, spe: 10 }, stats: { HP: 11, atk: 15, def: 13, spA: 6, spD: 12, spe: 15 },
   hitPoints: 35, hitPointsMax: 59, pokeEdges: [{ name: 'Advanced Mobility' }]
 });
-const IMPORT_REPORT = `pokemonImportReport={rows:[{...pokemonFromFile(${IMPORTED},PTU_CATALOG),id:state.pokemonParty[0]}],`
+const IMPORT_REPORT = `pokemonImportReport={rows:[{...PTUPokemonImportEngine.pokemonFromFile(${IMPORTED},PTU_CATALOG),id:state.pokemonParty[0]}],`
   + "refused:[refusalText('ghost.json',{refusal:'its species, Spectrier, isn\\'t in the rules of this Trainer',rules:true})]};"
   + 'openImportReport()';
 

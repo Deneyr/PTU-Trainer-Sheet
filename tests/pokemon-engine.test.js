@@ -389,3 +389,105 @@ test('every form of a Scene has its picture, and every picture its form', () => 
   assert.notDeepEqual(spriteFit(sprites, 'charizard', 'Mega Evolution Y'), spriteFit(sprites, 'charizard'));
   assert.ok(!sceneForms(species.find(({ id }) => id === 'pumpkaboo')).length, 'a size isn\'t a form of a Scene');
 });
+
+// ---------- What the Features of the Trainer and the Poké Edges give, and what a Pokémon learns
+
+test('a family is its first species, and one the player writes is found in the words of the text', () => {
+  const charmeleon = species('Charmeleon');
+  assert.equal(engine.familyOf(charmeleon), 'Charmander');
+  assert.equal(engine.familyOf({ name: 'Ditto' }), 'Ditto');
+  assert.ok(engine.inChosenFamily(charmeleon, ['the Charizard line']));
+  assert.ok(engine.inChosenFamily(charmeleon, ['Pikachu', 'Charmander/Charmeleon']));
+  assert.equal(engine.inChosenFamily(charmeleon, ['Charm']), false, 'a part of a name is not the name');
+  const savant = { element: { onPokemon: { chosenFamily: true } }, chosen: ['Charmander'] };
+  assert.ok(engine.concernsSpecies(savant, charmeleon));
+  assert.equal(engine.concernsSpecies(savant, species('Pikachu')), false);
+  assert.equal(engine.concernsSpecies({ element: { onPokemon: { species: 'pikachu' } }, chosen: [] }, charmeleon), false);
+});
+
+test('a Feature gives a Pokémon what is for it, for good, and only the chosen option of a [Branch] Class', () => {
+  const grants = [
+    { pokemon: true, ability: 'blaze', choice: 'Fire' }, { pokemon: true, ability: 'torrent', choice: 'Water' },
+    { pokemon: true, capability: 'firestarter', temporary: true }, { ability: 'guts' }, { pokemon: true, move: 'ember' }
+  ];
+  assert.deepEqual(engine.pokemonGrants(grants, ['Fire']).map(grant => grant.ability || grant.move), ['blaze', 'ember']);
+  assert.equal(engine.pokemonGrants(grants).length, 3, 'nothing chosen yet: every option');
+  assert.deepEqual(engine.pokemonGrants(undefined), []);
+});
+
+test('the Ability a use of a Feature gives is the one chosen, or the only one, and never twice', () => {
+  const one = [{ pokemon: true, ability: 'blaze' }], two = [...one, { pokemon: true, ability: 'torrent' }];
+  const use = (choice, ask = false) => ({ element: { name: 'Gift', onPokemon: ask ? { choice: { of: 'grant' } } : {} }, choice });
+  assert.deepEqual(engine.grantedAbility(use(''), one), [{ id: 'blaze', name: '', choice: '', source: 'Gift' }]);
+  assert.deepEqual(engine.grantedAbility(use('', true), two), [], 'to choose');
+  assert.deepEqual(engine.grantedAbility(use('torrent|Water', true), two), [{ id: 'torrent', name: '', choice: 'Water', source: 'Gift' }]);
+  assert.deepEqual(engine.grantedAbility(use('guts', true), two), [], 'not one it gives');
+  const grantsOf = id => ({ edge: [{ ability: 'blaze' }], gift: one }[id] || []);
+  const given = engine.givenAbilities({ abilities: [{ id: 'torrent' }] }, [{ element: { id: 'edge', name: 'Edge' } }],
+    [{ element: { id: 'gift', name: 'Gift', onPokemon: {} }, choice: '' }], grantsOf);
+  assert.deepEqual(given, [{ id: 'blaze', name: '', source: 'Edge' }], 'once, from the first that gives it');
+  assert.deepEqual(engine.givenAbilities({ abilities: [{ id: 'blaze' }] }, [{ element: { id: 'edge', name: 'Edge' } }], [], grantsOf), []);
+});
+
+test('Base Stats are raised by Poké Edges, Features and Vitamins, and the figures follow (Core pp. 198, 204)', () => {
+  const none = Object.fromEntries(engine.STATS.map(stat => [stat, 0]));
+  const raised = engine.raisedBaseStats({ vitamins: { protein: 2, oran: 1 } }, { baseStats: 1 }, { stats: { ...none, Speed: 3 } },
+    id => (id === 'protein' ? 'Attack' : undefined));
+  assert.deepEqual(raised, { HP: 1, Attack: 3, Defense: 1, 'Special Attack': 1, 'Special Defense': 1, Speed: 4 });
+  const pokemon = { statPoints: { HP: 2 }, damage: 5, injuries: 1 }, charmander = species('Charmander');
+  const figures = engine.figures({ pokemon, species: charmander, level: 10, raised: none, effects: { statPoints: 1 },
+    abilities: [{ element: { evasionBonus: 2 } }, { element: { evasionBonus: 5 }, outOfRules: true }] });
+  const hp = charmander.baseStats.HP + 2;
+  assert.equal(figures.maxHp, engine.hitPoints(10, hp));
+  assert.equal(figures.hp, engine.currentHitPoints(figures.maxHp, pokemon));
+  assert.deepEqual([figures.points, figures.used], [engine.statPoints(10) + 1, 2]);
+  assert.equal(figures.evasion.speed, engine.evasion(figures.totals, 2).speed, 'an Ability out of the rules adds nothing');
+});
+
+test('what the prerequisites of the Trainer read of a Pokémon', () => {
+  const facts = engine.prerequisiteFacts({ types: ['Fire'], totals: { Speed: 9 }, species: species('Charmeleon'),
+    abilities: [{ element: { keywords: ['Connection'] } }, { element: { keywords: ['Lost'] }, outOfRules: true }] },
+  { moves: [{ id: 'ember' }, { name: 'Typed by hand' }] });
+  assert.deepEqual(facts, { types: ['Fire'], totals: { Speed: 9 }, speciesId: 'charmeleon', family: 'Charmander',
+    moves: ['ember', 'Typed by hand'], abilityKeywords: ['Connection'] });
+});
+
+test('Moves taught by Connection, by a TM or by a Feature (Core pp. 200, 310)', () => {
+  const abilities = [{ element: { id: 'a', name: 'Bond', connection: 'Ember' } }, { element: { id: 'b', name: 'Old', connection: 'X' }, outOfRules: true }];
+  assert.deepEqual(engine.connectedMoves(abilities, { freeConnections: ['a'] }, name => ({ id: name.toLowerCase(), name })),
+    [{ id: 'ember', name: 'Ember', ability: 'Bond', free: true }]);
+  assert.equal(engine.tmMovesKnown([{ group: 'tm' }, { group: 'tmTutor' }, { group: 'tm', feature: 'Tutor' }, { group: 'level' }]), 2);
+  assert.deepEqual(engine.moveGroups({ group: 'egg', also: ['tm'] }), ['egg', 'tm']);
+  assert.deepEqual(engine.moveGroups(undefined), []);
+  const learn = { element: { id: 'learn', name: 'Teacher', onPokemon: { choice: { of: 'learn' }, natural: ['egg'] } }, choice: 'ember', active: true };
+  const grant = { element: { id: 'grant', name: 'Giver', onPokemon: { choice: { of: 'grant' }, natural: true } }, choice: 'bite', active: true };
+  const grantsOf = id => (id === 'grant' ? [{ pokemon: true, move: 'bite' }] : []);
+  assert.equal(engine.taughtMove(learn, []), 'ember');
+  assert.equal(engine.taughtMove(grant, grantsOf('grant')), 'bite');
+  assert.equal(engine.taughtMove({ ...grant, choice: 'tackle' }, grantsOf('grant')), '', 'not a Move it gives');
+  const lessons = engine.featureLessons([learn, grant, { ...learn, active: false, choice: 'growl' }], new Map([['ember', { group: 'tm', also: ['egg'] }]]), grantsOf);
+  assert.deepEqual([...lessons], [['ember', { feature: 'Teacher', natural: true }], ['bite', { feature: 'Giver', natural: true }]]);
+});
+
+test('Underdog\'s Lessons opens one Move of a Final Evolution by Level, and its TM and Tutor lists (Core p. 205)', () => {
+  const charizard = species('Charizard'), [at, [move]] = Object.entries(charizard.levelUpMoves).at(-1);
+  const [lesson] = engine.lessonLists([{ species: 'charizard', move }, { species: 'missing', move }], id => catalog.species.find(entry => entry.id === id));
+  assert.equal(lesson.name, 'Charizard');
+  assert.deepEqual(lesson.levelUpMoves, { [at]: [move] });
+  assert.equal(lesson.tmMoves, charizard.tmMoves);
+  assert.deepEqual(engine.lessonLists([], () => charizard), []);
+});
+
+test('a Capability printed by the species is never added again, and what is for a time is left out', () => {
+  const grantsOf = id => ({ edge: [{ capability: 'sky' }], savant: [{ pokemon: true, capability: 'glow' }] }[id] || []);
+  const view = {
+    species: { specialCapabilities: [{ capability: 'firestarter' }], capabilities: { overland: 5 } },
+    abilities: [{ element: { name: 'Blaze', capabilities: [{ capability: 'firestarter' }, { capability: 'heater', temporary: true }] } }],
+    effects: { capabilities: {} }, edges: [{ element: { id: 'edge', name: 'Wings' } }, { element: { id: 'edge', name: 'Lost' }, outOfRules: true }],
+    constant: [{ element: { id: 'savant', name: 'Savant' } }]
+  };
+  const moves = [{ element: { name: 'Fly', capabilities: [{ capability: 'sky' }], capabilityBonuses: { overland: 1 } } }];
+  const { figures, added } = engine.capabilitiesOf(view, moves, grantsOf, { overland: 'overland' });
+  assert.deepEqual([...added], [['sky', ['Fly', 'Wings']], ['glow', ['Savant']]]);
+  assert.equal(figures.overland, 6);
+});

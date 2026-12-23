@@ -34,7 +34,7 @@ function grantOptions(grant,element,chosen){
 // A species of another rules version may list Moves that the rules of the Trainer don't have: they aren't offered.
 function learnOptions(choice,chosen,view,sources){
  const ahead=choice.aheadByChosenSkills?view.level+chosen.reduce((sum,name)=>sum+rank(name),0):0;
- const listed=source=>moveGroups(source).find(group=>choice.from?.includes(group));
+ const listed=source=>pokemonEngine.moveGroups(source).find(group=>choice.from?.includes(group));
  const shownAs=(source,group=listed(source))=>group&&!['level','later'].includes(group)?{...source,group}:source;
  const opens=([id,source])=>listElement('move',{id})&&(!choice.options||choice.options.includes(id))
   &&(!choice.from||listed(source)||(source.group==='later'&&Number(source.at)<=ahead));

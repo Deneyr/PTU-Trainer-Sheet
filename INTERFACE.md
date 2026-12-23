@@ -15,7 +15,7 @@ The repository has no licence file yet. The catalogue holds the text of the PTU 
 | Part | Files | State |
 |---|---|---|
 | Rules data | `catalog.js` (browser), `catalog.json` (plain JSON) | Usable |
-| Rules engines | the fourteen `*-engine.js` at the root | Usable, pure functions |
+| Rules engines | the fifteen `*-engine.js` at the root | Usable, pure functions |
 | Saved Trainer | the JSON that EXPORT writes | Usable, not yet versioned |
 | Panels (markup and styles) | `app/`, `styles.css` | **Planned**: not separable yet |
 | Who may change what | `app/actions.js` | **Planned** |
@@ -50,7 +50,8 @@ Two engines, `item-engine.js` and `equipment-engine.js`, still need `window`: in
 | `PTUSpecializationEngine` | `specialization-engine.js` | Options chosen with a Class, `[Branch]` Classes | 58, 65 |
 | `PTUEquipmentEngine` | `equipment-engine.js` | Gear cards, Stat bonuses of gear, Weapon Moves | 286–295 |
 | `PTUItemEngine` | `item-engine.js` | Finds an item from a typed name, with its variant and price | — |
-| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training, what is left to choose (`choicesLeft`), and the Levels gained that its player hasn't seen yet (`seenFrom`, `seenAfter`) | 198–206 |
+| `PTUPokemonEngine` | `pokemon-engine.js` | A Pokémon's Level, Stats, Hit Points, Abilities, Moves, evolution, eggs, training, what is left to choose (`choicesLeft`), and the Levels gained that its player hasn't seen yet (`seenFrom`, `seenAfter`). What the Features of the Trainer and its Poké Edges give it (`pokemonGrants`, `givenAbilities`, `raisedBaseStats`, `concernsSpecies`), its figures (`figures`), what it learns (`connectedMoves`, `featureLessons`, `lessonLists`, `tmMovesKnown`), its Capabilities (`capabilitiesOf`), and what the prerequisites of its Trainer read of it (`prerequisiteFacts`). Those that need the catalogue take `grantsOf(id)`, the links of `relations.grants`, or a function that finds an element | 198–206, 310 |
+| `PTUPokemonImportEngine` | `pokemon-import-engine.js` | A Pokémon from the JSON file of another site (`pokemonFromFile`): the record, with what it took, assumed and left out, or a refusal | 203, 210 |
 | `PTUCaptureEngine` | `capture-engine.js` | Capture Rate, modifiers, Accuracy and Capture Rolls | 214, 271–273 |
 | `PTUClassTreeEngine` | `class-tree-engine.js` | Links between the Features of a Class, and where each node is drawn | — |
 | `PTUVersionEngine` | `version-engine.js` | Builds the catalogue of a rules version, compares two catalogues | — |
@@ -63,7 +64,7 @@ Some rules depend on the Game Master or on the situation. The engines never deci
 
 ### Rules still in the sheet
 
-Some rules still live in `app/` and read the sheet's saved Trainer instead of an argument: the view of a Pokémon (`app/pokemon/view.js`). **Planned**: it will move into `pokemon-engine.js`.
+The sheet still finds in its saved Trainer and the catalogue what the engines need: `app/pokemon/view.js` does it for a Pokémon, with the Features of its Trainer.
 
 The context of prerequisites (`app/prerequisites.js`) reads the sheet's Trainer, through functions that all read its `state`. A program with a Trainer of its own builds its own context, as the top of `prerequisite-engine.js` describes it, and judges with `judgeConditions`.
 
@@ -71,7 +72,7 @@ The context of prerequisites (`app/prerequisites.js`) reads the sheet's Trainer,
 
 EXPORT writes the whole Trainer as JSON, and IMPORT reads it back. The same object is kept in the browser's `localStorage` under `ptu-trainer-sheet-v1`. Its fields and their meaning are those of `state` in `app/state.js`; `CLAUDE.md` explains those that must not be confused (base and effective Skill Ranks, Stat allocation and effective Stats, acquisitions, picks).
 
-A single Pokémon can also come from the JSON file of another site, through ⇪ IMPORT on the party tab. `pokemonFromFile(data, catalog)` in `app/pokemon/import.js` is pure, though not yet an engine: it returns a Pokémon record (format at the top of `pokemon-engine.js`) with what it took, assumed and left out, or a refusal.
+A single Pokémon can also come from the JSON file of another site, through ⇪ IMPORT on the party tab. `PTUPokemonImportEngine.pokemonFromFile(data, catalog)` returns a Pokémon record (format at the top of `pokemon-engine.js`) with what it took, assumed and left out, or a refusal.
 
 It stores only the player's choices: everything else is worked out from them and the catalogue. `rulesVersion` names the rules version of the Trainer. A save without it is on the first version. `experience` is the Experience Bank, which can hold more than 10: the Level only goes up when the player spends 10 of it (Core p. 461). `guidedLevel` is only for the sheet: the Level whose choices its button guides, with no rule behind it. A choice made while its Level was guided keeps that Level: `takenAt` on a Class, Edge or Feature entry, `rankedAt` on a Feature with several Ranks (the Level of each Rank above the first, `null` when unknown), and `statLog` for the Stat points (`{stat, level}`). A choice without them was made freely: its Level is unknown, and it counts as made before the dated ones.
 

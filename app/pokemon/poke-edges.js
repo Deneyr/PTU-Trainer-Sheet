@@ -83,7 +83,7 @@ function edgeProblems(edge,earlier,view,learning,total){
 
 // The Tutor Points spent, the Poké Edges taken, and those that a Feature of the Trainer gives.
 function pokeEdgesMarkup(view,learning){
- const {tutor}=learning,tmKnown=tmMovesKnown(learning.moves.entries);
+ const {tutor}=learning,tmKnown=pokemonEngine.tmMovesKnown(learning.moves.entries);
  const ledger=`<span>Poké Edges <strong>${tutor.edges}</strong></span><span>Features <strong>${tutor.features}</strong></span>`
   +tutorCounter('tmPoints','TM Moves',tutor.tm,tmKnown)+tutorCounter('otherPoints','Other',tutor.other,-99);
  const taken=view.edges.map((edge,index)=>pokeEdgeCardMarkup(edge,index,view,learning)).join('');

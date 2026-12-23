@@ -288,6 +288,119 @@
     });
     return effects;
   }
+
+  /* ---------- What the Features of the Trainer and the Poké Edges give a Pokémon
+   * grants: the links of one element in relations.grants of the catalogue. grantsOf(id): those of any element. */
+
+  // What identifies an evolutionary line: the first species of it.
+  function familyOf(species){return species?.evolution?.find(step=>step.stage===1)?.species||species?.species||species?.name;}
+  // Whether the family chosen with a Feature (Species Savant) is that of a species. The player writes it freely.
+  function inChosenFamily(species,chosen){
+    const names=[species?.name,species?.species,...(species?.evolution||[]).map(step=>step.species)].filter(Boolean).map(name=>name.toLowerCase());
+    return chosen.some(text=>names.some(name=>` ${text.toLowerCase().replace(/[,/()]/g,' ')} `.includes(` ${name} `)));
+  }
+  // Whether a Feature that always changes the Pokémon of the Trainer changes this species. entry: {element, chosen}.
+  function concernsSpecies({element:{onPokemon:rules},chosen},species){
+    return (!rules.species||rules.species===species?.id)&&(!rules.chosenFamily||inChosenFamily(species,chosen));
+  }
+  // Abilities, Moves and Capabilities that a Feature gives to a Pokémon for good. With a [Branch] Class, only those of the chosen options.
+  function pokemonGrants(grants=[],chosen=[]){
+    return grants.filter(grant=>grant.pokemon&&!grant.temporary&&(!grant.choice||!chosen.length||chosen.includes(grant.choice)));
+  }
+  // The Ability a use of a Feature gives, as [{id, name, choice, source}]: the one chosen, or the only one.
+  function grantedAbility({element,choice},grants){
+    const abilities=pokemonGrants(grants).filter(grant=>grant.ability);
+    const [id,detail='']=choice?choice.split('|'):element.onPokemon.choice?[]:[abilities[0]?.ability];
+    return abilities.some(grant=>grant.ability===id)?[{id,name:'',choice:detail,source:element.name}]:[];
+  }
+  /* Abilities that Poké Edges and Features give, except those the Pokémon already has with the same choice.
+   * edges: [{element}] of its Poké Edges in the rules. useResults: the uses of Features, from featureUses(). */
+  function givenAbilities(pokemon,edges,useResults,grantsOf){
+    const fromEdges=edges.flatMap(({element})=>grantsOf(element.id).filter(grant=>grant.ability)
+      .map(grant=>({id:grant.ability,name:'',source:element.name})));
+    const isKnown=(ability,others)=>others.some(own=>own.id===ability.id&&(own.choice||'')===(ability.choice||''));
+    const given=[...fromEdges,...useResults.flatMap(use=>grantedAbility(use,grantsOf(use.element.id)))];
+    return given.filter((ability,index)=>!isKnown(ability,[...pokemon.abilities,...given.slice(0,index)]));
+  }
+  /* What raises the Base Stats: Poké Edges (effects of edgeEffects()), Features (applied, of featureEffects()) and Vitamins.
+   * vitaminStat(id): the Stat that an item raises, if it is a Vitamin. */
+  function raisedBaseStats(pokemon,effects,applied,vitaminStat){
+    const raised=Object.fromEntries(STATS.map(stat=>[stat,effects.baseStats+applied.stats[stat]]));
+    for(const [id,count] of Object.entries(pokemon.vitamins)){
+      const stat=vitaminStat(id);
+      if(stat)raised[stat]=(raised[stat]||0)+count;
+    }
+    return raised;
+  }
+  /* The figures of a Pokémon from what raises its Stats, and its form of the Scene if any: Stats, Hit Points, Evasion and Stat points.
+   * abilities: [{element, outOfRules}], whose evasionBonus adds to its Evasion. */
+  function figures({pokemon,species,nature,form,level,raised,effects,abilities}){
+    const changed=changeStats(stats({baseStats:species?.baseStats,nature,raised,statPoints:pokemon.statPoints}),form?.statChanges);
+    const totals=Object.fromEntries(STATS.map(name=>[name,changed[name].total])),maxHp=hitPoints(level,totals.HP);
+    const evasionBonus=abilities.reduce((sum,{element,outOfRules})=>sum+(!outOfRules&&element.evasionBonus||0),0);
+    return {
+      stats:changed,totals,maxHp,hp:currentHitPoints(maxHp,pokemon),hpLimit:injuredHitPoints(maxHp,pokemon.injuries),
+      evasion:evasion(totals,evasionBonus),
+      points:statPoints(level)+effects.statPoints,used:STATS.reduce((sum,stat)=>sum+changed[stat].added,0)
+    };
+  }
+  // What the prerequisites of the Trainer read of a Pokémon (PTUPrerequisiteEngine, ownedPokemon). view: {types, totals, species, abilities}.
+  function prerequisiteFacts({types,totals,species,abilities},pokemon){
+    const abilityKeywords=abilities.flatMap(({element,outOfRules})=>!outOfRules&&element.keywords||[]);
+    return {types,totals,speciesId:species?.id,family:familyOf(species),moves:pokemon.moves.map(move=>move.id||move.name),abilityKeywords};
+  }
+
+  // ---------- What a Pokémon learns, and what it can do
+
+  // The Moves that the keyword Connection of an Ability teaches (Core p. 310). A Poké Edge can make them free. moveNamed(name): the Move.
+  function connectedMoves(abilities,effects,moveNamed){
+    return abilities.filter(({element,outOfRules})=>!outOfRules&&element.connection).map(({element})=>{
+      const move=moveNamed(element.connection);
+      return {id:move.id,name:move.name,ability:element.name,free:effects.freeConnections.includes(element.id)};
+    });
+  }
+  // The Moves known that come from a TM. One taught by a Feature was paid with it (Core p. 200).
+  function tmMovesKnown(entries){return entries.filter(({group,feature})=>!feature&&(group==='tm'||group==='tmTutor')).length;}
+  // Every list that has a Move, the best way to learn it first.
+  function moveGroups(source){return source?[source.group,...(source.also||[])]:[];}
+  // The Move that a use of a Feature teaches, if it does.
+  function taughtMove({element,choice},grants){
+    const of=element?.onPokemon?.choice?.of;
+    return of==='learn'||(of==='grant'&&pokemonGrants(grants).some(({move})=>move===choice))?choice:'';
+  }
+  // The Moves that Features taught: Map id → {feature, natural}. sources: Map of each Move → where the Pokémon can learn it.
+  function featureLessons(used,sources,grantsOf){
+    const taught=use=>taughtMove(use,grantsOf(use.element.id));
+    return new Map(used.filter(use=>use.active&&taught(use)).map(use=>{
+      const {natural}=use.element.onPokemon,id=taught(use);
+      const isNatural=Array.isArray(natural)?moveGroups(sources.get(id)).some(group=>natural.includes(group)):Boolean(natural);
+      return [id,{feature:use.element.name,natural:isNatural}];
+    }));
+  }
+  /* Underdog's Lessons opens one Move of a Final Evolution as if learned by Level, and its TM and Tutor lists (Core p. 205).
+   * lessons: [{species, move}] of edgeEffects(). speciesById(id): the species of the catalogue. */
+  function lessonLists(lessons,speciesById){
+    return lessons.map(({species:id,move})=>{
+      const species=speciesById(id),at=Object.entries(species?.levelUpMoves||{}).find(([,ids])=>ids.includes(move))?.[0];
+      if(!species)return null;
+      const {name,tmMoves,tutorMoves,tmTutorMoves,heartScaleMoves}=species;
+      return {name,levelUpMoves:at?{[at]:[move]}:{},tmMoves,tutorMoves,tmTutorMoves,heartScaleMoves};
+    }).filter(Boolean);
+  }
+  /* Capabilities of a Pokémon. figures: {id: value}. special: the links its species prints, and added: Map of the others → what gives
+   * them for good. view: {species, abilities, effects, edges, constant}; moves: [{element, outOfRules}].
+   * figureIds: {value: id} of the Capabilities with a figure. */
+  function capabilitiesOf({species,abilities,effects,edges,constant},moves,grantsOf,figureIds){
+    const owned=[...abilities,...moves].filter(({outOfRules})=>!outOfRules).map(({element})=>element);
+    const special=species?.specialCapabilities||[],printed=new Set(special.map(link=>link.capability||link)),added=new Map();
+    const give=(id,source)=>{if(!printed.has(id))added.set(id,[...(added.get(id)||[]),source]);};
+    for(const element of owned)for(const {capability,temporary} of element.capabilities||[])if(!temporary)give(capability,element.name);
+    for(const {element,outOfRules} of edges){
+      if(!outOfRules)for(const {capability} of grantsOf(element.id))if(capability)give(capability,element.name);
+    }
+    for(const {element} of constant)for(const {capability} of pokemonGrants(grantsOf(element.id)))if(capability)give(capability,element.name);
+    return {figures:capabilityFigures(species?.capabilities,owned,figureIds,effects.capabilities),special,added};
+  }
   /* Forms a Pokémon takes until the end of the Scene, such as its Mega Evolutions (Core p. 206). Their changes are added to its current
    * Stats, and may break Base Relations. The forms with Base Stats of their own aren't among them. */
   function sceneForms(species){return (species?.forms||[]).filter(({statChanges})=>statChanges);}
@@ -478,7 +591,8 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
+    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
+    prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

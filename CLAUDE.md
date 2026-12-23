@@ -34,7 +34,7 @@ Node 22+, and Google Chrome for the layout test and the visual comparison. On th
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `catalog.js` → the fourteen engines → `app/` (`state.js` first, `start.js` last)
+`assets/backgrounds/manifest.js` → `catalog.js` → the fifteen engines → `app/` (`state.js` first, `start.js` last)
 
 The functions of one file can call those of any other, as everything is loaded before `app/start.js` starts the page. Only what runs while a file loads (constants, `addEventListener`) needs the files before it.
 
@@ -56,7 +56,8 @@ The functions of one file can call those of any other, as everything is loaded b
 | `feature-engine.js` | `PTUFeatureEngine`: Feature Ranks, Stat choice of each Rank, Features, Abilities and Moves given by other Features, and picks |
 | `version-engine.js` | `PTUVersionEngine`: builds the catalogue of a rules version from the changes of each patch, compares two catalogues (used by the data build), and finds an element in any version |
 | `item-engine.js` | `PTUItemEngine`: finds an item from the name typed in the inventory, with its variant and price |
-| `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, and the places of the roster (party and storage) |
+| `pokemon-engine.js` | `PTUPokemonEngine`: Level, Stats, Base Relations and Hit Points of a Pokémon, slots of its Abilities, sources of its Moves, what a Level or an evolution brings, what Features and Poké Edges give it, its figures and Capabilities, and the places of the roster (party and storage) |
+| `pokemon-import-engine.js` | `PTUPokemonImportEngine`: a Pokémon from the JSON file of another site, through the catalogue given (`pokemonFromFile`) |
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
 | `app/state.js` | Names of the rules, `state`, the small helpers (`$()`, `esc()`, `classNames()`, `optionTag()`, `optionTags()`, `windowFooter()`), and how the Trainer is saved, loaded and imported |
@@ -77,7 +78,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/inventory.js` | The Inventory & Notes tab |
 | `app/equipment/` | Equipment & Moves: the board and its sockets (`board.js`, `layout-editor.js`), gear cards (`cards.js`, `editor.js`), Moves and Abilities (`moves.js`) |
 | `app/page.js` | `render()` and `refreshPrerequisiteViews()`, which draw several tabs again |
-| `app/pokemon/view.js` | What the sheet shows about a Pokémon, from its record: `pokemonView()`, `pokemonLearning()` |
+| `app/pokemon/view.js` | What the sheet shows about a Pokémon, from its record: `pokemonView()`, `pokemonLearning()`. They find in the catalogue and the Trainer what `pokemon-engine.js` needs |
 | `app/pokemon/art.js` | Pictures, colours and sceneries of the Types, and marks |
 | `app/pokemon/party.js` | The Pokémons & Party tab: party, storage, the party on the Trainer tab, and drag and drop |
 | `app/pokemon/dossier.js` | The dossier of the selected Pokémon: profile, Stats, forms of a Scene, problems, and the panels of its Moves, Abilities and Skills |
@@ -121,7 +122,7 @@ Values that must not be confused:
 - **Experience given to several Pokémon** goes through the training window (`trainingDialog`). What changes it is data (`experience` in the catalogue, on Edges and Features), read by `trainingRules()` and `experiencePercent()`. `pokemon.trained` says which ones had their Experience Training today. EXP on the dossier stays the raw amount typed.
 - **Eggs** are records of their own, in `state.eggs` (format at the top of `pokemon-engine.js`), handled in `nurseryDialog`. What makes one is data (`egg` in the catalogue, on an Edge or a Feature): no code for a given one. Its traits are chosen or rolled when it hatches. `newDay()` makes every egg older and opens the Experience Training again, from both windows.
 - **Captures** are made in `captureDialog`. The encounter (`capture.values`) stays in memory and is never saved. What changes the rolls is data (`capture` in the catalogue, on an item, an Edge or a Feature): no code for a given one. An `ask` is a question to the player about what the sheet can't know, and a condition it can't judge is `null`, shown as such. Nothing is blocked: the Game Master can have the Pokémon caught anyway.
-- **Imported Pokémon** (decided by the user) come from the JSON files of another site, through ⇪ IMPORT on the party tab. `pokemonFromFile()` is pure: what a file holds is taken as it is, if its species and elements are in the Trainer's rules version; what it leaves out is assumed as for a Pokémon caught (the least Experience of its Level, Loyalty 2, no Injury); what the sheet can't read (Poké Edges, the changes the other site makes to a Move, its Stat bonuses) is left out, and the report says so. The nickname is kept as it is. Each Pokémon joins the party, or the storage once it is full.
+- **Imported Pokémon** (decided by the user) come from the JSON files of another site, through ⇪ IMPORT on the party tab. `pokemonFromFile()` (`pokemon-import-engine.js`) is pure: what a file holds is taken as it is, if its species and elements are in the Trainer's rules version; what it leaves out is assumed as for a Pokémon caught (the least Experience of its Level, Loyalty 2, no Injury); what the sheet can't read (Poké Edges, the changes the other site makes to a Move, its Stat bonuses) is left out, and the report says so. The nickname is kept as it is. Each Pokémon joins the party, or the storage once it is full.
 - **Trainer Experience** for a new species (Core p. 461) is proposed on a capture, a hatching and an evolution, with `newSpeciesField()`: the sheet doesn't record the species owned in the past, so the player can untick it.
 - **Inheritance Moves:** `pokemon.inheritance` is the list of what it can inherit. `inheritMoves()` says which known Moves count as inherited, up to `inheritanceLimit()`. An Egg Move outside this list, and not taught by a Feature, is reported. `also` on a source of Moves holds the other lists that have it: read them all with `moveGroups()`.
 - **Skills of a Pokémon** are derived by `skillRolls()` from the species, `skills` (rolls the Game Master assigned) and `background`.
@@ -186,7 +187,7 @@ Objects and relations share a file but are separate concepts: a link is written 
 5. In progress: custom versions (`from` in `data/trunk.yaml`, guide in `data/README.md`). Two friends of the user each have one, based on the homebrew and unrelated to each other. They add, change and remove anything the database holds, are written in YAML by hand or transcribed here from their text, and are public (decided by the user). One version per character, and no custom version on another. Their texts are still to come. Custom ids are prefixed with the version id; the build refuses the same new id in two versions.
 6. Formulas in the data, such as that of the Hit Points, so that a version can replace them. Until then, a custom rule of this kind goes in `PENDING.md`.
 
-The technical debt comes before the next rules (decided by the user): `TECHNICAL_DEBT.md` lists it, with its plan: its first four lots are done, and the next one moves the rules still in `app/` into engines (agreed with the user, in four lots). Add to that list any display defect you notice.
+The technical debt comes before the next rules (decided by the user): `TECHNICAL_DEBT.md` lists it, with its plan, whose five lots are done; what is left there is set aside or of low priority (decided by the user). Add to that list any display defect you notice.
 
 Each character stores its rules version; the site setting is only the default for new ones. Packs will be stacked in the browser by a pure engine. Elements removed by a version are flagged on the character, never deleted.
 
