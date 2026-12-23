@@ -33,7 +33,7 @@ function classIssues(){
   if(cls&&statChoiceMissing(cls,entry))issues.push(`${cls.name}: choose the Stat granted by its Class Feature.`);
  }
  if(named.length>CLASS_SLOTS)issues.push('A Trainer may have no more than four Class acquisitions.');
- return [...issues,...pickIssues(),...datedIssues().classes];
+ return [...issues,...pickIssues('features'),...datedIssues().classes];
 }
 
 // The Edges that use a slot: a picked one doesn't.
@@ -56,7 +56,8 @@ function edgeIssues(){
   const item=namedItem('edges',entry),problem=choiceIssue(item,entry);
   if(problem)issues.push(`${item.name}: ${problem}.`);
  }
- return [...issues,...datedIssues().edges];
+ // The Edges that Features give are reported with the Edges, where the window chooses them.
+ return [...issues,...pickIssues('edges'),...datedIssues().edges];
 }
 // The bonus Skill Edges of Levels 2, 6 and 12 that the Edges using a slot can't fill.
 function bonusEdgeIssues(entries){

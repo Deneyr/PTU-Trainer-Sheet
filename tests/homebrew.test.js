@@ -204,6 +204,24 @@ test('a General Feature of the homebrew gives its Edges, Abilities and Moves', (
   assert.deepEqual([...sheet.trainerAbilities().keys()].map(ability => ability.name), ['Perception']);
 });
 
+test('the two Edges of Ow The Edge are Edges left to choose, on its card and with the Edges', () => {
+  const sheet = brewer({ features: [{ name: 'Ow The Edge', featureId: 'ow-the-edge', statChoice: 'HP' }] });
+  const options = () => ({ ...sheet.trainerChoicesLeft().options });
+  assert.deepEqual(options(), { edges: 2, features: 0 }, 'they count in the Edges step, not in the Features step');
+  assert.ok(sheet.edgeIssues().includes('Ow The Edge: choose 2 more (Edge).'), 'and are reported with the Edges');
+  assert.ok(!sheet.featureIssues().some(issue => issue.startsWith('Ow The Edge')));
+  const fields = sheet.featurePickControls(homebrew.features.find(item => item.id === 'ow-the-edge'), sheet.state.features[0]);
+  assert.equal(fields.match(/data-pick-feature="ow-the-edge"/g)?.length, 2, 'its card has a field for each one');
+  const traveler = homebrew.edges.find(item => item.name === 'Traveler').id;
+  sheet.setPick('ow-the-edge', 'edge', 0, traveler);
+  assert.deepEqual(options(), { edges: 1, features: 0 });
+  const [first, second] = sheet.featurePickControls(homebrew.features.find(item => item.id === 'ow-the-edge'), sheet.state.features[0])
+    .split('<select').slice(1);
+  assert.match(first, new RegExp(`value="${traveler}" selected`));
+  assert.doesNotMatch(second, new RegExp(`value="${traveler}"`), 'an Edge already taken is not offered again (decided by the user)');
+  assert.doesNotMatch(second, /disabled/, 'what can’t be chosen isn’t shown');
+});
+
 test('Juggler gives Quick Switch instead of asking for it', () => {
   const skills = { Acrobatics: 'Novice', Guile: 'Novice' };
   assert.equal(brewer({ skills }).check('juggler').ok, true);

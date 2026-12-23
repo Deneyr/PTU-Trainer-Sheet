@@ -31,6 +31,41 @@ test('a Level gives only its slots and its Stat points to the dated choices', ()
     'Level 2: 2 Stat point(s) outside Attack and Special Attack, where only 1 can go: the milestone points are for these two (Core p. 19).']);
 });
 
+test('RESET gives back every choice dated at the guided Level, and only those (decided by the user)', () => {
+  const sheet = trainer({
+    level: 5, skills: NOVICE, speed: 7, milestones: { 5: 'stats' },
+    statLog: [{ stat: 'Speed', level: 3 }, { stat: 'Speed', level: 5 }],
+    // Staying Power isn't dated, but it goes with its Class, as when the Class is removed.
+    classes: [{ name: 'Athlete', takenAt: 3 }, { name: 'Enduring Soul', takenAt: 5 }],
+    edges: [{ name: 'Traveler', takenAt: 5 }, { name: 'Basic Skills' }],
+    features: [{ featureId: 'enduring-soul-staying-power', name: 'Staying Power' },
+      { featureId: 'athletic-moves-athlete', name: 'Athletic Moves', takenAt: 3, rank: 3, rankedAt: [3, 5], statChoice: 'HP',
+        statChoice2: 'HP', statChoice3: 'HP' }]
+  });
+  assert.equal(sheet.hasGuidedChoices(), false, 'nothing is given back while the Level is not guided');
+  sheet.resetGuidedLevel();
+  assert.equal(sheet.state.edges.length, 2);
+  sheet.state.guidedLevel = 5;
+  assert.equal(sheet.hasGuidedChoices(), true);
+  sheet.resetGuidedLevel();
+  const { classes, edges, features, stats, statLog, statMilestones } = plain(sheet.state);
+  assert.deepEqual(classes.map(entry => entry.name), ['Athlete']);
+  assert.deepEqual(edges.map(entry => entry.name), ['Basic Skills'], 'an Edge taken freely stays');
+  assert.deepEqual(features.map(({ name, rank, rankedAt, statChoice3 }) => [name, rank, rankedAt, statChoice3]),
+    [['Athletic Moves', 2, [3], undefined]], 'the Rank of Level 5 goes, with its Stat');
+  assert.deepEqual([stats.Speed, statLog], [6, [{ stat: 'Speed', level: 3 }]]);
+  assert.deepEqual(statMilestones, {});
+  assert.equal(sheet.hasGuidedChoices(), false);
+});
+
+test('RESET of the creation puts the Background back to Untrained, as START CREATION found it', () => {
+  const sheet = trainer({ realRanks: true, skills: { Athletics: 'Adept', Focus: 'Pathetic' }, edges: [{ name: 'Traveler', takenAt: 1 }] });
+  sheet.state.guidedLevel = 1;
+  sheet.resetGuidedLevel();
+  assert.deepEqual([sheet.state.skills.Athletics, sheet.state.skills.Focus, sheet.state.edges.length], ['Untrained', 'Untrained', 0]);
+  assert.equal(sheet.hasGuidedChoices(), false);
+});
+
 test('a correction that lowers the Level leaves the choices of the Levels above it, reported', () => {
   const lowered = enduring(5, 7, 6).datedIssues();
   assert.deepEqual(plain(lowered.features), ['Shrug Off is dated at Level 7, above Level 6.']);

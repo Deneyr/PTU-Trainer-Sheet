@@ -1,3 +1,8 @@
+## v0.4.214
+- RESET, at the foot of the CREATION and LEVEL UP window, gives back every choice made for this Level while it was guided, after a confirmation: the Classes, Edges and Features taken, with what came with them, the Ranks raised, the Stat points and the options of its milestone. At creation, the Background goes back to Untrained too. What was chosen freely stays. Once LEVEL UP is pressed, the choices of a Level are retrained one by one (Core p. 22).
+- The Edges that a Feature gives (Ow The Edge, Hobbyist, Breadth of Knowledge, Dabbler…) count with the Edges: the Edges step of the window has a field for each one, under EDGES GIVEN BY FEATURES, and lists those chosen with the Edges taken. The Edges tab reports those left to choose.
+- The card of a General Feature in its tab has the fields of what it gives: Ow The Edge, the only one so far (homebrew), had no field to choose its two Edges.
+- The lists only offer what can be chosen: an Edge or a Feature already taken or whose prerequisites are unmet, an option of another Oath or Embrace, a specialization already taken, a Stat already raised by a gear card are no longer shown greyed. One already chosen stays, with its problem, so that it can be changed.
 ## v0.4.213
 - In the CREATION and LEVEL UP window, what is taken no longer has a red background when it is valid: it looks as the active Features of the Class trees, brown-amber when its prerequisites are to check by hand, and red only with a problem.
 - The Features step has tabs: CLASSES & FEATURES (the Classes and General Features), then one for each Class taken, with its tree and its status, as in the Classes tab. The trees are no longer stacked under the lists.

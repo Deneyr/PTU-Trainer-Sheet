@@ -160,6 +160,42 @@ function datedIssues(){
  datedIssues.last={key,issues};
  return issues;
 }
+// ---------- Giving back the choices of the guided Level
+
+/* RESET of the CREATION and LEVEL UP window (decided by the user): every choice dated at the guided Level is given back, as if the
+ * window had just been opened. The Classes, Edges and Features taken, with what came with them, the Ranks raised, the Stat points,
+ * and the options of this Level's milestone. At creation, the Background goes back to Untrained too: START CREATION only opens
+ * on an untouched build. A choice made freely isn't dated, and stays. Once LEVEL UP is pressed, the Level is no longer guided:
+ * its choices are retrained one by one (Core p. 22). */
+function resetGuidedLevel(){
+ const level=datedLevel();
+ if(!level)return;
+ const isNew=entry=>entry.takenAt===level;
+ for(let index=state.classes.length-1;index>=0;index--)if(isNew(state.classes[index]))dropClass(index);
+ state.edges=state.edges.filter(entry=>!isNew(entry));
+ state.features=state.features.filter(entry=>!isNew(entry));
+ // The Ranks of a Level are the last ones of an entry: they are given back as the Rank control would.
+ state.features.forEach((entry,index)=>{
+  for(let rank=ranksDatedAt(entry,level);rank>0;rank--)stepFeatureRank(index,-1);
+  delete entry[`milestoneStat${level}`];
+ });
+ state.statLog.filter(point=>point.level===level).forEach(({stat})=>{state.stats[stat]=allocatedStatValue(stat)-1;});
+ state.statLog=state.statLog.filter(point=>point.level!==level);
+ delete state.statMilestones[level];
+ if(level===1)SKILLS.forEach(([name])=>{state.skills[name]='Untrained';});
+ prunePicks();
+}
+function ranksDatedAt(entry,level){return (entry.rankedAt||[]).filter(at=>at===level).length;}
+// Whether RESET has anything to give back.
+function hasGuidedChoices(){
+ const level=datedLevel();
+ if(!level)return false;
+ const isDated=entry=>entryLevels(entry).includes(level)||entry[`milestoneStat${level}`];
+ const background=level===1&&SKILLS.some(([name])=>(state.skills[name]||'Untrained')!=='Untrained');
+ return datedTypes().some(type=>state[type].some(isDated))||state.statLog.some(point=>point.level===level)
+  ||Boolean(state.statMilestones[level])||background;
+}
+
 // How many choices are dated, for the Level window: Edges and Feature Ranks that use a slot, and Stat points.
 function datedShare(){
  const usesSlot=entry=>String(entry.name||'').trim()&&!entry.grantedBy;

@@ -92,10 +92,11 @@ function trainerChoicesLeft(){
  return {...left,skills,options,count};
 }
 /* The options still empty in what is taken, as a number of fields: an empty field is a choice left, while a wrong one is a problem
- * (validation.js). The options of the Edges, and those of the Classes, Features and their picks, which the Features step shows. */
+ * (validation.js). The options of the Edges, with the Edges that Features give (Ow The Edge, Hobbyist…), which the Edges step shows;
+ * those of the Classes and Features, with the Features they give, which the Features step shows. */
 function optionsLeft(){
  const sum=(list,count)=>list.reduce((total,entry)=>total+count(entry),0);
- const picks=sum(pickSources(),({allowed,entries})=>Math.max(0,allowed-entries.length));
+ const picks=type=>sum(picksOf(type),({allowed,entries})=>Math.max(0,allowed-entries.length));
  const edges=sum(state.edges,entry=>{
   const item=namedItem('edges',entry);
   return item?edgeOptionKeys(item).filter(key=>!entry[key]).length+entryOptionsLeft(item,entry):0;
@@ -105,7 +106,7 @@ function optionsLeft(){
   const item=featureOf(entry),milestones=milestoneStatLevels(item);
   return entryOptionsLeft(item,entry)+milestones.filter(level=>!item.milestoneStats.options.includes(entry[`milestoneStat${level}`])).length;
  });
- return {edges,features:classes+features+picks};
+ return {edges:edges+picks('edges'),features:classes+features+picks('features')};
 }
 // The Stat of each Rank, and the options of its choice, still empty in an entry.
 function entryOptionsLeft(item,entry){

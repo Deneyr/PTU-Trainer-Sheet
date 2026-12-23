@@ -108,7 +108,9 @@ test('the window takes a Class, an Edge or a Feature as the tabs do', () => {
 
 test('a step is done once nothing is left and nothing is wrong in it, such as a second Adept Skill (Core p. 13)', () => {
   const names = ['advanceStepsMarkup', 'advanceFooter', 'stepState', 'esc'];
-  const run = vm.runInNewContext(`${declaration('advance')}\n${withCalls(names, [])};({${names},advance})`, {});
+  let guided = false;
+  const context = { state: { level: 3 }, hasGuidedChoices: () => guided };
+  const run = vm.runInNewContext(`${declaration('advance')}\n${withCalls(names, Object.keys(context))};({${names},advance})`, context);
   const step = (title, left, problems) => ({ title, left: () => left, unit: () => `${left} left`, problems });
   const steps = [step('Background', 0, 'skills'), step('Edges', 0, 'edges'), step('Features', 2, 'features'), step('Milestones', 0)];
   const problems = { skills: ['Choose exactly 1 Skill at Adept Rank (currently 2).'], edges: [], features: ['over'] };
@@ -124,6 +126,11 @@ test('a step is done once nothing is left and nothing is wrong in it, such as a 
   assert.match(done(), /disabled title="Steps 1 and 3 are not done yet"/);
   states.forEach(state => Object.assign(state, { done: true }));
   assert.doesNotMatch(done(), /disabled/);
+  // RESET, at every step, while a choice of this Level can be given back (decided by the user).
+  const reset = () => run.advanceFooter(steps, states).match(/<button[^>]*data-reset-advance[^>]*>/)[0];
+  assert.match(reset(), /disabled title="Give back every choice made for Level 3"/);
+  guided = true;
+  assert.doesNotMatch(reset(), /disabled/);
 });
 
 test('the Classes are a limit of the window, never a goal: a Trainer may start with none, or with four (Core pp. 13-14)', () => {

@@ -492,6 +492,32 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(await count('#classesList .tree-node-action.add') > 0, 'the Classes tab still offers them');
   });
 
+  await t.test('the Edges a Feature gives are chosen with the Edges; RESET gives back the choices of the Level', async () => {
+    const count = selector => site.run(`document.querySelectorAll(${JSON.stringify(selector)}).length`);
+    const edgesStep = () => site.run("document.querySelectorAll('.advance-steps small')[1].textContent");
+    await site.load(null);
+    await open('trainerHud', 1440);
+    await site.run("state.rulesVersion='homebrew';useRules();openAdvance();showAdvanceStep(2);undefined");
+    await site.run("takeFromAdvance('features','ow-the-edge');undefined");
+    assert.match(await edgesStep(), /4 of 4 left · 2 options to choose/, 'Ow The Edge gives two Edges to choose (homebrew)');
+    await site.run('showAdvanceStep(1);undefined');
+    assert.equal(await count('#advanceContent .feature-options [data-pick-feature="ow-the-edge"]'), 2);
+    // An Edge without options of its own: a Skill Edge would ask for its Skill.
+    await site.run(`const field=document.querySelector('[data-pick-feature="ow-the-edge"]');
+      const plain=id=>{const item=catalogFor('edges').find(edge=>edge.id===id);return !edgeOptionKeys(item).length&&!item.choice;};
+      field.value=[...field.options].find(option=>option.value&&!option.disabled&&plain(option.value)).value;
+      field.dispatchEvent(new Event('change',{bubbles:true}));undefined`);
+    assert.match(await edgesStep(), /1 option to choose/);
+    assert.match(await site.run("$('advanceContent').textContent"), /given by Ow The Edge/, 'the Edge it gave is among those taken');
+    await site.run("$('advanceDialog').close()");
+    await open(TABS.edges, 1440);
+    assert.equal(await count('#featuresList [data-pick-feature="ow-the-edge"]'), 2, 'its card in the tab has the same fields');
+    await site.run('openAdvance();window.confirm=()=>true;document.querySelector("[data-reset-advance]").click();undefined');
+    assert.deepEqual(await site.run('[state.features.length,state.edges.length]'), [0, 0]);
+    assert.ok(await site.run("document.querySelector('[data-reset-advance]').disabled"), 'nothing is left to give back');
+    await site.run("$('advanceDialog').close()");
+  });
+
   await t.test('the button of the creation or the Level up lengthens the portrait: nothing above it moves', async () => {
     // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer has choices left: guided, it goes on.
     const measure = `(()=>{const card=document.querySelector('.trainer-portrait').getBoundingClientRect();

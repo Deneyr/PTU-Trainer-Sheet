@@ -112,7 +112,7 @@ function elementCard(judged,fields=''){
  if(!item)return entryCard(judged,'');
  const line=(label,text)=>text?`<small>${label} · ${esc(text)}</small>`:'';
  const group=String(item.category||item.group||type).toUpperCase(),tags=(item.tags||[]).map(tag=>`[${tag}]`).join(' ');
- const ranks=type==='features'?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index):'';
+ const ranks=type==='features'?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index)+featurePickControls(item,entry):'';
  return entryCard(judged,`<div class="entry-detail">
    <span>${esc(group)} · ${esc(pageReference(item).toUpperCase())}</span>
    <p>${esc(rulesText(item))}</p>

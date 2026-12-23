@@ -59,8 +59,11 @@ test('some Moves need a given Embrace or Oath (GoT pp. 63, 79)', () => {
   assert.equal(issue('Druid', 'Wood Oath', oath, 1, 'Ingrain', 'Razor Leaf'), '', 'the table calls it the Tree Oath');
   assert.equal(issue('Druid', undefined, oath, 1, 'Ingrain', 'Stun Spore'), 'Ingrain requires Wood Oath; Stun Spore requires Fungal Oath');
   const entry = { featureId: oath, choice: 'Razor Leaf' }, control = trainer({ classes: [{ name: 'Druid', choice: 'Flower Oath' }], features: [entry] }).choiceControl(item(oath), entry, 'features', 0);
-  assert.match(control, /<option value="Ingrain" disabled>/);
+  assert.doesNotMatch(control, /value="Ingrain"/, 'a Move of another Oath is not offered (decided by the user)');
   assert.match(control, /<option value="Sweet Scent" >/);
+  const kept = { featureId: oath, choice: 'Ingrain' };
+  const chosen = trainer({ classes: [{ name: 'Druid', choice: 'Flower Oath' }], features: [kept] }).choiceControl(item(oath), kept, 'features', 0);
+  assert.match(chosen, /<option value="Ingrain" selected>/, 'one already chosen stays, to be seen and changed');
 });
 
 test('Type Sync needs a Class linked to the Type of the Elemental Connection (GoT p. 47)', () => {

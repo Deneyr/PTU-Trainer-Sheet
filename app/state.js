@@ -37,9 +37,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function classNames(...names){return names.filter(Boolean).join(' ');}
 // Texts on one line, without those that are missing.
 function dotted(...parts){return parts.filter(Boolean).join(' · ');}
-// An option of a list. One that is already selected is never disabled.
+/* An option of a list. One that can't be chosen (disabled) isn't shown (decided by the user), except the one already selected:
+ * it stays, with its problem, so that the player sees it and can change it. */
 function optionTag(value,label,{selected,disabled}={}){
- return `<option value="${esc(value)}" ${selected?'selected':disabled?'disabled':''}>${esc(label)}</option>`;
+ if(disabled&&!selected)return '';
+ return `<option value="${esc(value)}" ${selected?'selected':''}>${esc(label)}</option>`;
 }
 // The options of a list, [{value, label}], with the chosen one selected.
 function optionTags(options,chosen){return options.map(({value,label})=>optionTag(value,label,{selected:value===chosen})).join('');}

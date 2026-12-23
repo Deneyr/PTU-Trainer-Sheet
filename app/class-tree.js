@@ -128,14 +128,13 @@ function nodeAction({node,isRoot,ownedIndex,status},{classIndex,canAdd}){
 function treeOptions(nodes,{classItem,classEntry,names,canAdd}){
  const sources=pickSources().filter(({feature,scope})=>
   feature.classId===classItem.id&&(!scope||scope===classEntry)&&(!feature.specialization||names.includes(feature.specialization)));
- const option=(feature,controls)=>controls?`<div class="feature-option"><strong>${esc(feature.name)}</strong>${controls}</div>`:'';
  const ofNodes=nodes.map(judged=>{
   const picks=sources.filter(({feature})=>feature.id===judged.node.id).map(pickControl);
-  return option(judged.node,acquiredControls(judged,classEntry,canAdd)+picks.join(''));
+  return featureOption(judged.node,acquiredControls(judged,classEntry,canAdd)+picks.join(''));
  });
- const outside=sources.filter(({feature})=>!nodes.some(({node})=>node.id===feature.id)).map(source=>option(source.feature,pickControl(source)));
- const options=[...ofNodes,...outside].join('');
- return options&&`<section class="feature-options" aria-label="Feature options"><h4>FEATURE OPTIONS</h4>${options}</section>`;
+ const outside=sources.filter(({feature})=>!nodes.some(({node})=>node.id===feature.id))
+  .map(source=>featureOption(source.feature,pickControl(source)));
+ return featureOptionsSection('Feature options',[...ofNodes,...outside]);
 }
 function acquiredControls({node,isRoot,ownedIndex},classEntry,canAdd){
  const entry=state.features[ownedIndex];

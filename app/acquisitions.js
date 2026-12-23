@@ -92,15 +92,20 @@ function classFeatureCount(classId,scope){
 
 // Takes a Class away with its Features, after confirmation. False when the user declines.
 function removeClass(index){
- const entry=state.classes[index],lost=featuresOfClass(entry),bought=lost.filter(item=>!item.grantedBy);
+ const entry=state.classes[index],bought=featuresOfClass(entry).filter(item=>!item.grantedBy);
  if(bought.length&&!confirm(`Remove ${classLabel(entry)} and its ${bought.length} Feature${bought.length>1?'s':''}?`))return false;
+ dropClass(index);
+ return true;
+}
+// Takes a Class away with its Features, without asking.
+function dropClass(index){
+ const entry=state.classes[index],bought=featuresOfClass(entry).filter(item=>!item.grantedBy);
  const root=classRootFeature(classOf(entry));
  state.features=state.features.filter(item=>!bought.includes(item)&&(!root||featureOf(item)?.id!==root.id));
  state.classes.splice(index,1);
  // The next Class takes its place on the screen, or else the one before.
  if(selectedClassIndex===index)selectedClassIndex=Math.max(0,Math.min(index,state.classes.length-1));
  else if(selectedClassIndex>index)selectedClassIndex--;
- return true;
 }
 // Changes an option chosen with a Class. In a [Branch] Class, [Branch] Features follow the new specialization and
 // those of the former one are lost, after confirmation. False when the user declines.

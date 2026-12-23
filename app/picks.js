@@ -152,13 +152,33 @@ function pickField(source,slot){
   </label>${details}${problem?`<small>${esc(problem)}</small>`:''}
  </div>`;
 }
-function pickIssues(){
+/* The options of the Features with their pick fields, as the Class trees show them. options: featureOption() of each one. */
+function featureOptionsSection(title,options){
+ const shown=options.filter(Boolean).join('');
+ return shown&&`<section class="feature-options" aria-label="${esc(title)}"><h4>${esc(title.toUpperCase())}</h4>${shown}</section>`;
+}
+function featureOption(feature,controls){
+ return controls?`<div class="feature-option"><strong>${esc(feature.name)}</strong>${controls}</div>`:'';
+}
+/* The pick fields of a Feature taken outside a Class tree, such as Ow The Edge, on its first entry. type: only the picks of this
+ * kind of element (edges or features); all of them without it. */
+function featurePickControls(item,entry,type){
+ const first=state.features.find(one=>featureOf(one)?.id===item.id);
+ if(entry!==first)return '';
+ return picksOf(type).filter(({feature,scope})=>feature.id===item.id&&!scope).map(pickControl).join('');
+}
+// The picks open to the Trainer that give this kind of element (edges or features): all of them without one.
+function picksOf(type){
+ return pickSources().filter(({pick})=>!type||window.PTUFeatureEngine.pickType(pick)===type);
+}
+// What is wrong with the picks that give this kind of element (edges or features): those of all of them without one.
+function pickIssues(type){
  const sources=pickSources(),known=new Set(sources.flatMap(({entries})=>entries.map(({entry})=>entry)));
- const lost=[...state.features,...state.edges].filter(entry=>entry.grantedBy&&!known.has(entry));
+ const lost=(type?state[type]:[...state.features,...state.edges]).filter(entry=>entry.grantedBy&&!known.has(entry));
  const sourceOf=entry=>listFeature(entry.grantedBy)?.name||'a Feature';
  return [
   ...lost.map(entry=>`${entry.name} came from ${sourceOf(entry)}, which is no longer acquired.`),
-  ...sources.flatMap(pickSourceIssues)
+  ...picksOf(type).flatMap(pickSourceIssues)
  ];
 }
 function pickSourceIssues({feature,pick,allowed,entries}){

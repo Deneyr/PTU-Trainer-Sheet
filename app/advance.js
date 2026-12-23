@@ -170,10 +170,22 @@ function advanceFooter(steps,states){
  const which=open.length>1?`Steps ${open.slice(0,-1).join(', ')} and ${open.at(-1)} are`:`Step ${open[0]} is`;
  const unfinished=open.length?`disabled title="${which} not done yet"`:'';
  const back=advance.step?`<button type="button" data-advance-step="${advance.step-1}" data-focus-key="back">BACK</button>`:'';
+ const reset=`<button type="button" data-reset-advance data-focus-key="reset" ${hasGuidedChoices()?'':'disabled'} `
+  +`title="Give back every choice made for ${esc(advanceSubject())}">RESET</button>`;
  const forward=last?`<button type="button" class="is-primary" data-close-advance data-focus-key="next" ${unfinished}>DONE</button>`
   :`<button type="button" class="is-primary" data-advance-step="${advance.step+1}" data-focus-key="next">`
    +`NEXT: ${esc(next.title.toUpperCase())}</button>`;
- return `<footer class="window-actions"><span class="advance-note">Each choice is saved at once: close at any time.</span>${back}${forward}</footer>`;
+ return `<footer class="window-actions"><span class="advance-note">Each choice is saved at once: close at any time.</span>`
+  +`${reset}${back}${forward}</footer>`;
+}
+// What the window is about, in words: the creation or a Level.
+function advanceSubject(){return state.level===1?'the creation':`Level ${state.level}`;}
+// RESET asks first: what it gives back is lost (resetGuidedLevel()).
+function resetAdvance(){
+ if(!confirm(`Give back every choice made for ${advanceSubject()}? Those made freely stay.`))return;
+ resetGuidedLevel();
+ advance.tab=-1;
+ refreshPrerequisiteViews();save();
 }
 // What the book only advises, under the rule of a step.
 function advanceAdvice(advice){
@@ -272,11 +284,12 @@ function bonusEdgeRules({bonusEdges}){
   +`It may not be used to Rank Up a Skill to ${rank} Rank. <small>(Core p. 19)</small></p>`).join('');
 }
 /* Once every slot is taken, no Edge is offered until one is removed; when only the bonus Edges are left, only Skill Edges are
- * (Core p. 19). The window keeps to the slots (decided by the user): the Edges tab stays free, and reports what is over. */
+ * (Core p. 19). The window keeps to the slots (decided by the user): the Edges tab stays free, and reports what is over. The Edges
+ * that Features give use no slot, and are chosen here too (decided by the user). */
 function edgesStep(left){
  const problems=skillEdgeProblems(),taken=edgesUsingSlots(),slots=progressionSlots().edges;
  const onlySkill=left.bonusEdges.length>=left.edges,fits=item=>left.edges>0&&(!onlySkill||item.category==='Skill');
- const takenRows=state.edges.map((entry,index)=>({entry,index})).filter(({entry})=>taken.includes(entry))
+ const takenRows=state.edges.map((entry,index)=>({entry,index})).filter(({entry})=>String(entry.name||'').trim())
   .map(({entry,index})=>takenEdgeRow(judgeEntry('edges',entry,index),problems[index]));
  const {open,locked}=byQualification(catalogFor('edges')
   .filter(item=>fits(item)&&levelAvailable(item)&&matchesSearch(item)&&(item.repeatable||!namedEdge(item)))
@@ -286,19 +299,22 @@ function edgesStep(left){
   button:takeButton(`data-advance-take="edges" data-advance-id="${esc(item.id)}"`,item.name,`take-${item.id}`)
  }));
  return bonusEdgeRules(left)+advanceCounts([[`EDGES ${taken.length} / ${slots}`,taken.length>=slots]])+slotsFull(!left.edges,'Edge')
+  +featureOptionsSection('Edges given by Features',picksOf('edges').map(source=>featureOption(source.feature,pickControl(source))))
   +advanceSearchField()
   +advanceList('Taken',takenRows)+advanceList('You qualify for',rows)+lockedList('Edges',locked);
 }
 function namedEdge(item){return state.edges.find(entry=>sameName(entry.name,item.name));}
-// A taken Edge keeps the fields of its card in the Edges tab: its Skill, its Type or its options.
+/* A taken Edge keeps the fields of its card in the Edges tab: its Skill, its Type or its options. One that a Feature gives says
+ * which one. */
 function takenEdgeRow(judged,edgeProblem){
  const {entry,index,item}=judged,remove=`data-remove="edges" data-index="${index}"`;
  if(!item){
   return advanceRow({name:entry.name,facts:'Not in these rules',taken:true,look:'has-problem',button:takenButton(remove,entry.name,`edge-${index}`)});
  }
  const fields=item.category==='Skill'?skillEdgeFields(judged):item.name==='Elemental Connection'?elementalTypeField(judged):'';
+ const source=entry.grantedBy&&` · given by ${listFeature(entry.grantedBy)?.name||'a Feature'}`;
  return advanceRow({
-  id:item.id,name:item.name,facts:item.category||'Edge',taken:true,look:takenLook(judged,edgeProblem),
+  id:item.id,name:item.name,facts:`${item.category||'Edge'}${source||''}`,taken:true,look:takenLook(judged,edgeProblem),
   extra:`${fields}${choiceControl(item,entry,'edges',index)}${advanceProblem(judged,edgeProblem)}`,
   button:takenButton(remove,item.name,`edge-${index}`)
  });
@@ -396,11 +412,12 @@ function generalFeaturesSection(left){
  }));
  return advanceList('General Features taken',taken)+advanceList('General Features you qualify for',rows)+lockedList('General Features',locked);
 }
-// A taken Feature keeps the fields of its card: its Rank, raised while a slot is left, its Stat and its options.
+/* A taken Feature keeps the fields of its card: its Rank, raised while a slot is left, its Stat, its options and the Features it
+ * gives. The Edges it gives are chosen in the Edges step. */
 function takenFeatureRow(judged,left){
  const {entry,index,item}=judged,name=item?.name||entry.name;
  const fields=item?rankControl(item,entry,index,acquisitionContext(entry),left.features>0)+statChoiceControl(item,entry,'features',index)
-  +choiceControl(item,entry,'features',index):'';
+  +choiceControl(item,entry,'features',index)+featurePickControls(item,entry,'features'):'';
  return advanceRow({
   id:item?.id,name,facts:`${entrySourceText(judged)||item?.category||'Feature'}`,taken:true,look:item?takenLook(judged):'has-problem',
   extra:`${fields}${advanceProblem(judged)}`,
@@ -490,6 +507,7 @@ onAction('click',{
  advanceTab:index=>{advance.tab=Number(index);renderAdvanceDialog();},
  advanceTake:(type,{dataset})=>takeFromAdvance(type,dataset.advanceId),
  closeAdvance:()=>advanceDialog.close(),
+ resetAdvance,
  levelUp:()=>levelUp(),
  openLevel,
  milestoneLevelUp:()=>{levelDialog.close();levelUp({byMilestone:true});},
