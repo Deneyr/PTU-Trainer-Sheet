@@ -25,9 +25,8 @@ function weaponCards(button){
   };
   // An Arcane Weapon gives its own Type to its attacks (GoT p. 44).
   const ownMoves=moves.filter(entry=>entry.card===card).map(({move,attack,needed})=>
-   [`<strong>${button(move)}</strong>`,weapon.arcane?{...attack,type:''}:attack,`${name} · ${needed}`]);
-  return [['<strong>Struggle Attack</strong>',struggle,name],...ownMoves].map(([title,attack,source])=>
-   `<article class="trainer-move-card is-learned">${title}<p>${esc(moveLine(attack))}</p><small>${esc(source+note)}</small></article>`);
+   [button(move),weapon.arcane?{...attack,type:''}:attack,`${name} · ${needed}`]);
+  return [['Struggle Attack',struggle,name],...ownMoves].map(([title,attack,source])=>moveCard(attack,{name:title,origin:source+note}));
  });
 }
 function moveRulesButton(move,label=move.name){
@@ -37,11 +36,10 @@ function moveRulesButton(move,label=move.name){
 // Moves learned from Features and Edges first, then the attacks of the equipped Weapons, then the ones entered by hand, which the
 // catalogue completes when it knows them.
 function renderTrainerMoves(){
- const learned=[...trainerMoves()].map(([move,sources])=>{
-  const figures=`<p>${esc(moveLine(move))}</p><small>${esc(sources.join(', '))}</small>`;
-  return `<article class="trainer-move-card is-learned"><strong>${moveRulesButton(move)}</strong>${figures}</article>`;
- });
- const written=state.trainerMoves.map(writtenMoveCard);
+ const stab=trainerStab(),byWeapon=movesTaughtByWeapon();
+ const learned=[...trainerMoves()].map(([move,sources])=>
+  moveCard(byWeapon.has(move)?move:withStab(move,[],stab),{name:moveRulesButton(move),origin:sources.join(', ')}));
+ const written=state.trainerMoves.map((move,index)=>writtenMoveCard(move,index,stab));
  const empty='Moves learned from Features and Edges appear here, with the attacks of your equipped Weapons. Add any other one to keep it at hand.';
  $('trainerMoveList').innerHTML=[...learned,...weaponCards(move=>moveRulesButton(move)),...written].join('')
   ||`<p class="equipment-empty-state">${empty}</p>`;
@@ -49,31 +47,30 @@ function renderTrainerMoves(){
  const {learned:own,written:other}=knownMoves();
  $('knownMoveNames').innerHTML=nameOptions([...own,...other]);
 }
-function writtenMoveCard(move,index){
+/* A Move entered by hand: its name and its notes are fields. The catalogue gives the rest when it knows the name; the icon is otherwise
+ * that of a written one. */
+function writtenMoveCard(move,index,stab){
  const known=listElement('move',{name:move.name});
- return `<article class="trainer-move-card">
-  <div class="trainer-move-heading"><span class="trainer-move-marker" aria-hidden="true">▸</span><label><span
-   class="visually-hidden">Move or technique name</span><input type="text" list="moveNames" autocomplete="off" value="${esc(move.name)}"
-   placeholder="Move or technique name" data-trainer-move-name="${index}" aria-label="Move or technique name"></label><button type="button"
-   class="inventory-remove" data-remove-trainer-move="${index}" aria-label="Remove move">×</button></div>
-  ${known?`<p>${esc(moveLine(known))} · ${moveRulesButton(known,'Full rules')}</p>`:''}
-  <label class="trainer-move-details"><span class="visually-hidden">Move details</span><textarea rows="2" placeholder="Type, action, range, effect…"
-   data-trainer-move-details="${index}" aria-label="Move details">${esc(move.details)}</textarea></label>
- </article>`;
+ return moveCard(known?withStab(known,[],stab):{},{
+  ...(!known&&{badge:drawnBadge('written')}),origin:'Entered by hand',link:known?moveRulesButton(known,'Full rules'):'',
+  name:`<input type="text" list="moveNames" autocomplete="off" value="${esc(move.name)}" placeholder="Move or technique name" `
+   +`data-trainer-move-name="${index}" aria-label="Move or technique name">`,
+  body:`<textarea rows="2" placeholder="Type, action, range, effect…" `
+   +`data-trainer-move-details="${index}" aria-label="Move details">${esc(move.details)}</textarea>`,
+  action:`<button type="button" class="card-remove" data-remove-trainer-move="${index}" aria-label="Remove move">×</button>`
+ });
 }
 // Abilities given by the Features and Edges, with the text to use them. The name opens the full rules.
 function renderTrainerAbilities(){
  const abilities=[...trainerAbilities()];
  $('trainerAbilityCount').textContent=abilities.length?`${abilities.length} ${abilities.length===1?'ABILITY':'ABILITIES'}`:'';
- $('trainerAbilityList').innerHTML=abilities.map(abilityCard).join('')
+ $('trainerAbilityList').innerHTML=abilities.map(trainerAbilityCard).join('')
   ||'<p class="equipment-empty-state">Abilities given by your Features and Edges appear here.</p>';
 }
-function abilityCard([ability,sources]){
- const lines=[ability.activation,ability.trigger&&`Trigger: ${ability.trigger}`,ability.target&&`Target: ${ability.target}`].filter(Boolean);
- return `<article class="trainer-move-card is-learned"><strong><button type="button" class="feature-rules-link"
-  data-ability-rules="${esc(ability.id)}"
-  aria-label="Read the rules of ${esc(ability.name)}">${esc(ability.name)}</button></strong>${lines.map(text=>`<p>${esc(text)}</p>`).join('')}<p
-  class="trainer-ability-effect">${esc(rulesText(ability))}</p><small>${esc(sources.join(', '))}</small></article>`;
+function trainerAbilityCard([ability,sources]){
+ const name=`<button type="button" class="feature-rules-link" data-ability-rules="${esc(ability.id)}" `
+  +`aria-label="Read the rules of ${esc(ability.name)}">${esc(ability.name)}</button>`;
+ return abilityCard(ability,{name,origin:sources.join(', ')});
 }
 
 function addTrainerMove(){

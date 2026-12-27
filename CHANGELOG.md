@@ -1,3 +1,12 @@
+## v0.4.215
+- The Moves and Abilities of the Trainer and of its Pokémon have the same new cards: the round icon of the Type, the name with the class and the frequency under it, the Damage Base standing out on the right with its dice, and a band with the AC, the range and where it comes from. A Move is all in the colour of its Type, over the picture of this Type.
+- The 18 Types have one colour each, the same on the cards, the icons, the tags and the portraits, and far enough from each other to be told apart at a glance: Psychic is pink and Fighting red, Dragon indigo and Water blue. The tags of the Types show their symbol beside their name.
+- The portrait of a Pokémon stands out more: the scenery behind it is darker and out of focus, with a light of the colour of its Type, and the Pokémon is a little larger. The small portraits of the party, the Trainer tab, the storage and the windows follow it.
+- On a phone, the scenery of the portrait no longer shows its pixels: this wide portrait takes a larger picture.
+- Type Expertise (Core p. 63) gives STAB to the Trainer: their Moves of the chosen Types show +2 Damage Base and STAB, as those of a Pokémon. Words of Power gives it on Hidden Power (GoT p. 51), and Kampfgeist, Eggscellence and Rocky Payload to the Trainers and Pokémon that have them. Never on a Struggle Attack (Core p. 240), nor on the Moves of a Weapon or of a [Weapon] Feature (Core p. 287).
+- The lists of CHOOSE MOVES and of the Abilities use the same cards, more compact. What the Pokémon already knows is amber instead of red.
+- A Move entered by hand that the rules know shows its icon and figures around its two fields.
+- The icons of the Types come from the PokeAPI collection on GitHub. When they can't be loaded, the drawings of the sheet take their place.
 ## v0.4.214
 - RESET, at the foot of the CREATION and LEVEL UP window, gives back every choice made for this Level while it was guided, after a confirmation: the Classes, Edges and Features taken, with what came with them, the Ranks raised, the Stat points and the options of its milestone. At creation, the Background goes back to Untrained too. What was chosen freely stays. Once LEVEL UP is pressed, the choices of a Level are retrained one by one (Core p. 22).
 - The Edges that a Feature gives (Ow The Edge, Hobbyist, Breadth of Knowledge, Dabbler…) count with the Edges: the Edges step of the window has a field for each one, under EDGES GIVEN BY FEATURES, and lists those chosen with the Edges taken. The Edges tab reports those left to choose.

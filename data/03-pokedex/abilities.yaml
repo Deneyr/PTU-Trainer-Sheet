@@ -39,6 +39,7 @@
   keywords: [Connection]
   connection: Barrage
   effect: Connection – Barrage. The user receives STAB when using Barrage and Egg Bomb. If Normal Typed, these Moves deal Damage as if one step more effective on 16+.
+  stab: {moves: [barrage, egg-bomb]}
   sourcePage: "401"
 
 - id: empower

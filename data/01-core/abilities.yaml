@@ -1292,6 +1292,7 @@
   name: Kampfgeist
   activation: Static
   effect: The user gains STAB on Fighting-Type Moves.
+  stab: {types: [Fighting]}
   sourcePage: "321"
 
 - id: keen-eye

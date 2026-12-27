@@ -20,12 +20,16 @@ function chosenInFeature(item){
  if(!item.choice)return [];
  return state.features.filter(entry=>featureOf(entry)?.id===item.id).flatMap(entry=>classChoiceOptions(item,entry)).map(({name})=>name);
 }
+// The Edges and Features of the Trainer, as the catalogue has them.
+function edgesAndFeatures(){
+ const names=new Set(state.edges.map(entry=>nameKey(entry?.name)));
+ return [...catalogFor('edges').filter(edge=>names.has(nameKey(edge.name))),...[...ownedFeatureIds()].map(listFeature)];
+}
 // What the Features and Edges of the Trainer give them for good: [{…link, element, source}], with the name of each one.
+// byWeapon: given by a Feature with the tag [Weapon].
 // temporary: also what they only give for a time.
 function trainerLinks(kind,temporary=false){
- const names=new Set(state.edges.map(entry=>nameKey(entry?.name)));
- const edges=catalogFor('edges').filter(edge=>names.has(nameKey(edge.name)));
- const links=[...edges,...[...ownedFeatureIds()].map(listFeature)].flatMap(item=>elementsOf(kind,item).map(link=>({...link,source:item.name})));
+ const links=edgesAndFeatures().flatMap(item=>elementsOf(kind,item).map(link=>({...link,source:item.name,byWeapon:item.tags?.includes('Weapon')})));
  return window.PTUTrainerEngine.ownedLinks(links,{temporary});
 }
 // Abilities or Moves of the Trainer: Map of each one → names of the Features and Edges giving it.
@@ -34,6 +38,23 @@ function trainerAbilities(){return trainerElements('ability');}
 // Moves the Trainer learns, with those that the keyword Connection of an Ability teaches.
 function trainerMoves(){
  return window.PTUTrainerEngine.withConnections(trainerElements('move'),trainerAbilities().keys(),name=>listElement('move',{name}));
+}
+// A Move with the Damage Base of its user. given: the `stab` of the Features and Abilities of this user, if any.
+function withStab(move,types,given){
+ const {value,stab}=pokemonEngine.damageBase(move,types,given.filter(Boolean));
+ return {...move,damageBase:value,stab};
+}
+// What gives STAB to the Trainer, who has no Type: Features such as Type Expertise (Core p. 63), and Abilities.
+function trainerStab(){
+ const given=edgesAndFeatures().filter(({stab})=>stab).map(item=>
+  item.stab.types==='chosen'?{...item.stab,types:chosenInFeature(item)}:item.stab);
+ return [...given,...[...trainerAbilities().keys()].map(({stab})=>stab)];
+}
+// The Moves that only Features with the tag [Weapon] teach: like those of a Weapon, they never have STAB (Core p. 287).
+function movesTaughtByWeapon(){
+ const links=trainerLinks('move').filter(({byWeapon})=>byWeapon);
+ const isByWeapon=(move,name)=>links.some(({element,source})=>element===move&&source===name);
+ return new Set([...trainerMoves()].filter(([move,sources])=>sources.every(name=>isByWeapon(move,name))).map(([move])=>move));
 }
 // Special Capabilities of the Trainer: Map of each one → {sources, terrains}, from Features, Edges, Abilities, Moves and equipped gear.
 // Those that last for a time are only shown in the rules.

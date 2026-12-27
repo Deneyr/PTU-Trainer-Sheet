@@ -825,6 +825,7 @@
   effect: |-
     Connection – Fling. The user may use Fling as if it was a Flying-Type or Rock-Type move. They may ignore the effects of held Items in their possession.
     Bonus: The user gains STAB on Rock-Type Moves.
+  stab: {types: [Rock]}
 
 - id: seed-sower
   name: Seed Sower

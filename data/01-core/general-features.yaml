@@ -391,6 +391,7 @@
       - name: Rock
       - name: Steel
       - name: Water
+  stab: {types: chosen}
   sourcePage: "63"
   sourceSection: Combat Features
   prerequisites: Level 9, 3 Moves of the Chosen Type in your Move List

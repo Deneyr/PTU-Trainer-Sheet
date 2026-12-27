@@ -214,6 +214,12 @@ test('a damaging Move of the Type of its user has +2 Damage Base (Core p. 236)',
   assert.deepEqual(engine.damageBase(move('Ember'), ['Fire']), { value: move('Ember').damageBase + 2, stab: true });
   assert.deepEqual(engine.damageBase(move('Ember'), ['Water']), { value: move('Ember').damageBase, stab: false });
   assert.equal(engine.damageBase(move('Growl'), ['Normal']).stab, false);
+  // What a Feature or an Ability gives STAB on: a Type, or a Move. Never on the Move of a Weapon (Core p. 287).
+  const stab = (name, given, types = []) => engine.damageBase(move(name), types, given).stab;
+  assert.deepEqual([stab('Ember', [{ types: ['Fire'] }]), stab('Ember', [{ types: ['Water'] }]), stab('Ember', [])], [true, false, false]);
+  assert.deepEqual([stab('Hidden Power', [{ moves: ['hidden-power'] }]), stab('Ember', [{ moves: ['hidden-power'] }])], [true, false]);
+  const weapon = catalog.moves.find(entry => entry.weaponRank && typeof entry.damageBase === 'number');
+  assert.equal(stab(weapon.name, [{ types: [weapon.type] }], [weapon.type]), false);
   assert.deepEqual(engine.damageBase(move('Dragon Rage'), ['Dragon']), { value: 'Special', stab: false });
   for (const { damageBase } of catalog.moves) if (typeof damageBase === 'number') assert.ok(catalog.damageChart[damageBase + 2], String(damageBase));
 });

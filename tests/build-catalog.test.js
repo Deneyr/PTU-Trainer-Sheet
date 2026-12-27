@@ -157,6 +157,10 @@ test('Moves and links to them are checked', t => {
   const bug = '01-core/moves/bug.yaml', weapon = '01-core/moves/weapon.yaml', rogue = '01-core/classes/rogue.yaml', abilities = '01-core/abilities.yaml';
   assert.match(errorAfter(t, bug, text => text.replace('frequency: EOT', 'frequency: Often')), /invalid "frequency" "Often"/);
   assert.match(errorAfter(t, bug, text => text.replace(/damageBase: \d+/, 'damageBase: 40')), /invalid "damageBase" 40/);
+  const stab = value => errorAfter(t, abilities, text => text.replace('stab: {types: [Fighting]}', `stab: ${value}`));
+  assert.match(stab('{types: [Fight]}'), /kampfgeist: invalid "stab"/);
+  assert.match(stab('{types: chosen}'), /invalid "stab"/, 'nothing is chosen with it');
+  assert.match(stab('{moves: [no-such-move]}'), /invalid "stab"/);
   assert.match(errorAfter(t, bug, text => text.replace('  frequency:', '  type: Bug\n  frequency:')), /the Type comes from the file name/);
   assert.match(errorAfter(t, weapon, text => text.replace('  type: Normal\n', '')), /missing field "type"/);
   assert.match(errorAfter(t, rogue, text => text.replace('move: thief', 'move: theft')), /unknown move "theft"/);

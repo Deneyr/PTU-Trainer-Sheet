@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = require('./app-source.js');
 const { withCalls } = require('./app-functions.js');
 const window = {};
-for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'trainer-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'trainer-engine.js', 'pokemon-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 // What a test can call.
@@ -20,7 +20,7 @@ const API = [
   'pickSources', 'pickChoices', 'pickIssues', 'setPick', 'prunePicks', 'normalizeGrantedPicks', 'acquisitionContext', 'freeTrainingEntry',
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
-  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
+  'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'renderTrainerMoves', 'pokemonEngine', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
   'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain', 'resetGuidedLevel', 'hasGuidedChoices',
   'featurePickControls'
 ];
@@ -44,10 +44,13 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
   if (legacy) state.classSpecializations = legacy;
   if (realRanks) state.skills = Object.fromEntries(SKILLS.map(name => [name, skills[name] || 'Untrained']));
   const rank = name => RANKS.indexOf(skills[name] || 'Untrained') + 1;
+  // The elements of the page that a test draws, by id.
+  const page = {};
   const context = {
     EQUIPMENT_SLOTS: GEAR_SLOTS.map(id => ({ id })), STAT_NAMES: ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'],
-    moveLine: move => `${move.type}|${move.damageClass}|AC ${move.ac}|DB ${move.damageBase}|${move.range}`,
+    moveCard: (move, { name, origin }) => `${name}: ${move.type}|${move.damageClass}|AC ${move.ac}|DB ${move.damageBase}|${move.range}${move.stab ? '|STAB' : ''} (${origin})`,
     confirm, esc: String,
+    $: id => page[id] ??= { options: [] }, drawnBadge: String,
     window: { ...window, PTU_CATALOG: rules }, state, SKILLS: SKILLS.map(name => [name]),
     ...(realRanks ? { RANKS } : { rank, effectRanks: () => Object.fromEntries(SKILLS.map(name => [name, rank(name)])) }),
     RANK_SKILL_EDGES: ['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'],
@@ -67,7 +70,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     return found;
   };
   return {
-    ...api, state,
+    ...api, state, page,
     check: (id, context) => api.prereqStatus(item(id), context),
     owns: id => api.ownedFeatureIds().has(id),
     classFeatureCount: (id, scope) => api.classFeatureCount(id, scope),

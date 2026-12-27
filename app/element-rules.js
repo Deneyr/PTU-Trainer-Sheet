@@ -72,7 +72,7 @@ function abilityRulesMarkup(ability){
   ...keywords.map(keyword=>[`KEYWORD · ${keyword.name.toUpperCase()}`,keywordText(keyword)])
  ])}</dl>${sourceLine(ability)}`;
 }
-// Figures of a Move in one line, as on its card.
+// Figures of a Move in one line, for the lists of the rules.
 function moveLine({type,frequency,ac,damageBase,damageClass,range}){
  return dotted(type,frequency,ac&&`AC ${ac}`,typeof damageBase==='number'&&`DB ${damageBase}`,damageClass,range);
 }

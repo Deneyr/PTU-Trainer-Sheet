@@ -2,6 +2,11 @@
 # source: the collection, at a fixed commit so that its addresses never change. The sheet loads them from there; none is stored here.
 # species: the number of each species in the collection, or the https address of a picture.
 # frames: where the Pokémon stands in its small picture of 96 × 96 pixels, normal and shiny together: number: [left, top, width, height].
+# types: the round icon of each Type: the folder and its numbers. It comes from GitHub, as jsDelivr no longer serves every file of the
+#   collection, which is over its limit of 50 MB.
+types:
+  source: https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/types/generation-viii/sword-shield/small
+  numbers: {Normal: 1, Fighting: 2, Flying: 3, Poison: 4, Ground: 5, Rock: 6, Bug: 7, Ghost: 8, Steel: 9, Fire: 10, Water: 11, Grass: 12, Electric: 13, Psychic: 14, Ice: 15, Dragon: 16, Dark: 17, Fairy: 18}
 source: https://cdn.jsdelivr.net/gh/PokeAPI/sprites@d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon
 species:
   abomasnow: 460

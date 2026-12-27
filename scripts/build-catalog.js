@@ -23,7 +23,7 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Accepted fields, in their canonical order. `!` marks a required field.
 const RULE_FIELDS = {
   id: 'string!', name: 'string!', category: 'string!', tags: 'array', activation: 'string', activationStatus: 'string',
-  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', egg: 'object', capture: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
+  cost: 'string', ingredients: 'string', condition: 'string', trigger: 'string', target: 'string', onPokemon: 'object', experience: 'object', egg: 'object', capture: 'object', stab: 'object', effect: 'string', summary: 'string', note: 'string', specialRules: 'string', details: 'array', repeatable: 'boolean',
   picks: 'array', milestoneStats: 'object', sourcePage: 'string!', sourceSection: 'string',
   capabilityBonuses: 'object', capabilityTotals: 'object', capabilityPerEvasion: 'object', capabilitySkillSubstitute: 'string', swimAtOverland: 'boolean',
   prerequisites: 'string!', relations: 'object'
@@ -58,7 +58,7 @@ const FIELDS = {
   },
   ability: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', activation: 'string!', keywords: 'array', connection: 'string', range: 'string', trigger: 'string', target: 'string',
-    effect: 'string!', evasionBonus: 'number', capabilityBonuses: 'object', capabilityIncreases: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
+    effect: 'string!', evasionBonus: 'number', stab: 'object', capabilityBonuses: 'object', capabilityIncreases: 'object', capabilities: 'array', dataNote: 'string', sourcePage: 'string!'
   },
   move: {
     id: 'string!', name: 'string!', placeholder: 'boolean', rulesSource: 'string', type: 'string', frequency: 'string!', ac: 'number|string', damageBase: 'number|string', damageClass: 'string', range: 'string',
@@ -554,6 +554,16 @@ function loadVersion(dataDir, index) {
   };
   for (const { record, file } of [...everything, ...items]) if (!onlyKeys(record.capture, CAPTURE)) report(`${file} › ${record.id}`, `invalid "capture" ${JSON.stringify(record.capture)}`);
 
+  // The Moves on which an Edge, a Feature or an Ability gives STAB: see `stab` in data/README.md.
+  for (const { record, file } of [...everything, ...abilities]) {
+    const options = record.choice?.options || [];
+    const STAB = {
+      types: value => value === 'chosen' ? options.length > 0 && options.every(({ name }) => TYPES.includes(name)) : listOf(type => TYPES.includes(type))(value),
+      moves: listOf(knownId(moves))
+    };
+    if (record.stab && !(Object.keys(record.stab).length && onlyKeys(record.stab, STAB))) report(`${file} › ${record.id}`, `invalid "stab" ${JSON.stringify(record.stab)}`);
+  }
+
   // What a Feature does to Pokémon: see "Features and Pokémon" in data/README.md.
   const ON_POKEMON = {
     always: isTrue, species: knownId(species), chosenFamily: isTrue,
@@ -958,13 +968,14 @@ function checkNewIds(versions, catalogs) {
 function loadSprites(dataDir) {
   const file = path.join(dataDir, 'sprites.yaml');
   if (!fs.existsSync(file)) return null;
-  const { source, species, forms = {}, frames = {}, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
+  const { source, species, forms = {}, frames = {}, types, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
   const pictures = [...Object.entries(species || {}), ...Object.entries(forms).flatMap(([id, list]) => Object.entries(list).map(([name, picture]) => [`${id} ${name}`, picture]))];
   const wrong = pictures.filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
   const numbers = new Set(pictures.map(([, picture]) => String(picture))), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
   wrong.push(...Object.entries(frames).filter(([number, [left, top, width, height, ...more]]) => !numbers.has(number) || more.length || !inside(left, width) || !inside(top, height)).map(([number]) => `frame ${number}`));
+  if (types && !(isAddress(types.source) && Object.values(types.numbers || {}).every(number => Number.isInteger(number) && number > 0))) wrong.push('types');
   if (!isAddress(source) || Object.keys(unknown).length || wrong.length) throw new Error(`sprites.yaml: invalid ${wrong.join(', ') || 'source or field'}`);
-  return { source, species, forms, frames };
+  return { source, species, forms, frames, ...(types && { types }) };
 }
 
 // The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.

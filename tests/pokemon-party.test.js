@@ -109,7 +109,7 @@ const shown = (record, version, trainer, owner) => { const page = sheet([record]
 
 test('the cards of the Moves give their figures, with STAB, and where they come from', () => {
   const { view, learning, pokemonMovesMarkup } = shown({ ...cyndaquil, moves: [link('ember'), link('dig'), link('pound')] }), markup = pokemonMovesMarkup(view, learning);
-  assert.match(markup, /Ember[\s\S]*?DB 6 \(2d6\+8\) with STAB[\s\S]*?Level 10/);
+  assert.match(markup, /Ember[\s\S]*?DB<\/small> 6<\/b><span>2d6\+8 <em>STAB<\/em>[\s\S]*?Level 10/);
   assert.match(markup, /Dig[\s\S]*?TM\/HM/);
   assert.match(markup, /Pound[\s\S]*?Other source/);
   assert.equal(markup.match(/EMPTY MOVE SLOT/g).length, 3);
@@ -246,6 +246,7 @@ test('each Type has its emblem and its colours', () => {
   assert.equal(TYPES.length, 18);
   for (const type of TYPES) {
     assert.ok(html.includes(`<symbol id="type-icon-${type.toLowerCase()}"`), type);
+    assert.match(globalThis.PTUPokemonEngine.typeIconUrl(catalog.sprites, type), /^https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/[0-9a-f]{40}\/.*\/\d+\.png$/, type);
   }
 });
 
@@ -313,7 +314,7 @@ test('the Poké Edges change the Stats, Skills, Capabilities and Moves', () => {
   const trained = shown({ ...cyndaquil, moves: [link('smokescreen'), link('dig')], pokeEdges: [edge('accuracy-training', { choice: 'will-o-wisp' })] });
   assert.ok(trained.problems.some(text => /Accuracy Training: its Move no longer qualifies/.test(text)));
   const accurate = catalog.moves.find(move => move.ac >= 3), sharp = shown({ ...cyndaquil, moves: [link(accurate.id)], pokeEdges: [edge('accuracy-training', { choice: accurate.id })] });
-  assert.match(sharp.pokemonMovesMarkup(sharp.view, sharp.learning), new RegExp(`AC ${accurate.ac - 1}`));
+  assert.match(sharp.pokemonMovesMarkup(sharp.view, sharp.learning), new RegExp(`AC <b>${accurate.ac - 1}</b>`));
 });
 
 test('Underdog’s Lessons teaches a Move of the Final Evolution and opens its TMs', () => {
@@ -450,9 +451,9 @@ test('Features can change the Types, a Move and its place', () => {
   const leaf = { id: 'a', speciesId: 'bulbasaur', speciesName: 'Bulbasaur', experience: 5000, moves: [link('leech-seed')] };
   assert.equal(shown(leaf).learning.moves.count, 1);
   assert.equal(shown({ ...leaf, features: [use('type-ace-foiling-foliage', 'leech-seed')] }).learning.moves.count, 0);
-  const created = version => shown({ ...record, features: [use('innovation-coordinator', 'Star <b>Dance')] }, version);
+  const created = version => shown({ ...record, features: [use('innovation-coordinator', 'Star <u>Dance')] }, version);
   assert.deepEqual([created('base').learning.moves.count, created('homebrew').learning.moves.count], [2, 1]);
-  assert.doesNotMatch(created('base').pokemonMovesMarkup(created('base').view, created('base').learning), /<b>/);
+  assert.doesNotMatch(created('base').pokemonMovesMarkup(created('base').view, created('base').learning), /<u>/);
 });
 
 test('Re-Balancing offers its three spreads', () => {

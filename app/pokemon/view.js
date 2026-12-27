@@ -162,9 +162,8 @@ function moveOrigin({group,at,species,ability,feature},view){
  if(ability||feature)return `By ${ability||feature}`;
  return label?label+(species&&species!==view.species?.name?` (${species})`:''):'Other source';
 }
-// Figures of a Move used by a Pokémon of these Types.
-function pokemonMoveLine(move,{types,effects}){
+// A Move with the figures of the Pokémon that uses it: its Damage Base with STAB, and its AC with what its Poké Edges change.
+function pokemonMove(move,{types,effects,abilities}){
  const ac=typeof move.ac==='number'?move.ac+(effects.ac[move.id]||0):move.ac;
- const {value,stab}=pokemonEngine.damageBase(move,types),dice=window.PTU_CATALOG.damageChart[value]?.dice;
- return dotted(ac&&`AC ${ac}`,value&&`DB ${value}${dice?` (${dice})`:''}${stab?' with STAB':''}`,move.range);
+ return {...withStab(move,types,abilities.map(({element})=>element?.stab)),ac};
 }

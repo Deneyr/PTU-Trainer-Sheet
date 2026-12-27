@@ -16,6 +16,18 @@ const ROUNDING = 1;
 // Just above each width where the layout changes: this is where it has the least room.
 const TIGHT_WIDTHS = [1251, 1101, 901, 701, 621, 441, 381];
 
+// A colour as the eye sees it (OKLab: lightness, green to red, blue to yellow), from its parts between 0 and 1.
+const linear = part => part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+const luminance = parts => parts.map(linear).reduce((sum, part, index) => sum + part * [0.2126, 0.7152, 0.0722][index], 0);
+function oklab(hex) {
+  const [red, green, blue] = hex.match(/[0-9a-f]{2}/g).map(part => linear(parseInt(part, 16) / 255));
+  const long = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue);
+  const medium = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue);
+  const short = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue);
+  return [0.2104542553 * long + 0.793617785 * medium - 0.0040720468 * short,
+    1.9779984951 * long - 2.428592205 * medium + 0.4505937099 * short,
+    0.0259040371 * long + 0.7827717662 * medium - 0.808675766 * short];
+}
 test('the page in a browser', { skip }, async t => {
   const site = await openSite(path.resolve(__dirname, '..'));
   t.after(() => site.close());
@@ -341,14 +353,43 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('each Type has its colours and its two sceneries', async () => {
     const types = [...new Set(require('../catalog.json').moves.map(move => move.type))];
-    const looks = await site.run(`${JSON.stringify(types)}.map(type=>{const element=document.createElement('i');element.className=typeClass(type);document.body.append(element);const style=getComputedStyle(element),read=name=>style.getPropertyValue(name).trim();const look=[read('--type'),read('--type-edge'),read('--scenery'),read('--panel-scenery')];element.remove();return look;})`);
+    const looks = await site.run(`${JSON.stringify(types)}.map(type=>{const element=document.createElement('i');element.className=typeClass(type);document.body.append(element);const style=getComputedStyle(element),read=name=>style.getPropertyValue(name).trim();const look=[read('--type'),read('--type-edge'),read('--scenery'),read('--panel-scenery'),read('--type-tint')];element.remove();return look;})`);
     assert.equal(types.length, 18);
-    looks.forEach(([colour, edge, scenery, panel], index) => {
+    looks.forEach(([colour, edge, scenery, panel, tint], index) => {
       const name = types[index].toLowerCase();
-      assert.ok(colour && edge && colour !== edge, name);
+      assert.ok(colour && edge && colour !== edge && tint, name);
       assert.ok(scenery.includes(`assets/types/${name}.webp`) && panel.includes(`assets/types/panel/${name}.webp`), name);
     });
-    assert.equal(new Set(looks.map(([colour]) => colour)).size, 18);
+    // Two Types are told apart by their colour: far enough from each other in OKLab, which follows the eye.
+    const colours = looks.map(([colour]) => oklab(colour));
+    colours.forEach((one, index) => colours.slice(index + 1).forEach((other, next) =>
+      assert.ok(Math.hypot(...one.map((part, at) => part - other[at])) > 0.1, `${types[index]} and ${types[index + 1 + next]}`)));
+    // The name of a Type is readable on it.
+    const tags = await site.run(`${JSON.stringify(types)}.map(type=>{document.body.insertAdjacentHTML('beforeend',pokemonTypeTag(type));
+      const tag=document.body.lastElementChild,{color,backgroundColor}=getComputedStyle(tag);tag.remove();return [color,backgroundColor];})`);
+    tags.forEach((pair, index) => {
+      const [dark, light] = pair.map(colour => luminance(colour.match(/\d+/g).slice(0, 3).map(part => part / 255))).sort((a, b) => a - b);
+      assert.ok((light + 0.05) / (dark + 0.05) >= 4.5, `text on ${types[index]}`);
+    });
+  });
+
+  await t.test('a tag shows the symbol of its Type beside its name, and most pairs of Types fit on a line of the small cards', async () => {
+    await site.load(trainer);
+    const types = [...new Set(require('../catalog.json').moves.map(move => move.type))];
+    // Tags whose symbol goes out of them or over their name.
+    const misplaced = `[...document.querySelectorAll('.pokemon-type-tag')].filter(tag=>tag.getClientRects().length).filter(tag=>{
+      const name=document.createRange();name.selectNode(tag.lastChild);const symbol=tag.querySelector('.type-symbol').getBoundingClientRect(),box=tag.getBoundingClientRect();
+      return symbol.top<box.top||symbol.bottom>box.bottom||symbol.left<box.left||symbol.right>name.getBoundingClientRect().left;}).map(tag=>tag.textContent)`;
+    // Share of the pairs of Types that take two lines in a place.
+    const onTwoLines = place => site.run(`((box,types)=>{const pairs=types.flatMap((one,index)=>types.slice(index+1).map(other=>[one,other]));
+      return pairs.filter(pair=>{box.innerHTML=pair.map(pokemonTypeTag).join('');const [first,second]=box.children;return second.offsetTop>first.offsetTop+4;}).length/pairs.length;
+    })([...document.querySelectorAll('${place}')].find(one=>one.getClientRects().length),${JSON.stringify(types)})`);
+    for (const [tab, place] of [['partyManagement', '.party-slot-tags'], ['trainerHud', '.hud-party-tags']]) for (const width of [1440, 390]) {
+      await open(tab, width);
+      assert.deepEqual(await site.run(misplaced), [], `${tab} at ${width}`);
+      const share = await onTwoLines(place);
+      assert.ok(share < 0.4, `${place} at ${width}: ${share}`);
+    }
   });
 
   await t.test('the Background field takes the whole width of the form', async () => {
@@ -632,6 +673,53 @@ test('the page in a browser', { skip }, async t => {
     assert.match(text, /Frost · Sneasel · Lv\. 16[\s\S]*Assumed: [\d,]+ Experience[\s\S]*notes\.json: not imported, as it isn't a JSON file\./);
     await site.run("document.querySelector('[data-import-select]').click();undefined");
     assert.deepEqual(await site.run("[$('pokemonImportDialog').open,selectedPokemonId===state.pokemon.at(-1).id]"), [false, true]);
+  });
+
+  await t.test('the Moves and Abilities of the Trainer and of a Pokémon have the same cards, and a Type keeps a drawing without its icon', async () => {
+    await site.load({ ...trainer, trainerMoves: [{ name: 'Tackle', details: '' }, { name: 'Secret Handshake', details: '' }] });
+    // Look of the first visible card of a selector: that of the card, of its icon, and the place of the icon in it.
+    const look = selector => site.run(`(card=>{const badge=card.querySelector('.card-badge'),at=badge.getBoundingClientRect(),from=card.getBoundingClientRect();
+      const {borderRadius,padding}=getComputedStyle(card);return [borderRadius,padding,at.width,at.height,at.left-from.left,at.top-from.top];})([...document.querySelectorAll(${JSON.stringify(selector)})].find(one=>one.getClientRects().length))`);
+    for (const width of [1440, 390]) {
+      await open('equipmentMoves', width);
+      const move = await look('#trainerMoveList .element-card'), ability = await look('#trainerAbilityList .element-card');
+      await open('partyManagement', width);
+      assert.deepEqual(await look('.element-card[class*="type-"]'), move, `Moves at ${width}`);
+      assert.deepEqual(await look('.element-card:not([class*="type-"])'), ability, `Abilities at ${width}`);
+    }
+    // The Damage Base stands out from the other figures.
+    const size = async selector => parseFloat((await style(selector, 'fontSize')).fontSize);
+    assert.ok(await size('.card-damage>b') > await size('.card-foot b') * 1.5);
+    const scenery = await style('.element-card[class*="type-"]', 'backgroundImage');
+    assert.match(scenery.backgroundImage, /assets\/types\/panel\//, 'the picture of its Type is behind a Move');
+    // The picture hides the drawing, which shows once the picture fails, and stays when the card is drawn again.
+    const drawing = "(badge=>[Boolean(badge.querySelector('.type-picture')),badge.querySelector('.type-icon').getClientRects().length>0])([...document.querySelectorAll('.element-card .card-badge[class*=type-]')].find(one=>one.getClientRects().length))";
+    assert.deepEqual(await site.run(drawing), [true, false]);
+    await site.run("[...document.querySelectorAll('.element-card .type-picture')].find(one=>one.getClientRects().length).dispatchEvent(new Event('error'))");
+    assert.deepEqual(await site.run(drawing), [false, true]);
+    await site.run('render()');
+    assert.deepEqual(await site.run(drawing), [false, true]);
+    // What the Pokémon knows stands out in the list, without the colours of a problem.
+    await site.run("openLearnDialog('move');undefined");
+    const [known, other] = await site.run("['.is-row.is-known','.is-row:not(.is-known)'].map(selector=>getComputedStyle(document.querySelector('dialog[open] '+selector)).borderTopColor)");
+    assert.notEqual(known, other);
+  });
+
+  await t.test('the scenery stays behind the Pokémon on every portrait, and is large enough for a portrait as wide as the page', async () => {
+    await site.load(trainer);
+    await open('partyManagement', 1440);
+    for (const portrait of ['.pokemon-art', '.party-slot-art', '.hud-party-art:not(.is-empty)']) {
+      const scenery = await style(`${portrait}>.type-scenery`, 'filter'), light = await style(portrait, 'backgroundImage', '::after');
+      assert.match(scenery.filter, /blur\(\dpx\) brightness\(0\.\d+\)/, portrait);
+      assert.match(light.backgroundImage, /radial-gradient/, portrait);
+    }
+    for (const width of [620, 390]) {
+      await open('partyManagement', width);
+      const [picture, portrait] = await site.run(`(async()=>{const layer=document.querySelector('.pokemon-art>.type-scenery'),image=new Image();
+        image.src=getComputedStyle(layer).backgroundImage.match(/url\\("([^"]+)"/)[1];
+        await new Promise(done=>{image.onload=done;});return [image.naturalWidth,layer.clientWidth];})()`);
+      assert.ok(picture * 1.5 > portrait, `${picture}px for a portrait of ${portrait}px`);
+    }
   });
 
   assert.deepEqual(site.errors, [], 'errors of the page');

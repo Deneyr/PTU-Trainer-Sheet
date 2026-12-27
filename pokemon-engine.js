@@ -166,9 +166,12 @@
     const level=({at})=>at==='Evo'?0:Number(at);
     return [...sources].filter(([,{group}])=>group==='level').sort(([,a],[,b])=>level(b)-level(a)).slice(0,count).map(([id])=>id);
   }
-  // A damaging Move of the Type of its user has +2 Damage Base (Core p. 236). Some Moves have no fixed Damage Base.
-  function damageBase(move,types){
-    const fixed=typeof move.damageBase==='number',stab=fixed&&types.includes(move.type);
+  /* A damaging Move of the Type of its user has +2 Damage Base (Core p. 236). Some Moves have no fixed Damage Base, and those of a Weapon
+   * never have STAB (Core p. 287). types: those of the user, none for a Trainer.
+   * given: [{types, moves}], the Types and the ids of the Moves that its Features and Abilities give STAB on. */
+  function damageBase(move,types,given=[]){
+    const canHave=typeof move.damageBase==='number'&&!move.weaponRank;
+    const stab=canHave&&[{types},...given].some(on=>Boolean(on.types?.includes(move.type)||on.moves?.includes(move.id)));
     return {value:stab?move.damageBase+2:move.damageBase,stab};
   }
 
@@ -518,6 +521,11 @@
     const picture=pictureOf(sprites,id,form);
     return typeof picture==='string'?picture:picture?`${sprites.source}/${small?'':'other/home/'}${shiny?'shiny/':''}${picture}.png`:'';
   }
+  // Address of the round icon of a Type, or '' without one. sprites.types: {source, numbers: {Type: number}}.
+  function typeIconUrl(sprites,type){
+    const {source,numbers}=sprites?.types||{};
+    return numbers?.[type]?`${source}/${numbers[type]}.png`:'';
+  }
   /* How to enlarge and centre a small picture so that the Pokémon fills its place without being cut: {scale, x, y}, where x and y are
    * percentages of its size. undefined without a frame: the picture is then shown as it is. */
   const SMALL_PICTURE=96,FILL=.96;
@@ -591,7 +599,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
+    spriteUrl,spriteFit,typeIconUrl,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
     prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });

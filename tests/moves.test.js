@@ -84,3 +84,36 @@ test('Moves grant the Capabilities printed after “Special” (Core p. 338)', (
   const printed = { 'Grants High Jump +1': { highJump: 1 }, 'Grants Long Jump +1': { longJump: 1 }, 'Grants +1 Power': { power: 1 }, 'Swim +3': { swim: 3 }, 'Grants Sky +3': { sky: 3 }, 'Grants Burrow +3': { burrow: 3 }, 'Grants Teleporter 4': { teleporter: 4 } };
   for (const item of catalog.moves) assert.deepEqual(plain(item.capabilityBonuses ?? null), printed[item.special] ?? null, item.id);
 });
+
+test('Type Expertise gives STAB to the Trainer, but never on the Moves of a Weapon (Core pp. 63, 236, 240, 287)', () => {
+  // The line of a Move on the sheet, as the helper draws it.
+  const line = (setup, name) => {
+    const sheet = trainer(setup);
+    sheet.renderTrainerMoves();
+    const found = sheet.page.trainerMoveList.innerHTML.split(')').find(text => text.includes(name));
+    assert.ok(found, name);
+    return found;
+  };
+  const expert = (types, setup) => ({ ...setup, features: [...(setup.features || []), { featureId: 'type-expertise', rank: 2, choice: types[0], choice2: types[1] }] });
+  const base = move('Thunderbolt').damageBase;
+  assert.match(line({ moves: ['Thunderbolt'] }, 'Electric|'), new RegExp(`DB ${base}\\|(?!.*STAB)`), 'a Trainer has no Type');
+  assert.match(line(expert(['Electric'], { moves: ['Thunderbolt'] }), 'Electric|'), new RegExp(`DB ${base + 2}\\|.*STAB`));
+  assert.match(line(expert(['Fire', 'Electric'], { moves: ['Thunderbolt'] }), 'Electric|'), /STAB/, 'the Type of the second Rank');
+  assert.doesNotMatch(line(expert(['Fire'], { moves: ['Thunderbolt'] }), 'Electric|'), /STAB/);
+  assert.doesNotMatch(line(expert(['Electric'], { moves: ['Thunder Wave'] }), 'Electric|'), /STAB/, 'it deals no damage');
+  // Berserker teaches its Moves through a Feature with the tag [Weapon].
+  const berserker = expert(['Normal'], { classes: ['Berserker'], features: ['berserker-crash-and-smash'] });
+  assert.doesNotMatch(line(berserker, 'Double-Edge'), /STAB/);
+  // The attacks of the Weapons themselves, Struggle Attack included.
+  const gear = { mainHand: { weapon: { type: 'Small Melee', moves: { Adept: 'wounding-strike', Master: 'gouge' } } } };
+  const armed = trainer(expert(['Normal'], { skills: { Combat: 'Adept' }, gear }));
+  assert.doesNotMatch(armed.weaponCards(({ name }) => name).join(''), /STAB/);
+});
+
+test('what gives STAB on a Move or through an Ability is data', () => {
+  const given = item => plain(item?.stab ?? null), feature = id => catalog.features.find(item => item.id === id);
+  assert.deepEqual(given(feature('rune-master-words-of-power')), { moves: ['hidden-power'] }, 'GoT p. 51');
+  assert.deepEqual(given(catalog.abilities.find(({ id }) => id === 'kampfgeist')), { types: ['Fighting'] }, 'Core p. 321');
+  // Only at 50% Hit Points or less (Core p. 323): the sheet can't tell.
+  assert.equal(given(catalog.abilities.find(({ id }) => id === 'migraine')), null);
+});

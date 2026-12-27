@@ -87,15 +87,14 @@ function learnGroupNote(group,isMove,{level},inherited){
 }
 // One Ability or Move to choose, with the button that adds or removes it. One given by something else can't be removed here.
 function learnRowMarkup(kind,entry,view,known){
- const {element,note}=entry,isMove=kind==='move',same=sameLearned(kind),own=known.find(other=>same(other,entry));
- const detail=isMove?[element?.type,element?.damageClass,element?.frequency]:[element?.activation,note];
- const line=isMove?element&&pokemonMoveLine(element,view):element?.effect;
+ const {element,note}=entry,own=known.find(other=>sameLearned(kind)(other,entry)),giver=own?.ability||own?.source;
  // The origin is told when the title of the list doesn't: a Level, or a species before this one.
  const toldOrigin=entry.group==='level'||entry.group==='later'||entry.species&&entry.species!==view.species?.name;
- const facts=esc(dotted(toldOrigin?moveOrigin(entry,view):'',...detail));
- const text=`<div><p><strong>${learnedLink(kind,entry)}</strong> ${facts}</p><small>${esc(line||'')}</small></div>`;
- const giver=own?.ability||own?.source,action=giver?`<span class="learn-fixed">BY ${esc(giver)}</span>`:learnToggleButton(entry,own);
- return `<li class="learn-row ${isMove?typeClass(element?.type):''} ${own?'is-known':''}">${isMove?typeIcon(element?.type):''}${text}${action}</li>`;
+ const place={
+  name:learnedLink(kind,entry),origin:dotted(toldOrigin?moveOrigin(entry,view):'',note),isRow:true,isKnown:Boolean(own),
+  action:giver?`<span class="learn-fixed">BY ${esc(giver)}</span>`:learnToggleButton(entry,own)
+ };
+ return kind==='move'?moveCard(element?pokemonMove(element,view):{},place):abilityCard(element,place);
 }
 function learnToggleButton(entry,own){
  const {id}=entry,choice=entry.choice||'',name=entry.element?.name||entry.name;

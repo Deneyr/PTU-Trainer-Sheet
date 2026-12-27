@@ -276,11 +276,11 @@ function learnedLink(kind,entry){
 // The × button that removes a Poké Edge or a Feature used. attribute: the data attribute that says which.
 function forgetMarkup(attribute,index,name){
  const label=`Remove ${esc(name)}`;
- return `<button type="button" class="pokemon-forget" ${attribute}="${index}" aria-label="${label}" title="${label}">×</button>`;
+ return `<button type="button" class="card-remove" ${attribute}="${index}" aria-label="${label}" title="${label}">×</button>`;
 }
 function forgetButton(kind,entry){
  const name=esc(abilityName(entry));
- return `<button type="button" class="pokemon-forget" data-forget="${kind}" data-learn-id="${esc(entry.id)}" data-learn-name="${esc(entry.name)}" `
+ return `<button type="button" class="card-remove" data-forget="${kind}" data-learn-id="${esc(entry.id)}" data-learn-name="${esc(entry.name)}" `
   +`data-learn-choice="${esc(entry.choice||'')}" aria-label="Remove ${name}" title="Remove ${name}">×</button>`;
 }
 // The Moves known, those a Feature creates, then the free places.
@@ -292,18 +292,14 @@ function pokemonMovesMarkup(view,{moves,sources}){
  // A Pokémon that knows no Move yet can take the last ones of its Level at once.
  const latest=!pokemonEngine.latestMoves(sources,1).length||moves.entries.length?''
   :'<button type="button" class="pokemon-action pokemon-learn-latest" data-learn-latest>＋ ADD THE LAST MOVES LEARNED BY LEVEL</button>';
- cards.push(...moves.created.map(({choice,element})=>'<article class="pokemon-move-card"><div>'
-  +`<p><strong>${esc(choice)}</strong></p><small class="pokemon-move-origin">By ${esc(element.name)}</small></div></article>`));
+ cards.push(...moves.created.map(({choice,element})=>moveCard({},{name:esc(choice),origin:`By ${element.name}`})));
  return latest+cards.join('')+Array.from({length:Math.max(0,free)},(_,index)=>slot(index)).join('');
 }
 // The Move of an Ability with Connection can't be forgotten apart from it.
 function pokemonMoveCard(entry,view){
- const {element}=entry,facts=esc(dotted(element?.type,element?.damageClass,element?.frequency));
- const figures=`<small>${esc(element?pokemonMoveLine(element,view):'')}</small>`;
- const origin=`<small class="pokemon-move-origin">${esc(moveOrigin(entry,view))}</small>`;
- const name=`<p><strong>${learnedLink('move',entry)}</strong> ${facts}</p>`;
- return `<article class="pokemon-move-card ${typeClass(element?.type)}">${typeIcon(element?.type)}<div>${name}${figures}${origin}`
-  +`</div>${entry.ability?'':forgetButton('move',entry)}</article>`;
+ return moveCard(entry.element?pokemonMove(entry.element,view):{},{
+  name:learnedLink('move',entry),origin:moveOrigin(entry,view),action:entry.ability?'':forgetButton('move',entry)
+ });
 }
 // The Abilities known, then a place for each one to choose with the tiers it opens (Core p. 200).
 function pokemonAbilitiesMarkup(view,{abilities}){
@@ -315,10 +311,10 @@ function pokemonAbilitiesMarkup(view,{abilities}){
 // An Ability given by something else can only be removed with it.
 function pokemonAbilityCard(entry){
  const tier={basic:'Basic',advanced:'Advanced',high:'High'}[entry.tier];
- const facts=esc(dotted(tier||(entry.source?`By ${entry.source}`:'Other source'),entry.element?.activation));
- const name=`<p><strong>${learnedLink('ability',entry)}</strong> ${facts}</p>`;
- return `<article class="pokemon-ability-card">${name}<small>${esc(entry.element?.effect||'')}</small>`
-  +`${entry.source?'':forgetButton('ability',entry)}</article>`;
+ return abilityCard(entry.element,{
+  tier,name:learnedLink('ability',entry),origin:tier?'':entry.source?`By ${entry.source}`:'Other source',
+  action:entry.source?'':forgetButton('ability',entry)
+ });
 }
 // The Special Capabilities of the species, then those that its Abilities, Moves and Poké Edges add for good, and its Skills.
 function pokemonSkillsMarkup({pokemon},{capabilities,skills}){

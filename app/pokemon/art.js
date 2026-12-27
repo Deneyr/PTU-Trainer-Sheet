@@ -27,16 +27,24 @@ function typeScenery(types){
 }
 // The softer scenery of a panel, which fades out along the other diagonal.
 function panelScenery(types){return `<span class="panel-scenery" aria-hidden="true">${typeScenery(types)}</span>`;}
-function pokemonTypeTag(type){return `<span class="pokemon-type-tag ${typeClass(type)}">${esc(type)}</span>`;}
+// The round icon of a Type, over the drawing of the sheet, which shows when the picture can't be loaded. See data/sprites.yaml.
+function typePicture(type){
+ const url=pokemonEngine.typeIconUrl(rulesCatalog.sprites,type),isShown=url&&!missingPictures.has(url);
+ const picture=isShown?`<img class="type-picture" src="${esc(url)}" alt="" decoding="sync" draggable="false" referrerpolicy="no-referrer">`:'';
+ return picture+typeIcon(type);
+}
+function pokemonTypeTag(type){
+ return `<span class="pokemon-type-tag ${typeClass(type)}"><span class="type-symbol">${typePicture(type)}</span>${esc(type)}</span>`;
+}
 function genderMark({gender}){
  return gender?` <i class="gender-mark is-${gender.toLowerCase()}" role="img" aria-label="${gender}">${gender==='Male'?'♂':'♀'}</i>`:'';
 }
 function formMark({form}){return form?`<em class="form-mark">${esc(form.name.replace('Mega Evolution','Mega'))}</em>`:'';}
 function shinyMark({shiny}){return shiny?' <i class="shiny-mark" role="img" aria-label="Shiny">✦</i>':'';}
 
-// A picture that can't be loaded leaves its place to the next one, or to the icon of the Type.
+// A picture of a Pokémon or of a Type that can't be loaded leaves its place to the next one, or to the drawing of the Type.
 document.addEventListener('error',({target})=>{
- if(!(target instanceof HTMLImageElement)||!target.classList.contains('pokemon-sprite'))return;
+ if(!(target instanceof HTMLImageElement)||!target.matches('.pokemon-sprite,.type-picture'))return;
  missingPictures.add(target.getAttribute('src'));
  const {nextPicture}=target.dataset;
  if(nextPicture){
