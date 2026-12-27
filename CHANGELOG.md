@@ -1,3 +1,7 @@
+## v0.4.219
+- The Stats of a Pokémon show the Base Relations Rule (Core p. 198), on its dossier and in its LEVEL UP window. BASE ORDER sorts them from the highest Base to the lowest, Nature included, with equal ones together; STAT ORDER keeps the usual order. The browser remembers the one chosen.
+- Each bar shows how far its Stat can go, hatched from its limit, with the figure beside it. A + that would break the rule is amber, with the Stat to raise first: nothing is blocked. A Stat already over its limit is red. A Stat that a Feature lets pass the others has no limit, and one that a Poké Edge frees sets none.
+- The LEVEL UP window of a Mega Evolved Pokémon no longer reports relations that only its form breaks (Core p. 206).
 ## v0.4.218
 - The current Hit Points of the Trainer gain what their maximum gains, from a Level, a point of HP, a Feature or gear: a new Trainer ends its creation with all of them. They lose what the maximum loses, so that a point added then taken back heals nothing.
 ## v0.4.217
