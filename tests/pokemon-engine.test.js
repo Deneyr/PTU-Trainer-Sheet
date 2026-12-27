@@ -56,6 +56,33 @@ test('Base Relations: a higher Base Stat stays strictly higher, and equal ones a
   assert.deepEqual(problems(0, 0, 0, 0, 0, 0), []);
 });
 
+test('each Stat can go up to one point under the lowest of the Stats with a higher Base (Core p. 198)', () => {
+  // Charmander: Speed 7, Special Attack 6, Attack and Special Defense 5, HP and Defense 4.
+  const charmander = (...points) => engine.stats({ baseStats: species('Charmander').baseStats, statPoints: statPoints(...points) });
+  const stats = charmander(0, 3, 0, 4, 0, 5), limits = engine.relationLimits(stats);
+  assert.deepEqual(engine.relationTiers(stats), [{ base: 7, stats: ['Speed'] }, { base: 6, stats: ['Special Attack'] },
+    { base: 5, stats: ['Attack', 'Special Defense'] }, { base: 4, stats: ['HP', 'Defense'] }]);
+  assert.deepEqual(limits, {
+    HP: { max: 4, by: 'Special Defense' }, Attack: { max: 9, by: 'Special Attack' }, Defense: { max: 4, by: 'Special Defense' },
+    'Special Attack': { max: 11, by: 'Speed' }, 'Special Defense': { max: 9, by: 'Special Attack' }, Speed: null
+  });
+  // A limit says the same as the problems: at it, nothing is broken; one point more is.
+  const names = ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense'], built = [0, 3, 0, 4, 0, 5];
+  for (const name of names) {
+    const index = [...engine.STATS].indexOf(name), reach = extra => built.map((value, at) => at === index ? limits[name].max - stats[name].base + extra : value);
+    const broken = extra => engine.relationProblems(charmander(...reach(extra))).filter(({ lower }) => lower === name).length;
+    assert.deepEqual([broken(0), broken(1) > 0], [0, true], name);
+  }
+});
+
+test('a freed Stat limits nothing, an inflated one has no limit, and a form of the Scene counts for nothing', () => {
+  const stats = engine.stats({ baseStats: species('Charmander').baseStats, statPoints: statPoints(0, 0, 0, 0, 0, 3) });
+  assert.deepEqual(engine.relationLimits(stats, ['Special Defense']).HP, { max: 4, by: 'Attack' }, 'Attack Conflict (Core p. 204)');
+  assert.equal(engine.relationLimits(stats, [], ['HP']).HP, null, 'Stat Ace (Core p. 112)');
+  const mega = engine.changeStats(stats, { HP: 9, Speed: -5 });
+  assert.deepEqual([engine.relationProblems(mega), engine.relationLimits(mega)], [[], engine.relationLimits(stats)], 'Core p. 206');
+});
+
 test('a Nature never lowers a Base Stat under 1, and Vitamins are added after it (Core pp. 198, 202)', () => {
   const stats = engine.stats({ baseStats: statPoints(1, 2, 5, 5, 5, 5), nature: nature('Bold'), raised: { Attack: 2 } });
   assert.deepEqual(bases(stats), [1, 3, 7, 5, 5, 5]);

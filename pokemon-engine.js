@@ -73,9 +73,29 @@
   /* Base Relations Rule (Core p. 198): a Stat with a higher base must stay higher. Equal ones are free.
    * `freed` holds the Stats that don't need to stay higher any more (Attack Conflict, Core p. 204), and `inflated` those that
    * may go above the others (Stat Ace, Core p. 112).
-   * Returns each pair that breaks it, as {higher, lower}. */
+   * The rule is about the points: what a form of the Scene changes doesn't count (Core p. 206). */
+  function mustStayAbove(values,higher,lower,freed,inflated){
+    return !freed.includes(higher)&&!inflated.includes(lower)&&values[higher].base>values[lower].base;
+  }
+  function withPoints({base,added}){return base+added;}
+  // Each pair that breaks the rule, as {higher, lower}.
   function relationProblems(values,freed=[],inflated=[]){
-    return STATS.filter(higher=>!freed.includes(higher)).flatMap(higher=>STATS.filter(lower=>!inflated.includes(lower)&&values[higher].base>values[lower].base&&values[higher].total<=values[lower].total).map(lower=>({higher,lower})));
+    const isBroken=(higher,lower)=>mustStayAbove(values,higher,lower,freed,inflated)&&withPoints(values[higher])<=withPoints(values[lower]);
+    return STATS.flatMap(higher=>STATS.filter(lower=>isBroken(higher,lower)).map(lower=>({higher,lower})));
+  }
+  /* How far each Stat can be raised for now, as {max, by}: `by` is the lowest of the Stats that must stay above it.
+   * null for a Stat that nothing limits. */
+  function relationLimits(values,freed=[],inflated=[]){
+    return Object.fromEntries(STATS.map(stat=>{
+      const above=STATS.filter(higher=>mustStayAbove(values,higher,stat,freed,inflated));
+      const [by]=above.sort((a,b)=>withPoints(values[a])-withPoints(values[b]));
+      return [stat,by?{max:withPoints(values[by])-1,by}:null];
+    }));
+  }
+  // The Stats by Base, from the highest, as [{base, stats}]: equal ones are together.
+  function relationTiers(values){
+    const bases=[...new Set(STATS.map(stat=>values[stat].base))].sort((a,b)=>b-a);
+    return bases.map(base=>({base,stats:STATS.filter(stat=>values[stat].base===base)}));
   }
   // Rolling 2d6 for the raised and the lowered Stat gives each of the 36 Natures the same chance (Core p. 199).
   function rollNature(natures,random=Math.random){return natures[Math.floor(random()*natures.length)];}
@@ -597,7 +617,7 @@
   }
   root.PTUPokemonEngine=Object.freeze({
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
-    experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,rollNature,genders,
+    experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,relationLimits,relationTiers,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
     spriteUrl,spriteFit,typeIconUrl,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
     prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,

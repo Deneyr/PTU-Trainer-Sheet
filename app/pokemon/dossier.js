@@ -103,25 +103,6 @@ function pokemonCounterMarkup(key,label,value,max){
  return `<div class="pokemon-counter is-${key}"><span>${name}: <strong>${value} / ${max}</strong></span>${marks}`
   +`<span class="counter-steps">${step(-1,'Lower')}${step(1,'Raise')}</span></div>`;
 }
-// Each Stat as a bar: the Base, the points added, then what a form changes.
-function statBarsMarkup(view){
- const {stats,used,points}=view,highest=Math.max(15,...STAT_NAMES.map(stat=>stats[stat].total));
- const rows=STAT_NAMES.map(stat=>statRowMarkup(view,stat,highest)).join('');
- const total=`<p class="pokemon-stat-points ${used>points?'is-over':''}">STAT POINTS <strong>${used} / ${points}</strong></p>`;
- return `<div class="pokemon-stat-bars">${rows}${total}</div>`;
-}
-function statRowMarkup({stats,nature,used,points},stat,highest){
- const {base,added,changed,total}=stats[stat],change=pokemonEngine.natureChanges(nature)[stat]||0;
- const key=stat.toLowerCase().replace(' ','-'),label=stat.toUpperCase().replace('SPECIAL','SP.'),width=value=>barPercent(value/highest);
- const step=(delta,verb,disabled)=>`<button type="button" data-pokemon-stat="${stat}" data-delta="${delta}" data-focus-key="${key}${delta}" `
-  +`aria-label="${verb} one point ${delta>0?'to':'from'} ${stat}" ${disabled?'disabled':''}>${delta<0?'−':'＋'}</button>`;
- const bar=`<i style="width:${width(Math.min(base,total))}"></i><i class="is-added" style="width:${width(Math.min(added,total-base))}"></i>`
-  +(changed>0?`<i class="is-changed" style="width:${width(changed)}"></i>`:'');
- const sum=`${base}${added?` + ${added}`:''}${changed?` ${changed>0?'+':'−'} ${Math.abs(changed)}`:''}`;
- const mark=change?changeMark(change,' by its Nature'):'';
- return `<div class="pokemon-stat-row stat-${key}"><strong>${label}${mark}</strong>${step(-1,'Remove',!added)}`
-  +`<span class="pokemon-stat-bar" aria-hidden="true">${bar}</span>${step(1,'Add',used>=points)}<b>${total}</b><small>${sum}</small></div>`;
-}
 // Capabilities with a figure, Weight Class and Evasions.
 function derivedMarkup({species,evasion},{capabilities}){
  const figure=([id,value])=>{
@@ -232,11 +213,6 @@ function pokemonProblems(view,learning){
   ...tooEarly.map(({element,at})=>`${element.name} is learned at Level ${at}: it must come from another effect.`),
   missing.length>0&&`Not in the rules of this Trainer (${version}): ${missing.join(', ')}.`
  ].filter(Boolean);
-}
-// Stats that break the Base Relations, after the Nature and what frees them (Core p. 198).
-function relationProblemTexts({stats,effects,applied}){
- return pokemonEngine.relationProblems(stats,effects.freed,applied.inflated)
-  .map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`);
 }
 // Abilities left to choose, and those without a slot (Core p. 200).
 function abilityProblems({species,level},abilities){

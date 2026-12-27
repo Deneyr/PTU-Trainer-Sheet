@@ -688,6 +688,35 @@ test('the page in a browser', { skip }, async t => {
     assert.equal(await site.run(button), '');
   });
 
+  await t.test('the Stats of a Pokémon keep their place at every width, by Base or not, and the order chosen is remembered', async () => {
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
+    // In each row, a part that covers the next one, or that leaves the row.
+    const crowded = root => `[...document.querySelectorAll('${root} .pokemon-stat-row')].flatMap(row=>{
+      const seen=[...row.children].filter(part=>part.getClientRects().length),text=part=>{const range=document.createRange();range.selectNodeContents(part);return range.getBoundingClientRect();};
+      const boxes=seen.map(part=>/^(STRONG|SMALL|B)$/.test(part.tagName)||part.matches('.pokemon-stat-max')?text(part):part.getBoundingClientRect());
+      const edge=row.getBoundingClientRect().right+1;
+      return boxes.flatMap((box,index)=>box.right>edge||boxes[index+1]&&box.right>boxes[index+1].left+1?[row.className+' '+index]:[]);})`;
+    await site.load(trainer);
+    const wrong = [];
+    for (const width of [1440, 1250, 1000, 700, 390, 320]) for (const order of ['base', 'stat']) {
+      await open('partyManagement', width);
+      await click(`#pokemonDossier [data-stat-order="${order}"]`);
+      for (const [place, show] of [['#pokemonDossier', ''], ['#growthContent', 'selectedPokemon().seenLevel=40;openGrowthDialog();']]) {
+        await site.run(`${show}undefined`);
+        const found = await site.run(crowded(place));
+        if (found.length) wrong.push(`${place} ${order} at ${width}: ${found}`);
+      }
+      await site.run("$('growthDialog').close()");
+    }
+    assert.deepEqual(wrong, []);
+    // Chosen in the window, the order changes the dossier too, keeps the focus, and is there after a reload.
+    await site.run('openGrowthDialog();undefined');
+    await click('#growthContent [data-stat-order="base"]');
+    assert.deepEqual(await site.run("[document.querySelectorAll('#pokemonDossier .stat-tier').length>0,document.activeElement.dataset.statOrder,localStorage.getItem(STAT_ORDER_KEY),$('growthDialog').contains(document.activeElement)]"),
+      [true, 'base', 'base', true]);
+    await site.run("$('growthDialog').close()");
+  });
+
   await t.test('a dated choice is retrained from the Level window, once the question of the book is answered (Core p. 22)', async () => {
     const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
     const apply = "document.querySelector('[data-retrain-apply]').disabled";

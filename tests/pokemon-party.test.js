@@ -16,7 +16,8 @@ const TYPES = [...new Set(catalog.moves.map(move => move.type))];
 const between = (start, end) => { const from = app.indexOf(start), to = app.indexOf(end, from); assert.ok(from >= 0 && to > from, start); return app.slice(from, to); };
 const line = declaration;
 
-const CONSTANTS = ['pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'LEVEL_UP_RULES', 'ADVANCE_ICONS', 'selectedPokemonId'];
+// The last of the list is declared first: statOrder reads its key.
+const CONSTANTS = ['statOrder', 'pokemonEngine', 'missingPictures', 'LEARN_TITLES', 'LEVEL_UP_RULES', 'ADVANCE_ICONS', 'selectedPokemonId', 'STAT_ORDER_KEY', 'STAT_ORDERS'];
 const TESTED = [
   'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'pokemonChoicesLeft', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
   'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup', 'experienceChange',
@@ -25,11 +26,12 @@ const TESTED = [
 ];
 // The part of the application that turns a record into what is shown, without a page. trainer: Capabilities by name.
 // owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
-function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {}, gear = [] } = {}) {
+// statOrder: the order of the Stats this browser remembers.
+function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], classes = [], edges = [], ranks = {}, gear = [], statOrder = null } = {}) {
   const rules = globalThis.PTUVersionEngine.catalogAt(catalog, rulesVersion);
   const updatePokemon = (id, changes) => { Object.assign(context.state.pokemon.find(pokemon => pokemon.id === id), changes); api.normalizePokemonRoster(); };
   const context = {
-    refreshPrerequisiteViews() {}, updatePokemon,
+    refreshPrerequisiteViews() {}, updatePokemon, localStorage: { getItem: () => statOrder },
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
     equippedGear: () => gear.map(id => ({ item: rules.items.find(item => item.id === id) })), acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
@@ -59,6 +61,31 @@ test('the demo Pokémon are gone, and the Pokémon are saved with the Trainer', 
   assert.match(declaration('render'), /renderPokemonParty\(\);/);
   assert.match(declaration('movePokemon'), /save\(\)/);
   assert.match(declaration('updatePokemon'), /save\(\)/);
+});
+
+test('the Stats are shown by Base with what they can reach, and what breaks the Base Relations is marked, never blocked (Core p. 198)', () => {
+  // Brave Cyndaquil with a Protein: Attack 8, Special Attack 6, then four Stats at 4 or 5.
+  const markup = (statPoints, statOrder) => {
+    const { state, pokemonView, dossierMarkup } = sheet([{ ...cyndaquil, statPoints }], 'base', {}, { statOrder });
+    return dossierMarkup(pokemonView(state.pokemon[0]));
+  };
+  const rows = html => [...html.matchAll(/<div class="pokemon-stat-row stat-([\w-]+)([^"]*)">.*?data-delta="1" data-focus-key="[^"]*" (class="breaks-relation")?.*?<b>(\d+)<\/b>.*?(?:MAX (\d+))?(?:<\/span>)?<\/div>/g)]
+    .map(([, stat, look, breaks, total, max]) => [stat, look.trim(), Boolean(breaks), Number(total), max && Number(max)]);
+  const html = markup({ Attack: 3, 'Special Attack': 4 });
+  assert.deepEqual([...html.matchAll(/Base<\/span>(\d+)/g)].map(([, base]) => Number(base)), [8, 6, 5, 4]);
+  assert.deepEqual(rows(html), [['attack', '', false, 11, undefined], ['special-attack', 'is-at-limit', true, 10, 10],
+    ['special-defense', '', false, 5, 9], ['speed', '', false, 5, 9], ['hp', 'is-at-limit', true, 4, 4], ['defense', 'is-at-limit', true, 4, 4]]);
+  assert.match(html, /<p class="stat-relation-note">＋ Special Attack: Attack has a higher Base, so it must stay above\. Raise it first\.<\/p>/, 'the highest one first');
+  // Broken, it can still be raised: the Game Master decides.
+  const broken = rows(markup({ HP: 6 }));
+  assert.deepEqual(broken.find(([stat]) => stat === 'hp'), ['hp', 'is-broken', true, 10, 4]);
+  // The usual order, remembered by the browser, keeps the limits.
+  const usual = markup({ HP: 6 }, 'stat');
+  assert.deepEqual(rows(usual).map(([stat]) => stat), ['hp', 'attack', 'defense', 'special-attack', 'special-defense', 'speed']);
+  assert.ok(!usual.includes('stat-tier') && usual.includes('MAX 4'));
+  // Every point spent: nothing more to raise, so nothing to say.
+  const spent = markup({ Attack: 14, 'Special Attack': 10 });
+  assert.ok(!spent.includes('breaks-relation') && !spent.includes('stat-relation-note'));
 });
 
 test('a record gives the level, the Stats and the Hit Points', () => {
