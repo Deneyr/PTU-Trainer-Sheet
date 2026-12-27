@@ -145,10 +145,18 @@ function renderWeightClass(){
 
 // ---------- Hit Points, Injuries and Action Points
 
-// A change of Level or of Stats may have lowered the maximums: the figures of the save are brought back under them.
+/* The current Hit Points gain what their maximum gains (decided by the user). They lose what it loses too: otherwise, a point of HP
+ * added then taken back would heal. The Injuries don't count: healing one gives no Hit Point back. */
+function followMaxHP(){
+ const max=maxHP();
+ if(state.hpMax)state.hp=(Number(state.hp)||0)+max-state.hpMax;
+ state.hpMax=max;
+}
+// The figures of the save are brought back under the maximums.
 function renderVitals(){
  const within=(value,max)=>clamp(Number.isFinite(+value)?+value:max,0,max);
  state.injuries=clamp(Math.floor(Number(state.injuries)||0),0,9);
+ followMaxHP();
  const limit=effectiveMaxHP(),points=apMax();
  state.hp=within(state.hp,limit);
  state.ap=within(state.ap,points);

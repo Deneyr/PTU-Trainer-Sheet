@@ -14,7 +14,8 @@ const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK'
 const state={
  // guidedLevel: the Level last chosen in the window of the creation or the Level up (app/advance.js), else 0.
  // statLog: the Stat points spent while their Level was guided, as {stat, level} (app/history.js).
- level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},statLog:[],skills:{},
+ // hpMax: the maximum the current Hit Points were last counted with (app/trainer.js), 0 in a save from before.
+ level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,hpMax:0,classes:[],edges:[],features:[],statMilestones:{},statLog:[],skills:{},
  trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
  equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},
  equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},

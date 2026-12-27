@@ -97,6 +97,18 @@ test('the Injuries lower the Hit Points that can be reached, shown beside the cu
   assert.deepEqual([hurt.apValue, hurt.profileAP], ['5 / 5', '5 / 5']);
 });
 
+test('the current Hit Points follow their maximum, up and down (decided by the user)', () => {
+  // Level 1 with 10 HP: 42 Hit Points at most. Each point of HP is worth 3, and each Level 2 (Core p. 16).
+  const after = trainer => { const { hp, hpMax } = draw(trainer).state; return [hp, hpMax]; };
+  const stats = HP => ({ HP, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: 5 });
+  assert.deepEqual(after({ hp: 42, hpMax: 42, stats: stats(15) }), [57, 57], 'unhurt, it stays so');
+  assert.deepEqual(after({ hp: 30, hpMax: 42, level: 2 }), [32, 44], 'hurt, it gains as much');
+  assert.deepEqual(after({ hp: 32, hpMax: 44 }), [30, 42], 'a point taken back heals nothing');
+  assert.deepEqual(after({ hp: 1, hpMax: 60 }), [0, 42]);
+  assert.deepEqual(after({ hp: 33, hpMax: 42, injuries: 1 }), [33, 42], 'an Injury changes no maximum');
+  assert.deepEqual(after({ hp: 20, level: 3 }), [20, 46], 'a save from before keeps its Hit Points');
+});
+
 test('the profile tags the Features of each Class, once, after those chosen', () => {
   const { features, classes } = window.PTU_CATALOG, cls = classes.find(({ name }) => name === 'Ace Trainer');
   const root = features.find(({ name }) => name === cls.name), other = features.find(({ category }) => category === 'Training');

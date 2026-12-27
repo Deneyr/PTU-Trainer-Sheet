@@ -1,3 +1,5 @@
+## v0.4.218
+- The current Hit Points of the Trainer gain what their maximum gains, from a Level, a point of HP, a Feature or gear: a new Trainer ends its creation with all of them. They lose what the maximum loses, so that a point added then taken back heals nothing.
 ## v0.4.217
 - The CREATION and LEVEL UP window works on a copy of the Trainer, at the new Level: nothing changes on the sheet before DONE, which brings the Level, its 10 Experience and every choice at once. A Milestone works the same way.
 - Closing the window before DONE leaves the sheet as it was. It asks first when something was chosen, and so does leaving the page.
