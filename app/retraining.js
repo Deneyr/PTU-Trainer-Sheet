@@ -113,7 +113,12 @@ function retrainReplacements(choice){
 }
 function edgeReplacements(){
  return catalogFor('edges').filter(item=>levelAvailable(item)&&(item.repeatable||!namedEdge(item))&&!exclusiveEdgeRefusal(item))
-  .map(item=>({type:'edges',id:item.id,name:item.name,repeatable:Boolean(item.repeatable),check:prereqStatus(item)}));
+  .filter(leavesBonusEdge).map(item=>({type:'edges',id:item.id,name:item.name,repeatable:Boolean(item.repeatable),check:prereqStatus(item)}));
+}
+// At Levels 2, 6 and 12, one of the two Edges is a Skill Edge that doesn't reach the Rank opened then (Core p. 19).
+function leavesBonusEdge(item){
+ const kept=edgesUsingSlots(),added=[...kept,{name:item.name,takenAt:state.level}];
+ return bonusEdgesLeft(added).excess<=bonusEdgesLeft(kept).excess;
 }
 // A Class uses a Feature slot (Core p. 58), while one of the four Class slots is free.
 function classReplacements(){

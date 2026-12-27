@@ -35,16 +35,22 @@ function namedItem(type,entry){return byName(catalogFor(type),entry?.name);}
 // ---------- How an entry is judged
 
 /* What the sheet shows about an entry of the save.
- * check: its prerequisites. tooEarly: it asks for a higher Level. edgeProblem: what the rules of the Skill Edges report. */
+ * check: its prerequisites. tooEarly: it asks for a higher Level. edgeProblem: what the rules of the Skill Edges report.
+ * options: what is empty or wrong in its options, with the Features it lets pick (optionProblems(), entryPickProblems()). */
 function judgeEntry(type,entry,index,edgeProblem=''){
  const item=namedItem(type,entry),orphan=type==='features'&&isOrphan(entry);
  return {
   type,entry,index,item,orphan,edgeProblem,
   check:orphan?orphanCheck(entry):item?prereqStatus(item,entryContext(type,entry)):{ok:true,unknown:false},
   tooEarly:Boolean(item)&&requiredLevel(item)>state.level,
-  statMissing:type!=='edges'&&Boolean(item)&&statChoiceMissing(item,entry),
+  options:[...optionProblems(type,item,entry),...entryPickProblems(type,item,entry)],
   outOfRules:!item&&isOutOfRules(type,entry)
  };
+}
+// A Class gives the picks of its root Feature.
+function entryPickProblems(type,item,entry){
+ if(type==='edges'||!item)return [];
+ return type==='classes'?openPickProblems(classRootFeature(item),{scope:entry}):openPickProblems(item);
 }
 function orphanCheck(entry){
  return {ok:false,unknown:false,reason:`It belongs to ${featureOf(entry).className}, which this Trainer doesn't have`};
@@ -55,12 +61,13 @@ function entryContext(type,entry){
 }
 function isUnmet({check}){return !check.ok&&!check.unknown;}
 function needsReview({check}){return !check.ok&&Boolean(check.unknown);}
-// An Edge is marked as invalid even when its prerequisites only need a review.
+// Whether it can't be taken as it stands: its prerequisites, its Level, or the rules of the Skill Edges.
+function breaksRules(judged){return Boolean(judged.edgeProblem)||judged.tooEarly||isUnmet(judged);}
+// The same, or an option to choose. An Edge is marked as invalid even when its prerequisites only need a review.
 function isInvalidEntry(judged){
- const {type,check,tooEarly,statMissing,edgeProblem}=judged;
- if(type==='edges')return Boolean(edgeProblem)||tooEarly||!check.ok;
- return tooEarly||isUnmet(judged)||type==='features'&&statMissing;
+ return breaksRules(judged)||judged.options.length>0||judged.type==='edges'&&!judged.check.ok;
 }
+function optionWarnings({options}){return options.map(text=>problemLine(`${text}.`)).join('');}
 
 // ---------- The card of an entry
 
@@ -120,7 +127,7 @@ function elementCard(judged,fields=''){
    ${line('ACTIVATION',item.activation)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line('TAGS',tags)}
    ${ranks}${choiceControl(item,entry,type,index)}${rulesButton(item)}
    ${line('PREREQUISITES',item.prerequisites||'See source entry')}
-  </div>${prerequisiteWarning(judged)}${levelWarning(judged)}`);
+  </div>${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}`);
 }
 // A group of cards under its title. look: the class of its own colours.
 function buildGroup({icon,title,subtitle,count,body,look=''}){

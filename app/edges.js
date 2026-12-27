@@ -100,7 +100,7 @@ function skillEdgeContent(judged){
   <p class="skill-edge-summary">${esc(rulesText(item))}</p>
   ${edgeNote(item)}${skillEdgeFields(judged)}${choiceControl(item,entry,'edges',index)}
   <div class="skill-edge-footer"><span>${esc(pageReference(item))}</span><span>ACQUIRED</span></div>
-  ${prerequisiteWarning(judged)}${levelWarning(judged)}
+  ${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}
   ${edgeProblem?`<div class="skill-edge-invalid">${esc(edgeProblem)}</div>`:''}`;
 }
 // A Feature that gives the Edge may only leave some Skills open.

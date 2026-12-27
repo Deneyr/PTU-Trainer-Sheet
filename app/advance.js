@@ -144,12 +144,12 @@ function renderAdvanceDialog(left=trainerChoicesLeft()){
  trees().forEach((tree,index)=>{tree.scrollLeft=treeLefts[index]||0;});
  if(key)advanceDialog.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
-/* What a step still asks for, then what is wrong in it, such as a second Adept Skill or an Edge too many: {text, done, wrong}.
- * problems: trainerProblemGroups(). */
+/* What a step still asks for, then what is wrong in it, such as a second Adept Skill or an Edge too many: {text, done, wrong}, with
+ * reasons: all of it in full sentences. problems: trainerProblemGroups(). */
 function stepState(step,left,problems){
- const count=step.left(left),wrong=count?0:(problems[step.problems]||[]).length;
+ const count=step.left(left),reported=[...new Set(problems[step.problems]||[])],wrong=count?0:reported.length;
  const text=count?step.unit(left):wrong?`⚠ ${countedWord(wrong,'problem')}`:'✓ Done';
- return {text,wrong,done:!count&&!wrong};
+ return {text,wrong,done:!count&&!wrong,reasons:reported.length?reported:[text]};
 }
 // The steps can be taken in any order: each one says where it stands. states: stepState() of each one.
 function advanceStepsMarkup(steps,states){
@@ -166,17 +166,24 @@ function advanceStepsMarkup(steps,states){
  * states: stepState() of each step. */
 function advanceFooter(steps,states){
  const last=advance.step===steps.length-1,next=steps[advance.step+1];
- const open=states.map((_,index)=>index+1).filter(number=>!states[number-1].done);
- const which=open.length>1?`Steps ${open.slice(0,-1).join(', ')} and ${open.at(-1)} are`:`Step ${open[0]} is`;
- const unfinished=open.length?`disabled title="${which} not done yet"`:'';
+ const unfinished=states.every(({done})=>done)?'':'disabled aria-describedby="advanceBlockers"';
  const back=advance.step?`<button type="button" data-advance-step="${advance.step-1}" data-focus-key="back">BACK</button>`:'';
  const reset=`<button type="button" data-reset-advance data-focus-key="reset" ${hasGuidedChoices()?'':'disabled'} `
   +`title="Give back every choice made for ${esc(advanceSubject())}">RESET</button>`;
  const forward=last?`<button type="button" class="is-primary" data-close-advance data-focus-key="next" ${unfinished}>DONE</button>`
   :`<button type="button" class="is-primary" data-advance-step="${advance.step+1}" data-focus-key="next">`
    +`NEXT: ${esc(next.title.toUpperCase())}</button>`;
- return `<footer class="window-actions"><span class="advance-note">Each choice is saved at once: close at any time.</span>`
+ return `${last?advanceBlockers(steps,states):''}<footer class="window-actions">`
+  +`<span class="advance-note">Each choice is saved at once: close at any time.</span>`
   +`${reset}${back}${forward}</footer>`;
+}
+// What DONE waits for, above it: each step that isn't done, which its button opens, with all that is missing or wrong in it.
+function advanceBlockers(steps,states){
+ const rows=steps.map((step,index)=>({step,index,...states[index]})).filter(({done})=>!done).map(({step,index,reasons})=>
+  `<li><button type="button" data-advance-step="${index}" data-focus-key="blocker-${index}">`
+  +`${index+1}. ${esc(step.title.toUpperCase())}</button>`
+  +`<div>${reasons.map(reason=>`<p>${esc(reason)}</p>`).join('')}</div></li>`);
+ return rows.length?`<section class="advance-blockers" id="advanceBlockers"><h4>DONE WAITS FOR</h4><ul>${rows.join('')}</ul></section>`:'';
 }
 // What the window is about, in words: the creation or a Level.
 function advanceSubject(){return state.level===1?'the creation':`Level ${state.level}`;}
@@ -212,13 +219,13 @@ function takenButton(attributes,name,focus){
 }
 // How a taken one stands: a confirmed problem, prerequisites to check by hand, or valid. judged: judgeEntry().
 function takenLook(judged,edgeProblem=''){
- if(edgeProblem||judged.tooEarly||isUnmet(judged))return 'has-problem';
+ if(breaksRules({...judged,edgeProblem})||judged.options.length)return 'has-problem';
  return needsReview(judged)?'needs-review':'';
 }
-// What may still be wrong with a taken one: unmet prerequisites, one to check by hand, or a rule of the Skill Edges.
+// What may still be wrong with a taken one: unmet prerequisites, one to check by hand, a rule of the Skill Edges, or an empty option.
 function advanceProblem(judged,edgeProblem=''){
  const problems=[edgeProblem,judged.tooEarly&&`Requires Trainer Level ${requiredLevel(judged.item)}.`].filter(Boolean);
- return problems.map(text=>problemLine(text)).join('')+prerequisiteWarning(judged);
+ return problems.map(text=>problemLine(text)).join('')+prerequisiteWarning(judged)+optionWarnings(judged);
 }
 // An element that can't be checked is offered, marked as such: the sheet never turns “unknown” into a refusal.
 function checkNote(check){return check?.unknown?' · TO CHECK':'';}
@@ -283,12 +290,14 @@ function bonusEdgeRules({bonusEdges}){
  return bonusEdges.map(({level,rank})=>`<p class="advance-rule">Level ${level}: You gain one Skill Edge for which you qualify. `
   +`It may not be used to Rank Up a Skill to ${rank} Rank. <small>(Core p. 19)</small></p>`).join('');
 }
-/* Once every slot is taken, no Edge is offered until one is removed; when only the bonus Edges are left, only Skill Edges are
- * (Core p. 19). The window keeps to the slots (decided by the user): the Edges tab stays free, and reports what is over. The Edges
- * that Features give use no slot, and are chosen here too (decided by the user). */
+/* Once every slot is taken, no Edge is offered until one is removed; when only the bonus Edges are left, only the Skill Edges they
+ * can be are (Core p. 19). The window keeps to the slots (decided by the user): the Edges tab stays free, and reports what is over.
+ * The Edges that Features give use no slot, and are chosen here too (decided by the user). */
 function edgesStep(left){
  const problems=skillEdgeProblems(),taken=edgesUsingSlots(),slots=progressionSlots().edges;
- const onlySkill=left.bonusEdges.length>=left.edges,fits=item=>left.edges>0&&(!onlySkill||item.category==='Skill');
+ const onlyBonus=left.bonusEdges.length>=left.edges;
+ const isBonus=item=>item.category==='Skill'&&left.bonusEdges.some(({level})=>requiredLevel(item)<level);
+ const fits=item=>left.edges>0&&(!onlyBonus||isBonus(item));
  const takenRows=state.edges.map((entry,index)=>({entry,index})).filter(({entry})=>String(entry.name||'').trim())
   .map(({entry,index})=>takenEdgeRow(judgeEntry('edges',entry,index),problems[index]));
  const {open,locked}=byQualification(catalogFor('edges')

@@ -13,9 +13,10 @@ function trainerProblemGroups(){
  const unmet=type=>state[type].map((entry,index)=>judgeEntry(type,entry,index))
   .filter(judged=>judged.item&&(isUnmet(judged)||judged.tooEarly)).map(({item})=>`${item.name}: prerequisites not met.`);
  const milestones=milestoneIssues();
+ const skillEdgeTexts=skillEdgeProblems().flatMap((problem,index)=>problem?`${state.edges[index].name}: ${problem}`:[]);
  return {
   skills:backgroundCheck().issues,milestones,
-  edges:[...edgeIssues(),...skillEdgeProblems().filter(Boolean),...unmet('edges')],
+  edges:[...edgeIssues(),...skillEdgeTexts,...unmet('edges')],
   features:[...classIssues(),...featureIssues(),...unmet('classes'),...unmet('features')],
   stats:statIssues(statAllocation()).filter(issue=>!milestones.includes(issue))
  };
@@ -28,9 +29,8 @@ function slotDifference(count,allowed){
 function classIssues(){
  const issues=[],named=state.classes.filter(entry=>String(entry.name||'').trim());
  for(const entry of state.classes){
-  const cls=classOf(entry),problem=classChoiceIssue(cls,entry);
-  if(problem)issues.push(`${classLabel(entry)}: ${problem}.`);
-  if(cls&&statChoiceMissing(cls,entry))issues.push(`${cls.name}: choose the Stat granted by its Class Feature.`);
+  const cls=classOf(entry);
+  issues.push(...optionProblems('classes',cls,entry).map(problem=>`${classLabel(entry)}: ${problem}.`));
  }
  if(named.length>CLASS_SLOTS)issues.push('A Trainer may have no more than four Class acquisitions.');
  return [...issues,...pickIssues('features'),...datedIssues().classes];
@@ -40,7 +40,10 @@ function classIssues(){
 function edgesUsingSlots(){return state.edges.filter(entry=>String(entry.name||'').trim()&&!entry.grantedBy);}
 // What the bonus Skill Edges need to know of each Edge (Core p. 19).
 function edgeSlotFacts(entries){
- return entries.map(entry=>namedItem('edges',entry)).map(item=>({skill:item?.category==='Skill',requiredLevel:item?requiredLevel(item):1}));
+ return entries.map(entry=>{
+  const item=namedItem('edges',entry);
+  return {skill:item?.category==='Skill',requiredLevel:item?requiredLevel(item):1,takenAt:entry.takenAt};
+ });
 }
 function edgeIssues(){
  const issues=[],using=edgesUsingSlots();
@@ -50,18 +53,20 @@ function edgeIssues(){
  }
  issues.push(...bonusEdgeIssues(using));
  const [elemental,mystic]=EXCLUSIVE_EDGES.map(name=>state.edges.find(entry=>sameName(entry.name,name)));
- if(elemental&&!elemental.type)issues.push('Elemental Connection requires a selected Type.');
  if(elemental&&mystic)issues.push('Elemental Connection and Mystic Senses are mutually exclusive.');
  for(const entry of state.edges){
-  const item=namedItem('edges',entry),problem=choiceIssue(item,entry);
-  if(problem)issues.push(`${item.name}: ${problem}.`);
+  const item=namedItem('edges',entry);
+  issues.push(...optionProblems('edges',item,entry).map(problem=>`${item.name}: ${problem}.`));
  }
  // The Edges that Features give are reported with the Edges, where the window chooses them.
  return [...issues,...pickIssues('edges'),...datedIssues().edges];
 }
-// The bonus Skill Edges of Levels 2, 6 and 12 that the Edges using a slot can't fill.
+// The bonus Skill Edges of Levels 2, 6 and 12 that these Edges, those using a slot, can't fill.
+function bonusEdgesLeft(entries){
+ return window.PTUProgressionEngine.bonusEdgeProblem(edgeSlotFacts(entries),state.level,state.statMilestones,datedLevel());
+}
 function bonusEdgeIssues(entries){
- const {open,excess}=window.PTUProgressionEngine.bonusEdgeProblem(edgeSlotFacts(entries),state.level,state.statMilestones);
+ const {open,excess}=bonusEdgesLeft(entries);
  if(!excess)return [];
  const slots=open.map(({level,rank})=>`Level ${level}, not up to ${rank}`).join('; ');
  const rule='Bonus Edges must be Skill Edges that don\'t reach the Rank opened at that Level';
@@ -103,13 +108,7 @@ function takenKey(entry,meta,index){
  return `${entry.featureId||meta?.id||name}${meta?.repeatable?`#${index}`:''}`;
 }
 function featureEntryIssues(entry,meta){
- const issues=[],item=featureOf(entry),choiceProblem=choiceIssue(item,entry);
- if(meta&&statChoiceMissing(meta,entry))issues.push(`${meta.name}: choose the Stat granted by this Feature.`);
- if(choiceProblem)issues.push(`${featureLabel(item,entry)}: ${choiceProblem}.`);
- for(const level of milestoneStatLevels(meta)){
-  const isChosen=meta.milestoneStats.options.includes(entry[`milestoneStat${level}`]);
-  if(!isChosen)issues.push(`${meta.name}: choose the Stat increased for the Level ${level} milestone.`);
- }
+ const item=featureOf(entry)||meta,issues=optionProblems('features',item,entry).map(problem=>`${featureLabel(item,entry)}: ${problem}.`);
  if(!entry.grantedBy&&catalogFor('grantedFeatures').some(({id})=>id===item?.id)){
   issues.push(`${entry.name} is only given by other Features. Remove it, then choose it in the options of its Class.`);
  }

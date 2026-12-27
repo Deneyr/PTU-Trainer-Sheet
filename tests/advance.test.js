@@ -107,7 +107,7 @@ test('the window takes a Class, an Edge or a Feature as the tabs do', () => {
 });
 
 test('a step is done once nothing is left and nothing is wrong in it, such as a second Adept Skill (Core p. 13)', () => {
-  const names = ['advanceStepsMarkup', 'advanceFooter', 'stepState', 'esc'];
+  const names = ['advanceStepsMarkup', 'advanceFooter', 'advanceBlockers', 'stepState', 'esc'];
   let guided = false;
   const context = { state: { level: 3 }, hasGuidedChoices: () => guided };
   const run = vm.runInNewContext(`${declaration('advance')}\n${withCalls(names, Object.keys(context))};({${names},advance})`, context);
@@ -115,6 +115,7 @@ test('a step is done once nothing is left and nothing is wrong in it, such as a 
   const steps = [step('Background', 0, 'skills'), step('Edges', 0, 'edges'), step('Features', 2, 'features'), step('Milestones', 0)];
   const problems = { skills: ['Choose exactly 1 Skill at Adept Rank (currently 2).'], edges: [], features: ['over'] };
   const states = steps.map(one => run.stepState(one, {}, problems));
+  assert.deepEqual(plain(states.map(({ reasons }) => reasons)[0]), problems.skills, 'in full sentences');
   const html = run.advanceStepsMarkup(steps, states);
   const status = [...html.matchAll(/<li class="([^"]*)">.*?<small>([^<]*)<\/small>/g)].map(([, look, text]) => [look, text]);
   assert.deepEqual(status, [
@@ -123,9 +124,19 @@ test('a step is done once nothing is left and nothing is wrong in it, such as a 
   // DONE, on the last step, waits for every step (decided by the user).
   const done = () => run.advanceFooter(steps, states).match(/<button[^>]*data-close-advance[^>]*>/)[0];
   run.advance.step = 3;
-  assert.match(done(), /disabled title="Steps 1 and 3 are not done yet"/);
+  assert.match(done(), /disabled aria-describedby="advanceBlockers"/);
+  // What it waits for is above it, by step, each one a button that opens the step (asked by the user).
+  const blockers = () => [...run.advanceFooter(steps, states).matchAll(/data-advance-step="(\d)" data-focus-key="blocker[^>]*>([^<]*)<\/button><div>(.*?)<\/div>/g)]
+    .map(([, index, title, reasons]) => [index, title, reasons]);
+  assert.deepEqual(blockers(), [
+    ['0', '1. BACKGROUND', '<p>Choose exactly 1 Skill at Adept Rank (currently 2).</p>'], ['2', '3. FEATURES', '<p>over</p>']
+  ]);
+  run.advance.step = 1;
+  assert.deepEqual(blockers(), [], 'only beside DONE, on the last step');
+  run.advance.step = 3;
   states.forEach(state => Object.assign(state, { done: true }));
   assert.doesNotMatch(done(), /disabled/);
+  assert.deepEqual(blockers(), []);
   // RESET, at every step, while a choice of this Level can be given back (decided by the user).
   const reset = () => run.advanceFooter(steps, states).match(/<button[^>]*data-reset-advance[^>]*>/)[0];
   assert.match(reset(), /disabled title="Give back every choice made for Level 3"/);

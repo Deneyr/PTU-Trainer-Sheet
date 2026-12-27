@@ -68,6 +68,19 @@ function classChoiceIssue(cls,entry){
  const elsewhere=optionsElsewhere(cls,others),repeated=classChoiceOptions(cls,entry).map(({name})=>name).filter(name=>elsewhere.has(name));
  return repeated.length?`${repeated.join(', ')} is already chosen for another ${cls.name}`:'';
 }
+/* What is empty or wrong in the options of an entry, whatever its list: the Type of Elemental Connection, the options of its choice,
+ * the Stat of each Rank and of each milestone. The cards, the Class trees, the window and the reports all read it, so that they agree.
+ * The Skill of a Skill Edge is judged by its own rules (skillEdgeProblems()), and the picks of a Feature by pickIssues(). */
+function optionProblems(type,item,entry){
+ if(!item)return [];
+ const missingStats=milestoneStatLevels(item).filter(level=>!item.milestoneStats.options.includes(entry[`milestoneStat${level}`]));
+ return [
+  type==='edges'&&edgeOptionKeys(item).includes('type')&&!entry.type&&'Choose a Type',
+  type==='classes'?classChoiceIssue(item,entry):choiceIssue(item,entry),
+  statChoiceMissing(item,entry)&&'Choose the Stat it increases',
+  ...missingStats.map(level=>`Choose the Stat increased for the Level ${level} milestone`)
+ ].filter(Boolean);
+}
 // Names of the options chosen in other entries of a Class.
 function optionsElsewhere(cls,others){return new Set(others.flatMap(other=>classChoiceOptions(cls,other)).map(({name})=>name));}
 

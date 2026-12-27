@@ -65,6 +65,22 @@ test('Bonus Edges are Skill Edges that do not reach the Rank just opened (Core p
   assert.deepEqual(problem(10, { 'Basic Skills': 2, Scholar: 11 }, { 10: 'edges' }), [[], 0], 'Milestone Edges are free');
 });
 
+test('When the Edges of Level 2, 6 or 12 are known, one of them is the bonus Skill Edge (Core p. 19)', () => {
+  const edge = (requiredLevel, takenAt, skill = true) => ({ requiredLevel, takenAt, skill });
+  const problem = (level, edges, guided) => { const { open, excess } = bonusEdgeProblem(edges, level, {}, guided); return [open.map(bonus => bonus.level), excess]; };
+  // Seven Edges made freely before, Skill Edges among them.
+  const before = [1, 1, 1, 1, 2, 2, 1].map(level => edge(level));
+  assert.deepEqual(problem(6, before, 6), [[6], 0], 'the bonus of the Level being chosen is still to take');
+  assert.deepEqual(problem(6, [...before, edge(6, 6)], 6), [[6], 0], 'Expert Skills uses the Edge of the Level');
+  assert.deepEqual(problem(6, [...before, edge(6, 6), edge(6, 6)], 6), [[6], 1], 'two Expert Skills: an earlier Skill Edge is not the bonus');
+  assert.deepEqual(problem(6, [...before, edge(6, 6), edge(1, 6, false)]), [[6], 1], 'both dated: judged later too');
+  assert.deepEqual(problem(6, [...before, edge(6, 6), edge(2, 6)]), [[], 0], 'Adept Skills is accepted');
+  assert.deepEqual(problem(6, [...before, edge(6), edge(6)]), [[], 0], 'made freely: no order is guessed');
+  const twelve = [...before, edge(6, 6), edge(2, 6), edge(1, 8, false), edge(1, 10, false)];
+  assert.deepEqual(problem(12, [...twelve, edge(12, 12), edge(12, 12)], 12), [[12], 1]);
+  assert.deepEqual(problem(12, [...twelve, edge(12, 12), edge(6, 12)], 12), [[], 0]);
+});
+
 test('What is left to choose is only what is missing (Core pp. 13-21)', () => {
   const left = (options) => { const { count, ...rest } = choicesLeft(options); return { ...rest, count }; };
   const edges = (count, facts = { skill: false, requiredLevel: 1 }) => Array.from({ length: count }, () => facts);

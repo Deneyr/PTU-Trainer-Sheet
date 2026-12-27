@@ -22,7 +22,7 @@ const API = [
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
   'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'renderTrainerMoves', 'pokemonEngine', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
   'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain', 'resetGuidedLevel', 'hasGuidedChoices',
-  'featurePickControls'
+  'featurePickControls', 'pickControl', 'picksLeft', 'renderClassTree', 'addFreeFeature', 'addClassFeature'
 ];
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
@@ -59,11 +59,11 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     listFeature: id => [...rules.features, ...rules.grantedFeatures].find(item => item.id === id),
     allocatedStatValue: name => state.stats[name],
     // A Retraining draws and saves the sheet: here, nothing to draw.
-    render: () => {}, save: () => {},
+    render: () => {}, refreshPrerequisiteViews: () => {}, save: () => {},
     effectiveStats: () => ({ HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }),
     statFeatureBonuses: () => ({ Speed: 0 })
   };
-  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS', 'SKILL_EDGE_FIELDS', 'RANK_EDGE_FIELDS'],Object.keys(context))}\n({ ${API} })`, context);
+  const api = vm.runInNewContext(`${withCalls([...API, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS', 'SKILL_EDGE_FIELDS', 'RANK_EDGE_FIELDS', 'SUMMARY_LENGTH', 'LONG_TEXT', 'TREE_LEGEND', 'TREE_STATUS_LABELS'],Object.keys(context))}\n({ ${API} })`, context);
   const item = id => {
     const found = [...rules.classes, ...rules.edges, ...rules.features].find(entry => entry.id === id);
     assert.ok(found, `unknown catalogue id: ${id}`);

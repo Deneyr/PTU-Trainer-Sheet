@@ -232,10 +232,36 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('a prerequisite to review can be read in its node', async () => {
     await open('trainerClasses', 1440);
-    await site.run("window.classesBefore=state.classes;state.classes=[{name:'Type Ace',level:1}];selectedClassIndex=0;renderEntries('classes');undefined");
+    await site.run("window.classesBefore=state.classes;state.classes=[{name:'Style Expert',choice:'Beauty'}];selectedClassIndex=0;renderEntries('classes');undefined");
     const [node, review] = await places('.tree-node.active-review', '.tree-node .prerequisite-review');
     await site.run("state.classes=classesBefore;refreshPrerequisiteViews()");
     assert.ok(review.height > 40 && review.bottom <= node.bottom);
+  });
+
+  await t.test('in a node, nothing covers anything else: its name, its state or ＋ FREE, its Field and its button', async () => {
+    await open('trainerClasses', 1440);
+    const covered = await site.run(`(()=>{
+      const before=structuredClone({classes:state.classes,features:state.features,skills:state.skills}),found=[];
+      Object.assign(state.skills,{'General Education':'Adept','Pokémon Education':'Novice'});
+      state.classes=[{name:'Researcher',choice:'General Research Field',choice2:'Pokémon Caretaking Research Field'}];state.features=[];selectedClassIndex=0;
+      const check=()=>document.querySelectorAll('#classesList .tree-node').forEach(node=>{
+        const box=node.getBoundingClientRect(),parts=[...node.querySelectorAll('strong,.tree-node-state,.tree-node-free,.tree-node-activation,.tree-node-summary,.tree-node-note,.tree-node-action')]
+          .map(part=>({part,rect:part.getBoundingClientRect()})).filter(({rect})=>rect.height);
+        parts.forEach(({part,rect},index)=>{
+          const name=part.className||'name',meets=other=>rect.left<other.right-1&&other.left<rect.right-1&&rect.top<other.bottom-1&&other.top<rect.bottom-1;
+          if(rect.bottom>box.bottom)found.push(name+' is cut in '+node.querySelector('strong').innerText);
+          parts.slice(index+1).filter(other=>meets(other.rect)).forEach(other=>found.push(name+' under '+other.part.className+' in '+node.querySelector('strong').innerText));
+        });
+      });
+      refreshPrerequisiteViews();
+      const free=document.querySelectorAll('#classesList [data-tree-free]').length;check();
+      document.querySelector('#classesList [data-tree-free="researcher-pusher"]').click();check();
+      state.classes[0].choice='Occultism Research Field';refreshPrerequisiteViews();check();
+      const taken=state.features[0]?.grantedBy,left=document.querySelectorAll('#classesList [data-tree-free]').length;
+      Object.assign(state,before);refreshPrerequisiteViews();save();
+      return {free:free>1,taken,left,found};
+    })()`);
+    assert.deepEqual(covered, { free: true, taken: 'researcher-researcher', left: 0, found: [] });
   });
 
   await t.test('the panels of the builds share one look, and so do the badges of their slots', async () => {
@@ -495,7 +521,10 @@ test('the page in a browser', { skip }, async t => {
     assert.deepEqual(await site.run("[document.activeElement.dataset.advanceSearch,document.activeElement.value]"), ['', 'Agility']);
     // DONE waits for every step; the × still closes the window.
     await click('[data-advance-step="3"]');
-    assert.deepEqual(await site.run("(button=>[button.disabled,button.title])(document.querySelector('#advanceContent [data-close-advance]'))"), [true, 'Steps 1, 2, 3 and 4 are not done yet']);
+    assert.deepEqual(await site.run("[document.querySelector('#advanceContent [data-close-advance]').disabled,[...document.querySelectorAll('.advance-blockers button')].map(({textContent})=>textContent)]"),
+      [true, ['1. BACKGROUND', '2. EDGES', '3. FEATURES', '4. STATS']]);
+    await click('.advance-blockers [data-advance-step="1"]');
+    assert.equal(await site.run('advance.step'), 1, 'what blocks DONE opens its step');
     await site.run("$('advanceDialog').close()");
     await site.load(trainer);
     await open('trainerHud', 1440);

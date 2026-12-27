@@ -11,7 +11,7 @@ const window = {};
 for (const file of ['catalog.js', ...fs.readdirSync('.').filter(name => name.endsWith('-engine.js'))]) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
 const CONSTANTS = [
   'RANKS', 'SKILLS', 'STAT_NAMES', 'RANK_SKILL_EDGES', 'EQUIPMENT_SLOTS', 'esc', 'BUILD_LISTS', 'CLASS_SLOTS', 'EDGE_CATEGORIES', 'SKILL_EDGE_ICONS', 'RANK_EDGE_FIELDS',
-  'SKILL_EDGE_FIELDS', 'EXCLUSIVE_EDGES', 'FEATURE_CATEGORIES', 'ELEMENTAL_TYPES', 'CLASS_ICON_MAP', 'TREE_LEGEND', 'SUMMARY_LENGTH', 'TREE_STATUS_LABELS'
+  'SKILL_EDGE_FIELDS', 'EXCLUSIVE_EDGES', 'FEATURE_CATEGORIES', 'ELEMENTAL_TYPES', 'CLASS_ICON_MAP', 'TREE_LEGEND', 'SUMMARY_LENGTH', 'LONG_TEXT', 'TREE_STATUS_LABELS'
 ];
 const TESTED = ['renderEntries', 'drawClasses', 'drawEdges', 'drawGeneralFeatures', 'isGeneralFeatureEntry'];
 
@@ -60,8 +60,19 @@ test('a Skill Edge reports its Level once, in the words of the rules of the Skil
 test('the Edges report their number, and those that exclude each other (Core p. 56)', () => {
   const reported = problems(draw('edges', { edges: [{ name: 'Elemental Connection' }, { name: 'Mystic Senses' }] }).edgesValidation);
   assert.match(reported[0], /grants 4 Edge slots; 2 currently entered \(2 missing\)/);
-  assert.ok(reported.includes('Elemental Connection requires a selected Type.'));
+  assert.ok(reported.includes('Elemental Connection: Choose a Type.'));
   assert.ok(reported.includes('Elemental Connection and Mystic Senses are mutually exclusive.'));
+});
+
+test('an empty option marks the card of what asks for it, and says which one (asked by the user)', () => {
+  const card = (type, entry) => cards(draw(type, { level: 10, [type]: [entry] })[`${type}List`])[0];
+  const isInvalid = html => /is-invalid/.test(look(html));
+  const elemental = card('edges', { name: 'Elemental Connection' });
+  assert.ok(isInvalid(elemental));
+  assert.deepEqual(problems(elemental), ['Choose a Type.']);
+  const stunt = { name: 'Skill Stunt', skillName: 'Combat' };
+  assert.match(card('edges', stunt), /validation-item">Enter the /, 'a text to write counts too');
+  assert.doesNotMatch(card('edges', { ...stunt, choice: 'Archery' }), /validation-item">Enter the /);
 });
 
 test('the General Features are sorted by category, without the empty ones', () => {
@@ -92,7 +103,7 @@ test('each Class has its tab, and only the selected one is shown with its tree',
   assert.match(tabs, /class="class-select-tab is-active[^"]*" data-class-tab="1"/);
   assert.equal(cards(page.classesList).length, 1);
   assert.match(page.classesList, /<strong class="entry-name">Type Ace · Water<\/strong>/);
-  assert.match(page.classesList, /class="tree-node active[^"]* is-root"/);
+  assert.match(page.classesList, /class="tree-node active[^"]* is-root[" ]/);
   assert.match(draw('classes', { classes, selected: 2 }).classesList, /<input list="classesCatalog"/);
   assert.match(draw('classes', { classes, selected: 9 }).classTabs, /is-active[^"]*" data-class-tab="0"/, 'a Class that is gone gives its place');
   assert.match(draw('classes', {}).classesList, /NO CLASS SELECTED/);

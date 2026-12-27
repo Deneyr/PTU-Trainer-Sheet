@@ -17,6 +17,8 @@
   ];
   // These Levels open a Skill Rank and give a bonus Skill Edge, which can't reach that Rank.
   const BONUS_EDGES=[{level:2,rank:'Adept'},{level:6,rank:'Expert'},{level:12,rank:'Master'}];
+  // The one of every even Level, and the bonus.
+  const EDGES_OF_A_BONUS_LEVEL=2;
 
   function trainerLevel(level){return Math.max(1,Math.min(MAX_LEVEL,Math.floor(Number(level)||1)));}
   function milestones(level){return MILESTONES.filter(milestone=>trainerLevel(level)>=milestone.level);}
@@ -55,12 +57,23 @@
     };
   }
 
-  /* edges: those that use a slot, as {skill: is it a Skill Edge, requiredLevel}. A bonus Edge is a Skill Edge the Trainer
-   * qualified for at that Level, other than the one of the Rank it opens: its required Level is lower.
-   * Each bonus accepts whatever an earlier one does, so filling them in order fills as many as possible. */
-  function bonusEdgeProblem(edges=[],level=1,chosen={}){
-    const bonuses=bonusEdges(level),left=edges.filter(edge=>edge.skill),open=[];
-    bonuses.forEach(bonus=>{const index=left.findIndex(edge=>edge.requiredLevel<bonus.level);if(index<0)open.push(bonus);else left.splice(index,1);});
+  /* edges: those that use a slot, as {skill: is it a Skill Edge, requiredLevel, takenAt: the Level it is dated with, if any}.
+   * guided: the Level being chosen now, or 0. A bonus Edge is a Skill Edge the Trainer qualified for at that Level, other than the
+   * one of the Rank it opens: its required Level is lower.
+   * When the Edges of its Level are known (it is guided, or both of them are dated), one of these is the bonus: a Skill Edge of
+   * another Level can't stand for it. Those bonuses are filled first. For the others, an Edge dated before the bonus isn't it, and
+   * each bonus accepts whatever an earlier one does, so filling them in order fills as many as possible. */
+  function bonusEdgeProblem(edges=[],level=1,chosen={},guided=0){
+    const datedAt=at=>edges.filter(edge=>edge.takenAt===at),isKnown=at=>at===guided||datedAt(at).length>=EDGES_OF_A_BONUS_LEVEL;
+    const bonuses=bonusEdges(level),left=edges.filter(edge=>edge.skill),filled=new Set();
+    const isOfLevel=(edge,at)=>isKnown(at)?edge.takenAt===at:!edge.takenAt||edge.takenAt>=at;
+    for(const bonus of [...bonuses.filter(({level:at})=>isKnown(at)),...bonuses.filter(({level:at})=>!isKnown(at))]){
+      const index=left.findIndex(edge=>edge.requiredLevel<bonus.level&&isOfLevel(edge,bonus.level));
+      if(index<0)continue;
+      left.splice(index,1);
+      filled.add(bonus);
+    }
+    const open=bonuses.filter(bonus=>!filled.has(bonus));
     const regular=slots(level,chosen).edges-bonuses.length,excess=edges.length-(bonuses.length-open.length)-regular;
     return {open,excess:Math.max(0,Math.min(open.length,excess))};
   }
@@ -75,18 +88,18 @@
 
   /* What the Trainer still has to choose at this Level: only what is missing, as what is over a limit is a problem, not a choice.
    *   edges: those that use a slot, as in bonusEdgeProblem(). features: the regular Feature slots used, general of them by General
-   *   Features. training: Training Features taken.
+   *   Features. training: Training Features taken. guided: the Level being chosen now, or 0.
    * milestones: the Levels whose bonus isn't chosen. stats: the points to spend, attackStats of them only for the two Attacks.
    * bonusEdges: the bonus Skill Edges among the Edges to take, as {level, rank}. classFeatures: the Features left that a Class or a
    * Class Feature may take, the others being General ones (classFeatureSlots()). count: every choice left, 0 when all is done. */
-  function choicesLeft({level=1,chosen={},extras={},edges=[],features=0,general=0,training=0}={}){
+  function choicesLeft({level=1,chosen={},extras={},edges=[],features=0,general=0,training=0,guided=0}={}){
     const slot=slots(level,chosen),points=allocation(extras,level,chosen),edgesLeft=Math.max(0,slot.edges-edges.length);
     const stats=Math.max(0,points.total-points.used),featuresLeft=Math.max(0,slot.features-features);
     const classOpen=classFeatureSlots(features,general,level,chosen).open-(features-general);
     const left={
       milestones:milestones(level).filter(milestone=>!milestone.choices.includes(chosen?.[milestone.level])).map(milestone=>milestone.level),
       stats,attackStats:Math.min(stats,points.attackLeft),
-      edges:edgesLeft,bonusEdges:bonusEdgeProblem(edges,level,chosen).open.slice(0,edgesLeft),
+      edges:edgesLeft,bonusEdges:bonusEdgeProblem(edges,level,chosen,guided).open.slice(0,edgesLeft),
       features:featuresLeft,classFeatures:Math.max(0,Math.min(featuresLeft,classOpen)),
       trainingFeatures:Math.max(0,slot.trainingFeatures-training)
     };

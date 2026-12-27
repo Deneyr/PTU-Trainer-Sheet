@@ -86,17 +86,18 @@ function trainerChoicesLeft(){
  const {regular,general,training}=featureSlotUse(takenFeatures().taken),skills=backgroundCheck().left,options=optionsLeft();
  const left=window.PTUProgressionEngine.choicesLeft({
   level:state.level,chosen:state.statMilestones,extras:statExtras(),
-  edges:edgeSlotFacts(edgesUsingSlots()),features:regular,general,training
+  edges:edgeSlotFacts(edgesUsingSlots()),features:regular,general,training,guided:datedLevel()
  });
  const count=left.count+skills.Adept+skills.Novice+skills.Pathetic+options.edges+options.features;
  return {...left,skills,options,count};
 }
 /* The options still empty in what is taken, as a number of fields: an empty field is a choice left, while a wrong one is a problem
  * (validation.js). The options of the Edges, with the Edges that Features give (Ow The Edge, Hobbyist…), which the Edges step shows;
- * those of the Classes and Features, with the Features they give, which the Features step shows. */
+ * those of the Classes and Features, with the Features they give, which the Features step shows.
+ * A pick without any element the Trainer qualifies for isn't one (picksLeft()). */
 function optionsLeft(){
  const sum=(list,count)=>list.reduce((total,entry)=>total+count(entry),0);
- const picks=type=>sum(picksOf(type),({allowed,entries})=>Math.max(0,allowed-entries.length));
+ const picks=type=>sum(picksOf(type),picksLeft);
  const edges=sum(state.edges,entry=>{
   const item=namedItem('edges',entry);
   return item?edgeOptionKeys(item).filter(key=>!entry[key]).length+entryOptionsLeft(item,entry):0;

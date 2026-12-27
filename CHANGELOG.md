@@ -1,3 +1,9 @@
+## v0.4.216
+- An option left empty marks what asks for it in red and names it, in the CREATION and LEVEL UP window, on the cards of the tabs and in the Class trees: the weapon of Weapon of Choice, the use of a Skill Stunt, the Move of Signature Move, the Abilities and Moves of a Feature, the Fields of Researcher…
+- On its last step, the window lists above DONE all that it waits for, step by step. The name of a step opens it.
+- The bonus Skill Edge of Levels 2, 6 and 12 (Core p. 19) is judged with the Edges of its own Level: two Expert Skills at Level 6 are refused, even when an earlier Skill Edge could have been the bonus. The window no longer offers the Edge of the Rank just opened for the bonus slot, and Retraining keeps the rule.
+- What a Feature lets pick is only asked for when the Trainer qualifies for one: the Field Feature of Researcher (Core p. 140) or the techniques of Look and Learn no longer hold DONE and LEVEL UP back with an empty list. In its place, the sheet says what each one needs, and the choice stays open for later.
+- The free Feature that Researcher gives (Core p. 140) is taken in the tree of the Class, with ＋ FREE, instead of a list under it. The tree says that it is still to take and that it uses no slot, and marks the one taken as FREE.
 ## v0.4.215
 - The Moves and Abilities of the Trainer and of its Pokémon have the same new cards: the round icon of the Type, the name with the class and the frequency under it, the Damage Base standing out on the right with its dice, and a band with the AC, the range and where it comes from. A Move is all in the colour of its Type, over the picture of this Type.
 - The 18 Types have one colour each, the same on the cards, the icons, the tags and the portraits, and far enough from each other to be told apart at a glance: Psychic is pink and Fighting red, Dragon indigo and Water blue. The tags of the Types show their symbol beside their name.

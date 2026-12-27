@@ -135,7 +135,7 @@ function pastReason({type,item,check,tooEarly,edgeProblem}){
 function datedEntryIssues(issues){
  const problemsNow=skillEdgeProblems(),judgedNow=(type,entry,index)=>judgeEntry(type,entry,index,type==='edges'?problemsNow[index]:'');
  const isInvalidNow=new Set(datedTypes().flatMap(type=>state[type]
-  .filter((entry,index)=>entryLevels(entry).length&&isInvalidEntry(judgedNow(type,entry,index)))));
+  .filter((entry,index)=>entryLevels(entry).length&&breaksRules(judgedNow(type,entry,index)))));
  const levels=[...new Set(datedTypes().flatMap(type=>state[type].flatMap(entryLevels)))].filter(level=>level<=state.level);
  for(const level of levels.sort((a,b)=>a-b))asTrainerAt(level,original=>{
   const edgeProblems=skillEdgeProblems();

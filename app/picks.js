@@ -34,6 +34,9 @@ function pickSources(){
   });
  });
 }
+/* Whether the elements of a source are all in the tree of its Class: a Feature of the specialization taken, such as the free one of
+ * Researcher (Core p. 140). It is then taken in the tree, not from a list (asked by the user). */
+function isTreePick({pick,scope}){return Boolean(scope)&&window.PTUFeatureEngine.pickType(pick)==='features';}
 // How many times the Trainer has each Feature: Map of id → number. Each Rank counts.
 function timesTaken(){
  const times=new Map(),add=(id,count)=>times.set(id,(times.get(id)||0)+count);
@@ -56,16 +59,44 @@ function openAcquisitions(item){
 }
 // Options of one pick for the slot of an entry, with what prevents each one.
 function pickChoices(source,current){
+ const {options,judge}=pickJudge(source,current);
+ return options.map(judge);
+}
+// The same, judged one by one: {options, judge(option)}.
+function pickJudge(source,current){
  const type=window.PTUFeatureEngine.pickType(source.pick),{options,waive}=openPickOptions(source,type);
  const others=state[type].filter(entry=>entry!==current?.entry);
  const times=(id,specialization='')=>
   others.filter(entry=>pickedItem(type,entry)?.id===id&&(entry.specialization||'')===specialization).length;
- return options.map(({id,requires,specialization})=>{
+ const choice=({id,requires,specialization})=>{
   const item=pickableItem(type,id),limit=item.repeatable?Infinity:item.maxTimes||1;
   const check=prereqStatus(item,{waive,requires,scope:specialization&&classEntryOf(item,{specialization})});
   const isTaken=times(id,specialization)>=limit,missing=check.ok||check.unknown?'':check.missing.join(', ');
   return {item,specialization,value:specialization?`${id}::${specialization}`:id,blocked:isTaken?'already acquired':missing};
- });
+ };
+ return {options,judge:choice};
+}
+/* How many elements a source still gives that the Trainer can pick. It gives one "for which you qualify" (Core p. 140): when none is
+ * open, nothing is asked, and the pick stays for the Level that opens one (decided by the user). */
+function picksLeft(source){
+ const left=source.allowed-source.entries.length;
+ if(left<=0)return 0;
+ const {options,judge}=pickJudge(source);
+ return options.some(option=>!judge(option).blocked)?left:0;
+}
+// The Features that this one still lets pick, in the words of its card. The Edges it gives are chosen and reported with
+// the Edges. scope: only what this Class entry gives. sources: pickSources(), when it is already known.
+function openPickProblems(item,{scope,sources}={}){
+ if(!item?.picks)return [];
+ const isFeature=({pick})=>window.PTUFeatureEngine.pickType(pick)==='features';
+ const isIn=source=>!source.scope||!scope||source.scope===scope;
+ return (sources||pickSources()).filter(source=>source.feature.id===item.id&&isFeature(source)&&isIn(source))
+  .map(source=>pickLeftText(source,picksLeft(source))).filter(Boolean).map(text=>`Choose ${text}`);
+}
+// What a source still gives, after “choose”. '' for nothing.
+function pickLeftText(source,left){
+ if(!left)return '';
+ return isTreePick(source)?`${left} free Feature${left===1?'':'s'} in its tree`:`${left} more (${source.pick.label})`;
 }
 // A pick with a fallback opens to every Feature once the Trainer has all its options, and then no longer waives prerequisites.
 function openPickOptions({pick,entries,scope},type){
@@ -136,21 +167,31 @@ function pickControl(source){
 }
 function pickField(source,slot){
  const {feature,pick,allowed,entries,scope}=source,type=window.PTUFeatureEngine.pickType(pick);
+ const isOpen=slot>=entries.length&&slot<allowed;
  const current=entries[slot],picked=current&&pickedItem(type,current.entry),choices=pickChoices(source,current);
  const isCurrent=({item,specialization=''})=>item.id===picked?.id&&specialization===(current.entry.specialization||'');
  const problem=slot>=allowed?'no longer available':picked?choices.find(isCurrent)?.blocked:'';
  const label=`${pick.label}${allowed>1?` ${slot+1}`:''}`,ownScope=scope?`data-pick-class="${state.classes.indexOf(scope)}"`:'';
+ if(isOpen&&!choices.some(choice=>!choice.blocked))return pickNotOpenYet(label,source,choices);
  const options=choices.map(choice=>{
   const name=featureLabel(choice.item,choice),text=choice.blocked?`${name} · ${choice.blocked}`:name;
   return optionTag(choice.value,text,{selected:isCurrent(choice),disabled:choice.blocked});
  });
  const details=picked&&type==='features'?choiceControl(picked,current.entry,type,current.index)+rulesButton(picked):'';
- return `<div class="${classNames('feature-pick',problem&&'is-invalid')}">
+ return `<div class="${classNames('feature-pick',(problem||isOpen)&&'is-invalid')}">
   <label class="stat-feature-choice"><span>${esc(label.toUpperCase())}</span>
    <select data-pick-feature="${esc(feature.id)}" data-pick-id="${esc(pick.id)}" data-pick-slot="${slot}" ${ownScope}
     aria-label="${esc(`${feature.name}: ${label}`)}"><option value="">CHOOSE…</option>${options.join('')}</select>
   </label>${details}${problem?`<small>${esc(problem)}</small>`:''}
  </div>`;
+}
+// In place of an empty list: why nothing can be picked, and what each element needs.
+function pickNotOpenYet(label,{scope},choices){
+ const isUndecided=scope&&!specializationNames(scope).length;
+ const text=isUndecided?`Choose the ${classOf(scope).choice.label} first.`
+  :choices.length?`You don’t qualify for any yet. This choice stays open: ${choices.map(({item,blocked})=>`${item.name} (${blocked})`).join('; ')}.`
+  :'The rules of this Trainer hold none.';
+ return `<div class="feature-pick is-waiting"><strong>${esc(label.toUpperCase())}</strong><p>${esc(text)}</p></div>`;
 }
 /* The options of the Features with their pick fields, as the Class trees show them. options: featureOption() of each one. */
 function featureOptionsSection(title,options){
@@ -181,9 +222,9 @@ function pickIssues(type){
   ...picksOf(type).flatMap(pickSourceIssues)
  ];
 }
-function pickSourceIssues({feature,pick,allowed,entries}){
- const left=allowed-entries.length,type=window.PTUFeatureEngine.pickType(pick);
- const issues=left?[`${feature.name}: ${left>0?`choose ${left} more`:`remove ${-left}`} (${pick.label}).`]:[];
+function pickSourceIssues(source){
+ const {feature,pick,allowed,entries}=source,over=entries.length-allowed,left=picksLeft(source),type=window.PTUFeatureEngine.pickType(pick);
+ const issues=left||over>0?[`${feature.name}: ${left?`choose ${pickLeftText(source,left)}`:`remove ${over} (${pick.label})`}.`]:[];
  for(const {entry} of entries){
   const item=pickedItem(type,entry);
   const check=item&&prereqStatus(item,{...acquisitionContext(entry),scope:classEntryOf(item,entry)});

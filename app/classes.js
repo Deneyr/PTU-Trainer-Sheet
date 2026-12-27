@@ -32,11 +32,7 @@ function drawClasses(entries){
  </div>`;
 }
 // What prevents a Class, besides its prerequisites: as the lines of “missing”.
-function classProblems({entry,item,tooEarly,statMissing}){
- return [
-  tooEarly&&`Trainer Level ${requiredLevel(item)}`,classChoiceIssue(item,entry),statMissing&&'Choose the Stat increased by this Class Feature'
- ].filter(Boolean);
-}
+function classProblems({item,tooEarly,options}){return [...(tooEarly?[`Trainer Level ${requiredLevel(item)}`]:[]),...options];}
 // What a Class meets: “invalid”, “review”, or “met”.
 function classStatus(judged){
  if(isUnmet(judged)||classProblems(judged).length)return 'invalid';
