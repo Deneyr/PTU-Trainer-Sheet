@@ -127,7 +127,7 @@ test('the gear cards are listed by socket, and only one with a name can be dragg
   assert.deepEqual([...list.matchAll(/<h3>([^<]*)<\/h3><span>([^<]*)/g)].map(([, name, count]) => `${name} ${count}`), ['Head 2 CARDS', 'Feet 1 CARD']);
   assert.match(list, /data-drag-custom-equipment="gear-1" draggable="true" tabindex="0"[\s\S]*data-equip-custom-equipment="gear-1"/);
   assert.match(list, /data-drag-custom-equipment="gear-2" draggable="false" tabindex="-1"/);
-  assert.match(list, /NO STAT INCREASES[\s\S]*<span>\+2 HP<\/span>/);
+  assert.match(list, /NO EFFECT WRITTEN[\s\S]*<dt>STATS<\/dt><dd>\+2 HP<\/dd>/);
   assert.match(list, /class="custom-equipment-card is-equipped"[\s\S]*EQUIPPED · FEET[\s\S]*data-unequip-equipment="feet"/);
   assert.equal(page.equipCustomEquipment('gear-1', 'feet'), false, 'a card only goes to the socket of its category');
   assert.equal(page.equipCustomEquipment('gear-2', 'head'), false, 'nor without a name');

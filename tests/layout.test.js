@@ -360,6 +360,41 @@ test('the page in a browser', { skip }, async t => {
     }
   });
 
+  await t.test('the editor of a gear card writes what it gives, line by line', async () => {
+    await open('equipment', 1440);
+    const lines = () => site.run("[...document.querySelectorAll('.equipment-gift-row')].map(row=>[...row.querySelectorAll('.equipment-gift-kind,select,input:not([type=checkbox])')].map(field=>field.value??field.textContent).join(' '))");
+    const press = kind => site.run(`document.querySelector('[data-add-gift="${kind}"]').click()`);
+    const write = (selector, value) => site.run(`(field=>{field.value=${JSON.stringify(value)};field.dispatchEvent(new Event('change',{bubbles:true}));})($('equipmentCardDialog').querySelector('${selector}'))`);
+    const save = () => site.run("(()=>{$('equipmentCardForm').requestSubmit();return $('equipmentCardDialog').open?$('equipmentEditorError').textContent:'';})()");
+    await site.run("window.cardsBefore=structuredClone(state.equipmentCards);openEquipmentEditor('gear-5')");
+    for (const kind of ['skill', 'capability', 'capability', 'ability', 'move']) await press(kind);
+    assert.match(await save(), /Choose a Capability, or remove its line/);
+    await write('[data-gift-name="0"]', 'Stealth');
+    await write('[data-gift-value="0"]', '2');
+    await write('[data-gift-value="0"]', '9');
+    await write('[data-gift-name="1"]', 'overland');
+    await write('[data-gift-value="1"]', '3');
+    await write('[data-gift-name="2"]', 'Naturewalk');
+    await write('[data-gift-name="3"]', 'Infiltrator');
+    await write('[data-gift-name="4"]', 'Nothing');
+    assert.deepEqual(await lines(), ['SKILL Stealth 2', 'CAPABILITY overland 3', 'CAPABILITY Naturewalk', 'ABILITY Infiltrator', 'MOVE Nothing']);
+    assert.match(await save(), /Choose the terrains of Naturewalk/);
+    await site.run("document.querySelector('[data-gift-terrain][value=Cave]').click()");
+    assert.match(await save(), /“Nothing” is not a Move of these rules/);
+    await site.run("document.querySelector('[data-remove-gift=\"4\"]').click()");
+    assert.equal(await save(), '');
+    assert.deepEqual(await site.run("state.equipmentCards.find(({id})=>id==='gear-5').gives"), [
+      { kind: 'skill', name: 'Stealth', value: 2 }, { kind: 'capability', name: 'Overland', id: 'overland', value: 3 },
+      { kind: 'capability', name: 'Naturewalk', id: 'naturewalk', terrains: ['Cave'] }, { kind: 'ability', name: 'Infiltrator', id: 'infiltrator' }
+    ]);
+    await site.run("openEquipmentEditor('gear-5')");
+    assert.equal((await lines()).length, 4, 'the card opens as it was saved');
+    const fill = part => site.run(`getComputedStyle(document.querySelector('${part}')).backgroundImage`);
+    await site.run("$('equipmentCardDialog').close();equipGearCard('gear-5');activateTab('trainerHud')");
+    assert.equal(await fill('.is-gear-boosted'), await fill('.stat-equipment-fill'), 'the gear has one colour, on the Skills and the Stats');
+    await site.run("unequipSlot('feet');state.equipmentCards=cardsBefore;renderEquipment();undefined");
+  });
+
   await t.test('the party has its storage beside it, then under it', async () => {
     await open('partyManagement', 1440);
     const [deck, storage] = await places('.party-deck-slots', '.pokemon-storage');

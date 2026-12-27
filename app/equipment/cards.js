@@ -9,7 +9,7 @@ function equippedGear(){
  return visibleSlotIds().map(slotId=>({slotId,card:state.equipmentCards.find(card=>card.id===state.equipmentLoadout[slotId])}))
   .filter(entry=>entry.card).map(entry=>({...entry,item:gearItem(entry.card)}));
 }
-function equipmentEffects(){return window.PTUEquipmentEngine.equipmentEffects(equippedGear());}
+function equipmentEffects(){return window.PTUEquipmentEngine.equipmentEffects(equippedGear(),id=>listElement('capability',{id})?.value);}
 // The Stat increases the player wrote on the cards, with those of the linked items.
 function equipmentStatBonuses(){
  const own=window.PTUEquipmentEngine.calculateBonuses(state.equipmentCards,state.equipmentLoadout,visibleSlotIds()),effects=equipmentEffects();
@@ -25,13 +25,33 @@ function createCustomEquipmentId(){
 function getCustomEquipment(id){
  return state.equipmentCards.find(card=>card.id===id)||null;
 }
-// Labels of what a card gives: its own Stat increases, then what its book item gives, and its Weapon.
-function gearLabels(card){
- const item=gearItem(card),weapon=card.weapon&&`${card.weapon.type}${card.weapon.arcane?' Arcane':''} Weapon`;
- const capabilities=(item?.equipped?.capabilities||[]).map(({capability,terrains})=>
-  capabilityLabel(listElement('capability',{id:capability}),terrains));
- const bonuses=card.bonuses.map(bonus=>`+${bonus.value} ${bonus.stat}`);
- return [...bonuses,...window.PTUEquipmentEngine.effectLabels(card,item),...capabilities,weapon].filter(Boolean);
+const GIFT_GROUPS={skill:'SKILLS',ability:'ABILITIES',move:'MOVES',capability:'CAPABILITIES'};
+/* What a card gives, sorted by group: [{group, text, kind, element}]. First what the player wrote, then its book item and its Weapon.
+ * kind and element: those of an element whose rules can be read. */
+function gearGifts(card){
+ const {effectLabels,itemElements}=window.PTUEquipmentEngine,item=gearItem(card),weapon=card.weapon;
+ const gifts=[
+  ...card.bonuses.map(({stat,value})=>({group:'STATS',text:`+${value} ${stat}`})),...(card.gives||[]).map(elementGift),
+  ...effectLabels(card,item),...itemElements(card,item).map(elementGift)
+ ];
+ if(weapon)gifts.push({group:'ATTACKS',text:`${weapon.type}${weapon.arcane?' Arcane':''} Weapon`});
+ const groups=['STATS','SKILLS','DEFENSE','CAPABILITIES','ABILITIES','MOVES','ATTACKS'];
+ return groups.flatMap(group=>gifts.filter(gift=>gift.group===group));
+}
+// An element that only another rules version has keeps its name, and gives nothing.
+function elementGift({kind,id,name,value,terrains}){
+ const group=GIFT_GROUPS[kind];
+ if(kind==='skill')return {group,text:window.PTUEquipmentEngine.ranksText(name,value)};
+ const element=listElement(kind,{id});
+ if(!element)return {group,text:`${name||id} (not in these rules)`};
+ return {group,kind,element,text:`${element.value?`+${value||0} `:''}${capabilityLabel(element,terrains)}`};
+}
+// A line for each group: its name, then what the card gives, with a link to the rules of each element.
+function gearGiftLines(gifts){
+ const content=({text,kind,element})=>!element?esc(text):`<button type="button" class="feature-rules-link" data-${kind}-rules="${esc(element.id)}"
+  aria-label="Read the rules of ${esc(element.name)}">${esc(text)}</button>`;
+ const line=group=>`<dt>${group}</dt><dd>${gifts.filter(gift=>gift.group===group).map(content).join(', ')}</dd>`;
+ return `<dl class="custom-equipment-gifts">${[...new Set(gifts.map(({group})=>group))].map(line).join('')}</dl>`;
 }
 // The link to the rules of the item, named when the card has another name.
 function gearRulesMarkup(card){
@@ -92,9 +112,7 @@ function renderCustomEquipmentCard(card,categories){
  const category=categories.find(slot=>slot.id===card.categoryId);
  const equippedSlot=categories.find(slot=>state.equipmentLoadout[slot.id]===card.id);
  const canEquip=!!card.name.trim();
- const labels=gearLabels(card),bonusContent=labels.length
-  ?`<div class="custom-equipment-bonuses">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</div>`
-  :'<span class="custom-equipment-no-bonuses">NO STAT INCREASES</span>';
+ const gifts=gearGifts(card),giftContent=gifts.length?gearGiftLines(gifts):'<span class="custom-equipment-no-bonuses">NO EFFECT WRITTEN</span>';
  const place=equippedSlot?`EQUIPPED · ${esc(equippedSlot.label.toUpperCase())}`:'NOT EQUIPPED';
  return `<article class="${classNames('custom-equipment-card',equippedSlot&&'is-equipped')}" data-custom-equipment-card="${card.id}"
   data-drag-custom-equipment="${card.id}" draggable="${canEquip}" tabindex="${canEquip?'0':'-1'}"
@@ -108,7 +126,7 @@ function renderCustomEquipmentCard(card,categories){
   ${card.description?`<p class="custom-equipment-description">${esc(card.description)}</p>`:''}
   ${gearRulesMarkup(card)}
   <footer class="custom-equipment-card-foot">
-   ${bonusContent}
+   ${giftContent}
    <span class="${classNames('custom-equipment-location',equippedSlot&&'is-equipped')}">${place}</span>
    <span class="custom-equipment-actions">${gearCardActions(card,equippedSlot,canEquip)}</span>
   </footer>

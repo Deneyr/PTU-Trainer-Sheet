@@ -18,44 +18,48 @@ function skillIcon(name){
 }
 
 function renderSkills(){
- const effects=skillEdgeEffects(),{bonuses}=skillCheckBonuses();
+ const effects=skillEdgeEffects(),{bonuses}=skillCheckBonuses(),{skillRanks}=equipmentEffects();
  const group=([category,{icon,tint,skills}])=>`<div class="skill-category">
   <div class="skill-category-head"><span class="category-icon">${icon}</span>${category.toUpperCase()}</div>
-  <div class="skill-category-items">${skills.map(name=>skillRow(name,tint,effects,bonuses[name]||0)).join('')}</div>
+  <div class="skill-category-items">${skills.map(name=>skillRow(name,tint,effects,bonuses[name]||0,skillRanks)).join('')}</div>
  </div>`;
  $('skillsGrid').innerHTML=Object.entries(skillGroups()).map(group).join('');
  renderSkillCreation();
 }
-// effects: what the Skill Edges change. bonus: the flat bonus of the Skill Checks.
-function skillRow(name,tint,effects,bonus){
- const base=baseSkillIndex(name)+1,dice=rank(name,effects),counted=effects.effectRanks[name],isVirtuoso=counted>dice;
- const look=classNames('skill-row',dice>base&&'has-edge-boost',bonus&&'has-check-bonus');
+// effects: what the Skill Edges change. bonus: the flat bonus of the Skill Checks. gained: the Ranks that the gear worn gives.
+function skillRow(name,tint,effects,bonus,gained){
+ const base=baseSkillIndex(name)+1,own=rank(name,effects),dice=wornRank(name,own,gained);
+ const counted=Math.max(effects.effectRanks[name],dice),isVirtuoso=counted>dice;
+ const look=classNames('skill-row',own>base&&'has-edge-boost',dice>own&&'has-gear-boost',bonus&&'has-check-bonus');
  const bonusTag=`<span class="skill-check-bonus" title="${bonus} bonus to Skill Checks from acquired Edges and equipped gear">+${bonus}</span>`;
+ const gearTag=`<span class="skill-gear-bonus"
+  title="${window.PTUEquipmentEngine.ranksText(name,dice-own)} from equipped gear">✦+${dice-own}</span> `;
  const skillId=catalogFor('skills').find(skill=>skill.name===name)?.id;
  return `<div class="${look}" style="--skill-tint:${tint}">
   <div class="skill-line">
    <span class="skill-icon" aria-hidden="true">${skillIcon(name)}</span>
    <span class="skill-name"><button type="button" class="feature-rules-link" data-skill-rules="${esc(skillId)}"
     aria-label="Read the rules of ${esc(name)}">${name}</button></span>
-   <span class="skill-dice" title="Roll this many d6 for the Skill Check">${dice}d6${bonus?bonusTag:''}</span>
+   <span class="skill-dice" title="Roll this many d6 for the Skill Check">${dice>own?gearTag:''}${dice}d6${bonus?bonusTag:''}</span>
   </div>
   <div class="skill-line">
    <div class="skill-rank-meter" role="group"
-    aria-label="Set ${esc(name)} base rank; gold compartments represent valid Skill Edge increases">
-    ${RANKS.map((label,index)=>skillRankBox(name,index,base,dice)).join('')}
+    aria-label="Set ${esc(name)} base rank; gold compartments represent valid Skill Edge increases, and blue ones equipped gear">
+    ${RANKS.map((label,index)=>skillRankBox(name,index,{base,own,dice})).join('')}
    </div>
    <span class="skill-rank-readout" aria-label="Effective rank" ${isVirtuoso?`title="${virtuosoText(counted,dice)}"`:''}>
     ${esc(RANKS[dice-1])}${isVirtuoso?` · ${counted}`:''}</span>
   </div>
  </div>`;
 }
-// A box is filled up to the Background Rank, then gold up to the one that the Edges give.
-function skillRankBox(name,index,base,dice){
- const isFilled=index<base,isBoosted=!isFilled&&index<dice;
- const look=classNames('skill-rank-segment',isFilled&&'is-filled',isBoosted&&'is-edge-boosted');
+// A box is filled up to the Background Rank, then gold up to the one that the Edges give, and blue up to the one of the gear worn.
+function skillRankBox(name,index,{base,own,dice}){
+ const isFilled=index<base,isBoosted=!isFilled&&index<own,isGear=index>=Math.max(base,own)&&index<dice;
+ const look=classNames('skill-rank-segment',isFilled&&'is-filled',isBoosted&&'is-edge-boosted',isGear&&'is-gear-boosted');
+ const source=isBoosted?' · Granted by Skill Edge':isGear?' · Given by equipped gear':'';
  return `<button type="button" class="${look}" data-skill-rank="${esc(name)}" data-rank-index="${index}"
   aria-label="Set ${esc(name)} base rank to ${RANKS[index]}" aria-pressed="${index===base-1}"
-  title="${RANKS[index]}${isBoosted?' · Granted by Skill Edge':''}"></button>`;
+  title="${RANKS[index]}${source}"></button>`;
 }
 // The base Ranks chosen in the matrix are the Background, judged at every Level (decided by the user).
 function backgroundCheck(){

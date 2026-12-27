@@ -32,12 +32,18 @@ function skillCheckBonuses(){
  const result=window.PTUSkillEdgeEngine.calculateBonuses(edgesInRules(),state.level,SKILLS,catalogFor('edges'));
  return {...result,bonuses:window.PTUEquipmentEngine.addSkillBonuses(result.bonuses,equipmentEffects().skillBonuses)};
 }
-// The Rank used by the rules, from 1 to 6. effects: to give when several Skills are read, as they are long to work out.
+// The Rank used by the rules and the prerequisites, from 1 to 6. effects: to give when several Skills are read, as they are long to work out.
 function rank(name,effects=skillEdgeEffects()){
  return Math.min(RANKS.length,RANKS.indexOf(effects.effectiveRanks[name]||state.skills[name]||'Untrained')+1);
 }
-// The same, except that a Virtuoso Skill counts as 8: only for what scales with a Rank.
-function effectRanks(){return skillEdgeEffects().effectRanks;}
+// The same with the Ranks that the gear worn gives, up to Master whatever the Level (decided by the user): for the dice and the
+// figures, never for what asks for a Rank, such as a prerequisite or the Moves of a Weapon.
+function wornRank(name,own=rank(name),gained=equipmentEffects().skillRanks){return window.PTUEquipmentEngine.raisedRank(own,gained[name]);}
+// The same again, except that a Virtuoso Skill counts as 8: only for what scales with a Rank.
+function effectRanks(){
+ const gained=equipmentEffects().skillRanks;
+ return Object.fromEntries(Object.entries(skillEdgeEffects().effectRanks).map(([name,own])=>[name,wornRank(name,own,gained)]));
+}
 function virtuosoText(counted,dice){
  return `Virtuoso: counts as Rank ${counted} for the Features and effects that depend on this Skill Rank. Skill Checks still roll ${dice}d6.`;
 }

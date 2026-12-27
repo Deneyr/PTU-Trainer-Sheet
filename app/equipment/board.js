@@ -303,11 +303,11 @@ function equipmentCardHeading({id,label}){
   type="button" class="equipment-card-remove" data-remove-equipment-card="${id}" aria-label="Remove ${esc(label)} card">×</button>`;
 }
 function equippedGearMarkup({id,label,equippedGear:gear}){
- const labels=gearLabels(gear),isIgnored=equipmentEffects().ignored.includes(gear.id);
+ const gifts=gearGifts(gear),isIgnored=equipmentEffects().ignored.includes(gear.id);
  return `<div class="equipment-equipped-gear">
   <strong>${esc(gear.name)}</strong>
   ${gear.description?`<p>${esc(gear.description)}</p>`:''}
-  ${labels.length?`<div class="equipment-equipped-bonuses">${labels.map(text=>`<span>${esc(text)}</span>`).join('')}</div>`:''}
+  ${gifts.length?`<div class="equipment-equipped-bonuses">${gifts.map(({text})=>`<span>${esc(text)}</span>`).join('')}</div>`:''}
   ${isIgnored?`<p>Only one ${esc(gearItem(gear).equipped.unique)} applies.</p>`:''}
   <button type="button" class="equipment-unequip" data-unequip-equipment="${id}" aria-label="Unequip ${esc(gear.name)} from ${esc(label)}"
    title="Unequip equipment">×</button>

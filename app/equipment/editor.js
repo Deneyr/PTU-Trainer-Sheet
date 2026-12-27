@@ -1,6 +1,16 @@
 // The window that creates or changes a gear card.
 let equipmentEditorCardId=null;
-let equipmentEditorBonuses=[];
+// What the card gives, a line each: {kind, name, id, value, terrains}. name: the Stat, the Skill, or the text typed for an element.
+let equipmentEditorGifts=[];
+/* The kinds of these lines. options: the names to choose from, once each. names: the id of the list of names to search in.
+ * max: the highest value. */
+const GIFT_FIELDS={
+ stat:{options:()=>STAT_NAMES,max:100},
+ skill:{options:()=>SKILLS.map(([name])=>name),max:RANKS.length-1},
+ capability:{names:'gearCapabilityNames',max:100},
+ ability:{names:'gearAbilityNames'},
+ move:{names:'moveNames'}
+};
 let equipmentEditorWeapon=null;
 
 // ---------- Its fields
@@ -52,25 +62,66 @@ function fillEquipmentEditor(){
   renderEquipmentEditorWeapon();
  }
 }
-// Each Stat can be raised once.
-function renderEquipmentEditorBonuses(){
- const container=$('equipmentEditorBonuses');
- const addButton=document.querySelector('[data-add-editor-bonus]');
- if(addButton)addButton.disabled=equipmentEditorBonuses.length>=STAT_NAMES.length;
- if(!equipmentEditorBonuses.length){
-  container.innerHTML='<p class="equipment-editor-no-bonuses">No Stat increases added.</p>';
-  return;
+function giftElement({kind,name}){return GIFT_FIELDS[kind].names?listElement(kind,{name}):undefined;}
+// A Stat, a Skill and a Capability with a figure have a value.
+function giftHasValue(gift){return Boolean(GIFT_FIELDS[gift.kind].options||giftElement(gift)?.value);}
+function renderEquipmentEditorGifts(){
+ $('equipmentEditorGifts').innerHTML=equipmentEditorGifts.map(giftRow).join('')
+  ||'<p class="equipment-editor-no-gifts">Nothing added yet.</p>';
+ for(const [kind,{options}] of Object.entries(GIFT_FIELDS)){
+  if(options)document.querySelector(`[data-add-gift="${kind}"]`).disabled=!unusedGiftNames(kind).length;
  }
- container.innerHTML=equipmentEditorBonuses.map((bonus,index)=>{
-  const usedStats=new Set(equipmentEditorBonuses.filter((_,otherIndex)=>otherIndex!==index).map(item=>item.stat));
-  const options=STAT_NAMES.map(stat=>optionTag(stat,stat,{selected:bonus.stat===stat,disabled:usedStats.has(stat)})).join('');
-  return `<div class="equipment-editor-bonus-row" data-editor-bonus-row="${index}">
-   <label><span>STAT</span><select data-equipment-editor-stat="${index}" aria-label="Stat increased">${options}</select></label>
-   <label><span>INCREASE</span><input type="number" min="1" max="100" step="1" value="${bonus.value}" data-equipment-editor-value="${index}"
-    aria-label="Increase value"></label>
-   <button class="inventory-remove" type="button" data-remove-editor-bonus="${index}" aria-label="Remove Stat increase">×</button>
-  </div>`;
- }).join('');
+}
+// The Stats or Skills that no other line has.
+function unusedGiftNames(kind,own){
+ const used=equipmentEditorGifts.filter(gift=>gift.kind===kind&&gift!==own).map(({name})=>name);
+ return GIFT_FIELDS[kind].options().filter(name=>!used.includes(name));
+}
+function giftRow(gift,index){
+ const {kind,name,value}=gift,{options,names,max}=GIFT_FIELDS[kind],label=kind.toUpperCase(),hasValue=giftHasValue(gift);
+ const place=`id="equipmentEditorGift${index}" data-gift-name="${index}" aria-label="${label}"`;
+ const field=options?`<select ${place}>${unusedGiftNames(kind,gift).map(option=>optionTag(option,option,{selected:option===name})).join('')}</select>`
+  :`<input type="text" list="${names}" autocomplete="off" placeholder="Search…" value="${esc(name)}" ${place}>`;
+ const valueField=`<input type="number" min="1" max="${max}" step="1" value="${value}" data-gift-value="${index}"
+  aria-label="Increase of ${esc(name)}">`,remove=`<button class="inventory-remove" type="button" data-remove-gift="${index}"
+  aria-label="Remove ${esc(name||label)}">×</button>`;
+ const look=classNames('equipment-gift-row',!hasValue&&'is-wide');
+ return `<div class="${look}"><span class="equipment-gift-kind" aria-hidden="true">${label}</span>${field}${hasValue?valueField:''}`
+  +`${remove}${giftTerrains(gift,index)}</div>`;
+}
+// Naturewalk always names its terrains (Core p. 306).
+function giftTerrains(gift,index){
+ const box=terrain=>`<label class="check-field"><input type="checkbox" value="${esc(terrain)}" data-gift-terrain="${index}"
+  ${gift.terrains.includes(terrain)?'checked':''}> ${esc(terrain)}</label>`;
+ const terrains=giftElement(gift)?.terrains;
+ return terrains?`<div class="equipment-gift-terrains">${terrains.map(box).join('')}</div>`:'';
+}
+// The lines of a saved card. An element renamed since has its new name.
+function giftLines(card){
+ const stats=(card?.bonuses||[]).map(({stat,value})=>({kind:'stat',name:stat,value,terrains:[]}));
+ const nameOf=({kind,id,name})=>id&&listElement(kind,{id})?.name||name;
+ return [...stats,...(card?.gives||[]).map(gift=>({value:1,...gift,name:nameOf(gift),terrains:[...(gift.terrains||[])]}))];
+}
+/* The lines, as the card keeps them. An element that only another rules version has is kept while its line isn't changed. */
+function savedGifts(){
+ const stats=equipmentEditorGifts.filter(({kind})=>kind==='stat').map(({name,value})=>({stat:name,value}));
+ const gives=equipmentEditorGifts.filter(({kind})=>kind!=='stat').map(gift=>{
+  const {kind,name,id,value,terrains}=gift,element=giftElement(gift);
+  if(kind==='skill')return {kind,name,value};
+  if(!element)return {kind,name,id,value,terrains};
+  return {kind,id:element.id,name:element.name,...(element.value&&{value}),...(element.terrains&&{terrains})};
+ });
+ return {bonuses:stats,gives};
+}
+// What is wrong in a line: [message, id of its field], or null.
+function giftProblem(gift,index){
+ const {kind,name,id,terrains}=gift,fieldId=`equipmentEditorGift${index}`,element=giftElement(gift);
+ if(GIFT_FIELDS[kind].options)return null;
+ const article=kind==='ability'?'an Ability':`a ${kind==='move'?'Move':'Capability'}`;
+ if(!element&&!id)return [name?`“${name}” is not ${article} of these rules.`:`Choose ${article}, or remove its line.`,fieldId];
+ if(element?.terrains&&!terrains.length)return [`Choose the terrains of ${element.name}.`,fieldId];
+ const isTwice=equipmentEditorGifts.some((other,place)=>place<index&&other.kind===kind&&sameName(other.name,name));
+ return isTwice?[`${name} is already given by another line.`,fieldId]:null;
 }
 
 // ---------- Opening and saving it
@@ -88,9 +139,10 @@ function openEquipmentEditor(cardId=null){
   return;
  }
  equipmentEditorCardId=card?.id||null;
- equipmentEditorBonuses=card?card.bonuses.map(bonus=>({...bonus})):[];
+ equipmentEditorGifts=giftLines(card);
  equipmentEditorWeapon=card?.weapon?structuredClone(card.weapon):null;
  if(!$('gearNames').options.length)$('gearNames').innerHTML=nameOptions(catalogFor('items').filter(item=>item.slots));
+ fillGiftNames();
  $('equipmentEditorItem').value=gearItem(card)?.name||'';
  renderEquipmentEditorVariant(card?.itemVariant);
  renderEquipmentEditorWeapon();
@@ -100,9 +152,15 @@ function openEquipmentEditor(cardId=null){
  fillEditorCategory(card,categories);
  $('equipmentEditorError').hidden=true;
  $('equipmentCardForm').querySelector('[type=submit]').textContent=card?'SAVE CHANGES':'SAVE EQUIPMENT';
- renderEquipmentEditorBonuses();
+ renderEquipmentEditorGifts();
  $('equipmentCardDialog').showModal();
  $('equipmentEditorName').focus();
+}
+// The names to search in, once for each rules version: useRules() empties these lists.
+function fillGiftNames(){
+ for(const [id,type] of [['gearAbilityNames','abilities'],['gearCapabilityNames','capabilities']]){
+  if(!$(id).options.length)$(id).innerHTML=nameOptions(catalogFor(type).filter(element=>!element.placeholder));
+ }
 }
 // The categories are the sockets of the Trainer. An equipped card keeps its own.
 function fillEditorCategory(card,categories){
@@ -126,7 +184,7 @@ function equipmentEditorProblem({name,categoryId,found,current,equippedSlot}){
  const needsStat=found?.item.equipped?.statBonus&&!$('equipmentEditorVariant').value;
  if(needsStat)return [`Choose the Stat of the ${found.item.name}.`,'equipmentEditorVariant'];
  if(equippedSlot&&categoryId!==current.categoryId)return ['Unequip this card before changing its category.',null];
- return null;
+ return equipmentEditorGifts.map(giftProblem).find(Boolean)||null;
 }
 function saveEquipmentEditor(){
  const name=$('equipmentEditorName').value.trim(),description=$('equipmentEditorDescription').value.trim();
@@ -143,7 +201,7 @@ function saveEquipmentEditor(){
  }
  const id=current?.id||createCustomEquipmentId(),slotIds=getEquipmentSlotIds();
  const card={
-  id,name,description,categoryId,bonuses:equipmentEditorBonuses,itemId:found?.item.id,
+  id,name,description,categoryId,...savedGifts(),itemId:found?.item.id,
   itemVariant:found?$('equipmentEditorVariant').value:'',weapon:equipmentEditorWeapon
  };
  const normalized=window.PTUEquipmentEngine.normalizeCards([card],slotIds,slotIds[0])[0];
@@ -163,40 +221,41 @@ function changeEditorWeapon({dataset,value}){
  else equipmentEditorWeapon=value?{arcane:false,moves:[null,null],...equipmentEditorWeapon,type:value}:null;
  renderEquipmentEditorWeapon();
 }
-// A Stat already raised by another line is refused.
-function changeEditorStat(field){
- const index=Number(field.dataset.equipmentEditorStat),bonus=equipmentEditorBonuses[index];
- if(!bonus)return;
- const isTaken=equipmentEditorBonuses.some((item,otherIndex)=>otherIndex!==index&&item.stat===field.value);
- if(!STAT_NAMES.includes(field.value)||isTaken){field.value=bonus.stat;return;}
- bonus.stat=field.value;
- renderEquipmentEditorBonuses();
- document.querySelector(`[data-equipment-editor-stat="${index}"]`)?.focus();
+// Another element can ask for a value or terrains: its line is then drawn again.
+function changeGiftName({value,id,dataset}){
+ const gift=equipmentEditorGifts[Number(dataset.giftName)],{options}=GIFT_FIELDS[gift.kind];
+ const fields=()=>`${giftHasValue(gift)} ${giftElement(gift)?.terrains}`,before=fields();
+ Object.assign(gift,{name:value.trim(),id:undefined});
+ if(!options&&fields()===before)return;
+ renderEquipmentEditorGifts();
+ $(id).focus();
 }
-// An increase goes from 1 to 100.
-function changeEditorValue(field){
- const bonus=equipmentEditorBonuses[Number(field.dataset.equipmentEditorValue)],value=Number(field.value);
- if(!bonus)return;
- if(!Number.isInteger(value)||value<1||value>100){field.value=String(bonus.value);return;}
- bonus.value=value;
+// A value out of its limits is refused.
+function changeGiftValue(field){
+ const gift=equipmentEditorGifts[Number(field.dataset.giftValue)],value=Number(field.value);
+ if(Number.isInteger(value)&&value>=1&&value<=GIFT_FIELDS[gift.kind].max)gift.value=value;
+ else field.value=String(gift.value);
+}
+function changeGiftTerrain({value,checked,dataset}){
+ const gift=equipmentEditorGifts[Number(dataset.giftTerrain)];
+ gift.terrains=checked?[...gift.terrains,value]:gift.terrains.filter(terrain=>terrain!==value);
 }
 function changeEquipmentEditor(field){
  const {dataset}=field;
  if(field.id==='equipmentEditorItem')fillEquipmentEditor();
  else if(dataset.editorWeaponMove!==undefined)equipmentEditorWeapon.moves[Number(dataset.editorWeaponMove)]=field.value||null;
  else if(dataset.editorWeaponType!==undefined||dataset.editorWeaponKind!==undefined)changeEditorWeapon(field);
- else if(dataset.equipmentEditorStat!==undefined)changeEditorStat(field);
- else if(dataset.equipmentEditorValue!==undefined)changeEditorValue(field);
+ else if(dataset.giftName!==undefined)changeGiftName(field);
+ else if(dataset.giftValue!==undefined)changeGiftValue(field);
+ else if(dataset.giftTerrain!==undefined)changeGiftTerrain(field);
 }
-// Each Stat can only be raised once: a new line takes the first one left.
-function changeEditorBonuses(button){
- if(button.hasAttribute('data-add-editor-bonus')){
-  const stat=STAT_NAMES.find(name=>!equipmentEditorBonuses.some(bonus=>bonus.stat===name));
-  if(stat)equipmentEditorBonuses.push({stat,value:1});
- }else{
-  equipmentEditorBonuses.splice(Number(button.dataset.removeEditorBonus),1);
- }
- renderEquipmentEditorBonuses();
+// A new line takes the first Stat or Skill left, or waits for the name of an element.
+function changeEditorGifts({dataset}){
+ const {addGift:kind,removeGift}=dataset;
+ if(kind)equipmentEditorGifts.push({kind,name:GIFT_FIELDS[kind].options?unusedGiftNames(kind)[0]:'',value:1,terrains:[]});
+ else equipmentEditorGifts.splice(Number(removeGift),1);
+ renderEquipmentEditorGifts();
+ if(kind)$(`equipmentEditorGift${equipmentEditorGifts.length-1}`).focus();
 }
 
 const equipmentCardDialog=$('equipmentCardDialog');
@@ -205,8 +264,8 @@ equipmentCardDialog.addEventListener('click',event=>{
 });
 equipmentCardDialog.addEventListener('close',()=>{equipmentEditorCardId=null;});
 equipmentCardDialog.addEventListener('click',event=>{
- const button=event.target.closest('[data-add-editor-bonus],[data-remove-editor-bonus]');
- if(button)changeEditorBonuses(button);
+ const button=event.target.closest('[data-add-gift],[data-remove-gift]');
+ if(button)changeEditorGifts(button);
 });
 equipmentCardDialog.addEventListener('change',event=>changeEquipmentEditor(event.target));
 $('equipmentCardForm').addEventListener('submit',event=>{

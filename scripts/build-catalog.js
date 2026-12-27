@@ -629,7 +629,9 @@ function loadVersion(dataDir, index) {
   function equippedIsValid({ equipped, slots, variants }) {
     if (equipped === undefined) return true;
     const whole = value => value === undefined || Number.isInteger(value);
-    const valid = ({ statBonus, unique, evasionBonus, damageReduction, capabilityBonuses = {}, capabilities: given, skillBonus, ...unknown }) => !Object.keys(unknown).length && capabilityLinksAreValid(given)
+    const valid = ({ statBonus, unique, evasionBonus, damageReduction, capabilityBonuses = {}, capabilities: given, skillBonus, skillRanks = {}, abilities: givenAbilities = [], moves: givenMoves = [], ...unknown }) => !Object.keys(unknown).length && capabilityLinksAreValid(given)
+      && Object.entries(skillRanks).every(([skill, value]) => SKILLS.includes(skill) && Number.isInteger(value) && value > 0)
+      && givenAbilities.every(id => ids(abilities).has(id)) && givenMoves.every(id => ids(moves).has(id))
       && [statBonus, evasionBonus, damageReduction].every(whole) && (statBonus === undefined || variants === 'Stat') && [undefined, 'string'].includes(unique && typeof unique)
       && Object.entries(capabilityBonuses).every(([name, value]) => CAPABILITIES.includes(name) && Number.isInteger(value))
       && (!skillBonus || (Object.keys(skillBonus).sort().join() === 'bonus,maxTotal,skills' && skillBonus.skills.every(skill => SKILLS.includes(skill)) && whole(skillBonus.bonus) && whole(skillBonus.maxTotal)));

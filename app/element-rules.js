@@ -55,9 +55,10 @@ function skillRulesMarkup(skill){
 }
 // Rank, dice and bonus of the Trainer in a Skill, in words.
 function trainerSkillText(name){
- const dice=rank(name),bonus=skillCheckBonuses().bonuses[name]||0,counted=effectRanks()[name];
+ const own=rank(name),dice=wornRank(name,own),bonus=skillCheckBonuses().bonuses[name]||0,counted=effectRanks()[name];
  return [
   `${RANKS[dice-1]}: ${dice}d6${bonus?`+${bonus}`:''}.`,
+  dice>own&&`${window.PTUEquipmentEngine.ranksText('',dice-own).trim()} from equipped gear.`,
   bonus&&`+${bonus} from acquired Edges and equipped gear.`,
   counted>dice&&virtuosoText(counted,dice)
  ].filter(Boolean).join(' ');

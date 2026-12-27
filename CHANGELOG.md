@@ -1,3 +1,8 @@
+## v0.4.220
+- A gear card can give more than Stats: Skill Ranks, Capabilities (a figure, or a Special one such as Naturewalk with its terrains), Abilities and Moves. They are written in the editor of the card, in one list with the Stats, and only count while the card is worn.
+- The Ranks that gear gives are shown in the Skill Matrix after those of the Edges, in the blue of the gear on the Combat Stats, with how many there are beside the dice. They go up to Master whatever the Level, and raise the dice, the Capabilities and the Struggle Attacks.
+- What gear gives never meets a prerequisite, nor opens the Moves of a Weapon or an option that asks for a Rank. The Special Capabilities of the items of the books follow this too: they no longer meet the prerequisites of a Poké Edge.
+- Gear cards list what they give by kind, with a link to the rules of each Ability, Move and Capability. These show the name of the card as their origin.
 ## v0.4.219
 - The Stats of a Pokémon show the Base Relations Rule (Core p. 198), on its dossier and in its LEVEL UP window. BASE ORDER sorts them from the highest Base to the lowest, Nature included, with equal ones together; STAT ORDER keeps the usual order. The browser remembers the one chosen.
 - Each bar shows how far its Stat can go, hatched from its limit, with the figure beside it. A + that would break the rule is amber, with the Stat to raise first: nothing is blocked. A Stat already over its limit is red. A Stat that a Feature lets pass the others has no limit, and one that a Poké Edge frees sets none.

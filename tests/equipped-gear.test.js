@@ -19,7 +19,7 @@ const LEVEL_1 = { Defense: 5, 'Special Defense': 5, Speed: 5 };
 test('a card of the player’s own design works as before, without any item', () => {
   const card = { id: 'coat', name: 'Reinforced Field Coat', description: 'Mine', categoryId: 'body', bonuses: [{ stat: 'Defense', value: 2 }] };
   const [saved] = plain(engine.normalizeCards([card], ['body']));
-  assert.deepEqual(saved, { ...card, itemId: '', itemVariant: '', weapon: null });
+  assert.deepEqual(saved, { ...card, gives: [], itemId: '', itemVariant: '', weapon: null });
   const sheet = trainer({ gear: { body: { ...card, name: 'Light Armor' } } });
   assert.equal(sheet.equipmentStatBonuses().Defense, 2);
   assert.equal(sheet.equipmentEffects().damageReduction, 0, 'a name alone never links a card');

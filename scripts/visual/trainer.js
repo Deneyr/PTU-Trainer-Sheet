@@ -57,7 +57,11 @@ const trainer = {
     { id: 'gear-1', name: 'Dark Vision Goggles', description: 'Found in the ruins under the lighthouse.', categoryId: 'head', bonuses: [] },
     { id: 'gear-2', name: 'Light Armor', description: '', categoryId: 'body', bonuses: [{ stat: 'Defense', value: 2 }], itemId: 'light-armor' },
     { id: 'gear-3', name: 'Hunting Bow of the Long Forest', description: 'Carved by its owner.', categoryId: 'mainHand', bonuses: [], weapon: { type: 'Long-Ranged Weapon', arcane: false, moves: [] } },
-    { id: 'gear-4', name: 'Focus (Speed)', description: '', categoryId: 'accessory', bonuses: [{ stat: 'Speed', value: 5 }] },
+    { id: 'gear-4', name: 'Focus (Speed)', description: '', categoryId: 'accessory', bonuses: [{ stat: 'Speed', value: 5 }],
+      gives: [
+        { kind: 'skill', name: 'Stealth', value: 2 }, { kind: 'capability', id: 'naturewalk', name: 'Naturewalk', terrains: ['Tundra'] },
+        { kind: 'ability', id: 'infiltrator', name: 'Infiltrator' }, { kind: 'move', id: 'shadow-sneak', name: 'Shadow Sneak' }
+      ] },
     { id: 'gear-5', name: 'Running Shoes', description: 'Waiting in the bag.', categoryId: 'feet', bonuses: [] }
   ],
   equipmentLoadout: { head: 'gear-1', body: 'gear-2', mainHand: 'gear-3', accessory: 'gear-4' },

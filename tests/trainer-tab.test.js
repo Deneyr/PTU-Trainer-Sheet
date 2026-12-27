@@ -14,7 +14,8 @@ const TESTED = ['renderSkills', 'renderStats', 'renderDerived', 'renderProfile']
 const ZERO_STATS = { HP: 0, Attack: 0, Defense: 0, 'Special Attack': 0, 'Special Defense': 0, Speed: 0 };
 
 // Draws the tab for a Trainer. Returns the HTML or the text of each part of the page, by its id, and the page itself.
-function draw({ level = 1, ...data } = {}) {
+// skillRanks: those that its gear gives.
+function draw({ level = 1, skillRanks = {}, ...data } = {}) {
   const page = {};
   const element = id => page[id] ??= { innerHTML: '', textContent: '', value: '', style: { setProperty(name, value) { this[name] = value; } } };
   const skills = Object.fromEntries(window.PTU_CATALOG.skills.map(({ name }) => [name, 'Untrained']));
@@ -26,7 +27,7 @@ function draw({ level = 1, ...data } = {}) {
   // The gear has its own tests: a Trainer without any here.
   const context = {
     state, window: { ...window }, rulesCatalog: window.PTU_CATALOG, $: element,
-    equipmentEffects: () => ({ skillBonuses: [], evasion: 0, damageReduction: 0 }), equipmentStatBonuses: () => ({ ...ZERO_STATS }),
+    equipmentEffects: () => ({ skillBonuses: [], skillRanks, given: [], evasion: 0, damageReduction: 0 }), equipmentStatBonuses: () => ({ ...ZERO_STATS }),
     equippedGear: () => [], weaponMoves: () => []
   };
   vm.runInNewContext(`${CONSTANTS.map(declaration).join('\n')};${withCalls(TESTED, Object.keys(context))};${TESTED.map(name => `${name}();`).join('')}`, context);
@@ -49,6 +50,16 @@ test('a Skill shows its dice, the Rank that Skill Edges give in gold, and what V
   assert.equal(readout(master), 'Master · 8');
   assert.match(master, /title="Virtuoso: counts as Rank 8[^"]*Skill Checks still roll 6d6\."/);
   assert.match(master, /skill-dice"[^>]*>6d6</, 'the dice stay those of Master');
+});
+
+test('the Ranks of the gear come after those of the Edges, up to Master, in the dice too (decided by the user)', () => {
+  const page = draw({ level: 2, skills: { Combat: 'Novice' }, edges: [{ name: 'Adept Skills', skillName: 'Combat' }], skillRanks: { Combat: 5, Stealth: 1 } });
+  const combat = skillRow(page.skillsGrid, 'Combat'), stealth = skillRow(page.skillsGrid, 'Stealth');
+  assert.deepEqual([...combat.matchAll(/skill-rank-segment ([a-z-]+)/g)].map(([, look]) => look), ['is-filled', 'is-filled', 'is-filled', 'is-edge-boosted', 'is-gear-boosted', 'is-gear-boosted']);
+  assert.match(combat, /✦\+2<\/span> 6d6/, 'only the Ranks that count');
+  assert.equal(readout(combat), 'Master');
+  assert.match(stealth, /✦\+1<\/span> 3d6/);
+  assert.match(stealth, /title="Novice · Given by equipped gear"/);
 });
 
 test('the base Ranks of the matrix are the Background, judged at every Level (Core p. 13, decided by the user)', () => {
