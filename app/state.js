@@ -12,7 +12,7 @@ const STAT_LABELS={HP:'HP',Attack:'ATT',Defense:'DEF','Special Attack':'SP. ATK'
 // The Trainer, as it is saved. CLAUDE.md explains the fields that must not be confused.
 // Its order is that of the saved and exported files.
 const state={
- // guidedLevel: the Level whose choices the player opened from the button of the creation or the Level up (app/advance.js), else 0.
+ // guidedLevel: the Level last chosen in the window of the creation or the Level up (app/advance.js), else 0.
  // statLog: the Stat points spent while their Level was guided, as {stat, level} (app/history.js).
  level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,classes:[],edges:[],features:[],statMilestones:{},statLog:[],skills:{},
  trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
@@ -53,6 +53,8 @@ function windowFooter(back,label){
 
 let saveFailureReported=false;
 function save(){
+ // A copy is saved once it is kept (app/draft.js).
+ if(isDrafting())return;
  TRAINER_TEXT_FIELDS.forEach(id=>{if($(id))state[id]=$(id).value;});
  state.experience=+$('experience').value;
  state.money=+$('money').value;
@@ -64,10 +66,14 @@ function save(){
   saveFailureReported=true;
  }
 }
-// Replaces the whole Trainer with saved or imported data. Missing fields return to their defaults.
-function applyTrainerData(data){
+// Puts other data in place of the whole Trainer. The last source wins.
+function replaceTrainer(...sources){
  Object.keys(state).forEach(key=>delete state[key]);
- Object.assign(state,structuredClone(DEFAULT_STATE),data);
+ Object.assign(state,...sources);
+}
+// Reads saved or imported data. Missing fields return to their defaults.
+function applyTrainerData(data){
+ replaceTrainer(structuredClone(DEFAULT_STATE),data);
  state.statMilestones=state.statMilestones||{};
  // A file may leave out some Skills: every rule needs them all.
  state.skills={...DEFAULT_STATE.skills,...state.skills};

@@ -1,3 +1,7 @@
+## v0.4.217
+- The CREATION and LEVEL UP window works on a copy of the Trainer, at the new Level: nothing changes on the sheet before DONE, which brings the Level, its 10 Experience and every choice at once. A Milestone works the same way.
+- Closing the window before DONE leaves the sheet as it was. It asks first when something was chosen, and so does leaving the page.
+- RESET starts the window again from the sheet, whatever was changed or removed in it. CONTINUE is gone, as no Level is left half chosen: a save where one was is finished in the tabs.
 ## v0.4.216
 - An option left empty marks what asks for it in red and names it, in the CREATION and LEVEL UP window, on the cards of the tabs and in the Class trees: the weapon of Weapon of Choice, the use of a Skill Stunt, the Move of Signature Move, the Abilities and Moves of a Feature, the Fields of Researcher…
 - On its last step, the window lists above DONE all that it waits for, step by step. The name of a step opens it.

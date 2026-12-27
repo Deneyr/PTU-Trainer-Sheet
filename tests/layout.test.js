@@ -489,11 +489,12 @@ test('the page in a browser', { skip }, async t => {
     await site.run(RESET);
   });
 
-  await t.test('a new Trainer is guided through the creation, and each choice is saved at once', async () => {
+  await t.test('a new Trainer is guided through the creation on a copy: the sheet only changes with DONE', async () => {
     const button = () => site.run("document.querySelector('[data-open-advance]')?.textContent||''");
     const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
     await site.load(null);
     await open('trainerHud', 1440);
+    const sheet = "[localStorage.getItem(TRAINER_KEY),document.querySelector('main').innerHTML]", before = await site.run(sheet);
     assert.match(await button(), /START CREATION\s*24 LEFT/);
     await click('[data-open-advance]');
     // The Background uses the action of the Skill Matrix, and an Edge keeps the fields of its card.
@@ -503,7 +504,6 @@ test('the page in a browser', { skip }, async t => {
     const skill = "#advanceDialog [data-entry='edges'][data-key='skillName']";
     await site.run(`(select=>{select.value='Command';select.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector("${skill}"))`);
     assert.deepEqual(await site.run("[state.skills.Athletics,state.edges[0].skillName,$('advanceDialog').open]"), ['Adept', 'Command', true]);
-    assert.match(await button(), /CONTINUE CREATION\s*22 LEFT/, 'the creation opened from the button goes on');
     assert.equal(await site.run("document.querySelector('#advanceDialog .advance-row.is-taken').className"), 'learn-row advance-row is-taken', 'valid: no red');
     // Novice Command opens Ace Trainer; a Class the Trainer doesn't qualify for is only in the folded list, with what it needs.
     await click('[data-advance-step="2"]');
@@ -519,13 +519,29 @@ test('the page in a browser', { skip }, async t => {
     // The search keeps its field, and the focus in it.
     await site.run("(field=>{field.focus();field.value='Agility';field.dispatchEvent(new Event('input',{bubbles:true}));})(document.querySelector('[data-advance-search]'))");
     assert.deepEqual(await site.run("[document.activeElement.dataset.advanceSearch,document.activeElement.value]"), ['', 'Agility']);
-    // DONE waits for every step; the × still closes the window.
+    // DONE waits for every step.
     await click('[data-advance-step="3"]');
-    assert.deepEqual(await site.run("[document.querySelector('#advanceContent [data-close-advance]').disabled,[...document.querySelectorAll('.advance-blockers button')].map(({textContent})=>textContent)]"),
+    assert.deepEqual(await site.run("[document.querySelector('[data-finish-advance]').disabled,[...document.querySelectorAll('.advance-blockers button')].map(({textContent})=>textContent)]"),
       [true, ['1. BACKGROUND', '2. EDGES', '3. FEATURES', '4. STATS']]);
     await click('.advance-blockers [data-advance-step="1"]');
     assert.equal(await site.run('advance.step'), 1, 'what blocks DONE opens its step');
-    await site.run("$('advanceDialog').close()");
+    // Nothing shows behind the window, nor is saved. The × and Escape ask before they lose the choices (decided by the user).
+    const facts = "[$('advanceDialog').open,state.edges.length]";
+    assert.deepEqual(await site.run(sheet), before);
+    await site.run('window.asked=0;window.confirm=()=>{asked++;return false;};undefined');
+    await click('#advanceDialog .window-close');
+    await site.run("$('advanceDialog').dispatchEvent(new Event('cancel',{cancelable:true}));undefined");
+    assert.deepEqual(await site.run(`[...${facts},asked]`), [true, 1, 2], 'refused: the window stays');
+    assert.equal(await site.run("window.dispatchEvent(new Event('beforeunload',{cancelable:true}))"), false, 'leaving the page warns too');
+    await site.run('window.confirm=()=>true;undefined');
+    await click('#advanceDialog .window-close');
+    assert.deepEqual(await site.run(facts), [false, 0]);
+    assert.deepEqual(await site.run(sheet), before);
+    // Opened again, and kept this time.
+    await click('[data-open-advance]');
+    await site.run("takeFromAdvance('edges','basic-skills');finishAdvance();undefined");
+    assert.deepEqual(await site.run(`[...${facts},JSON.parse(localStorage.getItem(TRAINER_KEY)).edges[0].takenAt]`), [false, 1, 1]);
+    assert.equal(await button(), '', 'the creation is done');
     await site.load(trainer);
     await open('trainerHud', 1440);
     assert.equal(await button(), '', 'built freely, with choices left: no button');
@@ -557,12 +573,12 @@ test('the page in a browser', { skip }, async t => {
     await site.run("document.querySelector('[data-advance-take=features]').click();undefined");
     assert.equal(await count('[data-advance-take]'), 0);
     assert.match(await site.run("$('advanceContent').textContent"), /Every Feature slot is taken/);
-    await site.run("$('advanceDialog').close()");
+    await site.run('finishAdvance();undefined');
     await open(TABS.classes, 1440);
     assert.ok(await count('#classesList .tree-node-action.add') > 0, 'the Classes tab still offers them');
   });
 
-  await t.test('the Edges a Feature gives are chosen with the Edges; RESET gives back the choices of the Level', async () => {
+  await t.test('the Edges a Feature gives are chosen with the Edges; RESET starts the window again', async () => {
     const count = selector => site.run(`document.querySelectorAll(${JSON.stringify(selector)}).length`);
     const edgesStep = () => site.run("document.querySelectorAll('.advance-steps small')[1].textContent");
     await site.load(null);
@@ -579,24 +595,26 @@ test('the page in a browser', { skip }, async t => {
       field.dispatchEvent(new Event('change',{bubbles:true}));undefined`);
     assert.match(await edgesStep(), /1 option to choose/);
     assert.match(await site.run("$('advanceContent').textContent"), /given by Ow The Edge/, 'the Edge it gave is among those taken');
-    await site.run("$('advanceDialog').close()");
+    await site.run('finishAdvance();undefined');
     await open(TABS.edges, 1440);
     assert.equal(await count('#featuresList [data-pick-feature="ow-the-edge"]'), 2, 'its card in the tab has the same fields');
-    await site.run('openAdvance();window.confirm=()=>true;document.querySelector("[data-reset-advance]").click();undefined');
-    assert.deepEqual(await site.run('[state.features.length,state.edges.length]'), [0, 0]);
-    assert.ok(await site.run("document.querySelector('[data-reset-advance]').disabled"), 'nothing is left to give back');
+    const lists = '[state.features.length,state.edges.length]', noReset = "document.querySelector('[data-reset-advance]').disabled";
+    await site.run("openAdvance();takeFromAdvance('edges','basic-skills');undefined");
+    assert.deepEqual([await site.run(lists), await site.run(noReset)], [[1, 2], false]);
+    await site.run('window.confirm=()=>true;document.querySelector("[data-reset-advance]").click();undefined');
+    assert.deepEqual([await site.run(lists), await site.run(noReset)], [[1, 1], true], 'as the sheet is, with nothing more to start again');
     await site.run("$('advanceDialog').close()");
   });
 
   await t.test('the button of the creation or the Level up lengthens the portrait: nothing above it moves', async () => {
-    // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer has choices left: guided, it goes on.
+    // Where the name and the + are in the portrait, and how high it is. The demonstration Trainer isn't a valid sheet.
     const measure = `(()=>{const card=document.querySelector('.trainer-portrait').getBoundingClientRect();
       const top=selector=>Math.round(document.querySelector(selector).getBoundingClientRect().top-card.top);
       const planned=parseFloat(getComputedStyle(document.querySelector('.trainer-portrait')).minHeight);
       return {name:top('.portrait-name-input'),symbol:top('.avatar-symbol'),height:Math.round(card.height),planned};})()`;
     const moved = [];
     await site.load(trainer);
-    await site.run('state.guidedLevel=state.level;renderAdvance();undefined');
+    await site.run('canLevelUp=()=>true;renderAdvance();undefined');
     for (const tab of [TABS.trainer, TABS.classes]) for (const width of [1440, 1100, 900, 390]) {
       await open(tab, width);
       assert.ok(await site.run("Boolean(document.querySelector('#advanceAction .advance-button'))"), 'a button shows');
@@ -624,16 +642,20 @@ test('the page in a browser', { skip }, async t => {
     assert.deepEqual(await site.run(facts), [20, 23, '20', '23'], 'the Level waits for the button');
     assert.match(await site.run("$('advanceAction').textContent"), /LEVEL UP\s*TO LEVEL 21/);
     await click('[data-level-up]');
-    assert.deepEqual(await site.run(facts), [21, 13, '21', '13']);
+    assert.deepEqual(await site.run(facts), [21, 13, '20', '23'], 'only the copy of the window has the new Level');
     assert.deepEqual(await site.run("[$('advanceDialog').open,$('advanceTitle').textContent]"), [true, 'Level 21'], 'what the Level gives');
     assert.match(await site.run("document.querySelector('.advance-steps').textContent"), /MILESTONES[\s\S]*EDGES[\s\S]*FEATURES[\s\S]*STATS/);
-    await site.run("$('advanceDialog').close()");
+    await click('#advanceDialog .window-close');
+    assert.deepEqual(await site.run(facts), [20, 23, '20', '23'], 'closed before DONE: neither the Level nor its cost');
+    await click('[data-level-up]');
+    await site.run('finishAdvance();undefined');
+    assert.deepEqual(await site.run(facts), [21, 13, '21', '13'], 'DONE brings both');
     // The Level opens its window: a Milestone keeps the bank, a correction only sets the Level.
     await click('#levelDisplay');
     assert.equal(await site.run("$('levelDialog').open"), true);
     await click('[data-milestone-level-up]');
+    await site.run('finishAdvance();undefined');
     assert.deepEqual(await site.run(facts), [22, 13, '22', '13']);
-    await site.run("$('advanceDialog').close()");
     await click('#levelDisplay');
     await site.run("(form=>{form.elements.level.value='20';form.requestSubmit();})($('levelForm'))");
     assert.deepEqual(await site.run(`[...${facts},$('levelDialog').open,$('advanceDialog').open]`), [20, 13, '20', '13', false, false]);

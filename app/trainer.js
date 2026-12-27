@@ -72,7 +72,7 @@ function stepStat(name,delta){
  if(delta<0&&extra<=0)return;
  state.stats[name]=allocatedStatValue(name)+delta;
  logStatPoint(name,delta);
- renderStats();renderDerived();renderAdvance();save();
+ refreshStatViews();save();
 }
 
 function renderRadar(){

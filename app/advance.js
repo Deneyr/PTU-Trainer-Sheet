@@ -1,6 +1,7 @@
 /* The CREATION and LEVEL UP window: what the Trainer still has to choose, step by step, in the order of the book: the creation at
- * Level 1 (Core pp. 12–15), the Level up after it (Core p. 19). Each choice is saved at once, through the same functions as the tabs:
- * closing the window loses nothing, and the tabs stay free. The Level window beside it gives a Level by a Milestone, or corrects it. */
+ * Level 1 (Core pp. 12–15), the Level up after it (Core p. 19). It works on a copy of the Trainer (app/draft.js), at the new Level,
+ * through the same functions as the tabs: DONE puts everything on the sheet at once, and closing before it changes nothing (decided
+ * by the user). The Level window beside it gives a Level by a Milestone, or corrects it. */
 
 const advanceDialog=$('advanceDialog'),levelDialog=$('levelDialog');
 /* step: the index of the step shown. search: what the lists of Edges and Features are filtered by. tab: in the Features step, the
@@ -66,18 +67,11 @@ const MAX_TRAINER_LEVEL=window.PTUProgressionEngine.MAX_LEVEL;
 
 /* One button under the Experience, drawn with what depends on the build. Two ways to build a Trainer live side by side (decided by
  * the user): Level by Level through the window, or freely in the tabs. A player who never presses the button sees none until the
- * sheet is valid. state.guidedLevel is the Level whose choices were opened from the button: until they are made, it offers to go on. */
-function renderAdvance(){
- const left=trainerChoicesLeft();
- $('advanceAction').innerHTML=advanceButton(advanceOffer(left));
- if(advanceDialog.open)renderAdvanceDialog(left);
-}
+ * sheet is valid. */
+function renderAdvance(){$('advanceAction').innerHTML=advanceButton(advanceOffer(trainerChoicesLeft()));}
 function advanceOffer(left){
- const count=`${left.count} LEFT`;
- if(state.level===1&&isUntouchedBuild())return {action:'data-open-advance',icon:'edit',label:'START CREATION',cost:count};
- if(state.guidedLevel===state.level&&left.count){
-  const label=state.level===1?'CONTINUE CREATION':`CONTINUE LEVEL ${state.level}`;
-  return {action:'data-open-advance',icon:'edit',label,cost:count};
+ if(state.level===1&&isUntouchedBuild()){
+  return {action:'data-open-advance',icon:'edit',label:'START CREATION',cost:`${left.count} LEFT`};
  }
  if(canLevelUp(left)){
   return {action:'data-level-up',icon:'up',label:'LEVEL UP',detail:`TO LEVEL ${state.level+1}`,cost:'−10 XP'};
@@ -118,15 +112,29 @@ function advanceButton(offer){
 
 // ---------- The window
 
-// Opening the window makes this Level a guided one: the button then offers to go on with it.
-function openAdvance(){
- state.guidedLevel=state.level;
- save();
+// Opens the window on a copy of the Trainer. prepare(): what the Level up changes in it before the first choice.
+function openAdvance(prepare=()=>{}){
+ startDraft(()=>{prepare();state.guidedLevel=state.level;});
+ showFirstStep();
+ advanceDialog.showModal();
+}
+// The first step with something to choose.
+function showFirstStep(){
  advance.background=!backgroundCheck().valid;
  const left=trainerChoicesLeft(),first=advanceSteps().findIndex(step=>step.left(left)>0);
  Object.assign(advance,{step:Math.max(0,first),search:'',tab:-1});
  renderAdvanceDialog(left);
- advanceDialog.showModal();
+}
+// DONE: the copy becomes the Trainer.
+function finishAdvance(){
+ applyDraft();
+ advanceDialog.close();
+}
+// The × and the other ways out ask first when something was chosen, as it is lost. The page is never left without a warning either.
+function closeAdvance(){
+ if(isDraftChanged()&&!confirm(`Close without DONE? What you chose for ${advanceSubject()} is lost, and the sheet stays as it was.`))return;
+ discardDraft();
+ advanceDialog.close();
 }
 // Drawn again after each choice. The focus and the scroll stay where they were, in the window and in each Class tree.
 function renderAdvanceDialog(left=trainerChoicesLeft()){
@@ -162,19 +170,19 @@ function advanceStepsMarkup(steps,states){
  };
  return `<ol class="advance-steps">${steps.map(item).join('')}</ol>`;
 }
-/* DONE only once every step is done (decided by the user); the × closes the window at any time, as each choice is saved at once.
+/* DONE only once every step is done (decided by the user): it puts the choices on the sheet, which nothing changes before.
  * states: stepState() of each step. */
 function advanceFooter(steps,states){
  const last=advance.step===steps.length-1,next=steps[advance.step+1];
  const unfinished=states.every(({done})=>done)?'':'disabled aria-describedby="advanceBlockers"';
  const back=advance.step?`<button type="button" data-advance-step="${advance.step-1}" data-focus-key="back">BACK</button>`:'';
- const reset=`<button type="button" data-reset-advance data-focus-key="reset" ${hasGuidedChoices()?'':'disabled'} `
-  +`title="Give back every choice made for ${esc(advanceSubject())}">RESET</button>`;
- const forward=last?`<button type="button" class="is-primary" data-close-advance data-focus-key="next" ${unfinished}>DONE</button>`
+ const reset=`<button type="button" data-reset-advance data-focus-key="reset" ${isDraftChanged()?'':'disabled'} `
+  +`title="Start ${esc(advanceSubject())} again">RESET</button>`;
+ const forward=last?`<button type="button" class="is-primary" data-finish-advance data-focus-key="next" ${unfinished}>DONE</button>`
   :`<button type="button" class="is-primary" data-advance-step="${advance.step+1}" data-focus-key="next">`
    +`NEXT: ${esc(next.title.toUpperCase())}</button>`;
  return `${last?advanceBlockers(steps,states):''}<footer class="window-actions">`
-  +`<span class="advance-note">Each choice is saved at once: close at any time.</span>`
+  +`<span class="advance-note">Nothing changes on the sheet before DONE.</span>`
   +`${reset}${back}${forward}</footer>`;
 }
 // What DONE waits for, above it: each step that isn't done, which its button opens, with all that is missing or wrong in it.
@@ -187,12 +195,11 @@ function advanceBlockers(steps,states){
 }
 // What the window is about, in words: the creation or a Level.
 function advanceSubject(){return state.level===1?'the creation':`Level ${state.level}`;}
-// RESET asks first: what it gives back is lost (resetGuidedLevel()).
+// RESET starts the copy again, from the sheet. It asks first, as the choices are lost.
 function resetAdvance(){
- if(!confirm(`Give back every choice made for ${advanceSubject()}? Those made freely stay.`))return;
- resetGuidedLevel();
- advance.tab=-1;
- refreshPrerequisiteViews();save();
+ if(!confirm(`Start ${advanceSubject()} again? What you chose in this window is lost.`))return;
+ restartDraft();
+ showFirstStep();
 }
 // What the book only advises, under the rule of a step.
 function advanceAdvice(advice){
@@ -475,13 +482,13 @@ function showAdvanceStep(index){
 
 /* “Whenever a Trainer reaches 10 Experience or higher, they immediately subtract 10 Experience from their Experience Bank and gain
  * 1 Level. Leveling Up through a Milestone does not affect your Experience Bank.” (Core p. 461). One Level at a time: the window
- * then offers what this Level gives. */
+ * offers what this Level gives, and the Level and its cost come with DONE. */
 function levelUp({byMilestone=false}={}){
  if(state.level>=MAX_TRAINER_LEVEL||!byMilestone&&experienceBank()<10)return;
- if(!byMilestone)state.experience=experienceBank()-10;
- state.level++;
- render();save();
- if(trainerChoicesLeft().count)openAdvance();
+ openAdvance(()=>{
+  if(!byMilestone)state.experience=experienceBank()-10;
+  state.level++;
+ });
 }
 // A correction only sets the Level: the bank and every choice stay as they are, and the sheet reports what no longer fits.
 function correctLevel(level){
@@ -500,7 +507,8 @@ function openLevel(){
 function levelWindowMarkup(){
  const isMax=state.level>=MAX_TRAINER_LEVEL;
  const milestone=isMax?`<p class="advance-note">Trainers have a Maximum Level of ${MAX_TRAINER_LEVEL}. <small>(Core p. 19)</small></p>`
-  :advanceButton({action:'data-milestone-level-up',icon:'up',label:'MILESTONE',detail:`TO LEVEL ${state.level+1}`,cost:'XP KEPT'});
+  :advanceButton({action:'data-milestone-level-up',icon:'up',label:'MILESTONE',detail:`TO LEVEL ${state.level+1}`,cost:'XP KEPT'})
+   +'<p class="advance-note">The Level is gained with DONE, once every choice is made. To set it without them, use the correction.</p>';
  return `<section class="level-section"><h3>MILESTONE</h3><p class="advance-rule">${esc(MILESTONE_RULE)} <small>(Core p. 461)</small></p>`
   +`${milestone}</section>`
   +'<form class="level-section" id="levelForm"><h3>CORRECTION</h3>'
@@ -511,11 +519,12 @@ function levelWindowMarkup(){
 }
 
 onAction('click',{
- openAdvance,
+ openAdvance:()=>openAdvance(),
  advanceStep:showAdvanceStep,
  advanceTab:index=>{advance.tab=Number(index);renderAdvanceDialog();},
  advanceTake:(type,{dataset})=>takeFromAdvance(type,dataset.advanceId),
- closeAdvance:()=>advanceDialog.close(),
+ closeAdvance,
+ finishAdvance,
  resetAdvance,
  levelUp:()=>levelUp(),
  openLevel,
@@ -529,4 +538,9 @@ levelDialog.addEventListener('submit',event=>{
  correctLevel(new FormData(event.target).get('level'));
 });
 // A click on the backdrop closes the window, as the other windows do.
-for(const dialog of [advanceDialog,levelDialog])dialog.addEventListener('click',({target})=>{if(target===dialog)dialog.close();});
+levelDialog.addEventListener('click',({target})=>{if(target===levelDialog)levelDialog.close();});
+advanceDialog.addEventListener('click',({target})=>{if(target===advanceDialog)closeAdvance();});
+advanceDialog.addEventListener('cancel',event=>{event.preventDefault();closeAdvance();});
+// The browser may close it by itself, such as on a second Escape: the copy never outlives its window.
+advanceDialog.addEventListener('close',()=>{if(!advanceDialog.open)discardDraft();});
+window.addEventListener('beforeunload',event=>{if(isDraftChanged())event.preventDefault();});

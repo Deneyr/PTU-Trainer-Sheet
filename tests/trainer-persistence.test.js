@@ -25,7 +25,7 @@ function sheet({ stored = null, full = false } = {}) {
       setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }
     }
   };
-  const source = withCalls(['saveFailureReported', 'save', 'load', 'applyTrainerData'], Object.keys(context));
+  const source = withCalls(['trainerDraft', 'saveFailureReported', 'save', 'load', 'applyTrainerData'], Object.keys(context));
   const api = vm.runInNewContext(`${source}\n({ save, load, applyTrainerData })`, context);
   return { ...api, state, inputs, alerts, storage };
 }

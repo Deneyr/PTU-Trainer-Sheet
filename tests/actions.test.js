@@ -81,7 +81,7 @@ function page(names, { state, given = {}, values = {} }) {
   const stubs = Object.fromEntries(['render', 'renderDerived', 'renderStats', 'renderAdvance', 'renderExperience', 'renderEntries', 'refreshPrerequisiteViews', 'prunePicks', 'fitHpInput', 'save'].map(name => [name, record(name)]));
   const field = id => fields[id] ??= { value: values[id] ?? '', style: {}, focused: false, focus() { this.focused = true; } };
   const context = { state, $: field, alert: text => alerts.push(text), selectedClassIndex: 0, ...stubs, ...given };
-  const constants = ['clamp', 'CLASS_SLOTS', 'EXCLUSIVE_EDGES', 'RANKS'].map(declaration);
+  const constants = ['clamp', 'CLASS_SLOTS', 'EXCLUSIVE_EDGES', 'RANKS', 'trainerDraft'].map(declaration);
   const source = [...constants, withCalls(names, Object.keys(context))].join('\n');
   const run = vm.runInNewContext(`${source};({${names.join()}})`, context);
   return { ...run, state, drawn, fields, alerts };

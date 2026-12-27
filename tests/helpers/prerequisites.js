@@ -21,7 +21,7 @@ const API = [
   'removeClass', 'setClassChoice', 'normalizeSpecializations', 'classLabel', 'classChoiceIssue', 'choiceIssue', 'choiceControl', 'featuresOfClass',
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
   'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'renderTrainerMoves', 'pokemonEngine', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
-  'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain', 'resetGuidedLevel', 'hasGuidedChoices',
+  'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain',
   'featurePickControls', 'pickControl', 'picksLeft', 'renderClassTree', 'addFreeFeature', 'addClassFeature'
 ];
 
