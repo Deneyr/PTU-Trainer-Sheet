@@ -3,7 +3,7 @@
 
 function renderBuild(){
  ['classes','edges','features'].forEach(renderEntries);
- renderProgressionCounts();
+ renderSlotGauges();
  renderProfile();
  renderSkills();
  renderStats();

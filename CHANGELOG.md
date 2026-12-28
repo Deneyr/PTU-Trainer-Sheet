@@ -1,3 +1,5 @@
+## v0.4.223
+- The slots of the Edges and General Features are in the heading of their panel, beside the title, with the same width in both. They take the place of the labels GENERAL & SKILL EDGES and GENERAL FEATURE CATALOGUE, and of the number of slots beside the title, which they already show.
 ## v0.4.222
 - The Edges have a tab for each category of the book, and one for all of them, with their number and a red ! when something is wrong in it. What is reported about the whole panel stays above the tabs.
 - Each Edge is a compact card with its icon, what was chosen for it and the start of its rules, or what is wrong with it. A click unfolds it in place, with its full text, its options, its prerequisites and REMOVE.

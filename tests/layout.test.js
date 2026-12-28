@@ -302,12 +302,20 @@ test('the page in a browser', { skip }, async t => {
     assert.deepEqual(covered, { free: true, taken: 'researcher-researcher', left: 0, found: [] });
   });
 
-  await t.test('the panels of the builds share one look, and so do the badges of their slots', async () => {
-    const shell = ['backgroundImage', 'borderTopColor', 'borderTopWidth', 'borderTopLeftRadius'], badge = ['color', 'backgroundImage', 'borderTopColor', 'fontSize', 'fontWeight'];
-    await open('trainerClasses', 1440);
-    const classes = await style('.classes-build-panel', shell), features = await style('.feature-slot-count', badge);
-    await open('skillsAndEdges', 1440);
-    assert.deepEqual([await style('.edges-panel', shell), await style('.edge-slot-count', badge)], [classes, features]);
+  await t.test('the panels of the builds share one look, and their slots are beside the heading, with one width', async () => {
+    const shell = ['backgroundImage', 'borderTopColor', 'borderTopWidth', 'borderTopLeftRadius'];
+    for (const width of [1920, 1440, 1000, 390]) {
+      const looks = [], widths = [];
+      for (const [tab, panel] of [['trainerClasses', '.general-features-panel'], ['skillsAndEdges', '.edges-panel']]) {
+        await open(tab, width);
+        const [title, slots] = await places(`${panel} .section-head h2`, `${panel} .slot-gauges`);
+        assert.ok(beside(title, slots), `${panel} at ${width}px`);
+        looks.push(await style(panel, shell));
+        widths.push(Math.round(slots.right - slots.left));
+      }
+      assert.deepEqual(looks[0], looks[1]);
+      assert.equal(widths[0], widths[1], `at ${width}px`);
+    }
   });
 
   await t.test('a problem stands out from what is right', async () => {

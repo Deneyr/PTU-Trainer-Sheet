@@ -15,7 +15,7 @@ function renderEntries(type){
  draw([...entries.map(({entry,index})=>judgeEntry(type,entry,index,problems[index])),...judgedGear]);
  renderValidation(type);
  if(type==='classes'){renderValidation('features');renderProfile();}
- renderProgressionCounts();
+ renderSlotGauges();
  restoreRenderScroll(scroll);
 }
 // The names offered by the field of an entry that has none yet.
@@ -169,12 +169,6 @@ function addByNameControl({id,listId,label,prompt,items,action,button,attributes
   <datalist id="${listId}">${nameOptions(items)}</datalist>
   <button type="button" ${action}>＋ ${button}</button>
  </div>`;
-}
-function renderProgressionCounts(){
- const {edges,features,trainingFeatures}=progressionSlots();
- $('edgeSlotCount').textContent=`${edges} AVAILABLE`;
- $('featureSlotCount').textContent=`${features} + ${trainingFeatures} TRAINING`;
- renderSlotGauges();
 }
 
 // ---------- Where the page is scrolled and what has the focus, as drawing a list again would lose them
