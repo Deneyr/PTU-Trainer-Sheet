@@ -1,0 +1,117 @@
+# Icons of the Skills and the Edges, for every rules version. They are only for show: no rule reads them.
+# Each one is author/name, from https://game-icons.net (CC BY 3.0: its authors are named at the foot of the sheet).
+# After a change here, `npm run build:icons` downloads what is new into assets/icons/icons.js, which the sheet loads.
+#
+# edgeCategories: the category of an Edge, and `All` for the tab with all of them. An Edge without an icon has the one of its category.
+# skills, edges: by id. An Edge of a custom version can be added here too.
+edgeCategories:
+  All: delapouite/stars-stack
+  Skill: lorc/laurels
+  Combat: lorc/crossed-swords
+  Crafting: lorc/gear-hammer
+  Pokémon Training: lorc/paw-print
+  Other: lorc/compass
+skills:
+  acrobatics: darkzaitzev/acrobatic
+  athletics: lorc/sprint
+  combat: lorc/punch-blast
+  intimidate: lorc/shouting
+  stealth: lorc/hood
+  survival: lorc/campfire
+  general-education: lorc/open-book
+  medicine-education: delapouite/caduceus
+  occult-education: lorc/evil-book
+  pokemon-education: lorc/paw
+  technology-education: lorc/circuitry
+  guile: lorc/domino-mask
+  perception: delapouite/eye-target
+  charm: lorc/charm
+  command: delapouite/whistle
+  focus: lorc/meditation
+  intuition: lorc/third-eye
+edges:
+  basic-skills: lorc/sprout
+  adept-skills: delapouite/star-medal
+  expert-skills: lorc/medal
+  master-skills: lorc/crown
+  skill-stunt: lorc/juggler
+  categoric-inclination: lorc/laurel-crown
+  skill-enhancement: lorc/star-swirl
+  virtuoso: zajkonur/violin
+  apricorn-balls: lorc/acorn
+  basic-balls: lorc/anvil
+  basic-cooking: delapouite/camp-cooking-pot
+  gem-lore: lorc/cut-diamond
+  green-thumb: delapouite/plant-watering
+  pok-ball-repair: lorc/auto-repair
+  repel-crafter: lorc/spray
+  tag-scribe: delapouite/scroll-quill
+  beast-master: lorc/wolf-head
+  breeder: lorc/egg-clutch
+  grace: lorc/spinning-ribbons
+  groomer: lorc/paw-heart
+  paleontologist: lorc/ammonite-fossil
+  train-the-reserves: lorc/backup
+  trainer-of-champions: lorc/trophy
+  athletic-initiative: delapouite/running-shoe
+  bad-mood: delapouite/enrage
+  confidence-artist: delapouite/sunglasses
+  demoralize: lorc/broken-heart
+  basic-martial-arts: delapouite/high-kick
+  basic-psionics: lorc/psychic-waves
+  charmer: delapouite/heart-wings
+  dynamism: lorc/fire-dash
+  expert-manipulator: lorc/puppet
+  expert-trickster: lorc/cloak-dagger
+  flustering-charisma: lorc/rose
+  intimidating-presence: lorc/terror
+  kip-up: delapouite/contortionist
+  leader: delapouite/flag-objective
+  nimble-movement: lorc/dodging
+  slippery: lorc/snake
+  smooth: delapouite/bow-tie
+  sneak-s-tricks: lorc/ninja-mask
+  stamina: delapouite/heart-beats
+  survival-drive: lorc/shining-heart
+  throwing-masteries: delapouite/throwing-ball
+  weapon-of-choice: delapouite/sword-brandish
+  work-up: delapouite/weight-lifting-up
+  acrobat: delapouite/jump-across
+  art-of-stealth: lorc/footprint
+  elemental-connection: lorc/crystal-ball
+  instinctive-aptitude: lorc/brain
+  instruction: delapouite/teacher
+  iron-mind: lorc/iron-mask
+  medic-training: delapouite/first-aid-kit
+  mystic-senses: lorc/crystal-eye
+  pok-psychologist: lorc/conversation
+  power-boost: delapouite/biceps
+  scholar: delapouite/graduate-cap
+  swimmer: delapouite/swimfins
+  traveler: lorc/walking-boot
+  mounted-prowess: delapouite/saddle
+  wallrunner: lorc/wingfoot
+  # Homebrew
+  arcane-weapon-focus: lorc/rune-sword
+  bare-necessities: delapouite/camping-tent
+  basic-runes: lorc/rune-stone
+  defensive-hacking: lorc/energy-shield
+  dream-architect: delapouite/dream-catcher
+  emergency-repairs: lorc/spanner
+  expanded-repertoire: lorc/sword-array
+  fast-hands: lorc/glowing-hands
+  field-clinic: sbed/medical-pack
+  glitched-existence: lorc/static
+  gravity-training: lorc/ringed-planet
+  hawkeye: delapouite/binoculars
+  i-can-use-this: lorc/recycle
+  opportunist: lorc/sword-clash
+  pokebot-training: lorc/vintage-robot
+  psychic-navigator: lorc/telepathy
+  quick-case: delapouite/briefcase
+  saw-that-coming: lorc/arrows-shield
+  scrap-efficiency: lorc/cog
+  shock-resistance: lorc/bolt-shield
+  through-the-pain: delapouite/arm-bandage
+  up-to-speed: delapouite/sonic-shoes
+  you-can-do-better: delapouite/thumb-up

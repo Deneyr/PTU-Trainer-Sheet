@@ -166,6 +166,8 @@ The evolution is worked out. Stages with the same variant `id` follow each other
 
 `sprites.yaml` gives the picture of each species, for every rules version: its number in the PokeAPI collection, or the `https` address of another picture, such as that of a species of a custom version. A species without one shows the icon of its Type, and a variant has that of the species it is made from. A test checks that those of the trunk all have one. `forms` does the same for the forms of a Scene, by species then by the name of the form. `types` gives the folder of the round icons of the Types and the number of each one; without one, the drawing of the sheet shows. `frames` tells where each Pokémon stands in its small picture, so that the storage shows it whole and as large as possible; without one, the picture is shown as it is. To take new pictures of the collection, change the commit in `source` and measure the frames again: the box around the visible pixels of the normal and shiny pictures.
 
+`icons.yaml` gives the icon of each Skill, Edge and category of Edges, by id: `author/name` on [game-icons.net](https://game-icons.net). An Edge without one, such as that of a custom version, has the icon of its category. `npm run build:icons` then downloads what is new; a test checks that the Edges of the trunk all have one, and that every author is named at the foot of the page.
+
 ## Features and Pokémon
 
 `onPokemon` on a Feature says what it changes for good on the record of a Pokémon. The sheet reads it: no code is written for a given Feature. Effects for a time, or in combat, stay in `effect`.

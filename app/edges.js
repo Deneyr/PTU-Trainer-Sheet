@@ -1,16 +1,12 @@
-// The Edges tab: the Edges by category, with the Skill Edges grouped by Skill.
+// The Edges tab: a deck (app/build-deck.js) of the Edges by category, with one card for each Skill that the Skill Edges raise.
 
-// The categories in the order they are shown: the longest one, Skill, comes last. tone: its colours in the styles.
+// The categories in the order they are shown. tone: its colours in the styles.
 const EDGE_CATEGORIES={
- Crafting:{icon:'⚒',subtitle:'CRAFTING & FIELD EXPERTISE',tone:'craft'},
- 'Pokémon Training':{icon:'◈',subtitle:'POKÉMON CARE & DEVELOPMENT',tone:'pokemon'},
- Combat:{icon:'⚔',subtitle:'BATTLE & TACTICAL SPECIALIZATION',tone:'combat'},
- Other:{icon:'◇',subtitle:'GENERAL TRAINER OPTIONS',tone:'other'},
- Skill:{icon:'✦',subtitle:'TRAINER SKILLS & PROFICIENCY',tone:'skill'}
-};
-const SKILL_EDGE_ICONS={
- 'Basic Skills':'🌱','Adept Skills':'⚡','Expert Skills':'🏅','Master Skills':'👑',
- 'Skill Stunt':'🎯','Categoric Inclination':'🧭','Skill Enhancement':'✨',Virtuoso:'🎼'
+ Skill:{label:'SKILL',tone:'skill'},
+ Combat:{label:'COMBAT',tone:'combat'},
+ Crafting:{label:'CRAFTING',tone:'craft'},
+ 'Pokémon Training':{label:'POKÉMON',tone:'pokemon'},
+ Other:{label:'OTHER',tone:'other'}
 };
 /* What each Skill Edge asks for. key: where the entry keeps it. caption: text above the field. hint: its name for screen readers.
  * prompt: text of the empty option. Two fields stand side by side. */
@@ -33,76 +29,128 @@ function edgeOptionKeys(item){
 }
 
 function drawEdges(entries){
- $('edgesList').innerHTML=Object.keys(EDGE_CATEGORIES).map(category=>edgeCategory(category,entries)).join('');
- $('edgesAddControl').innerHTML=addByNameControl({
-  id:'edgeToAdd',listId:'edgeCatalogOptions',label:'EDGE NAME',prompt:'Type an Edge name…',
-  items:catalogFor('edges'),action:'data-edge-add',button:'ADD EDGE'
- });
+ const ofCategory=category=>entries.filter(({item})=>(item?.category||'Other')===category);
+ const tabs=[
+  {category:'All',label:'ALL',tone:'all',entries},
+  ...Object.entries(EDGE_CATEGORIES).map(([category,look])=>({...look,category,entries:ofCategory(category)}))
+ ].map(tab=>({...tab,icon:iconName('edgeCategories',tab.category)}));
+ $('edgesTabs').innerHTML=deckTabs('edges',tabs,'EDGE');
+ drawEdgeField();
+ const shown=tabs.find(({category})=>category===DECK_VIEWS.edges.category);
+ $('edgesList').innerHTML=edgeCards(shown.category==='All'?tabs.slice(1).flatMap(tab=>tab.entries):shown.entries);
+}
+// The field offers the Edges of the tab. It is only drawn again for another tab or rules version, so that it keeps what is typed in it.
+function drawEdgeField(){
+ const view=DECK_VIEWS.edges,{category,search}=view,key=`${category} ${state.rulesVersion}`;
+ if(view.drawnFor!==key){
+  view.drawnFor=key;
+  $('edgesAddControl').innerHTML=addByNameControl({
+   id:'edgeToAdd',listId:'edgeCatalogOptions',label:category==='All'?'EDGE NAME':`EDGE NAME · ${EDGE_CATEGORIES[category].label}`,
+   prompt:'Search your Edges, or choose one to add…',attributes:'data-deck-search="edges"',
+   items:catalogFor('edges').filter(item=>category==='All'||item.category===category),action:'data-edge-add',button:'ADD EDGE'
+  });
+ }
+ $('edgeToAdd').value=search;
 }
 // What the rules of the Skill Edges report, by the index of the entry.
 function skillEdgeProblems(){
  const ranks=skillEdgeEffects().issues,bonuses=skillCheckBonuses().issues;
  return state.edges.map((entry,index)=>ranks[index]||bonuses[index]||'');
 }
-function edgeCategory(category,entries){
- const {icon,subtitle,tone}=EDGE_CATEGORIES[category];
- const own=entries.filter(({item,outOfRules})=>(item?.category||(outOfRules?'Other':''))===category);
- const cards=category==='Skill'?skillEdgeGroups(own):own.map(edgeCard).join('');
- const empty=`<div class="build-group-empty"><span>${icon}</span><strong>NO ${category.toUpperCase()} EDGES</strong></div>`;
- return buildGroup({
-  icon,subtitle,title:`${category} Edges`,count:entryCount(own,count=>`${count} ACQUIRED`),body:cards||empty,look:`edge-category-${tone}`
- });
-}
-// The Edges that raise a Skill form a chain for each Skill, from Basic to Master. The others follow.
-function skillEdgeGroups(entries){
- const tier=({item})=>RANK_SKILL_EDGES.indexOf(item.name),chains=new Map(),others=entries.filter(judged=>tier(judged)<0);
- for(const judged of entries.filter(judged=>tier(judged)>=0)){
-  const skill=judged.entry.skillName||'Unassigned Skill';
-  chains.set(skill,[...(chains.get(skill)||[]),judged]);
- }
- const tracks=[...chains].map(([skill,steps])=>skillEdgeChain(skill,steps.sort((a,b)=>tier(a)-tier(b)))).join('');
- return (tracks&&`<div class="skill-edge-chain-list">${tracks}</div>`)+(others.length?`<div class="skill-edge-other">
-  <div class="skill-edge-subhead">OTHER SKILL EDGES</div>
-  <div class="build-group-cards">${others.map(edgeCard).join('')}</div>
- </div>`:'');
-}
-function skillEdgeChain(skill,steps){
- const valid=steps.filter(({edgeProblem})=>!edgeProblem).length;
- const step=(judged,index)=>`<div class="skill-edge-chain-step">
-   <span class="skill-edge-chain-stepno">${index+1}</span>${edgeCard(judged)}
-  </div>`;
- return `<section class="skill-edge-chain">
-  <header>
-   <span class="skill-edge-chain-icon">↗</span><strong>${esc(skill.toUpperCase())}</strong>
-   <small>${valid} PROGRESSION EDGE${steps.length===1?'':'S'}</small>
-  </header>
-  <div class="skill-edge-chain-track">${steps.map(step).join('')}</div>
- </section>`;
-}
 
+// ---------- The cards
+
+// Those that raise a Skill first, one card for each Skill, then one card for each other Edge.
+function edgeCards(entries){
+ const {category,search}=DECK_VIEWS.edges,steps=entries.filter(isSkillStep),others=entries.filter(judged=>!isSkillStep(judged));
+ const isShown=skill=>steps.some(judged=>judged.entry.skillName===skill&&matchesDeckSearch(judged));
+ const skills=[...new Set(steps.map(({entry})=>entry.skillName))].filter(isShown);
+ const tier=({item})=>RANK_SKILL_EDGES.indexOf(item.name),card=category==='Skill'?skillTrack:skillCard;
+ const groups=skills.map(skill=>card(skill,steps.filter(({entry})=>entry.skillName===skill).sort((a,b)=>tier(a)-tier(b))));
+ const cards=others.filter(matchesDeckSearch).map(edgeCard);
+ if(!groups.length&&!cards.length)return noEdges(category,search);
+ if(category!=='Skill')return `<div class="deck-cards">${groups.join('')}${cards.join('')}</div>`;
+ return (groups.length?`${deckTitle('RANKS')}<div class="skill-tracks">${groups.join('')}</div>`:'')
+  +(cards.length?`${deckTitle('OTHER SKILL EDGES')}<div class="deck-cards">${cards.join('')}</div>`:'');
+}
+function noEdges(category,search){
+ if(search.trim())return deckEmpty('NONE OF YOUR EDGES MATCHES','ADD EDGE takes the Edge whose name is in the field.');
+ return deckEmpty(`NO ${category==='All'?'':`${EDGE_CATEGORIES[category].label} `}EDGES`,'Choose one in the field above.');
+}
+// An Edge that raises a Skill, once the Skill is chosen: until then, it has a card of its own that asks for it.
+function isSkillStep({item,entry}){return RANK_SKILL_EDGES.includes(item?.name)&&Boolean(entry.skillName);}
 function edgeCard(judged){
- const {item}=judged;
- if(item?.category==='Skill')return entryCard(judged,skillEdgeContent(judged));
- const asksType=item?.name==='Elemental Connection'&&!judged.entry.gear;
- return elementCard(judged,asksType?elementalTypeField(judged):'');
+ const {item,entry,index}=judged,category=item?.category||'Other',{tone}=EDGE_CATEGORIES[category];
+ const icon=iconName('edges',item?.id)||iconName('edgeCategories',category);
+ return entryDeckCard(judged,{icon,tone,fields:item&&!entry.gear?edgeFields(judged)+choiceControl(item,entry,'edges',index):''});
+}
+// What the player chooses on the card of an Edge, besides the options that the catalogue describes.
+function edgeFields(judged){
+ if(judged.item.category==='Skill')return skillEdgeFields(judged);
+ return edgeOptionKeys(judged.item).includes('type')?elementalTypeField(judged):'';
 }
 function edgeNote({note}){return note?`<small class="edge-note">NOTE · ${esc(note)}</small>`:'';}
-function skillEdgeContent(judged){
- const {entry,index,item,edgeProblem}=judged;
- const fields=entry.gear?gearOptionsLine(judged):skillEdgeFields(judged)+choiceControl(item,entry,'edges',index);
- return `<div class="skill-edge-card-top">
-   <span class="skill-edge-icon" aria-hidden="true">${SKILL_EDGE_ICONS[item.name]||'✦'}</span>
-   <div class="skill-edge-title">
-    <span class="skill-edge-kicker">SKILL EDGE · ${esc(sourceName(item.source).toUpperCase())}</span>
-    <small>${esc(item.activation||'STATIC')} · ${esc(item.prerequisites||'NO PREREQUISITE')}</small>
-   </div>
-   <span class="skill-edge-check" aria-label="Acquired">✓</span>
-  </div>
-  <p class="skill-edge-summary">${esc(rulesText(item))}</p>
-  ${edgeNote(item)}${fields}
-  <div class="skill-edge-footer"><span>${esc(pageReference(item))}</span><span>${entry.gear?'WHILE WORN':'ACQUIRED'}</span></div>
-  ${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}
-  ${edgeProblem?`<div class="skill-edge-invalid">${esc(edgeProblem)}</div>`:''}`;
+
+// ---------- The Skills raised by Edges
+
+// The card of a Skill with its Ranks as marks: those of the Background, then those of its Edges.
+function skillCard(skill,steps){
+ const base=baseSkillIndex(skill)+1,own=rank(skill);
+ const marks=RANKS.map((_,index)=>`<i class="${index<base?'is-base':index<own?'is-edge':''}"></i>`).join('');
+ const line=`<span class="rank-marks"><span aria-hidden="true">${marks}</span><b>${RANKS[own-1].toUpperCase()}</b></span>`;
+ return skillGroupCard(skill,steps,{line,details:()=>`${rankChain(skill,steps)}${steps.map(skillStep).join('')}`});
+}
+// The same in the tab of the Skill Edges, where the chain is always shown.
+function skillTrack(skill,steps){
+ const line=`<span class="deck-line"><b>${RANKS[baseSkillIndex(skill)].toUpperCase()} → ${RANKS[rank(skill)-1].toUpperCase()}</b></span>`;
+ return skillGroupCard(skill,steps,{line,look:'skill-track',aside:rankChain(skill,steps),details:()=>steps.map(skillStep).join('')});
+}
+function skillGroupCard(skill,steps,{line,...card}){
+ const problem=steps.filter(isInvalidEntry).map(cardProblem)[0],key=`skill ${skill}`;
+ return deckCard({
+  type:'edges',address:key,key,icon:iconName('skills',byName(catalogFor('skills'),skill)?.id),tone:'skill',name:skill,
+  kicker:`SKILL · ${steps.length} EDGE${steps.length===1?'':'S'}`,status:problem?'invalid':'valid',
+  line:line+(problem?`<span class="deck-line">${esc(problem)}</span>`:''),...card
+ });
+}
+/* The Ranks up to Master, linked: those of the Background, those of the Edges, then the next one with ＋ when an Edge can give it. A Skill
+ * that the Background left Pathetic starts at Untrained. */
+function rankChain(skill,steps){
+ const base=baseSkillIndex(skill)+1,own=rank(skill),given=skillEdgeEffects().progression[skill]||[],next=nextRankEdge(skill);
+ const edgeOf=label=>given.find(({valid,to})=>valid&&to===label)?.edgeName;
+ const node=(label,index)=>{
+  const value=index+1,edge=edgeOf(label),name=label.toUpperCase();
+  const step=(look,mark,text)=>`<li class="rank-step ${look}">${mark}<strong>${name}</strong><small>${esc(text)}</small></li>`;
+  if(value<=base)return step('is-base',`<span class="rank-node">${value}</span>`,'Background');
+  if(edge)return step('is-taken',`<span class="rank-node">${value}</span>`,edge);
+  if(value===own+1&&next&&!next.problem)return step('is-next',raiseButton(skill,label,next.item),next.item.name);
+  const reason=value===own+1&&next?.problem||`After ${RANKS[index-1]}`;
+  return step('is-locked',`<span class="rank-node">${value}</span>`,reason);
+ };
+ return `<ol class="rank-chain">${RANKS.map(node).slice(Math.min(base,2)).join('')}</ol>`;
+}
+function raiseButton(skill,label,{name}){
+ return `<button type="button" class="rank-node" data-raise-skill="${esc(skill)}" data-focus-key="raise-${esc(skill)}"
+  title="Take ${esc(name)}" aria-label="Take ${esc(name)} to raise ${esc(skill)} to ${label}">＋</button>`;
+}
+// The Edge that would raise a Skill to its next Rank, {item, problem}, or null at Master. problem: why it can't yet, in a few words.
+function nextRankEdge(skill){
+ const item=byName(catalogFor('edges'),RANK_SKILL_EDGES[Math.max(0,rank(skill)-2)]);
+ if(!item)return null;
+ if(requiredLevel(item)>state.level)return {item,problem:`Level ${requiredLevel(item)}`};
+ const edges=[...edgesInRules(),{name:item.name,skillName:skill}];
+ const {issues}=window.PTUSkillEdgeEngine.calculate(state.skills,edges,state.level,skillEdgeLevels());
+ return {item,problem:issues[edges.length-1]?'Not at creation':''};
+}
+function raiseSkill(skill){
+ const next=nextRankEdge(skill);
+ if(!next||next.problem)return;
+ state.edges.push(dated({name:next.item.name,skillName:skill}));
+ refreshPrerequisiteViews();save();
+}
+// One Edge of a Skill, once its card is unfolded.
+function skillStep(judged){
+ return `<section class="skill-step"><h4>${esc(judged.item.name)}</h4>${entryDetails(judged,skillEdgeFields(judged))}</section>`;
 }
 // A Feature that gives the Edge may only leave some Skills open.
 function skillEdgeFields({entry,index,item}){
@@ -132,6 +180,7 @@ function exclusiveEdgeRefusal({name}){
  return other&&state.edges.some(edge=>sameName(edge.name,other))?`${name} is mutually exclusive with ${other}.`:'';
 }
 function addEdge(){
- addNamed($('edgeToAdd'),{list:catalogFor('edges'),owned:state.edges,refusal:exclusiveEdgeRefusal,entry:({name})=>({name})});
+ const added=(item,entry)=>showAdded('edges',item,entry);
+ addNamed($('edgeToAdd'),{list:catalogFor('edges'),owned:state.edges,refusal:exclusiveEdgeRefusal,entry:({name})=>({name}),added});
 }
-onAction('click',{edgeAdd:addEdge});
+onAction('click',{edgeAdd:addEdge,raiseSkill});

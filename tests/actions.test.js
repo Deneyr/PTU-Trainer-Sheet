@@ -156,7 +156,7 @@ test('a Skill Rank, a Class, an Edge and a Feature are added from the page', () 
     features: [{ id: 'press', name: 'Press', category: 'Orders' }, { id: 'ace', name: 'Ace', category: 'Class Feature' }]
   };
   const trainer = page(['setSkillRank', 'addClass', 'addEdge', 'addFeature'], {
-    state: { level: 3, skills: { Athletics: 'Untrained' }, classes: [], edges: [], features: [] }, given: { catalogFor: list => catalog[list] }
+    state: { level: 3, skills: { Athletics: 'Untrained' }, classes: [], edges: [], features: [] }, given: { catalogFor: list => catalog[list], showAdded() {} }
   });
   const { state, fields, alerts } = trainer;
   trainer.setSkillRank('Athletics', 3);

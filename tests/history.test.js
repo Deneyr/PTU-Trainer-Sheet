@@ -50,7 +50,7 @@ test('a save keeps only valid Levels, and drops the Level that older ones put on
 });
 
 test('every way of taking a choice dates it while its Level is guided', () => {
-  for (const site of ['owned.push(dated(entry(item)))', 'state.classes.push(dated({name:\'\'}))', 'state.features.push(dated({',
+  for (const site of ['const taken=dated(entry(item))', 'state.classes.push(dated({name:\'\'}))', 'state.features.push(dated({',
     'const entry=dated({...pickedEntry(', 'datedRanks(entry,entry.rank)', 'logStatPoint(name,delta)']) assert.ok(app.includes(site), site);
   assert.doesNotMatch(app, /\{\s*name[^}]*level:state\.level/, 'nothing is dated with the Level of today when it isn\'t guided');
 });

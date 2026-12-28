@@ -10,7 +10,8 @@ test('Edge acquisition control remains above the growing category list', () => {
   const panel = html.match(/<section class="panel build-panel edges-panel"[\s\S]*?<\/section>/)?.[0];
   assert.ok(panel, 'Edges panel exists');
   assert.ok(panel.indexOf('id="edgesAddControl"') < panel.indexOf('id="edgesList"'), 'picker must precede the Edge list');
-  assert.ok(panel.indexOf('id="edgesValidation"') < panel.indexOf('id="edgesAddControl"'), 'validation must precede the Edge picker');
+  assert.ok(panel.indexOf('id="edgesValidation"') < panel.indexOf('id="edgesTabs"'), 'what is wrong is above the tabs, whatever the one opened (asked by the user)');
+  assert.ok(panel.indexOf('id="edgesTabs"') < panel.indexOf('id="edgesAddControl"'));
   assert.match(panel, /<span class="edge-slot-count" id="edgeSlotCount">4 AVAILABLE<\/span>/);
 });
 

@@ -8,22 +8,24 @@ const vm = require('node:vm');
 const { declaration, withCalls } = require('./helpers/app-functions.js');
 
 const window = {};
-for (const file of ['catalog.js', ...fs.readdirSync('.').filter(name => name.endsWith('-engine.js'))]) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
+for (const file of ['catalog.js', 'assets/icons/icons.js', ...fs.readdirSync('.').filter(name => name.endsWith('-engine.js'))]) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
 const CONSTANTS = [
-  'RANKS', 'SKILLS', 'STAT_NAMES', 'RANK_SKILL_EDGES', 'EQUIPMENT_SLOTS', 'esc', 'BUILD_LISTS', 'CLASS_SLOTS', 'EDGE_CATEGORIES', 'SKILL_EDGE_ICONS', 'RANK_EDGE_FIELDS',
+  'RANKS', 'SKILLS', 'STAT_NAMES', 'RANK_SKILL_EDGES', 'EQUIPMENT_SLOTS', 'esc', 'BUILD_LISTS', 'CLASS_SLOTS', 'EDGE_CATEGORIES', 'DECK_VIEWS', 'RANK_EDGE_FIELDS',
   'SKILL_EDGE_FIELDS', 'EXCLUSIVE_EDGES', 'FEATURE_CATEGORIES', 'ELEMENTAL_TYPES', 'CLASS_ICON_MAP', 'TREE_LEGEND', 'SUMMARY_LENGTH', 'LONG_TEXT', 'TREE_STATUS_LABELS'
 ];
 const TESTED = ['renderEntries', 'drawClasses', 'drawEdges', 'drawGeneralFeatures', 'isGeneralFeatureEntry'];
 
 // Draws one list of a Trainer. Returns the HTML of each part of the page by its id. selected: index of the Class shown.
-function draw(type, { level = 1, selected = 0, ...data }) {
+// view: what the player looks at in the deck, with open: the index of the entries unfolded, or the text of their key.
+function draw(type, { level = 1, selected = 0, view = {}, ...data }) {
   const page = {}, element = id => page[id] ??= { innerHTML: '', textContent: '' };
   const state = {
     level, statMilestones: {}, skills: {}, stats: {}, classes: [], edges: [], features: [], pokemon: [], trainerMoves: [], equipmentCards: [], equipmentLoadout: {}, ...data
   };
   const context = { state, window: { ...window }, rulesCatalog: window.PTU_CATALOG, $: element, renderProfile() {}, captureRenderScroll() {}, restoreRenderScroll() {} };
-  const source = withCalls(TESTED, Object.keys(context));
-  vm.runInNewContext(`${CONSTANTS.map(declaration).join('\n')};var selectedClassIndex=${selected};${source};renderEntries('${type}')`, context);
+  const source = withCalls(TESTED, Object.keys(context)), { open = [], ...shown } = view;
+  const look = `Object.assign(DECK_VIEWS.edges,${JSON.stringify(shown)});for(const key of ${JSON.stringify(open)})DECK_VIEWS.edges.open.add(state.edges[key]||key)`;
+  vm.runInNewContext(`${CONSTANTS.map(declaration).join('\n')};var selectedClassIndex=${selected};${source};${look};renderEntries('${type}')`, context);
   return Object.fromEntries(Object.entries(page).map(([id, { innerHTML, textContent }]) => [id, innerHTML || textContent]));
 }
 const cards = html => html.match(/<article [\s\S]*?<\/article>/g) || [];
@@ -31,29 +33,80 @@ const look = card => /class="([^"]*)"/.exec(card)[1];
 const groups = html => [...html.matchAll(/build-group-heading"><strong>([^<]*)/g)].map(([, title]) => title);
 const problems = html => [...html.matchAll(/<div class="validation-item">([^<]*)/g)].map(([, text]) => text);
 
-test('the Edges are sorted by category, and the Skill Edges form a chain for each Skill', () => {
-  const edges = [
-    { name: 'Expert Skills', skillName: 'Combat' }, { name: 'Basic Skills', skillName: 'Combat' }, { name: 'Basic Skills' },
-    { name: 'Skill Enhancement', skillNameA: 'Focus' }, { name: 'Categoric Inclination' }, { name: 'Elemental Connection', type: 'Fire' }, { name: '' }
-  ];
-  const page = draw('edges', { level: 6, edges }), list = page.edgesList;
-  assert.deepEqual(groups(list), ['CRAFTING EDGES', 'POKÉMON TRAINING EDGES', 'COMBAT EDGES', 'OTHER EDGES', 'SKILL EDGES'], 'the longest one is the last');
-  assert.match(list, /NO CRAFTING EDGES/);
-  const chain = list.slice(list.indexOf('<strong>COMBAT</strong>'), list.indexOf('<strong>UNASSIGNED SKILL</strong>'));
-  assert.deepEqual([...chain.matchAll(/entry-name">([^<]*)/g)].map(([, name]) => name), ['Basic Skills', 'Expert Skills'], 'from Basic to Master');
-  assert.match(chain, /data-index="1" data-key="skillName"[\s\S]*<option value="Combat" selected>/);
-  for (const field of ['data-index="3" data-key="skillNameA"', 'data-index="3" data-key="skillNameB"', 'data-index="4" data-key="skillCategory"', 'data-index="5" data-key="type"']) {
-    assert.ok(list.includes(field), field);
-  }
-  assert.equal(cards(list).length, 6, 'an entry without a name is not shown');
-  assert.match(page.edgesAddControl, /<input id="edgeToAdd" list="edgeCatalogOptions"[\s\S]*<option value="Iron Mind">[\s\S]*data-edge-add/);
-  assert.equal(page.edgeSlotCount, '9 AVAILABLE', 'with the bonus Edges of Levels 2 and 6');
+// The cards of a deck, each one as [name, status, what is under its name].
+const deck = html => cards(html).map(card => {
+  const [, name] = /<strong>([^<]*)/.exec(card), under = card.split('</strong>')[1].split('</span>\n   <span class="deck-mark')[0];
+  return [name, /is-invalid|is-gear/.exec(look(card))?.[0] || 'valid', under.replace(/<[^>]*>/g, '').trim()];
+});
+const names = html => deck(html).map(([name]) => name);
+const EDGES = [
+  { name: 'Kip Up' }, { name: 'Expert Skills', skillName: 'Combat' }, { name: 'Basic Skills', skillName: 'Combat' }, { name: 'Basic Skills' },
+  { name: 'Skill Enhancement', skillNameA: 'Focus', skillNameB: 'Guile' }, { name: 'Elemental Connection', type: 'Fire' }, { name: '' }
+];
+
+test('the Edges have a tab for each category of the book, with their number and a mark when something is wrong', () => {
+  const tabs = view => [...draw('edges', { level: 6, edges: EDGES, view }).edgesTabs.matchAll(/<button[\s\S]*?<\/button>/g)]
+    .map(([tab]) => [/data-deck-category="([^"]*)/.exec(tab)[1], /<small>([^<]*)/.exec(tab)[1], tab.includes('deck-alert'), tab.includes('aria-pressed="true"')]);
+  assert.deepEqual(tabs({}), [['All', '6 EDGES', true, true], ['Skill', '4 EDGES', true, false], ['Combat', '1 EDGE', true, false],
+    ['Crafting', '0 EDGES', false, false], ['Pokémon Training', '0 EDGES', false, false], ['Other', '1 EDGE', false, false]]);
+  const shown = category => names(draw('edges', { level: 6, edges: EDGES, view: { category } }).edgesList);
+  assert.deepEqual(shown('All'), ['Combat', 'Basic Skills', 'Skill Enhancement', 'Kip Up', 'Elemental Connection'], 'one card for the Skill');
+  assert.deepEqual(shown('Combat'), ['Kip Up']);
+  assert.match(draw('edges', { edges: EDGES, view: { category: 'Crafting' } }).edgesList, /NO CRAFTING EDGES/);
+});
+
+test('the field offers the Edges of the tab, and what is typed in it filters the cards by name and option', () => {
+  const page = view => draw('edges', { level: 6, edges: EDGES, view }), offered = html => [...html.matchAll(/<option value="([^"]*)/g)].map(([, name]) => name);
+  assert.ok(offered(page({}).edgesAddControl).includes('Iron Mind') && offered(page({}).edgesAddControl).includes('Kip Up'));
+  const combat = offered(page({ category: 'Combat' }).edgesAddControl);
+  assert.ok(combat.includes('Kip Up') && !combat.includes('Iron Mind'));
+  assert.deepEqual(names(page({ search: 'fire' }).edgesList), ['Elemental Connection']);
+  assert.deepEqual(names(page({ search: ' SKILL' }).edgesList), ['Combat', 'Basic Skills', 'Skill Enhancement']);
+  assert.match(page({ search: 'zzz' }).edgesList, /NONE OF YOUR EDGES MATCHES/);
+  // What is wrong and the slots never depend on the tab or on the search.
+  for (const part of ['edgesValidation', 'edgesSlots']) assert.equal(page({ category: 'Other', search: 'zzz' })[part], page({})[part]);
+  assert.ok(problems(page({}).edgesValidation).length);
+});
+
+test('a card unfolds in place, with what the Edge asks for', () => {
+  const list = open => draw('edges', { level: 6, edges: EDGES, view: { open } }).edgesList;
+  assert.doesNotMatch(list([]), /<select|data-remove/);
+  assert.match(list([3]), /data-index="3" data-key="skillName"/, 'a Skill Edge without its Skill has a card of its own');
+  assert.match(list([4]), /data-index="4" data-key="skillNameA"[\s\S]*data-index="4" data-key="skillNameB"/);
+  assert.match(list([5]), /data-index="5" data-key="type"[\s\S]*<option value="Fire" selected>[\s\S]*data-remove="edges" data-index="5"/);
+  const [skill] = cards(list(['skill Combat']));
+  assert.deepEqual([...skill.matchAll(/<h4>([^<]*)/g)].map(([, name]) => name), ['Basic Skills', 'Expert Skills'], 'from Basic to Master');
+  assert.match(skill, /data-index="2" data-key="skillName"[\s\S]*<option value="Combat" selected>/);
+});
+
+test('the chain of a Skill shows its Background, the Ranks of its Edges, and the next one to take', () => {
+  const chain = (level, base, edges) => {
+    const [track] = cards(draw('edges', { level, skills: { Combat: base }, edges: edges.map(name => ({ name, skillName: 'Combat' })), view: { category: 'Skill' } }).edgesList);
+    return [...track.matchAll(/rank-step ([\w-]+)"[\s\S]*?<strong>([^<]*)<\/strong><small>([^<]*)/g)].map(([, step, name, text]) => `${name} ${step} ${text}`);
+  };
+  assert.deepEqual(chain(6, 'Untrained', ['Basic Skills', 'Adept Skills']),
+    ['NOVICE is-taken Basic Skills', 'ADEPT is-taken Adept Skills', 'EXPERT is-next Expert Skills', 'MASTER is-locked After Expert']);
+  assert.deepEqual(chain(6, 'Adept', ['Expert Skills']),
+    ['NOVICE is-base Background', 'ADEPT is-base Background', 'EXPERT is-taken Expert Skills', 'MASTER is-locked Level 12']);
+  assert.deepEqual(chain(2, 'Pathetic', ['Basic Skills'])[0], 'UNTRAINED is-taken Basic Skills');
+  assert.deepEqual(chain(1, 'Pathetic', ['Basic Skills'])[0], 'UNTRAINED is-locked Not at creation', 'Core p. 14');
+});
+
+test('the slots have a mark each, those over the limit apart, and the Features count those of the Classes', () => {
+  const marks = html => [...html.matchAll(/<strong>([^<]*)<\/strong>\s*<span[^>]*>([\s\S]*?)<\/span>/g)]
+    .map(([, count, row]) => [count, (row.match(/is-used/g) || []).length, (row.match(/<i /g) || []).length, (row.match(/is-over/g) || []).length]);
+  const edges = names => marks(draw('edges', { edges: names.map(name => ({ name })) }).edgesSlots);
+  assert.deepEqual(edges(['Kip Up']), [['1 / 4', 1, 4, 0]]);
+  assert.deepEqual(edges(['Kip Up', 'Acrobat', 'Leader', 'Smooth', 'Stamina']), [['5 / 4', 5, 5, 1]]);
+  const page = draw('features', { classes: [{ name: 'Ace Trainer' }], features: [{ name: 'Agility Training' }, { name: 'Dive' }] });
+  assert.deepEqual(marks(page.featuresSlots), [['2 / 4', 2, 4, 0], ['1 / 1', 1, 1, 0]], 'Ace Trainer and Dive, then the free Training Feature');
 });
 
 test('a Skill Edge reports its Level once, in the words of the rules of the Skill Edges', () => {
-  const card = cards(draw('edges', { skills: { Combat: 'Novice' }, edges: [{ name: 'Adept Skills', skillName: 'Combat' }] }).edgesList)[0];
+  const edges = [{ name: 'Adept Skills', skillName: 'Combat' }];
+  const [card] = cards(draw('edges', { skills: { Combat: 'Novice' }, edges, view: { open: ['skill Combat'] } }).edgesList);
   assert.match(look(card), /is-invalid/);
-  assert.match(card, /<div class="skill-edge-invalid">[^<]*Trainer Level/);
+  assert.match(problems(card).join(), /Requires Trainer Level 2\./);
   assert.doesNotMatch(card, /current level is/);
 });
 
@@ -65,7 +118,7 @@ test('the Edges report their number, and those that exclude each other (Core p. 
 });
 
 test('an empty option marks the card of what asks for it, and says which one (asked by the user)', () => {
-  const card = (type, entry) => cards(draw(type, { level: 10, [type]: [entry] })[`${type}List`])[0];
+  const card = (type, entry) => cards(draw(type, { level: 10, [type]: [entry], view: { open: [0] } })[`${type}List`])[0];
   const isInvalid = html => /is-invalid/.test(look(html));
   const elemental = card('edges', { name: 'Elemental Connection' });
   assert.ok(isInvalid(elemental));

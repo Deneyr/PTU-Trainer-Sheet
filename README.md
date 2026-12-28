@@ -111,9 +111,11 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── .github/workflows/pages.yml  # Validation and Pages deployment
 ├── assets/
 │   ├── backgrounds/             # Wallpaper files and manifest
-│   └── fonts/                   # Bundled fonts and license
+│   ├── fonts/                   # Bundled fonts and license
+│   └── icons/                   # Icons of game-icons.net (CC BY 3.0), generated from data/icons.yaml
 ├── data/                        # PTU rules data in YAML (edit here)
 ├── scripts/build-catalog.js     # Checks data/ and generates the catalogue
+├── scripts/build-icons.js       # Downloads the icons that data/icons.yaml names
 ├── scripts/build-pages.js       # Creates the deployable dist/ site
 ├── scripts/compare-reference.js # Compares the reference data with the rules database (local tool)
 ├── scripts/reference/           # Readers, comparison and report pages of that tool

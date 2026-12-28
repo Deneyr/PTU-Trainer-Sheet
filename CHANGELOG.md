@@ -1,3 +1,10 @@
+## v0.4.222
+- The Edges have a tab for each category of the book, and one for all of them, with their number and a red ! when something is wrong in it. What is reported about the whole panel stays above the tabs.
+- Each Edge is a compact card with its icon, what was chosen for it and the start of its rules, or what is wrong with it. A click unfolds it in place, with its full text, its options, its prerequisites and REMOVE.
+- The Edges that raise a Skill share one card, with its six Ranks. In the SKILL tab, each of these Skills shows the way to Master: the Ranks of the Background, those of its Edges, and the next one, which ＋ takes at once.
+- The field of ADD EDGE offers the Edges of the tab. What is typed in it also filters the cards, by name and by option.
+- The Edge and Feature slots have a mark each, under the heading of their panel, red over the limit. Those of the Features count the Classes, as they share them.
+- The Skills and the Edges have icons from game-icons.net, in place of the emojis, whose look changed from one device to another. Their authors are named at the foot of the page.
 ## v0.4.221
 - A gear card can give Edges and General Features while it is worn, with ＋ EDGE and ＋ FEATURE in its editor. What they ask for (the Skills of Skill Enhancement, the Stat of Fighter’s Versatility, a Type…) is chosen under their name, and stays with the card. The items of a rules version can give some too.
 - They apply in full, whatever their prerequisites, and use no slot: Stats, Capabilities, Moves, bonuses to Skill Checks, STAB, Experience, eggs, captures, and what a Feature always changes on the Pokémon. They never meet a prerequisite, and give nothing more to a Trainer who has them already, unless they can be taken several times.

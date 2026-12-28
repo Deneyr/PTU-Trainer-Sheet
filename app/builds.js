@@ -15,7 +15,7 @@ function renderEntries(type){
  draw([...entries.map(({entry,index})=>judgeEntry(type,entry,index,problems[index])),...judgedGear]);
  renderValidation(type);
  if(type==='classes'){renderValidation('features');renderProfile();}
- else renderProgressionCounts();
+ renderProgressionCounts();
  restoreRenderScroll(scroll);
 }
 // The names offered by the field of an entry that has none yet.
@@ -84,9 +84,8 @@ function entryCard(judged,content){
  const {type,item}=judged,isClass=type==='classes';
  const look=classNames(
   isClass?'class-entry-card':'build-card',
-  type==='edges'&&item?.category==='Skill'&&'skill-edge-entry',
   isInvalidEntry(judged)&&'is-invalid',
-  type!=='edges'&&needsReview(judged)&&'needs-review',
+  needsReview(judged)&&'needs-review',
   judged.entry.gear&&'is-gear'
  );
  const button=judged.entry.gear?editGearButton:removeButton;
@@ -135,19 +134,16 @@ function entryCount(entries,text){
  const fromGear=entries.filter(({entry})=>entry.gear).length;
  return text(entries.length-fromGear)+(fromGear?`<br>${fromGear} BY GEAR`:'');
 }
-// The card of a General Feature, or of an Edge that isn't a Skill Edge. fields: what the player chooses before its details.
-// What gear gives has nothing to choose here.
-function elementCard(judged,fields=''){
+// The card of a General Feature. What gear gives has nothing to choose here.
+function elementCard(judged){
  const {type,entry,index,item}=judged;
  if(!item)return entryCard(judged,'');
  const line=(label,text)=>text?`<small>${label} · ${esc(text)}</small>`:'';
  const group=String(item.category||item.group||type).toUpperCase(),tags=(item.tags||[]).map(tag=>`[${tag}]`).join(' ');
- const isChosenHere=type==='features'&&!entry.gear;
- const ranks=isChosenHere?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index)+featurePickControls(item,entry):'';
+ const ranks=!entry.gear?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index)+featurePickControls(item,entry):'';
  return entryCard(judged,`<div class="entry-detail">
    <span>${esc(group)} · ${esc(pageReference(item).toUpperCase())}</span>
    <p>${esc(rulesText(item))}</p>
-   ${type==='edges'?edgeNote(item):''}${fields}
    ${line('ACTIVATION',item.activation)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line('TAGS',tags)}
    ${ranks}${entry.gear?gearOptionsLine(judged):choiceControl(item,entry,type,index)}${rulesButton(item)}
    ${line('PREREQUISITES',item.prerequisites||'See source entry')}
@@ -165,10 +161,11 @@ function buildGroup({icon,title,subtitle,count,body,look=''}){
  </section>`;
 }
 // The field and the button that add an element by its name. action: the data attribute of the button.
-function addByNameControl({id,listId,label,prompt,items,action,button}){
+// attributes: those of the field, if it does something else.
+function addByNameControl({id,listId,label,prompt,items,action,button,attributes=''}){
  return `<div class="build-add">
   <label for="${id}">${label}</label>
-  <input id="${id}" list="${listId}" autocomplete="off" placeholder="${prompt}">
+  <input id="${id}" list="${listId}" autocomplete="off" placeholder="${prompt}" ${attributes}>
   <datalist id="${listId}">${nameOptions(items)}</datalist>
   <button type="button" ${action}>＋ ${button}</button>
  </div>`;
@@ -177,9 +174,10 @@ function renderProgressionCounts(){
  const {edges,features,trainingFeatures}=progressionSlots();
  $('edgeSlotCount').textContent=`${edges} AVAILABLE`;
  $('featureSlotCount').textContent=`${features} + ${trainingFeatures} TRAINING`;
+ renderSlotGauges();
 }
 
-// ---------- Where the page is scrolled, as drawing a list again would lose it
+// ---------- Where the page is scrolled and what has the focus, as drawing a list again would lose them
 
 // Those of the Classes tab: the CREATION window keeps the scroll of its own trees.
 function classTreeViewports(){return [...$('classesList').querySelectorAll('.class-tree-viewport[data-tree-class-id]')];}
@@ -190,9 +188,9 @@ function captureRenderScroll(){
   if(isScrollable)ancestors.push(position(element));
  }
  const trees=classTreeViewports().map(tree=>({...position(tree),id:tree.dataset.treeClassId}));
- return {left:window.scrollX,top:window.scrollY,trees,ancestors};
+ return {left:window.scrollX,top:window.scrollY,trees,ancestors,focusKey:document.activeElement?.dataset?.focusKey};
 }
-function restoreRenderScroll({left,top,trees,ancestors}){
+function restoreRenderScroll({left,top,trees,ancestors,focusKey}){
  const restore=(element,saved)=>{element.scrollLeft=saved.left;element.scrollTop=saved.top;};
  ancestors.forEach(saved=>restore(saved.element,saved));
  trees.forEach(saved=>{
@@ -200,6 +198,7 @@ function restoreRenderScroll({left,top,trees,ancestors}){
   const tree=classTreeViewports().find(({dataset})=>dataset.treeClassId===saved.id);
   if(tree)restore(tree,saved);
  });
+ if(focusKey)document.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus({preventScroll:true});
  window.scrollTo(left,top);
 }
 
@@ -214,14 +213,16 @@ function addClass(){
 }
 /* Adds the element named in a field. A name that isn't in the list, or that the Trainer already has, gives the focus back to the field.
  * list: what can be added. owned: the entries of the Trainer. refusal(item): why it can't be taken, to tell the player.
- * entry(item): the entry to save. */
-function addNamed(field,{list,owned,refusal,entry}){
+ * entry(item): the entry to save. added(item, entry): what to do before the lists are drawn again. */
+function addNamed(field,{list,owned,refusal,entry,added}){
  const item=list.find(({name})=>sameName(name,field.value));
  if(!item){field.focus();return;}
  const reason=refusal?.(item);
  if(reason){alert(reason);field.focus();return;}
  if(!item.repeatable&&owned.some(one=>one.featureId===item.id||sameName(one.name,item.name))){field.value='';field.focus();return;}
- owned.push(dated(entry(item)));
+ const taken=dated(entry(item));
+ owned.push(taken);
+ added?.(item,taken);
  refreshPrerequisiteViews();save();
 }
 // type: classes, edges or features.

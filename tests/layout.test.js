@@ -117,7 +117,7 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('nothing is cut off in the tabs, and their text is large enough', async () => {
     const problems = [];
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.skill-edge-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -201,13 +201,51 @@ test('the page in a browser', { skip }, async t => {
       assert.ok(segment.width >= 11, `a Rank at ${width}: ${segment.width}px`);
     }
     await open('skillsAndEdges', 1440);
-    // The short categories share two columns, and the Skill Edges take the whole width.
-    const [list, skills] = await places('#edgesList', '#edgesList>.edge-category-skill');
-    assert.ok(await columns('#edgesList') === 2 && Math.abs(list.width - skills.width) <= ROUNDING);
+    assert.equal(await columns('#edgesList .deck-cards'), 2);
     for (const width of [900, 390]) {
       await open('skillsAndEdges', width);
-      assert.equal(await columns('#edgesList'), 1, `Edges at ${width}`);
+      assert.equal(await columns('#edgesList .deck-cards'), 1, `Edges at ${width}`);
     }
+  });
+
+  await t.test('a tab of the Edges shows its category, a card unfolds in place, and ＋ takes the next Rank', async () => {
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click();undefined`);
+    const names = () => site.run("[...document.querySelectorAll('#edgesList .deck-copy strong')].map(({textContent})=>textContent)");
+    const wrong = () => site.run("$('edgesValidation').getClientRects().length&&$('edgesValidation').textContent");
+    await open('skillsAndEdges', 1440);
+    const all = await names(), problems = await wrong();
+    assert.ok(problems, 'what is wrong is seen');
+    await site.run("document.querySelector('[data-deck-category=Combat]').focus()");
+    await click('[data-deck-category="Combat"]');
+    assert.deepEqual([await names(), await wrong()], [['Kip Up'], problems]);
+    assert.equal(await site.run('document.activeElement.dataset.deckCategory'), 'Combat', 'the keyboard stays on the tab');
+    await click('#edgesList .deck-card-head');
+    const [card, list] = await places('#edgesList .deck-card.is-open', '#edgesList');
+    assert.ok(Math.abs(card.width - list.width) <= ROUNDING, 'the open card takes the whole width');
+    // Typing keeps the focus in the field, and only filters.
+    await click('[data-deck-category="All"]');
+    await site.run("(field=>{field.focus();field.value='basic';field.dispatchEvent(new Event('input',{bubbles:true}));})($('edgeToAdd'))");
+    assert.deepEqual([await names(), await site.run('document.activeElement.id')], [['Focus', 'Basic Balls'], 'edgeToAdd']);
+    await site.run("(field=>{field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));})($('edgeToAdd'))");
+    assert.deepEqual(await names(), all);
+    for (const width of [1440, 900, 700, 390, 320]) {
+      await open('skillsAndEdges', width);
+      await click('[data-deck-category="Skill"]');
+      const crowded = await site.run("[...document.querySelectorAll('.rank-chain')].flatMap(chain=>[...chain.querySelectorAll('strong,small')].filter(text=>text.scrollWidth>text.clientWidth+1).map(text=>text.textContent))");
+      assert.deepEqual(crowded, [], `Ranks at ${width}`);
+    }
+    const edges = await site.run('state.edges.length');
+    await click('[data-raise-skill="Athletics"]');
+    assert.deepEqual(await site.run("[state.edges.length,state.edges.at(-1).name,state.edges.at(-1).skillName]"), [edges + 1, 'Expert Skills', 'Athletics']);
+    await site.run("state.edges.pop();showDeckCategory('edges','All');DECK_VIEWS.edges.open.clear();refreshPrerequisiteViews();save();undefined");
+  });
+
+  await t.test('every icon of the page has its drawing', async () => {
+    await open('skillsAndEdges', 1440);
+    const lost = await site.run("[...document.querySelectorAll('.game-icon use')].map(use=>use.getAttribute('href')).filter(href=>!document.querySelector(href))");
+    assert.deepEqual(lost, []);
+    assert.ok(await site.run("[...document.querySelectorAll('.skill-icon')].filter(icon=>icon.querySelector('svg')).length") >= 17);
+    assert.ok(await site.run("[...document.querySelectorAll('.deck-medal')].every(medal=>medal.querySelector('svg use').getBBox().width>0)"), 'and shows');
   });
 
   await t.test('General Features are beside the Classes, then under them', async () => {
@@ -308,7 +346,7 @@ test('the page in a browser', { skip }, async t => {
     const small = [];
     for (const [tab, selector, size] of [
       ['trainerHud', '.system-nav a', 13], ['trainerHud', '.skill-name', 13], ['trainerHud', '.skill-rank-readout', 11], ['trainerHud', '.derived-metric span', 12], ['trainerHud', '.derived-group-title', 12],
-      ['trainerClasses', '.tree-node-state', 11], ['trainerClasses', '.tree-node-activation', 11], ['skillsAndEdges', '.skill-edge-summary', 13],
+      ['trainerClasses', '.tree-node-state', 11], ['trainerClasses', '.tree-node-activation', 11], ['skillsAndEdges', '.deck-line', 13],
       ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.equipment-slot-label>span', 12], ['itemsGear', '.inventory-category-tab', 13]
     ]) for (const width of [1440, 390]) {
       await open(tab, width);
@@ -419,9 +457,11 @@ test('the page in a browser', { skip }, async t => {
     ]);
     await site.run("equipGearCard('gear-5');activateTab('skillsAndEdges')");
     const cards = list => site.run(`[...document.querySelectorAll('#${list} .is-gear')].map(card=>card.querySelector('.entry-name').textContent+': '+(card.querySelector('.gear-options strong')?.textContent||''))`);
-    assert.ok((await cards('edgesList')).includes('Skill Stunt: Charm, Haggle'));
+    const edges = await site.run("[...document.querySelectorAll('#edgesList .is-gear')].map(card=>card.querySelector('strong').textContent+': '+(card.querySelector('.deck-line b')?.textContent||''))");
+    assert.ok(edges.includes('Skill Stunt: Charm, Haggle'));
+    await site.run("[...document.querySelectorAll('#edgesList .is-gear')].find(card=>/Haggle/.test(card.textContent)).querySelector('button').click()");
     assert.ok((await cards('featuresList')).includes('Signature Move: Tackle, +1 Speed'));
-    assert.equal(await site.run("document.querySelectorAll('.is-gear .entry-remove,.is-gear select,.is-gear input').length"), 0, 'nothing to change here');
+    assert.equal(await site.run("document.querySelectorAll('.is-gear [data-remove],.is-gear select,.is-gear input').length"), 0, 'nothing to change here');
     await site.run("[...document.querySelectorAll('#edgesList [data-edit-custom-equipment=\"gear-5\"]')][0].click()");
     assert.equal(await site.run("$('equipmentEditorName').value"), 'Running Shoes');
     await site.run("$('equipmentCardDialog').close();unequipSlot('feet');state.equipmentCards=cardsBefore;refreshEquipmentEffects();undefined");

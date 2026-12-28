@@ -8,15 +8,6 @@ function skillGroups(){return {
  ]},
  Spirit:{icon:'✦',tint:'rgba(184,143,111,.58)',skills:['Command','Charm','Focus','Intuition']}
 };}
-function skillIcon(name){
- const icons={
- Acrobatics:'🤸',Athletics:'🏃',Combat:'⚔️',Intimidate:'🗯️',Stealth:'🌙',Survival:'🔥',
- 'General Education':'📚','Medicine Education':'⚕️','Occult Education':'🔮','Pokémon Education':'◉','Technology Education':'⚙️',
- Guile:'🎭',Perception:'👁️',Charm:'💠',Command:'📯',Focus:'🧘',Intuition:'✨'
- };
- return icons[name]||'✦';
-}
-
 function renderSkills(){
  const facts={effects:skillEdgeEffects(),counts:effectRanks(),gained:equipmentEffects().skillRanks},{bonuses}=skillCheckBonuses();
  const group=([category,{icon,tint,skills}])=>`<div class="skill-category">
@@ -38,7 +29,7 @@ function skillRow(name,tint,bonus,{effects,counts,gained}){
  const skillId=catalogFor('skills').find(skill=>skill.name===name)?.id;
  return `<div class="${look}" style="--skill-tint:${tint}">
   <div class="skill-line">
-   <span class="skill-icon" aria-hidden="true">${skillIcon(name)}</span>
+   <span class="skill-icon" aria-hidden="true">${gameIcon(iconName('skills',skillId))}</span>
    <span class="skill-name"><button type="button" class="feature-rules-link" data-skill-rules="${esc(skillId)}"
     aria-label="Read the rules of ${esc(name)}">${name}</button></span>
    <span class="skill-dice" title="Roll this many d6 for the Skill Check">${dice>own?gearTag:''}${dice}d6${bonus?bonusTag:''}</span>

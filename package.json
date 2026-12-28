@@ -1,12 +1,13 @@
 {
   "name": "ptu-trainer-sheet",
-  "version": "0.4.221",
+  "version": "0.4.222",
   "private": true,
   "description": "A browser-based Pokémon Tabletop United 1.05 Trainer Sheet.",
   "scripts": {
     "check": "npm run check:data && node scripts/check-syntax.js",
     "test": "node --test tests/*.test.js",
     "build:data": "node scripts/build-catalog.js",
+    "build:icons": "node scripts/build-icons.js",
     "check:data": "node scripts/build-catalog.js --check",
     "build:pages": "node scripts/build-pages.js",
     "compare:reference": "node scripts/compare-reference.js",
