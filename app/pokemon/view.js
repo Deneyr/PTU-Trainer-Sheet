@@ -31,14 +31,19 @@ function learnedElements(kind,links){
 // ---------- Features that change the Pokémon of the Trainer
 
 // Options chosen on the sheet with the Class of a Feature, or with the Feature itself.
-function chosenWith(item){
+function chosenWith(item,entries=entriesOfFeature(item)){
  const cls=catalogFor('classes').find(entry=>entry.id===item.classId);
  if(cls)return state.classes.filter(entry=>classOf(entry)?.id===cls.id).flatMap(entry=>classChoiceOptions(cls,entry)).map(option=>option.name);
- return state.features.filter(entry=>featureOf(entry)?.id===item.id).map(entry=>entry.choice).filter(Boolean);
+ return entries.map(entry=>entry.choice).filter(Boolean);
 }
 // The Features of the Trainer that always change their Pokémon: [{element, chosen}].
-function alwaysOnPokemon(owned=ownedFeatureIds()){
+function alwaysOnPokemon(owned){
  return [...owned].map(listFeature).filter(item=>item?.onPokemon?.always).map(element=>({element,chosen:chosenWith(element)}));
+}
+// With those that the gear worn gives.
+function activeOnPokemon(){
+ const ofGear=gearElements().filter(({item})=>item.onPokemon?.always).map(({item,entry})=>({element:item,chosen:chosenWith(item,[entry])}));
+ return [...alwaysOnPokemon(ownedFeatureIds()),...ofGear];
 }
 // What an element of the catalogue gives (relations.grants).
 function grantsOf(id){return window.PTU_CATALOG.relations.grants[id]||[];}
@@ -53,7 +58,7 @@ function ownedPokemonFacts(item){
 // ---------- What the sheet shows about a Pokémon
 
 // Everything the sheet shows about a Pokémon, from its record. A species that only another rules version has is still shown, and flagged.
-function pokemonView(pokemon,always=alwaysOnPokemon()){
+function pokemonView(pokemon,always=activeOnPokemon()){
  const link={id:pokemon.speciesId,name:pokemon.speciesName},current=listElement('species',link);
  const species=current||window.PTUVersionEngine.findElement(rulesCatalog,['species'],link);
  const nature=catalogFor('natures').find(entry=>entry.id===pokemon.nature);

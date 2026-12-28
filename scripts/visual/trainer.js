@@ -54,7 +54,12 @@ const trainer = {
     edge('groomer'), edge('acrobat'), edge('power-boost'), edge('elemental-connection', { type: 'Fire' }), edge('kip-up', { takenAt: LEVEL })
   ],
   equipmentCards: [
-    { id: 'gear-1', name: 'Dark Vision Goggles', description: 'Found in the ruins under the lighthouse.', categoryId: 'head', bonuses: [] },
+    { id: 'gear-1', name: 'Dark Vision Goggles', description: 'Found in the ruins under the lighthouse.', categoryId: 'head', bonuses: [],
+      gives: [
+        { kind: 'edge', id: 'wallrunner', name: 'Wallrunner' },
+        { kind: 'edge', id: 'skill-enhancement', name: 'Skill Enhancement', options: { skillNameA: 'Stealth', skillNameB: 'Acrobatics' } },
+        { kind: 'feature', id: 'fighter-s-versatility', name: 'Fighter’s Versatility', options: { statChoice: 'Attack' } }
+      ] },
     { id: 'gear-2', name: 'Light Armor', description: '', categoryId: 'body', bonuses: [{ stat: 'Defense', value: 2 }], itemId: 'light-armor' },
     { id: 'gear-3', name: 'Hunting Bow of the Long Forest', description: 'Carved by its owner.', categoryId: 'mainHand', bonuses: [], weapon: { type: 'Long-Ranged Weapon', arcane: false, moves: [] } },
     { id: 'gear-4', name: 'Focus (Speed)', description: '', categoryId: 'accessory', bonuses: [{ stat: 'Speed', value: 5 }],

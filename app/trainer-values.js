@@ -27,9 +27,10 @@ function skillEdgeEffects(){
  skillEdgeEffects.last={key,edges,effects};
  return effects;
 }
-// The flat bonuses of the Skill Checks, from the Edges and the equipped gear.
+// The flat bonuses of the Skill Checks, from the Edges and the equipped gear. Its issues follow the entries, then the Edges of the gear.
 function skillCheckBonuses(){
- const result=window.PTUSkillEdgeEngine.calculateBonuses(edgesInRules(),state.level,SKILLS,catalogFor('edges'));
+ const edges=[...edgesInRules(),...gearEntries('edges')];
+ const result=window.PTUSkillEdgeEngine.calculateBonuses(edges,state.level,SKILLS,catalogFor('edges'));
  return {...result,bonuses:window.PTUEquipmentEngine.addSkillBonuses(result.bonuses,equipmentEffects().skillBonuses)};
 }
 // The Rank used by the rules and the prerequisites, from 1 to 6. effects: to give when several Skills are read, as they are long to work out.
@@ -40,9 +41,12 @@ function rank(name,effects=skillEdgeEffects()){
 // figures, never for what asks for a Rank, such as a prerequisite or the Moves of a Weapon.
 function wornRank(name,own=rank(name),gained=equipmentEffects().skillRanks){return window.PTUEquipmentEngine.raisedRank(own,gained[name]);}
 // The same again, except that a Virtuoso Skill counts as 8: only for what scales with a Rank.
-function effectRanks(){
- const gained=equipmentEffects().skillRanks;
- return Object.fromEntries(Object.entries(skillEdgeEffects().effectRanks).map(([name,own])=>[name,wornRank(name,own,gained)]));
+function effectRanks(){return virtuosoOfGear().ranks;}
+// These Ranks, with the Virtuoso Edges that the gear gives, and what is wrong with them.
+function virtuosoOfGear(){
+ const gained=equipmentEffects().skillRanks,own=Object.entries(skillEdgeEffects().effectRanks);
+ const worn=Object.fromEntries(own.map(([name,value])=>[name,wornRank(name,value,gained)]));
+ return window.PTUSkillEdgeEngine.addVirtuoso(gearEntries('edges'),worn);
 }
 function virtuosoText(counted,dice){
  return `Virtuoso: counts as Rank ${counted} for the Features and effects that depend on this Skill Rank. Skill Checks still roll ${dice}d6.`;
@@ -133,9 +137,7 @@ function maxHP(){return window.PTUTrainerEngine.hitPoints(state.level,effectiveS
 function effectiveMaxHP(){return window.PTUTrainerEngine.injuredHitPoints(maxHP(),state.injuries);}
 function apMax(){return window.PTUTrainerEngine.actionPoints(state.level);}
 function trainerCapabilities(){
- const edges=catalogFor('edges').filter(item=>state.edges.some(entry=>sameName(entry?.name,item.name)));
- const features=[...ownedFeatureIds()].map(listFeature);
- const sources=[...edges,...features,...trainerAbilities().keys(),...trainerMoves().keys(),equipmentEffects()];
+ const sources=[...activeElements(),...trainerAbilities().keys(),...trainerMoves().keys(),equipmentEffects()];
  return window.PTUCapabilityEngine.calculate(effectRanks(),sources,trainerEvasion(effectiveStats()));
 }
 // Abilities such as Instinct and the equipped gear add to the Evasion that the Stats give.

@@ -118,5 +118,17 @@
     });
     return {bonuses,issues};
   }
-  root.PTUSkillEdgeEngine={calculate,calculateBonuses,RANKS};
+  /* The Virtuoso Edges that something else than an Edge slot gives, such as gear: {ranks, issues}. ranks: {Skill: Rank} that these Skills
+   * count as. The Edge asks for a Skill at Master Rank (Core p. 52), whatever its other prerequisites. */
+  function addVirtuoso(edges,ranks){
+    const raised={...ranks},issues={};
+    edges.forEach(({name,skillName},index)=>{
+      if(name!==VIRTUOSO)return;
+      if(raised[skillName]===VIRTUOSO_RANK)issues[index]=`Virtuoso already applies to ${skillName}.`;
+      else if(raised[skillName]!==RANKS.length)issues[index]=`Requires ${skillName||'a Skill'} at Master Rank.`;
+      else raised[skillName]=VIRTUOSO_RANK;
+    });
+    return {ranks:raised,issues};
+  }
+  root.PTUSkillEdgeEngine={calculate,calculateBonuses,addVirtuoso,RANKS};
 })(typeof window!=='undefined'?window:globalThis);

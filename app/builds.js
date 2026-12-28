@@ -11,7 +11,8 @@ function renderEntries(type){
  const scroll=captureRenderScroll(),{isShown,draw}=BUILD_LISTS[type],problems=type==='edges'?skillEdgeProblems():[];
  fillNameList(type);
  const entries=state[type].map((entry,index)=>({entry,index})).filter(({entry})=>isShown(entry));
- draw(entries.map(({entry,index})=>judgeEntry(type,entry,index,problems[index])));
+ const ofGear=type==='edges'?gearEdgeProblems():[],judgedGear=gearEntries(type).map((entry,index)=>judgeGearEntry(type,entry,ofGear[index]));
+ draw([...entries.map(({entry,index})=>judgeEntry(type,entry,index,problems[index])),...judgedGear]);
  renderValidation(type);
  if(type==='classes'){renderValidation('features');renderProfile();}
  else renderProgressionCounts();
@@ -47,6 +48,14 @@ function judgeEntry(type,entry,index,edgeProblem=''){
   outOfRules:!item&&isOutOfRules(type,entry)
  };
 }
+// The same for an Edge or a Feature that the gear worn gives: it ignores the prerequisites and the Level, and has no place in the state.
+function judgeGearEntry(type,entry,edgeProblem=''){
+ const item=namedItem(type,entry);
+ return {
+  type,entry,index:-1,item,orphan:false,edgeProblem,check:{ok:true,unknown:false},tooEarly:false,
+  options:optionProblems(type,item,entry),outOfRules:false
+ };
+}
 // A Class gives the picks of its root Feature.
 function entryPickProblems(type,item,entry){
  if(type==='edges'||!item)return [];
@@ -77,9 +86,11 @@ function entryCard(judged,content){
   isClass?'class-entry-card':'build-card',
   type==='edges'&&item?.category==='Skill'&&'skill-edge-entry',
   isInvalidEntry(judged)&&'is-invalid',
-  type!=='edges'&&needsReview(judged)&&'needs-review'
+  type!=='edges'&&needsReview(judged)&&'needs-review',
+  judged.entry.gear&&'is-gear'
  );
- const header=isClass?classCardHeader(judged):`<div class="entry-row">${entryName(judged)}${removeButton(judged)}</div>`;
+ const button=judged.entry.gear?editGearButton:removeButton;
+ const header=isClass?classCardHeader(judged):`<div class="entry-row">${entryName(judged)}${button(judged)}</div>`;
  return `<article class="${look}">${header}${entrySource(judged)}${outOfRulesNotice(judged)}${content}</article>`;
 }
 // Its name can be typed until the catalogue knows it.
@@ -93,8 +104,14 @@ function entryName({type,entry,index,item,outOfRules}){
 function removeButton({type,index}){
  return `<button class="entry-remove" data-remove="${type}" data-index="${index}" aria-label="Remove ${BUILD_LISTS[type].label}">×</button>`;
 }
+// What gear gives goes with it: its card is where it is changed.
+function editGearButton({entry:{gear,gearId}}){
+ return `<button type="button" class="custom-equipment-edit" data-edit-custom-equipment="${esc(gearId)}"
+  aria-label="Edit ${esc(gear)}">EDIT ITEM</button>`;
+}
 // Where an entry that uses no slot comes from.
 function entrySource({entry,item}){
+ if(entry.gear)return `<p class="entry-source">✦ GIVEN BY ${esc(entry.gear.toUpperCase())} · WHILE WORN · NO SLOT USED</p>`;
  if(entry.grantedBy)return `<p class="entry-source">GIVEN BY ${esc((listFeature(entry.grantedBy)?.name||'').toUpperCase())} · NO SLOT USED</p>`;
  const isFree=item?.category==='Training'&&entry===freeTrainingEntry();
  return isFree?'<p class="entry-source">FREE TRAINING FEATURE · PREREQUISITES IGNORED</p>':'';
@@ -113,19 +130,26 @@ function levelWarning({item,tooEarly,edgeProblem}){
  const isReported=item?.category==='Skill'&&/\bTrainer Level\b/i.test(edgeProblem);
  return tooEarly&&!isReported?problemLine(`Requires Trainer Level ${requiredLevel(item)}; current level is ${state.level}.`):'';
 }
+// How many entries a category has, with those of the gear on a line of their own. text(count): the words for the others.
+function entryCount(entries,text){
+ const fromGear=entries.filter(({entry})=>entry.gear).length;
+ return text(entries.length-fromGear)+(fromGear?`<br>${fromGear} BY GEAR`:'');
+}
 // The card of a General Feature, or of an Edge that isn't a Skill Edge. fields: what the player chooses before its details.
+// What gear gives has nothing to choose here.
 function elementCard(judged,fields=''){
  const {type,entry,index,item}=judged;
  if(!item)return entryCard(judged,'');
  const line=(label,text)=>text?`<small>${label} · ${esc(text)}</small>`:'';
  const group=String(item.category||item.group||type).toUpperCase(),tags=(item.tags||[]).map(tag=>`[${tag}]`).join(' ');
- const ranks=type==='features'?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index)+featurePickControls(item,entry):'';
+ const isChosenHere=type==='features'&&!entry.gear;
+ const ranks=isChosenHere?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index)+featurePickControls(item,entry):'';
  return entryCard(judged,`<div class="entry-detail">
    <span>${esc(group)} · ${esc(pageReference(item).toUpperCase())}</span>
    <p>${esc(rulesText(item))}</p>
    ${type==='edges'?edgeNote(item):''}${fields}
    ${line('ACTIVATION',item.activation)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line('TAGS',tags)}
-   ${ranks}${choiceControl(item,entry,type,index)}${rulesButton(item)}
+   ${ranks}${entry.gear?gearOptionsLine(judged):choiceControl(item,entry,type,index)}${rulesButton(item)}
    ${line('PREREQUISITES',item.prerequisites||'See source entry')}
   </div>${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}`);
 }

@@ -34,23 +34,35 @@
   /* What the player writes that a card gives, besides its Stats: {kind, name, id, value, terrains}.
    *   skill: the name of the Skill, and the Ranks it gains (value)
    *   ability, move, capability: the element of the catalogue, by its id. A Capability with a figure has the value added to it,
-   *   and Naturewalk its terrains. */
-  const GIFT_KINDS = ['skill', 'capability', 'ability', 'move'];
+   *   and Naturewalk its terrains.
+   *   edge, feature: the same, with the options that it asks for, kept as in an entry of the save: {statChoice: 'Attack'} */
+  const GIFT_KINDS = ['skill', 'capability', 'ability', 'move', 'edge', 'feature'];
+  const OPTION_KEY = /^(choice\d?|statChoice|type|skillName[AB]?|skillCategory)$/;
+  function normalizeOptions(options) {
+    const isWritten = ([key, value]) => OPTION_KEY.test(key) && typeof value === 'string' && value.trim();
+    return Object.fromEntries(Object.entries(options && typeof options === 'object' ? options : {}).filter(isWritten)
+      .map(([key, value]) => [key, value.trim().slice(0, MAX_NAME_LENGTH)]));
+  }
   const isWhole = (value, max) => Number.isInteger(value) && value >= 1 && value <= max;
   function normalizeGift(gift) {
-    const { kind, name, id, value, terrains } = gift && typeof gift === 'object' ? gift : {};
+    const { kind, name, id, value, terrains, options } = gift && typeof gift === 'object' ? gift : {};
     if (!GIFT_KINDS.includes(kind) || typeof name !== 'string' || !name.trim()) return null;
     const known = { kind, name: name.trim().slice(0, MAX_NAME_LENGTH) };
     // From Pathetic to Master, a Skill gains 5 Ranks at most.
     if (kind === 'skill') return isWhole(value, RANKS.length - 1) ? { ...known, value } : null;
     if (typeof id !== 'string' || !ID.test(id)) return null;
+    if (kind === 'edge' || kind === 'feature') {
+      const chosen = normalizeOptions(options);
+      return { ...known, id, ...(Object.keys(chosen).length && { options: chosen }) };
+    }
     const named = Array.isArray(terrains) ? terrains.filter(terrain => typeof terrain === 'string').map(terrain => terrain.slice(0, 40)) : [];
     return { ...known, id, ...(isWhole(value, MAX_BONUS) && { value }), ...(named.length && { terrains: named }) };
   }
-  // Each Skill and each element is given once by a card.
+  // Each Skill and each element is given once by a card, except an Edge or a Feature with other options.
   function normalizeGifts(value) {
     const gifts = (Array.isArray(value) ? value : []).map(normalizeGift).filter(Boolean);
-    const isFirst = (gift, index) => gifts.findIndex(({ kind, id, name }) => kind === gift.kind && (id || name) === (gift.id || gift.name)) === index;
+    const keyOf = ({ kind, id, name, options }) => JSON.stringify([kind, id || name, options]), keys = gifts.map(keyOf);
+    const isFirst = (gift, index) => keys.indexOf(keys[index]) === index;
     return gifts.filter(isFirst).slice(0, MAX_GIFTS);
   }
 
@@ -165,20 +177,24 @@
       skillRanks: sums(gifts('skill'), gift => gift.name),
       capabilityBonuses: sums(capabilities.filter(({ id }) => figureOf(id)), ({ id }) => figureOf(id)),
       capabilities: capabilities.filter(({ id }) => !figureOf(id)).map(({ id, terrains }) => ({ capability: id, ...(terrains && { terrains }) })),
-      abilities: gifts('ability').map(({ id }) => id), moves: gifts('move').map(({ id }) => id)
+      abilities: gifts('ability').map(({ id }) => id), moves: gifts('move').map(({ id }) => id),
+      edges: gifts('edge').map(({ id, options }) => ({ edge: id, options })), features: gifts('feature').map(({ id, options }) => ({ feature: id, options }))
     };
   }
-  // The Abilities, Moves and Special Capabilities of these effects. Those that last for a time stay in the text of the item.
-  function givenElements({ abilities = [], moves = [], capabilities = [] }) {
+  // The elements that these effects give. The Capabilities that last for a time stay in the text of the item.
+  function givenElements({ abilities = [], moves = [], capabilities = [], edges = [], features = [] }) {
     return [
       ...abilities.map(id => ({ kind: 'ability', id })), ...moves.map(id => ({ kind: 'move', id })),
-      ...capabilities.filter(({ temporary }) => !temporary).map(({ capability, terrains }) => ({ kind: 'capability', id: capability, ...(terrains && { terrains }) }))
+      ...capabilities.filter(({ temporary }) => !temporary).map(({ capability, terrains }) => ({ kind: 'capability', id: capability, ...(terrains && { terrains }) })),
+      ...edges.map(({ edge, options = {} }) => ({ kind: 'edge', id: edge, options })),
+      ...features.map(({ feature, options = {} }) => ({ kind: 'feature', id: feature, options }))
     ];
   }
   /* What the gear worn gives in all. equipped: [{card, item}], in the order of the slots. figureOf(id): the figure that a Capability
    * raises, or undefined for a Special one. Of the items sharing a `unique` name, such as the Focus (Core p. 295), only the first one
    * applies; the cards of the others are listed in `ignored`, and only give what the player wrote on them.
-   * given: [{kind, id, terrains, source, byWeapon}], the elements with the name of the card that gives each one. */
+   * given: [{kind, id, terrains, options, source, cardId, byWeapon}], the elements with the name and the id of the card that gives each
+   * one. */
   function equipmentEffects(equipped, figureOf = () => undefined) {
     const total = {
       stats: Object.fromEntries(STAT_NAMES.map(stat => [stat, 0])), evasion: 0, damageReduction: 0, capabilityBonuses: {}, skillRanks: {}, skillBonuses: [],
@@ -193,7 +209,7 @@
       add(total.capabilityBonuses, effects.capabilityBonuses);
       add(total.skillRanks, effects.skillRanks);
       if (skillBonus) total.skillBonuses.push(skillBonus);
-      total.given.push(...givenElements(effects).map(element => ({ ...element, source: card.name, byWeapon: Boolean(card.weapon) })));
+      total.given.push(...givenElements(effects).map(element => ({ ...element, source: card.name, cardId: card.id, byWeapon: Boolean(card.weapon) })));
     };
     equipped.forEach(({ card, item }) => {
       const effects = itemEffects(card, item), { unique } = effects, isIgnored = Boolean(unique) && seen.has(unique);
@@ -232,7 +248,7 @@
       ...Object.entries(capabilityBonuses).map(([name, value]) => label('CAPABILITIES', `${signed(value)} ${capabilityName(name)}`))
     ].filter(Boolean);
   }
-  // The elements that the item of a card gives: [{kind, id, terrains}].
+  // The elements that the item of a card gives: [{kind, id, terrains, options}].
   function itemElements(card, item) { return givenElements(itemEffects(card, item)); }
 
   // AC, Damage Base and Range of an attack used with a Weapon. Worn on the feet, it has 1 more AC (Core p. 287).

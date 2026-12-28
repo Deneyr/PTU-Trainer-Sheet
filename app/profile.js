@@ -8,11 +8,13 @@ function renderProfile(){
   ?`<img src="${esc(state.avatarData)}" alt="Trainer portrait">`
   :'<div class="avatar-symbol">＋</div><span>SET TRAINER PORTRAIT</span>';
  $('profileMoney').textContent=`$${Number(state.money??5000).toLocaleString('en-US')}`;
- $('hudFeatures').innerHTML=profileTags(profileFeatures().filter(isNamed),'NO FEATURES SELECTED');
- $('hudEdges').innerHTML=profileTags(state.edges.filter(isNamed),'NO EDGES SELECTED');
- const abilities=[...trainerAbilities()].map(([element,sources])=>({element,sources}));
+ const features=[...profileFeatures().filter(isNamed),...gearEntries('features'),...featuresGivenByGear()];
+ $('hudFeatures').innerHTML=profileTags(features,'NO FEATURES SELECTED');
+ $('hudEdges').innerHTML=profileTags([...state.edges.filter(isNamed),...gearEntries('edges')],'NO EDGES SELECTED');
+ const lasting=trainerAbilities(false),lastingCapabilities=trainerSpecialCapabilities(false);
+ const abilities=[...trainerAbilities()].map(([element,sources])=>({element,sources,isGear:!lasting.has(element)}));
  const capabilities=[...trainerSpecialCapabilities()].map(([element,{sources,terrains}])=>
-  ({element,sources,label:capabilityLabel(element,terrains)}));
+  ({element,sources,label:capabilityLabel(element,terrains),isGear:!lastingCapabilities.has(element)}));
  $('hudAbilities').innerHTML=profileLinks('ability',abilities,'NO ABILITIES');
  $('hudCapabilities').innerHTML=profileLinks('capability',capabilities,'NO SPECIAL CAPABILITIES');
 }
@@ -30,18 +32,21 @@ function profileFeatures(){
  }
  return shown;
 }
+// What only the gear worn gives is blue, as on the Combat Stats and the Skill Matrix.
 function profileTags(entries,empty){
  const {maxRank,rankOf}=window.PTUFeatureEngine;
  const tag=entry=>{
   const item=listFeature(entry.featureId)||namedItem('features',entry),ranks=maxRank(item)>1?` ${rankOf(item,entry)}`:'';
-  return `<span class="summary-tag">${esc(dotted(String(entry.name).trim()+ranks,entry.specialization))}</span>`;
+  const {gear}=entry,label=esc(dotted(String(entry.name).trim()+ranks,entry.specialization));
+  return `<span class="${classNames('summary-tag',gear&&'is-gear')}"${gear?` title="Given by ${esc(gear)}"`:''}>${gear?'✦ ':''}${label}</span>`;
  };
  return entries.map(tag).join('')||`<span class="summary-empty">${empty}</span>`;
 }
-// Tags that open the rules of an element. links: [{element, sources, label}].
+// Tags that open the rules of an element. links: [{element, sources, label, isGear}].
 function profileLinks(kind,links,empty){
- const tag=({element,sources,label=element.name})=>`<button type="button" class="summary-tag" data-${kind}-rules="${esc(element.id)}"
-  title="Given by ${esc(sources.join(', '))}" aria-label="Read the rules of ${esc(label)}">${esc(label)}</button>`;
+ const tag=({element,sources,label=element.name,isGear})=>`<button type="button" class="${classNames('summary-tag',isGear&&'is-gear')}"
+  data-${kind}-rules="${esc(element.id)}" title="Given by ${esc(sources.join(', '))}"
+  aria-label="Read the rules of ${esc(label)}">${isGear?'✦ ':''}${esc(label)}</button>`;
  return links.map(tag).join('')||`<span class="summary-empty">${empty}</span>`;
 }
 

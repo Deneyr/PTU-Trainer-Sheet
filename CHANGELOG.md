@@ -1,3 +1,7 @@
+## v0.4.221
+- A gear card can give Edges and General Features while it is worn, with ＋ EDGE and ＋ FEATURE in its editor. What they ask for (the Skills of Skill Enhancement, the Stat of Fighter’s Versatility, a Type…) is chosen under their name, and stays with the card. The items of a rules version can give some too.
+- They apply in full, whatever their prerequisites, and use no slot: Stats, Capabilities, Moves, bonuses to Skill Checks, STAB, Experience, eggs, captures, and what a Feature always changes on the Pokémon. They never meet a prerequisite, and give nothing more to a Trainer who has them already, unless they can be taken several times.
+- They are listed in their category on the Edges and Classes tabs, on a blue card that names its item, with EDIT ITEM to open it. On the Trainer tab, what only gear gives is blue with a ✦, the Abilities and Special Capabilities included.
 ## v0.4.220
 - A gear card can give more than Stats: Skill Ranks, Capabilities (a figure, or a Special one such as Naturewalk with its terrains), Abilities and Moves. They are written in the editor of the card, in one list with the Stats, and only count while the card is worn.
 - The Ranks that gear gives are shown in the Skill Matrix after those of the Edges, in the blue of the gear on the Combat Stats, with how many there are beside the dice. They go up to Master whatever the Level, and raise the dice, the Capabilities and the Struggle Attacks.

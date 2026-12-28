@@ -50,7 +50,7 @@ function edgeCategory(category,entries){
  const cards=category==='Skill'?skillEdgeGroups(own):own.map(edgeCard).join('');
  const empty=`<div class="build-group-empty"><span>${icon}</span><strong>NO ${category.toUpperCase()} EDGES</strong></div>`;
  return buildGroup({
-  icon,subtitle,title:`${category} Edges`,count:`${own.length} ACQUIRED`,body:cards||empty,look:`edge-category-${tone}`
+  icon,subtitle,title:`${category} Edges`,count:entryCount(own,count=>`${count} ACQUIRED`),body:cards||empty,look:`edge-category-${tone}`
  });
 }
 // The Edges that raise a Skill form a chain for each Skill, from Basic to Master. The others follow.
@@ -83,12 +83,13 @@ function skillEdgeChain(skill,steps){
 function edgeCard(judged){
  const {item}=judged;
  if(item?.category==='Skill')return entryCard(judged,skillEdgeContent(judged));
- const asksType=item?.name==='Elemental Connection';
+ const asksType=item?.name==='Elemental Connection'&&!judged.entry.gear;
  return elementCard(judged,asksType?elementalTypeField(judged):'');
 }
 function edgeNote({note}){return note?`<small class="edge-note">NOTE · ${esc(note)}</small>`:'';}
 function skillEdgeContent(judged){
  const {entry,index,item,edgeProblem}=judged;
+ const fields=entry.gear?gearOptionsLine(judged):skillEdgeFields(judged)+choiceControl(item,entry,'edges',index);
  return `<div class="skill-edge-card-top">
    <span class="skill-edge-icon" aria-hidden="true">${SKILL_EDGE_ICONS[item.name]||'✦'}</span>
    <div class="skill-edge-title">
@@ -98,8 +99,8 @@ function skillEdgeContent(judged){
    <span class="skill-edge-check" aria-label="Acquired">✓</span>
   </div>
   <p class="skill-edge-summary">${esc(rulesText(item))}</p>
-  ${edgeNote(item)}${skillEdgeFields(judged)}${choiceControl(item,entry,'edges',index)}
-  <div class="skill-edge-footer"><span>${esc(pageReference(item))}</span><span>ACQUIRED</span></div>
+  ${edgeNote(item)}${fields}
+  <div class="skill-edge-footer"><span>${esc(pageReference(item))}</span><span>${entry.gear?'WHILE WORN':'ACQUIRED'}</span></div>
   ${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}
   ${edgeProblem?`<div class="skill-edge-invalid">${esc(edgeProblem)}</div>`:''}`;
 }

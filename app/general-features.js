@@ -20,7 +20,7 @@ function drawGeneralFeatures(entries){
  const groups=Object.entries(FEATURE_CATEGORIES).map(([category,{icon,subtitle}])=>{
   const own=entries.filter(({item,orphan})=>(!orphan&&item?.category||'Other')===category);
   if(!own.length)return '';
-  const count=`${own.length} FEATURE${own.length===1?'':'S'}`;
+  const count=entryCount(own,number=>`${number} FEATURE${number===1?'':'S'}`);
   return buildGroup({icon,subtitle,title:category,count,body:own.map(judged=>elementCard(judged)).join('')});
  });
  $('featuresList').innerHTML=groups.join('')||`<div class="build-group-empty">

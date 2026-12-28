@@ -33,7 +33,7 @@ function sheet(records, rulesVersion = 'base', trainer = {}, { features = [], cl
   const context = {
     refreshPrerequisiteViews() {}, updatePokemon, localStorage: { getItem: () => statOrder },
     window: { PTU_CATALOG: rules, PTUPokemonEngine: globalThis.PTUPokemonEngine, PTUVersionEngine: globalThis.PTUVersionEngine, PTUItemEngine: globalThis.PTUItemEngine, PTUPrerequisiteEngine: globalThis.PTUPrerequisiteEngine, PTUSpecializationEngine: globalThis.PTUSpecializationEngine }, trainerHasCapability: name => name in trainer ? trainer[name] : false, rulesCatalog: catalog,
-    equippedGear: () => gear.map(id => ({ item: rules.items.find(item => item.id === id) })), acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
+    equipmentEffects: () => ({ given: [] }), equippedGear: () => gear.map(id => ({ item: rules.items.find(item => item.id === id) })), acquiredFeatureIds: () => new Set(features), ownedFeatureIds: () => new Set(features), rank: name => ranks[name] || 2,
     STAT_NAMES: [...globalThis.PTUPokemonEngine.STATS], STAT_LABELS: { HP: 'HP', Attack: 'ATT', Defense: 'DEF', 'Special Attack': 'SP. ATK', 'Special Defense': 'SP. DEF', Speed: 'SPD' },
     esc: text => String(text ?? '').replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`), rulesVersionName: id => id,
     state: { rulesVersion, classes, edges, features: features.map(featureId => ({ featureId })), pokemon: records, pokemonParty: records.map(record => record.id), pokemonStorage: [] }

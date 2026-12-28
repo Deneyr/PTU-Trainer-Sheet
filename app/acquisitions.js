@@ -46,10 +46,11 @@ function classLabel(classEntry){
 // "Mark each Feature down by the specialization it’s currently applying to" (Core p. 58).
 function featureLabel(item,entry){return [item?.name||String(entry?.name||'').trim(),entry?.specialization].filter(Boolean).join(' · ');}
 // Features given by acquired ones, without using a Feature slot: Map of granted id → source id.
-function grantedFeatureIds(acquired=acquiredFeatureIds()){
+// owned: the Features that qualify for one given “if qualified”.
+function grantedFeatureIds(acquired=acquiredFeatureIds(),owned=acquired){
  const entriesOf=id=>state.classes.filter(entry=>sameName(entry.name,listFeature(id)?.className));
  const choicesFor=id=>entriesOf(id).flatMap(entry=>classChoiceOptions(classOf(entry),entry)).map(option=>option.name);
- const isQualified=id=>prereqStatus(listFeature(id),{ownedIds:acquired}).ok;
+ const isQualified=id=>prereqStatus(listFeature(id),{ownedIds:owned}).ok;
  return window.PTUFeatureEngine.grantedFeatures(acquired,window.PTU_CATALOG.relations?.grants,choicesFor,isQualified);
 }
 function ownedFeatureIds(scope){const acquired=acquiredFeatureIds(scope);return new Set([...acquired,...grantedFeatureIds(acquired).keys()]);}

@@ -395,6 +395,38 @@ test('the page in a browser', { skip }, async t => {
     await site.run("unequipSlot('feet');state.equipmentCards=cardsBefore;renderEquipment();undefined");
   });
 
+  await t.test('a gear card gives Edges and Features, shown in blue in their category', async () => {
+    await open('equipment', 1440);
+    const press = kind => site.run(`document.querySelector('[data-add-gift="${kind}"]').click()`);
+    const write = (selector, value) => site.run(`(field=>{field.value=${JSON.stringify(value)};field.dispatchEvent(new Event('change',{bubbles:true}));})($('equipmentCardDialog').querySelector('${selector}'))`);
+    const save = () => site.run("(()=>{$('equipmentCardForm').requestSubmit();return $('equipmentCardDialog').open?$('equipmentEditorError').textContent:'';})()");
+    await site.run("window.cardsBefore=structuredClone(state.equipmentCards);openEquipmentEditor('gear-5')");
+    await press('edge');
+    await write('[data-gift-name="0"]', 'Basic Skills');
+    assert.match(await save(), /Basic Skills can’t be given by gear/);
+    await write('[data-gift-name="0"]', 'Skill Stunt');
+    assert.match(await save(), /Choose what Skill Stunt asks for/);
+    await write('[data-gift-option="0"][data-option-key="skillName"]', 'Charm');
+    await write('[data-gift-option="0"][data-option-key="choice"]', 'Haggle');
+    await press('feature');
+    await write('[data-gift-name="1"]', 'Signature Move');
+    await write('[data-option-key="statChoice"]', 'Speed');
+    await write('[data-gift-option="1"][data-option-key="choice"]', 'Tackle');
+    assert.equal(await save(), '');
+    assert.deepEqual(await site.run("state.equipmentCards.find(({id})=>id==='gear-5').gives"), [
+      { kind: 'edge', name: 'Skill Stunt', id: 'skill-stunt', options: { skillName: 'Charm', choice: 'Haggle' } },
+      { kind: 'feature', name: 'Signature Move', id: 'signature-move', options: { statChoice: 'Speed', choice: 'Tackle' } }
+    ]);
+    await site.run("equipGearCard('gear-5');activateTab('skillsAndEdges')");
+    const cards = list => site.run(`[...document.querySelectorAll('#${list} .is-gear')].map(card=>card.querySelector('.entry-name').textContent+': '+(card.querySelector('.gear-options strong')?.textContent||''))`);
+    assert.ok((await cards('edgesList')).includes('Skill Stunt: Charm, Haggle'));
+    assert.ok((await cards('featuresList')).includes('Signature Move: Tackle, +1 Speed'));
+    assert.equal(await site.run("document.querySelectorAll('.is-gear .entry-remove,.is-gear select,.is-gear input').length"), 0, 'nothing to change here');
+    await site.run("[...document.querySelectorAll('#edgesList [data-edit-custom-equipment=\"gear-5\"]')][0].click()");
+    assert.equal(await site.run("$('equipmentEditorName').value"), 'Running Shoes');
+    await site.run("$('equipmentCardDialog').close();unequipSlot('feet');state.equipmentCards=cardsBefore;refreshEquipmentEffects();undefined");
+  });
+
   await t.test('the party has its storage beside it, then under it', async () => {
     await open('partyManagement', 1440);
     const [deck, storage] = await places('.party-deck-slots', '.pokemon-storage');

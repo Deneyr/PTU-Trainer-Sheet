@@ -9,11 +9,20 @@ function equippedGear(){
  return visibleSlotIds().map(slotId=>({slotId,card:state.equipmentCards.find(card=>card.id===state.equipmentLoadout[slotId])}))
   .filter(entry=>entry.card).map(entry=>({...entry,item:gearItem(entry.card)}));
 }
-function equipmentEffects(){return window.PTUEquipmentEngine.equipmentEffects(equippedGear(),id=>listElement('capability',{id})?.value);}
-// The Stat increases the player wrote on the cards, with those of the linked items.
+// A render reads it hundreds of times: it is worked out again only when the cards worn or the rules version change. Its result is
+// shared: never change it.
+function equipmentEffects(){
+ const worn=equippedGear(),rules=window.PTU_CATALOG,key=JSON.stringify(worn.map(({card})=>card)),last=equipmentEffects.last;
+ if(last?.key===key&&last.rules===rules)return last.effects;
+ const effects=window.PTUEquipmentEngine.equipmentEffects(worn,id=>listElement('capability',{id})?.value);
+ equipmentEffects.last={key,rules,effects};
+ return effects;
+}
+// The Stat increases the player wrote on the cards, with those of the linked items and of the Features that the gear gives.
 function equipmentStatBonuses(){
- const own=window.PTUEquipmentEngine.calculateBonuses(state.equipmentCards,state.equipmentLoadout,visibleSlotIds()),effects=equipmentEffects();
- return Object.fromEntries(STAT_NAMES.map(name=>[name,own[name]+effects.stats[name]]));
+ const own=window.PTUEquipmentEngine.calculateBonuses(state.equipmentCards,state.equipmentLoadout,visibleSlotIds());
+ const {stats}=equipmentEffects(),features=gearFeatureStats();
+ return Object.fromEntries(STAT_NAMES.map(name=>[name,own[name]+stats[name]+features[name]]));
 }
 
 function createCustomEquipmentId(){
@@ -25,9 +34,9 @@ function createCustomEquipmentId(){
 function getCustomEquipment(id){
  return state.equipmentCards.find(card=>card.id===id)||null;
 }
-const GIFT_GROUPS={skill:'SKILLS',ability:'ABILITIES',move:'MOVES',capability:'CAPABILITIES'};
+const GIFT_GROUPS={skill:'SKILLS',edge:'EDGES',feature:'FEATURES',ability:'ABILITIES',move:'MOVES',capability:'CAPABILITIES'};
 /* What a card gives, sorted by group: [{group, text, kind, element}]. First what the player wrote, then its book item and its Weapon.
- * kind and element: those of an element whose rules can be read. */
+ * kind and element: those of an element whose rules can be read. An Edge opens in the same window as a Feature. */
 function gearGifts(card){
  const {effectLabels,itemElements}=window.PTUEquipmentEngine,item=gearItem(card),weapon=card.weapon;
  const gifts=[
@@ -35,15 +44,17 @@ function gearGifts(card){
   ...effectLabels(card,item),...itemElements(card,item).map(elementGift)
  ];
  if(weapon)gifts.push({group:'ATTACKS',text:`${weapon.type}${weapon.arcane?' Arcane':''} Weapon`});
- const groups=['STATS','SKILLS','DEFENSE','CAPABILITIES','ABILITIES','MOVES','ATTACKS'];
+ const groups=['STATS','SKILLS','DEFENSE','CAPABILITIES','EDGES','FEATURES','ABILITIES','MOVES','ATTACKS'];
  return groups.flatMap(group=>gifts.filter(gift=>gift.group===group));
 }
 // An element that only another rules version has keeps its name, and gives nothing.
-function elementGift({kind,id,name,value,terrains}){
+function elementGift({kind,id,name,value,terrains,options}){
  const group=GIFT_GROUPS[kind];
  if(kind==='skill')return {group,text:window.PTUEquipmentEngine.ranksText(name,value)};
  const element=listElement(kind,{id});
  if(!element)return {group,text:`${name||id} (not in these rules)`};
+ const type=Object.keys(GEAR_ENTRY_KINDS).find(key=>GEAR_ENTRY_KINDS[key]===kind),chosen=type&&chosenOptionsText(type,element,options);
+ if(type)return {group,kind:'feature',element,text:element.name+(chosen?` (${chosen})`:'')};
  return {group,kind,element,text:`${element.value?`+${value||0} `:''}${capabilityLabel(element,terrains)}`};
 }
 // A line for each group: its name, then what the card gives, with a link to the rules of each element.

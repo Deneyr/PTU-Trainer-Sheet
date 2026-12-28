@@ -629,7 +629,8 @@ function loadVersion(dataDir, index) {
   function equippedIsValid({ equipped, slots, variants }) {
     if (equipped === undefined) return true;
     const whole = value => value === undefined || Number.isInteger(value);
-    const valid = ({ statBonus, unique, evasionBonus, damageReduction, capabilityBonuses = {}, capabilities: given, skillBonus, skillRanks = {}, abilities: givenAbilities = [], moves: givenMoves = [], ...unknown }) => !Object.keys(unknown).length && capabilityLinksAreValid(given)
+    const valid = ({ statBonus, unique, evasionBonus, damageReduction, capabilityBonuses = {}, capabilities: given, skillBonus, skillRanks = {}, abilities: givenAbilities = [], moves: givenMoves = [], edges: givenEdges = [], features: givenFeatures = [], ...unknown }) => !Object.keys(unknown).length && capabilityLinksAreValid(given)
+      && gearLinksAreValid('edge', givenEdges) && gearLinksAreValid('feature', givenFeatures)
       && Object.entries(skillRanks).every(([skill, value]) => SKILLS.includes(skill) && Number.isInteger(value) && value > 0)
       && givenAbilities.every(id => ids(abilities).has(id)) && givenMoves.every(id => ids(moves).has(id))
       && [statBonus, evasionBonus, damageReduction].every(whole) && (statBonus === undefined || variants === 'Stat') && [undefined, 'string'].includes(unique && typeof unique)
@@ -672,6 +673,15 @@ function loadVersion(dataDir, index) {
   function terrainsAreValid(id, terrains) {
     const known = capabilities.find(({ record }) => record.id === 'naturewalk')?.record.terrains || [];
     return id === 'naturewalk' ? Array.isArray(terrains) && terrains.length > 0 && terrains.every(name => known.includes(name)) : terrains === undefined;
+  }
+  /* Edges and General Features that an item gives: {edge: id, options: {skillName: Stealth}}. The options are those that an entry of the
+   * sheet keeps. The Edges that raise a Skill are written in skillRanks, and what a Feature lets pick is given directly. */
+  function gearLinksAreValid(kind, list) {
+    const isGivable = kind === 'edge' ? ({ name }) => !['Basic Skills', 'Adept Skills', 'Expert Skills', 'Master Skills'].includes(name)
+      : ({ category, picks }) => category !== 'Class Feature' && !picks;
+    const givable = ids((kind === 'edge' ? edges : features).filter(({ record }) => isGivable(record)));
+    const isOption = ([key, value]) => /^(choice\d?|statChoice|type|skillName[AB]?|skillCategory)$/.test(key) && typeof value === 'string';
+    return list.every(({ [kind]: id, options = {}, ...unknown }) => givable.has(id) && Object.entries(options).every(isOption) && !Object.keys(unknown).length);
   }
   // Capabilities given by an Ability, a Move or an item: {capability: id}, with its `terrains`, and `temporary: true` when it depends on the situation.
   function capabilityLinksAreValid(list = []) {

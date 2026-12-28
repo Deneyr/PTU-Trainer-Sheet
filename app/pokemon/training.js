@@ -2,12 +2,8 @@
 // typed for each, or null for an equal share. `results` lists what was just given.
 const trainingDialog=$('trainingDialog');
 const training={trainees:new Set(),fighters:new Map(),results:[]};
-// The Edges and Features of the Trainer that have a field, such as `experience`.
-function ownedWith(field){
- const owned=new Set(edgesInRules().map(entry=>String(entry.name||'').trim().toLowerCase()));
- const edges=catalogFor('edges').filter(edge=>owned.has(edge.name.toLowerCase()));
- return [...edges,...[...ownedFeatureIds()].map(listFeature)].filter(element=>element?.[field]);
-}
+// The Edges and Features of the Trainer and of the gear worn that have a field, such as `experience`.
+function ownedWith(field){return activeElements().filter(element=>element?.[field]);}
 function experienceElements(){return ownedWith('experience');}
 // Every Pokémon can be trained again, and the eggs are one day older.
 function newDay(){

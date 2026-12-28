@@ -6,7 +6,8 @@ const rulesCatalog=window.PTU_CATALOG;
 // Loads the rules version of the Trainer. An element renamed since is renamed on the sheet.
 function useRules(){
  window.PTU_CATALOG=window.PTUVersionEngine.catalogAt(rulesCatalog,state.rulesVersion);
- for(const id of ['itemNames','gearNames','moveNames','speciesNames','gearAbilityNames','gearCapabilityNames'])$(id)?.replaceChildren();
+ const nameLists=['itemNames','gearNames','moveNames','speciesNames','gearAbilityNames','gearCapabilityNames','gearEdgeNames','gearFeatureNames'];
+ for(const id of nameLists)$(id)?.replaceChildren();
  for(const type of ['classes','edges','features'])for(const entry of state[type]||[]){
   const id=knownElement(type,entry)?.id,current=id&&elementLists(type).flatMap(catalogFor).find(element=>element.id===id);
   if(current)Object.assign(entry,{name:current.name},entry.className&&{className:current.className});
@@ -54,7 +55,7 @@ function listFeature(id){
 function listElement(kind,{id,name}){
  const lists={
   ability:'abilities',move:'moves',item:'items',pokeEdge:'pokeEdges',capability:'capabilities',moveKeyword:'moveKeywords',
-  skill:'skills',species:'species',rule:'rules'
+  skill:'skills',species:'species',rule:'rules',edge:'edges',feature:'features'
  };
  const list=catalogFor(lists[kind]);
  return id?byId(list,id):byName(list,name);

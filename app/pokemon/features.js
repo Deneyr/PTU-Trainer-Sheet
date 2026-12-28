@@ -52,7 +52,7 @@ function typeOptions(own){
 }
 // The Type of Elemental Connection on the sheet, or every Type until it is chosen.
 function connectionTypes(){
- const edge=state.edges.find(entry=>sameName(entry.name,'Elemental Connection')),type=edge?.type||edge?.choice;
+ const edge=[...state.edges,...gearEntries('edges')].find(entry=>sameName(entry.name,'Elemental Connection')),type=edge?.type||edge?.choice;
  return type?[type]:[...new Set(catalogFor('moves').map(move=>move.type))].sort();
 }
 // Names of the modifications listed by the Feature, such as those of Signature Technique (Core p. 76).
@@ -116,7 +116,7 @@ function featureUsesMarkup(view,learning){
 }
 // The Features to use on a Pokémon: those of the Trainer, then the others, that another Trainer may use.
 function featureListMarkup(view,learning,search=''){
- const query=search.trim().toLowerCase(),owned=ownedFeatureIds();
+ const query=search.trim().toLowerCase(),owned=new Set([...ownedFeatureIds(),...gearElements().map(({item})=>item.id)]);
  const usable=[...catalogFor('features'),...catalogFor('grantedFeatures')].filter(item=>item.onPokemon&&!item.onPokemon.always
   &&(!query||`${item.name} ${item.className||''} ${item.effect}`.toLowerCase().includes(query))).sort((a,b)=>a.name.localeCompare(b.name));
  const section=(title,list)=>list.length?`<h3>${title} <small>${list.length}</small></h3>`

@@ -22,6 +22,7 @@ const API = [
   'elementsOf', 'trainerAbilities', 'trainerMoves', 'isKnownMove', 'trainerEvasion', 'trainerCapabilities', 'trainerSpecialCapabilities',
   'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'renderTrainerMoves', 'pokemonEngine', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
   'gearGifts', 'trainerHasCapability', 'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain',
+  'gearEntries', 'featuresGivenByGear', 'gearElements', 'gearChoices', 'gearEdgeProblems', 'skillCheckBonuses', 'trainerStab', 'ownedWith', 'activeOnPokemon',
   'featurePickControls', 'pickControl', 'picksLeft', 'renderClassTree', 'addFreeFeature', 'addClassFeature'
 ];
 
@@ -64,7 +65,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
     statFeatureBonuses: () => ({ Speed: 0 })
   };
   const exposed = realRanks ? [...API, 'rank', 'effectRanks'] : API;
-  const api = vm.runInNewContext(`${withCalls([...exposed, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS', 'SKILL_EDGE_FIELDS', 'RANK_EDGE_FIELDS', 'GIFT_GROUPS', 'SUMMARY_LENGTH', 'LONG_TEXT', 'TREE_LEGEND', 'TREE_STATUS_LABELS'],Object.keys(context))}\n({ ${exposed} })`, context);
+  const api = vm.runInNewContext(`${withCalls([...exposed, 'selectedClassIndex', 'EXCLUSIVE_EDGES', 'CLASS_SLOTS', 'SKILL_EDGE_FIELDS', 'RANK_EDGE_FIELDS', 'GIFT_GROUPS', 'GEAR_ENTRY_KINDS', 'ELEMENTAL_TYPES', 'SUMMARY_LENGTH', 'LONG_TEXT', 'TREE_LEGEND', 'TREE_STATUS_LABELS'],Object.keys(context))}\n({ ${exposed} })`, context);
   const item = id => {
     const found = [...rules.classes, ...rules.edges, ...rules.features].find(entry => entry.id === id);
     assert.ok(found, `unknown catalogue id: ${id}`);

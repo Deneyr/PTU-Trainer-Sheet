@@ -317,7 +317,8 @@ body::after{background:
 .custom-equipment-gifts dd{min-width:0;margin:0;color:var(--teal-89);overflow-wrap:anywhere}
 /* On a phone, a finger has room for the links of two lines. */
 @media(max-width:700px){
-  .custom-equipment-gifts dd:has(>.feature-rules-link){line-height:24px}
+  .custom-equipment-gifts dd:has(>.feature-rules-link),.custom-equipment-gifts .feature-rules-link{line-height:24px}
+  .custom-equipment-gifts .feature-rules-link:after{inset:0}
 }
 .custom-equipment-no-bonuses{min-width:0;color:var(--slate-73);font:700 11px var(--display);letter-spacing:.2px;overflow-wrap:anywhere}
 .custom-equipment-card-foot>:first-child{width:100%}
@@ -958,10 +959,16 @@ body::after{background:
   text-align:center;
 }
 .equipment-gift-terrains{display:flex;grid-column:1/-1;flex-wrap:wrap;gap:2px 14px}
+/* What an Edge or a Feature asks for, under its name. */
+.equipment-gift-options{
+  display:grid;grid-column:2/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px;margin-right:35px;padding-left:9px;
+  border-left:2px solid var(--blue-61);
+}
 .equipment-gift-note,.equipment-editor-no-gifts{margin:0;color:var(--slate-84);font:12px/1.4 var(--display)}
 @media(max-width:440px){
   .equipment-gift-row{grid-template-columns:74px minmax(0,1fr) 48px 28px;gap:5px}
   .equipment-gift-row.is-wide{grid-template-columns:74px minmax(0,1fr) 28px}
+  .equipment-gift-options{grid-column:1/-1;margin-right:0}
 }
 .equipment-editor-weapon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:9px}
 .equipment-editor-weapon p{grid-column:1/-1;margin:0;color:var(--slate-84);font:12px/1.4 var(--display)}
@@ -1258,8 +1265,10 @@ body::after{background:
 .build-group-heading small{color:var(--slate-78);font:11px/1.2 var(--display);letter-spacing:.3px}
 .build-group-count{
   flex:none;margin-left:auto;padding:5px 7px;border:1px solid var(--slate-59);border-radius:4px;
-  background:var(--slate-29);color:var(--slate-89);font:700 11px/1 var(--display);letter-spacing:.3px;
+  background:var(--slate-29);color:var(--slate-89);font:700 11px/1 var(--display);letter-spacing:.3px;text-align:right;
 }
+/* On two lines, with those of the gear. */
+.build-group-count:has(br){line-height:1.25}
 .build-group-cards{display:grid;gap:8px;padding:10px}
 .build-group-empty{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px;border:1px solid var(--slate-48);border-radius:5px;background:var(--slate-35);color:var(--slate-78)}
 .build-group-empty>span{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--slate-54);border-radius:5px;color:var(--amber-80);font-size:12px}
@@ -1289,6 +1298,14 @@ body::after{background:
 }
 .build-card .entry-detail p{margin:2px 0 5px;font:13px/1.45 var(--display)}
 .build-card .entry-detail small{display:block;margin-top:4px;color:var(--slate-84);font:12px/1.45 var(--display)}
+/* Given by the gear worn: blue, as on the Combat Stats. */
+.build-card.is-gear:not(.is-invalid){
+  border-color:var(--blue-61);border-left:3px solid var(--blue-75);background:color-mix(in srgb,var(--blue-61) 13%,var(--slate-39));
+}
+.build-card.is-gear .entry-row{grid-template-columns:minmax(0,1fr) auto}
+.build-card.is-gear .entry-source{color:var(--blue-79)}
+.build-card .gear-options{margin:8px 0;color:var(--slate-84);font:13px/1.45 var(--display)}
+.gear-options strong{color:var(--slate-96)}
 /* What is wrong in one card. */
 .class-entry-card .validation-item,.build-card .validation-item,.skill-edge-invalid{
   margin:8px 0 0;padding:6px 8px;border:1px solid var(--red-53);border-left:3px solid var(--red-67);border-radius:3px;
@@ -2122,6 +2139,7 @@ body::after{background:
 .summary-empty{color:var(--slate-78);font:12px var(--display)}
 .summary-tag{padding:3px 6px;border:1px solid var(--slate-54);background:var(--slate-39);color:var(--slate-96);font:500 12px var(--display)}
 span.summary-tag{border-radius:2px}
+.summary-tag.is-gear{border-color:var(--teal-83);background:color-mix(in srgb,var(--blue-61) 25%,var(--slate-35));color:var(--teal-83)}
 /* Those with rules to open. */
 button.summary-tag{
   min-height:24px;letter-spacing:normal;text-align:left;text-decoration:underline dotted 1px var(--white-a40);text-transform:none;

@@ -18,18 +18,19 @@ function skillIcon(name){
 }
 
 function renderSkills(){
- const effects=skillEdgeEffects(),{bonuses}=skillCheckBonuses(),{skillRanks}=equipmentEffects();
+ const facts={effects:skillEdgeEffects(),counts:effectRanks(),gained:equipmentEffects().skillRanks},{bonuses}=skillCheckBonuses();
  const group=([category,{icon,tint,skills}])=>`<div class="skill-category">
   <div class="skill-category-head"><span class="category-icon">${icon}</span>${category.toUpperCase()}</div>
-  <div class="skill-category-items">${skills.map(name=>skillRow(name,tint,effects,bonuses[name]||0,skillRanks)).join('')}</div>
+  <div class="skill-category-items">${skills.map(name=>skillRow(name,tint,bonuses[name]||0,facts)).join('')}</div>
  </div>`;
  $('skillsGrid').innerHTML=Object.entries(skillGroups()).map(group).join('');
  renderSkillCreation();
 }
-// effects: what the Skill Edges change. bonus: the flat bonus of the Skill Checks. gained: the Ranks that the gear worn gives.
-function skillRow(name,tint,effects,bonus,gained){
+// bonus: the flat bonus of the Skill Checks. effects: what the Skill Edges change. counts: the Ranks for the effects that depend on them.
+// gained: the Ranks that the gear worn gives.
+function skillRow(name,tint,bonus,{effects,counts,gained}){
  const base=baseSkillIndex(name)+1,own=rank(name,effects),dice=wornRank(name,own,gained);
- const counted=Math.max(effects.effectRanks[name],dice),isVirtuoso=counted>dice;
+ const counted=counts[name],isVirtuoso=counted>dice;
  const look=classNames('skill-row',own>base&&'has-edge-boost',dice>own&&'has-gear-boost',bonus&&'has-check-bonus');
  const bonusTag=`<span class="skill-check-bonus" title="${bonus} bonus to Skill Checks from acquired Edges and equipped gear">+${bonus}</span>`;
  const gearTag=`<span class="skill-gear-bonus"
