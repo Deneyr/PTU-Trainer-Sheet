@@ -41,5 +41,10 @@
     return costs.length ? `${money(Math.min(...costs))}–${money(Math.max(...costs))}` : '';
   }
 
-  global.PTUItemEngine = Object.freeze({ variantsOf, findItem, itemNames, priceOf, costText });
+  // Address of the picture of an item, or an empty text: see data/sprites.yaml.
+  function pictureUrl(sprites, id) {
+    return sprites?.items?.ids.includes(id) ? `${sprites.items.source}/${id}.png` : '';
+  }
+
+  global.PTUItemEngine = Object.freeze({ pictureUrl, variantsOf, findItem, itemNames, priceOf, costText });
 })(window);

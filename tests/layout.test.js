@@ -117,7 +117,8 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('nothing is cut off in the tabs, and their text is large enough', async () => {
     const problems = [];
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-slot-label>span,.equipment-drop-hint,.equipment-equipped-gear,.custom-equipment-card,.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
+    // A long effect may be cut in the card of a socket: the list under the board has it whole.
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-drop-hint,.socket-face,.gear-side *,.gear-labels :not(.socket-face *),.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -247,7 +248,7 @@ test('the page in a browser', { skip }, async t => {
     const lost = await site.run("[...document.querySelectorAll('.game-icon use')].map(use=>use.getAttribute('href')).filter(href=>!document.querySelector(href))");
     assert.deepEqual(lost, []);
     assert.ok(await site.run("[...document.querySelectorAll('.skill-icon')].filter(icon=>icon.querySelector('svg')).length") >= 17);
-    for (const [tab, list] of [['skillsAndEdges', '#edgesList'], ['trainerClasses', '#featuresList']]) {
+    for (const [tab, list] of [['skillsAndEdges', '#edgesList'], ['trainerClasses', '#featuresList'], ['equipmentMoves', '#customEquipmentList']]) {
       await open(tab, 1440);
       const widths = await site.run(`[...document.querySelectorAll('${list} .deck-medal svg use')].map(use=>use.getBBox().width)`);
       assert.ok(widths.length && widths.every(width => width > 0), `the icons of ${list} show`);
@@ -361,7 +362,7 @@ test('the page in a browser', { skip }, async t => {
     for (const [tab, selector, size] of [
       ['trainerHud', '.system-nav a', 13], ['trainerHud', '.skill-name', 13], ['trainerHud', '.skill-rank-readout', 11], ['trainerHud', '.derived-metric span', 12], ['trainerHud', '.derived-group-title', 12],
       ['trainerClasses', '.tree-node-state', 11], ['trainerClasses', '.tree-node-activation', 11], ['skillsAndEdges', '.deck-line', 13],
-      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.equipment-slot-label>span', 12], ['itemsGear', '.inventory-category-tab', 13]
+      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.socket-copy small', 11], ['equipmentMoves', '.socket-copy strong', 13], ['itemsGear', '.inventory-category-tab', 13]
     ]) for (const width of [1440, 390]) {
       await open(tab, width);
       const found = parseFloat((await style(selector, 'fontSize')).fontSize);
@@ -376,7 +377,7 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(silhouette.height > silhouette.width && silhouette.bottom <= board.bottom + ROUNDING && Math.abs(socket.width - socket.height) <= ROUNDING);
     // The element drawn on top at the centre of a socket is this socket, not the silhouette or a connector.
     assert.ok(await site.run("[...document.querySelectorAll('.equipment-socket')].every(socket=>{socket.scrollIntoView({block:'center'});const {left,top,width,height}=socket.getBoundingClientRect();return socket.contains(document.elementFromPoint(left+width/2,top+height/2));})"));
-    const look = () => style('.equipment-slot-card', ['borderTopColor', 'backgroundImage', 'boxShadow']), before = await look();
+    const look = () => style('.equipment-slot-card', ['filter']), before = await look();
     await site.run("document.querySelector('.equipment-slot-card').classList.add('is-selected')");
     assert.notDeepEqual(await look(), before);
     await site.run('renderEquipment()');
@@ -384,6 +385,29 @@ test('the page in a browser', { skip }, async t => {
       await open('equipmentMoves', width);
       const [main, side] = await places('.equipment-main-stack', '.equipment-side-stack');
       assert.ok(below(main, side) || below(side, main), `one column at ${width}`);
+    }
+  });
+
+  await t.test('wearing an item moves nothing on the board, and its socket is lit with its line and its effects', async () => {
+    for (const width of [1440, 700, 390]) {
+      await open('equipmentMoves', width);
+      const boxes = () => site.run("JSON.stringify([...document.querySelectorAll('.equipment-board,.equipment-slot-card')].map(({offsetLeft,offsetTop,offsetWidth,offsetHeight})=>[offsetLeft,offsetTop,offsetWidth,offsetHeight]))");
+      const labels = () => site.run("[...document.querySelectorAll('.socket-face>.gear-labels')].map(list=>[list.querySelectorAll('span:not([hidden])').length,list.querySelectorAll('span[hidden]').length,list.querySelector('i:not([hidden])')?.textContent||''])");
+      const drawn = await labels();
+      assert.ok(drawn.every(([shown, hidden, more]) => shown > 0 && more === (hidden ? `+${hidden}` : '')), `at ${width}: ${JSON.stringify(drawn)}`);
+      assert.ok(drawn.some(([shown]) => shown > 1) && drawn.some(([, hidden]) => hidden), 'more than one effect where they have room, and the others counted');
+      assert.ok(await site.run("[...document.querySelectorAll('.socket-face>.gear-labels>:not([hidden])')].every(label=>{const box=label.getBoundingClientRect(),list=label.parentNode.getBoundingClientRect();return box.top>=list.top-1&&box.bottom<=list.bottom+1;})"), 'none over the name');
+      const overflowing = "[...document.querySelectorAll('.socket-face')].filter(face=>face.scrollHeight>face.clientHeight+1||face.scrollWidth>face.clientWidth+1).length";
+      const worn = await boxes();
+      assert.equal(await site.run(overflowing), 0, `the text stays in its card at ${width}`);
+      await site.run("window.wornBefore=state.equipmentLoadout;state.equipmentLoadout={};renderEquipment();undefined");
+      await site.settle();
+      assert.equal(await boxes(), worn, `at ${width}`);
+      await site.run("state.equipmentLoadout=wornBefore;renderEquipment();document.querySelector('[data-equipment-card=accessory]').click()");
+      await site.settle();
+      assert.deepEqual(await site.run("['.equipment-slot-card','.equipment-socket','.equipment-connector'].map(kind=>document.querySelectorAll(kind+'.is-selected').length)"), [1, 1, 1]);
+      assert.ok(await site.run("document.querySelectorAll('.worn-effects .is-lit').length>0&&document.querySelectorAll('.worn-effects .is-dim').length>0"));
+      await site.run('setSelectedEquipmentSlot(null)');
     }
   });
 
@@ -405,11 +429,63 @@ test('the page in a browser', { skip }, async t => {
     for (const width of [1440, 390]) {
       await open('equipmentMoves', width);
       // As when the font of the page arrives after the first drawing.
-      await site.run("document.querySelectorAll('.equipment-slot-label').forEach(label=>{label.style.paddingBottom='60px';})");
+      await site.run("document.querySelectorAll('.equipment-slot-card').forEach(card=>{card.style.height='150px';})");
       await site.settle();
       assert.deepEqual(await board(), { gap: 0, overlaps: 0 }, `at ${width}`);
       await site.run('renderEquipment()');
     }
+  });
+
+  await t.test('the gear cards: a tab, a card unfolded with the keyboard, EQUIP, and an added socket', async () => {
+    await open('equipmentMoves', 1440);
+    const names = () => site.run("[...document.querySelectorAll('#customEquipmentList .deck-copy strong')].map(({textContent})=>textContent)");
+    await site.run("window.gearBefore=structuredClone([state.equipmentCards,state.equipmentLoadout,state.equipmentLayout]);undefined");
+    assert.equal((await names()).length, 5);
+    await site.run("document.querySelector('#gearTabs [data-deck-category=feet]').focus();document.activeElement.click()");
+    assert.deepEqual(await names(), ['Running Shoes']);
+    assert.ok(await site.run("document.activeElement.matches('#gearTabs [data-deck-category=feet]')"), 'the keyboard stays on the tab');
+    await site.run("(head=>{head.focus();head.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));})(document.querySelector('#customEquipmentList .deck-card-head'))");
+    assert.ok(await site.run("document.activeElement.matches('.deck-card.is-open .deck-card-head')"), 'and on the card');
+    await site.run("document.querySelector('[data-equip-custom-equipment]').click()");
+    assert.equal(await site.run('state.equipmentLoadout.feet'), 'gear-5');
+    assert.equal(await site.run('document.activeElement.textContent'), 'UNEQUIP', 'the same button takes it off');
+    // A socket that the player adds is an Accessory, then has a category of its own.
+    await site.run("$('toggleEquipmentEditor').click();$('addEquipmentCard').click()");
+    const field = '[data-socket-category]', choose = value => site.run(`(field=>{field.value=${value};field.dispatchEvent(new Event('change',{bubbles:true}));})(document.querySelector('${field}'))`);
+    const [box, card] = await places(field, '.equipment-slot-card.is-custom');
+    assert.ok(box.width <= card.width && box.width > 90, 'its category can be read');
+    assert.equal(await site.run(`document.querySelector('${field}').selectedOptions[0].textContent`), 'Accessory');
+    const tabs = () => site.run("document.querySelectorAll('#gearTabs .deck-tab').length");
+    assert.equal(await tabs(), 7);
+    await choose("state.equipmentLayout.customCards[0].id");
+    assert.equal(await tabs(), 8);
+    assert.ok(await site.run(`document.activeElement.matches('${field}')`));
+    await site.run("$('toggleEquipmentEditor').click();[state.equipmentCards,state.equipmentLoadout,state.equipmentLayout]=gearBefore;refreshEquipmentEffects();undefined");
+  });
+
+  await t.test('the icon of a gear card is automatic, from the gallery, or a picture of the player', async () => {
+    await open('equipmentMoves', 1440);
+    const shown = () => site.run("(art=>[art.querySelector('use').getAttribute('href'),art.querySelector('img')?.src.slice(0,16)||''])($('equipmentEditorArt'))");
+    const write = (id, value) => site.run(`(field=>{field.value='${value}';field.dispatchEvent(new Event('change',{bubbles:true}));})($('${id}'))`);
+    await site.run("window.cardsBefore=structuredClone(state.equipmentCards);openEquipmentEditor('gear-5')");
+    assert.deepEqual(await shown(), ['#icon-boots', '']);
+    await write('equipmentEditorItem', 'Go-Goggles');
+    assert.equal((await shown())[1], 'https://raw.gith', 'the picture of the item');
+    await write('equipmentEditorItem', '');
+    await site.run("document.querySelector('[data-editor-look=gallery]').click();document.querySelector('[data-editor-icon=feather]').click()");
+    assert.deepEqual(await shown(), ['#icon-feather', '']);
+    assert.equal(await site.run('document.activeElement.dataset.editorIcon'), 'feather');
+    // The picture is made small before it is kept.
+    await site.run(`(async()=>{const canvas=Object.assign(document.createElement('canvas'),{width:900,height:600});canvas.getContext('2d').fillRect(0,0,900,600);
+      const file=new File([await new Promise(done=>canvas.toBlob(done))],'own.png',{type:'image/png'}),list=new DataTransfer();list.items.add(file);
+      const field=$('equipmentEditorPicture');field.files=list.files;await readGearPicture(field);})()`);
+    assert.equal((await shown())[1], 'data:image/webp;');
+    await site.run("$('equipmentCardForm').requestSubmit();undefined");
+    assert.deepEqual(await site.run("(async()=>{const image=new Image();image.src=state.equipmentCards.find(({id})=>id==='gear-5').image;await image.decode();return [image.width,image.height];})()"), [160, 107]);
+    // An item whose picture can't be loaded shows its icon.
+    await site.run("Object.assign(state.equipmentCards.find(({id})=>id==='gear-5'),{image:'',itemId:'go-goggles'});renderEquipment();document.querySelector('#customEquipmentList .gear-picture').dispatchEvent(new Event('error'))");
+    assert.deepEqual(await site.run("[document.querySelectorAll('#customEquipmentList .gear-picture').length,[...document.querySelectorAll('#customEquipmentList .game-icon')].every(icon=>icon.getClientRects().length)]"), [0, true]);
+    await site.run('missingPictures.clear();state.equipmentCards=cardsBefore;refreshEquipmentEffects();undefined');
   });
 
   await t.test('the editor of a gear card writes what it gives, line by line', async () => {

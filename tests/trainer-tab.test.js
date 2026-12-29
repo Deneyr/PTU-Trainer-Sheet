@@ -14,21 +14,21 @@ const TESTED = ['renderSkills', 'renderStats', 'renderDerived', 'renderProfile']
 const ZERO_STATS = { HP: 0, Attack: 0, Defense: 0, 'Special Attack': 0, 'Special Defense': 0, Speed: 0 };
 
 // Draws the tab for a Trainer. Returns the HTML or the text of each part of the page, by its id, and the page itself.
-// skillRanks: those that its gear gives.
-function draw({ level = 1, skillRanks = {}, ...data } = {}) {
+// skillRanks: those that its gear gives. gear: other effects of what it wears.
+function draw({ level = 1, skillRanks = {}, gear = null, ...data } = {}) {
   const page = {};
   const element = id => page[id] ??= { innerHTML: '', textContent: '', value: '', style: { setProperty(name, value) { this[name] = value; } } };
   const skills = Object.fromEntries(window.PTU_CATALOG.skills.map(({ name }) => [name, 'Untrained']));
   const state = {
     level, statMilestones: {}, stats: { HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: 5 }, classes: [], edges: [],
-    features: [], pokemon: [], trainerMoves: [], equipmentCards: [], equipmentLoadout: {}, injuries: 0, ap: 5, hp: 100, ...data,
+    features: [], pokemon: [], trainerMoves: [], equipmentCards: [], equipmentLoadout: gear ? { head: 'gear-1' } : {}, injuries: 0, ap: 5, hp: 100, ...data,
     skills: { ...skills, ...data.skills }
   };
   // The gear has its own tests: a Trainer without any here.
   const context = {
     state, window: { ...window }, rulesCatalog: window.PTU_CATALOG, $: element,
-    equipmentEffects: () => ({ skillBonuses: [], skillRanks, given: [], evasion: 0, damageReduction: 0 }), equipmentStatBonuses: () => ({ ...ZERO_STATS }),
-    equippedGear: () => [], weaponMoves: () => []
+    equipmentEffects: () => ({ skillBonuses: [], skillRanks, given: [], evasion: 0, damageReduction: 0, ...(state.equipmentLoadout.head && gear) }), equipmentStatBonuses: () => ({ ...ZERO_STATS }),
+    equippedGear: () => gear ? [{}] : [], weaponMoves: () => []
   };
   vm.runInNewContext(`${CONSTANTS.map(declaration).join('\n')};${withCalls(TESTED, Object.keys(context))};${TESTED.map(name => `${name}();`).join('')}`, context);
   const parts = Object.fromEntries(Object.entries(page).map(([id, { innerHTML, textContent }]) => [id, innerHTML || textContent]));
@@ -97,6 +97,14 @@ test('the derived values follow the example of the book (Core p. 16)', () => {
   assert.deepEqual([...trainer.derivedGrid.matchAll(/derived-group-title">([^<]*)/g)].map(([, title]) => title), ['EVASION', 'MOVEMENT', 'RANGE']);
   assert.match(trainer.derivedGrid, /<span>Physical<\/span><b>\+3<\/b>/);
   assert.match(trainer.derivedGrid, />Throwing<\/button>/);
+});
+
+test('a figure that the gear worn changes is marked, and the others are not', () => {
+  const { derivedGrid, capabilityPower, page, state } = draw({ gear: { damageReduction: 5, capabilityBonuses: { teleporter: 10, overland: 1, power: 1 } } });
+  const marked = [...derivedGrid.matchAll(/<span>(?:<[^>]*>)?([^<]*)(?:<\/button>)?<\/span><b class="is-gear">✦ ([^<]*)/g)].map(([, name, value]) => `${name} ${value}`);
+  assert.deepEqual(marked, ['Damage Reduction 5', 'Overland 6', 'Swim 3', 'Teleporter 10'], 'Teleporter is a Movement Capability (Core p. 223)');
+  assert.deepEqual([capabilityPower, page.capabilityPower.className], ['✦ 5', 'is-gear']);
+  assert.deepEqual(state.equipmentLoadout, { head: 'gear-1' }, 'the gear is still worn');
 });
 
 test('the Injuries lower the Hit Points that can be reached, shown beside the current ones (Core p. 250)', () => {

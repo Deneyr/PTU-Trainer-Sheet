@@ -150,3 +150,14 @@ function trainerEvasion(stats){
  const bonus=[...trainerAbilities().keys()].reduce((sum,ability)=>sum+(ability.evasionBonus||0),equipmentEffects().evasion);
  return window.PTUTrainerEngine.evasion(stats,bonus);
 }
+// What the Derived Stats show, by name.
+function derivedFigures(){
+ const {damageReduction}=equipmentEffects();
+ return {...trainerCapabilities(),...trainerEvasion(effectiveStats()),damageReduction};
+}
+// What a function of the sheet gives when the Trainer wears nothing.
+function withoutGear(read){
+ const worn=state.equipmentLoadout;
+ state.equipmentLoadout={};
+ try{return read();}finally{state.equipmentLoadout=worn;}
+}

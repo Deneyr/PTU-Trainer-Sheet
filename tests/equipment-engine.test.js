@@ -70,6 +70,24 @@ test('loadout keeps each equipment card in at most one socket and bonuses sum on
   });
 });
 
+test('a socket that the player added is one more of a category, or has its own, as all of them had in older saves', () => {
+  const sockets = [{ id: 'ring', category: 'accessory' }, { id: 'belt' }, { id: 'pouch', category: 'belt' }, { id: 'lost', category: 'gone' }, { id: 'chain', category: 'pouch' }];
+  const categories = engine.normalizeCategories(sockets, [...slots, 'accessory']);
+  assert.deepEqual(Array.from(categories, ({ id, category }) => `${id} ${category}`), ['ring accessory', 'belt belt', 'pouch belt', 'lost lost', 'chain chain']);
+  const cards = engine.normalizeCards([{ id: 'a', name: 'A', categoryId: 'accessory' }, { id: 'b', name: 'B', categoryId: 'head' }], ['head', 'accessory']);
+  const categoryOf = id => id === 'ring' ? 'accessory' : id;
+  assert.deepEqual({ ...engine.normalizeLoadout({ ring: 'a', accessory: 'b' }, cards, ['accessory', 'ring'], categoryOf) }, { accessory: null, ring: 'a' });
+});
+
+test('a card keeps the icon or the small picture that the player chose, and nothing else', () => {
+  const look = card => { const [{ icon, image }] = engine.normalizeCards([{ id: 'a', name: 'A', ...card }]); return [icon, image]; };
+  assert.deepEqual(look({}), ['', '']);
+  assert.deepEqual(look({ icon: 'broadsword', image: 'data:image/webp;base64,AAAA' }), ['broadsword', 'data:image/webp;base64,AAAA']);
+  assert.deepEqual(look({ icon: '"><b>', image: 'https://a.b/c.png' }), ['', '']);
+  assert.deepEqual(look({ image: 'data:image/svg+xml;base64,AAAA' }), ['', '']);
+  assert.deepEqual(look({ image: `data:image/png;base64,${'A'.repeat(90000)}` }), ['', ''], 'too heavy for a save');
+});
+
 test('equipment card categories migrate safely and loadouts enforce matching sockets', () => {
   const categoryIds = ['head', 'body', 'custom-socket'];
   const cards = engine.normalizeCards([

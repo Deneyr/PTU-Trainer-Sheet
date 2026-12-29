@@ -10,6 +10,7 @@ Defects seen in Chrome, on the six tabs at 1920, 1440, 1250, 1100, 1000, 900, 80
 
 28. **A few Pokémon pictures may be refused.** jsDelivr answers 403 to some files of the PokeAPI collection, which is over its limit of 50 MB. In a sample of a quarter of the species (v0.4.215), only one large picture was, and the small one took its place. The icons of the Types already come from GitHub: `source` in `data/sprites.yaml` could do the same if more were refused.
 29. **What is already taken is red in the lists of Poké Edges and Trainer Features** of the Pokémon window, while the known Moves and Abilities are amber since v0.4.215. The cards of these two weren't part of that change.
+30. **The + of the Experience Bank is cut off in a narrow profile**, on Equipment & Moves at 720px, where the profile is only 220px wide (seen in v0.4.226).
 
 ## Speed
 

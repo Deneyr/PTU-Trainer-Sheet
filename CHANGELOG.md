@@ -1,3 +1,17 @@
+## v0.4.226
+- The board of the equipment has the look of the gear cards: each socket is a plate with its icon and the colour of its category, gold on its outer edge when it holds an item, and dark and hatched when it is empty. It shows as many effects as it has room for, and counts the others. All the sockets have the same height, so wearing an item no longer moves the others.
+- WHILE WORN, under the board, lists everything that the gear worn gives, in the colour of each socket. Selecting a socket outlines its card, its line and its node, and brings out its effects.
+- Each line has the colour of its socket, from the card to the silhouette. On a phone, the lines go down between the two columns instead of under the cards.
+- The silhouette is brighter, on a Poké Ball in filigree.
+- The colour of the category is stronger on the gear cards too. The Feet are blue, as orange is the colour of what is equipped.
+- The Derived Stats and the Power that the gear worn changes are blue, with a ✦, as on the Skills.
+- The foot of the page names the books of the rules, their authors and their site, with the notice about the trademark.
+- EDIT LAYOUT keeps the cards at their size, and they no longer cover each other.
+## v0.4.225
+- The gear cards have a tab for each category of socket, with its colour and its number of items, and a search that looks in their names and in what they give. Each card is a row with its icon, its first effects, whether it is EQUIPPED or IN BAG, and EQUIP or UNEQUIP. It unfolds in place, with everything it gives, the text of its item, EDIT and DELETE. What is worn is gold and comes first.
+- Each item has an icon, that of its kind of Weapon or of its category otherwise, and some held items have their picture from the games. The editor of a card can change it: from a gallery, or with a picture of your own, made small and kept in the save.
+- A socket added to the layout is now one more Accessory. It can be moved to another category of the book, to one of yours, or have its own. A card goes in any socket of its category: EQUIP takes the first free one, and dragging it chooses. The sockets added before keep their own category.
+- A Weapon in an added Off-Hand or Feet socket follows the rules of that slot.
 ## v0.4.224
 - The General Features have the same tabs and cards as the Edges: one tab for each category of the book, one for all of them, and cards that unfold in place. The field that adds one offers those of the tab, and filters the cards.
 - A folded card tells when its Feature can be used, its Rank, whether it is the free Training Feature, and what it adds to the Stats, in green, or in blue when gear gives it. Unfolded, it has the full text, the Ranks, the options and REMOVE.

@@ -46,7 +46,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.224</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.226</span>
     </div>
   </header>
   <main class="shell">
@@ -150,6 +150,10 @@
         <section class="panel equipment-slots-panel" id="equipmentMoves" aria-labelledby="equipmentTitle">
           <div class="equipment-panel-head"><div><span class="eyebrow">EQUIPMENT SOCKETS</span><h2 id="equipmentTitle">Equipped Gear & Sockets</h2></div><span class="equipment-count" id="equipmentSlotCount">0 / 6 EQUIPPED</span></div>
           <div class="equipment-board">
+            <svg class="equipment-ball" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+              <path class="equipment-ball-half" d="M-86 -7A86.3 86.3 0 0 1 86 -7H41.4A42 42 0 0 0 -41.4 -7Z"/><path class="equipment-ball-half" d="M-86 7A86.3 86.3 0 0 0 86 7H41.4A42 42 0 0 1 -41.4 7Z"/>
+              <circle class="equipment-ball-half" r="34"/><circle r="25"/><circle class="equipment-ball-dial" r="94" pathLength="360"/><circle r="98" pathLength="360" stroke-dasharray="82 8"/>
+            </svg>
             <svg class="equipment-connectors" id="equipmentConnectors" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
             <div class="equipment-slot-column" id="equipmentLeftSlots" aria-label="Head, main hand, and feet equipment"></div>
             <div class="equipment-silhouette-wrap" id="equipmentSilhouetteWrap">
@@ -158,20 +162,25 @@
             </div>
             <div class="equipment-slot-column" id="equipmentRightSlots" aria-label="Body, off-hand, and accessory equipment"></div>
           </div>
+          <div class="worn-effects" id="wornEffects" hidden></div>
           <div class="equipment-panel-foot">
             <span>EQUIPMENT LOADOUT</span><strong id="equipmentSlotSummary">0 / 6 EQUIPPED</strong><span id="equipmentCustomCount" hidden>0 CUSTOM</span>
             <div class="equipment-editor-actions">
               <div class="equipment-silhouette-choices" id="equipmentSilhouetteChoices" role="group" aria-label="Choose trainer silhouette" hidden></div>
               <button class="equipment-add-button" id="restoreEquipmentSlots" type="button" data-restore-equipment-slots hidden>RESTORE SLOTS</button>
-              <button class="equipment-add-button" id="addEquipmentCard" type="button" data-add-equipment-card hidden>＋ ADD CARD</button>
+              <button class="equipment-add-button" id="addEquipmentCard" type="button" data-add-equipment-card hidden>＋ ADD SOCKET</button>
               <button class="equipment-editor-toggle" id="toggleEquipmentEditor" type="button" data-toggle-equipment-editor aria-pressed="false">EDIT LAYOUT</button>
             </div>
           </div>
-          <p class="equipment-editor-hint" id="equipmentEditorHint" hidden>Choose silhouette A or B below. Drag a card handle to move it; drag its node to reposition the connection. Arrow keys move focused controls.</p>
+          <p class="equipment-editor-hint" id="equipmentEditorHint" hidden>Choose silhouette A or B. A socket you add is one more of a category, or has its own. Drag a card handle to move it; drag its node to reposition the connection. Arrow keys move focused controls.</p>
         </section>
         <section class="panel equipment-cards-panel" aria-labelledby="equipmentCardsTitle">
           <div class="equipment-panel-head"><div><span class="eyebrow">GEAR OF THE TRAINER</span><h2 id="equipmentCardsTitle">Equipment Cards</h2></div><button class="equipment-add-button" type="button" data-add-custom-equipment>＋ ADD EQUIPMENT</button></div>
-          <div class="custom-equipment-list" id="customEquipmentList" aria-label="Custom equipment cards" aria-live="polite"></div>
+          <div class="gear-deck">
+            <div id="gearTabs" class="deck-tabs"></div>
+            <input class="gear-search" type="search" data-deck-search="gear" autocomplete="off" aria-label="Search your gear" placeholder="Search your gear, by name or by what it gives…">
+            <div id="customEquipmentList"></div>
+          </div>
         </section>
       </div>
 
@@ -275,7 +284,14 @@
         </div>
       </section>
     </div>
-    <footer class="system-footer"><span>Icons by Lorc, Delapouite, DarkZaitzev, sbed and Zajkonur · <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></span> <span>PTU v1.05 · SHEET v0.4.224</span></footer>
+    <footer class="system-footer">
+      <div class="system-credits">
+        <p>Rules from <cite>Pokémon Tabletop United 1.05</cite> and <cite>Game of Throhs</cite>, by Paradox (aka Doxy), castfromhp, zoofman, KujiUn and their contributors · <a href="https://pokemontabletop.com/" target="_blank" rel="noopener">pokemontabletop.com</a></p>
+        <p>Icons by Lorc, Delapouite, DarkZaitzev, sbed and Zajkonur · <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
+        <p>Unofficial fan project, not affiliated with the authors of PTU or with Nintendo · Pokémon® is a trademark of Nintendo</p>
+      </div>
+      <span>PTU v1.05 · SHEET v0.4.226</span>
+    </footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
     <form id="equipmentCardForm" class="window-body">
@@ -287,6 +303,19 @@
       <label class="form-field"><span>BOOK ITEM · OPTIONAL</span><input id="equipmentEditorItem" type="text" list="gearNames" autocomplete="off" placeholder="Leave empty for your own design"><small>Adds the effects of an item of the books to this card. Its name, its description and what you write below stay yours.</small></label><datalist id="gearNames"></datalist>
       <label class="form-field" id="equipmentEditorVariantField" hidden><span id="equipmentEditorVariantLabel"></span><select id="equipmentEditorVariant"></select></label>
       <label class="form-field"><span>DESCRIPTION</span><textarea id="equipmentEditorDescription" rows="3" maxlength="500" placeholder="Describe this equipment…"></textarea></label>
+      <section class="form-section" aria-labelledby="equipmentEditorLookTitle">
+        <div class="gear-look">
+          <span class="deck-medal" id="equipmentEditorArt"></span>
+          <div><h3 id="equipmentEditorLookTitle">Icon</h3><small>Follows the item, the Weapon or the socket, unless you choose one.</small></div>
+          <div class="gear-look-modes">
+            <button type="button" data-editor-look="auto">AUTOMATIC</button>
+            <button type="button" data-editor-look="gallery">GALLERY</button>
+            <button type="button" data-editor-look="picture">YOUR PICTURE…</button>
+          </div>
+        </div>
+        <input id="equipmentEditorPicture" type="file" accept="image/*" aria-label="Your picture" hidden>
+        <div class="gear-gallery" id="equipmentEditorGallery" role="group" aria-label="Icons"></div>
+      </section>
       <label class="form-field"><span>SOCKET CATEGORY</span><select id="equipmentEditorCategory" required></select><small id="equipmentEditorCategoryNote"></small></label>
       <section class="form-section" aria-labelledby="equipmentEditorGiftsTitle">
         <div class="form-section-head"><div><span class="eyebrow">WHILE WORN</span><h3 id="equipmentEditorGiftsTitle">What it gives</h3></div></div>
@@ -498,6 +527,7 @@
   <script src="app/feature-rules.js"></script>
   <script src="app/rules.js"></script>
   <script src="app/inventory.js"></script>
+  <script src="app/equipment/connectors.js"></script>
   <script src="app/equipment/board.js"></script>
   <script src="app/equipment/layout-editor.js"></script>
   <script src="app/equipment/cards.js"></script>

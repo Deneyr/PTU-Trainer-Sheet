@@ -4,6 +4,11 @@
 # frames: where the Pokémon stands in its small picture of 96 × 96 pixels, normal and shiny together: number: [left, top, width, height].
 # types: the round icon of each Type: the folder and its numbers. It comes from GitHub, as jsDelivr no longer serves every file of the
 #   collection, which is over its limit of 50 MB.
+# items: the items that have a picture of their own there, named by their id. Only the exact item, when its picture can be made out: the
+#   other ones have an icon (icons.yaml). They come from GitHub too.
+items:
+  source: https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/items
+  ids: [go-goggles, safety-goggles, focus-band, focus-sash, expert-belt, life-orb, flame-orb, toxic-orb, iron-ball, kings-rock, quick-claw, razor-claw, razor-fang, shell-bell]
 types:
   source: https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/types/generation-viii/sword-shield/small
   numbers: {Normal: 1, Fighting: 2, Flying: 3, Poison: 4, Ground: 5, Rock: 6, Bug: 7, Ghost: 8, Steel: 9, Fire: 10, Water: 11, Grass: 12, Electric: 13, Psychic: 14, Ice: 15, Dragon: 16, Dark: 17, Fairy: 18}

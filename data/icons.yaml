@@ -1,10 +1,13 @@
-# Icons of the Skills, the Edges and the General Features, for every rules version. They are only for show: no rule reads them.
+# Icons of the Skills, the Edges, the General Features and the gear, for every rules version. They are only for show: no rule reads them.
 # Each one is author/name, from https://game-icons.net (CC BY 3.0: its authors are named at the foot of the sheet).
 # After a change here, `npm run build:icons` downloads what is new into assets/icons/icons.js, which the sheet loads.
 #
 # edgeCategories: the category of an Edge, and `All` for the tab with all of them. An Edge without an icon has the one of its category.
 # featureCategories: the same for the General Features.
 # skills, edges, features: by id. An element of a custom version can be added here too.
+# gear: the items that can be worn, by id. One without an icon has that of its kind of Weapon (weapons), or else that of its category
+#   (gearCategories, by the id of the socket; Own: a category of the player). Some items also have a picture, in sprites.yaml.
+# gallery: those that the player can choose for a card, sorted by what they show. Never remove one: a save can use it.
 edgeCategories:
   All: delapouite/stars-stack
   Skill: lorc/laurels
@@ -165,3 +168,154 @@ features:
   nurse: delapouite/health-capsule
   ow-the-edge: delapouite/two-handed-sword
   speed-demon: delapouite/speedometer
+gearCategories:
+  All: delapouite/backpack
+  head: lorc/visored-helm
+  body: lorc/leather-vest
+  mainHand: lorc/broadsword
+  offHand: lorc/bordered-shield
+  feet: lorc/boots
+  accessory: delapouite/ring
+  Own: lorc/knapsack
+weapons:
+  Small Melee: lorc/bowie-knife
+  Large Melee: lorc/battle-axe
+  Short Range: lorc/shuriken
+  Long Range: lorc/pocket-bow
+gear:
+  adorable-fashion: delapouite/bow-tie-ribbon
+  elegant-fashion: delapouite/bow-tie
+  rad-fashion: delapouite/sunglasses
+  rough-fashion: lorc/spiked-collar
+  slick-fashion: delapouite/watch
+  rainbow-gem: lorc/gems
+  heavy-armor: lorc/breastplate
+  fancy-clothes: delapouite/ample-dress
+  stealth-clothes: lorc/hood
+  dark-vision-goggles: delapouite/steampunk-goggles
+  gas-mask: lorc/gas-mask
+  helmet: delapouite/light-helm
+  re-breather: delapouite/scuba-mask
+  sunglasses: delapouite/sunglasses
+  snow-boots: delapouite/fur-boot
+  running-shoes: delapouite/running-shoe
+  flippers: delapouite/swimfins
+  jungle-boots: lorc/leather-boot
+  fishing-rod: delapouite/fishing-pole
+  glue-cannon: lorc/cannon
+  hand-net: delapouite/bug-net
+  weighted-net: lorc/fishing-net
+  capture-styler: lorc/lightning-helix
+  heavy-shield: lorc/bolt-shield
+  wonder-launcher: delapouite/missile-launcher
+  focus: lorc/concentration-orb
+  snag-machine: delapouite/gauntlet
+  mega-ring: delapouite/power-ring
+  expert-belt: delapouite/black-belt
+  focus-band: delapouite/headband-knot
+  kings-rock: lorc/crown
+  go-goggles: delapouite/steampunk-goggles
+  safety-goggles: delapouite/steampunk-goggles
+  life-orb: lorc/concentration-orb
+  flame-orb: lorc/concentration-orb
+  toxic-orb: lorc/concentration-orb
+  quick-claw: lorc/triple-claws
+  razor-claw: lorc/triple-claws
+  shell-bell: lorc/ringing-bell
+  shock-collar: lorc/spiked-collar
+  stat-booster: lorc/medal
+  type-booster: lorc/gem-pendant
+  type-brace: delapouite/gauntlet
+  winter-cloak: lorc/wing-cloak
+  type-gem: lorc/emerald
+  type-plate: lorc/stone-tablet
+  kitchen-knife: lorc/plain-dagger
+  baseball-bat: delapouite/baseball-bat
+  weighted-rope: delapouite/lasso
+  slingshot: delapouite/slingshot
+  quarterstaff: lorc/wizard-staff
+  throwing-hammers: lorc/flat-hammer
+  honed-claws: lorc/triple-claws
+  meteor-masher: lorc/spiked-mace
+  storm-gloves: delapouite/gloves
+  spread-needle: lorc/arrow-cluster
+  staff-of-the-nine-flames: lorc/wizard-staff
+  blood-scythe: lorc/scythe
+  robes-of-the-songbird: lorc/robe
+  brimstone-blade: lorc/pointy-sword
+  thunder-beast-skewer: lorc/trident
+  shadow-walkers: lorc/leather-boot
+  badass-fire-sword-of-fairy-buttkicking: lorc/broadsword
+  the-candy-hammer: delapouite/warhammer
+  svalinn: lorc/ice-shield
+  yata-no-kagami: lorc/eye-shield
+  ruyi-jingu-bang: lorc/wizard-staff
+  excalibur: lorc/broadsword
+  # homebrew
+  poke-ball-cannon: lorc/cannon
+  hazmat-suit: delapouite/hazmat-suit
+  spacesuit: lorc/space-suit
+  thermal-goggles: delapouite/steampunk-goggles
+  handheld-propeller: delapouite/propeller-beanie
+  lifting-frame: delapouite/gauntlet
+  extendable-grabby-arm: delapouite/robot-grab
+  thermal-dampening-suit: lorc/armor-vest
+  treecko-gear: delapouite/gloves
+  pheromone-emitter: lorc/perfume-bottle
+  sonic-filter: delapouite/headphones
+  mind-aegis: lorc/brain
+  scrubbing-spray: lorc/spray
+  universal-translator: lorc/conversation
+  gravity-modulation-suit: lorc/space-suit
+  pokeradar: lorc/radar-dish
+  x-ray-goggles: delapouite/steampunk-goggles
+  glitch-detection-crystal: lorc/crystal-cluster
+gallery:
+  - delapouite/billed-cap
+  - lorc/visored-helm
+  - delapouite/light-helm
+  - delapouite/western-hat
+  - delapouite/steampunk-goggles
+  - delapouite/sunglasses
+  - delapouite/bandana
+  - lorc/hood
+  - lorc/leather-vest
+  - lorc/breastplate
+  - lorc/robe
+  - delapouite/moncler-jacket
+  - delapouite/kimono
+  - delapouite/lab-coat
+  - lorc/wing-cloak
+  - lorc/broadsword
+  - delapouite/katana
+  - lorc/bowie-knife
+  - lorc/battle-axe
+  - delapouite/warhammer
+  - lorc/wizard-staff
+  - lorc/trident
+  - lorc/whip
+  - lorc/pocket-bow
+  - delapouite/slingshot
+  - lorc/shuriken
+  - delapouite/fishing-pole
+  - delapouite/bug-net
+  - lorc/bordered-shield
+  - lorc/open-book
+  - lorc/lantern
+  - lorc/umbrella
+  - lorc/boots
+  - lorc/leather-boot
+  - delapouite/fur-boot
+  - delapouite/running-shoe
+  - delapouite/gloves
+  - delapouite/gauntlet
+  - delapouite/ring
+  - lorc/gem-pendant
+  - delapouite/pearl-necklace
+  - delapouite/black-belt
+  - delapouite/watch
+  - lorc/concentration-orb
+  - lorc/medal
+  - lorc/feather
+  - delapouite/backpack
+  - lorc/compass

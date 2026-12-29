@@ -1,6 +1,6 @@
 'use strict';
 
-// The icons of the Skills, the Edges and the General Features: data/icons.yaml, and the file that the site loads.
+// The icons of the Skills, the Edges, the General Features and the gear: data/icons.yaml, and the file that the site loads.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -13,9 +13,9 @@ for (const file of ['catalog.js', 'version-engine.js']) vm.runInNewContext(fs.re
 const versions = window.PTU_CATALOG.versions.map(({ id }) => window.PTUVersionEngine.catalogAt(window.PTU_CATALOG, id));
 
 test('assets/icons/icons.js is up to date with data/icons.yaml (npm run build:icons)', () => {
-  const { addresses, groups, authors } = readIcons(), built = plain(readBuilt());
+  const { addresses, groups, gallery, authors } = readIcons(), built = plain(readBuilt());
   const { drawings, ...rest } = built;
-  assert.deepEqual(rest, { ...groups, authors });
+  assert.deepEqual(rest, { ...groups, gallery, authors });
   assert.deepEqual(Object.keys(drawings).sort(), addresses.map(address => address.split('/')[1]).sort());
   for (const [name, drawing] of Object.entries(drawings)) assert.match(drawing, /^[Mm][-\d.\s,a-zA-Z]+$/, name);
 });
@@ -29,6 +29,26 @@ test('every Skill, Edge, General Feature and category has an icon, in every rule
   assert.deepEqual([...new Set(missing.map(({ name }) => name))], []);
   const known = new Set(versions.flatMap(version => [...version.skills, ...version.edges, ...general(version)].map(({ id }) => id)));
   assert.deepEqual(['skills', 'edges', 'features'].flatMap(group => Object.keys(groups[group])).filter(id => !known.has(id)), [], 'an id that nothing has');
+});
+
+test('the gear has icons for each category and kind of Weapon, and pictures for the items that exist', () => {
+  const { groups, gallery } = readIcons(), engine = {}, { sprites } = window.PTU_CATALOG;
+  for (const file of ['equipment-engine.js', 'item-engine.js']) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window: engine });
+  assert.deepEqual(Object.keys(groups.weapons), plain(engine.PTUEquipmentEngine.WEAPON_TYPES));
+  assert.deepEqual(Object.keys(groups.gearCategories), ['All', 'head', 'body', 'mainHand', 'offHand', 'feet', 'accessory', 'Own']);
+  const worn = new Set(versions.flatMap(({ items }) => items.filter(({ slots }) => slots).map(({ id }) => id)));
+  assert.deepEqual([...Object.keys(groups.gear), ...sprites.items.ids].filter(id => !worn.has(id)), [], 'an id that nothing worn has');
+  assert.equal(new Set(gallery).size, gallery.length, 'each icon is once in the gallery');
+  const { pictureUrl } = engine.PTUItemEngine;
+  assert.match(pictureUrl(sprites, 'flame-orb'), /^https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/[0-9a-f]{40}\/sprites\/items\/flame-orb\.png$/);
+  assert.equal(pictureUrl(sprites, 'light-armor'), '');
+  assert.equal(pictureUrl(undefined, 'flame-orb'), '');
+});
+
+test('the authors of the rules are named on the page, as on page 2 of both books', () => {
+  const footer = /<footer[\s\S]*?<\/footer>/.exec(fs.readFileSync('index.html', 'utf8'))[0];
+  const names = ['Pokémon Tabletop United 1.05', 'Game of Throhs', 'Paradox (aka Doxy)', 'castfromhp', 'zoofman', 'KujiUn', 'pokemontabletop.com', 'trademark of Nintendo'];
+  for (const name of names) assert.ok(footer.includes(name), name);
 });
 
 test('the authors of the icons are named on the page, as their licence asks (CC BY 3.0)', () => {

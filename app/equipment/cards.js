@@ -4,15 +4,16 @@
 
 // Item of the books linked to a gear card, if any. A name alone never links a card.
 function gearItem(card){return card?.itemId?listElement('item',{id:card.itemId}):undefined;}
-// The cards in a visible socket: [{slotId, card, item}].
+// The cards in a visible socket: [{slotId, category, card, item}].
 function equippedGear(){
- return visibleSlotIds().map(slotId=>({slotId,card:state.equipmentCards.find(card=>card.id===state.equipmentLoadout[slotId])}))
-  .filter(entry=>entry.card).map(entry=>({...entry,item:gearItem(entry.card)}));
+ const cardIn=slotId=>state.equipmentCards.find(({id})=>id===state.equipmentLoadout[slotId]);
+ return visibleSlotIds().map(slotId=>({slotId,card:cardIn(slotId)})).filter(({card})=>card)
+  .map(({slotId,card})=>({slotId,category:socketCategory(slotId),card,item:gearItem(card)}));
 }
 // A render reads it hundreds of times: it is worked out again only when the cards worn or the rules version change. Its result is
-// shared: never change it.
+// shared: never change it. The picture of a card is long, and changes nothing.
 function equipmentEffects(){
- const worn=equippedGear(),rules=window.PTU_CATALOG,key=JSON.stringify(worn.map(({card})=>card)),last=equipmentEffects.last;
+ const worn=equippedGear(),rules=window.PTU_CATALOG,key=JSON.stringify(worn.map(({card:{image,...card}})=>card)),last=equipmentEffects.last;
  if(last?.key===key&&last.rules===rules)return last.effects;
  const effects=window.PTUEquipmentEngine.equipmentEffects(worn,id=>listElement('capability',{id})?.value);
  equipmentEffects.last={key,rules,effects};
@@ -44,8 +45,23 @@ function gearGifts(card){
   ...effectLabels(card,item),...itemElements(card,item).map(elementGift)
  ];
  if(weapon)gifts.push({group:'ATTACKS',text:`${weapon.type}${weapon.arcane?' Arcane':''} Weapon`});
+ return sortGifts(gifts);
+}
+function sortGifts(gifts){
  const groups=['STATS','SKILLS','DEFENSE','CAPABILITIES','EDGES','FEATURES','ABILITIES','MOVES','ATTACKS'];
  return groups.flatMap(group=>gifts.filter(gift=>gift.group===group));
+}
+function giftLabel({group,text},look=''){return `<span class="${classNames(group==='STATS'&&'is-stat',look)}">${esc(text)}</span>`;}
+/* Everything that the gear worn gives, under the board. Each effect has the colour of its socket, and those of the selected socket stand
+ * out from the others. */
+function renderWornEffects(){
+ const worn=equippedGear(),effects=worn.flatMap(({slotId,category,card})=>gearGifts(card).map(gift=>({...gift,slotId,category})));
+ const selected=effects.some(({slotId})=>slotId===selectedEquipmentSlotId)&&worn.find(({slotId})=>slotId===selectedEquipmentSlotId);
+ const label=gift=>giftLabel(gift,classNames(`tone-${gearTone(gift.category)}`,selected&&(gift.slotId===selected.slotId?'is-lit':'is-dim')));
+ const count=`${effects.length} EFFECT${effects.length===1?'':'S'}`;
+ $('wornEffects').hidden=!effects.length;
+ $('wornEffects').innerHTML=`<div class="worn-effects-head"><strong>WHILE WORN</strong><span>${selected?esc(selected.card.name):count}</span></div>
+  <div class="gear-labels">${sortGifts(effects).map(label).join('')}</div>`;
 }
 // An element that only another rules version has keeps its name, and gives nothing.
 function elementGift({kind,id,name,value,terrains,options}){
@@ -82,74 +98,104 @@ function refreshEquipmentEffects(){
  refreshPrerequisiteViews();
  save();
 }
-// A card only goes to the socket of its category.
+// A card only goes to the sockets of its category.
 function equipCustomEquipment(cardId,slotId){
  const card=getCustomEquipment(cardId);
  const slot=getEquipmentCards().find(item=>item.id===slotId);
- if(!card||!card.name.trim()||!slot||card.categoryId!==slotId)return false;
+ if(!card||!card.name.trim()||!slot||card.categoryId!==slot.category)return false;
  state.equipmentLoadout=window.PTUEquipmentEngine.equip(state.equipmentLoadout,slotId,cardId,twoHandedIds());
  setSelectedEquipmentSlot(slotId);
  refreshEquipmentEffects();
  return true;
 }
 
-// ---------- The list of the cards, by category
+// ---------- How a card looks
 
-function emptyGearList(title,text){
- return `<div class="custom-equipment-empty"><span aria-hidden="true">✦</span><div><strong>${title}</strong><small>${text}</small></div></div>`;
+// The icon the player chose, or else that of the item, of its kind of Weapon or of its category.
+function gearIcon({icon,itemId,weapon,categoryId}){
+ if(window.PTU_ICONS.drawings[icon])return icon;
+ return iconName('gear',itemId)||iconName('weapons',weapon?.type)||iconName('gearCategories',categoryId)||iconName('gearCategories','Own');
 }
+// The picture of the player or of the item, over the icon, which shows when it can't be loaded.
+function gearArt(card){
+ const {pictureUrl}=window.PTUItemEngine,url=card.image||(!card.icon&&pictureUrl(rulesCatalog.sprites,card.itemId));
+ const look=classNames('gear-picture',card.image&&'is-own'),attributes='alt="" decoding="sync" draggable="false" referrerpolicy="no-referrer"';
+ return (url&&!missingPictures.has(url)?`<img class="${look}" src="${esc(url)}" ${attributes}>`:'')+gameIcon(gearIcon(card));
+}
+
+// ---------- The list of the cards: a deck (app/build-deck.js), with a tab for each category
+
+// The colours of the categories of the book: none is orange, the colour of what is worn. Those of the player share one.
+const GEAR_TONES={head:'training',body:'pokemon',mainHand:'combat',offHand:'other',feet:'gear',accessory:'accessory'};
+function gearTone(categoryId){return GEAR_TONES[categoryId]||'own';}
+// How many effects a folded card shows.
+const GEAR_LABELS=4;
+
 function renderCustomEquipmentInventory(){
  const list=$('customEquipmentList');
  if(!list)return;
  const createButton=document.querySelector('[data-add-custom-equipment]');
  if(createButton)createButton.disabled=state.equipmentCards.length>=window.PTUEquipmentEngine.MAX_CARDS;
- const categories=getEquipmentCards();
- if(!categories.length){
-  list.innerHTML=emptyGearList('NO EQUIPMENT SOCKETS','Add or restore a socket before creating categorized equipment.');
-  return;
- }
- const section=category=>{
-  const cards=state.equipmentCards.filter(card=>card.categoryId===category.id),count=`${cards.length} ${cards.length===1?'CARD':'CARDS'}`;
-  return !cards.length?'':`<section class="custom-equipment-category" data-equipment-category="${category.id}">
-   <header class="custom-equipment-category-head"><span class="custom-equipment-category-icon"
-    aria-hidden="true">✦</span><h3>${esc(category.label)}</h3><span>${count}</span></header>
-   <div class="custom-equipment-category-cards">${cards.map(card=>renderCustomEquipmentCard(card,categories)).join('')}</div>
-  </section>`;
- };
- list.innerHTML=categories.map(section).join('')||emptyGearList('NO EQUIPMENT YET','Add a card, then drag it onto its socket or press EQUIP.');
+ const view=DECK_VIEWS.gear,own=gearCategories().map(({id,label})=>{
+  const entries=state.equipmentCards.filter(card=>card.categoryId===id);
+  return {category:id,label:label.toUpperCase(),tone:gearTone(id),icon:gearIcon({categoryId:id}),entries};
+ });
+ const tabs=[{category:'All',label:'ALL',tone:'all',icon:iconName('gearCategories','All'),entries:own.flatMap(({entries})=>entries)},...own];
+ // The category of a socket that was removed.
+ if(!tabs.some(({category})=>category===view.category))view.category='All';
+ const shown=tabs.find(({category})=>category===view.category);
+ $('gearTabs').innerHTML=deckTabs('gear',tabs,'ITEM');
+ list.innerHTML=deckCards(wornFirst(shown.entries.filter(matchesGearSearch)).map(renderCustomEquipmentCard))||noGear(shown);
 }
-// A card that has a name can be dragged onto its socket.
-function renderCustomEquipmentCard(card,categories){
- const category=categories.find(slot=>slot.id===card.categoryId);
- const equippedSlot=categories.find(slot=>state.equipmentLoadout[slot.id]===card.id);
- const canEquip=!!card.name.trim();
- const gifts=gearGifts(card),giftContent=gifts.length?gearGiftLines(gifts):'<span class="custom-equipment-no-bonuses">NO EFFECT WRITTEN</span>';
- const place=equippedSlot?`EQUIPPED · ${esc(equippedSlot.label.toUpperCase())}`:'NOT EQUIPPED';
- return `<article class="${classNames('custom-equipment-card',equippedSlot&&'is-equipped')}" data-custom-equipment-card="${card.id}"
-  data-drag-custom-equipment="${card.id}" draggable="${canEquip}" tabindex="${canEquip?'0':'-1'}"
-  aria-label="Drag ${esc(card.name||'equipment')} onto its ${esc(category?.label||'equipment')} socket">
-  <header class="custom-equipment-card-head">
-   <span class="custom-equipment-emblem" aria-hidden="true">✦</span>
-   <h4>${esc(card.name||'Unnamed equipment')}</h4>
-   <button class="inventory-remove" type="button" data-remove-custom-equipment="${card.id}"
-    aria-label="Delete ${esc(card.name||'equipment')}">×</button>
-  </header>
-  ${card.description?`<p class="custom-equipment-description">${esc(card.description)}</p>`:''}
-  ${gearRulesMarkup(card)}
-  <footer class="custom-equipment-card-foot">
-   ${giftContent}
-   <span class="${classNames('custom-equipment-location',equippedSlot&&'is-equipped')}">${place}</span>
-   <span class="custom-equipment-actions">${gearCardActions(card,equippedSlot,canEquip)}</span>
-  </footer>
- </article>`;
+function noGear({category,label}){
+ if(DECK_VIEWS.gear.search.trim())return deckEmpty('NONE OF YOUR ITEMS MATCHES','The search looks in their names and in what they give.');
+ return deckEmpty(`NO ${category==='All'?'EQUIPMENT':label} YET`,'Add an item, then drag it onto its socket or press EQUIP.');
 }
-// The card is equipped or unequipped without dragging it.
-function gearCardActions(card,equippedSlot,canEquip){
- const action=(data,label,text)=>
-  `<button type="button" class="custom-equipment-edit" ${data} aria-label="${label} ${esc(card.name)}">${text}</button>`;
- const wear=equippedSlot?action(`data-unequip-equipment="${equippedSlot.id}"`,'Unequip','UNEQUIP')
-  :canEquip?action(`data-equip-custom-equipment="${card.id}"`,'Equip','EQUIP'):'';
- return `${wear}<button type="button" class="custom-equipment-edit" data-edit-custom-equipment="${card.id}">EDIT</button>`;
+// In each category, what is worn comes first.
+function wornFirst(cards){
+ const isWorn=card=>Object.values(state.equipmentLoadout).includes(card.id),order=[...new Set(cards.map(({categoryId})=>categoryId))];
+ return order.flatMap(id=>cards.filter(({categoryId})=>categoryId===id).sort((a,b)=>isWorn(b)-isWorn(a)));
+}
+function matchesGearSearch(card){
+ const search=DECK_VIEWS.gear.search.trim().toLowerCase();
+ return !search||[card.name,card.description,gearItem(card)?.name,...gearGifts(card).map(({text})=>text)].join(' ').toLowerCase().includes(search);
+}
+// A card that has a name can be equipped, or dragged onto a socket of its category.
+function renderCustomEquipmentCard(card){
+ const category=gearCategories().find(({id})=>id===card.categoryId),slot=category?.sockets.find(({id})=>state.equipmentLoadout[id]===card.id);
+ const gifts=gearGifts(card),{weapon}=card,item=gearItem(card),name=card.name.trim()||'Unnamed equipment';
+ const text=card.description||rulesText(item)||'No effect written.';
+ return deckCard({
+  type:'gear',address:card.id,key:card.id,tone:gearTone(card.categoryId),art:gearArt(card),name,status:slot?'worn':'stored',
+  kicker:dotted(category?.label.toUpperCase(),weapon&&`${weapon.type}${weapon.arcane?' Arcane':''} Weapon`.toUpperCase()),
+  line:gearLabels(gifts)||`<span class="deck-line">${esc(text)}</span>`,
+  aside:gearCardActions(card,slot,category),drag:card.name.trim()&&`data-drag-custom-equipment="${card.id}"`,
+  details:()=>gearDetails(card,gifts,item)
+ });
+}
+// The first effects, each on a label. The kind of a Weapon is already above the name.
+function gearLabels(gifts){
+ const shown=gifts.filter(({group})=>group!=='ATTACKS'),more=shown.length-GEAR_LABELS;
+ const labels=shown.slice(0,GEAR_LABELS).map(gift=>giftLabel(gift)).join('');
+ return shown.length?`<span class="gear-labels">${labels}${more>0?`<i>+${more} MORE</i>`:''}</span>`:'';
+}
+function gearDetails(card,gifts,item){
+ const text=content=>content?`<p class="deck-text">${esc(content)}</p>`:'';
+ return `${text(card.description)}${gifts.length?gearGiftLines(gifts):''}${text(rulesText(item))}${gearRulesMarkup(card)}
+  ${card.description||gifts.length||item?'':text('No effect written.')}
+  <div class="deck-actions">
+   <button type="button" data-edit-custom-equipment="${card.id}">EDIT</button>
+   <button type="button" class="deck-remove" data-remove-custom-equipment="${card.id}">DELETE</button>
+  </div>`;
+}
+// Always in sight: where the card is, and the button that equips it without dragging it. The socket is named when it isn't the first one
+// of its category.
+function gearCardActions(card,slot,category){
+ const place=slot?dotted('EQUIPPED',slot.label!==category.label&&slot.label.toUpperCase()):'IN BAG';
+ const action=slot?`data-unequip-equipment="${slot.id}"`:`data-equip-custom-equipment="${card.id}"`,verb=slot?'Unequip':'Equip';
+ const button=card.name.trim()?`<button type="button" ${action} data-focus-key="gear-wear-${card.id}"
+  aria-label="${verb} ${esc(card.name)}">${verb.toUpperCase()}</button>`:'';
+ return `<div class="gear-side"><span class="gear-place">${esc(place)}</span>${button}</div>`;
 }
 
 // ---------- Dragging a card to its socket
@@ -181,10 +227,10 @@ customEquipmentList.addEventListener('dragend',()=>{
  customEquipmentList.querySelectorAll('.is-dragging').forEach(card=>card.classList.remove('is-dragging'));
  equipmentBoard.querySelectorAll('.is-drop-target').forEach(card=>card.classList.remove('is-drop-target'));
 });
-// The socket under the dragged card, when it is the one of its category.
+// The socket under the dragged card, when it is one of its category.
 function dropSocket(event){
  const target=event.target.closest('[data-equipment-drop-slot]'),item=getCustomEquipment(activeCustomEquipmentDragId);
- return item&&target&&item.categoryId===target.dataset.equipmentDropSlot?target:null;
+ return item&&target&&item.categoryId===socketCategory(target.dataset.equipmentDropSlot)?target:null;
 }
 equipmentBoard.addEventListener('dragover',event=>{
  const target=dropSocket(event);
@@ -207,7 +253,7 @@ equipmentBoard.addEventListener('drop',event=>{
 
 // ---------- What the buttons of the cards do
 
-const focusGearCard=(id,options)=>document.querySelector(`[data-drag-custom-equipment="${id}"]`)?.focus(options);
+const focusGearCard=(id,options)=>document.querySelector(`[data-focus-key="gear-wear-${id}"]`)?.focus(options);
 function unequipSlot(slotId){
  const cardId=state.equipmentLoadout[slotId];
  if(!cardId)return;
@@ -218,7 +264,9 @@ function unequipSlot(slotId){
 }
 function equipGearCard(id){
  const card=getCustomEquipment(id);
- if(card&&equipCustomEquipment(id,card.categoryId))focusGearCard(id,{preventScroll:true});
+ const sockets=getEquipmentCards().filter(({category})=>category===card?.categoryId),free=sockets.find(slot=>!state.equipmentLoadout[slot.id]);
+ // Once every socket of its category is taken, it replaces the gear of the first one.
+ if(sockets.length&&equipCustomEquipment(id,(free||sockets[0]).id))focusGearCard(id,{preventScroll:true});
 }
 function removeGearCard(id){
  state.equipmentCards=state.equipmentCards.filter(card=>card.id!==id);

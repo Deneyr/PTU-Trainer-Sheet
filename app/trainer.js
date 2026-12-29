@@ -109,26 +109,30 @@ function radarMarkup(entries,title){
 
 // ---------- Derived values
 
+// A figure that the gear worn changes is blue, as on the Stats and the Skills.
 function renderDerived(){
- const {power,highJump,longJump,overland,swim,throwing,...others}=trainerCapabilities();
- const {physical,special,speed}=trainerEvasion(effectiveStats()),{damageReduction}=equipmentEffects();
- const metric=(label,value)=>`<div class="derived-metric"><span>${label}</span><b>${value}</b></div>`;
- const capability=(id,value,label)=>metric(capabilityRulesLink(id,label),value);
+ const figures=derivedFigures(),bare=equippedGear().length?withoutGear(derivedFigures):figures,isFromGear=name=>figures[name]!==bare[name];
+ const {power,highJump,longJump,overland,swim,throwing,physical,special,speed,damageReduction,...others}=figures;
+ const mark=(name,text)=>isFromGear(name)?`✦ ${text}`:String(text);
+ const value=(name,text)=>`<b${isFromGear(name)?' class="is-gear"':''}>${mark(name,text)}</b>`;
+ const metric=(label,name,text=figures[name])=>`<div class="derived-metric"><span>${label}</span>${value(name,text)}</div>`;
+ const capability=(id,name,text,label)=>metric(capabilityRulesLink(id,label),name,text);
  const group=(title,metrics,look)=>`<div class="${classNames('derived-group',look)}">
   <div class="derived-group-title">${title}</div><div class="derived-metrics">${metrics.join('')}</div>
  </div>`;
  $('derivedGrid').innerHTML=[
   group('EVASION',[
-   metric('Physical',`+${physical}`),metric('Special',`+${special}`),metric('Speed',`+${speed}`),
-   damageReduction?metric('Damage Reduction',damageReduction):''
+   metric('Physical','physical',`+${physical}`),metric('Special','special',`+${special}`),metric('Speed','speed',`+${speed}`),
+   damageReduction?metric('Damage Reduction','damageReduction'):''
   ]),
   group('MOVEMENT',[
-   capability('overland',overland),capability('swim',swim),...Object.entries(others).map(([id,value])=>capability(id,value)),
-   capability('high-jump',`${highJump}m`),capability('long-jump',`${longJump}m`)
+   capability('overland','overland'),capability('swim','swim'),...Object.keys(others).map(id=>capability(id,id)),
+   capability('high-jump','highJump',`${highJump}m`),capability('long-jump','longJump',`${longJump}m`)
   ]),
-  group('RANGE',[capability('throwing-range',`${throwing}m`,'Throwing')],'derived-range')
+  group('RANGE',[capability('throwing-range','throwing',`${throwing}m`,'Throwing')],'derived-range')
  ].join('');
- $('capabilityPower').textContent=String(power);
+ $('capabilityPower').textContent=mark('power',power);
+ $('capabilityPower').className=isFromGear('power')?'is-gear':'';
  renderWeightClass();
  renderVitals();
 }

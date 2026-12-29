@@ -1,11 +1,18 @@
 /* What a list drawn as a deck shows: the slots used, a tab for each category, and cards that unfold in place. The Edges and the General
- * Features are two of them. */
+ * Features are two of them, and the gear cards (app/equipment/cards.js) use its parts. */
 
 /* What the player looks at in each deck, which is never saved. category: the tab, `All` or a category of the book. search: the text
- * typed in the field that adds an element, which also filters the cards. open: the cards unfolded, by what cardKey() gives.
- * drawnFor: what the field was last drawn for. */
+ * typed in the field that adds an element, which also filters the cards. open: the cards unfolded, by what cardKey() gives, or by the id
+ * of a gear card. drawnFor: what the field was last drawn for. */
 const deckView=()=>({category:'All',search:'',open:new Set(),drawnFor:''});
-const DECK_VIEWS={edges:deckView(),features:deckView()};
+const DECK_VIEWS={edges:deckView(),features:deckView(),gear:deckView()};
+// Draws again what the player looks at, the page staying where it is.
+function redrawDeck(type){
+ if(type!=='gear'){renderEntries(type);return;}
+ const scroll=captureRenderScroll();
+ renderCustomEquipmentInventory();
+ restoreRenderScroll(scroll);
+}
 
 // ---------- The slots
 
@@ -34,7 +41,8 @@ function drawDeck(type,entries,{categories,icons,unit,field,cards}){
  const names=Object.keys(categories),categoryOf=({item})=>categories[item?.category]?item.category:names.at(-1);
  const own=names.map(category=>({...categories[category],category,entries:entries.filter(judged=>categoryOf(judged)===category)}));
  const all={category:'All',label:'ALL',tone:'all',entries:own.flatMap(tab=>tab.entries)};
- const tabs=[all,...own].map(tab=>({...tab,icon:iconName(icons,tab.category)}));
+ const isWrong=judged=>cardStatus(judged)==='invalid';
+ const tabs=[all,...own].map(tab=>({...tab,icon:iconName(icons,tab.category),alert:tab.entries.some(isWrong)}));
  const shown=tabs.find(({category})=>category===DECK_VIEWS[type].category);
  $(`${type}Tabs`).innerHTML=deckTabs(type,tabs,unit);
  drawDeckField(type,shown,field);
@@ -60,20 +68,20 @@ function noCards(type,{category,label},unit){
 
 // ---------- The tabs
 
-/* tabs: [{category, label, icon, tone, entries}], the first one with all of them. unit: what an entry is called. */
+/* tabs: [{category, label, icon, tone, entries, alert}], the first one with all of them. unit: what an entry is called. */
 function deckTabs(type,tabs,unit){
  const current=DECK_VIEWS[type].category;
- return `<div class="deck-tabs-track" role="group" aria-label="Categories">${tabs.map(({category,label,icon,tone,entries})=>{
-  const isCurrent=category===current,alert=entries.some(judged=>cardStatus(judged)==='invalid');
+ return `<div class="deck-tabs-track" role="group" aria-label="Categories">${tabs.map(({category,label,icon,tone,entries,alert})=>{
+  const isCurrent=category===current;
   const mark=alert?'<b class="deck-alert" title="Something is wrong here">!<span class="visually-hidden"> to fix</span></b>':'';
   return `<button type="button" class="${classNames('deck-tab',`tone-${tone}`,isCurrent&&'is-active')}" data-deck-category="${esc(category)}"
    data-deck="${type}" data-focus-key="${type}-tab-${esc(category)}" aria-pressed="${isCurrent}">${gameIcon(icon)}
-   <span class="deck-tab-copy"><span>${label}${mark}</span><small>${entries.length} ${unit}${entries.length===1?'':'S'}</small></span></button>`;
+   <span class="deck-tab-copy"><span>${esc(label)}${mark}</span><small>${entries.length} ${unit}${entries.length===1?'':'S'}</small></span></button>`;
  }).join('')}</div>`;
 }
 function showDeckCategory(type,category){
  DECK_VIEWS[type].category=category;
- renderEntries(type);
+ redrawDeck(type);
 }
 // What the search looks in: the name of an element and the options chosen with it.
 function matchesDeckSearch({type,item,entry}){
@@ -82,7 +90,7 @@ function matchesDeckSearch({type,item,entry}){
 }
 function searchDeck(type,{value}){
  DECK_VIEWS[type].search=value;
- renderEntries(type);
+ redrawDeck(type);
 }
 
 // ---------- The cards
@@ -92,30 +100,33 @@ function searchDeck(type,{value}){
 function cardKey({entry,item}){return entry.gear?`gear ${entry.gearId} ${item?.id}`:entry;}
 function cardAddress(judged){return judged.entry.gear?cardKey(judged):String(judged.index);}
 function unfoldCard(address,{dataset:{deck}}){
- const {open}=DECK_VIEWS[deck],key=/^\d+$/.test(address)?state[deck][address]:address;
+ // A gear card is known by its id.
+ const {open}=DECK_VIEWS[deck],key=/^\d+$/.test(address)&&deck!=='gear'?state[deck][address]:address;
  if(!open.delete(key))open.add(key);
- renderEntries(deck);
+ redrawDeck(deck);
 }
 // What the state of an entry changes on its card.
 const cardMark=(mark,hidden)=>`${mark}<span class="visually-hidden"> ${hidden}</span>`;
 const DECK_STATUS={
- valid:{look:'',mark:'✓'},gear:{look:'is-gear',mark:'✓'},
+ valid:{look:'',mark:'✓'},worn:{look:'is-worn',mark:''},stored:{look:'',mark:''},gear:{look:'is-gear',mark:'✓'},
  review:{look:'needs-review',mark:cardMark('?','To check')},invalid:{look:'is-invalid',mark:cardMark('⚠','Something is wrong')}
 };
 /* A card. address: what cardAddress() gives, or a text of its own. icon, tone: its drawing and its colours. kicker: the small line above
  * the name. line: under the name, while it is folded. aside: always shown beside. details: once unfolded.
- * status: valid, invalid, review or gear. */
-function deckCard({type,address,key,icon,tone,kicker,name,line,aside='',details,status='valid',look=''}){
+ * status: valid, invalid, review or gear, or worn and stored for a gear card. art: what is drawn instead of the icon.
+ * drag: the data attribute of a card that can be dragged. Its head can't be a <button>, as Firefox never drags one. */
+function deckCard({type,address,key,icon,tone,kicker,name,line,aside='',details,status='valid',look='',art,drag=''}){
  const isOpen=DECK_VIEWS[type].open.has(key),state=DECK_STATUS[status];
  const classes=classNames('deck-card',`tone-${tone}`,state.look,isOpen&&'is-open',look);
- return `<article class="${classes}">
-  <button type="button" class="deck-card-head" data-unfold="${esc(address)}" data-deck="${type}" data-focus-key="${type}-card-${esc(address)}"
+ const [head,end]=drag?['div role="button" tabindex="0"','div']:['button type="button"','button'];
+ return `<article class="${classes}" ${drag&&`${drag} draggable="true"`}>
+  <${head} class="deck-card-head" data-unfold="${esc(address)}" data-deck="${type}" data-focus-key="${type}-card-${esc(address)}"
    aria-expanded="${isOpen}">
-   <span class="deck-medal">${gameIcon(icon)}</span>
+   <span class="deck-medal">${art||gameIcon(icon)}</span>
    <span class="deck-copy"><small>${esc(kicker)}</small><strong>${esc(name)}</strong>${isOpen?'':line}</span>
    <span class="deck-mark">${state.mark}</span>
    <span class="deck-fold" aria-hidden="true">${isOpen?'▴':'▾'}</span>
-  </button>${aside}${isOpen?`<div class="deck-details">${details()}</div>`:''}
+  </${end}>${aside}${isOpen?`<div class="deck-details">${details()}</div>`:''}
  </article>`;
 }
 /* The card of an entry, as judgeEntry() judged it. fields: what the player chooses on it. kicker: what is above its name, unless

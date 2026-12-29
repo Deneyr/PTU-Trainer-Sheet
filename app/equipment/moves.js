@@ -8,20 +8,20 @@ function normalizeTrainerMoves(){
 // Moves granted by the equipped Weapons at the current Ranks, with the figures the Weapon gives them (Core p. 287).
 function weaponMoves(){
  const engine=window.PTUEquipmentEngine;
- return equippedGear().filter(({card})=>card.weapon).flatMap(({card,slotId})=>
-  engine.weaponMoveIds(card.weapon,slotId,rank,catalogFor('moves'))
-   .map(({id,rank:needed})=>({card,slotId,needed,move:listElement('move',{id})}))
+ return equippedGear().filter(({card})=>card.weapon).flatMap(({card,category})=>
+  engine.weaponMoveIds(card.weapon,category,rank,catalogFor('moves'))
+   .map(({id,rank:needed})=>({card,needed,move:listElement('move',{id})}))
    .filter(entry=>entry.move)
-   .map(entry=>({...entry,attack:{...entry.move,...engine.weaponAttack(entry.move,card.weapon,slotId)}})));
+   .map(entry=>({...entry,attack:{...entry.move,...engine.weaponAttack(entry.move,card.weapon,category)}})));
 }
 // The cards of each equipped Weapon: its Struggle Attack, then its Moves. button: the link to the rules of a Move.
 function weaponCards(button){
  const engine=window.PTUEquipmentEngine,moves=weaponMoves();
- return equippedGear().filter(({card})=>card.weapon).flatMap(({card,slotId})=>{
-  const {weapon,name}=card,offHand=slotId==='offHand'&&!engine.isTwoHanded(card),note=offHand?' · Off-Hand: −2 to Accuracy Rolls':'';
+ return equippedGear().filter(({card})=>card.weapon).flatMap(({card,category})=>{
+  const {weapon,name}=card,offHand=category==='offHand'&&!engine.isTwoHanded(card),note=offHand?' · Off-Hand: −2 to Accuracy Rolls':'';
   const struggle={
    type:weapon.arcane?'':'Normal',damageClass:weapon.arcane?'Special':'Physical',
-   ...engine.struggleAttack(wornRank(engine.weaponRanks(weapon).skill),weapon,slotId)
+   ...engine.struggleAttack(wornRank(engine.weaponRanks(weapon).skill),weapon,category)
   };
   // An Arcane Weapon gives its own Type to its attacks (GoT p. 44).
   const ownMoves=moves.filter(entry=>entry.card===card).map(({move,attack,needed})=>

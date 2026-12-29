@@ -976,18 +976,19 @@ function checkNewIds(versions, catalogs) {
   }
 }
 
-// Pictures of the species, shared by every version: see data/sprites.yaml.
+// Pictures of the species and the items, shared by every version: see data/sprites.yaml.
 function loadSprites(dataDir) {
   const file = path.join(dataDir, 'sprites.yaml');
   if (!fs.existsSync(file)) return null;
-  const { source, species, forms = {}, frames = {}, types, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
+  const { source, species, forms = {}, frames = {}, types, items, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
   const pictures = [...Object.entries(species || {}), ...Object.entries(forms).flatMap(([id, list]) => Object.entries(list).map(([name, picture]) => [`${id} ${name}`, picture]))];
   const wrong = pictures.filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
   const numbers = new Set(pictures.map(([, picture]) => String(picture))), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
   wrong.push(...Object.entries(frames).filter(([number, [left, top, width, height, ...more]]) => !numbers.has(number) || more.length || !inside(left, width) || !inside(top, height)).map(([number]) => `frame ${number}`));
   if (types && !(isAddress(types.source) && Object.values(types.numbers || {}).every(number => Number.isInteger(number) && number > 0))) wrong.push('types');
+  if (items && !(isAddress(items.source) && Array.isArray(items.ids) && items.ids.every(id => typeof id === 'string'))) wrong.push('items');
   if (!isAddress(source) || Object.keys(unknown).length || wrong.length) throw new Error(`sprites.yaml: invalid ${wrong.join(', ') || 'source or field'}`);
-  return { source, species, forms, frames, ...(types && { types }) };
+  return { source, species, forms, frames, ...(types && { types }), ...(items && { items }) };
 }
 
 // The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.

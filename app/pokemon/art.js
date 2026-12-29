@@ -42,9 +42,9 @@ function genderMark({gender}){
 function formMark({form}){return form?`<em class="form-mark">${esc(form.name.replace('Mega Evolution','Mega'))}</em>`:'';}
 function shinyMark({shiny}){return shiny?' <i class="shiny-mark" role="img" aria-label="Shiny">✦</i>':'';}
 
-// A picture of a Pokémon or of a Type that can't be loaded leaves its place to the next one, or to the drawing of the Type.
+// A picture that can't be loaded leaves its place to the next one, or to the drawing under it: that of the Type, or the icon of the item.
 document.addEventListener('error',({target})=>{
- if(!(target instanceof HTMLImageElement)||!target.matches('.pokemon-sprite,.type-picture'))return;
+ if(!(target instanceof HTMLImageElement)||!target.matches('.pokemon-sprite,.type-picture,.gear-picture'))return;
  missingPictures.add(target.getAttribute('src'));
  const {nextPicture}=target.dataset;
  if(nextPicture){

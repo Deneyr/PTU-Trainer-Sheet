@@ -15,6 +15,9 @@
   const MAX_BONUS = 100;
   const MAX_GIFTS = 40;
   const ID = /^[a-z0-9-]{1,80}$/;
+  // The picture that the player gives to a card, already made small by the page.
+  const PICTURE = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/;
+  const MAX_PICTURE_LENGTH = 80000;
   // Changes a Weapon makes to the attacks used with it (Core p. 287).
   const WEAPONS = Object.freeze({
     'Small Melee': { ac: 0, damageBase: 1, range: 'Melee' },
@@ -119,19 +122,32 @@
         // Both are optional: a card without them is gear of the player's own design.
         itemId: typeof card.itemId === 'string' && ID.test(card.itemId) ? card.itemId : '',
         itemVariant: typeof card.itemVariant === 'string' ? card.itemVariant.slice(0, MAX_NAME_LENGTH) : '',
-        weapon: normalizeWeapon(card.weapon)
+        weapon: normalizeWeapon(card.weapon),
+        // How it looks, when the player chose it: the name of an icon, or a picture.
+        icon: typeof card.icon === 'string' && ID.test(card.icon) ? card.icon : '',
+        image: typeof card.image === 'string' && card.image.length <= MAX_PICTURE_LENGTH && PICTURE.test(card.image) ? card.image : ''
       };
     });
   }
 
-  function normalizeLoadout(value, cards, slotIds) {
+  /* The category of each socket the player added: a socket of the book (bookIds), or the id of the first socket of a category of the
+   * player's own. One without a valid category has its own, as all of them had in older saves. */
+  function normalizeCategories(sockets, bookIds) {
+    const isBook = id => bookIds.includes(id), isKnown = id => sockets.some(socket => socket.id === id);
+    const isOwner = ({ id, category }) => !isBook(category) && (category === id || !isKnown(category));
+    const owners = sockets.filter(isOwner).map(({ id }) => id);
+    return sockets.map(socket => ({ ...socket, category: isBook(socket.category) || owners.includes(socket.category) ? socket.category : socket.id }));
+  }
+
+  // categoryOf: the category of a socket. A card only goes in the sockets of its own.
+  function normalizeLoadout(value, cards, slotIds, categoryOf = slotId => slotId) {
     const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const cardsById = new Map(cards.map(card => [card.id, card]));
     const equipped = new Set();
     return Object.fromEntries(slotIds.map(slotId => {
       const cardId = typeof source[slotId] === 'string' ? source[slotId] : '';
       const card = cardsById.get(cardId);
-      if (!card || !card.name || card.categoryId !== slotId || equipped.has(cardId)) return [slotId, null];
+      if (!card || !card.name || card.categoryId !== categoryOf(slotId) || equipped.has(cardId)) return [slotId, null];
       equipped.add(cardId);
       return [slotId, cardId];
     }));
@@ -251,6 +267,7 @@
   // The elements that the item of a card gives: [{kind, id, terrains, options}].
   function itemElements(card, item) { return givenElements(itemEffects(card, item)); }
 
+  // slotId, here and below: the socket of the book where the Weapon is, or the one whose category an added socket has.
   // AC, Damage Base and Range of an attack used with a Weapon. Worn on the feet, it has 1 more AC (Core p. 287).
   function weaponAttack({ ac, damageBase, range = 'WR' }, weapon, slotId) {
     const change = WEAPONS[weapon.type];
@@ -292,6 +309,7 @@
     struggleAttack,
     weaponMoveIds,
     normalizeCards,
+    normalizeCategories,
     normalizeLoadout,
     calculateBonuses
   });

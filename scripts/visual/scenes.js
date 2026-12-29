@@ -48,7 +48,7 @@ const DIALOGS = {
     + 'retraining.pick=0;retraining.confirmed=true;renderRetrainDialog()'
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
-const RESET = "for(const type of ['edges','features']){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});renderEntries(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
+const RESET = "for(const type of ['edges','features','gear']){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});redrawDeck(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
 
 const tabs = Object.entries(TABS);
 const scenes = [
@@ -59,6 +59,7 @@ const scenes = [
   { name: 'features-open', save: trainer, open: `${show('trainerClasses')};showDeckCategory('features','Combat');state.features.forEach((entry,index)=>entry.name==='Type Expertise'&&unfoldCard(String(index),{dataset:{deck:'features'}}))`, full: true, widths: FEW_WIDTHS },
   { name: 'edges-skill', save: trainer, open: `${show('skillsAndEdges')};showDeckCategory('edges','Skill')`, full: true, widths: FEW_WIDTHS },
   { name: 'edges-open', save: trainer, open: `${show('skillsAndEdges')};unfoldCard('12',{dataset:{deck:'edges'}});unfoldCard('skill Focus',{dataset:{deck:'edges'}})`, full: true, widths: FEW_WIDTHS },
+  { name: 'gear-open', save: trainer, open: `${show('equipmentMoves')};showDeckCategory('gear','accessory');unfoldCard('gear-4',{dataset:{deck:'gear'}})`, full: true, widths: FEW_WIDTHS },
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
   ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS })),
   // A new Trainer opens the CREATION window on its first step.

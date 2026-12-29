@@ -14,6 +14,10 @@ const GIFT_FIELDS={
  move:{names:'moveNames',called:'a Move'}
 };
 let equipmentEditorWeapon=null;
+// How the card looks: the icon or the picture the player chose, and whether the gallery is open.
+let equipmentEditorLook={icon:'',image:'',isOpen:false};
+// A picture is made this small, in pixels: a card shows it far smaller.
+const GEAR_PICTURE_SIZE=160;
 
 // ---------- Its fields
 
@@ -50,14 +54,41 @@ function weaponMoveField(weapon,rank,index){
  return `<label class="form-field"><span>${rank.toUpperCase()} MOVE</span><select data-editor-weapon-move="${index}"><option
   value="">NONE</option>${moves.map(option).join('')}</select></label>`;
 }
+// The card as it will look, and the three ways to choose it. The automatic one follows the item, the Weapon and the category.
+function renderEquipmentEditorLook(){
+ const {icon,image,isOpen}=equipmentEditorLook,categoryId=$('equipmentEditorCategory').value,art=$('equipmentEditorArt');
+ const draft={icon,image,categoryId,itemId:editorItem()?.item.id,weapon:equipmentEditorWeapon},used=image?'picture':icon||isOpen?'gallery':'auto';
+ art.className=`deck-medal tone-${gearTone(categoryId)}`;
+ art.innerHTML=gearArt(draft);
+ document.querySelectorAll('[data-editor-look]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.editorLook===used)));
+ const choice=name=>`<button type="button" data-editor-icon="${name}" aria-pressed="${name===icon}" aria-label="${name.replaceAll('-',' ')}"
+  title="${name.replaceAll('-',' ')}">${gameIcon(name)}</button>`;
+ $('equipmentEditorGallery').innerHTML=isOpen?window.PTU_ICONS.gallery.map(choice).join(''):'';
+}
+function changeEditorLook({dataset}){
+ const {editorLook:look,editorIcon:icon}=dataset;
+ if(look==='picture'){$('equipmentEditorPicture').click();return;}
+ if(icon)equipmentEditorLook={icon,image:'',isOpen:true};
+ else if(look==='gallery')equipmentEditorLook={...equipmentEditorLook,isOpen:!equipmentEditorLook.isOpen};
+ else equipmentEditorLook={icon:'',image:'',isOpen:false};
+ renderEquipmentEditorLook();
+ if(icon)document.querySelector(`[data-editor-icon="${icon}"]`).focus();
+}
+async function readGearPicture(field){
+ const image=await compressImage(field.files?.[0],GEAR_PICTURE_SIZE,GEAR_PICTURE_SIZE,'image/png');
+ field.value='';
+ if(!image)return;
+ equipmentEditorLook={icon:'',image,isOpen:false};
+ renderEquipmentEditorLook();
+}
 // Starts the card from the item: whatever the player already wrote is kept.
 function fillEquipmentEditor(){
  const item=editorItem()?.item;
  renderEquipmentEditorVariant();
  if(!item)return;
  if(!$('equipmentEditorName').value.trim())$('equipmentEditorName').value=item.name;
- const category=$('equipmentEditorCategory'),slotIds=getEquipmentSlotIds();
- const open=item.slots.map(label=>EQUIPMENT_SLOTS.find(slot=>slot.label===label).id).filter(id=>slotIds.includes(id));
+ const category=$('equipmentEditorCategory'),ids=gearCategories().map(({id})=>id);
+ const open=item.slots.map(label=>EQUIPMENT_SLOTS.find(slot=>slot.label===label).id).filter(id=>ids.includes(id));
  if(!category.value&&open.length)category.value=open[0];
  if(item.weaponType&&!equipmentEditorWeapon){
   equipmentEditorWeapon={type:item.weaponType,arcane:!!item.arcane,moves:window.PTUEquipmentEngine.weaponMoveList(item.weaponMoves)};
@@ -165,7 +196,7 @@ function openEquipmentEditor(cardId=null){
   alert(`A maximum of ${window.PTUEquipmentEngine.MAX_CARDS} equipment cards is supported.`);
   return;
  }
- const categories=getEquipmentCards();
+ const categories=gearCategories();
  if(!categories.length){
   alert('Add or restore an equipment socket before creating a categorized card.');
   return;
@@ -182,6 +213,8 @@ function openEquipmentEditor(cardId=null){
  $('equipmentEditorName').value=card?.name||'';
  $('equipmentEditorDescription').value=card?.description||'';
  fillEditorCategory(card,categories);
+ equipmentEditorLook={icon:card?.icon||'',image:card?.image||'',isOpen:Boolean(card?.icon)};
+ renderEquipmentEditorLook();
  $('equipmentEditorError').hidden=true;
  $('equipmentCardForm').querySelector('[type=submit]').textContent=card?'SAVE CHANGES':'SAVE EQUIPMENT';
  renderEquipmentEditorGifts();
@@ -198,7 +231,7 @@ function fillGiftNames(){
   if(!$(id).options.length)$(id).innerHTML=nameOptions(elements().filter(element=>!element.placeholder));
  }
 }
-// The categories are the sockets of the Trainer. An equipped card keeps its own.
+// The categories are those of the sockets of the Trainer. An equipped card keeps its own.
 function fillEditorCategory(card,categories){
  const select=$('equipmentEditorCategory');
  select.innerHTML=`<option value="">CHOOSE CATEGORY…</option>${categories.map(category=>
@@ -213,7 +246,7 @@ function fillEditorCategory(card,categories){
 // What prevents saving the card: [message, id of the field to focus], or null.
 function equipmentEditorProblem({name,categoryId,found,current,equippedSlot}){
  if(!name)return ['Enter a name for this equipment.','equipmentEditorName'];
- if(!getEquipmentSlotIds().includes(categoryId))return ['Choose a category that still has a visible socket.','equipmentEditorCategory'];
+ if(!gearCategories().some(({id})=>id===categoryId))return ['Choose a category that still has a visible socket.','equipmentEditorCategory'];
  if($('equipmentEditorItem').value.trim()&&!found){
   return ['This item is not in the books. Leave the field empty for your own design.','equipmentEditorItem'];
  }
@@ -235,12 +268,12 @@ function saveEquipmentEditor(){
   if(fieldId)$(fieldId).focus();
   return;
  }
- const id=current?.id||createCustomEquipmentId(),slotIds=getEquipmentSlotIds();
+ const id=current?.id||createCustomEquipmentId(),{icon,image}=equipmentEditorLook,ids=gearCategories().map(category=>category.id);
  const card={
   id,name,description,categoryId,...savedGifts(),itemId:found?.item.id,
-  itemVariant:found?$('equipmentEditorVariant').value:'',weapon:equipmentEditorWeapon
+  itemVariant:found?$('equipmentEditorVariant').value:'',weapon:equipmentEditorWeapon,icon,image
  };
- const normalized=window.PTUEquipmentEngine.normalizeCards([card],slotIds,slotIds[0])[0];
+ const normalized=window.PTUEquipmentEngine.normalizeCards([card],ids,ids[0])[0];
  if(current)state.equipmentCards[state.equipmentCards.indexOf(current)]=normalized;
  else state.equipmentCards.push(normalized);
  if(equippedSlot)state.equipmentLoadout=window.PTUEquipmentEngine.equip(state.equipmentLoadout,equippedSlot,id,twoHandedIds());
@@ -248,7 +281,12 @@ function saveEquipmentEditor(){
  equipmentCardDialog.close();
  // The card can be edited from the tab of what it gives too.
  const isShown=button=>button.getClientRects().length>0;
- requestAnimationFrame(()=>[...document.querySelectorAll(`[data-edit-custom-equipment="${id}"]`)].find(isShown)?.focus());
+ requestAnimationFrame(()=>{
+  const edit=[...document.querySelectorAll(`[data-edit-custom-equipment="${id}"]`)].find(isShown);
+  // A card that was just created is folded.
+  if(edit)edit.focus();
+  else focusGearCard(id);
+ });
 }
 
 // ---------- What its fields do
@@ -286,6 +324,7 @@ function changeGiftOption({value,dataset}){
 }
 function changeEquipmentEditor(field){
  const {dataset}=field;
+ if(field.id==='equipmentEditorPicture'){readGearPicture(field);return;}
  if(field.id==='equipmentEditorItem')fillEquipmentEditor();
  else if(dataset.editorWeaponMove!==undefined)equipmentEditorWeapon.moves[Number(dataset.editorWeaponMove)]=field.value||null;
  else if(dataset.editorWeaponType!==undefined||dataset.editorWeaponKind!==undefined)changeEditorWeapon(field);
@@ -293,6 +332,7 @@ function changeEquipmentEditor(field){
  else if(dataset.giftValue!==undefined)changeGiftValue(field);
  else if(dataset.giftTerrain!==undefined)changeGiftTerrain(field);
  else if(dataset.giftOption!==undefined)changeGiftOption(field);
+ if(field.id.startsWith('equipmentEditor')||dataset.editorWeaponType!==undefined)renderEquipmentEditorLook();
 }
 // A new line takes the first Stat or Skill left, or waits for the name of an element.
 function changeEditorGifts({dataset}){
@@ -311,6 +351,8 @@ equipmentCardDialog.addEventListener('close',()=>{equipmentEditorCardId=null;});
 equipmentCardDialog.addEventListener('click',event=>{
  const button=event.target.closest('[data-add-gift],[data-remove-gift]');
  if(button)changeEditorGifts(button);
+ const look=event.target.closest('[data-editor-look],[data-editor-icon]');
+ if(look)changeEditorLook(look);
 });
 equipmentCardDialog.addEventListener('change',event=>changeEquipmentEditor(event.target));
 $('equipmentCardForm').addEventListener('submit',event=>{

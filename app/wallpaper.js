@@ -69,7 +69,8 @@ function loadWallpaper(){
  applyWallpaper();
 }
 // Resizes and compresses an image in the browser so that it fits in localStorage. Returns '' after telling the user why it failed.
-async function compressImage(file,maxWidth,maxHeight){
+// fallback: the format for a browser that can't write WebP. It gives a PNG by itself, which is far heavier but may be transparent.
+async function compressImage(file,maxWidth,maxHeight,fallback='image/jpeg'){
  if(!file)return '';
  if(!file.type.startsWith('image/')){alert('Please select an image file.');return '';}
  if(file.size>15*1024*1024){alert('Please choose an image smaller than 15 MB.');return '';}
@@ -80,9 +81,8 @@ async function compressImage(file,maxWidth,maxHeight){
   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
   bitmap.close?.();
-  // A browser that can't write WebP gives a PNG instead, far heavier: JPEG then.
   const dataUrl=canvas.toDataURL('image/webp',.76);
-  return dataUrl.startsWith('data:image/webp')?dataUrl:canvas.toDataURL('image/jpeg',.78);
+  return dataUrl.startsWith('data:image/webp')?dataUrl:canvas.toDataURL(fallback,.78);
  }catch{alert('This image could not be processed by the browser.');return '';}
 }
 function chooseWallpaper(path){

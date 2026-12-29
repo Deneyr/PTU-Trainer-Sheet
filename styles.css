@@ -17,7 +17,7 @@
  --red-36:#49363b; --red-40:#554247; --red-41:#6d3937; --red-46:#8c3838; --red-53:#a84c50;
  --red-58:#b65d60; --red-61:#d94f4a; --red-64:#b97873; --red-66:#ff3948; --red-67:#e36a68;
  --red-73:#ff737d; --red-75:#e9918b; --red-77:#f58fb4; --red-82:#ffaba2; --red-87:#ffc1ba; --red-92:#ffd9d4;
- --green-36:#294536; --green-59:#4f8d70; --green-66:#36a879; --green-71:#72b28f; --green-72:#8ba995;
+ --green-59:#4f8d70; --green-66:#36a879; --green-71:#72b28f; --green-72:#8ba995;
  --green-79:#9acb91; --green-84:#9adfad;
  --teal-26:#0b2934; --teal-42:#205460; --teal-50:#376b75; --teal-55:#477b82; --teal-59:#258f91; --teal-62:#638e94;
  --teal-75:#83b8bb; --teal-79:#8bc5cd; --teal-83:#9bd4d8; --teal-87:#83e8df; --teal-89:#a8edda;
@@ -161,38 +161,108 @@ body::after{background:
 }
 .equipment-count{flex:0 0 auto;color:var(--amber-84);font:700 12px var(--display);letter-spacing:.3px}
 .equipment-board{
-  position:relative;isolation:isolate;display:block;height:var(--equipment-board-layout-height,var(--equipment-board-desktop-height,360px));
-  min-height:var(--equipment-board-layout-height,var(--equipment-board-desktop-height,360px));padding:0;
+  --contour:var(--amber-96);
+  position:relative;container-type:size;isolation:isolate;height:var(--equipment-board-layout-height,392px);
+  background:radial-gradient(ellipse 34% 46%,color-mix(in srgb,var(--amber-84) 13%,transparent),transparent 78%),linear-gradient(180deg,var(--slate-29),var(--slate-21));
 }
-/* Lines from each card to its socket, drawn by renderEquipmentConnectors() in app.js. */
+/* A Poké Ball in filigree behind the silhouette, of the same colour. */
+.equipment-ball{
+  position:absolute;left:50%;top:50%;z-index:-1;width:min(430px,100cqh - 20px);aspect-ratio:1;transform:translate(-50%,-50%);
+  fill:none;stroke:var(--amber-80);stroke-width:.7;opacity:.34;pointer-events:none;
+}
+.equipment-ball-half{fill:color-mix(in srgb,var(--amber-80) 30%,transparent)}
+.equipment-ball-dial{stroke-width:3;stroke-dasharray:.5 4.5}
+/* The lines from the cards to their sockets (app/equipment/connectors.js), of the colour of the category. */
 .equipment-connectors{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none}
-.equipment-connector-halo,.equipment-connector-line{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.equipment-connector-halo{stroke-width:6;opacity:.2;filter:blur(2.2px)}
-.equipment-connector-line{stroke-width:1.55;opacity:.94}
-.equipment-connector.is-selected .equipment-connector-line{opacity:1}
-.equipment-connector.is-selected .equipment-connector-halo{stroke-width:10;opacity:.38}
-.equipment-connector.is-selected .equipment-connector-line{stroke-width:2.05}
+.equipment-connector-halo,.equipment-connector-line{fill:none;stroke:var(--tone);stroke-linecap:round;stroke-linejoin:round}
+.equipment-connector-halo{stroke-width:7;opacity:.28}
+.equipment-connector-line{stroke-width:2}
+.equipment-connector-plug{fill:var(--tone)}
+.equipment-connector:not(.is-equipped){opacity:.45}
+.equipment-connector:not(.is-equipped) .equipment-connector-line{stroke-dasharray:3 5}
+/* The selected socket has one contour, all along its card, its line and its node. */
+.equipment-connectors:has(.is-selected) .equipment-connector:not(.is-selected){opacity:.35}
+.equipment-connector.is-selected{opacity:1}
+.equipment-connector.is-selected .equipment-connector-halo{stroke:var(--contour);opacity:1}
+.equipment-connector.is-selected .equipment-connector-line{stroke-width:3.5}
+.equipment-connector.is-selected .equipment-connector-plug{stroke:var(--contour);stroke-width:4;paint-order:stroke}
 .equipment-slot-column{display:contents}
-/* A card of the loadout glows on the side its line starts from: app.js sets data-link-edge. */
+/* The card of a socket: a plate with two cut corners, as the gear cards. Its edge is ::before, and its surface ::after. Both are lit by the
+   colour of the category on the side its line starts from (data-link-edge): --to is where the light goes, --at where it comes from. */
 .equipment-slot-card{
-  --slot-color:var(--slot-accent);--slot-glow-position:50% 50%;--slot-glow-strength:27%;
-  --slot-border-gradient:linear-gradient(135deg,var(--slot-color),var(--slate-54) 42%,var(--slate-54));
-  position:absolute;left:var(--card-x);top:var(--card-y-rendered,var(--card-y));z-index:5;transform:translate(-50%,-50%);
-  width:min(32%,230px);min-width:0;padding:8px;border:1px solid transparent;border-radius:6px;
-  background:
-    radial-gradient(ellipse 75% 115% at var(--slot-glow-position),color-mix(in srgb,var(--slot-color) var(--slot-glow-strength),transparent),transparent 90%) padding-box,
-    linear-gradient(145deg,var(--slate-39),var(--slate-35)) padding-box,
-    var(--slot-border-gradient) border-box;
-  box-shadow:inset 0 1px var(--white-a07),0 3px 8px color-mix(in srgb,var(--slate-21) 50%,transparent);
-  transition:box-shadow .15s,background .15s;
+  --cut:11px;--to:270deg;--at:100% 50%;--far:var(--slate-54);
+  --edge:linear-gradient(var(--to),var(--tone) 55%,var(--far) 92%);
+  --light:radial-gradient(ellipse 46% 90% at var(--at),color-mix(in srgb,var(--tone) 34%,transparent),transparent);
+  --plate:var(--light),linear-gradient(var(--to),color-mix(in srgb,var(--tone) 40%,var(--slate-21)),color-mix(in srgb,var(--tone) 24%,var(--slate-21)) 55%,var(--slate-21) 95%);
+  --shape:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  position:absolute;left:var(--card-x);top:var(--card-y-rendered,var(--card-y));z-index:5;isolation:isolate;transform:translate(-50%,-50%);
+  width:min(33.6%,250px);height:var(--equipment-card-height,112px);
 }
-.equipment-slot-card[data-link-edge="right"]{--slot-glow-position:100% 50%;--slot-border-gradient:linear-gradient(270deg,var(--slot-color),var(--slate-54) 42%,var(--slate-54))}
-.equipment-slot-card[data-link-edge="left"]{--slot-glow-position:0% 50%;--slot-border-gradient:linear-gradient(90deg,var(--slot-color),var(--slate-54) 42%,var(--slate-54))}
-.equipment-slot-card[data-link-edge="bottom"]{--slot-glow-position:50% 100%;--slot-border-gradient:linear-gradient(0deg,var(--slot-color),var(--slate-54) 42%,var(--slate-54))}
-.equipment-slot-card[data-link-edge="top"]{--slot-glow-position:50% 0%;--slot-border-gradient:linear-gradient(180deg,var(--slot-color),var(--slate-54) 42%,var(--slate-54))}
-.equipment-slot-card.is-selected{--slot-color:var(--teal-87);--slot-glow-strength:44%;box-shadow:inset 0 1px var(--white-a10),0 0 16px color-mix(in srgb,var(--slot-color) 32%,transparent)}
-.equipment-slot-label{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:6px}
-.equipment-slot-label>span{color:var(--slate-96);font:700 13px var(--display);letter-spacing:.15px}
+.equipment-slot-card::before,.equipment-slot-card::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--edge);clip-path:var(--shape)}
+.equipment-slot-card::after{inset:1.5px;background:var(--plate)}
+.equipment-slot-card.on-right{
+  --to:90deg;--at:0% 50%;--shape:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+}
+.equipment-slot-card[data-link-edge="right"]{--to:270deg;--at:100% 50%}
+.equipment-slot-card[data-link-edge="left"]{--to:90deg;--at:0% 50%}
+.equipment-slot-card[data-link-edge="bottom"]{--to:0deg;--at:50% 100%}
+.equipment-slot-card[data-link-edge="top"]{--to:180deg;--at:50% 0%}
+.equipment-slot-card.is-equipped{
+  --far:var(--amber-84);
+  --plate:var(--light),linear-gradient(var(--to),color-mix(in srgb,var(--tone) 46%,var(--slate-21)),color-mix(in srgb,var(--tone) 30%,var(--slate-21)) 55%,var(--amber-45) 95%);
+}
+/* An empty socket is a hollow: dark, hatched, without the colour of its category but on its edge and its name. */
+.equipment-slot-card.is-empty{
+  --edge:linear-gradient(var(--to),color-mix(in srgb,var(--tone) 75%,var(--slate-29)),color-mix(in srgb,var(--tone) 25%,var(--slate-29)) 60%);
+  --plate:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tone) 13%,transparent) 0 2px,transparent 2px 9px),var(--slate-21);
+}
+.equipment-slot-card:is(.is-selected,.is-drop-target){
+  filter:drop-shadow(2px 0 var(--contour)) drop-shadow(-2px 0 var(--contour)) drop-shadow(0 2px var(--contour)) drop-shadow(0 -2px var(--contour))
+    drop-shadow(0 0 7px color-mix(in srgb,var(--tone) 60%,transparent));
+}
+.equipment-slot-card.is-drop-target{--contour:var(--teal-87)}
+/* The icon is on the side of the silhouette. */
+.socket-face{
+  display:grid;grid-template:"copy medal" minmax(0,1fr) "foot foot" 41px/minmax(0,1fr) 42px;gap:3px 8px;align-items:center;
+  height:100%;padding:8px 9px 9px 10px;
+}
+.on-right .socket-face{grid-template:"medal copy" minmax(0,1fr) "foot foot" 41px/42px minmax(0,1fr);padding:8px 10px 9px 9px}
+.socket-face .deck-medal{width:42px;height:45px}
+.socket-face .deck-medal .game-icon{width:26px;height:26px}
+.socket-face .gear-picture{width:32px;height:32px}
+.socket-face .gear-picture.is-own{width:38px;height:41px}
+.socket-copy{grid-area:copy;min-width:0}
+.socket-copy small{display:block;overflow:hidden;color:color-mix(in srgb,var(--tone) 72%,var(--white));font:700 11px/1.2 var(--display);letter-spacing:.6px;text-overflow:ellipsis;white-space:nowrap}
+.socket-copy strong{
+  display:-webkit-box;overflow:hidden;margin-top:3px;color:var(--slate-96);font:800 14px/1.15 var(--display);overflow-wrap:anywhere;
+  -webkit-box-orient:vertical;-webkit-line-clamp:2;
+}
+.socket-face>:is(.gear-labels,p){grid-area:foot;min-width:0;margin:0}
+.is-equipped .socket-face>:is(.gear-labels,p){margin-right:24px}
+.socket-face>p,.socket-edit>p{overflow:hidden;color:var(--slate-89);font:12px/1.4 var(--display);overflow-wrap:anywhere}
+.socket-edit>p{text-overflow:ellipsis;white-space:nowrap}
+/* From the top: what overflows at the bottom can be measured (fitGiftLabels() in app/equipment/board.js). */
+.socket-face>.gear-labels{align-content:start;height:100%;overflow:hidden}
+.socket-face>p{display:-webkit-box;align-self:end;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.socket-face>.gear-labels>*{min-width:0;max-width:100%;padding:1px 5px;overflow:hidden;font-size:11px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.is-empty .deck-medal{filter:none;opacity:.4}
+.is-empty .deck-medal::before{background:var(--slate-59)}
+.is-empty .socket-copy strong{color:var(--slate-78);font-size:13px;font-style:italic;font-weight:500}
+.is-empty .socket-face>p{color:var(--slate-78)}
+.is-held .deck-medal{opacity:.65}
+/* The number of those that are hidden stays on the line of the last one. */
+.socket-face>.gear-labels:has(>i:not([hidden]))>span{max-width:calc(100% - 28px)}
+.equipment-drop-hint:focus-visible{outline:2px solid var(--amber-84);outline-offset:-4px}
+.equipment-unequip{
+  position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;
+  color:var(--amber-92);font:700 17px/1 var(--display);
+}
+.on-right .equipment-unequip{right:10px}
+.equipment-unequip:hover{background:var(--red-46);color:var(--white)}
+.equipment-unequip:focus-visible{outline:2px solid var(--amber-92);outline-offset:-2px}
+.socket-edit{display:grid;align-content:start;gap:5px;height:100%;padding:8px 9px}
+.socket-edit>p{margin:0}
+.equipment-slot-label{display:flex;align-items:center;justify-content:space-between;gap:3px}
 .equipment-slot-card label{display:block}
 .equipment-slot-card input,
 .element-card :is(input,textarea),
@@ -203,18 +273,40 @@ body::after{background:
 .equipment-slot-card input::placeholder,
 .element-card :is(input,textarea)::placeholder,
 .inventory-item :is(input,textarea)::placeholder{color:var(--slate-78);opacity:.8}
-.equipment-silhouette-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(23%,124px);aspect-ratio:39 / 97}
-.equipment-silhouette{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--amber-80) 20%,transparent));pointer-events:none}
-.equipment-sockets{position:absolute;inset:0;z-index:4}
-.equipment-socket{
-  position:absolute;left:var(--socket-x);top:var(--socket-y);width:15px;height:15px;padding:0;
-  appearance:none;transform:translate(-50%,-50%);border:2px solid var(--amber-84);border-radius:50%;
-  background:var(--amber-58);box-shadow:0 0 0 3px color-mix(in srgb,var(--slate-21) 60%,transparent),0 0 9px color-mix(in srgb,var(--amber-84) 50%,transparent);z-index:1;
+/* As high as the board allows, on a pool of light. */
+.equipment-silhouette-wrap{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(27cqw,150px,(100cqh - 70px)*39/97);aspect-ratio:39 / 97;
 }
-/* The socket is small, so a finger has an area 25px wide around it. */
-.equipment-socket:after{content:"";position:absolute;inset:-7px}
-.equipment-socket:hover,.equipment-socket:focus-visible{border-color:var(--amber-96);background:var(--amber-84);outline:2px solid color-mix(in srgb,var(--amber-84) 50%,transparent);outline-offset:3px}
-.equipment-socket.is-selected{background:var(--teal-87);border-color:var(--slate-96);box-shadow:0 0 0 3px color-mix(in srgb,var(--slate-21) 60%,transparent),0 0 11px var(--teal-87);outline:2px solid color-mix(in srgb,var(--teal-87) 50%,transparent);outline-offset:3px}
+.equipment-silhouette-wrap::before{
+  content:"";position:absolute;left:-45%;right:-45%;bottom:-3%;height:11%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--amber-84) 45%,transparent),transparent);
+}
+.equipment-silhouette{
+  position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 0 10px color-mix(in srgb,var(--amber-80) 55%,transparent)) brightness(1.12);
+}
+.equipment-sockets{position:absolute;inset:0;z-index:4}
+/* A hexagon of the colour of the category, with a light when its socket holds an item. */
+.equipment-socket{
+  position:absolute;left:var(--socket-x);top:var(--socket-y);z-index:1;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:none;
+  appearance:none;transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tone) 60%,transparent));
+}
+.equipment-socket::before{
+  content:"";position:absolute;inset:-1px 0;background:radial-gradient(circle,var(--slate-21) 5px,var(--tone) 6px);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+.equipment-socket.is-equipped::before{background:radial-gradient(circle,var(--amber-96) 3px,var(--tone) 4.5px)}
+/* The socket is small, so a finger has a larger area around it, which stays off the one beside it. */
+.equipment-socket::after{content:"";position:absolute;inset:-7px -5px}
+.equipment-socket:is(:hover,:focus-visible,.is-selected){outline:2px solid var(--contour);outline-offset:2px}
+/* What all the gear worn gives. */
+.worn-effects{padding:10px 11px 12px;border-top:1px solid var(--slate-54);background:var(--slate-29)}
+.worn-effects-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--slate-84);font:600 12px var(--display)}
+.worn-effects-head strong{flex:none;color:var(--amber-84);font-weight:800;letter-spacing:.8px}
+.worn-effects-head span{min-width:0;overflow-wrap:anywhere;text-align:right}
+.worn-effects .gear-labels>[class]{border-left:3px solid var(--tone)}
+.worn-effects .gear-labels>.is-lit{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 24%,var(--slate-21))}
+.worn-effects .is-dim{opacity:.4}
 /* Foot of the board, and the editor of its layout. */
 .equipment-panel-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 11px;border-top:1px solid var(--slate-54);background:var(--slate-35);color:var(--slate-96);font:700 12px var(--display);letter-spacing:.2px}
 .equipment-panel-foot strong{color:var(--amber-84)}
@@ -225,7 +317,7 @@ body::after{background:
 .equipment-silhouette-choices{display:flex;align-items:center;gap:4px}
 .equipment-silhouette-choices[hidden]{display:none}
 .equipment-silhouette-choice{
-  position:relative;display:grid;place-items:center;flex:0 0 30px;width:30px;height:42px;padding:2px;
+  position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;flex:0 0 30px;width:30px;height:42px;padding:2px;
   border:1px solid var(--slate-59);border-radius:4px;background:var(--slate-35);color:var(--amber-84);opacity:.72;
 }
 .equipment-silhouette-choice img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
@@ -244,8 +336,10 @@ body::after{background:
   margin:0;padding:8px 11px;border-top:1px solid var(--slate-54);background:var(--slate-35);
   color:var(--amber-85);font:12px/1.45 var(--display);letter-spacing:.1px;
 }
-.equipment-slot-card.is-custom{border-style:dashed}
 .equipment-card-title{flex:1 1 0;min-width:0}
+.equipment-slot-card .equipment-socket-category{display:flex;align-items:center;gap:6px}
+.equipment-slot-card .equipment-socket-category span{flex:none;font-size:11px}
+.equipment-slot-card .equipment-socket-category select{height:26px;padding:2px 5px;font-size:12px}
 .equipment-card-title input{
   display:block;width:100%;min-width:0;padding:4px 5px;font:700 12px var(--display);
 }
@@ -261,57 +355,14 @@ body::after{background:
   background:var(--red-36);color:var(--red-82);font:700 15px/1 var(--display);
 }
 .equipment-card-remove:hover{border-color:var(--red-75);background:var(--red-40);color:var(--red-92)}
-.equipment-slots-panel.is-layout-editing .equipment-socket{
-  width:18px;height:18px;border-style:dashed;cursor:grab;touch-action:none;
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--slate-21) 70%,transparent),0 0 12px color-mix(in srgb,var(--amber-84) 70%,transparent);
-}
+.equipment-slots-panel.is-layout-editing .equipment-socket{outline:1px dashed var(--amber-84);outline-offset:3px;cursor:grab;touch-action:none}
 .equipment-slots-panel.is-layout-editing .equipment-socket:active{cursor:grabbing}
-.equipment-slots-panel.is-layout-editing .equipment-slot-card{box-shadow:inset 0 1px var(--white-a10),0 0 0 1px color-mix(in srgb,var(--amber-84) 20%,transparent),0 5px 12px color-mix(in srgb,var(--slate-21) 50%,transparent)}
 .equipment-card-rules{display:block;margin-top:5px;color:var(--slate-89);font:12px/1.4 var(--display)}
 /* Moves and Abilities of the Trainer: their cards are with the Types. */
 .trainer-move-list{display:grid;gap:7px;padding:9px}
 .inventory-remove{width:27px;height:27px;padding:0;border-color:var(--slate-59);background:var(--slate-35);color:var(--red-82);font:700 17px/1 var(--display)}
 .inventory-remove:hover{border-color:var(--red-75);background:var(--red-40);color:var(--red-92)}
-/* Gear cards, by socket. */
-.custom-equipment-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));align-items:start;gap:8px;padding:9px}
-.custom-equipment-empty{grid-column:1/-1}
-.custom-equipment-empty{
-  display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px dashed var(--slate-59);border-radius:6px;
-  background:linear-gradient(110deg,var(--slate-39),var(--slate-35));color:var(--slate-89);
-}
-.custom-equipment-empty>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid var(--amber-62);border-radius:50%;background:var(--slate-35);color:var(--amber-84);font-size:18px}
-.custom-equipment-empty strong,.custom-equipment-empty small{display:block}
-.custom-equipment-empty strong{font:700 12px var(--display);letter-spacing:.6px;color:var(--amber-88)}
-.custom-equipment-empty small{margin-top:3px;color:var(--slate-84);font:12px/1.35 var(--display)}
-.custom-equipment-category{min-width:0;overflow:hidden;border:1px solid var(--slate-54);border-radius:6px;background:var(--slate-35)}
-.custom-equipment-category-head{display:flex;align-items:center;gap:7px;padding:7px 9px;border-bottom:1px solid var(--slate-48);background:linear-gradient(180deg,var(--slate-39),var(--slate-35))}
-.custom-equipment-category-icon{color:var(--amber-84);font-size:13px}
-.custom-equipment-category-head h3{flex:1;min-width:0;margin:0;color:var(--amber-92);font:700 12px var(--display);letter-spacing:.4px;text-transform:uppercase}
-.custom-equipment-category-head>span:last-child{flex:0 0 auto;color:var(--slate-84);font:11px var(--display)}
-.custom-equipment-category-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px;padding:6px}
-.custom-equipment-card{
-  position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;overflow:hidden;padding:7px 8px 7px 10px;
-  border:1px solid var(--slate-59);border-radius:6px;
-  background:linear-gradient(120deg,var(--slate-39) 0%,var(--slate-35) 46%,var(--slate-35) 100%);
-  box-shadow:inset 0 1px var(--white-a07),0 2px 6px color-mix(in srgb,var(--slate-21) 35%,transparent);
-  transition:border-color .15s,background .15s,box-shadow .15s,transform .15s;
-}
-.custom-equipment-card[draggable="true"]{cursor:grab}
-.custom-equipment-card[draggable="true"]:active{cursor:grabbing}
-.custom-equipment-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--amber-84),var(--amber-67) 55%,var(--slate-59))}
-.custom-equipment-card:hover{border-color:var(--amber-62);box-shadow:inset 0 1px var(--white-a10),0 5px 12px color-mix(in srgb,var(--slate-21) 40%,transparent);transform:translateY(-1px)}
-.custom-equipment-card.is-equipped{border-color:var(--teal-62);background:linear-gradient(120deg,var(--slate-39) 0%,var(--slate-35) 48%,var(--slate-35) 100%)}
-.custom-equipment-card.is-equipped:before{background:linear-gradient(180deg,var(--teal-87),var(--green-71) 55%,var(--teal-55))}
-.custom-equipment-card.is-dragging{opacity:.55}
-.custom-equipment-card-head{display:grid;grid-template-columns:22px minmax(0,1fr) 25px;align-items:center;gap:5px}
-.custom-equipment-emblem{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--amber-62);border-radius:5px;background:linear-gradient(145deg,var(--amber-38),var(--slate-35));color:var(--amber-84);font-size:13px;text-shadow:0 0 9px color-mix(in srgb,var(--amber-84) 35%,transparent)}
-.custom-equipment-card-head h4{min-width:0;margin:0;color:var(--amber-96);font:700 13px/1.2 var(--display);overflow-wrap:anywhere}
-.custom-equipment-description{margin:4px 0 0;color:var(--slate-89);font:12px/1.35 var(--display);overflow-wrap:anywhere}
-/* What a card gives: labels on the board, and a line for each kind in the list. */
-.equipment-equipped-bonuses{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
-.equipment-equipped-bonuses span{
-  padding:3px 5px;border:1px solid var(--teal-62);border-radius:3px;background:var(--slate-35);color:var(--teal-89);font:700 11px var(--display);
-}
+/* What a card gives, with a line for each kind. */
 .custom-equipment-gifts{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:3px 8px;margin:0;font:12px/1.35 var(--display)}
 .custom-equipment-gifts dt{color:var(--slate-84);font:700 11px/1.5 var(--display);letter-spacing:.4px}
 .custom-equipment-gifts dd{min-width:0;margin:0;color:var(--teal-89);overflow-wrap:anywhere}
@@ -320,36 +371,48 @@ body::after{background:
   .custom-equipment-gifts dd:has(>.feature-rules-link),.custom-equipment-gifts .feature-rules-link{line-height:24px}
   .custom-equipment-gifts .feature-rules-link:after{inset:0}
 }
-.custom-equipment-no-bonuses{min-width:0;color:var(--slate-73);font:700 11px var(--display);letter-spacing:.2px;overflow-wrap:anywhere}
-.custom-equipment-card-foot>:first-child{width:100%}
-.custom-equipment-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;padding:5px 0 0;border-top:1px solid var(--slate-48)}
-.custom-equipment-location{padding:3px 5px;border:1px solid var(--slate-48);border-radius:999px;background:var(--slate-29);color:var(--slate-89);font:700 11px var(--display);letter-spacing:0;white-space:nowrap}
-.custom-equipment-location.is-equipped{border-color:var(--green-59);background:var(--green-36);color:var(--teal-89)}
 .custom-equipment-edit{padding:5px 6px;border:1px solid var(--slate-59);background:var(--slate-39);color:var(--slate-96);font:700 12px var(--display);letter-spacing:.3px}
-.custom-equipment-actions{display:flex;gap:5px;margin-left:auto}
 .custom-equipment-edit:hover{border-color:var(--amber-84);color:var(--amber-96)}
-.custom-equipment-card :focus-visible{outline:2px solid var(--amber-84);outline-offset:2px}
-.equipment-slot-card.is-drop-target{
-  outline:2px solid var(--teal-87);outline-offset:3px;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--slate-96) 50%,transparent),0 0 22px color-mix(in srgb,var(--teal-87) 50%,transparent),0 5px 16px color-mix(in srgb,var(--slate-21) 70%,transparent);
+/* The gear cards: a deck, where what is worn is gold. */
+.gear-deck{container-type:inline-size;padding:11px}
+#gearTabs{container-type:normal}
+#gearTabs .deck-tabs-track{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}
+#gearTabs .deck-tab{--cut:8px;flex-direction:column;gap:4px;min-height:66px;padding:6px 2px;font-size:11px;letter-spacing:.2px;text-align:center;overflow-wrap:anywhere}
+.gear-search{width:100%;min-height:39px;margin:10px 0 11px;padding:9px 11px;font:13px var(--display)}
+[data-drag-custom-equipment]{cursor:grab}
+[data-drag-custom-equipment]:active{cursor:grabbing}
+[data-drag-custom-equipment].is-dragging{opacity:.55}
+.gear-deck .deck-card{grid-template-columns:minmax(0,1fr) auto}
+.gear-deck .deck-card-head{padding-right:4px;cursor:inherit}
+.deck-card.is-worn{
+  --plate-edge:linear-gradient(100deg,var(--tone) 45%,var(--amber-84) 80%);
+  --plate:linear-gradient(100deg,color-mix(in srgb,var(--tone) 46%,var(--slate-21)),color-mix(in srgb,var(--tone) 26%,var(--slate-21)) 50%,var(--amber-45) 92%);
 }
-.equipment-drop-hint{
-  display:grid;min-height:58px;place-content:center;gap:5px;padding:8px;
-  border:1px dashed var(--slate-66);border-radius:5px;background:color-mix(in srgb,var(--slate-29) 40%,transparent);color:var(--slate-89);text-align:center;
+.gear-deck .deck-card:not(.is-worn){
+  --plate:linear-gradient(100deg,color-mix(in srgb,var(--tone) 40%,var(--slate-21)),color-mix(in srgb,var(--tone) 18%,var(--slate-21)) 50%,var(--slate-29) 92%);
 }
-.equipment-drop-hint>strong{color:var(--slate-84);font:700 11px var(--display);letter-spacing:.7px}
-.equipment-drop-hint>span{font:12px/1.35 var(--display)}
-.equipment-drop-hint:focus-visible{outline:2px solid var(--amber-84);outline-offset:2px}
-.equipment-equipped-gear{position:relative;padding:7px 36px 7px 7px;border:1px solid var(--slate-66);border-radius:5px;background:linear-gradient(145deg,var(--slate-39),var(--slate-35))}
-.equipment-equipped-gear>strong{display:block;color:var(--amber-96);font:700 14px var(--display);overflow-wrap:anywhere}
-.equipment-equipped-gear>p{margin:4px 0 0;color:var(--slate-89);font:12px/1.35 var(--display);overflow-wrap:anywhere}
-.equipment-equipped-bonuses{margin-top:6px}
-.equipment-unequip{
-  position:absolute;top:5px;right:5px;display:grid;place-items:center;width:25px;height:25px;padding:0;
-  border:1px solid var(--red-67);background:var(--red-41);color:var(--red-92);font:700 17px/1 var(--display);
+.gear-deck .deck-copy small{color:color-mix(in srgb,var(--tone) 72%,var(--white))}
+/* The picture of an item is a small drawing, and the one of the player fills the hexagon. */
+.gear-picture{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px var(--black-a50))}
+.gear-picture.is-own{width:54px;height:58px;object-fit:cover;image-rendering:auto;filter:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.gear-picture~.game-icon{display:none}
+.gear-labels{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.gear-labels>*{
+  padding:2px 6px;border:1px solid var(--slate-54);border-radius:3px;background:color-mix(in srgb,var(--slate-21) 60%,transparent);
+  color:var(--teal-89);font:700 12px/1.3 var(--display);overflow-wrap:anywhere;
 }
-.equipment-unequip:hover{border-color:var(--red-75);background:var(--red-46);color:var(--white)}
-.equipment-unequip:focus-visible{outline:2px solid var(--red-82);outline-offset:2px}
+.gear-labels>.is-stat{border-color:var(--blue-61);background:color-mix(in srgb,var(--blue-61) 35%,var(--slate-29));color:var(--blue-79)}
+.gear-labels>i{color:var(--slate-84);font-style:normal}
+.gear-side{display:grid;align-content:space-between;justify-items:end;gap:6px;min-width:0;padding:11px 15px 10px 0}
+.gear-side button{min-height:28px;padding:5px 10px;font:700 12px var(--display)}
+.gear-place{max-width:200px;padding:3px 7px;border:1px solid var(--slate-59);border-radius:3px;color:var(--slate-84);font:800 11px/1.3 var(--display);letter-spacing:.5px;overflow-wrap:anywhere;text-align:center}
+.is-worn .gear-place{border-color:transparent;background:linear-gradient(180deg,var(--amber-92),var(--amber-77));color:var(--slate-21)}
+.deck-details .custom-equipment-gifts{margin:0 0 9px}
+.deck-details .equipment-card-rules{margin:0}
+@container (max-width:400px){
+  .gear-deck .deck-card{grid-template-columns:minmax(0,1fr)}
+  .gear-side{display:flex;align-items:center;justify-content:space-between;padding:0 14px 11px 82px}
+}
 .equipment-empty-state{margin:0;padding:14px 11px;color:var(--slate-89);font:13px/1.5 var(--display);text-align:center}
 @media(max-width:1250px){
   .dashboard[data-active-tab="equipmentMoves"]{grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr)}
@@ -363,16 +426,29 @@ body::after{background:
 }
 @media(max-width:620px){
   .dashboard[data-active-tab="equipmentMoves"] .equipment-side-stack{grid-template-columns:minmax(0,1fr)}
-  .equipment-board{height:var(--equipment-board-layout-height,var(--equipment-board-mobile-height,750px));min-height:var(--equipment-board-layout-height,var(--equipment-board-mobile-height,750px))}
-  .equipment-slot-card{width:min(48%,230px);padding:7px}
-  .equipment-silhouette-wrap{left:50%;top:74%;width:min(32%,100px);height:auto;min-height:0}
+  .equipment-slot-card{width:41%}
+  .equipment-slot-card .equipment-socket-category span{display:none}
+  .equipment-ball,.equipment-silhouette-wrap{top:calc(100% - 152px)}
+  .equipment-ball{width:min(288px,86cqw)}
+  .equipment-silhouette-wrap{width:104px}
+}
+@media(max-width:380px){
+  .equipment-slot-card .socket-face{grid-template-columns:minmax(0,1fr) 30px;gap:3px 5px;padding-inline:7px}
+  .equipment-slot-card.on-right .socket-face{grid-template-columns:30px minmax(0,1fr)}
+  .socket-face .deck-medal{width:30px;height:32px}
+  .socket-face .deck-medal .game-icon{width:19px;height:19px}
+  .socket-face .gear-picture{width:24px;height:24px}
+  .socket-face .gear-picture.is-own{width:26px;height:28px}
+  .socket-copy small{letter-spacing:0}
+  .is-equipped .socket-face>:is(.gear-labels,p){margin-right:19px}
+  .socket-face>.gear-labels{gap:3px}
+  .socket-face>.gear-labels>*{padding-inline:3px}
+  .equipment-slot-card .equipment-unequip{right:2px}
 }
 @media(max-width:440px){
   .equipment-panel-head{align-items:flex-start}
   .equipment-panel-head h2{font-size:20px}
   .equipment-count{max-width:82px;text-align:right;line-height:1.4}
-  .custom-equipment-category-cards{grid-template-columns:minmax(0,1fr)}
-  .equipment-slot-label>span{font-size:12px}
 }
 
 /* ==== Inventory & Notes ====
@@ -945,6 +1021,17 @@ body::after{background:
 .window .is-review,.poke-edge-card .is-review{color:var(--amber-88)}
 
 /* Editor of a gear card. */
+.gear-look{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.gear-look>div:first-of-type{flex:1 1 170px}
+.gear-look h3{margin:0 0 3px;color:var(--amber-92);font:700 16px var(--display)}
+.gear-look small{color:var(--slate-84);font:12px/1.4 var(--display)}
+.gear-look-modes{display:flex;flex-wrap:wrap;gap:6px}
+.gear-look-modes button{padding:7px 9px;font:700 12px var(--display)}
+.gear-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.gear-gallery:not(:empty){margin-top:11px}
+.gear-gallery button{display:grid;place-items:center;min-height:44px;padding:5px;color:var(--slate-89)}
+.gear-gallery .game-icon{width:30px;height:30px}
+:is(.gear-gallery,.gear-look-modes) [aria-pressed="true"]{border-color:var(--amber-84);background:var(--amber-45);color:var(--amber-96)}
 .equipment-gift-add{display:flex;flex-wrap:wrap;gap:6px}
 .equipment-gift-add button{padding:7px 9px;border-color:var(--amber-57);background:var(--slate-39);color:var(--amber-88);font:700 12px var(--display)}
 .equipment-gift-add button:disabled{opacity:.45;cursor:not-allowed}
@@ -1273,6 +1360,8 @@ body::after{background:
 .tone-pokemon{--tone:var(--green-79)}
 .tone-other{--tone:var(--violet-75)}
 .tone-gear{--tone:var(--blue-75)}
+.tone-accessory{--tone:var(--violet-76)}
+.tone-own{--tone:var(--slate-84)}
 .game-icon{display:block;fill:currentColor}
 .deck-tab,.deck-card{
   position:relative;isolation:isolate;border:0;border-radius:0;background:var(--plate-edge);
@@ -1805,6 +1894,8 @@ body::after{background:
 }
 .system-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 18px;min-height:26px;padding:5px 5px 2px;border-top:1px solid var(--slate-48);color:var(--slate-73);font:12px var(--display);letter-spacing:.2px}
 .system-footer a{color:inherit}
+.system-credits{flex:1 1 300px;min-width:0}
+.system-credits p{margin:0 0 3px;line-height:1.4}
 @media(max-width:1100px){
   .topbar{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;height:auto;padding:8px 12px}
   .system-nav{gap:0}
@@ -2020,6 +2111,7 @@ body::after{background:
 .derived-metric:last-child{border-bottom:0}
 .derived-metric span{font:500 12px/1.15 var(--display);color:var(--slate-84)}
 .derived-metric b{font:700 15px/1 var(--display);color:var(--white);font-variant-numeric:tabular-nums}
+:is(.derived-metric,.capability-metric) .is-gear{color:var(--teal-83)}
 .capabilities-content{padding:9px 10px 10px}
 .capabilities-content small{display:block;margin-top:8px;color:var(--slate-84);font:12px/1.35 var(--display)}
 .capability-metric{

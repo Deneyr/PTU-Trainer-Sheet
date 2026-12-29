@@ -128,13 +128,11 @@ function typeEquipmentCardLabel(id,field){
  if(customCard)customCard.label=label;
  else if(label.trim()&&label.trim()!==slot.label)labels[id]=label.trim();
  else delete labels[id];
- const card=field.closest('.equipment-slot-card'),gearName=card.querySelector('.equipment-equipped-gear>strong')?.textContent||'equipment';
+ const card=field.closest('.equipment-slot-card');
  const describe=(element,text)=>element?.setAttribute('aria-label',text);
  const socket=document.querySelector(`[data-equipment-socket="${id}"]`);
  describe(socket,`Move ${name} equipment node`);
  if(socket)socket.title=`${name} · drag to reposition`;
- describe(card.querySelector('.equipment-drop-hint'),`Empty ${name} socket. Drag and drop equipment here.`);
- describe(card.querySelector('[data-unequip-equipment]'),`Unequip ${gearName} from ${name}`);
  describe(card.querySelector('[data-remove-equipment-card]'),`Remove ${name} card`);
  describe(card.querySelector('[data-drag-equipment-card]'),`Move ${name} card; use arrow keys to position`);
  renderCustomEquipmentInventory();
@@ -146,21 +144,43 @@ function selectEquipmentSilhouette(id){
  renderEquipment();save();
  document.querySelector(`[data-select-equipment-silhouette="${id}"]`)?.focus();
 }
-// A new socket goes on the side that has the fewest.
+// A new socket is one more Accessory, on the side that has the fewest.
 function addEquipmentSocket(){
  const {customCards}=state.equipmentLayout,index=customCards.length,id=createEquipmentCardId();
  const cards=getEquipmentCards(),leftCount=cards.filter(card=>card.side==='left').length;
  customCards.push({
-  id,label:'New Gear',item:'',x:index%2===0?38:62,y:Math.min(90,34+Math.floor(index/2)*12),
-  side:leftCount<=cards.length-leftCount?'left':'right',accent:EQUIPMENT_CARD_ACCENTS[index%EQUIPMENT_CARD_ACCENTS.length]
+  id,label:'Extra Accessory',category:'accessory',item:'',x:index%2===0?38:62,y:Math.min(90,34+Math.floor(index/2)*12),
+  side:leftCount<=cards.length-leftCount?'left':'right'
  });
  state.equipmentLoadout[id]=null;
  renderEquipment();save();
  document.querySelector(`[data-equipment-card-label="${id}"]`)?.focus();
 }
+// A category of the player is known by the id of its first socket: when that one leaves, the next one takes its place.
+function leaveCategory(socket){
+ const {customCards}=state.equipmentLayout,isOwn=socket.category===socket.id;
+ const heir=isOwn&&customCards.find(other=>other!==socket&&other.category===socket.id);
+ if(!heir)return;
+ customCards.filter(({category})=>category===socket.id).forEach(other=>{other.category=heir.id;});
+ state.equipmentCards.filter(({categoryId})=>categoryId===socket.id).forEach(card=>{card.categoryId=heir.id;});
+}
+/* Puts a socket of the player in another category, or in its own (its id). The cards of a category left without any socket follow it.
+ * Otherwise, the one that the socket holds goes back to the bag. */
+function changeSocketCategory(id,{value}){
+ const socket=state.equipmentLayout.customCards.find(card=>card.id===id);
+ if(!socket||socket.category===value)return;
+ leaveCategory(socket);
+ const left=socket.category;
+ socket.category=value;
+ if(getEquipmentCards().some(({category})=>category===left))state.equipmentLoadout[id]=null;
+ else state.equipmentCards.filter(({categoryId})=>categoryId===left).forEach(card=>{card.categoryId=value;});
+ refreshEquipmentEffects();
+ document.querySelector(`[data-socket-category="${id}"]`)?.focus();
+}
 // Why a socket can't be removed, or an empty text.
 function socketRemovalRefusal(id,slot,customCard){
- const count=state.equipmentCards.filter(card=>card.categoryId===id).length;
+ const own=customCard?.category||id,isLast=!getEquipmentCards().some(card=>card.id!==id&&card.category===own);
+ const count=isLast?state.equipmentCards.filter(card=>card.categoryId===own).length:0;
  if(slot?state.equipmentSlots[id]:customCard?.item){
   return 'This socket contains legacy equipment that is waiting to be migrated. Delete some equipment cards and reload before removing this socket.';
  }
@@ -179,7 +199,10 @@ function removeEquipmentSocket(id){
   layout.hiddenSlots=[...new Set([...layout.hiddenSlots,id])];
   delete layout.labels[id];
   delete layout.positions[id];
- }else layout.customCards=layout.customCards.filter(card=>card!==customCard);
+ }else{
+  if(customCard)leaveCategory(customCard);
+  layout.customCards=layout.customCards.filter(card=>card!==customCard);
+ }
  delete state.equipmentLoadout[id];
  delete layout.cardPositions[id];
  renderEquipment();save();
@@ -192,3 +215,4 @@ onAction('click',{
  restoreEquipmentSlots:()=>{state.equipmentLayout.hiddenSlots=[];renderEquipment();save();}
 });
 onAction('input',{equipmentCardLabel:typeEquipmentCardLabel});
+onAction('change',{socketCategory:changeSocketCategory});

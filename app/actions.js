@@ -13,7 +13,13 @@ function runAction(kind,element){
  const name=Object.keys(element?.dataset||{}).find(key=>ACTIONS[kind].has(key));
  if(name)ACTIONS[kind].get(name)(element.dataset[name],element);
 }
-document.addEventListener('click',({target})=>runAction('click',target.closest('button')));
+document.addEventListener('click',({target})=>runAction('click',target.closest('button,[role=button]')));
+// What stands for a button is pressed with the same keys.
+document.addEventListener('keydown',event=>{
+ if(!['Enter',' '].includes(event.key)||event.repeat||!event.target.matches?.('[role=button]'))return;
+ event.preventDefault();
+ event.target.click();
+});
 document.addEventListener('change',({target})=>runAction('change',target));
 document.addEventListener('input',({target})=>runAction('input',target));
 

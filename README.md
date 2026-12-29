@@ -11,9 +11,9 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 - [Branch] Classes (Stat Ace, Style Expert, Type Ace, Researcher) taken once per specialization, each with its own Features.
 - Feature-granted Stat bonuses and saved choices where applicable.
 - Create and edit equipment in a separate editor, with a description, socket category and selectable Combat Stat increases.
-- Browse equipment cards grouped by the currently visible sockets, then drag a card onto its matching socket. Empty sockets show a drop hint; equipped cards can be removed with the red × button. Cards also have an EQUIP button, for touch screens. Assigned bonuses apply to the Trainer's Stats.
+- Browse equipment cards by category of socket, or search them by name and by effect, then drag a card onto its matching socket. Empty sockets say how many items could go in them; equipped cards can be removed with the × button. The board lists everything the equipped gear gives. Cards also have an EQUIP button, for touch screens. Assigned bonuses apply to the Trainer's Stats.
 - Inventory & Notes: cash, an inventory bag that knows the items of the books and their prices, and notes.
-- Existing free-text equipment entries migrate into categorized cards when a profile is loaded. A socket cannot be hidden or removed while its category still contains cards.
+- Existing free-text equipment entries migrate into categorized cards when a profile is loaded. The last socket of a category cannot be hidden or removed while it still contains cards.
 - Import/export of Trainer profiles as JSON.
 - Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.
 - Browser-local persistence. The application does not currently provide accounts or cloud synchronization.
@@ -151,7 +151,7 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 - Trainer profiles and personal wallpaper settings are stored in the current browser's local storage.
 - Export a JSON backup regularly. Clearing browser data or switching browsers/devices does not transfer the profile.
 - Import/export files are handled in the browser; this project does not send them to a server.
-- The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, and the icons of the Types from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. Without a connection, the icon of the Type shows instead.
+- The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, and the icons of the Types and the pictures of some items from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. Without a connection, the icon of the Type shows instead.
 - GitHub Pages is static hosting. Accounts, online synchronization and shared campaign storage would require a separate backend.
 - A public GitHub repository makes its committed source and assets visible to everyone. Never commit personal character sheets, secrets or private files.
 
