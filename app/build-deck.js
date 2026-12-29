@@ -1,9 +1,9 @@
 /* What a list drawn as a deck shows: the slots used, a tab for each category, and cards that unfold in place. The Edges and the General
  * Features are two of them, and the gear cards (app/equipment/cards.js) use its parts. */
 
-/* What the player looks at in each deck, which is never saved. category: the tab, `All` or a category of the book. search: the text
- * typed in the field that adds an element, which also filters the cards. open: the cards unfolded, by what cardKey() gives, or by the id
- * of a gear card. drawnFor: what the field was last drawn for. */
+/* What the player looks at in each deck, which is never saved. category: the tab, `All` or a category of the book. open: the cards
+ * unfolded, by what cardKey() gives, or by the id of a gear card. search: the text typed in the search of the gear cards. drawnFor: what
+ * the field that adds an element was last drawn for. */
 const deckView=()=>({category:'All',search:'',open:new Set(),drawnFor:''});
 const DECK_VIEWS={edges:deckView(),features:deckView(),gear:deckView()};
 // Draws again what the player looks at, the page staying where it is.
@@ -18,13 +18,18 @@ function redrawDeck(type){
 
 // How many slots are used, with a mark for each one. A mark over the limit is red.
 function slotGauge({label,used,allowed}){
+ return `<div class="slot-gauge${used>allowed?' is-over':''}"><span>${label}</span><strong>${used} / ${allowed}</strong>
+  ${gaugeMarks(used,allowed)}</div>`;
+}
+function gaugeMarks(used,allowed){
  const mark=index=>`<i class="${classNames(index<used&&'is-used',index>=allowed&&'is-over')}"></i>`;
  const marks=Array.from({length:Math.max(used,allowed)},(_,index)=>mark(index)).join('');
- return `<div class="slot-gauge${used>allowed?' is-over':''}"><span>${label}</span><strong>${used} / ${allowed}</strong>
-  <span class="slot-gauge-marks" aria-hidden="true">${marks}</span></div>`;
+ return `<span class="slot-gauge-marks" aria-hidden="true">${marks}</span>`;
 }
 function renderSlotGauges(){
  const {edges,features,trainingFeatures}=progressionSlots(),{regular,training}=featureSlotUse(takenFeatures().taken);
+ const classes=state.classes.filter(entry=>String(entry.name||'').trim()).length;
+ $('classesSlots').innerHTML=slotGauge({label:'CLASSES',used:classes,allowed:CLASS_SLOTS});
  $('edgesSlots').innerHTML=slotGauge({label:'SLOTS USED',used:edgesUsingSlots().length,allowed:edges});
  $('featuresSlots').innerHTML=slotGauge({label:'SLOTS · WITH CLASSES',used:regular,allowed:features})
   +slotGauge({label:'TRAINING',used:training,allowed:trainingFeatures});
@@ -46,23 +51,18 @@ function drawDeck(type,entries,{categories,icons,unit,field,cards}){
  const shown=tabs.find(({category})=>category===DECK_VIEWS[type].category);
  $(`${type}Tabs`).innerHTML=deckTabs(type,tabs,unit);
  drawDeckField(type,shown,field);
- $(`${type}List`).innerHTML=cards(shown.entries,shown.category)||noCards(type,shown,unit);
+ $(`${type}List`).innerHTML=cards(shown.entries,shown.category)||noCards(shown,unit);
 }
 // The field offers the elements of the tab. It is only drawn again for another tab or rules version, so that it keeps what is typed in it.
 function drawDeckField(type,{category,label},{items,...field}){
  const view=DECK_VIEWS[type],key=`${category} ${state.rulesVersion}`;
- if(view.drawnFor!==key){
-  view.drawnFor=key;
-  $(`${type}AddControl`).innerHTML=addByNameControl({
-   ...field,label:category==='All'?field.label:`${field.label} · ${label}`,attributes:`data-deck-search="${type}"`,
-   items:items.filter(item=>category==='All'||item.category===category)
-  });
- }
- $(field.id).value=view.search;
+ if(view.drawnFor===key)return;
+ view.drawnFor=key;
+ $(`${type}AddControl`).innerHTML=addByNameControl({
+  ...field,label:category==='All'?field.label:`${field.label} · ${label}`,items:items.filter(item=>category==='All'||item.category===category)
+ });
 }
-function noCards(type,{category,label},unit){
- const name=unit[0]+unit.slice(1).toLowerCase();
- if(DECK_VIEWS[type].search.trim())return deckEmpty(`NONE OF YOUR ${unit}S MATCHES`,`ADD ${unit} takes the ${name} whose name is in the field.`);
+function noCards({category,label},unit){
  return deckEmpty(`NO ${category==='All'?'':`${label} `}${unit}S`,'Choose one in the field above.');
 }
 
@@ -82,11 +82,6 @@ function deckTabs(type,tabs,unit){
 function showDeckCategory(type,category){
  DECK_VIEWS[type].category=category;
  redrawDeck(type);
-}
-// What the search looks in: the name of an element and the options chosen with it.
-function matchesDeckSearch({type,item,entry}){
- const text=DECK_VIEWS[type].search.trim().toLowerCase();
- return !text||`${item?.name||entry.name} ${item?chosenOptionsText(type,item,entry):''}`.toLowerCase().includes(text);
 }
 function searchDeck(type,{value}){
  DECK_VIEWS[type].search=value;
@@ -185,10 +180,9 @@ function deckCards(cards){return cards.length?`<div class="deck-cards">${cards.j
 function deckTitle(text){return `<h3 class="deck-title">${text}</h3>`;}
 function deckEmpty(title,hint){return `<div class="deck-empty"><strong>${esc(title)}</strong><small>${esc(hint)}</small></div>`;}
 
-/* Shows the entry just added: in its tab, with the search cleared, and unfolded when it asks for something. */
+/* Shows the entry just added: in its tab, and unfolded when it asks for something. */
 function showAdded(type,item,entry){
  const view=DECK_VIEWS[type];
- view.search='';
  if(![item.category,'All'].includes(view.category))view.category=item.category;
  if(optionFields(type,item).length||entryPickProblems(type,item,entry).length)view.open.add(entry);
 }

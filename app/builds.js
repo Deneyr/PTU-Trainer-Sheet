@@ -80,21 +80,14 @@ function optionWarnings({options}){return options.map(text=>problemLine(`${text}
 
 // ---------- The card of an entry
 
-// The card of a Class. Those of the Edges and General Features are in app/build-deck.js.
-function classCard(judged,content){
- const look=classNames('class-entry-card',isInvalidEntry(judged)&&'is-invalid',needsReview(judged)&&'needs-review');
- return `<article class="${look}">${classCardHeader(judged)}${outOfRulesNotice(judged)}${content}</article>`;
-}
+// That of a Class is in app/classes.js, and those of the Edges and General Features in app/build-deck.js.
 // Its name can be typed until the catalogue knows it.
 function entryName({type,entry,index,item,outOfRules}){
  const isClass=type==='classes';
- if(item||outOfRules)return `<strong class="entry-name">${esc(isClass?classLabel(entry):item?.name||entry.name)}</strong>`;
+ if(item||outOfRules)return `<strong class="entry-name">${esc(item?.name||entry.name)}</strong>`;
  const prompt=isClass?'Choose a Class…':`Add ${BUILD_LISTS[type].label}…`;
  return `<input list="${nameListId(type)}" autocomplete="off" data-entry="${type}" data-index="${index}" data-key="name"
   placeholder="${prompt}" value="${esc(entry.name)}">`;
-}
-function removeButton({type,index}){
- return `<button class="entry-remove" data-remove="${type}" data-index="${index}" aria-label="Remove ${BUILD_LISTS[type].label}">×</button>`;
 }
 // What gear gives goes with it: its card is where it is changed.
 function editGearButton({entry:{gear,gearId}}){
@@ -178,6 +171,7 @@ function addNamed(field,{list,owned,refusal,entry,added}){
  if(!item.repeatable&&owned.some(one=>one.featureId===item.id||sameName(one.name,item.name))){field.value='';field.focus();return;}
  const taken=dated(entry(item));
  owned.push(taken);
+ field.value='';
  added?.(item,taken);
  refreshPrerequisiteViews();save();
 }

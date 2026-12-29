@@ -81,6 +81,7 @@ function applyTrainerData(data){
  state.rulesVersion=window.PTUVersionEngine.startingVersion(rulesCatalog,data,preferredRules());
  useRules();
  normalizeClassChoices();
+ normalizeClassPictures();
  normalizeSpecializations();
  normalizeTrainerProgression();
  if(!data.rulesVersion)normalizeGrantedPicks();

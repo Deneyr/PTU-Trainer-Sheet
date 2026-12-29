@@ -1,13 +1,14 @@
 /* Class trees: the links between the Features of a Class, and the place of each one.
  *   link: {from, to, rank, operator}, by Feature id. rank and operator come from the prerequisite
- *   graph: {nodes, links, rootId, width, height, error}. A node is the Feature with {x, y, width, height, depth, unmapped}
- * The root is the Feature that the Class itself gives. Each column is one step further from it.
+ *   graph: {nodes, links, rootId, columns, rows, error}. columns, rows: the size of its grid
+ *   A node is the Feature with {column, row, level, rails, unmapped}. The nodes follow each other as in an indented list:
+ *     column, row: its place in the grid. A column is centred, so a row can be a half
+ *     level, rails: its place in the list, where each Feature is under one of those it needs. A rail is a line on its left,
+ *       {at, from, to, isEnd}: at the level `at`, the links from a Feature to others. isEnd: it stops here, at this Feature
+ * The root is the Feature that the Class itself gives. Each column is one step further from it. The size of a node is up to the page.
  */
 (function(root){
   'use strict';
-  // In pixels. The nodes are drawn at this size.
-  const NODE={width:184,height:156},GAP={x:44,y:18},PADDING={x:22,y:24};
-
   /* Links of each Feature to those it needs.
    * needed(feature): its prerequisite Features, as {id, rank, operator}
    * gives(feature, id): true when a Feature gives this one */
@@ -55,6 +56,24 @@
     });
   }
 
+  /* The Features as an indented list: {id, level, rails} of each one, from top to bottom.
+   * children: Map of Feature id → ids of those placed under it. */
+  function outlineOf(children,rootId){
+    const list=[];
+    function add(id,level,rails){
+      list.push({id,level,rails});
+      const under=children.get(id)||[];
+      under.forEach((child,index)=>{
+        const later=under.slice(index+1),passing=later.length?[{at:level,from:id,to:later,isEnd:false}]:[];
+        // The lines of the Features above go on beside this one, as long as they lead further down.
+        const above=rails.filter(({isEnd})=>!isEnd);
+        add(child,level+1,[...above,...passing,{at:level,from:id,to:[child],isEnd:true}]);
+      });
+    }
+    add(rootId,0,[]);
+    return list;
+  }
+
   // Graph of the given Features. Links to the others are left out.
   function layout(features,allLinks,rootId){
     const ids=features.map(({id})=>id),links=allLinks.filter(({from,to})=>ids.includes(from)&&ids.includes(to));
@@ -62,16 +81,18 @@
     let depthOf;
     try{depthOf=depths(ids,parents,rootId);}catch(error){return {nodes:features,links:[],rootId,error:error.message};}
 
-    const columns=columnsOf(features,depthOf,parents);
-    const heightOf=rows=>rows*NODE.height+(rows-1)*GAP.y;
-    const height=PADDING.y*2+heightOf(Math.max(...columns.map(({length})=>length)));
-    const width=PADDING.x*2+columns.length*NODE.width+(columns.length-1)*GAP.x;
-    const placeOf=id=>{
-      const depth=depthOf.get(id),column=columns[depth],top=(height-heightOf(column.length))/2;
-      return {x:PADDING.x+depth*(NODE.width+GAP.x),y:top+column.indexOf(id)*(NODE.height+GAP.y),...NODE,depth};
-    };
-    const nodes=features.map(feature=>({...feature,...placeOf(feature.id),unmapped:feature.id!==rootId&&!parents.get(feature.id).length}));
-    return {nodes,links,rootId,width,height,error:null};
+    const columns=columnsOf(features,depthOf,parents),rows=Math.max(...columns.map(({length})=>length));
+    // In the list, a Feature is under the one just before it on the longest way. Without any, it is under the root.
+    const children=new Map();
+    for(const id of columns.flat().filter(id=>id!==rootId)){
+      const parent=parents.get(id).find(one=>depthOf.get(one)===depthOf.get(id)-1)??rootId;
+      children.set(parent,[...(children.get(parent)||[]),id]);
+    }
+    const nodes=outlineOf(children,rootId).map(({id,level,rails})=>{
+      const column=depthOf.get(id),row=columns[column].indexOf(id)+(rows-columns[column].length)/2;
+      return {...features.find(feature=>feature.id===id),column,row,level,rails,unmapped:id!==rootId&&!parents.get(id).length};
+    });
+    return {nodes,links,rootId,columns:columns.length,rows,error:null};
   }
   root.PTUClassTreeEngine=Object.freeze({links,layout});
 })(typeof window!=='undefined'?window:globalThis);

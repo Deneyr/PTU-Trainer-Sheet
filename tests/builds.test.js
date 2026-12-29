@@ -11,7 +11,7 @@ const window = {};
 for (const file of ['catalog.js', 'assets/icons/icons.js', ...fs.readdirSync('.').filter(name => name.endsWith('-engine.js'))]) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
 const CONSTANTS = [
   'RANKS', 'SKILLS', 'STAT_NAMES', 'RANK_SKILL_EDGES', 'EQUIPMENT_SLOTS', 'esc', 'BUILD_LISTS', 'CLASS_SLOTS', 'EDGE_CATEGORIES', 'deckView', 'DECK_VIEWS', 'cardMark', 'DECK_STATUS', 'RANK_EDGE_FIELDS',
-  'SKILL_EDGE_FIELDS', 'EXCLUSIVE_EDGES', 'FEATURE_CATEGORIES', 'ELEMENTAL_TYPES', 'CLASS_ICON_MAP', 'TREE_LEGEND', 'SUMMARY_LENGTH', 'LONG_TEXT', 'TREE_STATUS_LABELS'
+  'SKILL_EDGE_FIELDS', 'EXCLUSIVE_EDGES', 'FEATURE_CATEGORIES', 'CLASS_TONES', 'CLASS_MARKS', 'ELEMENTAL_TYPES', 'SUMMARY_LENGTH', 'LONG_FREQUENCY', 'TREE_TEXT_LINES', 'TREE_STATES'
 ];
 const TESTED = ['renderEntries', 'drawClasses', 'drawEdges', 'drawGeneralFeatures', 'isGeneralFeatureEntry'];
 
@@ -58,16 +58,14 @@ test('the Edges have a tab for each category of the book, with their number and 
   assert.match(draw('edges', { edges: EDGES, view: { category: 'Crafting' } }).edgesList, /NO CRAFTING EDGES/);
 });
 
-test('the field offers the Edges of the tab, and what is typed in it filters the cards by name and option', () => {
+test('the field offers the Edges of the tab, and never filters the cards (asked by the user)', () => {
   const page = view => draw('edges', { level: 6, edges: EDGES, view }), offered = html => [...html.matchAll(/<option value="([^"]*)/g)].map(([, name]) => name);
   assert.ok(offered(page({}).edgesAddControl).includes('Iron Mind') && offered(page({}).edgesAddControl).includes('Kip Up'));
   const combat = offered(page({ category: 'Combat' }).edgesAddControl);
   assert.ok(combat.includes('Kip Up') && !combat.includes('Iron Mind'));
-  assert.deepEqual(names(page({ search: 'fire' }).edgesList), ['Elemental Connection']);
-  assert.deepEqual(names(page({ search: ' SKILL' }).edgesList), ['Combat', 'Basic Skills', 'Skill Enhancement']);
-  assert.match(page({ search: 'zzz' }).edgesList, /NONE OF YOUR EDGES MATCHES/);
-  // What is wrong and the slots never depend on the tab or on the search.
-  for (const part of ['edgesValidation', 'edgesSlots']) assert.equal(page({ category: 'Other', search: 'zzz' })[part], page({})[part]);
+  assert.doesNotMatch(page({}).edgesAddControl, /data-deck-search/);
+  // What is wrong and the slots never depend on the tab.
+  for (const part of ['edgesValidation', 'edgesSlots']) assert.equal(page({ category: 'Other' })[part], page({})[part]);
   assert.ok(problems(page({}).edgesValidation).length);
 });
 
@@ -144,7 +142,6 @@ test('the General Features have a tab for each category of the book, and what th
   assert.ok(offered.includes('<option value="Guardian Orders">') && !offered.includes('<option value="Ace Trainer">'), 'the Features of a Class are taken from its tree');
   assert.ok(orders.includes('<option value="Guardian Orders">') && !orders.includes('<option value="Agility Training">'));
   assert.match(draw('features', {}).featuresList, /NO FEATURES/);
-  assert.match(page({ search: 'zzz' }).featuresList, /NONE OF YOUR FEATURES MATCHES/);
 });
 
 test('the folded card of a Feature tells when it can be used, its Rank, and what it adds to the Stats', () => {
@@ -186,13 +183,37 @@ test('each Class has its tab, and only the selected one is shown with its tree',
   const classes = [{ name: 'Type Ace', choice: 'Fire' }, { name: 'Type Ace', choice: 'Water' }, { name: '' }];
   const page = draw('classes', { classes, selected: 1 }), tabs = page.classTabs;
   assert.deepEqual([...tabs.matchAll(/class-tab-copy"><strong>([^<]*)<\/strong><small>([^<]*)/g)].map(match => match.slice(1)), [['Type Ace', 'FIRE'], ['Type Ace', 'WATER'], ['NEW CLASS', 'SELECT A CLASS']]);
-  assert.match(tabs, /class="class-select-tab is-active[^"]*" data-class-tab="1"/);
+  assert.match(tabs, /class="class-tab [^"]*is-active[^"]*" id="class-tab-1" data-class-tab="1"/);
   assert.equal(cards(page.classesList).length, 1);
-  assert.match(page.classesList, /<strong class="entry-name">Type Ace · Water<\/strong>/);
+  assert.match(page.classesList, /<strong class="entry-name">Type Ace<\/strong>\s*<span class="class-specialization">Water<\/span>/);
   assert.match(page.classesList, /class="tree-node active[^"]* is-root[" ]/);
   assert.match(draw('classes', { classes, selected: 2 }).classesList, /<input list="classesCatalog"/);
-  assert.match(draw('classes', { classes, selected: 9 }).classTabs, /is-active[^"]*" data-class-tab="0"/, 'a Class that is gone gives its place');
+  assert.match(draw('classes', { classes, selected: 9 }).classTabs, /is-active[^"]*" id="class-tab-0" data-class-tab="0"/, 'a Class that is gone gives its place');
   assert.match(draw('classes', {}).classesList, /NO CLASS SELECTED/);
+});
+
+test('the tab of a Class counts its Features, and tells when something is left to choose in one of them', () => {
+  const tab = features => {
+    const html = draw('classes', { level: 10, skills: { Command: 'Adept' }, classes: [{ name: 'Ace Trainer' }], features }).classTabs;
+    return [/status-(invalid|review|met)/.exec(html)[1], /<small>([^<]*)/.exec(html)[1]];
+  };
+  const { id } = window.PTU_CATALOG.features.find(({ name, classId }) => name === 'Elite Trainer' && classId === 'ace-trainer');
+  assert.equal(tab([])[1], '1 / 7 FEATURES', 'its own Feature counts');
+  assert.deepEqual(tab([{ name: 'Elite Trainer', featureId: id, classId: 'ace-trainer' }]), ['invalid', '2 / 7 FEATURES'], 'the Training Feature it gives is left to choose');
+});
+
+test('the nodes of a tree show their state by a mark, and what they still need', () => {
+  const list = draw('classes', { level: 10, classes: [{ name: 'Ace Trainer' }] }).classesList;
+  const locked = list.split('<div class="tree-node ').slice(1).find(box => box.startsWith('locked'));
+  assert.match(locked, /icon-padlock[\s\S]*LOCKED[\s\S]*<b>NEEDS<\/b> /);
+  const [legend] = /<div class="tree-legend">[\s\S]*/.exec(list);
+  assert.deepEqual([...legend.matchAll(/tree-key [\w-]+">[\s\S]*?<\/i>([^<]*)/g)].map(([, name]) => name), ['ACTIVE', 'AVAILABLE', 'LOCKED', 'TO CONFIRM', 'INVALID']);
+});
+
+test('the player can put a picture in the banner of a Class, and take it back', () => {
+  const image = 'data:image/webp;base64,AAAA', banner = entry => draw('classes', { classes: [{ name: 'Rider', ...entry }] }).classesList;
+  assert.match(banner({ image }), /has-picture[\s\S]*url\('data:image\/webp;base64,AAAA'\)[\s\S]*data-class-picture-remove="0"/);
+  assert.doesNotMatch(banner({}), /has-picture|data-class-picture-remove/);
 });
 
 test('a box of the tree can be taken, also to be reviewed, unless it is locked', () => {

@@ -118,7 +118,7 @@ test('the page in a browser', { skip }, async t => {
   await t.test('nothing is cut off in the tabs, and their text is large enough', async () => {
     const problems = [];
     // A long effect may be cut in the card of a socket: the list under the board has it whole.
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-drop-hint,.socket-face,.gear-side *,.gear-labels :not(.socket-face *),.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy *,.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-drop-hint,.socket-face,.gear-side *,.gear-labels :not(.socket-face *),.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy :not(.slot-gauge-marks),.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -226,12 +226,11 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(await site.run("document.activeElement.matches('#edgesList .is-open .deck-card-head')"), 'and on the card');
     const [card, list] = await places('#edgesList .deck-card.is-open', '#edgesList');
     assert.ok(Math.abs(card.width - list.width) <= ROUNDING, 'the open card takes the whole width');
-    // Typing keeps the focus in the field, and only filters.
+    // Typing only chooses what to add: every card stays (asked by the user).
     await click('#edgesTabs [data-deck-category="All"]');
     await site.run("(field=>{field.focus();field.value='basic';field.dispatchEvent(new Event('input',{bubbles:true}));})($('edgeToAdd'))");
-    assert.deepEqual([await names(), await site.run('document.activeElement.id')], [['Focus', 'Basic Balls'], 'edgeToAdd']);
-    await site.run("(field=>{field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));})($('edgeToAdd'))");
-    assert.deepEqual(await names(), all);
+    assert.deepEqual([await names(), await site.run('document.activeElement.id')], [all, 'edgeToAdd']);
+    await site.run("$('edgeToAdd').value='';undefined");
     for (const width of [1440, 900, 700, 390, 320]) {
       await open('skillsAndEdges', width);
       await click('#edgesTabs [data-deck-category="Skill"]');
@@ -271,16 +270,16 @@ test('the page in a browser', { skip }, async t => {
   await t.test('every Class stays in sight, with the button that adds one', async () => {
     for (const width of [1440, 1000, 390, 320]) {
       await open('trainerClasses', width);
-      assert.ok(await site.run("(()=>{const track=document.querySelector('.class-tabs-track').getBoundingClientRect();return [...document.querySelectorAll('.class-tabs-track>*')].every(tab=>{const {left,right}=tab.getBoundingClientRect();return left>=track.left-1&&right<=track.right+1;});})()"), `Classes at ${width}`);
+      assert.ok(await site.run("(()=>{const track=document.querySelector('#classTabs .class-tabs-track').getBoundingClientRect();return [...document.querySelectorAll('#classTabs .class-tabs-track>*')].every(tab=>{const {left,right}=tab.getBoundingClientRect();return left>=track.left-1&&right<=track.right+1;});})()"), `Classes at ${width}`);
     }
   });
 
-  await t.test('a prerequisite to review can be read in its node', async () => {
+  await t.test('a prerequisite to confirm can be read in its node', async () => {
     await open('trainerClasses', 1440);
     await site.run("window.classesBefore=state.classes;state.classes=[{name:'Style Expert',choice:'Beauty'}];selectedClassIndex=0;renderEntries('classes');undefined");
-    const [node, review] = await places('.tree-node.active-review', '.tree-node .prerequisite-review');
+    const [node, review] = await places('.tree-node.active-review', '.tree-node.active-review .tree-node-need');
     await site.run("state.classes=classesBefore;refreshPrerequisiteViews()");
-    assert.ok(review.height > 40 && review.bottom <= node.bottom);
+    assert.ok(review.height > 14 && review.bottom <= node.bottom);
   });
 
   await t.test('in a node, nothing covers anything else: its name, its state or ＋ FREE, its Field and its button', async () => {
@@ -290,7 +289,7 @@ test('the page in a browser', { skip }, async t => {
       Object.assign(state.skills,{'General Education':'Adept','Pokémon Education':'Novice'});
       state.classes=[{name:'Researcher',choice:'General Research Field',choice2:'Pokémon Caretaking Research Field'}];state.features=[];selectedClassIndex=0;
       const check=()=>document.querySelectorAll('#classesList .tree-node').forEach(node=>{
-        const box=node.getBoundingClientRect(),parts=[...node.querySelectorAll('strong,.tree-node-state,.tree-node-free,.tree-node-activation,.tree-node-summary,.tree-node-note,.tree-node-action')]
+        const box=node.getBoundingClientRect(),parts=[...node.querySelectorAll('strong,.tree-node-state,.tree-node-free,.tree-node-activation,.tree-node-text,.tree-node-note,.tree-node-action')]
           .map(part=>({part,rect:part.getBoundingClientRect()})).filter(({rect})=>rect.height);
         parts.forEach(({part,rect},index)=>{
           const name=part.className||'name',meets=other=>rect.left<other.right-1&&other.left<rect.right-1&&rect.top<other.bottom-1&&other.top<rect.bottom-1;
@@ -309,11 +308,34 @@ test('the page in a browser', { skip }, async t => {
     assert.deepEqual(covered, { free: true, taken: 'researcher-researcher', left: 0, found: [] });
   });
 
+  await t.test('every Class tree holds in its nodes, and three columns need no scrolling', async () => {
+    for (const width of [1440, 390]) {
+      await open('trainerClasses', width);
+      const wrong = await site.run(`(()=>{
+        const before=structuredClone({classes:state.classes,features:state.features}),found=[];
+        state.features=[];selectedClassIndex=0;
+        for(const cls of catalogFor('classes')){
+          state.classes=[{name:cls.name,choice:cls.choice?.options?.[0]?.name}];renderEntries('classes');
+          const viewport=document.querySelector('#classesList .class-tree-viewport'),columns=getComputedStyle(viewport.firstElementChild).getPropertyValue('--columns');
+          if(viewport.scrollWidth>viewport.clientWidth+1&&(columns<4||${width}<1000))found.push(cls.name+' scrolls');
+          for(const node of viewport.querySelectorAll('.tree-node')){
+            const name=node.querySelector('strong'),link=name.firstElementChild,box=node.getBoundingClientRect();
+            if(link.getBoundingClientRect().right>name.getBoundingClientRect().right+1)found.push(name.innerText+' is too wide');
+            if([...node.children].some(part=>part.getBoundingClientRect().bottom>box.bottom+1))found.push(name.innerText+' is cut');
+          }
+        }
+        Object.assign(state,before);refreshPrerequisiteViews();
+        return found;
+      })()`);
+      assert.deepEqual(wrong, [], `at ${width}`);
+    }
+  });
+
   await t.test('the panels of the builds share one look, and their slots are beside the heading, with one width', async () => {
     const shell = ['backgroundImage', 'borderTopColor', 'borderTopWidth', 'borderTopLeftRadius'];
     for (const width of [1920, 1440, 1000, 390]) {
       const looks = [], widths = [];
-      for (const [tab, panel] of [['trainerClasses', '.general-features-panel'], ['skillsAndEdges', '.edges-panel']]) {
+      for (const [tab, panel] of [['trainerClasses', '.classes-build-panel'], ['trainerClasses', '.general-features-panel'], ['skillsAndEdges', '.edges-panel']]) {
         await open(tab, width);
         const [title, slots] = await places(`${panel} .section-head h2`, `${panel} .slot-gauges`);
         assert.ok(beside(title, slots), `${panel} at ${width}px`);
@@ -711,6 +733,16 @@ test('the page in a browser', { skip }, async t => {
     assert.equal(await site.run("document.querySelectorAll('#advanceDialog .class-tree-viewport').length"), 0, 'the lists have no tree');
     await click('[data-advance-tab="0"]');
     assert.ok(await site.run("Boolean(document.querySelector('#advanceDialog .class-tree-viewport[data-tree-class-id=ace-trainer] .tree-node'))"));
+    // A name of a tab only goes on the next line between two words, down to a phone.
+    for (const width of [390, 440, 620, 1440]) {
+      await site.resize(width);
+      await site.run("state.classes.push({name:'Coordinator'},{name:'Researcher'},{name:'Capture Specialist'});renderAdvanceDialog();undefined");
+      const broken = await site.run(`[...document.querySelectorAll('#advanceDialog .class-tab-copy strong')].filter(({firstChild:text})=>[...text.data.matchAll(/\\S+/g)].some(({0:word,index})=>{
+        const range=document.createRange();range.setStart(text,index);range.setEnd(text,index+word.length);return new Set([...range.getClientRects()].map(({top})=>top)).size>1;})).map(({textContent})=>textContent)`);
+      await site.run('state.classes.length=1;renderAdvanceDialog();undefined');
+      assert.deepEqual(broken, [], `at ${width}`);
+    }
+    await site.resize(1440);
     await click('[data-advance-tab="-1"]');
     // The search keeps its field, and the focus in it.
     await site.run("(field=>{field.focus();field.value='Agility';field.dispatchEvent(new Event('input',{bubbles:true}));})(document.querySelector('[data-advance-search]'))");

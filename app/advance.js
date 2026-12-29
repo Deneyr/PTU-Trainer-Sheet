@@ -358,25 +358,17 @@ function featuresTabContent(classes,left){
 function advanceTabs(classes,left){
  if(!classes.length)return '';
  const {features:slots}=progressionSlots(),used=slots-left.features;
- const first=advanceTab({index:-1,emblem:'☰',name:'Classes & Features',detail:`${used} / ${slots} FEATURES`,look:'advance-tab-first'});
- return `<div class="advance-tabs" role="tablist" aria-label="Classes and Features">${first}`
-  +'<span class="advance-tab-separator" aria-hidden="true"></span>'
-  +classes.map(({entry,index})=>classAdvanceTab(judgeEntry('classes',entry,index))).join('')+'</div>';
+ const first=advanceTab(-1,{
+  tone:'tone-all',emblem:gameIcon(iconName('featureCategories','All')),name:'Classes & Features',detail:`${used} / ${slots} FEATURES`,
+  taken:used,total:slots
+ });
+ const sources=pickSources();
+ return `<div class="class-tabs"><div class="class-tabs-track" role="tablist" aria-label="Classes and Features">${first}`
+  +classes.map(({entry,index})=>advanceTab(index,classTabFacts(judgeEntry('classes',entry,index),sources))).join('')+'</div></div>';
 }
-function classAdvanceTab(judged){
- const {entry,index,item}=judged,status=classStatus(judged),count=classFeatureCount(item.id,entry);
- const detail=specializationNames(entry).join(', ').toUpperCase()||countedWord(count,'FEATURE');
- return advanceTab({index,emblem:classIcon(item),name:item.name,detail,status,mark:{invalid:'!',review:'?',met:'●'}[status]});
-}
-// One tab. index: the Class it shows, -1 for the lists. status: invalid or review, which colour its mark.
-function advanceTab({index,emblem,name,detail,status='',mark='',look=''}){
- const isSelected=index===advance.tab;
- const button=classNames('class-select-tab',isSelected&&'is-active',status==='invalid'&&'is-invalid',status==='review'&&'needs-review');
- return `<div class="${classNames('class-tab-item',look)}"><button type="button" role="tab" class="${button}" `
-  +`data-advance-tab="${index}" data-focus-key="tab-${index}" aria-selected="${isSelected}">`
-  +`<span class="class-tab-emblem">${emblem}</span>`
-  +`<span class="class-tab-copy"><strong>${esc(name)}</strong><small>${esc(detail)}</small></span>`
-  +`<span class="class-tab-status" aria-hidden="true">${mark}</span></button></div>`;
+// One tab, drawn as those of the Classes tab. index: the Class it shows, -1 for the lists.
+function advanceTab(index,facts){
+ return classTabButton({...facts,attributes:`data-advance-tab="${index}" data-focus-key="tab-${index}"`,isActive:index===advance.tab});
 }
 // Why nothing more is offered. kind: what the slots are for.
 function slotsFull(isFull,kind){
@@ -385,7 +377,7 @@ function slotsFull(isFull,kind){
 /* The Features of a Class taken are chosen in its tree, as in the Classes tab: the same drawing, the same actions. Without a slot left
  * for a Class Feature, the tree offers none (classFeatures of trainerChoicesLeft()). Its tab names it. */
 function classTreeSection({entry,index},left){
- return `<div class="class-tree-shell">${renderClassTree(classOf(entry),index,{canAdd:left.classFeatures>0})}</div>`;
+ return `<div class="advance-tree">${renderClassTree(classOf(entry),index,{canAdd:left.classFeatures>0})}</div>`;
 }
 // A Class uses a Feature slot that a Class Feature may take, and gives its Class Feature (Core pp. 19, 58).
 function classesSection(classes,left){

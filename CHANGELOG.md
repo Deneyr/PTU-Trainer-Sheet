@@ -1,3 +1,10 @@
+## v0.4.227
+- The Classes have the look of the other panels: the slots in the heading, what is reported above the tabs, and a plate for each Class with its emblem, how many of its Features are taken, and a mark that also tells when something is left to choose in one of them. The colour is that of the group of the Class in the book.
+- The open Class has a banner with its crest, its description and its book page. The roles are gauges, and the Skills show the Rank of the Trainer. ＋ PICTURE puts a picture of your own behind it, made small and kept in the save.
+- Each Class and each Class Feature has its icon, from game-icons.net.
+- The nodes of the trees shine in the colour of their state: gold for ACTIVE, teal for AVAILABLE, grey for LOCKED, red for INVALID, and violet for TO CONFIRM, which was named CHECK: the sheet can't judge one of its prerequisites, and the node says which one. A locked node says what it needs.
+- Three columns of a tree fit without scrolling. On a narrow screen, the tree is an indented list instead of a wide drawing.
+- What is typed in the field of ADD EDGE and ADD FEATURE no longer filters the cards: it only chooses what to add.
 ## v0.4.226
 - The board of the equipment has the look of the gear cards: each socket is a plate with its icon and the colour of its category, gold on its outer edge when it holds an item, and dark and hatched when it is empty. It shows as many effects as it has room for, and counts the others. All the sockets have the same height, so wearing an item no longer moves the others.
 - WHILE WORN, under the board, lists everything that the gear worn gives, in the colour of each socket. Selecting a socket outlines its card, its line and its node, and brings out its effects.

@@ -63,7 +63,12 @@ const scenes = [
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
   ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS })),
   // A new Trainer opens the CREATION window on its first step.
-  { name: 'new-creation', save: null, open: `${show('trainerHud')};openAdvance()`, full: false, widths: FEW_WIDTHS }
+  { name: 'new-creation', save: null, open: `${show('trainerHud')};openAdvance()`, full: false, widths: FEW_WIDTHS },
+  // The tree of a Class taken, in the same window.
+  {
+    name: 'new-creation-class', save: null, full: false, widths: FEW_WIDTHS,
+    open: `${show('trainerHud')};openAdvance();state.classes=[{name:'Ace Trainer'},{name:'Musician'}];showAdvanceStep(2);advance.tab=0;renderAdvanceDialog()`
+  }
 ];
 
 module.exports = { scenes, WIDTHS, TABS, DIALOGS, RESET, show };

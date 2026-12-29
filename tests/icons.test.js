@@ -31,6 +31,21 @@ test('every Skill, Edge, General Feature and category has an icon, in every rule
   assert.deepEqual(['skills', 'edges', 'features'].flatMap(group => Object.keys(groups[group])).filter(id => !known.has(id)), [], 'an id that nothing has');
 });
 
+test('every Class, its group and its Features have an icon, in every rules version', () => {
+  const { groups } = readIcons(), classes = versions.flatMap(version => version.classes);
+  const features = versions.flatMap(version => version.features.filter(({ category }) => category === 'Class Feature'));
+  const roots = new Set(classes.map(({ name }) => name));
+  assert.deepEqual([...new Set(classes.filter(({ id }) => !groups.classes[id]).map(({ name }) => name))], []);
+  // The three Classes of the homebrew are in no group of the book.
+  const others = new Set(classes.filter(({ group }) => !groups.classGroups[group]).map(({ name }) => name));
+  assert.deepEqual([...others], ['Backpacker', 'Medic', 'Glitch Bender']);
+  assert.ok(groups.classGroups.Other);
+  // The Feature that a Class gives has the icon of the Class.
+  assert.deepEqual([...new Set(features.filter(({ id, name }) => !groups.classFeatures[id] && !roots.has(name)).map(({ id }) => id))], []);
+  const known = new Set([...classes, ...features].map(({ id }) => id));
+  assert.deepEqual(['classes', 'classFeatures'].flatMap(group => Object.keys(groups[group])).filter(id => !known.has(id)), [], 'an id that nothing has');
+});
+
 test('the gear has icons for each category and kind of Weapon, and pictures for the items that exist', () => {
   const { groups, gallery } = readIcons(), engine = {}, { sprites } = window.PTU_CATALOG;
   for (const file of ['equipment-engine.js', 'item-engine.js']) vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window: engine });

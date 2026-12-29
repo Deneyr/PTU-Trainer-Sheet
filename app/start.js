@@ -24,6 +24,6 @@ document.querySelectorAll('.nav-hint').forEach((hint,index)=>hint.addEventListen
  const current=tabs.indexOf($('dashboard').dataset.activeTab);
  activateTab(tabs[(current+(index===0?-1:1)+tabs.length)%tabs.length]);
 }));
-drawIconSheet();
+addIconSheet();
 activateTab('trainerHud');
 load();

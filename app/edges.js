@@ -32,7 +32,7 @@ function drawEdges(entries){
  drawDeck('edges',entries,{
   categories:EDGE_CATEGORIES,icons:'edgeCategories',unit:'EDGE',cards:edgeCards,
   field:{
-   id:'edgeToAdd',listId:'edgeCatalogOptions',label:'EDGE NAME',prompt:'Search your Edges, or choose one to add…',
+   id:'edgeToAdd',listId:'edgeCatalogOptions',label:'EDGE NAME',prompt:'Choose an Edge…',
    items:catalogFor('edges'),action:'data-edge-add',button:'ADD EDGE'
   }
  });
@@ -48,11 +48,10 @@ function skillEdgeProblems(){
 // Those that raise a Skill first, one card for each Skill, then one card for each other Edge.
 function edgeCards(entries,category){
  const steps=entries.filter(isSkillStep),others=entries.filter(judged=>!isSkillStep(judged));
- const isShown=skill=>steps.some(judged=>judged.entry.skillName===skill&&matchesDeckSearch(judged));
- const skills=[...new Set(steps.map(({entry})=>entry.skillName))].filter(isShown);
+ const skills=[...new Set(steps.map(({entry})=>entry.skillName))];
  const tier=({item})=>RANK_SKILL_EDGES.indexOf(item.name),card=category==='Skill'?skillTrack:skillCard;
  const groups=skills.map(skill=>card(skill,steps.filter(({entry})=>entry.skillName===skill).sort((a,b)=>tier(a)-tier(b))));
- const cards=others.filter(matchesDeckSearch).map(edgeCard);
+ const cards=others.map(edgeCard);
  if(!groups.length&&!cards.length)return '';
  if(category!=='Skill')return deckCards([...groups,...cards]);
  return (groups.length?`${deckTitle('RANKS')}<div class="skill-tracks">${groups.join('')}</div>`:'')

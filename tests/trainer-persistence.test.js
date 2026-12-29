@@ -10,6 +10,9 @@ require('../version-engine.js');
 const app = require('./helpers/app-source.js');
 const { withCalls } = require('./helpers/app-functions.js');
 
+const engines = {};
+vm.runInNewContext(fs.readFileSync('equipment-engine.js', 'utf8'), { window: engines });
+
 function sheet({ stored = null, full = false } = {}) {
   const inputs = { name: { value: '' }, experience: { value: '0' }, money: { value: '5000' } };
   const alerts = [], storage = { value: stored, full };
@@ -18,14 +21,14 @@ function sheet({ stored = null, full = false } = {}) {
     state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
     DEFAULT_STATE: { avatarData: '', classes: [], skills: { Combat: 'Untrained', Command: 'Untrained' } },
     $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
-    DEFAULT_RULES_KEY: 'rules', rulesCatalog: { versions: [{ id: 'base' }] }, window: { PTUVersionEngine: globalThis.PTUVersionEngine }, useRules() {},
+    DEFAULT_RULES_KEY: 'rules', rulesCatalog: { versions: [{ id: 'base' }] }, window: { PTUVersionEngine: globalThis.PTUVersionEngine, PTUEquipmentEngine: engines.PTUEquipmentEngine }, useRules() {},
     normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0, normalizePokemonRoster() {}, normalizeNotes() {},
     localStorage: {
       getItem: key => key === 'key' ? storage.value : null,
       setItem: (key, value) => { if (storage.full) throw new Error('QuotaExceededError'); storage.value = value; }
     }
   };
-  const source = withCalls(['trainerDraft', 'saveFailureReported', 'save', 'load', 'applyTrainerData'], Object.keys(context));
+  const source = withCalls(['trainerDraft', 'saveFailureReported', 'CLASS_PICTURE', 'save', 'load', 'applyTrainerData'], Object.keys(context));
   const api = vm.runInNewContext(`${source}\n({ save, load, applyTrainerData })`, context);
   return { ...api, state, inputs, alerts, storage };
 }
@@ -50,6 +53,13 @@ test('a Druid Oath saved before Class choices were shared is kept', () => {
   const { applyTrainerData, state } = sheet();
   applyTrainerData({ classes: [{ name: 'Druid', statOath: 'Wood Oath' }] });
   assert.deepEqual(JSON.parse(JSON.stringify(state.classes)), [{ name: 'Druid', choice: 'Wood Oath' }]);
+});
+
+test('only a picture that a save can hold is kept on a Class', () => {
+  const { applyTrainerData, state } = sheet(), kept = 'data:image/webp;base64,AAAA';
+  const images = [kept, 'https://a.b/c.png', "data:image/png;base64,AA')", `data:image/png;base64,${'A'.repeat(400000)}`];
+  applyTrainerData({ classes: images.map(image => ({ name: 'Rider', image })) });
+  assert.deepEqual(Array.from(state.classes, ({ image }) => image), [kept, undefined, undefined, undefined]);
 });
 
 test('load restores the save and survives unreadable data', () => {

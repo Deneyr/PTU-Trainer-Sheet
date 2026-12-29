@@ -15,9 +15,13 @@
   const MAX_BONUS = 100;
   const MAX_GIFTS = 40;
   const ID = /^[a-z0-9-]{1,80}$/;
-  // The picture that the player gives to a card, already made small by the page.
+  // A picture that the player chose, already made small by the page.
   const PICTURE = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/;
   const MAX_PICTURE_LENGTH = 80000;
+  // The picture itself when a save can hold it, or an empty text.
+  function pictureOf(image, maxLength = MAX_PICTURE_LENGTH) {
+    return typeof image === 'string' && image.length <= maxLength && PICTURE.test(image) ? image : '';
+  }
   // Changes a Weapon makes to the attacks used with it (Core p. 287).
   const WEAPONS = Object.freeze({
     'Small Melee': { ac: 0, damageBase: 1, range: 'Melee' },
@@ -125,7 +129,7 @@
         weapon: normalizeWeapon(card.weapon),
         // How it looks, when the player chose it: the name of an icon, or a picture.
         icon: typeof card.icon === 'string' && ID.test(card.icon) ? card.icon : '',
-        image: typeof card.image === 'string' && card.image.length <= MAX_PICTURE_LENGTH && PICTURE.test(card.image) ? card.image : ''
+        image: pictureOf(card.image)
       };
     });
   }
@@ -292,6 +296,7 @@
   }
 
   global.PTUEquipmentEngine = Object.freeze({
+    pictureOf,
     STAT_NAMES,
     MAX_CARDS,
     WEAPON_TYPES: Object.freeze(Object.keys(WEAPONS)),

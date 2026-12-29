@@ -1,42 +1,63 @@
 // The tree of the Features of a Class, the options of those acquired, and the Recipes they open.
 
-// names: the specializations to show in a [Branch] Class, or all of them without it.
-function classFeatureGraph(classItem,names){
- const {links,layout}=window.PTUClassTreeEngine;
+// The Features of a Class. names: the specializations to show in a [Branch] Class, or all of them without it.
+function treeFeatures(classItem,names){
  const features=(window.PTU_CATALOG.classFeatureTrees?.[classItem.id]||[]).map(listFeature).filter(Boolean);
- const root=features.find(feature=>sameName(feature.name,classItem.name))||features[0];
+ return names?features.filter(({specialization})=>!specialization||names.includes(specialization)):features;
+}
+function treeRoot(classItem,features){return features.find(({name})=>sameName(name,classItem.name))||features[0];}
+function classFeatureGraph(classItem,names){
+ const {links,layout}=window.PTUClassTreeEngine,features=treeFeatures(classItem),root=treeRoot(classItem,features);
  if(!root)return {nodes:[],links:[],error:null};
- const shown=names?features.filter(({specialization})=>!specialization||names.includes(specialization)):features;
- return layout(shown,links(features,root.id,{needed:prerequisiteLinks,gives:givesFeature}),root.id);
+ return layout(treeFeatures(classItem,names),links(features,root.id,{needed:prerequisiteLinks,gives:givesFeature}),root.id);
+}
+/* What judging the Features of a Class needs. names: its specializations, and shown: those whose Features are in its tree. */
+function classTree(classItem,classIndex,sources=pickSources()){
+ const classEntry=state.classes[classIndex],isBranch=window.PTUSpecializationEngine.isBranch(classItem),names=specializationNames(classEntry);
+ return {classItem,classIndex,classEntry,isBranch,names,shown:isBranch?names:undefined,sources};
+}
+// How many Features of a Class are taken, its own included, and whether something is wrong in one of them: invalid, review or met.
+function classProgress(classItem,classIndex,sources){
+ const tree=classTree(classItem,classIndex,sources),features=treeFeatures(classItem,tree.shown);
+ tree.rootId=treeRoot(classItem,features)?.id;
+ const taken=features.filter(feature=>feature.id===tree.rootId||acquiredIndex(feature,tree.classEntry)>=0).map(node=>judgeTreeNode(node,tree));
+ const has=status=>taken.some(judged=>judged.status===status);
+ return {taken:taken.length,total:features.length,status:has('active-invalid')?'invalid':has('active-review')?'review':'met'};
 }
 
 /* canAdd: whether a Feature may be added, or a Rank raised. The CREATION and LEVEL UP window stops offering them once the Feature
- * slots are full (decided by the user); the Classes tab stays free. */
-function renderClassTree(classItem,classIndex,{canAdd=true}={}){
- const classEntry=state.classes[classIndex],isBranch=window.PTUSpecializationEngine.isBranch(classItem),names=specializationNames(classEntry);
- const graph=classFeatureGraph(classItem,isBranch?names:undefined);
+ * slots are full (decided by the user); the Classes tab stays free.
+ * The tree is a grid whose columns follow the width of the page. On a narrow one, the same nodes are an indented list: the styles
+ * place them by their column, row and level, and draw either the links or the rails. */
+function renderClassTree(classItem,classIndex,{canAdd=true,sources}={}){
+ const tree={...classTree(classItem,classIndex,sources),canAdd},{classEntry,names,isBranch}=tree,graph=classFeatureGraph(classItem,tree.shown);
  if(!graph.nodes.length)return '<div class="tree-empty">No Class Feature tree is available in the catalogue.</div>';
  if(graph.error)return `<div class="tree-error">Class Feature dependency graph could not be rendered: ${esc(graph.error)}</div>`;
- const tree={classItem,classIndex,classEntry,names,isBranch,graph,canAdd,sources:pickSources()};
- tree.free=treeFreePick(tree);
- const nodes=graph.nodes.map(node=>judgeTreeNode(node,tree)),{width,height}=graph;
- const title=!isBranch?'CLASS SPECIALIZATION':names.length?classLabel(classEntry).toUpperCase():`CHOOSE A ${classItem.choice.label.toUpperCase()}`;
+ Object.assign(tree,{rootId:graph.rootId,free:treeFreePick(tree)});
+ const nodes=graph.nodes.map(node=>judgeTreeNode(node,tree)),taken=nodes.filter(({isRoot,ownedIndex})=>isRoot||ownedIndex>=0).length;
+ const title=!isBranch?'CLASS FEATURES':names.length?classLabel(classEntry).toUpperCase():`CHOOSE A ${classItem.choice.label.toUpperCase()}`;
+ const canvas=classNames('class-tree-canvas',graph.columns>3&&'is-wide'),count=isBranch&&!names.length?'':`<small>${taken} / ${nodes.length}</small>`;
  return `<div class="class-tree-block">
-  <div class="class-tree-head"><span>${esc(title)}</span><small>${nodes.length} FEATURES</small></div>${freeFeatureNotice(tree.free)}
+  <div class="class-tree-head"><span>${esc(title)}</span>${count}</div>${freeFeatureNotice(tree.free)}
   <div class="class-tree-viewport" data-tree-class-id="${esc(classItem.id)}">
-   <div class="class-tree-canvas" style="width:${width}px;height:${height}px">
-    <svg class="class-tree-links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
-     ${graph.links.map(link=>treeLink(link,nodes)).join('')}
-    </svg>${nodes.map(judged=>treeNode(judged,tree)).join('')}
+   <div class="${canvas}" style="--columns:${graph.columns};--rows:${graph.rows}">
+    ${treeLinks(graph,nodes)}${nodes.map(judged=>treePlace(judged,nodes,tree)).join('')}
    </div>
-  </div>${TREE_LEGEND}${treeOptions(nodes,tree)}${recipeList(graph.nodes)}
+  </div>${treeLegend()}${treeOptions(nodes,tree)}${recipeList(graph.nodes)}
  </div>`;
 }
-const TREE_LEGEND=`<div class="tree-legend">
- <span class="active-key">ACTIVE</span><span class="available-key">AVAILABLE</span><span class="locked-key">LOCKED</span>
- <span class="review-key">CHECK</span><span class="invalid-key">INVALID</span>
- <span class="logic-key">DASHED LINK · OR ALTERNATIVE</span>
-</div>`;
+/* What the state of a node shows. Each one has a colour in the styles, for the node, the lines to it and its key in the legend. */
+const TREE_STATES={
+ active:{key:'ACTIVE',mark:'✓'},available:{key:'AVAILABLE',mark:'＋'},locked:{key:'LOCKED',icon:'locked'},
+ review:{key:'TO CONFIRM',mark:'?'},'active-review':{key:'TO CONFIRM',mark:'?'},'active-invalid':{key:'INVALID',mark:'!'}
+};
+function treeMark({mark,icon}){return `<i aria-hidden="true">${icon?gameIcon(iconName('interface',icon)):mark}</i>`;}
+function treeLegend(){
+ const keys=['active','available','locked','review','active-invalid'].map(status=>{
+  return `<span class="tree-key ${status}">${treeMark(TREE_STATES[status])}${TREE_STATES[status].key}</span>`;
+ });
+ return `<div class="tree-legend">${keys.join('')}<span class="tree-key is-or">OR ALTERNATIVE</span></div>`;
+}
 
 /* The free Feature that this Class still gives in its tree (isTreePick()): {source, values}, with the value to pick of each Feature the
  * Trainer qualifies for, by its id. Nothing once it is taken. */
@@ -54,8 +75,8 @@ function freeFeatureNotice(free){
 }
 /* A Feature of the tree with its status: active, active-invalid or active-review once acquired; locked, review or available before.
  * ownedIndex: its entry in state.features, or -1. The Class itself gives its root. */
-function judgeTreeNode(node,{classItem,classEntry,names,isBranch,graph,sources}){
- const isRoot=node.id===graph.rootId,ownedIndex=acquiredIndex(node,classEntry),isActive=isRoot||ownedIndex>=0;
+function judgeTreeNode(node,{classItem,classEntry,names,isBranch,rootId,sources}){
+ const isRoot=node.id===rootId,ownedIndex=acquiredIndex(node,classEntry),isActive=isRoot||ownedIndex>=0;
  const needsSpecialization=isBranch&&!isRoot&&!names.length;
  const check=needsSpecialization
   ?{ok:false,unknown:false,missing:[`Choose the ${classItem.choice.label} of this Class first`],review:[]}
@@ -72,43 +93,78 @@ function nodeOptionProblems({node,isRoot,entry},{classItem,classEntry,sources}){
  const own=isRoot?optionProblems('classes',classItem,classEntry):optionProblems('features',node,entry);
  return [...own,...openPickProblems(node,{scope:classEntry,sources})];
 }
-function treeLink({from,to,operator,rank},nodes){
- const ends=[from,to].map(id=>nodes.find(({node})=>node.id===id));
- if(ends.some(end=>!end))return '';
- const [start,end]=ends.map(({node})=>node),startX=start.x+start.width,startY=start.y+start.height/2,endY=end.y+end.height/2;
- const middle=(startX+end.x)/2,isActive=ends.every(({status})=>status==='active');
- const look=classNames('tree-link',isActive&&'is-active',operator==='OR'&&'is-or',operator==='RANK'&&'is-rank');
+// The state of the line between two Features: that of the second one, as long as the first one is taken.
+function linkState(from,to,nodes){
+ const [start,end]=[from,to].map(id=>nodes.find(({node})=>node.id===id));
+ const isOpen=start.isRoot||start.ownedIndex>=0||end.status==='active-invalid';
+ return isOpen?end.status:'locked';
+}
+/* The links of the grid. Those between the same two columns share one drawing, stretched to their distance: 100 of its units are the way
+ * from one column to the other, or the height of a row. Those that lead nowhere yet are under the others. */
+function treeLinks({nodes:places,links},nodes){
+ const placeOf=id=>places.find(place=>place.id===id),drawings=new Map();
+ const drawn=links.map(link=>({...link,start:placeOf(link.from),end:placeOf(link.to),state:linkState(link.from,link.to,nodes)}));
+ for(const link of [...drawn.filter(({state})=>state==='locked'),...drawn.filter(({state})=>state!=='locked')]){
+  const key=`--column:${link.start.column};--span:${link.end.column-link.start.column}`;
+  drawings.set(key,(drawings.get(key)||'')+treeLink(link));
+ }
+ const height=Math.max(...places.map(({row})=>row))*100+100;
+ return [...drawings].map(([place,lines])=>`<svg class="class-tree-links" style="${place}" viewBox="0 0 100 ${height}" preserveAspectRatio="none"
+  aria-hidden="true">${lines}</svg>`).join('');
+}
+function treeLink({start,end,operator,rank,state}){
+ const [from,to]=[start,end].map(({row})=>row*100+50),line=`<path d="M0 ${from}C50 ${from} 50 ${to} 100 ${to}"/>`;
  const title={OR:'Alternative prerequisite (OR)',RANK:`Rank ${rank} prerequisite`}[operator]||'Class tree connection';
- return `<path class="${look}" d="M ${startX} ${startY} C ${middle} ${startY}, ${middle} ${endY}, ${end.x} ${endY}">
-  <title>${esc(title)}</title>
- </path>`;
+ const look=classNames('tree-link',state,operator==='OR'&&'is-or',operator==='RANK'&&'is-rank');
+ return `<g class="${look}"><title>${title}</title>${line.repeat(3)}</g>`;
+}
+// The lines of the indented list, on the left of a node. One that goes on to several Features has the state of the most advanced one.
+function treeRail({at,from,to,isEnd},nodes){
+ const order=['active','active-invalid','active-review','review','available','locked'],states=to.map(id=>linkState(from,id,nodes));
+ return `<i class="${classNames('tree-rail',order.find(state=>states.includes(state)),isEnd&&'is-end')}" style="--at:${at}"></i>`;
+}
+function treePlace(judged,nodes,tree){
+ const {column,row,level,rails}=judged.node;
+ return `<div class="tree-place" style="--column:${column};--row:${row};--level:${level}">
+  ${rails.map(rail=>treeRail(rail,nodes)).join('')}${treeNode(judged,tree)}</div>`;
 }
 
-const SUMMARY_LENGTH=116;
-// A longer name takes three lines in its box, and a longer frequency two: the summary then gives one of its own.
-const LONG_TEXT=26;
+const SUMMARY_LENGTH=150;
+// A longer frequency takes two lines in its box, and a note one: the text then gives as many of its own.
+const LONG_FREQUENCY=30;
+const TREE_TEXT_LINES=4;
 function treeNode(judged,tree){
- const {node,isRoot,status}=judged,{x,y,width,height}=node;
- const summary=rulesText(node).replace(/\s+/g,' '),activation=nodeActivation(judged);
- const short=summary.length>SUMMARY_LENGTH?`${summary.slice(0,SUMMARY_LENGTH-3).trimEnd()}…`:summary;
- const isCrowded=[node.name,activation].some(text=>text.length>LONG_TEXT);
- const look=classNames('tree-node',status,isRoot&&'is-root',node.unmapped&&'is-unmapped',isCrowded&&'is-crowded');
- const label=status==='active'&&isRoot?'CLASS':TREE_STATUS_LABELS[status];
- const state=isFreeNode(node,tree)?freeButton(node,tree):`<span class="tree-node-state">${label}</span>`;
- return `<div class="${look}" style="left:${x}px;top:${y}px;width:${width}px;height:${height}px" title="${esc(nodeDetails(judged))}">
-  <div class="tree-node-top">
-   <span class="tree-node-emblem">${isRoot?'✦':'✧'}</span>
+ const {node,isRoot,status}=judged,activation=nodeActivation(judged),note=nodeNote(judged,tree);
+ const lines=TREE_TEXT_LINES-(activation.length>LONG_FREQUENCY?1:0)-(note?1:0),longest=longestWord(node.name);
+ const look=classNames('tree-node',status,isRoot&&'is-root',node.unmapped&&'is-unmapped',(longest>10||node.name.length>24)&&'has-long-name');
+ const icon=iconName('classFeatures',node.id),emblem=isRoot||!icon?classIcon(tree.classItem):gameIcon(icon);
+ return `<div class="${look}" style="--lines:${lines}" title="${esc(nodeDetails(judged))}">
+  <div class="tree-node-top"><span class="tree-node-emblem">${emblem}</span>
    <strong><button type="button" class="feature-rules-link" data-feature-rules="${esc(node.id)}"
     aria-label="Read the rules of ${esc(node.name)}">${esc(node.name)}</button></strong>
-   ${state}
+   ${isFreeNode(node,tree)?freeButton(node,tree):nodeState(judged)}
   </div>
-  ${activation?`<span class="tree-node-activation">${esc(activation)}</span>`:''}${nodeProblems(judged)}
-  <span class="tree-node-summary">${esc(short)}</span>${nodeNote(judged,tree)}${nodeAction(judged,tree)}
+  ${activation?`<span class="tree-node-activation">${esc(activation)}</span>`:''}
+  <p class="tree-node-text">${nodeText(judged)}</p>${note}${nodeAction(judged,tree)}
  </div>`;
 }
-const TREE_STATUS_LABELS={
- active:'ACTIVE','active-invalid':'INVALID','active-review':'CHECK',available:'READY',review:'CHECK',locked:'LOCKED'
-};
+function longestWord(name){return Math.max(...name.split(/[\s-]/).map(({length})=>length));}
+// A name with a very long word leaves no room for READY: the mark of the legend takes its place.
+function nodeState({node,isRoot,status}){
+ const state=TREE_STATES[status],word=status==='available'&&longestWord(node.name)<=12?'READY':status==='active'&&isRoot?'CLASS':'';
+ return word?`<span class="tree-node-state is-word">${word}</span>`
+  :`<span class="tree-node-state">${treeMark(state)}<span class="visually-hidden">${state.key}</span></span>`;
+}
+// What it still needs or what is wrong with it, then the start of its rules, which the problems of an acquired Feature replace.
+function nodeText({node,check,tooEarly,options,status}){
+ const missing=[...(check.missing||[]),...(tooEarly?[`Trainer Level ${requiredLevel(node)}`]:[])];
+ const facts=[[status==='locked'?'NEEDS':'MISSING',missing],['TO CHOOSE',options],['TO CONFIRM',check.review||[]]];
+ const needs=facts.filter(([,texts])=>texts.length)
+  .map(([label,texts])=>`<span class="tree-node-need"><b>${label}</b> ${esc(texts.join('; '))}</span>`);
+ if(status==='active-invalid')return needs.join('');
+ const rules=rulesText(node).replace(/\s+/g,' '),isCut=rules.length>SUMMARY_LENGTH;
+ return needs.join('')+esc(isCut?`${rules.slice(0,SUMMARY_LENGTH).trimEnd()}…`:rules);
+}
 // The frequency with the tags it doesn't already name, and the Rank acquired.
 function nodeActivation({node,isRoot,ownedIndex}){
  const {maxRank,rankOf}=window.PTUFeatureEngine,entry=state.features[ownedIndex];
@@ -123,18 +179,11 @@ function nodeDetails({node,check,options}){
  return [
   line('PREREQUISITES',node.unmapped?'Dependency not explicitly mapped in catalogue':node.prerequisites||'No additional prerequisite'),
   ...(check.missing||[]).map(text=>line('MISSING',text)),
-  ...(check.review||[]).map(text=>line('REVIEW',text)),
+  ...(check.review||[]).map(text=>line('TO CONFIRM',text)),
   ...options.map(text=>line('TO CHOOSE',text)),
   line('SPECIALIZATION',node.specialization),line('SOURCE NOTE',node.dataNote),line('ADDITIONAL RULES',node.specialRules),
   line('TRIGGER',node.trigger),line('TARGET',node.target)
  ].filter(Boolean).join(' | ');
-}
-// What is wrong with an acquired Feature.
-function nodeProblems({node,check,tooEarly,options,status}){
- if(status==='active-review')return prerequisiteReviewMarkup(check);
- if(status!=='active-invalid')return '';
- const missing=[...(check.missing||[]),...(tooEarly?[`Trainer Level ${requiredLevel(node)}`]:[]),...options];
- return missingPrerequisiteMarkup({missing})+prerequisiteReviewMarkup(check);
 }
 function nodeNote({node,ownedIndex},{classItem,names,sources}){
  const entry=state.features[ownedIndex],isFree=entry&&sources.some(source=>isTreePick(source)&&source.entries.some(one=>one.entry===entry));
@@ -154,7 +203,7 @@ function nodeAction({node,isRoot,ownedIndex,status},{classIndex,canAdd,free}){
   return `<button type="button" class="tree-node-action remove" data-remove-feature="${ownedIndex}" title="Remove ${esc(node.name)}">×</button>`;
  }
  if(!canAdd||isFreeNode(node,{free}))return '';
- const hint=status==='review'?'Add with prerequisites requiring manual review':`Add ${node.name}`;
+ const hint=status==='review'?'Add: its prerequisites are to confirm':`Add ${node.name}`;
  return `<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" `
   +`title="${esc(hint)}">＋</button>`;
 }

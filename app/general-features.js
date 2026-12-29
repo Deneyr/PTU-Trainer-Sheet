@@ -19,9 +19,9 @@ function isGeneralFeatureEntry(entry){
 function drawGeneralFeatures(entries){
  drawDeck('features',entries,{
   categories:FEATURE_CATEGORIES,icons:'featureCategories',unit:'FEATURE',
-  cards:shown=>deckCards(shown.filter(matchesDeckSearch).map(featureCard)),
+  cards:shown=>deckCards(shown.map(featureCard)),
   field:{
-   id:'featureToAdd',listId:'featureCatalogOptions',label:'GENERAL FEATURE',prompt:'Search yours, or choose one to add…',
+   id:'featureToAdd',listId:'featureCatalogOptions',label:'GENERAL FEATURE',prompt:'Choose a General Feature…',
    items:generalFeatures(),action:'data-feature-add',button:'ADD FEATURE'
   }
  });

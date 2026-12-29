@@ -70,4 +70,4 @@ function prerequisiteList(texts,label,look){
  return items.length?`<div class="${look}"><span>${label}</span>${items.join('')}</div>`:'';
 }
 function missingPrerequisiteMarkup(check){return prerequisiteList(check?.missing,'MISSING','prerequisite-missing');}
-function prerequisiteReviewMarkup(check){return prerequisiteList(check?.review,'REVIEW','prerequisite-review');}
+function prerequisiteReviewMarkup(check){return prerequisiteList(check?.review,'TO CONFIRM','prerequisite-review');}
