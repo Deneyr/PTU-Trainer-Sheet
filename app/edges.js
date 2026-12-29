@@ -1,6 +1,6 @@
 // The Edges tab: a deck (app/build-deck.js) of the Edges by category, with one card for each Skill that the Skill Edges raise.
 
-// The categories in the order they are shown. tone: its colours in the styles.
+// The categories in the order they are shown, as drawDeck() takes them.
 const EDGE_CATEGORIES={
  Skill:{label:'SKILL',tone:'skill'},
  Combat:{label:'COMBAT',tone:'combat'},
@@ -29,28 +29,13 @@ function edgeOptionKeys(item){
 }
 
 function drawEdges(entries){
- const ofCategory=category=>entries.filter(({item})=>(item?.category||'Other')===category);
- const tabs=[
-  {category:'All',label:'ALL',tone:'all',entries},
-  ...Object.entries(EDGE_CATEGORIES).map(([category,look])=>({...look,category,entries:ofCategory(category)}))
- ].map(tab=>({...tab,icon:iconName('edgeCategories',tab.category)}));
- $('edgesTabs').innerHTML=deckTabs('edges',tabs,'EDGE');
- drawEdgeField();
- const shown=tabs.find(({category})=>category===DECK_VIEWS.edges.category);
- $('edgesList').innerHTML=edgeCards(shown.category==='All'?tabs.slice(1).flatMap(tab=>tab.entries):shown.entries);
-}
-// The field offers the Edges of the tab. It is only drawn again for another tab or rules version, so that it keeps what is typed in it.
-function drawEdgeField(){
- const view=DECK_VIEWS.edges,{category,search}=view,key=`${category} ${state.rulesVersion}`;
- if(view.drawnFor!==key){
-  view.drawnFor=key;
-  $('edgesAddControl').innerHTML=addByNameControl({
-   id:'edgeToAdd',listId:'edgeCatalogOptions',label:category==='All'?'EDGE NAME':`EDGE NAME · ${EDGE_CATEGORIES[category].label}`,
-   prompt:'Search your Edges, or choose one to add…',attributes:'data-deck-search="edges"',
-   items:catalogFor('edges').filter(item=>category==='All'||item.category===category),action:'data-edge-add',button:'ADD EDGE'
-  });
- }
- $('edgeToAdd').value=search;
+ drawDeck('edges',entries,{
+  categories:EDGE_CATEGORIES,icons:'edgeCategories',unit:'EDGE',cards:edgeCards,
+  field:{
+   id:'edgeToAdd',listId:'edgeCatalogOptions',label:'EDGE NAME',prompt:'Search your Edges, or choose one to add…',
+   items:catalogFor('edges'),action:'data-edge-add',button:'ADD EDGE'
+  }
+ });
 }
 // What the rules of the Skill Edges report, by the index of the entry.
 function skillEdgeProblems(){
@@ -61,28 +46,25 @@ function skillEdgeProblems(){
 // ---------- The cards
 
 // Those that raise a Skill first, one card for each Skill, then one card for each other Edge.
-function edgeCards(entries){
- const {category,search}=DECK_VIEWS.edges,steps=entries.filter(isSkillStep),others=entries.filter(judged=>!isSkillStep(judged));
+function edgeCards(entries,category){
+ const steps=entries.filter(isSkillStep),others=entries.filter(judged=>!isSkillStep(judged));
  const isShown=skill=>steps.some(judged=>judged.entry.skillName===skill&&matchesDeckSearch(judged));
  const skills=[...new Set(steps.map(({entry})=>entry.skillName))].filter(isShown);
  const tier=({item})=>RANK_SKILL_EDGES.indexOf(item.name),card=category==='Skill'?skillTrack:skillCard;
  const groups=skills.map(skill=>card(skill,steps.filter(({entry})=>entry.skillName===skill).sort((a,b)=>tier(a)-tier(b))));
  const cards=others.filter(matchesDeckSearch).map(edgeCard);
- if(!groups.length&&!cards.length)return noEdges(category,search);
- if(category!=='Skill')return `<div class="deck-cards">${groups.join('')}${cards.join('')}</div>`;
+ if(!groups.length&&!cards.length)return '';
+ if(category!=='Skill')return deckCards([...groups,...cards]);
  return (groups.length?`${deckTitle('RANKS')}<div class="skill-tracks">${groups.join('')}</div>`:'')
-  +(cards.length?`${deckTitle('OTHER SKILL EDGES')}<div class="deck-cards">${cards.join('')}</div>`:'');
-}
-function noEdges(category,search){
- if(search.trim())return deckEmpty('NONE OF YOUR EDGES MATCHES','ADD EDGE takes the Edge whose name is in the field.');
- return deckEmpty(`NO ${category==='All'?'':`${EDGE_CATEGORIES[category].label} `}EDGES`,'Choose one in the field above.');
+  +(cards.length?`${deckTitle('OTHER SKILL EDGES')}${deckCards(cards)}`:'');
 }
 // An Edge that raises a Skill, once the Skill is chosen: until then, it has a card of its own that asks for it.
 function isSkillStep({item,entry}){return RANK_SKILL_EDGES.includes(item?.name)&&Boolean(entry.skillName);}
 function edgeCard(judged){
  const {item,entry,index}=judged,category=item?.category||'Other',{tone}=EDGE_CATEGORIES[category];
  const icon=iconName('edges',item?.id)||iconName('edgeCategories',category);
- return entryDeckCard(judged,{icon,tone,fields:item&&!entry.gear?edgeFields(judged)+choiceControl(item,entry,'edges',index):''});
+ const fields=item&&!entry.gear?edgeFields(judged)+choiceControl(item,entry,'edges',index):'';
+ return entryDeckCard(judged,{icon,tone,fields,kicker:category.toUpperCase()});
 }
 // What the player chooses on the card of an Edge, besides the options that the catalogue describes.
 function edgeFields(judged){

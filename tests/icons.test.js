@@ -1,6 +1,6 @@
 'use strict';
 
-// The icons of the Skills and the Edges: data/icons.yaml, and the file that the site loads.
+// The icons of the Skills, the Edges and the General Features: data/icons.yaml, and the file that the site loads.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -20,14 +20,15 @@ test('assets/icons/icons.js is up to date with data/icons.yaml (npm run build:ic
   for (const [name, drawing] of Object.entries(drawings)) assert.match(drawing, /^[Mm][-\d.\s,a-zA-Z]+$/, name);
 });
 
-test('every Skill, Edge and category of Edges has an icon, in every rules version', () => {
-  const { groups } = readIcons(), missing = [];
-  for (const { skills, edges } of versions) {
+test('every Skill, Edge, General Feature and category has an icon, in every rules version', () => {
+  const { groups } = readIcons(), missing = [], general = ({ features }) => features.filter(({ category }) => category !== 'Class Feature');
+  for (const { skills, edges, features } of versions) {
     missing.push(...skills.filter(({ id }) => !groups.skills[id]), ...edges.filter(({ id, category }) => !groups.edges[id] || !groups.edgeCategories[category]));
+    missing.push(...general({ features }).filter(({ id, category }) => !groups.features[id] || !groups.featureCategories[category]));
   }
   assert.deepEqual([...new Set(missing.map(({ name }) => name))], []);
-  const known = new Set(versions.flatMap(({ skills, edges }) => [...skills, ...edges].map(({ id }) => id)));
-  assert.deepEqual([...Object.keys(groups.skills), ...Object.keys(groups.edges)].filter(id => !known.has(id)), [], 'an id that nothing has');
+  const known = new Set(versions.flatMap(version => [...version.skills, ...version.edges, ...general(version)].map(({ id }) => id)));
+  assert.deepEqual(['skills', 'edges', 'features'].flatMap(group => Object.keys(groups[group])).filter(id => !known.has(id)), [], 'an id that nothing has');
 });
 
 test('the authors of the icons are named on the page, as their licence asks (CC BY 3.0)', () => {

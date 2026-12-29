@@ -18,7 +18,8 @@ test('General Features and Edges show panel validation before their acquisition 
   const features = html.match(/<section class="panel build-panel general-features-panel"[\s\S]*?<\/section>/)?.[0];
   const edges = html.match(/<section class="panel build-panel edges-panel"[\s\S]*?<\/section>/)?.[0];
   assert.ok(features && edges, 'both panels exist');
-  assert.ok(features.indexOf('id="featuresValidation"') < features.indexOf('id="featuresAddControl"'));
+  assert.ok(features.indexOf('id="featuresValidation"') < features.indexOf('id="featuresTabs"'), 'above the tabs, whatever the one opened');
+  assert.ok(features.indexOf('id="featuresTabs"') < features.indexOf('id="featuresAddControl"'));
   assert.ok(edges.indexOf('id="edgesValidation"') < edges.indexOf('id="edgesAddControl"'));
 });
 

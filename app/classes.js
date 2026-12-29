@@ -27,7 +27,7 @@ function drawClasses(entries){
  $('classTabs').innerHTML=`<div class="class-tabs-track" role="tablist" aria-label="Selected Classes">${entries.map(classTab).join('')}
   <button type="button" class="class-add-tab" data-add-class><span>＋</span><strong>ADD CLASS</strong></button>
  </div>`;
- $('classesList').innerHTML=selected?entryCard(selected,selected.item?classContent(selected):''):`<div class="class-tabs-empty">
+ $('classesList').innerHTML=selected?classCard(selected,selected.item?classContent(selected):''):`<div class="class-tabs-empty">
   <span>＋</span><strong>NO CLASS SELECTED</strong><small>Add a Class to begin building this Trainer specialization.</small>
  </div>`;
 }

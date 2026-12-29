@@ -1,12 +1,12 @@
-// The General Features, by category. Those of a Class are taken from its tree.
+// The General Features: a deck (app/build-deck.js) by category. Those of a Class are taken from its tree.
 
-// The categories in the order they are shown.
+// The categories in the order they are shown, as drawDeck() takes them.
 const FEATURE_CATEGORIES={
- 'Pokémon Raising and Battling':{icon:'◈',subtitle:'POKÉMON CARE & DEVELOPMENT'},
- Training:{icon:'✦',subtitle:'DUAL-USE · TRAINING / ORDERS'},
- Orders:{icon:'⚔',subtitle:'COMMANDS & BATTLEFIELD TACTICS'},
- Combat:{icon:'◆',subtitle:'TRAINER COMBAT OPTIONS'},
- Other:{icon:'◇',subtitle:'GENERAL UTILITY & SUPPORT'}
+ 'Pokémon Raising and Battling':{label:'POKÉMON',tone:'pokemon'},
+ Training:{label:'TRAINING',tone:'training'},
+ Orders:{label:'ORDERS',tone:'orders'},
+ Combat:{label:'COMBAT',tone:'combat'},
+ Other:{label:'OTHER',tone:'other'}
 };
 function generalFeatures(){return catalogFor('features').filter(({category})=>category!=='Class Feature');}
 // Also shown here: a Feature that isn't in the catalogue, and one whose Class the Trainer no longer has.
@@ -17,23 +17,29 @@ function isGeneralFeatureEntry(entry){
 }
 
 function drawGeneralFeatures(entries){
- const groups=Object.entries(FEATURE_CATEGORIES).map(([category,{icon,subtitle}])=>{
-  const own=entries.filter(({item,orphan})=>(!orphan&&item?.category||'Other')===category);
-  if(!own.length)return '';
-  const count=entryCount(own,number=>`${number} FEATURE${number===1?'':'S'}`);
-  return buildGroup({icon,subtitle,title:category,count,body:own.map(judged=>elementCard(judged)).join('')});
+ drawDeck('features',entries,{
+  categories:FEATURE_CATEGORIES,icons:'featureCategories',unit:'FEATURE',
+  cards:shown=>deckCards(shown.filter(matchesDeckSearch).map(featureCard)),
+  field:{
+   id:'featureToAdd',listId:'featureCatalogOptions',label:'GENERAL FEATURE',prompt:'Search yours, or choose one to add…',
+   items:generalFeatures(),action:'data-feature-add',button:'ADD FEATURE'
+  }
  });
- $('featuresList').innerHTML=groups.join('')||`<div class="build-group-empty">
-  <span>＋</span><strong>NO GENERAL FEATURES SELECTED</strong><small>Search the catalogue above to add a Feature.</small>
- </div>`;
- $('featuresAddControl').innerHTML=addByNameControl({
-  id:'featureToAdd',listId:'featureCatalogOptions',label:'GENERAL FEATURE',prompt:'Search a General Feature or Order…',
-  items:generalFeatures(),action:'data-feature-add',button:'ADD FEATURE'
- });
+}
+// A Feature that lost its Class is with the other ones.
+function featureCard(judged){
+ const {item,entry,index}=judged,category=FEATURE_CATEGORIES[item?.category]?item.category:'Other',{label,tone}=FEATURE_CATEGORIES[category];
+ const icon=iconName('features',item?.id)||iconName('featureCategories',category),{maxRank,rankOf}=window.PTUFeatureEngine;
+ const isFree=category==='Training'&&entry===freeTrainingEntry(),ranks=item?maxRank(item):1;
+ const kicker=[label,isFree&&'FREE',ranks>1&&`RANK ${rankOf(item,entry)} / ${ranks}`].filter(Boolean).join(' · ');
+ const fields=item&&!entry.gear?rankControl(item,entry,index)+statChoiceControl(item,entry,'features',index)
+  +featurePickControls(item,entry)+choiceControl(item,entry,'features',index):'';
+ return entryDeckCard(judged,{icon,tone,fields,kicker});
 }
 
 function addFeature(){
  const entry=({id,name})=>({name,featureId:id});
- addNamed($('featureToAdd'),{list:generalFeatures(),owned:state.features,entry});
+ const added=(item,taken)=>showAdded('features',item,taken);
+ addNamed($('featureToAdd'),{list:generalFeatures(),owned:state.features,entry,added});
 }
 onAction('click',{featureAdd:addFeature});

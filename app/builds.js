@@ -80,17 +80,10 @@ function optionWarnings({options}){return options.map(text=>problemLine(`${text}
 
 // ---------- The card of an entry
 
-function entryCard(judged,content){
- const {type,item}=judged,isClass=type==='classes';
- const look=classNames(
-  isClass?'class-entry-card':'build-card',
-  isInvalidEntry(judged)&&'is-invalid',
-  needsReview(judged)&&'needs-review',
-  judged.entry.gear&&'is-gear'
- );
- const button=judged.entry.gear?editGearButton:removeButton;
- const header=isClass?classCardHeader(judged):`<div class="entry-row">${entryName(judged)}${button(judged)}</div>`;
- return `<article class="${look}">${header}${entrySource(judged)}${outOfRulesNotice(judged)}${content}</article>`;
+// The card of a Class. Those of the Edges and General Features are in app/build-deck.js.
+function classCard(judged,content){
+ const look=classNames('class-entry-card',isInvalidEntry(judged)&&'is-invalid',needsReview(judged)&&'needs-review');
+ return `<article class="${look}">${classCardHeader(judged)}${outOfRulesNotice(judged)}${content}</article>`;
 }
 // Its name can be typed until the catalogue knows it.
 function entryName({type,entry,index,item,outOfRules}){
@@ -128,37 +121,6 @@ function prerequisiteWarning({item,check}){
 function levelWarning({item,tooEarly,edgeProblem}){
  const isReported=item?.category==='Skill'&&/\bTrainer Level\b/i.test(edgeProblem);
  return tooEarly&&!isReported?problemLine(`Requires Trainer Level ${requiredLevel(item)}; current level is ${state.level}.`):'';
-}
-// How many entries a category has, with those of the gear on a line of their own. text(count): the words for the others.
-function entryCount(entries,text){
- const fromGear=entries.filter(({entry})=>entry.gear).length;
- return text(entries.length-fromGear)+(fromGear?`<br>${fromGear} BY GEAR`:'');
-}
-// The card of a General Feature. What gear gives has nothing to choose here.
-function elementCard(judged){
- const {type,entry,index,item}=judged;
- if(!item)return entryCard(judged,'');
- const line=(label,text)=>text?`<small>${label} · ${esc(text)}</small>`:'';
- const group=String(item.category||item.group||type).toUpperCase(),tags=(item.tags||[]).map(tag=>`[${tag}]`).join(' ');
- const ranks=!entry.gear?rankControl(item,entry,index)+statChoiceControl(item,entry,type,index)+featurePickControls(item,entry):'';
- return entryCard(judged,`<div class="entry-detail">
-   <span>${esc(group)} · ${esc(pageReference(item).toUpperCase())}</span>
-   <p>${esc(rulesText(item))}</p>
-   ${line('ACTIVATION',item.activation)}${line('TRIGGER',item.trigger)}${line('TARGET',item.target)}${line('TAGS',tags)}
-   ${ranks}${entry.gear?gearOptionsLine(judged):choiceControl(item,entry,type,index)}${rulesButton(item)}
-   ${line('PREREQUISITES',item.prerequisites||'See source entry')}
-  </div>${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}`);
-}
-// A group of cards under its title. look: the class of its own colours.
-function buildGroup({icon,title,subtitle,count,body,look=''}){
- return `<section class="${classNames('build-group',look)}">
-  <header class="build-group-head">
-   <span class="build-group-emblem">${icon}</span>
-   <div class="build-group-heading"><strong>${esc(title.toUpperCase())}</strong><small>${subtitle}</small></div>
-   <span class="build-group-count">${count}</span>
-  </header>
-  <div class="build-group-cards">${body}</div>
- </section>`;
 }
 // The field and the button that add an element by its name. action: the data attribute of the button.
 // attributes: those of the field, if it does something else.

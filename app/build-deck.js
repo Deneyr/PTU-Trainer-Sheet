@@ -1,10 +1,11 @@
-/* What a list drawn as a deck shows: the slots used, a tab for each category, and cards that unfold in place. The Edges are one;
- * General Features only have the slots for now. */
+/* What a list drawn as a deck shows: the slots used, a tab for each category, and cards that unfold in place. The Edges and the General
+ * Features are two of them. */
 
 /* What the player looks at in each deck, which is never saved. category: the tab, `All` or a category of the book. search: the text
  * typed in the field that adds an element, which also filters the cards. open: the cards unfolded, by what cardKey() gives.
  * drawnFor: what the field was last drawn for. */
-const DECK_VIEWS={edges:{category:'All',search:'',open:new Set(),drawnFor:''}};
+const deckView=()=>({category:'All',search:'',open:new Set(),drawnFor:''});
+const DECK_VIEWS={edges:deckView(),features:deckView()};
 
 // ---------- The slots
 
@@ -22,16 +23,51 @@ function renderSlotGauges(){
   +slotGauge({label:'TRAINING',used:training,allowed:trainingFeatures});
 }
 
+// ---------- The deck
+
+/* Draws the tabs, the field and the cards of the tab opened.
+ * categories: {category: {label, tone}} in the order they are shown, tone being its colours in the styles. What is in none of them goes
+ *   in the last one. icons: the group of their icons. unit: what an entry is called, EDGE or FEATURE.
+ * field: the field that adds an element, as addByNameControl() takes it, with every element it can add.
+ * cards(entries, category): the cards, or an empty text when none is shown. */
+function drawDeck(type,entries,{categories,icons,unit,field,cards}){
+ const names=Object.keys(categories),categoryOf=({item})=>categories[item?.category]?item.category:names.at(-1);
+ const own=names.map(category=>({...categories[category],category,entries:entries.filter(judged=>categoryOf(judged)===category)}));
+ const all={category:'All',label:'ALL',tone:'all',entries:own.flatMap(tab=>tab.entries)};
+ const tabs=[all,...own].map(tab=>({...tab,icon:iconName(icons,tab.category)}));
+ const shown=tabs.find(({category})=>category===DECK_VIEWS[type].category);
+ $(`${type}Tabs`).innerHTML=deckTabs(type,tabs,unit);
+ drawDeckField(type,shown,field);
+ $(`${type}List`).innerHTML=cards(shown.entries,shown.category)||noCards(type,shown,unit);
+}
+// The field offers the elements of the tab. It is only drawn again for another tab or rules version, so that it keeps what is typed in it.
+function drawDeckField(type,{category,label},{items,...field}){
+ const view=DECK_VIEWS[type],key=`${category} ${state.rulesVersion}`;
+ if(view.drawnFor!==key){
+  view.drawnFor=key;
+  $(`${type}AddControl`).innerHTML=addByNameControl({
+   ...field,label:category==='All'?field.label:`${field.label} · ${label}`,attributes:`data-deck-search="${type}"`,
+   items:items.filter(item=>category==='All'||item.category===category)
+  });
+ }
+ $(field.id).value=view.search;
+}
+function noCards(type,{category,label},unit){
+ const name=unit[0]+unit.slice(1).toLowerCase();
+ if(DECK_VIEWS[type].search.trim())return deckEmpty(`NONE OF YOUR ${unit}S MATCHES`,`ADD ${unit} takes the ${name} whose name is in the field.`);
+ return deckEmpty(`NO ${category==='All'?'':`${label} `}${unit}S`,'Choose one in the field above.');
+}
+
 // ---------- The tabs
 
 /* tabs: [{category, label, icon, tone, entries}], the first one with all of them. unit: what an entry is called. */
 function deckTabs(type,tabs,unit){
  const current=DECK_VIEWS[type].category;
  return `<div class="deck-tabs-track" role="group" aria-label="Categories">${tabs.map(({category,label,icon,tone,entries})=>{
-  const isCurrent=category===current,alert=entries.some(isInvalidEntry);
+  const isCurrent=category===current,alert=entries.some(judged=>cardStatus(judged)==='invalid');
   const mark=alert?'<b class="deck-alert" title="Something is wrong here">!<span class="visually-hidden"> to fix</span></b>':'';
   return `<button type="button" class="${classNames('deck-tab',`tone-${tone}`,isCurrent&&'is-active')}" data-deck-category="${esc(category)}"
-   data-deck="${type}" data-focus-key="deck-tab-${esc(category)}" aria-pressed="${isCurrent}">${gameIcon(icon)}
+   data-deck="${type}" data-focus-key="${type}-tab-${esc(category)}" aria-pressed="${isCurrent}">${gameIcon(icon)}
    <span class="deck-tab-copy"><span>${label}${mark}</span><small>${entries.length} ${unit}${entries.length===1?'':'S'}</small></span></button>`;
  }).join('')}</div>`;
 }
@@ -60,41 +96,62 @@ function unfoldCard(address,{dataset:{deck}}){
  if(!open.delete(key))open.add(key);
  renderEntries(deck);
 }
+// What the state of an entry changes on its card.
+const cardMark=(mark,hidden)=>`${mark}<span class="visually-hidden"> ${hidden}</span>`;
+const DECK_STATUS={
+ valid:{look:'',mark:'✓'},gear:{look:'is-gear',mark:'✓'},
+ review:{look:'needs-review',mark:cardMark('?','To check')},invalid:{look:'is-invalid',mark:cardMark('⚠','Something is wrong')}
+};
 /* A card. address: what cardAddress() gives, or a text of its own. icon, tone: its drawing and its colours. kicker: the small line above
  * the name. line: under the name, while it is folded. aside: always shown beside. details: once unfolded.
- * status: valid, invalid or gear. */
+ * status: valid, invalid, review or gear. */
 function deckCard({type,address,key,icon,tone,kicker,name,line,aside='',details,status='valid',look=''}){
- const isOpen=DECK_VIEWS[type].open.has(key),isInvalid=status==='invalid';
- const classes=classNames('deck-card',`tone-${tone}`,isInvalid&&'is-invalid',status==='gear'&&'is-gear',isOpen&&'is-open',look);
+ const isOpen=DECK_VIEWS[type].open.has(key),state=DECK_STATUS[status];
+ const classes=classNames('deck-card',`tone-${tone}`,state.look,isOpen&&'is-open',look);
  return `<article class="${classes}">
-  <button type="button" class="deck-card-head" data-unfold="${esc(address)}" data-deck="${type}" data-focus-key="deck-${esc(address)}"
+  <button type="button" class="deck-card-head" data-unfold="${esc(address)}" data-deck="${type}" data-focus-key="${type}-card-${esc(address)}"
    aria-expanded="${isOpen}">
    <span class="deck-medal">${gameIcon(icon)}</span>
    <span class="deck-copy"><small>${esc(kicker)}</small><strong>${esc(name)}</strong>${isOpen?'':line}</span>
-   <span class="deck-mark">${isInvalid?'⚠<span class="visually-hidden"> Something is wrong</span>':'✓'}</span>
+   <span class="deck-mark">${state.mark}</span>
    <span class="deck-fold" aria-hidden="true">${isOpen?'▴':'▾'}</span>
   </button>${aside}${isOpen?`<div class="deck-details">${details()}</div>`:''}
  </article>`;
 }
-// The card of an entry, as judgeEntry() judged it. fields: what the player chooses on it.
-function entryDeckCard(judged,{icon,tone,fields=''}){
+/* The card of an entry, as judgeEntry() judged it. fields: what the player chooses on it. kicker: what is above its name, unless
+ * something else gives it. */
+function entryDeckCard(judged,{icon,tone,fields='',kicker}){
  const {type,entry,item}=judged,problem=cardProblem(judged),given=entry.grantedBy&&listFeature(entry.grantedBy)?.name;
- const chosen=item?chosenOptionsText(type,item,entry):'',text=item?rulesText(item):'';
+ // The Stat chosen is among the bonuses that cardUse() shows.
+ const {statChoice,...options}=entry,chosen=item?chosenOptionsText(type,item,options):'',text=item?rulesText(item):'';
  const line=problem?`<span class="deck-line">${esc(problem)}</span>`
   :`<span class="deck-line">${chosen?`<b>${esc(chosen)}</b> · `:''}${esc(text)}</span>`;
  return deckCard({
-  type,icon,line,tone:entry.gear?'gear':tone,name:item?.name||entry.name,address:cardAddress(judged),key:cardKey(judged),
-  kicker:entry.gear?`✦ ${entry.gear.toUpperCase()}`:given?`GIVEN BY ${given.toUpperCase()}`:String(item?.category||'UNKNOWN').toUpperCase(),
-  status:isInvalidEntry(judged)||judged.outOfRules||!item?'invalid':entry.gear?'gear':'valid',
+  type,icon,line:cardUse(judged)+line,tone:entry.gear?'gear':tone,name:item?.name||entry.name,address:cardAddress(judged),key:cardKey(judged),
+  kicker:entry.gear?`✦ ${entry.gear.toUpperCase()}`:given?`GIVEN BY ${given.toUpperCase()}`:item?kicker:'UNKNOWN',
+  status:cardStatus(judged),
   details:()=>entryDetails(judged,fields)
  });
 }
+function cardStatus(judged){
+ if(isInvalidEntry(judged)||judged.outOfRules||!judged.item)return 'invalid';
+ return needsReview(judged)?'review':judged.entry.gear?'gear':'valid';
+}
+// When it can be used, unless it always applies, and what it adds to the Stats.
+function cardUse({item,entry}){
+ if(!item)return '';
+ const use=/^Static$/i.test(item.activation||'Static')?'':`<span>${esc(item.activation)}</span>`;
+ const bonuses=Object.entries(window.PTUTrainerEngine.featureStatBonuses({features:[statTagsOf(item,entry)]})).filter(([,bonus])=>bonus);
+ const stats=bonuses.map(([stat,bonus])=>`<b class="deck-stat">+${bonus} ${esc(stat.toUpperCase())}</b>`).join('');
+ return use||stats?`<span class="deck-use">${use}${stats}</span>`:'';
+}
 // The first thing wrong with an entry, short enough for its folded card.
 function cardProblem(judged){
- const {item,check,edgeProblem,tooEarly,options,outOfRules}=judged;
+ const {item,check,edgeProblem,tooEarly,options,outOfRules,orphan}=judged;
  if(outOfRules)return 'Not in the rules of this Trainer.';
  if(!item)return 'Not in the catalogue: check its name.';
  if(edgeProblem)return edgeProblem;
+ if(orphan)return `${check.reason}.`;
  if(!check.ok)return `${check.unknown?'To check':'Requires'}: ${item.prerequisites}`;
  return tooEarly?`Requires Trainer Level ${requiredLevel(item)}`:options[0]?`${options[0]}.`:'';
 }
@@ -105,23 +162,24 @@ function entryDetails(judged,fields){
  // A name that the catalogue doesn't know can be corrected.
  const name=item||judged.outOfRules?'':entryName(judged);
  if(!item)return `${name}${outOfRulesNotice(judged)}<div class="deck-actions">${remove}</div>`;
- const fact=(label,text)=>text?`<span><b>${label}</b> ${esc(text)}</span>`:'';
+ const fact=(label,text)=>text?`<span><b>${label}</b> ${esc(text)}</span>`:'',tags=(item.tags||[]).map(tag=>`[${tag}]`).join(' ');
  return `${entrySource(judged)}<p class="deck-text">${esc(rulesText(item))}</p>${type==='edges'?edgeNote(item):''}
   ${entry.gear?gearOptionsLine(judged):fields}
   <div class="deck-facts">${fact('ACTIVATION',item.activation)}${fact('TRIGGER',item.trigger)}${fact('TARGET',item.target)}
-   ${fact('PREREQUISITES',item.prerequisites)}<span>${esc(pageReference(item))}</span></div>
+   ${fact('TAGS',tags)}${fact('PREREQUISITES',item.prerequisites)}<span>${esc(pageReference(item))}</span></div>
   ${edgeProblem?problemLine(edgeProblem):''}${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}
   <div class="deck-actions">${rulesButton(item)}${remove}</div>`;
 }
+function deckCards(cards){return cards.length?`<div class="deck-cards">${cards.join('')}</div>`:'';}
 function deckTitle(text){return `<h3 class="deck-title">${text}</h3>`;}
-function deckEmpty(title,hint){return `<div class="build-group-empty deck-empty"><strong>${esc(title)}</strong><small>${esc(hint)}</small></div>`;}
+function deckEmpty(title,hint){return `<div class="deck-empty"><strong>${esc(title)}</strong><small>${esc(hint)}</small></div>`;}
 
 /* Shows the entry just added: in its tab, with the search cleared, and unfolded when it asks for something. */
 function showAdded(type,item,entry){
  const view=DECK_VIEWS[type];
  view.search='';
  if(![item.category,'All'].includes(view.category))view.category=item.category;
- if(optionFields(type,item).length)view.open.add(entry);
+ if(optionFields(type,item).length||entryPickProblems(type,item,entry).length)view.open.add(entry);
 }
 onAction('click',{deckCategory:(category,{dataset})=>showDeckCategory(dataset.deck,category),unfold:unfoldCard});
 onAction('input',{deckSearch:searchDeck});

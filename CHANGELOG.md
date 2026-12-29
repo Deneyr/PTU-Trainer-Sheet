@@ -1,3 +1,7 @@
+## v0.4.224
+- The General Features have the same tabs and cards as the Edges: one tab for each category of the book, one for all of them, and cards that unfold in place. The field that adds one offers those of the tab, and filters the cards.
+- A folded card tells when its Feature can be used, its Rank, whether it is the free Training Feature, and what it adds to the Stats, in green, or in blue when gear gives it. Unfolded, it has the full text, the Ranks, the options and REMOVE.
+- Each General Feature has its icon. One whose prerequisites need a review is amber, with a ?.
 ## v0.4.223
 - The slots of the Edges and General Features are in the heading of their panel, beside the title, with the same width in both. They take the place of the labels GENERAL & SKILL EDGES and GENERAL FEATURE CATALOGUE, and of the number of slots beside the title, which they already show.
 ## v0.4.222

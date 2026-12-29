@@ -1,9 +1,10 @@
-# Icons of the Skills and the Edges, for every rules version. They are only for show: no rule reads them.
+# Icons of the Skills, the Edges and the General Features, for every rules version. They are only for show: no rule reads them.
 # Each one is author/name, from https://game-icons.net (CC BY 3.0: its authors are named at the foot of the sheet).
 # After a change here, `npm run build:icons` downloads what is new into assets/icons/icons.js, which the sheet loads.
 #
 # edgeCategories: the category of an Edge, and `All` for the tab with all of them. An Edge without an icon has the one of its category.
-# skills, edges: by id. An Edge of a custom version can be added here too.
+# featureCategories: the same for the General Features.
+# skills, edges, features: by id. An element of a custom version can be added here too.
 edgeCategories:
   All: delapouite/stars-stack
   Skill: lorc/laurels
@@ -115,3 +116,52 @@ edges:
   through-the-pain: delapouite/arm-bandage
   up-to-speed: delapouite/sonic-shoes
   you-can-do-better: delapouite/thumb-up
+featureCategories:
+  All: delapouite/stars-stack
+  Pokémon Raising and Battling: lorc/paw-print
+  Training: delapouite/weight-lifting-up
+  Orders: delapouite/public-speaker
+  Combat: lorc/crossed-swords
+  Other: lorc/compass
+features:
+  command-versatility: delapouite/split-arrows
+  press: delapouite/enrage
+  quick-switch: lorc/body-swapping
+  species-savant: lorc/dna2
+  tutoring: delapouite/teacher
+  agility-training: lorc/run
+  brutal-training: lorc/mailed-fist
+  focused-training: lorc/on-target
+  inspired-training: delapouite/inspiration
+  commander-s-voice: delapouite/megaphone
+  focused-command: lorc/targeting
+  guardian-orders: lorc/crenulated-shield
+  marksman-orders: lorc/bowman
+  precision-orders: lorc/archery-target
+  ravager-orders: lorc/triple-claws
+  trickster-orders: delapouite/jester-hat
+  blur: delapouite/running-shoe
+  defender: lorc/bordered-shield
+  dive: delapouite/pool-dive
+  fighter-s-versatility: delapouite/switch-weapon
+  multi-tasking: lorc/juggler
+  signature-move: lorc/quill-ink
+  type-expertise: lorc/triorb
+  walk-it-off: delapouite/walk
+  arcane-training: lorc/wizard-staff
+  first-aid-expertise: delapouite/first-aid-kit
+  let-me-help-you-with-that: delapouite/shaking-hands
+  pok-ball-crafter: lorc/ball-glow
+  pok-maniac: lorc/pokecog
+  psionic-sight: lorc/psychic-waves
+  skill-monkey: lorc/monkey
+  smith: lorc/anvil-impact
+  type-sync: lorc/linked-rings
+  # homebrew
+  all-seeing-eyes: lorc/eyeball
+  combat-medic: delapouite/arm-bandage
+  mixed-power: lorc/triple-yin
+  natural-selection: lorc/food-chain
+  nurse: delapouite/health-capsule
+  ow-the-edge: delapouite/two-handed-sword
+  speed-demon: delapouite/speedometer

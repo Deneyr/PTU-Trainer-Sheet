@@ -1,7 +1,7 @@
 'use strict';
 
 /* Writes assets/icons/icons.js, the icons that data/icons.yaml names: window.PTU_ICONS = {
- *   edgeCategories, skills, edges: {id: name of its drawing},
+ *   edgeCategories, skills, edges, featureCategories, features: {id: name of its drawing},
  *   drawings: {name: the path of its SVG, in a square of 512},
  *   authors: who drew them, as their licence asks (CC BY 3.0) }
  * Only a drawing that the file doesn't have yet is downloaded from game-icons.net. The site itself never asks for one. */
@@ -13,7 +13,7 @@ const { parse } = require('yaml');
 const root = path.resolve(__dirname, '..');
 const FILE = 'assets/icons/icons.js';
 const SOURCE = 'https://raw.githubusercontent.com/game-icons/icons/master';
-const GROUPS = ['edgeCategories', 'skills', 'edges'];
+const GROUPS = ['edgeCategories', 'skills', 'edges', 'featureCategories', 'features'];
 // The black square behind every drawing of the collection.
 const BACKGROUND = /^M0 0h512v512H0z$/i;
 

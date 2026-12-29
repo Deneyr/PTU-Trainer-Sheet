@@ -1,6 +1,6 @@
-// The icons of the Skills and the Edges, from game-icons.net (data/icons.yaml, assets/icons/icons.js).
+// The icons of the Skills, the Edges and the General Features, from game-icons.net (data/icons.yaml, assets/icons/icons.js).
 
-// The name of the icon of an element, by its id. group: skills, edges or edgeCategories.
+// The name of the icon of an element, by its id. group: skills, edges, edgeCategories, features or featureCategories.
 function iconName(group,id){return window.PTU_ICONS?.[group]?.[id]||'';}
 // It takes the colour of the text around it, and is only for show: what it stands for is always written beside it.
 function gameIcon(name){

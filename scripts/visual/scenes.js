@@ -48,7 +48,7 @@ const DIALOGS = {
     + 'retraining.pick=0;retraining.confirmed=true;renderRetrainDialog()'
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
-const RESET = "Object.assign(DECK_VIEWS.edges,{category:'All',search:'',open:new Set()});renderEntries('edges');if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
+const RESET = "for(const type of ['edges','features']){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});renderEntries(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
 
 const tabs = Object.entries(TABS);
 const scenes = [
@@ -56,6 +56,7 @@ const scenes = [
   ...tabs.flatMap(([name, tab]) => ['hover', 'focus'].map(state => ({ name: `${name}-${state}`, save: trainer, open: show(tab), full: true, widths: [1440], state }))),
   ...[1, 2, 3].map(index => ({ name: `class-${index + 1}`, save: trainer, open: `${show('trainerClasses')};selectedClassIndex=${index};renderEntries('classes')`, full: true, widths: FEW_WIDTHS })),
   // The Ranks of each Skill, and a card unfolded.
+  { name: 'features-open', save: trainer, open: `${show('trainerClasses')};showDeckCategory('features','Combat');state.features.forEach((entry,index)=>entry.name==='Type Expertise'&&unfoldCard(String(index),{dataset:{deck:'features'}}))`, full: true, widths: FEW_WIDTHS },
   { name: 'edges-skill', save: trainer, open: `${show('skillsAndEdges')};showDeckCategory('edges','Skill')`, full: true, widths: FEW_WIDTHS },
   { name: 'edges-open', save: trainer, open: `${show('skillsAndEdges')};unfoldCard('12',{dataset:{deck:'edges'}});unfoldCard('skill Focus',{dataset:{deck:'edges'}})`, full: true, widths: FEW_WIDTHS },
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),

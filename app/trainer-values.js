@@ -60,9 +60,17 @@ function milestoneStatLevels(item){
  if(!item?.milestoneStats)return [];
  return milestoneChoices().map(({level})=>level).filter(level=>['edges','feature'].includes(state.statMilestones?.[level]));
 }
+// The Stat tags of an entry, with the Stats chosen for them, as featureStatBonuses() of the engine takes them.
+function statTagsOf(item,entry){
+ const {rankOf,statChoiceKey}=window.PTUFeatureEngine;
+ return {
+  tags:item.tags,statChoices:Array.from({length:rankOf(item,entry)},(_,index)=>entry[statChoiceKey(index+1)]),
+  milestoneStats:milestoneStatLevels(item).map(level=>({...item.milestoneStats,stat:entry[`milestoneStat${level}`]}))
+ };
+}
 // What the Stat tags of the Classes and Features add (Core p. 58), worked out by the engine from the catalogue elements of the Trainer.
 function statFeatureBonuses(){
- const {rankOf,statChoiceKey}=window.PTUFeatureEngine,rootIds=new Set(),classes=[],classIndex=new Map();
+ const rootIds=new Set(),classes=[],classIndex=new Map();
  for(const entry of state.classes){
   const cls=classOf(entry);
   if(!cls)continue;
@@ -71,11 +79,7 @@ function statFeatureBonuses(){
   classes.push({tags:cls.tags,choiceTags:classChoiceOptions(cls,entry).flatMap(option=>option.tags||[]),statChoice:entry.statChoice});
  }
  const features=state.features.map(entry=>({entry,item:featureOf(entry)})).filter(({item})=>item&&!rootIds.has(item.id))
-  .map(({entry,item})=>({
-   tags:item.tags,classIndex:classIndex.get(classEntryOf(item,entry)),
-   statChoices:Array.from({length:rankOf(item,entry)},(_,index)=>entry[statChoiceKey(index+1)]),
-   milestoneStats:milestoneStatLevels(item).map(level=>({...item.milestoneStats,stat:entry[`milestoneStat${level}`]}))
-  }));
+  .map(({entry,item})=>({...statTagsOf(item,entry),classIndex:classIndex.get(classEntryOf(item,entry))}));
  return window.PTUTrainerEngine.featureStatBonuses({classes,features});
 }
 function allocatedStatValue(name){
