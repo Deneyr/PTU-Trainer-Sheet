@@ -25,6 +25,10 @@ const IMPORT_REPORT = `pokemonImportReport={rows:[{...PTUPokemonImportEngine.pok
   + "refused:[refusalText('ghost.json',{refusal:'its species, Spectrier, isn\\'t in the rules of this Trainer',rules:true})]};"
   + 'openImportReport()';
 
+// The first Pokémon with a Stat freed from the Base Relations.
+const FREED = { ...trainer, pokemon: trainer.pokemon.map((pokemon, index) => index ? pokemon
+  : { ...pokemon, pokeEdges: [{ id: 'attack-conflict', name: 'Attack Conflict', choice: 'Special Attack' }] }) };
+
 // Each window of the site, with the expression that opens it.
 const DIALOGS = {
   'pokemon-form': inParty('openPokemonForm(selectedPokemon())'),
@@ -62,6 +66,7 @@ const scenes = [
   { name: 'gear-open', save: trainer, open: `${show('equipmentMoves')};showDeckCategory('gear','accessory');unfoldCard('gear-4',{dataset:{deck:'gear'}})`, full: true, widths: FEW_WIDTHS },
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
   ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS })),
+  { name: 'party-relations', save: FREED, open: show('partyManagement'), full: true, widths: FEW_WIDTHS },
   // A new Trainer opens the CREATION window on its first step.
   { name: 'new-creation', save: null, open: `${show('trainerHud')};openAdvance()`, full: false, widths: FEW_WIDTHS },
   // The tree of a Class taken, in the same window.

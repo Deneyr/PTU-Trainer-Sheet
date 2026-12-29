@@ -77,10 +77,25 @@ test('each Stat can go up to one point under the lowest of the Stats with a high
 
 test('a freed Stat limits nothing, an inflated one has no limit, and a form of the Scene counts for nothing', () => {
   const stats = engine.stats({ baseStats: species('Charmander').baseStats, statPoints: statPoints(0, 0, 0, 0, 0, 3) });
-  assert.deepEqual(engine.relationLimits(stats, ['Special Defense']).HP, { max: 4, by: 'Attack' }, 'Attack Conflict (Core p. 204)');
-  assert.equal(engine.relationLimits(stats, [], ['HP']).HP, null, 'Stat Ace (Core p. 112)');
+  assert.deepEqual(engine.relationLimits(stats, { freed: { 'Special Defense': ['Attack Conflict'] } }).HP, { max: 4, by: 'Attack' }, 'Attack Conflict (Core p. 204)');
+  assert.equal(engine.relationLimits(stats, { inflated: { HP: ['Stat Ace'] } }).HP, null, 'Stat Ace (Core p. 112)');
   const mega = engine.changeStats(stats, { HP: 9, Speed: -5 });
   assert.deepEqual([engine.relationProblems(mega), engine.relationLimits(mega)], [[], engine.relationLimits(stats)], 'Core p. 206');
+});
+
+test('Attack Conflict only works downwards (Core p. 204), and a Stat out of the Base Relations is free both ways', () => {
+  // Charmander: Speed 7, Special Attack 6, Attack and Special Defense 5, HP and Defense 4.
+  const charmander = (...points) => engine.stats({ baseStats: species('Charmander').baseStats, statPoints: statPoints(...points) });
+  const freed = { freed: { 'Special Attack': ['Attack Conflict'] } }, out = { out: ['Special Attack'] };
+  assert.deepEqual(engine.relationProblems(charmander(0, 0, 0, 5, 0, 0), freed), [{ higher: 'Speed', lower: 'Special Attack' }], 'Speed still holds it back');
+  assert.deepEqual(engine.relationProblems(charmander(0, 1, 0, 0, 0, 0), freed), [], 'Attack may reach it');
+  assert.deepEqual(engine.relationProblems(charmander(0, 2, 0, 0, 0, 0), freed), [{ higher: 'Speed', lower: 'Attack' }], 'but not Speed');
+  assert.deepEqual(engine.relationProblems(charmander(0, 1, 0, 0, 0, 0), out), []);
+  assert.deepEqual(engine.relationProblems(charmander(0, 0, 0, 9, 0, 0), out), []);
+  assert.equal(engine.relationLimits(charmander(0, 0, 0, 0, 0, 0), out)['Special Attack'], null);
+  assert.deepEqual(engine.heldBackBy(charmander(0, 0, 0, 0, 0, 0), 'Special Attack'), ['HP', 'Attack', 'Defense', 'Special Defense']);
+  assert.deepEqual(engine.heldBackBy(charmander(0, 0, 0, 0, 0, 0), 'HP'), [], 'the lowest Base holds back nothing');
+  assert.deepEqual(engine.heldBackBy(charmander(0, 0, 0, 0, 0, 0), 'Special Attack', freed), []);
 });
 
 test('a Nature never lowers a Base Stat under 1, and Vitamins are added after it (Core pp. 198, 202)', () => {

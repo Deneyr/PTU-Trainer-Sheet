@@ -13,6 +13,7 @@
 # gallery: those that the player can choose for a card, sorted by what they show. Never remove one: a save can use it.
 interface:
   locked: lorc/padlock
+  unlocked: delapouite/padlock-open
 edgeCategories:
   All: delapouite/stars-stack
   Skill: lorc/laurels

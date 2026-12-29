@@ -78,7 +78,8 @@ function pokemonView(pokemon,always=activeOnPokemon()){
  return {
   pokemon,edges,effects,uses,useResults,constant,applied,abilities,species,form,formAbility,name,outOfRules:!current,
   types:pokemonEngine.changeTypes(form?.types||species?.types||[],applied.types),nature,progress,level,...figures,
-  seen:pokemonEngine.seenFrom(pokemon.seenLevel,level)
+  seen:pokemonEngine.seenFrom(pokemon.seenLevel,level),
+  relations:{freed:effects.freed,inflated:applied.inflated,out:window.PTU_CATALOG.pokemonRules.outOfBaseRelations}
  };
 }
 // What the Features of the Trainer change on a Pokémon: those used on it, and those that always apply to its species.

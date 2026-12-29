@@ -1,3 +1,7 @@
+## v0.4.228
+- The Stats of a Pokémon show what changes the Base Relations. A Stat freed by Attack Conflict is marked NO LONGER A LIMIT, with an open lock, and by Base no arrow points to it any more. Those of Stat Ace and Enduring Soul are marked NOT LIMITED.
+- The choice of Attack Conflict says what each Stat holds back for this Pokémon, and when choosing one would have no effect.
+- A custom rules version can leave Stats out of the Base Relations for every Pokémon. They have their own group under the others.
 ## v0.4.227
 - The Classes have the look of the other panels: the slots in the heading, what is reported above the tabs, and a plate for each Class with its emblem, how many of its Features are taken, and a mark that also tells when something is left to choose in one of them. The colour is that of the group of the Class in the book.
 - The open Class has a banner with its crest, its description and its book page. The roles are gauges, and the Skills show the Rank of the Trainer. ＋ PICTURE puts a picture of your own behind it, made small and kept in the save.

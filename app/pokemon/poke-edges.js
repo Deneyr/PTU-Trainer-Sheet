@@ -104,7 +104,7 @@ function tutorCounter(key,label,value,min){
 function pokeEdgeCardMarkup(edge,index,view,learning){
  const {element,outOfRules,rank,granted}=edge,name=element?.name||edge.name;
  const status=outOfRules||granted?null:pokeEdgeStatus(element,rank,view,learning),cost=element?element.tutorPoints*rank:0;
- const select=!outOfRules&&element.choice?edgeChoiceSelect(edge,index,view,learning):'';
+ const select=!outOfRules&&element.choice?edgeChoiceSelect(edge,index,view,learning)+freedStatsMarkup(edge,view):'';
  const facts=esc(dotted(element?.tags&&`Rank ${rank}`,granted?'Free':`${cost} TP`,outOfRules&&'Not in these rules'));
  const title=`<p><strong>${outOfRules?esc(name):elementLink('pokeEdge',element.id)}</strong> ${facts}</p>`;
  const free=`<label class="check-field">`
@@ -122,6 +122,17 @@ function edgeChoiceSelect(edge,index,view,learning){
  const choices=optionTags(options,value);
  return `<select data-edge-choice="${index}" data-focus-key="edge-choice-${index}" aria-label="${esc(`${label} of ${element.name}`)}">`
   +`<option value="">Choose a ${esc(label)}…</option>${lost}${choices}</select>`;
+}
+// For a Poké Edge that frees a Stat from the Base Relations: what each choice does for this Pokémon, as the useful one is easy to miss.
+function freedStatsMarkup({element,choice},{stats,relations}){
+ if(!element.applies?.freesRelations)return '';
+ // What each Stat holds back without this Poké Edge.
+ const heldBack=stat=>pokemonEngine.heldBackBy(stats,stat,{...relations,freed:{}});
+ const line=stat=>{
+  const lower=heldBack(stat),effect=lower.length?`${lower.join(', ')} may go above it`:'no effect, as it holds back no other Stat';
+  return `<li class="${stat===choice?'is-chosen':''}"><strong>${stat}</strong> ${effect}</li>`;
+ };
+ return `<ul class="freed-stats">${element.choice.options.map(line).join('')}</ul>`;
 }
 // Prerequisites unmet, or to check by hand.
 function edgeStatusNote(status){

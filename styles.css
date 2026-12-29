@@ -881,12 +881,22 @@ body::after{background:
 .stat-order button{min-height:24px;padding:3px 9px;border-color:var(--slate-59);background:var(--slate-39);color:var(--slate-89);font:700 12px/1 var(--display)}
 .stat-order button:first-child{border-radius:5px 0 0 5px}.stat-order button:last-child{border-radius:0 5px 5px 0}
 .stat-order [aria-pressed=true]{border-color:var(--amber-77);background:color-mix(in srgb,var(--amber-77) 22%,var(--slate-29));color:var(--amber-92)}
-/* The Stats of the same Base, beside it. An arrow points to the ones that must stay above. */
+/* The Stats of the same Base, beside it. An arrow points to the ones that must stay above. The badge of a Stat that holds nothing back is
+   open, and when another one above still does, its left edge leads the arrow past it. */
 .stat-tier{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px}
 .stat-tier+.stat-tier{margin-top:7px}
 .stat-tier-base{display:grid;place-items:center;border:1px solid var(--slate-54);border-left:3px solid var(--amber-77);border-radius:5px;background:var(--slate-39);color:var(--white);font:700 17px/1 var(--display)}
-.stat-tier+.stat-tier::before{content:"▲";position:absolute;top:-10px;left:13px;color:var(--amber-84);font-size:9px;line-height:9px}
+.stat-tier.is-limited::before{content:"▲";position:absolute;top:-10px;left:13px;color:var(--amber-84);font-size:9px;line-height:9px}
+.is-open>.stat-tier-base{border-color:var(--teal-83);border-left-width:1px;border-style:dashed;background:transparent}
+.is-passed>.stat-tier-base{border-left:3px solid var(--amber-77)}
+.stat-tier.is-passed+.is-limited::before{left:-3px}
 .stat-tier-rows{display:grid;gap:5px}
+.stat-freedom{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;margin:-2px 0 1px;color:var(--teal-83);font:12px/1.25 var(--display)}
+.stat-freedom strong{font-weight:700;letter-spacing:.3px}
+.stat-freedom .game-icon{width:13px;height:13px}
+.pokemon-stat-row:has(+.stat-freedom) .pokemon-stat-bar,.stat-outside .pokemon-stat-bar{border-color:var(--teal-83);border-style:dashed}
+.stat-outside{display:grid;gap:7px;margin-top:6px;padding-top:9px;border-top:1px dashed var(--teal-83)}
+.stat-outside .stat-tier{margin:0}
 .stat-relation-note{margin:3px 0 0;padding:5px 9px;border-left:3px solid var(--amber-77);color:var(--amber-92);font:13px/1.35 var(--display)}
 .pokemon-stat-points{margin:3px 0 0;color:var(--slate-89);font:700 12px/1.3 var(--display);letter-spacing:.4px;text-align:right}
 .pokemon-stat-points strong{color:var(--amber-80);font-size:14px}.pokemon-stat-points.is-over strong{color:var(--red-82)}
@@ -932,6 +942,9 @@ body::after{background:
 .tutor-ledger{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:var(--slate-84);font:14px/1.3 var(--display)}
 .tutor-ledger strong{color:var(--white)}.tutor-counter{display:inline-flex;align-items:center;gap:7px}
 .poke-edge-card select,.poke-edge-card input[type=text]{width:100%;height:30px;margin:6px 0 2px;padding:3px 7px;font:14px var(--display)}
+.freed-stats{display:grid;gap:4px;margin:5px 0 6px;padding:0;color:var(--slate-84);font:13px/1.35 var(--display);list-style:none}
+.freed-stats li{padding-left:8px;border-left:3px solid var(--slate-54)}
+.freed-stats .is-chosen{border-left-color:var(--teal-83);color:var(--slate-96)}
 .poke-edge-card .check-field{margin-top:6px}.poke-edge-card .check-field small{margin:0}.poke-edge-card .check-field input{width:15px;height:15px}
 
 @media(max-width:1250px){
@@ -971,7 +984,7 @@ body::after{background:
   .pokemon-stat-row{grid-template-columns:78px 28px minmax(16px,1fr) 28px 24px;gap:4px}
   .pokemon-stat-max{display:none}
   .stat-tier{grid-template-columns:26px minmax(0,1fr);gap:5px}
-  .stat-tier+.stat-tier::before{left:9px}
+  .stat-tier.is-limited::before{left:9px}
   .stat-relations-head{flex-wrap:wrap}
 }
 @media(max-width:620px){

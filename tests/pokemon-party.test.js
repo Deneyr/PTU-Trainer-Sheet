@@ -408,8 +408,48 @@ test('a Stat raised by Stat Ace or Enduring Soul may go above the others', () =>
   assert.ok(shown(heavy).problems.some(text => over.test(text)));
   assert.ok(!shown(heavy, 'base', {}, { features: ['enduring-soul-enduring-soul'] }).problems.some(text => over.test(text)));
   const homebrew = shown(heavy, 'homebrew', {}, { features: ['enduring-soul-enduring-soul'] });
-  assert.deepEqual([...homebrew.view.applied.inflated], [], 'the homebrew raises the Base Stat instead');
+  assert.deepEqual(Object.keys(homebrew.view.relations.inflated), [], 'the homebrew raises the Base Stat instead');
   assert.equal(homebrew.view.stats.HP.base, shown(heavy, 'homebrew').view.stats.HP.base + 1 + Math.floor(homebrew.view.level / 10));
+});
+
+// The parts of the bars that say what changes the Base Relations.
+const freedoms = markup => [...markup.matchAll(/<p class="stat-freedom"><strong>([^<]*)<\/strong> ([^<]*)<\/p>/g)].map(([, text, source]) => [text, source]);
+const tiers = markup => [...markup.matchAll(/<div class="stat-tier([^"]*)"><span[^>]*><span[^>]*>Base<\/span>(\d+)/g)].map(([, look, base]) => [Number(base), look.trim()]);
+
+test('the bars say which Stat no longer limits the others or is not limited, and by what', () => {
+  const record = { ...charizard, nature: '', statPoints: {}, vitamins: {} }, conflict = choice => [edge('attack-conflict', { name: 'Attack Conflict', choice })];
+  const draw = (changes, owned = {}) => { const page = shown({ ...record, ...changes }, 'base', {}, owned); return page.dossierMarkup(page.view); };
+  // Charizard: Special Attack 11, Speed 10, Special Defense 9, then the others at 8.
+  assert.deepEqual([freedoms(draw({})), tiers(draw({}))], [[], [[11, ''], [10, 'is-limited'], [9, 'is-limited'], [8, 'is-limited']]]);
+  const freed = draw({ pokeEdges: conflict('Special Attack') });
+  assert.deepEqual(freedoms(freed), [['NO LONGER A LIMIT', 'Attack Conflict']]);
+  assert.deepEqual(tiers(freed), [[11, 'is-open'], [10, ''], [9, 'is-limited'], [8, 'is-limited']], 'no arrow points to it');
+  // Between two others, the arrow goes past it.
+  const between = shown({ ...record, statPoints: {} }), { view } = between;
+  view.relations = { freed: { Speed: ['Test'] }, inflated: {}, out: [] };
+  assert.deepEqual(tiers(between.dossierMarkup(view)), [[11, ''], [10, 'is-limited is-open is-passed'], [9, 'is-limited'], [8, 'is-limited']]);
+  const soul = draw({}, { features: ['enduring-soul-enduring-soul'] });
+  assert.deepEqual(freedoms(soul), [['NOT LIMITED', 'Enduring Soul']]);
+});
+
+test('a rules version can leave a Stat out of the Base Relations: it has its own group, and nothing is reported about it', () => {
+  const page = statOrder => shown({ ...charizard, nature: '', vitamins: {}, statPoints: { HP: 30 } }, 'base', {}, { statOrder }), out = (view, stats) => ({ ...view, relations: { ...view.relations, out: stats } });
+  const base = page('base'), usual = page('stat'), view = out(base.view, ['HP']), about = /must stay higher than HP/;
+  assert.ok(base.pokemonProblems(base.view).some(text => about.test(text)));
+  assert.ok(!base.pokemonProblems(view).some(text => about.test(text)));
+  const [inside, outside] = base.dossierMarkup(view).split('<div class="stat-outside">');
+  assert.ok(!inside.includes('stat-hp') && /stat-hp/.test(outside));
+  assert.deepEqual([freedoms(inside), freedoms(outside)], [[], [['OUT OF THE BASE RELATIONS', 'base']]], 'said once, with the name of the version');
+  assert.deepEqual(freedoms(usual.dossierMarkup(out(usual.view, ['HP']))), [['OUT OF THE BASE RELATIONS', 'base']]);
+});
+
+test('the choice of Attack Conflict says what each Stat holds back for this Pokémon, before and after it is made', () => {
+  const lines = choice => { const page = shown({ ...charizard, nature: '', vitamins: {}, pokeEdges: [edge('attack-conflict', { choice })] }); return [...page.pokeEdgesMarkup(page.view, page.learning).matchAll(/<li class="([^"]*)"><strong>([^<]*)<\/strong> ([^<]*)<\/li>/g)].map(([, ...line]) => line); };
+  const attack = 'no effect, as it holds back no other Stat', special = 'HP, Attack, Defense, Special Defense, Speed may go above it';
+  assert.deepEqual(lines(''), [['', 'Attack', attack], ['', 'Special Attack', special]]);
+  assert.deepEqual(lines('Special Attack'), [['', 'Attack', attack], ['is-chosen', 'Special Attack', special]]);
+  const other = shown({ ...charizard, pokeEdges: [edge('mixed-sweeper')] });
+  assert.ok(!other.pokeEdgesMarkup(other.view, other.learning).includes('freed-stats'));
 });
 
 test('Species Savant concerns the chosen family only', () => {

@@ -33,6 +33,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
   damage-chart.yaml         Dice and set damage of each Damage Base (optional)
   natures.yaml              Stat raised and lowered by each Nature, in the order of the book (optional)
   experience-chart.yaml     Total Experience needed for each Pokémon Level, 1 to 100 (optional)
+  pokemon-rules.yaml        Rules about every Pokémon that a version may replace (optional)
   classes/<class-id>.yaml   One Class with all of its Features
 02-game-of-throhs/          Same layout
   variants.yaml             Species made from others (optional)
@@ -90,7 +91,7 @@ coverage.yaml               What is transcribed on each page of the books, and w
 - **`rulesSource: community`** marks an element that its book only names: its rules come from the reference of the homebrew. The sheet says so. `dataNote` gives what was corrected in them.
 - **A Poké Edge** has its cost in `tutorPoints`, for each Rank when it is Ranked. `repeatable` and `maxTimes` say how often a Pokémon can take it.
   `choice` is what is chosen with it: a `label`, and the kind in `of`. `skill`, `connection` (an Ability with Connection), `move` (with a `minAc`) and `evolutionMove` (of a Final Evolution) come from the Pokémon. `stat` and `capability` list their `options`; a Capability can have a `group` instead, and `owned: true` keeps those the Pokémon has.
-  `applies` is what the sheet changes, for each Rank: `skillRanks`, `capability` and `ac` (added to the choice), `freesRelations` (the chosen Stat leaves the Base Relations), `freesConnectedMove`, `teachesMove`, `abilitySlots`, `baseStats` (added to each one), `stopsEvolution`, `statPoints` with the `statPointsIn` they go to, and `baseStatTotal` (Stat Points up to that total). What isn't applied stays in the text.
+  `applies` is what the sheet changes, for each Rank: `skillRanks`, `capability` and `ac` (added to the choice), `freesRelations` (the chosen Stat no longer holds back those of a lower Base, Core p. 204), `freesConnectedMove`, `teachesMove`, `abilitySlots`, `baseStats` (added to each one), `stopsEvolution`, `statPoints` with the `statPointsIn` they go to, and `baseStatTotal` (Stat Points up to that total). What isn't applied stays in the text.
 - **`grantedFeatures`** (Class) holds the Features that can only be gained through another one, such as the Capture Techniques. `maxTimes` says how often one can be taken. Their printed prerequisites can stay as text only when they just repeat how the Feature is gained.
   A Recipe is one of them, with `category: Recipe`. The Feature that opens it has a `grants` link with `ifQualified: true`.
 - **`cost`, `ingredients`, `condition`** are the printed lines of those names.
@@ -325,7 +326,13 @@ A custom version is someone's own rules, such as those of a campaign. It is a pa
 
 Start each new id with the id of the version, as above. Characters refer to these ids, so never change one that is published, and two versions can't add the same one. A `name` can be anything, but one name per list.
 
-Use the full text of each rule. What the sheet can't work out stays in the text, and the player applies it. A patch changes elements, not the formulas of the sheet, such as that of the Hit Points: list such a rule in `PENDING.md`.
+Some rules about every Pokémon can be replaced too, in `pokemon-rules.yaml`. Only give those that change:
+
+```yaml
+outOfBaseRelations: [HP]   # these Stats leave the Base Relations: they hold nothing back, and nothing holds them back
+```
+
+Use the full text of each rule. What the sheet can't work out stays in the text, and the player applies it. A patch changes elements, not the other formulas of the sheet, such as that of the Hit Points: list such a rule in `PENDING.md`.
 
 ## Adding a Class
 

@@ -147,6 +147,15 @@ test('custom versions build on the same one without seeing each other', t => {
   assert.equal(findElement(published, ['edges'], { id: 'one-edge' }).name, 'First Edge');
 });
 
+test('a custom version can leave Stats out of the Base Relations of every Pokémon, and only for itself', t => {
+  const rules = text => ({ ...CUSTOM, one: { ...CUSTOM.one, 'pokemon-rules.yaml': text } });
+  const published = loadCatalog(dataWithCustom(t, { files: rules('outOfBaseRelations: [HP]\n') }));
+  assert.deepEqual(['base', 'one', 'two', 'next'].map(id => catalogAt(published, id).pokemonRules.outOfBaseRelations), [[], ['HP'], [], []]);
+  for (const [text, problem] of [['outOfBaseRelations: [Health]\n', /must list different Stats among HP/], ['outOfBaseRelations: [HP, HP]\n', /must list different Stats/], ['freeStats: [HP]\n', /unknown field "freeStats"/]]) {
+    assert.throws(() => loadCatalog(dataWithCustom(t, { files: rules(text) })), problem);
+  }
+});
+
 test('a Trainer that goes from a custom version to another keeps everything', t => {
   const state = { rulesVersion: 'one', classes: [], edges: [{ name: 'First Edge' }, { name: 'Swimmer' }, { name: 'Weapon of Choice' }], features: [] }, page = sheet(loadCatalog(dataWithCustom(t)), state), flags = () => [...state.edges.map(entry => page.isOutOfRules('edges', entry))];
   page.useRules();

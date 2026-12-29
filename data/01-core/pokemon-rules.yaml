@@ -1,0 +1,4 @@
+# Rules about every Pokémon that another version may replace (data/README.md).
+
+# Stats left out of the Base Relations Rule. The book leaves out none (Core p. 198).
+outOfBaseRelations: []

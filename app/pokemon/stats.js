@@ -27,15 +27,29 @@ function statOrderMarkup(){
 // ---------- The bars
 
 function statBarsMarkup(view){
- const {stats,used,points,effects,applied}=view,highest=Math.max(15,...STAT_NAMES.map(stat=>stats[stat].total));
- const limits=pokemonEngine.relationLimits(stats,effects.freed,applied.inflated);
- const rows=list=>list.map(stat=>statRowMarkup(view,stat,{highest,limit:limits[stat]})).join('');
- const body=statOrder==='stat'?rows(STAT_NAMES):pokemonEngine.relationTiers(stats).map(tier=>statTierMarkup(tier,rows)).join('');
+ const {stats,used,points,relations}=view,highest=Math.max(15,...STAT_NAMES.map(stat=>stats[stat].total));
+ const limits=pokemonEngine.relationLimits(stats,relations);
+ const rows=list=>list.map(stat=>statRowMarkup(view,stat,{highest,limit:limits[stat]})+statFreedomMarkup(stat,relations)).join('');
+ const body=statOrder==='stat'?rows(STAT_NAMES):statTiersMarkup(view,limits,rows);
  const total=`<p class="pokemon-stat-points ${used>points?'is-over':''}">STAT POINTS <strong>${used} / ${points}</strong></p>`;
  return `<div class="pokemon-stat-bars">${statOrderMarkup()}${body}${relationNoteMarkup(view,limits)}${total}</div>`;
 }
-function statTierMarkup({base,stats},rows){
- return `<div class="stat-tier"><span class="stat-tier-base" title="Base ${base}, with the Nature and what raises it">`
+// The Stats by Base, then those that the rules version leaves out of the Base Relations.
+function statTiersMarkup({stats,relations:{freed,out}},limits,rows){
+ const tiers=pokemonEngine.relationTiers(stats,STAT_NAMES.filter(stat=>!out.includes(stat)));
+ const isLimited=tier=>Boolean(tier?.stats.some(stat=>limits[stat]));
+ const inside=tiers.map((tier,index)=>{
+  // Freed, a Stat holds nothing back: what limits the next Base is above it, so the arrow goes past it.
+  const isOpen=tier.stats.every(stat=>freed[stat]),isPassed=isOpen&&isLimited(tiers[index+1]);
+  return statTierMarkup(tier,rows,classNames('stat-tier',isLimited(tier)&&'is-limited',isOpen&&'is-open',isPassed&&'is-passed'));
+ }).join('');
+ if(!out.length)return inside;
+ const outside=pokemonEngine.relationTiers(stats,out).map(tier=>statTierMarkup(tier,rows,'stat-tier is-open')).join('');
+ return `${inside}<div class="stat-outside"><p class="stat-freedom">${gameIcon(iconName('interface','unlocked'))}`
+  +`<strong>OUT OF THE BASE RELATIONS</strong> ${esc(rulesVersionName(state.rulesVersion))}</p>${outside}</div>`;
+}
+function statTierMarkup({base,stats},rows,look){
+ return `<div class="${look}"><span class="stat-tier-base" title="Base ${base}, with the Nature and what raises it">`
   +`<span class="visually-hidden">Base</span>${base}</span><div class="stat-tier-rows">${rows(stats)}</div></div>`;
 }
 // Where a Stat stands under its limit: 'broken' over it, 'full' at it, '' when a point can be added. What a form changes doesn't count.
@@ -66,6 +80,14 @@ function statRowMarkup({stats,nature,used,points},stat,{highest,limit}){
 
 // ---------- What is said about the relations
 
+// Under a Stat, what changes the Base Relations for it, and by what. By Base, those left out of them are already under a heading.
+function statFreedomMarkup(stat,{freed,inflated,out}){
+ const isOut=out.includes(stat),said=(text,sources)=>`<p class="stat-freedom">${gameIcon(iconName('interface','unlocked'))}`
+  +`<strong>${text}</strong> ${esc(sources.join(', '))}</p>`;
+ if(isOut)return statOrder==='stat'?said('OUT OF THE BASE RELATIONS',[rulesVersionName(state.rulesVersion)]):'';
+ return (freed[stat]?said('NO LONGER A LIMIT',freed[stat]):'')+(inflated[stat]?said('NOT LIMITED',inflated[stat]):'');
+}
+
 /* While points are left, which Stat to raise first: only the first limit reached, from the highest Base, as raising that one often opens
  * the others. What is already broken is reported with the problems. */
 function relationNoteMarkup({stats,used,points},limits){
@@ -76,8 +98,8 @@ function relationNoteMarkup({stats,used,points},limits){
  return `<p class="stat-relation-note">＋ ${names}: ${by} has a higher Base, so it must stay above. Raise it first.</p>`;
 }
 // Stats that break the Base Relations, after the Nature and what frees them (Core p. 198).
-function relationProblemTexts({stats,effects,applied}){
- return pokemonEngine.relationProblems(stats,effects.freed,applied.inflated)
+function relationProblemTexts({stats,relations}){
+ return pokemonEngine.relationProblems(stats,relations)
   .map(({higher,lower})=>`Base Relations: ${higher} must stay higher than ${lower} (Core p. 198).`);
 }
 

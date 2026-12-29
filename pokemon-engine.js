@@ -71,31 +71,37 @@
     }));
   }
   /* Base Relations Rule (Core p. 198): a Stat with a higher base must stay higher. Equal ones are free.
-   * `freed` holds the Stats that don't need to stay higher any more (Attack Conflict, Core p. 204), and `inflated` those that
-   * may go above the others (Stat Ace, Core p. 112).
+   * rules: what changes it for a Pokémon, each part being optional:
+   *   freed: the Stats that don't need to stay higher any more (Attack Conflict, Core p. 204), with what frees them: {stat: [names]}
+   *   inflated: those that may go above the others (Stat Ace, Core p. 112), the same way
+   *   out: the Stats that the rules version leaves out: they hold nothing back, and nothing holds them back
    * The rule is about the points: what a form of the Scene changes doesn't count (Core p. 206). */
-  function mustStayAbove(values,higher,lower,freed,inflated){
-    return !freed.includes(higher)&&!inflated.includes(lower)&&values[higher].base>values[lower].base;
+  function mustStayAbove(values,higher,lower,{freed={},inflated={},out=[]}){
+    return !out.includes(higher)&&!out.includes(lower)&&!freed[higher]&&!inflated[lower]&&values[higher].base>values[lower].base;
   }
+  // The Stats that one holds back: they must stay under it.
+  function heldBackBy(values,stat,rules={}){return STATS.filter(lower=>mustStayAbove(values,stat,lower,rules));}
   function withPoints({base,added}){return base+added;}
+  // Remembers what frees or raises a Stat, once by name: a Feature can come from the Trainer and from the gear.
+  function addSource(sources,stat,name){if(!sources[stat]?.includes(name))sources[stat]=[...(sources[stat]||[]),name];}
   // Each pair that breaks the rule, as {higher, lower}.
-  function relationProblems(values,freed=[],inflated=[]){
-    const isBroken=(higher,lower)=>mustStayAbove(values,higher,lower,freed,inflated)&&withPoints(values[higher])<=withPoints(values[lower]);
-    return STATS.flatMap(higher=>STATS.filter(lower=>isBroken(higher,lower)).map(lower=>({higher,lower})));
+  function relationProblems(values,rules={}){
+    const isBroken=(higher,lower)=>withPoints(values[higher])<=withPoints(values[lower]);
+    return STATS.flatMap(higher=>heldBackBy(values,higher,rules).filter(lower=>isBroken(higher,lower)).map(lower=>({higher,lower})));
   }
   /* How far each Stat can be raised for now, as {max, by}: `by` is the lowest of the Stats that must stay above it.
    * null for a Stat that nothing limits. */
-  function relationLimits(values,freed=[],inflated=[]){
+  function relationLimits(values,rules={}){
     return Object.fromEntries(STATS.map(stat=>{
-      const above=STATS.filter(higher=>mustStayAbove(values,higher,stat,freed,inflated));
+      const above=STATS.filter(higher=>mustStayAbove(values,higher,stat,rules));
       const [by]=above.sort((a,b)=>withPoints(values[a])-withPoints(values[b]));
       return [stat,by?{max:withPoints(values[by])-1,by}:null];
     }));
   }
-  // The Stats by Base, from the highest, as [{base, stats}]: equal ones are together.
-  function relationTiers(values){
-    const bases=[...new Set(STATS.map(stat=>values[stat].base))].sort((a,b)=>b-a);
-    return bases.map(base=>({base,stats:STATS.filter(stat=>values[stat].base===base)}));
+  // The Stats by Base, from the highest, as [{base, stats}]: equal ones are together. names: those to sort.
+  function relationTiers(values,names=STATS){
+    const bases=[...new Set(names.map(stat=>values[stat].base))].sort((a,b)=>b-a);
+    return bases.map(base=>({base,stats:names.filter(stat=>values[stat].base===base)}));
   }
   // Rolling 2d6 for the raised and the lowered Stat gives each of the 36 Natures the same chance (Core p. 199).
   function rollNature(natures,random=Math.random){return natures[Math.floor(random()*natures.length)];}
@@ -267,14 +273,14 @@
   /* What the Poké Edges of a Pokémon change, from the `applies` of each one (Core pp. 204-205).
    * edges: [{element, rank, choice, species}], where `species` is the Final Evolution of Underdog's Lessons. */
   function edgeEffects(edges,baseStats={}){
-    const effects={baseStats:0,statPoints:0,restricted:{points:0,stats:[]},freed:[],abilitySlots:0,freeConnections:[],ac:{},capabilities:{},skills:{},lessons:[],stopsEvolution:''};
+    const effects={baseStats:0,statPoints:0,restricted:{points:0,stats:[]},freed:{},abilitySlots:0,freeConnections:[],ac:{},capabilities:{},skills:{},lessons:[],stopsEvolution:''};
     const total=STATS.reduce((sum,stat)=>sum+(baseStats[stat]||0),0),add=(values,key,amount)=>{if(key)values[key]=(values[key]||0)+amount;};
     for(const {element,rank=1,choice,species} of edges){
       const applies=element.applies||{};
       effects.baseStats+=applies.baseStats||0;effects.abilitySlots+=applies.abilitySlots||0;
       if(applies.statPoints){effects.statPoints+=applies.statPoints*rank;effects.restricted.points+=applies.statPoints*rank;effects.restricted.stats=applies.statPointsIn||STATS;}
       if(applies.baseStatTotal)effects.statPoints+=Math.max(0,applies.baseStatTotal-total);
-      if(applies.freesRelations&&choice)effects.freed.push(choice);
+      if(applies.freesRelations&&choice)addSource(effects.freed,choice,element.name);
       if(applies.freesConnectedMove&&choice)effects.freeConnections.push(choice);
       if(applies.teachesMove&&choice)effects.lessons.push({species,move:choice});
       if(applies.stopsEvolution)effects.stopsEvolution=element.name;
@@ -294,14 +300,14 @@
   /* What Features change on a Pokémon. list: [{element, choice, chosen}], those always there and the active uses. `chosen` holds the options
    * chosen with the Class of the Feature. */
   function featureEffects(list,level){
-    const effects={stats:Object.fromEntries(STATS.map(stat=>[stat,0])),inflated:[],moveLimit:0,taughtLimit:0,vitaminLimit:0,abilitySlots:0,freeMoves:[],moveTypes:{},types:[]};
+    const effects={stats:Object.fromEntries(STATS.map(stat=>[stat,0])),inflated:{},moveLimit:0,taughtLimit:0,vitaminLimit:0,abilitySlots:0,freeMoves:[],moveTypes:{},types:[]};
     list.forEach(({element,choice='',chosen=[]},index)=>{
       const rules=element.onPokemon,nth=list.slice(0,index+1).filter(other=>other.element.id===element.id).length;
       if(rules.baseStats&&(!rules.baseStatsAfter||nth===rules.baseStatsAfter))for(const stat of STATS)effects.stats[stat]+=rules.baseStats;
       for(const stat of rules.stat==='chosen'?chosen:rules.stat?[rules.stat]:[]){
         if(!(stat in effects.stats))continue;
         effects.stats[stat]+=(rules.statBonus||0)+(rules.statPerTenLevels||0)*Math.floor(level/10);
-        if(rules.ignoresRelations)effects.inflated.push(stat);
+        if(rules.ignoresRelations)addSource(effects.inflated,stat,element.name);
       }
       if(rules.choice?.of==='baseStats')for(const [stat,amount] of parseSpread(choice))effects.stats[stat]+=amount;
       for(const key of ['moveLimit','taughtLimit','vitaminLimit','abilitySlots'])effects[key]+=rules[key]||0;
@@ -617,7 +623,7 @@
   }
   root.PTUPokemonEngine=Object.freeze({
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
-    experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,relationLimits,relationTiers,rollNature,genders,
+    experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,relationLimits,relationTiers,heldBackBy,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
     spriteUrl,spriteFit,typeIconUrl,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
     prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,

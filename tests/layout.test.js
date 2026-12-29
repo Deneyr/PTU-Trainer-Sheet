@@ -926,10 +926,15 @@ test('the page in a browser', { skip }, async t => {
       const edge=row.getBoundingClientRect().right+1;
       return boxes.flatMap((box,index)=>box.right>edge||boxes[index+1]&&box.right>boxes[index+1].left+1?[row.className+' '+index]:[]);})`;
     await site.load(trainer);
+    // With all that changes the Base Relations: a Poké Edge, a Feature and the rules version.
+    await site.run(`PTU_CATALOG.pokemonRules={outOfBaseRelations:['HP']};state.classes.push({name:'Stat Ace',choice:'Speed'});
+      updatePokemon(selectedPokemon().id,{pokeEdges:[{id:'attack-conflict',name:'Attack Conflict',choice:'Special Attack'}]});undefined`);
     const wrong = [];
     for (const width of [1440, 1250, 1000, 700, 390, 320]) for (const order of ['base', 'stat']) {
       await open('partyManagement', width);
       await click(`#pokemonDossier [data-stat-order="${order}"]`);
+      const said = await site.run("[...document.querySelectorAll('#pokemonDossier .stat-freedom strong')].map(({textContent,parentElement})=>[textContent,parentElement.scrollWidth<=parentElement.clientWidth])");
+      assert.deepEqual(said.sort(), [['NO LONGER A LIMIT', true], ['NOT LIMITED', true], ['OUT OF THE BASE RELATIONS', true]], `${order} at ${width}`);
       for (const [place, show] of [['#pokemonDossier', ''], ['#growthContent', 'selectedPokemon().seenLevel=40;openGrowthDialog();']]) {
         await site.run(`${show}undefined`);
         const found = await site.run(crowded(place));
