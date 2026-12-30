@@ -29,7 +29,7 @@ classFeatures:
   - class: rune-master
     id: rune-master-ley-lines
     name: Ley Lines
-    tags: []
+    tags: [+Attack or Special Attack]
     activation: Scene x2 – Standard Action
     trigger: 2 or more squares that contain Glyphs within X meters of you
     effect: Create a closed polygon by drawing straight lines connecting yourself and the targeted squares, then use the Move Hidden Power. For this use, Hidden Power gains the Friendly Keyword, and affects all Legal Targets within the area of the created polygon. X is equal to your Occult Education Rank doubled.
@@ -80,11 +80,6 @@ changes:
         You create a Soul Bond with the target Weapon. You may make a Soul Bond with only one weapon at a time. If you create a new Soul Bond, previously Soul Bound weapons lose the Bond. Soul Bound Weapons gain the following benefits:
         • Increase the Effect Range of Struggle Attacks and Arcane Weapon Moves made with your Soul Bonded Weapon by +1 for each Occult Education Rank you have above Novice, up to a maximum of +3 at Master Rank. Additionally, you gain a bonus to Damage with these Moves equal to half your Occult Education Rank.
         • As a Shift Action, you may beckon your Soul Bonded Weapon to your hands if it is within 10 meters. If it is being held by someone else who does not want to let go of the weapon, make an Occult vs Athletics Opposed Check. If you win, they their lose grip on your Weapon and it flies to your hand as normal.
-
-  - type: feature
-    id: arcanist-soul-investment
-    set:
-      effect: Choose one Adept and one Master Arcane Weapon Move. Your Soul Bonded Weapon adds those Moves to your Move List as long as this Feature is Bound. You may only Bind one instance of this Feature at a time, and you may not have multiple instances of the same Move in your Move List.
 
   - type: class
     id: earth-shaker
@@ -303,3 +298,8 @@ changes:
           - name: Rock Head
           - name: Sand Veil
       effect: Each Rank, choose one of Cave Crasher, Sturdy, Rock Head, or Sand Veil. You gain the chosen Ability. If you choose Sand Veil, you may consider sand a “solid surface” for the purposes of Stone Stance.
+
+  - type: feature
+    id: miasmic-corrupt-blood
+    set:
+      effect: You are immune to the Poisoned and Badly Poisoned statuses and resist Poison-type attacks one step further. You are treated as if you were Poison-Type for the conditional effects of Items, Moves, Features, and Abilities. (This does not grant you STAB).

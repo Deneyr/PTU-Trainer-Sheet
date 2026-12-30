@@ -407,7 +407,7 @@
   range: Self
   effect: >-
     The user regains Hit Points equal to half of its full Hit Point value. If it is Sunny, the user gains 2/3 of its full
-    Hit Point value instead. If it is Rainy, Sand Storming or Hailing the user gains 1/4 of their full Hit Point value
+    Hit Point value instead. If it is Rainy, Sandstorming or Hailing the user gains 1/4 of their full Hit Point value
     instead.
   contestType: Smart
   contestEffect: Reflective Appeal

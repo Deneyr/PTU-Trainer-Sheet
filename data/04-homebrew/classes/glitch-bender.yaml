@@ -27,8 +27,9 @@ features:
     tags: [+Special Defense]
     activation: 2 AP – Free Action
     trigger: You gain a Status Affliction
-    effect: Roll 1d10 and change which Status Affliction is gained according to the following chart. If the target already has that Status Affliction, roll again.
-    dataNote: "The reference doesn’t give the chart: it waits for the book Do Porygon Dream of Mareep."
+    effect: |-
+      Roll 1d10 and change which Status Affliction is gained according to the following chart. If the target already has that Status Affliction, roll again.
+      1: Sleep; 2: Burn; 3: Frozen; 4: Infatuation – Choose target of Infatuation randomly among foes; 5: Poison; 6: Confused; 7: Paralysis; 8: Enraged; 9: Disabled – Choose Move at random out of known Moves; 10: Suppressed
     prerequisites: Glitch Bender
     relations:
       requires:

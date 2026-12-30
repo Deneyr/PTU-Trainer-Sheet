@@ -55,7 +55,7 @@ features:
     activation: 1 AP – Free Action
     trigger: You hit with an Attack; you make a Jump; or you stand up from being Tripped
     effect: >-
-      You may may Shift 2 Meters. You don’t count as Flanked or trigger Attacks of Opportunity until the end of your next
+      You may Shift 2 Meters. You don’t count as Flanked or trigger Attacks of Opportunity until the end of your next
       turn. Additionally, if you activate this Feature, the triggering action does not provoke Attacks of Opportunity.
     sourcePage: "173"
     prerequisites: Tumbler

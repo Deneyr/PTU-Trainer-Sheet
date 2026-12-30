@@ -41,14 +41,13 @@
   effect: Choose a direction. All legal targets are Pushed 2 meters in that direction.
 
 - id: sandstorm-sear
-  name: Sandstorm Sear
+  name: Sandsear Storm
   frequency: Scene
   ac: 5
   damageBase: 10
   damageClass: Special
-  range: 6, Ranged Blast 3, Smite
+  range: 6, Ranged Blast 3, Smite, Wind
   effect: The target is Burned on a 15+.
-  keywords: [Wind]
   contestType: Tough
   contestEffect: Unsettling
 

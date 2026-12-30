@@ -22,7 +22,7 @@
     effect of Acid Armor, and the user’s Movement is never obstructed by rough or slow terrain, and they can shift even
     through the smallest openings. Furthermore, while liquefied, the user is completely immune to all Physical damage, and
     becomes completely invisible if fully submerged in any liquid.
-  resolutionEffect: The user gains +1 Defense Combat Stage, and then stops being liquified.
+  resolutionEffect: The user gains +1 Defense Combat Stage, and then stops being liquefied.
   contestType: Tough
   contestEffect: Get Ready!
   sourcePage: "414"

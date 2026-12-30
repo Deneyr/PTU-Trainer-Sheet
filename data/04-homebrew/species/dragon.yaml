@@ -7,7 +7,7 @@
   baseStats: {HP: 6, Attack: 8, Defense: 8, Special Attack: 8, Special Defense: 11, Speed: 4}
   abilities: {basic: [sap-sipper, battle-armor], advanced: [overcoat, gooey], high: [absorb-force]}
   evolution: [{stage: 1, species: Goomy}, {stage: 2, species: Sliggoo, form: Hisui, minLevel: 15}, {stage: 3, species: Goodra, form: Hisui, minLevel: 30}]
-  height: 2’ 4” / 0. 7m
+  height: 2’ 4” / 0.7m
   size: Small
   weight: 151 lbs. / 68.5kg
   weightClass: 4

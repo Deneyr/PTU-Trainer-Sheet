@@ -387,6 +387,7 @@ changes:
     id: magnet-pull
     set:
       activation: Scene x3 – Swift Action
+      target: A Steel-Type Pokémon within 6 meters
       effect: |-
         Pick Two Effects:
         - The target is pushed or pulled X meters directly away or towards the user. X is up to 6 meters minus the target’s Weight Class.

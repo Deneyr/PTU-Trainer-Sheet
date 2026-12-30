@@ -30,7 +30,7 @@
   baseStats: {HP: 7, Attack: 11, Defense: 8, Special Attack: 5, Special Defense: 8, Speed: 11}
   abilities: {basic: [hustle, chlorophyll], advanced: [leaf-guard, flower-veil], high: [confidence]}
   evolution: [{stage: 1, species: Petilil}, {stage: 2, species: Lilligant, form: Hisui, minLevel: 25}]
-  height: 3’ 11” / 1. 2m
+  height: 3’ 11” / 1.2m
   size: Medium
   weight: 42.3 lbs. / 19.2kg
   weightClass: 2
@@ -169,7 +169,7 @@
   genderRatio: 50
   eggGroups: [Plant]
   diet: [Omnivore]
-  habitat: []
+  habitat: [Forest, Grassland, Rainforest]
   capabilities: {overland: 7, swim: 3, high-jump: 2, long-jump: 2, power: 4}
   specialCapabilities: [alluring, {capability: naturewalk, terrains: [Forest]}]
   skills: {Athletics: 2d6, Acrobatics: 4d6+2, Combat: 4d6+2, Stealth: 5d6, Perception: 4d6, Focus: 3d6}
@@ -207,7 +207,7 @@
   abilities: {basic: [illuminate, effect-spore], advanced: [liquid-ooze, root-down], high: [rain-dish]}
   evolution: [{stage: 1, species: Morelull}, {stage: 2, species: Shiinotic, minLevel: 20}]
   height: 3’ 3” / 1m
-  size: Medum
+  size: Medium
   weight: 25.4 lbs. / 11.5kg
   weightClass: 2
   genderRatio: 50
@@ -229,7 +229,7 @@
   evolution: [{stage: 1, species: Bounsweet}, {stage: 2, species: Steenee, minLevel: 15}, {stage: 3, species: Tsareena, condition: Learn Stomp, move: stomp}]
   height: 0’ 4” / 0.1m
   size: Small
-  weight: 1.3 lbs. / 0.6kg
+  weight: 7.1 lbs. / 3.2kg
   weightClass: 1
   genderRatio: 0
   eggGroups: [Plant]
@@ -807,7 +807,7 @@
   baseStats: {HP: 8, Attack: 8, Defense: 11, Special Attack: 10, Special Defense: 8, Speed: 4}
   abilities: {basic: [gluttony, supersweet-syrup], advanced: [ripen, ballistic], high: [polycephaly]}
   evolution: [{stage: 1, species: Applin}, {stage: 2, species: Dipplin, minLevel: 20}, {stage: 3, species: Hydrapple, minLevel: 35}]
-  height: 1’ 04' / 0.4m
+  height: 1’ 04” / 0.4m
   size: Small
   weight: 9.7 lbs. / 4.4kg
   weightClass: 1
@@ -828,7 +828,7 @@
   baseStats: {HP: 4, Attack: 5, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 5}
   abilities: {basic: [hospitality, pastel-veil], advanced: [water-absorb, soulstealer], high: [heatproof]}
   evolution: [{stage: 1, species: Poltchageist}, {stage: 2, species: Sinistcha, minLevel: 20}]
-  height: 0’ 04' / 0.1m
+  height: 0’ 04” / 0.1m
   size: Small
   weight: 2.4 lbs. / 1.1kg
   weightClass: 1
@@ -848,7 +848,7 @@
   baseStats: {HP: 7, Attack: 6, Defense: 11, Special Attack: 12, Special Defense: 8, Speed: 7}
   abilities: {basic: [hospitality, pastel-veil], advanced: [water-absorb, soulstealer], high: [heatproof]}
   evolution: [{stage: 1, species: Poltchageist}, {stage: 2, species: Sinistcha, minLevel: 20}]
-  height: 0’ 08' / 0.2m
+  height: 0’ 08” / 0.2m
   size: Small
   weight: 4.9 lbs. / 2.2kg
   weightClass: 1
@@ -870,7 +870,7 @@
   baseStats: {HP: 8, Attack: 12, Defense: 8, Special Attack: 6, Special Defense: 10, Speed: 11}
   abilities: {basic: [embody-aspect], advanced: [sturdy, needles, accelerate], high: [tera-cudgel]}
   evolution: [{stage: 1, species: Ogerpon}]
-  height: 3’ 11' / 1.2m
+  height: 3’ 11” / 1.2m
   size: Small
   weight: 87.7 lbs. / 39.8kg
   weightClass: 3
@@ -891,7 +891,7 @@
   baseStats: {HP: 11, Attack: 8, Defense: 11, Special Attack: 12, Special Defense: 8, Speed: 4}
   abilities: {basic: [gluttony, supersweet-syrup], advanced: [ripen, regenerator], high: [polycephaly]}
   evolution: [{stage: 1, species: Applin}, {stage: 2, species: Dipplin, minLevel: 20}, {stage: 3, species: Hydrapple, minLevel: 35}]
-  height: 5’ 11'' / 1.8m
+  height: 5’ 11” / 1.8m
   size: Medium
   weight: 205.0 lbs. / 93.0kg
   weightClass: 4

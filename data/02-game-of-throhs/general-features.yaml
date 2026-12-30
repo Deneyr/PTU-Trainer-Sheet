@@ -74,7 +74,7 @@
     Obviously, your Type Linked Class must match your Elemental Connection to apply for Type Sync!
   sourcePage: "47"
   sourceSection: General Trainer Features
-  prerequisites: Elemental Connection; a Type-Linked Class; Adept Medicine, Occult, or Tech Education
+  prerequisites: Elemental Connection; a Type-Linked Class; Adept Medicine Education, Occult Education, or Technology Education
   relations:
     requires:
       - edge: elemental-connection

@@ -1,3 +1,14 @@
+## v0.4.233
+- The homebrew follows the third release of its reference:
+  - The Wind Moves show the keyword in their Range, and Sandstorm Sear is now called Sandsear Storm. A Pokémon that knows it keeps it.
+  - Comatose is a Standard Action, and Magnet Pull targets a Steel-Type Pokémon within 6 meters.
+  - Corrupt Blood counts you as a Poison-Type for conditional effects, Surefooted gives +5 Damage Reduction against Groundsource attacks, Ley Lines gives +1 Attack or Special Attack, and I Am Error has its chart.
+  - Cool Conduct, Cute Cuddle, Smart Scheme and Tough Tumble use the action type of the chosen Move.
+  - Avalanche and Sky Drop have the dice of the damage chart.
+  - Arcane Weapon Moves are Novice and Expert again, as in Game of Throhs, and Expanded Repertoire offers the Novice ones. An Arcane Weapon keeps the Moves chosen.
+  - A Shock Collar costs $500, and the entry of Gurdurr gives Level 25.
+  - Sizes, weights and Weight Classes are corrected on about 70 species, and Primarina and Marshadow have theirs.
+- Typing errors of the books are corrected in about twenty texts, without any change to the rules.
 ## v0.4.232
 - Under the dossier of a Pokémon, a panel shows its Contest Stats. It stays folded until you open it, it eats a Poffin or you take Style Expert. It counts the Poffins eaten, and shows the dice of each Contest Stat: those of its Combat Stat, of its Poffins and of Style Expert.
 - Poffins over the limit of the Level are reported: one, then one more every 5 Levels, up to 6 at Level 25. Grace adds 2.

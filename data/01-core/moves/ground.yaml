@@ -161,7 +161,7 @@
   damageBase: 6
   damageClass: Special
   range: 3, 1 Target
-  effect: The target’s Speed is lowed by -1 Combat Stage.
+  effect: The target’s Speed is lowered by -1 Combat Stage.
   contestType: Tough
   contestEffect: Desperation
   sourcePage: "386"

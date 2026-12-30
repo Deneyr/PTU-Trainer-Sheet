@@ -37,6 +37,7 @@ changes:
   - type: species
     id: croconaw
     set:
+      weightClass: 3
       levelUpMoves: {1: [leer, scratch], 6: [water-gun], 8: [mud-slap, rage], 13: [bite], 15: [scary-face], 21: [ice-fang], 24: [flail, thrash], 30: [crunch], 33: [chip-away, low-kick, slash], 37: [screech], 42: [aqua-tail], 48: [superpower], 51: [hydro-pump]}
       tmMoves: [aerial-ace, attract, blizzard, breaking-swipe, brick-break, captivate, chilling-water, confide, crunch, curse, cut, dig, dive, double-edge, double-team, dragon-claw, dragon-dance, endeavor, endure, facade, fake-tears, fling, flip-turn, focus-punch, frustration, hail, hidden-power, hone-claws, hydro-pump, ice-beam, ice-fang, ice-punch, icy-wind, iron-tail, liquidation, low-kick, metal-claw, mud-slap, muddy-water, natural-gift, power-up-punch, protect, psychic-fangs, rain-dance, rest, return, roar, rock-slide, rock-smash, rock-tomb, round, scald, scary-face, secret-power, shadow-claw, sleep-talk, spite, strength, substitute, surf, swagger, swords-dance, take-down, tera-blast, thief, toxic, trailblaze, uproar, water-pledge, water-pulse, waterfall, whirlpool, work-up]
       tutorMoves: [ancient-power, aqua-tail, block, dive, focus-punch, fury-cutter, headbutt, ice-punch, icy-wind, iron-tail, low-kick, mud-slap, sleep-talk, snore, spite, superpower, uproar, water-pledge, water-pulse]
@@ -236,6 +237,7 @@ changes:
   - type: species
     id: seadra
     set:
+      weightClass: 3
       levelUpMoves: {4: [smokescreen], 8: [leer], 9: [water-gun], 11: [bubble], 14: [focus-energy], 17: [twister], 18: [bubble-beam], 20: [dragon-breath], 23: [agility], 27: [waterfall], 30: [brine], 37: [laser-focus, water-pulse], 40: [hydro-pump], 42: [dragon-pulse], 48: [dragon-dance], 65: [rain-dance]}
       tmMoves: [agility, attract, blizzard, bounce, brine, captivate, chilling-water, confide, dive, double-team, dragon-dance, dragon-pulse, endure, facade, flash-cannon, flip-turn, focus-energy, frustration, giga-impact, hail, headbutt, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, liquidation, muddy-water, natural-gift, outrage, protect, rain-dance, rest, return, round, scald, scale-shot, scary-face, secret-power, sleep-talk, snore, snowscape, substitute, surf, swagger, swift, tera-blast, toxic, water-pulse, waterfall, weather-ball, whirlpool]
       tutorMoves: [bounce, clear-smog, disable, dive, dragon-pulse, flip-turn, headbutt, hydro-pump, icy-wind, laser-focus, outrage, scale-shot, signal-beam, sleep-talk, snore, swift, twister, water-pulse]
@@ -760,6 +762,7 @@ changes:
   - type: species
     id: carracosta
     set:
+      weight: 178.6 lbs. / 81kg
       levelUpMoves: {1: [bide, water-gun, withdraw], 5: [rollout], 8: [bite], 9: [smack-down], 11: [protect], 12: [ancient-power], 15: [aqua-jet], 18: [wide-guard], 21: [brine, crunch], 24: [rock-slide], 30: [curse], 33: [iron-defense], 36: [aqua-tail], 40: [shell-smash], 41: [rain-dance], 46: [hydro-pump]}
       tmMoves: [attract, blizzard, body-slam, brine, bulldoze, confide, crunch, dig, dive, double-team, earth-power, earthquake, endure, facade, focus-blast, frustration, giga-impact, guard-swap, hidden-power, hydro-pump, hyper-beam, ice-beam, icy-wind, iron-defense, iron-head, iron-tail, liquidation, low-kick, mud-shot, muddy-water, protect, rain-dance, razor-shell, rest, return, rock-blast, rock-polish, rock-slide, rock-smash, rock-tomb, round, sandstorm, scald, secret-power, sleep-talk, smack-down, snore, stealth-rock, stone-edge, strength, substitute, superpower, surf, swagger, toxic, waterfall, whirlpool, zen-headbutt]
       tutorMoves: [aqua-tail, block, earth-power, icy-wind, iron-defense, iron-head, iron-tail, knock-off, liquidation, low-kick, meteor-beam, sleep-talk, snore, stealth-rock, superpower, water-pulse, zen-headbutt]

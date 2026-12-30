@@ -507,7 +507,7 @@
   baseStats: {HP: 13, Attack: 7, Defense: 9, Special Attack: 14, Special Defense: 9, Speed: 8}
   abilities: {basic: [protosynthesis], advanced: [pressure, burning-blaze, lightning-rod], high: [blow-away]}
   evolution: [{stage: 1, species: Raging Bolt}]
-  height: 17’ 01'' / 5.2m
+  height: 17’ 01” / 5.2m
   size: Huge
   weight: 1058.2 lbs. / 480.0kg
   weightClass: 6

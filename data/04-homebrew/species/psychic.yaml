@@ -99,7 +99,7 @@
   baseStats: {HP: 5, Attack: 7, Defense: 7, Special Attack: 9, Special Defense: 9, Speed: 10}
   abilities: {basic: [vital-spirit, filter], advanced: [ice-body, ice-shield], high: [screen-cleaner]}
   evolution: [{stage: 1, species: Mime Jr.}, {stage: 2, species: Mr. Mime, form: Galar, minLevel: 20}, {stage: 3, species: Mr. Rime, minLevel: 30}]
-  height: 4’ 7” / 1. 4m
+  height: 4’ 7” / 1.4m
   size: Medium
   weight: 125.2 lbs. / 56.8kg
   weightClass: 4
@@ -168,7 +168,7 @@
   baseStats: {HP: 7, Attack: 9, Defense: 8, Special Attack: 13, Special Defense: 12, Speed: 10}
   abilities: {basic: [psychic-surge], advanced: [telepathy, cruelty, shell-shield], high: [flutter]}
   evolution: [{stage: 1, species: Tapu Lele}]
-  height: 3’ 11” / 1 .2m
+  height: 3’ 11” / 1.2m
   size: Medium
   weight: 41 lbs. / 18.6kg
   weightClass: 2
@@ -233,7 +233,7 @@
   evolution: [{stage: 1, species: Cosmog}, {stage: 2, species: Cosmoem, minLevel: 40}, {stage: 3, species: Solgaleo, minLevel: 50, condition: Sun Stone, item: sun-stone}]
   height: 11’ 2” / 3.4m
   size: Huge
-  weight: 507. 1 lbs. / 230kg
+  weight: 507.1 lbs. / 230kg
   weightClass: 6
   genderRatio: Genderless
   eggGroups: []

@@ -88,7 +88,7 @@ items:
     effect: >-
       Gas Masks are invaluable equipment when trying to breathe in toxic environments or heavy smoke. They not only let you
       breathe through environmental toxins or smoke, but you become immune to the Moves Rage Powder, Poison Gas,
-      Poisonpowder, Sleep Powder, Smog, Smokescreen, Spore, Stun Spore, and Sweet Scent.
+      Poison Powder, Sleep Powder, Smog, Smokescreen, Spore, Stun Spore, and Sweet Scent.
     sourcePage: "293"
 
   - id: helmet
@@ -258,7 +258,7 @@ items:
     twoHanded: true
     effect: >-
       This strange and complicated two-handed machine can only be used by those that have an Expert-Level Medicine or
-      Technology Education Skill. The wielder can spend 1 AP to activate it, and apply an X-Item at a Pokémon within 8
+      Technology Education Skill. The wielder can spend 1 AP to activate it, and apply an X-Item to a Pokémon within 8
       meters. X-Items applied through the Wonder Launcher do not cause the target to forfeit any actions. Items combined by
       a Researcher may be used in the Wonder Launcher, and do not cause the target to forfeit any actions even if they are
       also a Restorative. Wonder Launchers cost $10,000 or more.

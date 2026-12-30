@@ -9,7 +9,7 @@
   evolution: [{stage: 1, species: Corsola, form: Galar}, {stage: 2, species: Cursola, minLevel: 30}]
   height: 2’ 0” / 0.6m
   size: Small
-  weight: 1 .1 lbs. / 0.5kg
+  weight: 1.1 lbs. / 0.5kg
   weightClass: 1
   genderRatio: 25
   eggGroups: [Water 1, Water 3]

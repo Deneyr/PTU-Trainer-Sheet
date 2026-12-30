@@ -75,7 +75,7 @@ test('Pickup gives Scavenger, which keeps the table of the book', () => {
 
 test('the homebrew adds and changes Moves, and removes none', () => {
   const added = homebrew.moves.filter(item => item.source === 'homebrew'), changed = homebrew.moves.filter(item => item.changedBy);
-  assert.deepEqual([added.length, changed.length, homebrew.moves.length], [239, 196, published.moves.length + 239]);
+  assert.deepEqual([added.length, changed.length, homebrew.moves.length], [239, 185, published.moves.length + 239]);
   // The notes in brackets of the reference ("Mould* [Hex]") aren't part of a name.
   for (const { id, name } of added) assert.doesNotMatch(name, /[*[\]]/, id);
 });
@@ -101,6 +101,31 @@ test('the second version of the reference changes a Feature and items', () => {
   assert.ok(find('items', 'energy-root').effect.endsWith('Energy Roots can be grown and harvested like Herbs, but are not Snack Items.'));
 });
 
+test('the third release of the reference changes rules, names and sizes', () => {
+  assert.equal(find('abilities', 'comatose').activation, 'At-Will – Standard Action');
+  assert.equal(find('abilities', 'magnet-pull').target, 'A Steel-Type Pokémon within 6 meters');
+  assert.equal(find('moves', 'gust').range, '4, 1 Target, Wind');
+  // The id of a renamed Move stays, as the saves refer to it.
+  assert.equal(find('moves', 'sandstorm-sear').name, 'Sandsear Storm');
+  assert.ok(find('moves', 'avalanche').effect.includes('12 (3d12+10 / 30)'));
+  assert.ok(find('moves', 'sky-drop').resolutionEffect.includes('3 (1d6+5 / 9)'));
+  assert.deepEqual(find('features', 'rune-master-ley-lines').tags, ['+Attack or Special Attack']);
+  assert.ok(find('features', 'glitch-bender-i-am-error').effect.includes('10: Suppressed'));
+  // Its Trigger takes the place of the Target of the book.
+  assert.equal(find('features', 'flexible-preparations-coordinator').target, undefined);
+  assert.deepEqual(['latios', 'munchlax', 'stonjourner'].map(id => find('species', id).weightClass), [4, 5, 6]);
+  // The entry of Timburr, which it evolves from, still says 20.
+  const levels = ['timburr', 'gurdurr'].map(id => find('species', id).evolution[1].minLevel);
+  assert.deepEqual(levels, [20, 25]);
+});
+
+test('no size of a species has a stray space or a misspelt word', () => {
+  for (const { id, height = '', size = 'Small', weight = '' } of homebrew.species) {
+    assert.doesNotMatch(height + weight, /\d \.|\. \d|\d,\d|'/, id);
+    assert.match(size, /^(Small|Medium|Large|Huge|Gigantic)/, id);
+  }
+});
+
 test('the text of a homebrew Move has no leftover of its source', () => {
   for (const { id, effect = '', setUpEffect = '', resolutionEffect = '', special = '', note = '', range } of homebrew.moves.filter(item => item.source === 'homebrew')) {
     assert.doesNotMatch([effect, setUpEffect, resolutionEffect, special, note, range].join('\n'), /\[\[|\]\]|»|NOTE:|undefined|Pokemon/, id);
@@ -119,7 +144,7 @@ test('the dice printed in a homebrew Move are those of its Damage Base', () => {
 test('the Moves that Sharpness and Wind Power list have the keyword', () => {
   for (const [ability, label, keyword] of [['sharpness', 'Slice Moves', 'Slice'], ['wind-power', 'Wind Moves', 'Wind']]) {
     const names = new RegExp(`${label}: ([^\n]+)`).exec(find('abilities', ability).effect)[1].split(', ')
-      .map(name => name.replace('*', '').replace('Sandsear Storm', 'Sandstorm Sear'));
+      .map(name => name.replace('*', ''));
     assert.deepEqual(homebrew.moves.filter(move => move.keywords?.includes(keyword)).map(move => move.name).sort(), names.sort(), ability);
   }
 });
@@ -423,7 +448,8 @@ test('the homebrew adds Books, Future Drugs, Sci-Fi Gear and Poké Ball Accessor
   assert.equal(find('items', 'combat-medics-primer').placeholder, undefined, 'its second version gives its rules');
   assert.ok(find('items', 'combat-medics-primer').effect.includes('» Rank 2 – Expert Medicine Education: Once per Scene'));
   assert.deepEqual(['poke-ball-cannon', 'lifting-frame'].map(id => find('items', id).twoHanded), [true, true]);
-  for (const id of ['master-ball', 'shock-collar']) assert.equal(find('items', id).cost, find('items', id, published).cost, 'a price that the reference gets wrong stays as in the book');
+  assert.equal(find('items', 'master-ball').cost, find('items', 'master-ball', published).cost, 'a price that the reference gets wrong stays as in the book');
+  assert.deepEqual([find('items', 'shock-collar').cost, find('items', 'shock-collar', published).cost], [500, 3500]);
 });
 
 test('Sci-Fi Gear applies its permanent effects when it is worn', () => {
@@ -434,14 +460,17 @@ test('Sci-Fi Gear applies its permanent effects when it is worn', () => {
   assert.equal(sheet.trainerCapabilities().swim, plain.trainerCapabilities().swim + 3);
 });
 
-test('Arcane Weapon Moves are Adept and Master in the homebrew, and a saved Arcane Weapon keeps its Moves', () => {
-  const weapon = { type: 'Large Melee', arcane: true, moves: { Novice: 'energy-blast', Expert: 'bane' } };
+test('Arcane Weapon Moves have the Ranks of the book in the homebrew, and a saved Arcane Weapon keeps its Moves', () => {
+  // The homebrew had made them Adept and Master for a time: the Moves chosen then are kept by their place, not by their Rank.
+  const weapon = { type: 'Large Melee', arcane: true, moves: ['energy-blast', 'bane'] };
   const moves = (sheet, rank) => [...sheet({ skills: { 'Occult Education': rank }, gear: { mainHand: { weapon } } }).weaponMoves().map(entry => entry.move.name)];
-  assert.deepEqual(moves(trainer, 'Novice'), ['Energy Blast']);
-  assert.deepEqual(moves(brewer, 'Novice'), []);
-  assert.deepEqual(moves(brewer, 'Adept'), ['Energy Blast']);
-  assert.deepEqual(moves(brewer, 'Master'), ['Energy Blast', 'Bane']);
-  assert.ok(homebrew.moves.filter(move => move.arcane).every(move => ['Adept', 'Master'].includes(move.weaponRank)));
+  for (const sheet of [trainer, brewer]) {
+    assert.deepEqual(moves(sheet, 'Untrained'), []);
+    assert.deepEqual(moves(sheet, 'Novice'), ['Energy Blast']);
+    assert.deepEqual(moves(sheet, 'Expert'), ['Energy Blast', 'Bane']);
+  }
+  assert.ok(find('edges', 'expanded-repertoire').effect.startsWith('Choose one Adept Weapon or Novice Arcane Weapon Move'));
+  assert.equal(find('features', 'arcanist-soul-investment').effect, find('features', 'arcanist-soul-investment', published).effect);
 });
 
 test('the homebrew adds the species of generations 7 to 9 and of Hisui, in the format of the base version', () => {
@@ -460,7 +489,7 @@ test('the homebrew adds the species of generations 7 to 9 and of Hisui, in the f
   assert.deepEqual(species('darmanitan-galar').forms.map(form => form.name), ['Zen Mode']);
   assert.deepEqual(species('oricorio').forms.map(form => form.types[0]), ['Electric', 'Psychic', 'Ghost']);
   // What a source doesn't print is left out, not made up.
-  assert.equal(species('primarina').size, undefined);
+  assert.deepEqual([species('primarina').size, species('primarina').weightClass], ['Medium', 3]);
   assert.deepEqual(species('quaxly').specialCapabilities.find(link => link.capability === 'naturewalk').terrains, ['Beach', 'Ocean']);
   // Its second version: Mega Evolutions, with an Ability it names without its rules; a "Legendary" flag isn't a form.
   assert.deepEqual(species('scovillain').forms, [{ name: 'Mega Evolution', ability: 'spicy-spray', statChanges: { Attack: 3, Defense: 2, 'Special Attack': 3, 'Special Defense': 2 } }]);

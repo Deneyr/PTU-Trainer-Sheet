@@ -117,6 +117,7 @@ changes:
   - type: species
     id: cascoon
     set:
+      weightClass: 2
       levelUpMoves: {1: [poison-sting], 6: [tackle], Evo: [harden, iron-defense]}
 
   - type: species
@@ -144,6 +145,7 @@ changes:
   - type: species
     id: vivillon
     set:
+      weightClass: 2
       levelUpMoves: {12: [light-screen, struggle-bug], 17: [psybeam], 21: [supersonic], 25: [draining-kiss], 31: [aromatherapy, safeguard], 35: [bug-buzz], 45: [quiver-dance], 50: [hurricane], 55: [powder], Evo: [gust]}
       tmMoves: [acrobatics, aerial-ace, air-cutter, air-slash, attract, bug-bite, bug-buzz, calm-mind, confide, confuse-ray, double-team, draining-kiss, dream-eater, endure, energy-ball, facade, flash, frustration, giga-drain, giga-impact, hidden-power, hurricane, hyper-beam, infestation, iron-defense, light-screen, pollen-puff, pounce, protect, psybeam, psych-up, psychic, rain-dance, rest, return, roost, round, safeguard, secret-power, skitter-smack, sleep-talk, solar-beam, struggle-bug, substitute, sunny-day, swagger, swift, tailwind, tera-blast, thief, toxic, u-turn, weather-ball]
       tutorMoves: [bug-bite, defog, electroweb, endeavor, giga-drain, gust, laser-focus, poison-powder, powder, signal-beam, sleep-powder, snore, stun-spore, tailwind]

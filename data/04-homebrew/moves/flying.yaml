@@ -17,9 +17,8 @@
   ac: 5
   damageBase: 10
   damageClass: Special
-  range: 6, Ranged Blast 3, Smite
+  range: 6, Ranged Blast 3, Smite, Wind
   effect: The target is Flinched on a 15+ and Frozen on a 19+.
-  keywords: [Wind]
   contestType: Cool
   contestEffect: Unsettling
 

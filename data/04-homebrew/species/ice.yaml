@@ -121,7 +121,7 @@
   baseStats: {HP: 11, Attack: 14, Defense: 6, Special Attack: 3, Special Defense: 6, Speed: 10}
   abilities: {basic: [gorilla-tactics, ice-body], advanced: [inner-focus, winters-kiss], high: [zen-snowed]}
   evolution: [{stage: 1, species: Darumaka, form: Galar}, {stage: 2, species: Darmanitan, form: Galar, minLevel: 30, condition: Ice Stone}]
-  height: 5’ 7” / 1. 7m
+  height: 5’ 7” / 1.7m
   size: Medium
   weight: 264.6 lbs. / 120kg
   weightClass: 5
@@ -192,7 +192,7 @@
   height: 4’ 3” / 1.3m
   size: Medium
   weight: 92.6 lbs. / 42kg
-  weightClass: 1
+  weightClass: 3
   genderRatio: 50
   eggGroups: [Bug]
   diet: [Herbivore]
@@ -258,7 +258,7 @@
   evolution: [{stage: 1, species: Glastrier}]
   height: 7’ 3” / 2.2m
   size: Large
-  weight: 1763 .7 lbs. / 800kg
+  weight: 1763.7 lbs. / 800kg
   weightClass: 6
   genderRatio: Genderless
   eggGroups: []

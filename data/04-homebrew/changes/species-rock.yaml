@@ -249,6 +249,7 @@ changes:
   - type: species
     id: tyrunt
     set:
+      weightClass: 3
       levelUpMoves: {1: [tackle, tail-whip], 4: [roar], 8: [ancient-power], 10: [stomp], 12: [bide, charm], 15: [stealth-rock], 16: [bite], 20: [dragon-tail], 28: [rock-slide], 32: [crunch], 36: [dragon-claw], 40: [thrash], 44: [earthquake], 48: [horn-drill]}
       tmMoves: [aerial-ace, assurance, attract, body-slam, brick-break, bulldoze, charm, close-combat, confide, crunch, dark-pulse, dig, double-team, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, fire-fang, frustration, hidden-power, hone-claws, hyper-voice, ice-fang, iron-defense, iron-head, iron-tail, outrage, play-rough, protect, psychic-fangs, rest, return, roar, rock-blast, rock-polish, rock-slide, rock-smash, rock-tomb, round, sandstorm, scary-face, secret-power, sleep-talk, snore, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, swagger, thunder-fang, toxic, zen-headbutt]
       eggMoves: [curse, dragon-dance, fire-fang, ice-fang, poison-fang, rock-polish, rock-throw, thunder-fang]
@@ -257,6 +258,7 @@ changes:
   - type: species
     id: tyrantrum
     set:
+      weight: 595.2 lbs. / 270kg
       levelUpMoves: {1: [tackle, tail-whip], 6: [roar], 10: [stomp], 12: [bide, charm], 15: [stealth-rock], 16: [bite], 20: [dragon-tail], 26: [ancient-power], 32: [crunch], 36: [dragon-claw], 42: [thrash], 47: [earthquake], 53: [horn-drill], 58: [head-smash], 60: [giga-impact], Evo: [rock-slide]}
       tmMoves: [aerial-ace, assurance, attract, body-slam, breaking-swipe, brick-break, brutal-swing, bulldoze, charm, close-combat, confide, crunch, dark-pulse, dig, double-team, dragon-claw, dragon-dance, dragon-pulse, dragon-tail, earth-power, earthquake, endure, facade, fire-fang, frustration, giga-impact, hidden-power, high-horsepower, hone-claws, hyper-beam, hyper-voice, ice-fang, iron-defense, iron-head, iron-tail, outrage, play-rough, protect, psychic-fangs, rest, return, roar, rock-blast, rock-polish, rock-slide, rock-smash, rock-tomb, round, sandstorm, scary-face, secret-power, sleep-talk, snore, stealth-rock, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, swagger, thunder-fang, toxic, zen-headbutt]
       tutorMoves: [block, draco-meteor, dragon-pulse, earth-power, head-smash, hyper-voice, iron-defense, iron-head, iron-tail, lash-out, meteor-beam, outrage, rock-slide, scale-shot, snore, stealth-rock, stomping-tantrum, superpower, zen-headbutt]

@@ -115,9 +115,8 @@
   ac: 5
   damageBase: 10
   damageClass: Special
-  range: 6, Ranged Blast 3, Smite
+  range: 6, Ranged Blast 3, Smite, Wind
   effect: If the user is not in Therian Forme, the user has each of its stats raised by +1 CS on a 16+. If the user is in Therian Forme, the target has each of its stats lowered by -1 CS on a 16+.
-  keywords: [Wind]
   contestType: Cute
   contestEffect: Desperation
 

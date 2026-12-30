@@ -150,9 +150,10 @@ changes:
     id: flexible-preparations-coordinator
     set:
       tags: [+Any Stat]
-      target: You spend at least half an hour training your Pokémon
+      trigger: You spend at least half an hour training your Pokémon
       effect: All Pokémon you Train during this time may reallocate up to 2d6 of Poffin-Derived Contest Stats from one Contest Stat to another. They may also reallocate up to 10 Stat Points between their Stats and trade one Naturally Learned Move in their movepool for any other move on their Level-Up list that they could learn at their current level or lower. The Pokémon must still adhere to Base Stat Relation. These effects last until the end of the day.
       prerequisites: Coordinator, one Coordinator Skill at Adept
+    unset: [target]
     requires:
       - feature: coordinator-coordinator
       - {skill: [Charm, Command, Guile, Intimidate, Intuition], rank: Adept}

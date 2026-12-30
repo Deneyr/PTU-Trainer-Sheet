@@ -112,7 +112,7 @@ features:
     trigger: Your Pokémon uses a Status-Class Move that does not target foes.
     effect: "Choose One Effect: Your Pokémon gains +1 Combat Stage in any Stat in which they haven’t gained a Combat Stage
       this turn; or gains a second Standard Action this round that must be used to make an At-Will action that does not
-      trigger Encore Peformance; or, if they are placing Hazards, they may place an additional two units; or, if they are
+      trigger Encore Performance; or, if they are placing Hazards, they may place an additional two units; or, if they are
       activating a Weather Effect, it lasts an additional two turns; or, if they are activating a Blessing, it gains an
       additional use."
     sourcePage: "108"
@@ -163,7 +163,7 @@ grantedFeatures:
     tags: []
     activation: Scene x2 – Special
     target: Allied Hazards
-    effect: Your Pokémon may activate Shell Game when placing Hazards as as Free Action or otherwise as a Standard Action.
+    effect: Your Pokémon may activate Shell Game when placing Hazards as a Free Action or otherwise as a Standard Action.
       Choose one type of Hazard and move all allied instances of that Hazard up to X meters, where X is equal to half your
       Guile Rank; they do not have to remain contiguous. You may use Shell Game to place Hazards of different types on the
       same square or create layers of Toxic Spikes.

@@ -9,7 +9,7 @@
   evolution: [{stage: 1, species: Meowth, form: Galar}, {stage: 2, species: Perrserker, minLevel: 20}]
   height: 1’ 4” / 0.4m
   size: Small
-  weight: 9.3 lbs. / 4.2kg
+  weight: 16.5 lbs. / 7.5kg
   weightClass: 1
   genderRatio: 50
   eggGroups: [Field]
@@ -207,7 +207,7 @@
   height: 5’ 11” / 1.8m
   size: Medium
   weight: 88.2 lbs. / 40kg
-  weightClass: 2
+  weightClass: 3
   genderRatio: 50
   eggGroups: [Mineral, Dragon]
   diet: [Terravore]
@@ -247,7 +247,7 @@
   baseStats: {HP: 9, Attack: 11, Defense: 13, Special Attack: 13, Special Defense: 7, Speed: 9}
   abilities: {basic: [sumo-stance], advanced: [stamina, stalwart, sturdy], high: [clear-body]}
   evolution: [{stage: 1, species: Duraludon}, {stage: 2, species: Archaludon, minLevel: 35}]
-  height: 6’ 0' / 2.0m
+  height: 6’ 7” / 2.0m
   size: Large
   weight: 123.3 lbs. / 60kg
   weightClass: 4
@@ -269,7 +269,7 @@
   baseStats: {HP: 9, Attack: 7, Defense: 10, Special Attack: 12, Special Defense: 11, Speed: 10}
   abilities: {basic: [quark-drive], advanced: [intimidate, inner-focus, justified], high: [supremacy]}
   evolution: [{stage: 1, species: Iron Crown}]
-  height: 5’ 03'' / 1.6m
+  height: 5’ 03” / 1.6m
   size: Medium
   weight: 343.9 lbs. / 156.0kg
   weightClass: 5

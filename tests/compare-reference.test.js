@@ -110,3 +110,15 @@ test('a Move written as a plain name keeps its Heart Scale mark apart', () => {
   }]);
   assert.deepEqual([species.fields['TM/Tutor Moves'], species.fields['Heart Scale Moves']], [['Brick Break', 'Dig'], ['Brick Break']]);
 });
+
+test('a species is read the same from the older and the latest releases of the site', () => {
+  const record = (abilities, stage, lists) => ({
+    Species: 'Basculin', Number: 550, 'Base Stats': { HP: 7 }, 'Basic Information': { Type: ['Water'], ...abilities }, Evolution: [{ [stage]: 1, Species: 'Basculin', Condition: '' }],
+    'Other Information': { 'Size Information': {}, Genders: 'Any', ...lists }, Capabilities: [], Skills: {}, Moves: {}
+  });
+  const older = record({ 'Basic Ability 1': 'Reckless', 'Adv Ability 1': 'Sniper', 'Adv Ability 2 (Red)': 'Rattled', 'Adb Ability 2': ['Adaptability', 'Mold Breaker'], 'High Ability': 'None' }, 'Stade', { Diet: 'Carnivore, Filter Feeder', Habitat: 'Ocean', 'Egg Groups': 'Water 1 / Water 2' });
+  const latest = record({ Abilities: { Basic: ['Reckless'], Advanced: ['Sniper', ['Rattled', 'Adaptability', 'Mold Breaker']], High: ['None'] } }, 'Stage', { Diet: ['Carnivore', 'Filter Feeder'], Habitat: ['Ocean'], 'Egg Groups': ['Water 1', 'Water 2'] });
+  const [before, after] = READERS.species([older, latest]);
+  assert.deepEqual(after, before);
+  assert.deepEqual(after.fields['Advanced Abilities'], ['Sniper', 'Rattled', 'Adaptability', 'Mold Breaker']);
+});

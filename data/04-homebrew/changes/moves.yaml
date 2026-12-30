@@ -1,4 +1,5 @@
 # Moves that the homebrew changes. The Moves with the keywords Slice and Wind are those that Sharpness and Wind Power list.
+# The reference prints Wind in the Range since its third release.
 
 changes:
   - type: move
@@ -29,7 +30,7 @@ changes:
   - type: move
     id: blizzard
     set:
-      keywords: [Wind]
+      range: 4, Ranged Blast 2, Smite, Wind
 
   - type: move
     id: cross-poison
@@ -54,7 +55,7 @@ changes:
   - type: move
     id: fairy-wind
     set:
-      keywords: [Wind]
+      range: 6, 1 Target, Wind
 
   - type: move
     id: fell-stinger
@@ -74,12 +75,12 @@ changes:
   - type: move
     id: gust
     set:
-      keywords: [Wind]
+      range: 4, 1 Target, Wind
 
   - type: move
     id: heat-wave
     set:
-      keywords: [Wind]
+      range: Close Blast 3, Smite, Wind
 
   - type: move
     id: howl
@@ -91,12 +92,12 @@ changes:
   - type: move
     id: hurricane
     set:
-      keywords: [Wind]
+      range: Burst 1, Smite, Wind
 
   - type: move
     id: icy-wind
     set:
-      keywords: [Wind]
+      range: Cone 2, Wind
 
   - type: move
     id: judgment
@@ -154,7 +155,7 @@ changes:
   - type: move
     id: ominous-wind
     set:
-      keywords: [Wind]
+      range: 6, 1 Target, Spirit Surge, Wind
 
   - type: move
     id: parabolic-charge
@@ -165,7 +166,7 @@ changes:
   - type: move
     id: petal-blizzard
     set:
-      keywords: [Wind]
+      range: Burst 1, Wind
 
   - type: move
     id: psycho-cut
@@ -206,7 +207,7 @@ changes:
   - type: move
     id: sandstorm
     set:
-      keywords: [Wind]
+      range: Field, Weather, Wind
 
   - type: move
     id: secret-sword
@@ -231,7 +232,7 @@ changes:
   - type: move
     id: silver-wind
     set:
-      keywords: [Wind]
+      range: 6, 1 Target, Spirit Surge, Wind
 
   - type: move
     id: slash
@@ -277,7 +278,7 @@ changes:
   - type: move
     id: tailwind
     set:
-      keywords: [Wind]
+      range: Wind
 
   - type: move
     id: thunder-wave
@@ -294,12 +295,12 @@ changes:
   - type: move
     id: twister
     set:
-      keywords: [Wind]
+      range: 6, Ranged Blast 3, Wind
 
   - type: move
     id: whirlwind
     set:
-      keywords: [Wind]
+      range: Line 6, Wind
 
   - type: move
     id: x-scissor
@@ -334,7 +335,7 @@ changes:
   - type: move
     id: air-cutter
     set:
-      range: Cone 2, Slice
+      range: Cone 2, Slice, Wind
 
   - type: move
     id: air-slash
@@ -360,6 +361,7 @@ changes:
   - type: move
     id: avalanche
     set:
+      effect: When declaring Avalanche, the user does nothing and may not Shift. At the end of the round, the user Shifts and uses Avalanche on any legal target. If the target damaged the user this round, Avalanche has a Damage Base of 12 (3d12+10 / 30) instead.
       special: (Optional) Grants Freezer
 
   - type: move
@@ -1059,3 +1061,8 @@ changes:
     id: wave-dash
     set:
       special: (Optional) Grants Fountain
+
+  - type: move
+    id: sky-drop
+    set:
+      resolutionEffect: Shift while in the air, and lower both the user and the target heights back to the ground. Then apply Sky Drop’s damage. If the target has a Sky or Levitate Speed, Sky Drop fails to deal damage. If the user is Fainted after the Set-Up but before the Resolution, the target falls to the ground and takes damage as if Sky Drop had a Damage Base of 3 (1d6+5 / 9) unless they have a Sky or Levitate Speed, in which case they take no damage.

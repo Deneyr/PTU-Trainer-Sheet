@@ -1065,7 +1065,7 @@
   range: Self
   effect: >-
     The user regains Hit Points equal to half of its full Hit Point value. If it is Sunny, the user gains 2/3 of its full
-    Hit Point value. If it is Rainy, Sand Storming or Hailing the user gains 1/4 of their full Hit Point value.
+    Hit Point value. If it is Rainy, Sandstorming or Hailing the user gains 1/4 of their full Hit Point value.
   contestType: Beauty
   contestEffect: Reflective Appeal
   sourcePage: "402"
@@ -1243,7 +1243,7 @@
   range: Melee, 1 Target, Spirit Surge
   effect: >-
     The user becomes Enraged. Until the end of the user’s next turn, if the user is Enraged, the user gains +1 Attack Combat
-    Stage whenever they are damaged by an Damaging Move or Attack.
+    Stage whenever they are damaged by a Damaging Move or Attack.
   contestType: Cool
   contestEffect: Get Ready!
   sourcePage: "404"

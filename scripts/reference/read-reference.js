@@ -105,18 +105,20 @@ function readFeature(record, { className, source, branch, parent }) {
 }
 
 const statList = stats => STATS.filter(name => stats[name] !== undefined).map(name => `${name} ${stats[name]}`);
-const split = (text, separator) => String(text ?? '').split(separator).map(item => plain(item).replace(/\.$/, '')).filter(item => item && item !== 'None');
+// A text to cut, or a list in the latest releases of the site. A place in a list may hold the options of several forms.
+const split = (value, separator) => [value ?? []].flat(3).flatMap(text => String(text).split(separator)).map(item => plain(item).replace(/\.$/, '')).filter(item => item && item !== 'None');
 // A comma is missing in some lists: "Power 2 Tracker".
 const capabilityList = list => list.flatMap(item => plain(item).replace(/^(Power \d+) (?=[A-Z])/, '$1, ').split(/, (?![^(]*\))/));
 
 function readSpecies(record) {
   const info = record['Basic Information'], other = record['Other Information'], size = other['Size Information'] || {}, name = [record.Species, record.Form].filter(Boolean).map(part => part.trim()).join(' ');
-  const tier = pattern => Object.entries(info).filter(([label]) => pattern.test(label)).flatMap(([, value]) => split(value, /[,/]/));
+  // The Abilities have a field for each tier, or for each Ability in the older releases: "Adv Ability 2".
+  const tiers = Object.entries(info.Abilities || info), tier = pattern => tiers.filter(([label]) => pattern.test(label)).flatMap(([, value]) => split(value, /[,/]/));
   const stats = record['Base Stats'], bySize = typeof Object.values(stats)[0] === 'object';
   const fields = {
     Type: info.Type.map(plain).join(' / '), 'Base Stats': statList(bySize ? stats.Average || {} : stats),
     'Basic Abilities': tier(/^Basic/), 'Advanced Abilities': tier(/^Ad[vb]/), 'High Abilities': tier(/^High/),
-    Evolution: record.Evolution.map(step => [step.Stade, step.Species, step.Form, step['Minimum Level'] && `Level ${step['Minimum Level']}`, step.Condition].filter(Boolean).join(' ')),
+    Evolution: record.Evolution.map(step => [step.Stage ?? step.Stade, step.Species, step.Form, step['Minimum Level'] && `Level ${step['Minimum Level']}`, step.Condition].filter(Boolean).join(' ')),
     Height: plain(size.Height ?? ''), Weight: plain(size.Weight ?? ''), 'Gender Ratio': plain(other.Genders), Diet: split(other.Diet, ','), Habitat: split(other.Habitat, ','), 'Egg Groups': split(other['Egg Groups'], /\/|,| and /),
     Capabilities: capabilityList(record.Capabilities), Skills: Object.entries(record.Skills).map(([skill, dice]) => `${skill.replace(/^(Tech Edu|Edu: Tech)$/, 'Technology Education')} ${dice}`)
   };

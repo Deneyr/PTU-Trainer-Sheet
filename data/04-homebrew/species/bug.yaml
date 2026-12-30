@@ -30,7 +30,7 @@
   evolution: [{stage: 1, species: Grubbin}, {stage: 2, species: Charjabug, minLevel: 20}, {stage: 3, species: Vikavolt, condition: Electrical Conditions}]
   height: 1’ 8” / 0.5m
   size: Small
-  weight: 9.7 lbs. / 4.4kg
+  weight: 23.1 lbs. / 10.5kg
   weightClass: 1
   genderRatio: 50
   eggGroups: [Bug]
@@ -262,7 +262,7 @@
   baseStats: {HP: 7, Attack: 14, Defense: 10, Special Attack: 5, Special Defense: 7, Speed: 9}
   abilities: {basic: [sheer-force, sturdy], advanced: [mold-breaker, sharpness], high: [anger-point]}
   evolution: [{stage: 1, species: Scyther}, {stage: 2, species: Kleavor, minLevel: 30}]
-  height: 5’ 11” / 1. 7m
+  height: 5’ 11” / 1.8m
   size: Medium
   weight: 196.2 lbs. / 89kg
   weightClass: 4
@@ -306,7 +306,7 @@
   abilities: {basic: [compound-eyes, infiltrator], advanced: [silk-threads, stakeout], high: [ambush]}
   evolution: [{stage: 1, species: Tarountula}, {stage: 2, species: Spidops, minLevel: 15}]
   height: 3’ 3” / 1.0m
-  size: Mediuml
+  size: Medium
   weight: 36.4 lbs. / 16.5kg
   weightClass: 2
   genderRatio: 50

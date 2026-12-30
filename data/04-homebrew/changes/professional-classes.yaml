@@ -959,3 +959,8 @@ changes:
     id: cave-dweller-survivalist
     set:
       effect: Your eyes are used to very low levels of light. You are immune to the Blinded condition. If you would be Totally Blinded by complete darkness, you instead suffer the penalties of Blindness, and may make Survival Checks instead of Acrobatics to avoid becoming Tripped. You are immune to Stealth Rock Hazards.
+
+  - type: feature
+    id: surefooted-survivalist
+    set:
+      effect: You’re not afraid of precarious ledges and steep hills. You gain a +2 Bonus to Skill Checks made to climb, balance, or maintain footing – including resisting Push and Trip maneuvers – and +5 Damage Reduction against Groundsource attacks. Whenever you take falling damage, ignore one meter and receive one less Injury when determining damage.

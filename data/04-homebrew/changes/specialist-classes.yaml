@@ -161,3 +161,23 @@ changes:
     set:
       target: Your Pokémon
       effect: While this Feature is Bound, the target’s damaging Psychic-Type Moves gain a bonus to Accuracy and Effect Range equal to the number of Status Moves known by the triggering Pokémon. If the triggering Pokémon is Psychic-Type, the attack also gains a +3 bonus to damage for each Status Affliction, Other Affliction, and Negative Combat Stage the target has, to a maximum of 3 times your Type-Linked Skill Rank.
+
+  - type: feature
+    id: style-expert-cool-conduct
+    set:
+      effect: Your Pokémon with at least 3d6 in their Cool Stat from Poffins may activate Cool Conduct to perform one of the following Moves, using the same action type as the chosen Move. They must still follow frequency limits as usual for these Moves.
+
+  - type: feature
+    id: style-expert-cute-cuddle
+    set:
+      effect: Your Pokémon with at least 3d6 in their Cute Stat from Poffins may activate Cute Cuddle to perform one of the following Moves, using the same action type as the chosen Move. They must still follow frequency limits as usual for these Moves.
+
+  - type: feature
+    id: style-expert-smart-scheme
+    set:
+      effect: Your Pokémon with at least 3d6 in their Smart Stat from Poffins may activate Smart Scheme to perform one of the following Moves, using the same action type as the chosen Move. They must still follow frequency limits as usual for these Moves.
+
+  - type: feature
+    id: style-expert-tough-tumble
+    set:
+      effect: Your Pokémon with at least 3d6 in their Tough Stat from Poffins may activate Tough Tumble to perform one of the following Moves, using the same action type as the chosen Move. They must still follow frequency limits as usual for these Moves.

@@ -214,6 +214,7 @@ changes:
   - type: species
     id: slakoth
     set:
+      weightClass: 2
       levelUpMoves: {1: [scratch, yawn], 6: [encore], 9: [slack-off], 14: [feint-attack, headbutt, rest], 17: [amnesia], 22: [covet], 25: [chip-away, throat-chop], 30: [counter], 33: [flail], 38: [play-rough]}
       tmMoves: [aerial-ace, amnesia, attract, blizzard, body-slam, brick-break, bulk-up, captivate, chilling-water, confide, curse, cut, double-team, encore, endure, facade, false-swipe, fire-blast, fire-punch, flamethrower, fling, focus-punch, frustration, gunk-shot, helping-hand, hidden-power, hone-claws, ice-beam, ice-punch, icy-wind, incinerate, metal-claw, metronome, mud-shot, mud-slap, natural-gift, play-rough, poison-jab, power-up-punch, protect, rain-dance, rest, retaliate, return, rock-slide, rock-smash, rock-tomb, round, secret-power, seed-bomb, shadow-ball, shadow-claw, shock-wave, sleep-talk, solar-beam, strength, substitute, sunny-day, swagger, take-down, tera-blast, thief, throat-chop, thunder, thunder-punch, thunderbolt, toxic, water-pulse, work-up, x-scissor, zen-headbutt]
       tutorMoves: [after-you, covet, fire-punch, focus-punch, fury-cutter, gunk-shot, headbutt, ice-punch, icy-wind, mud-slap, shock-wave, sleep-talk, snore, sucker-punch, thunder-punch, water-pulse]
@@ -497,6 +498,7 @@ changes:
   - type: species
     id: munchlax
     set:
+      weightClass: 5
       levelUpMoves: {1: [lick, metronome, odor-sleuth, tackle], 4: [defense-curl], 8: [recycle], 9: [amnesia, rest], 12: [covet], 15: [bulldoze], 16: [bite], 17: [chip-away], 20: [screech, stockpile, swallow], 25: [body-slam], 29: [zen-headbutt], 32: [fling], 36: [rollout], 37: [high-horsepower], 44: [belly-drum, flail, natural-gift], 46: [double-edge], 49: [last-resort], 50: [snatch], 57: [giga-impact]}
       tmMoves: [amnesia, attract, blizzard, body-slam, brick-break, bulldoze, captivate, charm, chilling-water, confide, crunch, curse, dig, double-edge, double-team, earthquake, encore, endure, facade, fire-blast, fire-punch, flamethrower, fling, focus-punch, frustration, giga-impact, gunk-shot, helping-hand, hidden-power, hydro-pump, hyper-voice, ice-beam, ice-punch, icy-wind, incinerate, mega-kick, mega-punch, metronome, mud-slap, natural-gift, pay-day, power-up-punch, protect, psychic, rain-dance, recycle, rest, retaliate, return, rock-climb, rock-slide, rock-smash, rock-tomb, round, sandstorm, screech, secret-power, seed-bomb, self-destruct, shadow-ball, shock-wave, sleep-talk, snore, solar-beam, stomping-tantrum, strength, substitute, sunny-day, superpower, surf, swagger, take-down, tera-blast, thunder, thunder-punch, thunderbolt, toxic, trailblaze, uproar, water-pulse, whirlpool, work-up, zen-headbutt]
       tutorMoves: [after-you, covet, fire-punch, focus-punch, gunk-shot, headbutt, hyper-voice, ice-punch, icy-wind, last-resort, mud-slap, recycle, rollout, seed-bomb, shock-wave, sleep-talk, snatch, snore, stomping-tantrum, superpower, thunder-punch, uproar, water-pulse, zen-headbutt]
@@ -651,6 +653,7 @@ changes:
   - type: species
     id: bouffalant
     set:
+      weight: 208.6 lbs. / 94.6kg
       levelUpMoves: {1: [leer, pursuit, tackle], 5: [focus-energy], 6: [rage], 10: [fury-attack], 15: [revenge], 16: [horn-attack], 20: [scary-face], 30: [reversal], 31: [head-charge], 35: [throat-chop], 41: [megahorn], 45: [swords-dance], 50: [thrash], 55: [giga-impact]}
       tmMoves: [aerial-ace, amnesia, assurance, attract, body-slam, bulldoze, close-combat, confide, cut, double-team, earthquake, endure, facade, focus-energy, frustration, giga-impact, hidden-power, high-horsepower, iron-head, megahorn, mud-shot, outrage, payback, poison-jab, protect, rain-dance, rest, retaliate, return, revenge, reversal, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, sleep-talk, smart-strike, snore, stomping-tantrum, stone-edge, strength, substitute, sunny-day, superpower, surf, swagger, swords-dance, taunt, throat-chop, toxic, uproar, wild-charge, work-up, zen-headbutt]
       eggMoves: [amnesia, belch, cotton-guard, endeavor, headbutt, iron-head, mud-shot, mud-slap, rock-climb, skull-bash, stomp]

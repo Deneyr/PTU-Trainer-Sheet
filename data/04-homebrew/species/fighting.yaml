@@ -209,6 +209,10 @@
   baseStats: {HP: 9, Attack: 13, Defense: 8, Special Attack: 9, Special Defense: 9, Speed: 13}
   abilities: {basic: [technician], advanced: [ambush, run-away, copy-master], high: [fade-away]}
   evolution: [{stage: 1, species: Marshadow}]
+  height: 2’ 4” / 0.7m
+  size: Small
+  weight: 48.9 lbs. / 22.2kg
+  weightClass: 2
   genderRatio: Genderless
   eggGroups: []
   diet: [Nullivore]
@@ -341,7 +345,7 @@
   evolution: [{stage: 1, species: Zamazenta}]
   height: 9’ 6” / 2.9m
   size: Huge
-  weight: 463 lbs. / 210kg
+  weight: 1730.6 lbs. / 785kg
   weightClass: 6
   genderRatio: Genderless
   eggGroups: []
@@ -430,7 +434,7 @@
   baseStats: {HP: 8, Attack: 13, Defense: 6, Special Attack: 4, Special Defense: 8, Speed: 12}
   abilities: {basic: [pressure, prime-fury], advanced: [ambush, poison-touch], high: [tough-claws]}
   evolution: [{stage: 1, species: Sneasel, form: Hisui}, {stage: 2, species: Sneasler, minLevel: 30}]
-  height: 4’ 3” / 1. 3m
+  height: 4’ 3” / 1.3m
   size: Medium
   weight: 94.8 lbs. / 43kg
   weightClass: 3

@@ -293,7 +293,7 @@
   activation: Static
   keywords: [Defensive]
   effect: >-
-    The user’s Combat Stages may not be lowered by the effect of foes’ Feautres, Abilities, or Moves. Status Affictions may
+    The user’s Combat Stages may not be lowered by the effect of foes’ Features, Abilities, or Moves. Status Afflictions may
     still alter their Combat Stages. Defensive.
   sourcePage: "313"
 
@@ -2595,7 +2595,7 @@
   activation: Static
   effect: >-
     Moves with a Damage Base of 6 or lower have their Damage Base increased by +2. This bonus always applies to Moves with
-    the Double Strike or Fivestrike Keywords.
+    the Double Strike or Five Strike Keywords.
   sourcePage: "332"
 
 - id: telepathy

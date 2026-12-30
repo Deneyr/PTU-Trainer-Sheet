@@ -191,7 +191,7 @@
   evolution: [{stage: 1, species: Guzzlord}]
   height: 18’ 1” / 5.5m
   size: Huge
-  weight: 1957.7 lbs. / 888.8kg
+  weight: 1957.7 lbs. / 888kg
   weightClass: 6
   genderRatio: Genderless
   eggGroups: []
@@ -426,7 +426,7 @@
   baseStats: {HP: 10, Attack: 14, Defense: 12, Special Attack: 6, Special Defense: 9, Speed: 5}
   abilities: {basic: [defiant, pressure], advanced: [sharpness, supreme-overlord], high: [parry]}
   evolution: [{stage: 1, species: Pawniard}, {stage: 2, species: Bisharp, minLevel: 25}, {stage: 3, species: Kingambit, minLevel: 35}]
-  height: 6’ 7'' / 2.0m
+  height: 6’ 7” / 2.0m
   size: Large
   weight: 264.6 lbs. / 120.0kg
   weightClass: 4

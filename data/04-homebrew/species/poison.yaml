@@ -98,7 +98,7 @@
   evolution: [{stage: 1, species: Mareanie}, {stage: 2, species: Toxapex, minLevel: 35}]
   height: 1’ 4” / 0.4m
   size: Small
-  weight: 17.6 lbs. / 0.2kg
+  weight: 17.6 lbs. / 8.0kg
   weightClass: 1
   genderRatio: 50
   eggGroups: [Water 1]
@@ -395,7 +395,7 @@
   baseStats: {HP: 9, Attack: 13, Defense: 12, Special Attack: 6, Special Defense: 7, Speed: 8}
   abilities: {basic: [poison-touch], advanced: [guard-dog, bully, cruelty], high: [toxic-chain]}
   evolution: [{stage: 1, species: Okidogi}]
-  height: 5’ 11' / 1.8m
+  height: 5’ 11” / 1.8m
   size: Medium
   weight: 203.3 lbs. / 92.2kg
   weightClass: 4
@@ -417,9 +417,9 @@
   baseStats: {HP: 9, Attack: 7, Defense: 7, Special Attack: 13, Special Defense: 9, Speed: 11}
   abilities: {basic: [poison-touch], advanced: [frisk, prankster, cruelty], high: [toxic-chain]}
   evolution: [{stage: 1, species: Munkidori}]
-  height: 3’ 03' / 1.0m
+  height: 3’ 03” / 1.0m
   size: Small
-  weight: "26,9 lbs. / 12.2kg"
+  weight: 26.9 lbs. / 12.2kg
   weightClass: 2
   genderRatio: 100
   eggGroups: [Undiscovered]
@@ -439,9 +439,9 @@
   baseStats: {HP: 9, Attack: 9, Defense: 8, Special Attack: 7, Special Defense: 13, Speed: 10}
   abilities: {basic: [poison-touch], advanced: [technician, dazzling, cruelty], high: [toxic-chain]}
   evolution: [{stage: 1, species: Fezandipiti}]
-  height: 4’ 07' / 1.4m
+  height: 4’ 07” / 1.4m
   size: Medium
-  weight: "66,4 lbs. / 30.1kg"
+  weight: 66.4 lbs. / 30.1kg
   weightClass: 3
   genderRatio: 100
   eggGroups: [Undiscovered]
@@ -461,7 +461,7 @@
   baseStats: {HP: 9, Attack: 9, Defense: 16, Special Attack: 9, Special Defense: 9, Speed: 9}
   abilities: {basic: [poison-puppeteer], advanced: [levitate, prankster, shell-armor], high: [corrosion]}
   evolution: [{stage: 1, species: Pecharunt}]
-  height: 1’ 0' / 0.3m
+  height: 1’ 0” / 0.3m
   size: Small
   weight: 0.7 lbs. / 0.3kg
   weightClass: 1

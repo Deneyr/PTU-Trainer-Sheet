@@ -8,7 +8,7 @@ classFeatures:
     tags: []
     activation: X AP – Swift Action
     target: Up to three allied Pokémon or Trainers
-    effect: The targets are Cheered for 1 full round. While Cheered, the target’s Combat Stages cannot be lowered by Foes’ attacks, Abilities, or Features. This Feature costs 0 AP if the triggering effect affects only one ally, and costs 1 AP if it affects two or more. You may use Cheers as a Free Action when you use [Orders], but if you do, Cheers affects only the targets of the [Orders].
+    effect: The targets are Cheered for 1 full round. While Cheered, the target’s Combat Stages cannot be lowered by Foes’ attacks, Abilities, or Features. This Feature costs 0 AP if this Feature affects only one ally, and costs 1 AP if it affects two or more. You may use Cheers as a Free Action when you use [Orders], but if you do, Cheers affects only the targets of the [Orders].
     prerequisites: Cheerleader
     relations:
       requires:

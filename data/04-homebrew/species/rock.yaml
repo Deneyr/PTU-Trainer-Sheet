@@ -211,7 +211,7 @@
   height: 3’ 11” / 1.2m
   size: Medium
   weight: 122.4 lbs. / 55.5kg
-  weightClass: 3
+  weightClass: 4
   genderRatio: Genderless
   eggGroups: []
   diet: [Nullivore]
@@ -231,7 +231,7 @@
   evolution: [{stage: 1, species: Stakataka}]
   height: 18’ 1” / 5.5m
   size: Huge
-  weight: 1087.8 lbs. / 820kg
+  weight: 1807.8 lbs. / 820kg
   weightClass: 6
   genderRatio: Genderless
   eggGroups: []
@@ -318,8 +318,8 @@
   evolution: [{stage: 1, species: Stonjourner}]
   height: 8’ 2” / 2.5m
   size: Large
-  weight: 1146 .4 lbs. / 520kg
-  weightClass: 5
+  weight: 1146.4 lbs. / 520kg
+  weightClass: 6
   genderRatio: 50
   eggGroups: [Mineral]
   diet: [Terravore]
@@ -444,7 +444,7 @@
   baseStats: {HP: 9, Attack: 12, Defense: 8, Special Attack: 7, Special Defense: 11, Speed: 12}
   abilities: {basic: [quark-drive], advanced: [thrust, tower-shield, justified], high: [sharpness]}
   evolution: [{stage: 1, species: Iron Boulder}]
-  height: 4’ 11'' / 1.5m
+  height: 4’ 11” / 1.5m
   size: Large
   weight: 358.2 lbs. / 162.5kg
   weightClass: 5

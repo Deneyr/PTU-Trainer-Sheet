@@ -36,6 +36,8 @@ Agreed with the user, one lot at a time. Each leaves the site ready to publish.
    3. Done (v0.4.209): the prerequisites (`app/prerequisites.js`). `prerequisite-engine.js` says what a context must give, and has the conditions of an element at a Rank, their links, the waivers, the count of [Tag] Features and the Types of the Type-Linked Classes; `feature-engine.js` has `givesFeature`. The context itself still reads `state`, through a dozen functions of `app/` that all read it: building it from a given Trainer would mean rewriting them all, and `asTrainerAt()` still sets `state` back for a moment. Not planned.
    4. Done (v0.4.210): the rules of the view of a Pokémon (`app/pokemon/view.js`), in `pokemon-engine.js`: what the Features of the Trainer and the Poké Edges give it, its figures, what it learns, its Capabilities and what prerequisites read of it. `app/pokemon/view.js` finds in the catalogue and the Trainer what they need. The conversion of an imported file is in `pokemon-import-engine.js`, apart from the rules: it follows the format of another site.
 
+Small display defect: the rules of an element changed by two entries of the same pack, such as Air Cutter or Slash in the homebrew, say “Changed by Homebrew” twice.
+
 Lots 2 and 4 must change next to nothing on the screen. A visual choice outside the defects listed here is shown to the user first. Saves and rules are not touched.
 
 Three guidelines for each lot, from the user: avoid regressions, keep the site as fast, and make the code easy to read for a person or an AI, with comments.

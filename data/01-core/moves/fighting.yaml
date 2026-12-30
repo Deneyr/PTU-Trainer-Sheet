@@ -306,7 +306,7 @@
   range: Self, Interrupt, Shield, Trigger
   effect: >-
     If the user or an adjacent ally is hit by a damaging attack, the user may use Mat Block. The attack instead does not hit
-    any targets, and it deals no damage and no has effects. You may only use Mat Block during the first round of an
+    any targets, and it deals no damage and has no effects. You may only use Mat Block during the first round of an
     encounter.
   contestType: Tough
   contestEffect: Reflective Appeal

@@ -10,7 +10,7 @@
   evolution: [{stage: 1, species: Palkia}]
   height: 20’ 8” / 6.3m
   size: Gigantic
-  weight: 1452 .8 lbs. / 659kg
+  weight: 1452.8 lbs. / 659kg
   weightClass: 6
   genderRatio: Genderless
   eggGroups: []
@@ -94,6 +94,10 @@
   baseStats: {HP: 8, Attack: 7, Defense: 7, Special Attack: 13, Special Defense: 12, Speed: 6}
   abilities: {basic: [swift-swim, torrent], advanced: [liquid-voice, drown-out], high: [wash-away]}
   evolution: [{stage: 1, species: Popplio}, {stage: 2, species: Brionne, minLevel: 15}, {stage: 3, species: Primarina, minLevel: 30}]
+  height: 5’ 11” / 1.8m
+  size: Medium
+  weight: 97 lbs. / 44kg
+  weightClass: 3
   genderRatio: 87.5
   eggGroups: [Water 1, Field]
   diet: [Omnivore]
@@ -138,7 +142,7 @@
   height: 26’ 11” / 8.2m
   size: Huge
   weight: 173.3 lbs. / 78.6kg
-  weightClass: 3
+  weightClass: 4
   genderRatio: 50
   eggGroups: [Water 2]
   diet: [Herbivore]
@@ -423,8 +427,8 @@
   evolution: [{stage: 1, species: Dracovish}]
   height: 7’ 7” / 2.3m
   size: Large
-  weight: 418.9 lbs. / 190kg
-  weightClass: 5
+  weight: 474.0 lbs. / 215kg
+  weightClass: 6
   genderRatio: Genderless
   eggGroups: []
   diet: [Carnivore]

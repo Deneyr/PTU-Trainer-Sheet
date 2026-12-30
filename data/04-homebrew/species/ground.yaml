@@ -208,7 +208,7 @@
   baseStats: {HP: 6, Attack: 10, Defense: 15, Special Attack: 5, Special Defense: 11, Speed: 3}
   abilities: {basic: [wandering-spirit], advanced: [sand-force, interference, sturdy], high: [cursed-body]}
   evolution: [{stage: 1, species: Yamask, form: Galar}, {stage: 2, species: Runerigus, minLevel: 30}]
-  height: 5’ 3” / 1. 6m
+  height: 5’ 3” / 1.6m
   size: Medium
   weight: 146.8 lbs. / 66.6kg
   weightClass: 4

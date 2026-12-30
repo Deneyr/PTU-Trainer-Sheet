@@ -54,11 +54,10 @@
 
 - id: comatose
   name: Comatose
-  activation: At-Will – Shift Action
+  activation: At-Will – Standard Action
   effect: |-
     The user falls Asleep, and regains a Tick of Hit Points.
     Bonus: The user may act normally while Asleep and ignores all other penalties from being Asleep. While Asleep, the user does not make Save Checks to wake up, and wakes up from being hit only if they want to.
-  dataNote: "Its source prints “Move Action”, an action that doesn’t exist: it is read as a Shift Action."
 
 - id: corrosion
   name: Corrosion
@@ -479,7 +478,7 @@
 - id: stakeout
   name: Stakeout
   activation: Static
-  effect: The user gains a +2d6+4 bonus on damage rolls against foes that were released from a Pokéball or entered the encounter since the user’s last turn.
+  effect: The user gains a +2d6+4 bonus on damage rolls against foes that were released from a Poké Ball or entered the encounter since the user’s last turn.
 
 - id: stalwart
   name: Stalwart
@@ -787,7 +786,7 @@
 - id: protosynthesis
   name: Protosynthesis
   activation: Static
-  effect: While in Sunny Weather or under 50% max hitpoints, the user receives +1 Combat Stage in their highest non-HP stat.
+  effect: While in Sunny Weather or under 50% max Hit Points, the user receives +1 Combat Stage in their highest non-HP stat.
 
 - id: purifying-salt
   name: Purifying Salt
@@ -798,7 +797,7 @@
 - id: quark-drive
   name: Quark Drive
   activation: Static
-  effect: While in Electric Terrain or under 50% max hitpoints, the user receives +1 Combat Stage in their highest non-HP stat.
+  effect: While in Electric Terrain or under 50% max Hit Points, the user receives +1 Combat Stage in their highest non-HP stat.
 
 - id: quill-and-rock
   name: Quill & Rock

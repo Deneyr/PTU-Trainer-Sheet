@@ -7,7 +7,7 @@
   baseStats: {HP: 6, Attack: 8, Defense: 5, Special Attack: 7, Special Defense: 5, Speed: 6}
   abilities: {basic: [intimidate, flash-fire], advanced: [justified, teamwork], high: [rock-head]}
   evolution: [{stage: 1, species: Growlithe, form: Hisui}, {stage: 2, species: Arcanine, form: Hisui, minLevel: 25}]
-  height: 2’ 7” / 0. 8m
+  height: 2’ 7” / 0.8m
   size: Small
   weight: 50.0 lbs. / 22.7kg
   weightClass: 2
@@ -53,7 +53,7 @@
   baseStats: {HP: 7, Attack: 8, Defense: 8, Special Attack: 12, Special Defense: 9, Speed: 10}
   abilities: {basic: [blaze, healer], advanced: [heat-mirage, blessed-touch], high: [flash-fire]}
   evolution: [{stage: 1, species: Cyndaquil}, {stage: 2, species: Quilava, minLevel: 15}, {stage: 3, species: Typhlosion, form: Hisui, minLevel: 30}]
-  height: 5’ 3” / 1. 6m
+  height: 5’ 3” / 1.6m
   size: Medium
   weight: 153.9 lbs. / 69.8kg
   weightClass: 4
@@ -486,7 +486,7 @@
   baseStats: {HP: 11, Attack: 12, Defense: 12, Special Attack: 7, Special Defense: 9, Speed: 9}
   abilities: {basic: [protosynthesis], advanced: [pressure, weird-power, tower-shield], high: [absorb-force]}
   evolution: [{stage: 1, species: Gouging Fire}]
-  height: 11’ 06'' / 3.5m
+  height: 11’ 06” / 3.5m
   size: Huge
   weight: 1300.7 lbs. / 590.0kg
   weightClass: 6

@@ -32,7 +32,7 @@
   evolution: [{stage: 1, species: Zorua, form: Hisui}, {stage: 2, species: Zoroark, form: Hisui, minLevel: 30}]
   height: 5’ 3” / 1.6m
   size: Medium
-  weight: 178.8 lbs. / 81.1kg
+  weight: 160.9 lbs. / 73kg
   weightClass: 4
   genderRatio: 87.5
   eggGroups: [Field]
@@ -53,7 +53,7 @@
   baseStats: {HP: 11, Attack: 8, Defense: 7, Special Attack: 11, Special Defense: 7, Speed: 7}
   abilities: {basic: [keen-eye, sheer-force], advanced: [defiant, psionic-screech], high: [psychic-surge]}
   evolution: [{stage: 1, species: Rufflet}, {stage: 2, species: Braviary, form: Hisui, minLevel: 30}]
-  height: 5’ 7” / 1. 7m
+  height: 5’ 7” / 1.7m
   size: Medium
   weight: 95.7 lbs. / 43.4kg
   weightClass: 3
@@ -143,7 +143,7 @@
   evolution: [{stage: 1, species: Yungoos}, {stage: 2, species: Gumshoos, minLevel: 20}]
   height: 1’ 4” / 0.4m
   size: Small
-  weight: 12.2 lbs. / 6kg
+  weight: 13.2 lbs. / 6kg
   weightClass: 1
   genderRatio: 50
   eggGroups: [Field]
@@ -274,7 +274,7 @@
   evolution: [{stage: 1, species: "Type: Null"}, {stage: 2, species: Silvally, minLevel: 30}]
   height: 7’ 7” / 2.3m
   size: Large
-  weight: 221.1 lbs. / 100.5kg
+  weight: 221.6 lbs. / 100.5kg
   weightClass: 5
   genderRatio: Genderless
   eggGroups: []
@@ -425,9 +425,9 @@
   baseStats: {HP: 10, Attack: 10, Defense: 7, Special Attack: 10, Special Defense: 8, Speed: 7}
   abilities: {basic: [hypnotic, probability-control], advanced: [frisk, intimidate], high: [sap-sipper]}
   evolution: [{stage: 1, species: Stantler}, {stage: 2, species: Wyrdeer, minLevel: 25}]
-  height: 5’ 11” / 1. 8m
+  height: 5’ 11” / 1.8m
   size: Medium
-  weight: 209. 7 lbs. / 95.1kg
+  weight: 209.7 lbs. / 95.1kg
   weightClass: 4
   genderRatio: 50
   eggGroups: [Field]
@@ -469,7 +469,7 @@
   baseStats: {HP: 11, Attack: 7, Defense: 12, Special Attack: 14, Special Defense: 7, Speed: 5}
   abilities: {basic: [guts, bulletproof], advanced: [mud-dweller, frighten], high: [minds-eye]}
   evolution: [{stage: 1, species: Teddiursa}, {stage: 2, species: Ursaring, minLevel: 20}, {stage: 3, species: Ursaluna (Bloodmoon), minLevel: 35}]
-  height: 8’ 10' / 2.7m
+  height: 8’ 10” / 2.7m
   size: Large
   weight: 727.5 lbs. / 333kg
   weightClass: 6
@@ -660,7 +660,7 @@
   baseStats: {HP: 10, Attack: 10, Defense: 11, Special Attack: 11, Special Defense: 11, Speed: 9}
   abilities: {basic: [tera-shell], advanced: [stellar-blast, weird-power, shell-armor], high: [teraform-zero]}
   evolution: [{stage: 1, species: Terapagos}]
-  height: 1’ 0'' / 0.3m
+  height: 1’ 0” / 0.3m
   size: Small
   weight: 35.3 lbs. / 16.0kg
   weightClass: 2

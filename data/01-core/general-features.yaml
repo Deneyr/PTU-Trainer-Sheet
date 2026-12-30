@@ -454,7 +454,7 @@
     Ball Tool Box.
   sourcePage: "64"
   sourceSection: Other Features
-  prerequisites: Basic Balls, Poké Ball Repair, Expert Technology
+  prerequisites: Basic Balls, Poké Ball Repair, Expert Technology Education
   relations:
     requires:
       - edge: basic-balls

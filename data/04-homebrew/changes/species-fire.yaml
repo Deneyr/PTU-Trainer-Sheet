@@ -266,6 +266,7 @@ changes:
   - type: species
     id: litleo
     set:
+      weightClass: 2
       levelUpMoves: {1: [leer, tackle], 5: [ember], 8: [work-up], 11: [headbutt], 15: [noble-roar], 20: [take-down], 23: [fire-fang], 28: [endeavor], 33: [echoed-voice], 36: [flamethrower], 39: [crunch], 43: [hyper-voice], 46: [incinerate], 50: [overheat]}
       tmMoves: [acrobatics, attract, body-slam, bulldoze, confide, crunch, dark-pulse, dig, double-edge, double-team, echoed-voice, endeavor, endure, facade, fire-blast, fire-fang, fire-spin, flame-charge, flamethrower, flare-blitz, frustration, heat-wave, helping-hand, hidden-power, hyper-voice, incinerate, mud-slap, overheat, payback, protect, psychic-fangs, rain-dance, rest, retaliate, return, roar, rock-smash, round, secret-power, sleep-talk, snarl, solar-beam, strength, substitute, sunny-day, swagger, swift, take-down, taunt, tera-blast, thief, thunder-fang, toxic, trailblaze, wild-charge, will-o-wisp, work-up]
       eggMoves: [entrainment, fire-spin, flare-blitz, snatch, yawn]

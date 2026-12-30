@@ -557,7 +557,7 @@
   types: [Normal]
   baseStats: {HP: 7, Attack: 6, Defense: 7, Special Attack: 9, Special Defense: 8, Speed: 4}
   abilities: {basic: [download, trace], advanced: [analytic, tolerance], high: [targeting-system]}
-  evolution: [{stage: 1, species: Porygon}, {stage: 2, species: Porygon2, minLevel: 10, condition: Holding UpGrade, item: up-grade}, {stage: 3, species: Porygon-Z, minLevel: 25, condition: Holding Dubious Disc, item: dubious-disc}]
+  evolution: [{stage: 1, species: Porygon}, {stage: 2, species: Porygon2, minLevel: 10, condition: Holding Up-Grade, item: up-grade}, {stage: 3, species: Porygon-Z, minLevel: 25, condition: Holding Dubious Disc, item: dubious-disc}]
   height: 2’ 7” / 0.8m
   size: Small
   weight: 80.5 lbs. / 36.5kg
@@ -579,7 +579,7 @@
   types: [Normal]
   baseStats: {HP: 9, Attack: 8, Defense: 9, Special Attack: 11, Special Defense: 10, Speed: 6}
   abilities: {basic: [download, trace], advanced: [analytic, tolerance], high: [targeting-system]}
-  evolution: [{stage: 1, species: Porygon}, {stage: 2, species: Porygon2, minLevel: 10, condition: Holding UpGrade, item: up-grade}, {stage: 3, species: Porygon-Z, minLevel: 25, condition: Holding Dubious Disc, item: dubious-disc}]
+  evolution: [{stage: 1, species: Porygon}, {stage: 2, species: Porygon2, minLevel: 10, condition: Holding Up-Grade, item: up-grade}, {stage: 3, species: Porygon-Z, minLevel: 25, condition: Holding Dubious Disc, item: dubious-disc}]
   height: 2’ 0” / 0.6m
   size: Small
   weight: 71.7 lbs. / 32.5kg
@@ -602,7 +602,7 @@
   types: [Normal]
   baseStats: {HP: 9, Attack: 8, Defense: 7, Special Attack: 14, Special Defense: 8, Speed: 9}
   abilities: {basic: [download, trace], advanced: [analytic, tolerance], high: [targeting-system]}
-  evolution: [{stage: 1, species: Porygon}, {stage: 2, species: Porygon2, minLevel: 10, condition: Holding UpGrade, item: up-grade}, {stage: 3, species: Porygon-Z, minLevel: 25, condition: Holding Dubious Disc, item: dubious-disc}]
+  evolution: [{stage: 1, species: Porygon}, {stage: 2, species: Porygon2, minLevel: 10, condition: Holding Up-Grade, item: up-grade}, {stage: 3, species: Porygon-Z, minLevel: 25, condition: Holding Dubious Disc, item: dubious-disc}]
   height: 2’ 11” / 0.9m
   size: Small
   weight: 75 lbs. / 34kg

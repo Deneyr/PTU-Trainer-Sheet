@@ -15,12 +15,12 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 ## Once Trainers record their own Moves
 
 - **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count once they are marked LEARNED FOR GOOD, and the sheet can't tell their Frequency.
-- **Soul Investment** (GoT p. 54) adds one Novice and one Expert Arcane Weapon Move to the weapon while it is Bound. One Adept and one Master in the homebrew.
+- **Soul Investment** (GoT p. 54) adds one Novice and one Expert Arcane Weapon Move to the weapon while it is Bound. The homebrew still prints “one Adept and one Master”, Ranks that no Arcane Weapon Move has: the sheet keeps the book’s words until its author answers.
 - **Rune Master** (homebrew): a second instance of Hidden Power with 3 Rune Master Features, and a third with 5.
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
 - **Signature Move** (Core p. 63): the chosen Move goes up one Frequency step. The card still shows the printed Frequency.
 - **Tutoring** (Core p. 59): record the Moves Mastered, one each time it is taken, with their 3 uses. The sheet offers every Move the Pokémon can learn.
-- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Arcane Weapon Move chosen is free text. Arcane Weapon Moves are Novice or Expert in GoT (pp. 44–45). The homebrew makes them Adept and Master (decided by the user), and the sheet gives them at those Ranks. Add the Move to those of the Trainer when they wield a Weapon of its type.
+- **Expanded Repertoire** (homebrew Edge): the Adept Weapon or Novice Arcane Weapon Move chosen is free text. Add the Move to those of the Trainer when they wield a Weapon of its type.
 - **Ninja’s Arsenal** (homebrew): the Trainer counts as knowing Smokescreen, Spikes and Toxic Spikes for Features and prerequisites, without learning them.
 - **Moves for a time**, marked `temporary` in `grants`: Seed Bag, for the day (Core p. 143), and Natural Fighter, by terrain (Core p. 149). They are only shown in the rules.
 
@@ -61,7 +61,6 @@ The reference names them, but gives no rules for them. Each is a placeholder in 
 - **Defensive Hacking** (Edge): its “Datajack Augmentation” is met by a Datajack in the inventory, as the sheet doesn’t track the Augmentations installed.
 - **Pokébots** and their Parts (Engineer Research Field), **Augmentations** (Upgrader Research Field), **Cap Cannon** and its ammunition (Capsule Science).
 - **Poké Ball Modifications** (Poké Ball Mods): not even their names.
-- **I Am Error** (Glitch Bender): its chart of Status Afflictions.
 - **Study Points** (Bookworm, Researcher): 2, plus 1 for each other General Research Feature. They replace the Action Points Drained to study Books.
 
 ## Equipped gear: what remains

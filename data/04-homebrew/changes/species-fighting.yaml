@@ -37,6 +37,8 @@ changes:
   - type: species
     id: gurdurr
     set:
+      evolution: [{stage: 1, species: Timburr}, {stage: 2, species: Gurdurr, minLevel: 25}, {stage: 3, species: Conkeldurr, minLevel: 40}]
+      dataNote: Its own entry gives Level 25 for Gurdurr, and those of Timburr and Conkeldurr Level 20. The entry of Timburr decides when it evolves.
       levelUpMoves: {1: [leer, pound], 4: [focus-energy], 8: [bide], 12: [low-kick], 16: [bulk-up, rock-throw], 20: [rock-slide, wake-up-slap], 24: [chip-away, slam], 30: [scary-face], 36: [dynamic-punch], 42: [hammer-arm], 48: [stone-edge], 53: [focus-punch], 54: [superpower]}
       tmMoves: [attract, brick-break, brutal-swing, bulk-up, close-combat, coaching, confide, curse, dig, double-edge, double-team, drain-punch, endure, facade, fire-punch, fling, focus-blast, focus-energy, focus-punch, frustration, grass-knot, helping-hand, hidden-power, high-horsepower, ice-punch, knock-off, low-kick, low-sweep, mega-kick, mega-punch, payback, poison-jab, power-up-punch, protect, rain-dance, rest, retaliate, return, revenge, reversal, rock-slide, rock-smash, rock-tomb, round, scary-face, secret-power, sleep-talk, smack-down, snore, stone-edge, strength, substitute, sunny-day, superpower, swagger, take-down, taunt, tera-blast, thief, thunder-punch, toxic, work-up]
       tutorMoves: [block, coaching, drain-punch, fire-punch, focus-punch, helping-hand, ice-punch, knock-off, low-kick, sleep-talk, snore, superpower, thunder-punch]
