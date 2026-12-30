@@ -115,10 +115,37 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(below(identity, funds) && below(funds, bag) && below(bag, notes));
   });
 
+  await t.test('the bag shows the items under their category, and the field offers those of the tab', async () => {
+    await open('itemsGear', 1440);
+    const click = selector => site.run(`document.querySelector('${selector}').click();undefined`), count = selector => site.run(`document.querySelectorAll('${selector}').length`);
+    const items = await site.run('state.equipmentInventory.length'), offered = await site.run("$('bagItemNames').options.length");
+    assert.deepEqual([await count('.bag-list .deck-card'), await count('.bag-tabs .deck-tab'), await count('.bag-group')], [items, 8, 6]);
+    // The categories are on one line, on a band that stands apart from the items.
+    const tabs = await places('.bag-tabs .deck-tab:first-child', '.bag-tabs .deck-tab:last-child', '.bag-tabs', '.bag-list .deck-card');
+    assert.ok(beside(tabs[0], tabs[1]) && below(tabs[2], tabs[3]));
+    await click('[data-deck-category=medicine]');
+    assert.deepEqual([await count('.bag-list .deck-card'), await count('.bag-group'), await count('.bag-list .is-used-up')], [3, 0, 1]);
+    assert.ok(await site.run("$('bagItemNames').options.length") < offered / 4);
+    assert.equal(await site.run("$('inventoryAddLabel').textContent"), 'ITEM · MEDICINE');
+    // Raising a quantity keeps the focus on its button, and an item used up comes back.
+    await site.run("document.querySelector('.is-used-up [data-inventory-step=\"1\"]').focus()");
+    await click('.is-used-up [data-inventory-step="1"]');
+    assert.deepEqual([await count('.bag-list .is-used-up'), await site.run('document.activeElement.dataset.inventoryStep')], [0, '1']);
+    await click('.bag-list .deck-card-head');
+    assert.match(await site.run("document.querySelector('.bag-list .deck-details').textContent"), /Heals 20 Hit Points[\s\S]*\$200/);
+    // A picture that can't be loaded leaves its icon.
+    await site.run("document.querySelector('.bag-list .gear-picture').dispatchEvent(new Event('error'))");
+    assert.ok(await site.run("document.querySelector('.bag-list .deck-medal .game-icon').getClientRects().length"));
+    await open('itemsGear', 390);
+    const [first, fourth, fifth] = await places('.bag-tabs .deck-tab:nth-child(1)', '.bag-tabs .deck-tab:nth-child(4)', '.bag-tabs .deck-tab:nth-child(5)');
+    assert.ok(beside(first, fourth) && below(first, fifth), 'two lines of categories on a phone');
+    await site.load(trainer);
+  });
+
   await t.test('nothing is cut off in the tabs, and their text is large enough', async () => {
     const problems = [];
     // A long effect may be cut in the card of a socket: the list under the board has it whole.
-    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-drop-hint,.socket-face,.gear-side *,.gear-labels :not(.socket-face *),.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy :not(.slot-gauge-marks),.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.inventory-category-tab,.inventory-item p,.funds-panel button,.funds-summary *')]
+    const cut = `[...document.querySelectorAll('.system-nav a,.card-title,.skill-name,.skill-dice,.skill-rank-readout,.derived-group-title,.derived-metric span,.class-subtitle,.portrait-name-input,.equipment-panel-head h2,.equipment-drop-hint,.socket-face,.gear-side *,.gear-labels :not(.socket-face *),.party-deck-slot *,.pokemon-storage-entry strong,.pokemon-card-title,.pokemon-stat-row strong,.vital-value,.class-tab-copy :not(.slot-gauge-marks),.class-header-copy *,.class-card-prereq,.build-group-head *,.build-card *,.slot-gauge>:not(.slot-gauge-marks),.deck-tab :not(.visually-hidden),.deck-copy :is(small,strong,b),.deck-details *,.rank-chain *,.funds-panel button,.funds-summary *')]
       .filter(element=>element.getClientRects().length&&element.scrollWidth>element.clientWidth+1).map(element=>element.textContent||element.value)`;
     const small = `[...document.querySelectorAll('.dashboard *')].filter(element=>element.getClientRects().length&&[...element.childNodes].some(node=>node.nodeType===3&&node.data.trim())
       &&parseFloat(getComputedStyle(element).fontSize)<11).map(element=>element.className+': '+element.textContent.trim())`;
@@ -384,7 +411,7 @@ test('the page in a browser', { skip }, async t => {
     for (const [tab, selector, size] of [
       ['trainerHud', '.system-nav a', 13], ['trainerHud', '.skill-name', 13], ['trainerHud', '.skill-rank-readout', 11], ['trainerHud', '.derived-metric span', 12], ['trainerHud', '.derived-group-title', 12],
       ['trainerClasses', '.tree-node-state', 11], ['trainerClasses', '.tree-node-activation', 11], ['skillsAndEdges', '.deck-line', 13],
-      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.socket-copy small', 11], ['equipmentMoves', '.socket-copy strong', 13], ['itemsGear', '.inventory-category-tab', 13]
+      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.socket-copy small', 11], ['equipmentMoves', '.socket-copy strong', 13], ['itemsGear', '.bag-tabs .deck-tab', 13]
     ]) for (const width of [1440, 390]) {
       await open(tab, width);
       const found = parseFloat((await style(selector, 'fontSize')).fontSize);
@@ -492,7 +519,7 @@ test('the page in a browser', { skip }, async t => {
     await site.run("window.cardsBefore=structuredClone(state.equipmentCards);openEquipmentEditor('gear-5')");
     assert.deepEqual(await shown(), ['#icon-boots', '']);
     await write('equipmentEditorItem', 'Go-Goggles');
-    assert.equal((await shown())[1], 'https://raw.gith', 'the picture of the item');
+    assert.equal((await shown())[1], 'https://cdn.jsde', 'the picture of the item');
     await write('equipmentEditorItem', '');
     await site.run("document.querySelector('[data-editor-look=gallery]').click();document.querySelector('[data-editor-icon=feather]').click()");
     assert.deepEqual(await shown(), ['#icon-feather', '']);
@@ -691,6 +718,7 @@ test('the page in a browser', { skip }, async t => {
     assert.equal(await site.run('state.notes[0].text'), 'First line\n');
     // A long name wraps in its field, but stays one line: Enter confirms it.
     const name = 'A strange stone that nobody could identify, found by the harbor';
+    await site.run("unfoldCard(String(state.equipmentInventory.findIndex(item=>!bookItem(item.name))),{dataset:{deck:'equipmentInventory'}});undefined");
     await enter('[data-inventory-name]', name);
     assert.deepEqual([await site.run(`state.equipmentInventory.some(item => item.name === ${JSON.stringify(name)})`), await focused()], [true, 'BODY']);
     const seen = `[...document.querySelectorAll('[data-inventory-name]')].find(field => field.value === ${JSON.stringify(name)})`;

@@ -52,12 +52,42 @@ test('the gear has icons for each category and kind of Weapon, and pictures for 
   assert.deepEqual(Object.keys(groups.weapons), plain(engine.PTUEquipmentEngine.WEAPON_TYPES));
   assert.deepEqual(Object.keys(groups.gearCategories), ['All', 'head', 'body', 'mainHand', 'offHand', 'feet', 'accessory', 'Own']);
   const worn = new Set(versions.flatMap(({ items }) => items.filter(({ slots }) => slots).map(({ id }) => id)));
-  assert.deepEqual([...Object.keys(groups.gear), ...sprites.items.ids].filter(id => !worn.has(id)), [], 'an id that nothing worn has');
+  assert.deepEqual(Object.keys(groups.gear).filter(id => !worn.has(id)), [], 'an id that nothing worn has');
   assert.equal(new Set(gallery).size, gallery.length, 'each icon is once in the gallery');
   const { pictureUrl } = engine.PTUItemEngine;
-  assert.match(pictureUrl(sprites, 'flame-orb'), /^https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/[0-9a-f]{40}\/sprites\/items\/flame-orb\.png$/);
-  assert.equal(pictureUrl(sprites, 'light-armor'), '');
-  assert.equal(pictureUrl(undefined, 'flame-orb'), '');
+  assert.match(pictureUrl(sprites, { id: 'flame-orb' }), /^https:\/\/cdn\.jsdelivr\.net\/gh\/PokeAPI\/sprites@[0-9a-f]{40}\/sprites\/items\/flame-orb\.png$/);
+  assert.equal(pictureUrl(sprites, { id: 'light-armor' }), '');
+  assert.equal(pictureUrl(undefined, { id: 'flame-orb' }), '');
+});
+
+test('every item has a picture or an icon, by its section when it has none of its own', () => {
+  const { groups } = readIcons(), { sprites } = window.PTU_CATALOG, items = versions.flatMap(version => version.items), ids = new Set(items.map(({ id }) => id));
+  const { ids: pictured, names, kinds, discs, categories } = sprites.items;
+  assert.deepEqual([...pictured, ...Object.keys(names), ...Object.keys(kinds), ...Object.keys(groups.items)].filter(id => !ids.has(id)), [], 'an id that no item has');
+  assert.equal(new Set(pictured).size, pictured.length, 'each item is once in the list');
+  const sections = new Set(versions.flatMap(version => version.itemSections.map(({ id }) => id)));
+  assert.deepEqual(Object.keys(groups.itemSections).sort(), [...sections].sort());
+  assert.deepEqual(Object.keys(groups.itemCategories), ['All', ...Object.keys(categories)]);
+  const moves = new Map(versions.flatMap(version => version.moves.map(move => [move.id, move.type])));
+  assert.deepEqual([...new Set(items.filter(({ move }) => move && !discs[moves.get(move)]).map(({ id }) => id))], [], 'a TM whose Type has no disc');
+});
+
+test('the picture of an item follows its kind, and that of a TM the Type of its Move', () => {
+  const engine = {};
+  vm.runInNewContext(fs.readFileSync('item-engine.js', 'utf8'), { window: engine });
+  const { findItem, pictureUrl, categoryPictureUrl } = engine.PTUItemEngine, { items, moves, sprites } = window.PTU_CATALOG;
+  const picture = name => {
+    const { item, kind } = findItem(items, name), moveType = moves.find(({ id }) => id === item.move)?.type;
+    return pictureUrl(sprites, { id: item.id, kind, moveType }).split('/').at(-1);
+  };
+  const expected = {
+    Potion: 'potion.png', 'Basic Ball': 'poke-ball.png', 'Old Rod': 'old-rod.png', 'Shard (blue)': 'blue-shard.png', 'Fossil (Kabuto)': 'dome-fossil.png',
+    'Type Plate (Fire)': 'flame-plate.png', 'TM 35': 'tm-fire.png', 'Shard (Orange)': '', 'Fossil (Pikachu)': '', 'Type Gem': '', Tent: ''
+  };
+  assert.deepEqual(Object.fromEntries(Object.keys(expected).map(name => [name, picture(name)])), expected);
+  assert.match(pictureUrl(sprites, { id: 'tm-76', moveType: 'Bug' }), /^https:\/\/raw\.githubusercontent\.com\/.*\/tm-bug\.png$/, 'jsDelivr refuses this one');
+  assert.match(categoryPictureUrl(sprites, 'food'), /oran-berry\.png$/);
+  assert.equal(categoryPictureUrl(undefined, 'food'), '');
 });
 
 test('the authors of the rules are named on the page, as on page 2 of both books', () => {

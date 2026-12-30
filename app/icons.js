@@ -7,6 +7,11 @@ function gameIcon(name){
  drawOnce(name);
  return name?`<svg class="game-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#icon-${name}"></use></svg>`:'';
 }
+// A picture over the icon that shows when it can't be loaded, or when there is none. isOwn: a picture of the player.
+function pictureOverIcon(url,icon,isOwn=false){
+ const look=classNames('gear-picture',isOwn&&'is-own'),attributes='alt="" decoding="sync" draggable="false" referrerpolicy="no-referrer"';
+ return (url&&!missingPictures.has(url)?`<img class="${look}" src="${esc(url)}" ${attributes}>`:'')+gameIcon(icon);
+}
 /* Each drawing is once in the page, and gameIcon() points to it, so that a list drawn again stays short. It is only added the first time
  * it is used: there are hundreds, and adding them all would slow the start of the page. Without a sheet, as in the tests, there is none. */
 function drawOnce(name){

@@ -151,7 +151,7 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 - Trainer profiles and personal wallpaper settings are stored in the current browser's local storage.
 - Export a JSON backup regularly. Clearing browser data or switching browsers/devices does not transfer the profile.
 - Import/export files are handled in the browser; this project does not send them to a server.
-- The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, and the icons of the Types and the pictures of some items from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. Without a connection, the icon of the Type shows instead.
+- The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, as those of the items, and the icons of the Types from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. Without a connection, the icon of the Type shows instead.
 - GitHub Pages is static hosting. Accounts, online synchronization and shared campaign storage would require a separate backend.
 - A public GitHub repository makes its committed source and assets visible to everyone. Never commit personal character sheets, secrets or private files.
 

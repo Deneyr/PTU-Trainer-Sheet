@@ -73,6 +73,7 @@ const trainer = {
   trainerMoves: [{ name: 'Tackle' }],
   equipmentInventory: [
     { name: 'Great Ball', category: 'pokeballs', quantity: 5 }, { name: 'Potion', category: 'medicine', quantity: 3 }, { name: 'Type Booster (Fire)', category: 'battle', quantity: 1 },
+    { name: 'Revive', category: 'medicine', quantity: 0 }, { name: 'Bandages', category: 'medicine', quantity: 4 }, { name: 'TM 35', category: 'tms', quantity: 1 },
     { name: 'Old Rod', category: 'keyItems', quantity: 1 }, { name: 'A strange stone that nobody could identify', category: 'resources', quantity: 1 }
   ],
   notes: [{ title: 'Session 12', text: 'Meet the professor at the harbor.\nBring the fossil.' }, { title: '', text: 'Ask about the missing boat.' }],

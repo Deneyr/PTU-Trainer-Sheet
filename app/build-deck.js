@@ -1,16 +1,18 @@
 /* What a list drawn as a deck shows: the slots used, a tab for each category, and cards that unfold in place. The Edges and the General
- * Features are two of them, and the gear cards (app/equipment/cards.js) use its parts. */
+ * Features are two of them. The gear cards (app/equipment/cards.js) and the bag (app/inventory.js) use its parts. */
 
 /* What the player looks at in each deck, which is never saved. category: the tab, `All` or a category of the book. open: the cards
- * unfolded, by what cardKey() gives, or by the id of a gear card. search: the text typed in the search of the gear cards. drawnFor: what
- * the field that adds an element was last drawn for. */
+ * unfolded, by what cardKey() gives, by the id of a gear card, or by the item of the bag. search: the text typed in the
+ * search of the gear cards. drawnFor: what the field that adds an element was last drawn for. */
 const deckView=()=>({category:'All',search:'',open:new Set(),drawnFor:''});
-const DECK_VIEWS={edges:deckView(),features:deckView(),gear:deckView()};
+const DECK_VIEWS={edges:deckView(),features:deckView(),gear:deckView(),equipmentInventory:deckView()};
+// How the decks that aren't lists of entries are drawn.
+const DECK_DRAWS={gear:()=>renderCustomEquipmentInventory(),equipmentInventory:()=>renderInventory()};
 // Draws again what the player looks at, the page staying where it is.
 function redrawDeck(type){
- if(type!=='gear'){renderEntries(type);return;}
+ if(!DECK_DRAWS[type]){renderEntries(type);return;}
  const scroll=captureRenderScroll();
- renderCustomEquipmentInventory();
+ DECK_DRAWS[type]();
  restoreRenderScroll(scroll);
 }
 
@@ -68,14 +70,15 @@ function noCards({category,label},unit){
 
 // ---------- The tabs
 
-/* tabs: [{category, label, icon, tone, entries, alert}], the first one with all of them. unit: what an entry is called. */
+/* tabs: [{category, label, icon, tone, entries, alert, art}], the first one with all of them. art: what is drawn instead of the icon.
+ * unit: what an entry is called. */
 function deckTabs(type,tabs,unit){
  const current=DECK_VIEWS[type].category;
- return `<div class="deck-tabs-track" role="group" aria-label="Categories">${tabs.map(({category,label,icon,tone,entries,alert})=>{
+ return `<div class="deck-tabs-track" role="group" aria-label="Categories">${tabs.map(({category,label,icon,tone,entries,alert,art})=>{
   const isCurrent=category===current;
   const mark=alert?'<b class="deck-alert" title="Something is wrong here">!<span class="visually-hidden"> to fix</span></b>':'';
   return `<button type="button" class="${classNames('deck-tab',`tone-${tone}`,isCurrent&&'is-active')}" data-deck-category="${esc(category)}"
-   data-deck="${type}" data-focus-key="${type}-tab-${esc(category)}" aria-pressed="${isCurrent}">${gameIcon(icon)}
+   data-deck="${type}" data-focus-key="${type}-tab-${esc(category)}" aria-pressed="${isCurrent}">${art||gameIcon(icon)}
    <span class="deck-tab-copy"><span>${esc(label)}${mark}</span><small>${entries.length} ${unit}${entries.length===1?'':'S'}</small></span></button>`;
  }).join('')}</div>`;
 }

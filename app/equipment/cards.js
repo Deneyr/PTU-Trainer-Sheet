@@ -118,9 +118,8 @@ function gearIcon({icon,itemId,weapon,categoryId}){
 }
 // The picture of the player or of the item, over the icon, which shows when it can't be loaded.
 function gearArt(card){
- const {pictureUrl}=window.PTUItemEngine,url=card.image||(!card.icon&&pictureUrl(rulesCatalog.sprites,card.itemId));
- const look=classNames('gear-picture',card.image&&'is-own'),attributes='alt="" decoding="sync" draggable="false" referrerpolicy="no-referrer"';
- return (url&&!missingPictures.has(url)?`<img class="${look}" src="${esc(url)}" ${attributes}>`:'')+gameIcon(gearIcon(card));
+ const ofItem=()=>window.PTUItemEngine.pictureUrl(rulesCatalog.sprites,{id:card.itemId,kind:card.itemVariant});
+ return pictureOverIcon(card.image||(!card.icon&&ofItem()),gearIcon(card),Boolean(card.image));
 }
 
 // ---------- The list of the cards: a deck (app/build-deck.js), with a tab for each category

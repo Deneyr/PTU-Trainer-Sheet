@@ -10,10 +10,13 @@
 # classes, classFeatures: by id. A Class Feature without an icon has the one of its Class, as the Feature that the Class itself gives.
 # gear: the items that can be worn, by id. One without an icon has that of its kind of Weapon (weapons), or else that of its category
 #   (gearCategories, by the id of the socket; Own: a category of the player). Some items also have a picture, in sprites.yaml.
+# items: the other items, by id. One without an icon has that of its kind of Weapon, or else that of its section (itemSections). What isn't in the
+#   books has the one of its category of the bag (itemCategories; All: the tab with all of them).
 # gallery: those that the player can choose for a card, sorted by what they show. Never remove one: a save can use it.
 interface:
   locked: lorc/padlock
   unlocked: delapouite/padlock-open
+  note: lorc/quill-ink
 edgeCategories:
   All: delapouite/stars-stack
   Skill: lorc/laurels
@@ -839,6 +842,124 @@ gear:
   pokeradar: lorc/radar-dish
   x-ray-goggles: delapouite/steampunk-goggles
   glitch-detection-crystal: lorc/crystal-cluster
+itemCategories:
+  All: lorc/knapsack
+  pokeballs: lorc/ball-glow
+  medicine: delapouite/medicines
+  food: delapouite/meal
+  battle: lorc/crossed-swords
+  tms: delapouite/compact-disc
+  resources: lorc/rune-stone
+  keyItems: lorc/key
+itemSections:
+  bandages: lorc/bandage-roll
+  class-items: lorc/swap-bag
+  combat-items: darkzaitzev/smoke-bomb
+  crafting: delapouite/toolbox
+  equipment: lorc/battle-gear
+  evolutionary-items: lorc/crystal-growth
+  held-items: lorc/gem-chain
+  medicines: delapouite/health-potion
+  miscellaneous-food: delapouite/meal
+  plants: delapouite/berry-bush
+  poke-balls: lorc/ball-glow
+  pokemon-toolkits: delapouite/incubator
+  refreshments: delapouite/water-bottle
+  repels: lorc/spray
+  snacks: lorc/wrapped-sweet
+  tms: delapouite/compact-disc
+  travel-gear: delapouite/school-bag
+  vitamins: delapouite/medicine-pills
+  weapons: lorc/broadsword
+  arcane-weapons: lorc/broadsword
+  alchemized-items: lorc/bubbling-flask
+  augmentations: delapouite/cpu
+  books: lorc/open-book
+  future-drugs: lorc/pill
+  poke-ball-accessories: lorc/gears
+  poke-ball-cases: delapouite/briefcase
+  pokebots: delapouite/mono-wheel-robot
+  sci-fi-gear: lorc/battle-gear
+items:
+  poultices: delapouite/powder-bag
+  salty-surprise: delapouite/chips-bag
+  spicy-wrap: delapouite/tacos
+  sour-candy: delapouite/candy-canes
+  dry-wafer: delapouite/cookie
+  bitter-treat: delapouite/cupcake
+  sweet-confection: lorc/cake-slice
+  hearty-meal: delapouite/hot-meal
+  super-bait: delapouite/worms
+  vile-bait: delapouite/worms
+  preserves: delapouite/honey-jar
+  restorative-patch: delapouite/arm-bandage
+  dust-trap: lorc/powder
+  tangle-trap: lorc/spider-web
+  slick-trap: lorc/grease-trap
+  abrasion-trap: lorc/wolf-trap
+  caltrops: delapouite/caltrops
+  toxic-caltrops: delapouite/caltrops
+  dream-mist: lorc/sleepy
+  magic-flute: delapouite/flute
+  pester-ball: lorc/potion-ball
+  chemistry-set: lorc/fizzing-flask
+  cooking-set: delapouite/camp-cooking-pot
+  dowsing-rod: delapouite/water-diviner-stick
+  poffin-mixer: delapouite/manual-juicer
+  portable-grower: delapouite/seedling
+  shard: lorc/crystal-cluster
+  poffin: delapouite/cupcake
+  light-armor: lorc/leather-vest
+  light-shield: lorc/bordered-shield
+  glue-cannon-charge: lorc/cannon
+  choice-item: lorc/medal
+  lagging-item: lorc/anvil
+  contest-accessory: delapouite/ring
+  contest-fashion: delapouite/bow-tie-ribbon
+  mega-stone: lorc/crystal-shine
+  pink-pearl: delapouite/pearl-necklace
+  baby-food: delapouite/baby-bottle
+  mulch: delapouite/fertilizer-bag
+  egg-warmer: lorc/egg-clutch
+  groomers-kit: lorc/comb
+  fossil: lorc/ammonite-fossil
+  super-soda-pop: lorc/square-bottle
+  sparkling-lemonade: delapouite/cut-lemon
+  pokedex: delapouite/notebook
+  bait: delapouite/worms
+  collection-jar: delapouite/covered-jar
+  first-aid-kit: delapouite/first-aid-kit
+  fishing-lure: delapouite/fishing-lure
+  saddle: delapouite/saddle
+  basic-rope: delapouite/rope-coil
+  utility-rope: delapouite/rope-coil
+  sturdy-rope: delapouite/rope-coil
+  sleeping-bag: delapouite/sleeping-bag
+  tent: delapouite/camping-tent
+  lighter: delapouite/lighter
+  flashlight: delapouite/flashlight
+  water-filter: delapouite/water-recycling
+  heart-booster: delapouite/heart-battery
+  stat-suppressant: lorc/syringe
+  # homebrew
+  heartwarming-flute: delapouite/flute
+  stampede-boots: lorc/boots
+  datajack: delapouite/jack-plug
+  enhanced-sight: delapouite/cyber-eye
+  synthetic-muscle: lorc/muscle-up
+  medical-nanobots: delapouite/nano-bot
+  cap-cannon: lorc/cannon
+  shock-syringe: lorc/syringe
+  spritz-spray: lorc/spray
+  oxygenation-vial: lorc/standing-potion
+  camera-kit: delapouite/photo-camera
+  poke-ball-alarm: delapouite/ringing-alarm
+  poke-ball-tracking-chip: lorc/microchip
+  bait-attachment: delapouite/worms
+  universal-translator: delapouite/discussion
+  dimensional-field-analyzer: lorc/radar-sweep
+  anomaly-detector: delapouite/metal-detector
+  pokeradar: lorc/radar-sweep
 gallery:
   - delapouite/billed-cap
   - lorc/visored-helm

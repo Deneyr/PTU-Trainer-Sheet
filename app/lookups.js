@@ -6,7 +6,8 @@ const rulesCatalog=window.PTU_CATALOG;
 // Loads the rules version of the Trainer. An element renamed since is renamed on the sheet.
 function useRules(){
  window.PTU_CATALOG=window.PTUVersionEngine.catalogAt(rulesCatalog,state.rulesVersion);
- const nameLists=['itemNames','gearNames','moveNames','speciesNames','gearAbilityNames','gearCapabilityNames','gearEdgeNames','gearFeatureNames'];
+ const nameLists=['itemNames','bagItemNames','gearNames','moveNames','speciesNames','gearAbilityNames','gearCapabilityNames',
+  'gearEdgeNames','gearFeatureNames'];
  for(const id of nameLists)$(id)?.replaceChildren();
  for(const type of ['classes','edges','features'])for(const entry of state[type]||[]){
   const id=knownElement(type,entry)?.id,current=id&&elementLists(type).flatMap(catalogFor).find(element=>element.id===id);

@@ -4,11 +4,64 @@
 # frames: where the Pokémon stands in its small picture of 96 × 96 pixels, normal and shiny together: number: [left, top, width, height].
 # types: the round icon of each Type: the folder and its numbers. It comes from GitHub, as jsDelivr no longer serves every file of the
 #   collection, which is over its limit of 50 MB.
-# items: the items that have a picture of their own there, named by their id. Only the exact item, when its picture can be made out: the
-#   other ones have an icon (icons.yaml). They come from GitHub too.
+# items: the items that have a picture of their own there. Only the exact item, when its picture can be made out: the other ones have an icon
+#   (icons.yaml). A picture is the name of its file, or its https address when jsDelivr refuses it. All were served in December 2026.
+#   ids: the items named as their picture. names: those with another name. kinds: the pictures of the kinds of an item, by id then by kind.
+#   discs: a TM or an HM, by the Type of its Move. categories: what stands for each category of the bag.
 items:
-  source: https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/items
-  ids: [go-goggles, safety-goggles, focus-band, focus-sash, expert-belt, life-orb, flame-orb, toxic-orb, iron-ball, kings-rock, quick-claw, razor-claw, razor-fang, shell-bell]
+  source: https://cdn.jsdelivr.net/gh/PokeAPI/sprites@d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/items
+  ids: [
+    cleanse-tag, smoke-ball, fishing-rod, fire-stone, water-stone, thunder-stone, leaf-stone, moon-stone, sun-stone, shiny-stone,
+    dusk-stone, dawn-stone, dragon-scale, dubious-disc, electirizer, oval-stone, magmarizer, metal-coat, protector, reaper-cloth,
+    sachet, up-grade, whipped-dream, prism-scale, big-root, bright-powder, everstone, eviolite, expert-belt, flame-orb,
+    focus-band, focus-sash, full-incense, go-goggles, iron-ball, kings-rock, lax-incense, life-orb, luck-incense, quick-claw,
+    razor-claw, razor-fang, safety-goggles, shell-bell, toxic-orb, metal-powder, thick-club, potion, super-potion, hyper-potion,
+    antidote, paralyze-heal, burn-heal, ice-heal, full-heal, full-restore, revive, energy-powder, energy-root, heal-powder,
+    revival-herb, x-attack, x-sp-def, x-speed, dire-hit, x-accuracy, guard-spec, awakening, cheri-berry, chesto-berry,
+    pecha-berry, rawst-berry, aspear-berry, oran-berry, persim-berry, razz-berry, bluk-berry, nanab-berry, wepear-berry,
+    pinap-berry, lum-berry, sitrus-berry, figy-berry, wiki-berry, mago-berry, aguav-berry, iapapa-berry, liechi-berry,
+    ganlon-berry, salac-berry, petaya-berry, apicot-berry, lansat-berry, starf-berry, enigma-berry, micle-berry, jaboca-berry,
+    rowap-berry, cornn-berry, magost-berry, rabuta-berry, nomel-berry, spelon-berry, pamtre-berry, watmel-berry, durin-berry,
+    belue-berry, leppa-berry, pomeg-berry, kelpsy-berry, qualot-berry, hondew-berry, grepa-berry, tamato-berry, occa-berry,
+    passho-berry, wacan-berry, rindo-berry, yache-berry, chople-berry, kebia-berry, shuca-berry, coba-berry, payapa-berry,
+    tanga-berry, charti-berry, kasib-berry, haban-berry, colbur-berry, babiri-berry, chilan-berry, roseli-berry, custap-berry,
+    kee-berry, maranga-berry, red-apricorn, yellow-apricorn, blue-apricorn, green-apricorn, pink-apricorn, white-apricorn,
+    black-apricorn, mental-herb, power-herb, white-herb, tiny-mushroom, big-mushroom, balm-mushroom, great-ball, ultra-ball,
+    master-ball, safari-ball, level-ball, lure-ball, moon-ball, friend-ball, love-ball, heavy-ball, fast-ball, sport-ball,
+    premier-ball, repeat-ball, timer-ball, nest-ball, net-ball, dive-ball, luxury-ball, heal-ball, quick-ball, dusk-ball,
+    cherish-ball, park-ball, moomoo-milk, repel, super-repel, max-repel, honey, leftovers, black-sludge, hp-up, protein, iron,
+    calcium, zinc, carbos, pp-up, heart-scale, rare-candy
+  ]
+  names: {basic-ball: poke-ball, x-defend: x-defense, x-special: x-sp-atk, deepseascale: deep-sea-scale, deepseatooth: deep-sea-tooth, rare-leek: stick, shuckles-berry-juice: berry-juice, pokeradar: poke-radar}
+  kinds:
+    fishing-rod: {
+      Old Rod: old-rod, Good Rod: good-rod, Super Rod: super-rod
+    }
+    shard: {
+      Red: red-shard, Yellow: yellow-shard, Green: green-shard, Blue: blue-shard
+    }
+    type-gem: {
+      Bug: bug-gem, Dark: dark-gem, Dragon: dragon-gem, Electric: electric-gem, Fairy: fairy-gem, Fighting: fighting-gem,
+      Fire: fire-gem, Flying: flying-gem, Ghost: ghost-gem, Grass: grass-gem, Ground: ground-gem, Ice: ice-gem, Normal: normal-gem,
+      Poison: poison-gem, Psychic: psychic-gem, Rock: rock-gem, Steel: steel-gem, Water: water-gem
+    }
+    type-plate: {
+      Bug: insect-plate, Dark: dread-plate, Dragon: draco-plate, Electric: zap-plate, Fairy: pixie-plate, Fighting: fist-plate,
+      Fire: flame-plate, Flying: sky-plate, Ghost: spooky-plate, Grass: meadow-plate, Ground: earth-plate, Ice: icicle-plate,
+      Normal: blank-plate, Poison: toxic-plate, Psychic: mind-plate, Rock: stone-plate, Steel: iron-plate, Water: splash-plate
+    }
+    fossil: {
+      Omanyte: helix-fossil, Kabuto: dome-fossil, Aerodactyl: old-amber, Lileep: root-fossil, Anorith: claw-fossil,
+      Cranidos: skull-fossil, Shieldon: armor-fossil, Tirtouga: cover-fossil, Archen: plume-fossil, Tyrunt: jaw-fossil,
+      Amaura: sail-fossil
+    }
+  discs: {
+    Bug: "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/items/tm-bug.png",
+    Dark: tm-dark, Dragon: tm-dragon, Electric: tm-electric, Fairy: tm-fairy, Fighting: tm-fighting, Fire: tm-fire,
+    Flying: tm-flying, Ghost: tm-ghost, Grass: tm-grass, Ground: tm-ground, Ice: tm-ice, Normal: tm-normal, Poison: tm-poison,
+    Psychic: tm-psychic, Rock: tm-rock, Steel: tm-steel, Water: tm-water
+  }
+  categories: {pokeballs: poke-ball, medicine: potion, food: oran-berry, battle: x-attack, tms: tm-normal, resources: blue-shard, keyItems: old-rod}
 types:
   source: https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/types/generation-viii/sword-shield/small
   numbers: {Normal: 1, Fighting: 2, Flying: 3, Poison: 4, Ground: 5, Rock: 6, Bug: 7, Ghost: 8, Steel: 9, Fire: 10, Water: 11, Grass: 12, Electric: 13, Psychic: 14, Ice: 15, Dragon: 16, Dark: 17, Fairy: 18}

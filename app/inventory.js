@@ -1,14 +1,14 @@
 // The Inventory & Notes tab.
+
+// The categories of the bag, in the order of their tabs. tone: their colours in the styles.
 const INVENTORY_CATEGORIES=[
- {id:'pokeballs',label:'Poké Balls',icon:'◉'},{id:'medicine',label:'Medicine',icon:'✚'},{id:'food',label:'Food',icon:'❖'},
- {id:'battle',label:'Battle',icon:'✦'},{id:'tms',label:'TMs & HMs',icon:'◎'},{id:'resources',label:'Resources',icon:'◆'},
- {id:'keyItems',label:'Key Items',icon:'◈'}
+ {id:'pokeballs',label:'Poké Balls',tone:'combat'},{id:'medicine',label:'Medicine',tone:'training'},{id:'food',label:'Food',tone:'pokemon'},
+ {id:'battle',label:'Battle',tone:'other'},{id:'tms',label:'TMs & HMs',tone:'own'},{id:'resources',label:'Resources',tone:'gear'},
+ {id:'keyItems',label:'Key Items',tone:'skill'}
 ];
-
-let activeInventoryCategory='all';
-
-// The tab that shows every category.
-const BAG='all';
+// The bag is a deck (app/build-deck.js): this is its tab and the cards unfolded. The tab `All` shows every category.
+const BAG='equipmentInventory';
+function shownCategory(){return DECK_VIEWS[BAG].category;}
 
 // ---------- Money and the items of the books
 
@@ -46,15 +46,18 @@ function renderInventoryOffer(){
  const knownNote=known&&dotted(itemLine(known.item,known.variant),poor&&'Not enough cash');
  $('inventoryAddNote').textContent=!name?'':known?knownNote:'Not in the books: it is kept as you type it.';
 }
-// The same item again only raises its quantity.
+// The same item again only raises its quantity. The tab opened is then the one that has it.
 function addInventoryItem(name,quantity){
- const owned=state.equipmentInventory.find(item=>sameItem(item.name,name));
- if(owned)owned.quantity=Math.min(999,owned.quantity+quantity);
+ let item=state.equipmentInventory.find(item=>sameItem(item.name,name));
+ if(item)item.quantity=Math.min(999,item.quantity+quantity);
  else{
-  const category=bookItem(name)?.item.category||(activeInventoryCategory===BAG?'resources':activeInventoryCategory);
-  state.equipmentInventory.push({name,category,quantity});
+  item={name,category:bookItem(name)?.item.category||(shownCategory()==='All'?'resources':shownCategory()),quantity};
+  state.equipmentInventory.push(item);
  }
- if(activeInventoryCategory!==BAG)activeInventoryCategory=(owned||state.equipmentInventory[state.equipmentInventory.length-1]).category;
+ showCategoryOf(item);
+}
+function showCategoryOf({category}){
+ if(shownCategory()!=='All')DECK_VIEWS[BAG].category=category;
 }
 // The items, as an older or edited save may hold them.
 function normalizeInventoryItems(){
@@ -69,54 +72,96 @@ function normalizeInventoryItems(){
 // ---------- The bag
 
 function renderInventory(){
- if(!$('itemNames').options.length){
-  $('itemNames').innerHTML=window.PTUItemEngine.itemNames(catalogFor('items')).map(name=>`<option value="${esc(name)}"></option>`).join('');
- }
- const inCategory=id=>state.equipmentInventory.map((item,index)=>({item,index})).filter(({item})=>id===BAG||item.category===id);
- $('inventoryCategoryTabs').innerHTML=[{id:BAG,label:'All',icon:'▤'},...INVENTORY_CATEGORIES]
-  .map(category=>inventoryTab(category,inCategory(category.id).length)).join('');
- // With every category shown, the items follow the order of the tabs.
- const order=item=>INVENTORY_CATEGORIES.findIndex(category=>category.id===item.category);
- const shown=inCategory(activeInventoryCategory).sort((a,b)=>order(a.item)-order(b.item)||a.index-b.index);
- const empty=state.equipmentInventory.length?'No items in this category yet.':'The bag is empty. Add or buy an item above.';
- $('inventoryItemGrid').innerHTML=shown.map(renderInventoryItem).join('')||`<p class="equipment-empty-state">${empty}</p>`;
- renderInventorySummary();renderInventoryOffer();
+ const entries=state.equipmentInventory.map((item,index)=>({item,index,known:bookItem(item.name)}));
+ const own=INVENTORY_CATEGORIES.map(category=>({...bagTab(category),entries:entries.filter(({item})=>item.category===category.id)}));
+ const all={category:'All',label:'ALL',tone:'all',icon:iconName('itemCategories','All'),entries};
+ $('inventoryTabs').innerHTML=deckTabs(BAG,[all,...own],'ITEM');
+ $('inventoryList').innerHTML=shownCategory()==='All'?own.map(bagGroup).join('')||noItems()
+  :bagCards(own.find(({category})=>category===shownCategory()))||noItems();
+ renderItemNames();renderInventorySummary();renderInventoryOffer();
 }
-function inventoryTab({id,label,icon},count){
- const isActive=activeInventoryCategory===id;
- return `<button type="button" class="${classNames('inventory-category-tab',isActive&&'is-active')}" role="tab" aria-selected="${isActive}"
-  aria-controls="inventoryItemGrid" data-inventory-category="${id}"><span aria-hidden="true">${icon}</span>${label}<small>${count}</small></button>`;
+function bagTab({id,label,tone}){
+ const icon=iconName('itemCategories',id),url=window.PTUItemEngine.categoryPictureUrl(rulesCatalog.sprites,id);
+ return {category:id,label:label.toUpperCase(),tone,art:pictureOverIcon(url,icon)};
 }
-// An item of the books has its own category, and a link to its rules. The player sorts the others.
-function renderInventoryItem({item,index}){
- const known=bookItem(item.name),name=esc(item.name||'item');
- const icon=INVENTORY_CATEGORIES.find(category=>category.id===item.category)?.icon||'◆';
- return `<article class="${classNames('inventory-item',!item.quantity&&'is-used-up')}">
-  <span class="inventory-item-icon" aria-hidden="true">${icon}</span>
-  <label class="inventory-item-name"><span class="visually-hidden">Item name</span><textarea rows="1" autocomplete="off"
-   placeholder="Item name" data-inventory-name="${index}" data-one-line aria-label="Inventory item name">${esc(item.name)}</textarea></label>
-  <div class="inventory-quantity"><button type="button" data-inventory-step="-1" data-inventory-index="${index}" aria-label="One ${name} less"
-   ${item.quantity?'':'disabled'}>−</button><input type="number" min="0" max="999" step="1" value="${item.quantity}"
-   data-inventory-quantity="${index}" aria-label="Quantity"><button type="button" data-inventory-step="1" data-inventory-index="${index}"
-   aria-label="One ${name} more">＋</button></div>
-  <button type="button" class="inventory-remove" data-remove-inventory-item="${index}" aria-label="Remove ${name}">×</button>
-  ${known?knownItemLine(item,known):itemSortField(item,index)}
- </article>`;
+// With every category shown, each one that holds something has its title.
+function bagGroup(tab){
+ const {label,tone,art,entries}=tab,count=`${entries.length} ITEM${entries.length===1?'':'S'}`;
+ if(!entries.length)return '';
+ return `<section class="bag-group tone-${tone}"><h3 class="deck-title">${art}${esc(label)}<small>${count}</small></h3>${bagCards(tab)}</section>`;
 }
-function knownItemLine(item,{item:book,variant}){
- return `<p>${esc(itemLine(book,variant))} · <button type="button" class="feature-rules-link" data-item-rules="${esc(item.name)}"
-  aria-label="Read the rules of ${esc(book.name)}">Full rules</button></p>`;
+function bagCards({entries,tone}){return deckCards(entries.map(entry=>bagCard(entry,tone)));}
+function noItems(){
+ return state.equipmentInventory.length?deckEmpty('NO ITEMS IN THIS CATEGORY','Add or buy one in the field above.')
+  :deckEmpty('THE BAG IS EMPTY','Add or buy an item in the field above.');
 }
-function itemSortField(item,index){
+// The field that adds an item offers those of the tab, as with the Edges. The other lists of items offer all of them.
+function renderItemNames(){
+ const items=catalogFor('items'),{itemNames}=window.PTUItemEngine,category=shownCategory(),bag=$('bagItemNames');
+ const fill=(list,offered)=>{list.innerHTML=itemNames(offered).map(name=>`<option value="${esc(name)}"></option>`).join('');};
+ if(!$('itemNames').options.length)fill($('itemNames'),items);
+ if(bag.options.length&&bag.dataset.category===category)return;
+ bag.dataset.category=category;
+ fill(bag,items.filter(item=>category==='All'||item.category===category));
+ const label=INVENTORY_CATEGORIES.find(({id})=>id===category)?.label.toUpperCase();
+ $('inventoryAddLabel').textContent=label?`ITEM · ${label}`:'ITEM';
+}
+
+// ---------- The card of an item
+
+function bagCard({item,index,known},tone){
+ const facts=known?itemFacts(known):'Not in the books';
+ return deckCard({
+  type:BAG,address:String(index),key:item,tone,art:itemArt(item,known),name:shownName(item,known),status:'stored',
+  kicker:(known?known.item.group||itemSection(known.item.section).name:'Your own item').toUpperCase(),
+  line:`<span class="deck-line">${esc(facts)}<b class="bag-used-up"> · USED UP</b></span>`,
+  look:item.quantity?'':'is-used-up',aside:quantityStepper(item,index),details:()=>bagDetails(item,index,known)
+ });
+}
+// "TM 35" is enough to add a TM, which is then named with its Move.
+function shownName({name},known){return known?.item.move?known.item.name:name||'Unnamed item';}
+function itemFacts({item,variant}){
+ return dotted(item.modifier&&`Capture ${item.modifier}`,item.weaponType,window.PTUItemEngine.costText(item,variant)||'No price');
+}
+// The picture of the item of the books over its icon, or over that of its section. An item of the player has the icon of its category.
+function itemArt({category},known){
+ if(!known)return gameIcon(iconName('itemCategories',category));
+ const {item,kind}=known,moveType=item.move&&listElement('move',{id:item.move})?.type;
+ const icon=iconName('gear',item.id)||iconName('items',item.id)||iconName('weapons',item.weaponType)||iconName('itemSections',item.section);
+ return pictureOverIcon(window.PTUItemEngine.pictureUrl(rulesCatalog.sprites,{id:item.id,kind,moveType}),icon);
+}
+function quantityStepper({name,quantity},index){
+ const step=(delta,sign,word,isOff)=>`<button type="button" data-inventory-step="${delta}" data-inventory-index="${index}"
+  data-focus-key="bag-${word}-${index}" aria-label="One ${esc(name)} ${word}" ${isOff?'disabled':''}>${sign}</button>`;
+ return `<div class="inventory-quantity">${step(-1,'−','less',!quantity)}<input type="number" min="0" max="999" step="1" value="${quantity}"
+  data-inventory-quantity="${index}" aria-label="Quantity of ${esc(name)}">${step(1,'＋','more')}</div>`;
+}
+// The name of an item of the books doesn't change. The player names and sorts the others.
+function bagDetails(item,index,known){
+ const rules=known?`<button type="button" class="feature-rules-button" data-item-rules="${esc(item.name)}"
+  aria-label="Read the rules of ${esc(known.item.name)}">FULL RULES</button>`:'';
+ const text=()=>`<p class="deck-text">${esc(itemText(known.item))}</p>
+  <div class="deck-facts"><span>${esc(itemFacts(known))}</span><span>${esc(pageReference(known.item))}</span></div>`;
+ return `${known?text():ownItemFields(item,index)}
+  <div class="deck-actions">${rules}<button type="button" class="deck-remove" data-remove-inventory-item="${index}"
+   aria-label="Remove ${esc(item.name)}">REMOVE</button></div>`;
+}
+// A TM has the text of its Move.
+function itemText(item){
+ const move=item.move&&listElement('move',{id:item.move});
+ return rulesText(item)||(move?`${moveLine(move)}\n${rulesText(move)}`:'The books give it no effect of its own.');
+}
+function ownItemFields(item,index){
  const options=INVENTORY_CATEGORIES.map(({id,label})=>`<option value="${id}" ${id===item.category?'selected':''}>${label}</option>`).join('');
- return `<label class="inventory-item-category"><span class="visually-hidden">Category</span><select
-  data-inventory-sort="${index}">${options}</select></label>`;
+ return `<div class="own-item"><label><span>NAME</span><textarea rows="1" autocomplete="off" placeholder="Item name"
+   data-inventory-name="${index}" data-one-line>${esc(item.name)}</textarea></label>
+  <label><span>CATEGORY</span><select data-inventory-sort="${index}">${options}</select></label></div>
+  <p class="deck-text">Not in the books: what it does is up to your Game Master.</p>`;
 }
 // An item of the catalogue goes to its own category, which is then shown.
 function sortInventoryItem(item){
  const known=item&&bookItem(item.name);
- if(known)item.category=known.item.category;
- if(known&&activeInventoryCategory!==BAG)activeInventoryCategory=item.category;
+ if(known){item.category=known.item.category;showCategoryOf(item);}
  renderInventory();save();
 }
 
@@ -135,7 +180,7 @@ function renderNotes(){
   ||'<p class="equipment-empty-state">No notes yet. Keep here your quests, contacts and clues.</p>';
 }
 function noteCard(note,index){
- return `<article class="trainer-note">
+ return `<article class="trainer-note">${gameIcon(iconName('interface','note'))}
   <input type="text" maxlength="80" value="${esc(note.title)}" placeholder="Title" data-note-title="${index}" aria-label="Note title"><button
    type="button" class="inventory-remove" data-remove-note="${index}" aria-label="Remove the note ${esc(note.title)}">×</button>
   <textarea rows="4" placeholder="Quests, contacts, clues…" data-note-text="${index}" aria-label="Note text">${esc(note.text)}</textarea>
@@ -174,8 +219,15 @@ $('fundsChange').addEventListener('submit',event=>{
 function stepInventoryItem(index,delta){
  const item=state.equipmentInventory[index];
  item.quantity=clamp(item.quantity+delta,0,999);
- renderInventory();save();
- document.querySelector(`[data-inventory-step="${delta}"][data-inventory-index="${index}"]`)?.focus();
+ redrawDeck(BAG);save();
+}
+// Typing a quantity doesn't draw the card again, which would interrupt it.
+function typeQuantity(index,field){
+ const item=state.equipmentInventory[index];
+ item.quantity=clamp(Math.floor(Number(field.value)||0),0,999);
+ field.closest('.deck-card').classList.toggle('is-used-up',!item.quantity);
+ field.previousElementSibling.disabled=!item.quantity;
+ renderInventorySummary();save();
 }
 function addNote(){
  state.notes.push({title:'',text:''});
@@ -189,7 +241,6 @@ function removeNote(index){
  renderNotes();save();
 }
 onAction('click',{
- inventoryCategory:id=>{activeInventoryCategory=id;renderInventory();},
  inventoryStep:(delta,{dataset})=>stepInventoryItem(Number(dataset.inventoryIndex),Number(delta)),
  removeInventoryItem:index=>{state.equipmentInventory.splice(Number(index),1);renderInventory();save();},
  addNote,
@@ -202,16 +253,16 @@ onAction('input',{
   if(/\n/.test(field.value))field.value=field.value.replace(/\s*\n\s*/g,' ');
   state.equipmentInventory[index].name=field.value;save();
  },
- inventoryQuantity:(index,{value})=>{
-  state.equipmentInventory[index].quantity=clamp(Math.floor(Number(value)||0),0,999);
-  renderInventorySummary();save();
- },
+ inventoryQuantity:typeQuantity,
  noteTitle:(index,{value})=>{state.notes[index].title=value;save();},
  noteText:(index,{value})=>{state.notes[index].text=value;save();}
 });
 onAction('change',{
  inventoryName:index=>sortInventoryItem(state.equipmentInventory[index]),
- inventorySort:(index,{value})=>{state.equipmentInventory[index].category=value;renderInventory();save();}
+ inventorySort:(index,{value})=>{
+  const item=state.equipmentInventory[index];
+  item.category=value;showCategoryOf(item);renderInventory();save();
+ }
 });
 $('money').addEventListener('input',({target})=>{state.money=Number(target.value)||0;renderInventoryOffer();save();});
 $('inventoryAdd').addEventListener('input',renderInventoryOffer);

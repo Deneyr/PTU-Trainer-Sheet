@@ -1,3 +1,11 @@
+## v0.4.229
+- The items of the bag are cards, as those of the Edges and the gear: the picture of the item, its name, its price and its quantity, to change without opening it. A card unfolds in place, with what the item does, FULL RULES and REMOVE. An item used up is greyed.
+- The categories are on a band of their own, each with a picture, apart from the items under it. ALL shows the items under the title of their category.
+- The field that adds an item offers those of the category opened, and all of them in ALL.
+- More than 200 items have their picture from the games, with the kinds of Rods, Shards, Type Gems, Type Plates and Fossils, and the TMs a disc of the Type of their Move. Each other item has an icon, from game-icons.net. The gear cards use the same pictures.
+- The name of an item of the books can't be changed any more. An item of your own is named and sorted on its card.
+- `TM 35` finds the TM by its number.
+- The title of a note reads as a heading.
 ## v0.4.228
 - The Stats of a Pokémon show what changes the Base Relations. A Stat freed by Attack Conflict is marked NO LONGER A LIMIT, with an open lock, and by Base no arrow points to it any more. Those of Stat Ace and Enduring Soul are marked NOT LIMITED.
 - The choice of Attack Conflict says what each Stat holds back for this Pokémon, and when choosing one would have no effect.

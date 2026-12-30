@@ -33,7 +33,7 @@ test('gear cards stay by the sockets, with the Abilities; the bag and the notes 
  const main=panel('class="equipment-main-stack" data-tab-panel'),side=panel('class="equipment-side-stack" data-tab-panel'),bag=panel('id="itemsGear" data-tab-panel');
  for(const id of ['equipmentMoves','customEquipmentList'])assert.ok(main.includes(`id="${id}"`),id);
  for(const id of ['trainerMoveList','trainerAbilityList'])assert.ok(side.includes(`id="${id}"`),id);
- for(const id of ['money','inventoryAdd','inventoryItemGrid','trainerNoteList'])assert.ok(bag.includes(`id="${id}"`),id);
+ for(const id of ['money','inventoryAdd','inventoryList','trainerNoteList'])assert.ok(bag.includes(`id="${id}"`),id);
  assert.match(html,/href="#itemsGear">\[INVENTORY & NOTES\]/);
 });
 

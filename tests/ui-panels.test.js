@@ -8,7 +8,7 @@ const categories=[...new Set(catalog.edges.map(edge=>edge.category||'Other'))].s
 for(const category of ['Skill','Crafting','Pokémon Training','Combat','Other']) assert(categories.includes(category),`Missing Edge category ${category}`);
 const app=require('./helpers/app-source.js');
 const html=fs.readFileSync('index.html','utf8');
-for(const id of ['edgesList','partyManagement','itemsGear','inventoryItemGrid','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
+for(const id of ['edgesList','partyManagement','itemsGear','inventoryList','trainerNoteList','money']) assert(html.includes(`id="${id}"`),`Missing preserved UI target ${id}`);
 assert(html.includes('pokemon-party-view'));
 const generalPanel=html.match(/<section class=\"panel build-panel general-features-panel\"[\s\S]*?<\/section>/)?.[0]||'';
 assert(generalPanel.includes('id=\"featuresAddControl\"'), 'General Features owns a fixed catalogue acquisition control');
