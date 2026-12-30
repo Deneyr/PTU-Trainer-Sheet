@@ -76,7 +76,11 @@ const trainer = {
     { name: 'Revive', category: 'medicine', quantity: 0 }, { name: 'Bandages', category: 'medicine', quantity: 4 }, { name: 'TM 35', category: 'tms', quantity: 1 },
     { name: 'Old Rod', category: 'keyItems', quantity: 1 }, { name: 'A strange stone that nobody could identify', category: 'resources', quantity: 1 }
   ],
-  notes: [{ title: 'Session 12', text: 'Meet the professor at the harbor.\nBring the fossil.' }, { title: '', text: 'Ask about the missing boat.' }],
+  notes: [
+    { title: 'Session 12', text: 'Meet the professor at the harbor.\nBring the fossil.', category: 'sessions' }, { title: '', text: 'Ask about the missing boat.', category: 'quests' },
+    { title: 'A ghost in the lighthouse of the old harbor', text: 'Two sailors swear that they saw a light move by itself, the night of the storm, and that nobody has the key.', category: 'own-1' }
+  ],
+  noteCategories: [{ id: 'own-1', label: 'Rumours' }],
   pokemon: [...PARTY, ...STORAGE], pokemonParty: PARTY.map(({ id }) => id), pokemonStorage: STORAGE.map(({ id }) => id),
   eggs: [{ speciesId: 'ponyta', speciesName: 'Ponyta', source: 'breeder', parents: 'Rapidash × Rapidash', inheritance: [], level: 1, hatchDays: 10, days: 4 }]
 };

@@ -5,9 +5,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const app = require('./helpers/app-source.js'), catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
+const catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
 const { withCalls } = require('./helpers/app-functions.js');
-const TESTED = ['INVENTORY_CATEGORIES', 'BAG', 'addInventoryItem', 'renderItemNames', 'inventoryOffer', 'renderInventoryOffer', 'renderInventorySummary', 'normalizeNotes'];
+const TESTED = ['INVENTORY_CATEGORIES', 'BAG', 'addInventoryItem', 'renderItemNames', 'inventoryOffer', 'renderInventoryOffer', 'renderInventorySummary'];
 
 // The inventory functions of the sheet, with a page reduced to the fields they read.
 function sheet(state) {
@@ -71,11 +71,4 @@ test('an item is bought at its book price, if the cash allows it', () => {
   assert.equal(page.nodes.inventoryBuy.disabled, true, 'the price depends on the kind');
   page.renderInventorySummary();
   assert.equal(page.nodes.inventoryValue.textContent, `$${(price * 3).toLocaleString('en-US')}`, 'an item out of the books has no price');
-});
-
-test('the free texts of older saves become notes, once', () => {
-  const page = sheet({ inventory: 'Rope, map', movesAbilities: ' ', notes: [{ title: 'Quest' }, null] });
-  page.normalizeNotes();page.normalizeNotes();
-  assert.deepEqual(JSON.parse(JSON.stringify(page.state)), { notes: [{ title: 'Quest', text: '' }, { title: 'Inventory', text: 'Rope, map' }] });
-  assert.match(app, /normalizePokemonRoster\(\);\n normalizeNotes\(\);/);
 });

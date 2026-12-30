@@ -1,3 +1,7 @@
+## v0.4.231
+- The notes are sorted by category: Characters, Places, Quests, Sessions and Other, each with a tab, an icon and a colour. ALL shows them under the title of their category. The notes already written are in Other.
+- ＋ NEW adds a category of your own, to name as you like. Removing it keeps its notes, in Other.
+- A note is a card that unfolds to be written, as the items of the bag. Folded, it shows the start of its text.
 ## v0.4.230
 - The sheet leaves much less to check by hand. What only waits for a choice of yours is now TO CHOOSE, with the name of that choice, and TO CONFIRM is kept for what a person must say. In the trees of the Classes, both are violet, PENDING in the legend.
 - A prerequisite about your Pokémon is unmet while none is recorded, instead of being left to check.

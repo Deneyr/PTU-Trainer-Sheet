@@ -52,7 +52,7 @@ const DIALOGS = {
     + 'retraining.pick=0;retraining.confirmed=true;renderRetrainDialog()'
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
-const RESET = "for(const type of ['edges','features','gear','equipmentInventory']){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});redrawDeck(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
+const RESET = "for(const type of Object.keys(DECK_VIEWS)){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});redrawDeck(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
 
 const tabs = Object.entries(TABS);
 const scenes = [
@@ -67,6 +67,7 @@ const scenes = [
   // One category of the bag, an item unfolded, then an item of the player.
   { name: 'inventory-open', save: trainer, open: `${show('itemsGear')};showDeckCategory('equipmentInventory','medicine');unfoldCard('1',{dataset:{deck:'equipmentInventory'}})`, full: true, widths: FEW_WIDTHS },
   { name: 'inventory-own', save: trainer, open: `${show('itemsGear')};showDeckCategory('equipmentInventory','resources');unfoldCard('7',{dataset:{deck:'equipmentInventory'}})`, full: true, widths: FEW_WIDTHS },
+  { name: 'notes-open', save: trainer, open: `${show('itemsGear')};showDeckCategory('notes','own-1');unfoldCard('2',{dataset:{deck:'notes'}})`, full: true, widths: FEW_WIDTHS },
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
   ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS })),
   { name: 'party-relations', save: FREED, open: show('partyManagement'), full: true, widths: FEW_WIDTHS },

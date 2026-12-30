@@ -12,11 +12,11 @@
 #   (gearCategories, by the id of the socket; Own: a category of the player). Some items also have a picture, in sprites.yaml.
 # items: the other items, by id. One without an icon has that of its kind of Weapon, or else that of its section (itemSections). What isn't in the
 #   books has the one of its category of the bag (itemCategories; All: the tab with all of them).
+# noteCategories: the categories of the notes. All: the tab with all of them; own: a category of the player.
 # gallery: those that the player can choose for a card, sorted by what they show. Never remove one: a save can use it.
 interface:
   locked: lorc/padlock
   unlocked: delapouite/padlock-open
-  note: lorc/quill-ink
 edgeCategories:
   All: delapouite/stars-stack
   Skill: lorc/laurels
@@ -851,6 +851,14 @@ itemCategories:
   tms: delapouite/compact-disc
   resources: lorc/rune-stone
   keyItems: lorc/key
+noteCategories:
+  All: lorc/bookmarklet
+  characters: delapouite/character
+  places: lorc/treasure-map
+  quests: lorc/scroll-unfurled
+  sessions: lorc/campfire
+  own: delapouite/price-tag
+  other: lorc/quill-ink
 itemSections:
   bandages: lorc/bandage-roll
   class-items: lorc/swap-bag

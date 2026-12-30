@@ -46,7 +46,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.230</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.231</span>
     </div>
   </header>
   <main class="shell">
@@ -217,12 +217,14 @@
             <button class="equipment-add-button" id="inventoryBuy" type="submit" value="buy" disabled>BUY</button>
             <p id="inventoryAddNote" aria-live="polite"></p><datalist id="itemNames"></datalist><datalist id="bagItemNames"></datalist>
           </form>
-          <div class="deck-tabs bag-tabs" id="inventoryTabs"></div>
-          <div class="bag-list" id="inventoryList"></div>
+          <div class="deck-tabs band-tabs" id="inventoryTabs"></div>
+          <div class="small-cards" id="inventoryList"></div>
         </section>
         <section class="panel trainer-notes-panel" aria-labelledby="trainerNotesTitle">
           <div class="equipment-panel-head"><div><span class="eyebrow">JOURNAL OF THE TRAINER</span><h2 id="trainerNotesTitle">Notes</h2></div><button class="equipment-add-button" type="button" data-add-note>＋ ADD NOTE</button></div>
-          <div class="trainer-note-list" id="trainerNoteList"></div>
+          <div class="deck-tabs band-tabs" id="noteTabs"></div>
+          <div class="note-category" id="noteCategory"></div>
+          <div class="small-cards" id="trainerNoteList"></div>
         </section>
       </div>
 
@@ -290,7 +292,7 @@
         <p>Icons by Lorc, Delapouite, DarkZaitzev, sbed and Zajkonur · <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
         <p>Unofficial fan project, not affiliated with the authors of PTU or with Nintendo · Pokémon® is a trademark of Nintendo</p>
       </div>
-      <span>PTU v1.05 · SHEET v0.4.230</span>
+      <span>PTU v1.05 · SHEET v0.4.231</span>
     </footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
@@ -527,6 +529,7 @@
   <script src="app/feature-rules.js"></script>
   <script src="app/rules.js"></script>
   <script src="app/inventory.js"></script>
+  <script src="app/notes.js"></script>
   <script src="app/equipment/connectors.js"></script>
   <script src="app/equipment/board.js"></script>
   <script src="app/equipment/layout-editor.js"></script>

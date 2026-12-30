@@ -119,25 +119,25 @@ test('the page in a browser', { skip }, async t => {
     await open('itemsGear', 1440);
     const click = selector => site.run(`document.querySelector('${selector}').click();undefined`), count = selector => site.run(`document.querySelectorAll('${selector}').length`);
     const items = await site.run('state.equipmentInventory.length'), offered = await site.run("$('bagItemNames').options.length");
-    assert.deepEqual([await count('.bag-list .deck-card'), await count('.bag-tabs .deck-tab'), await count('.bag-group')], [items, 8, 6]);
+    assert.deepEqual([await count('#inventoryList .deck-card'), await count('#inventoryTabs .deck-tab'), await count('#inventoryList .deck-group')], [items, 8, 6]);
     // The categories are on one line, on a band that stands apart from the items.
-    const tabs = await places('.bag-tabs .deck-tab:first-child', '.bag-tabs .deck-tab:last-child', '.bag-tabs', '.bag-list .deck-card');
+    const tabs = await places('#inventoryTabs .deck-tab:first-child', '#inventoryTabs .deck-tab:last-child', '#inventoryTabs', '#inventoryList .deck-card');
     assert.ok(beside(tabs[0], tabs[1]) && below(tabs[2], tabs[3]));
     await click('[data-deck-category=medicine]');
-    assert.deepEqual([await count('.bag-list .deck-card'), await count('.bag-group'), await count('.bag-list .is-used-up')], [3, 0, 1]);
+    assert.deepEqual([await count('#inventoryList .deck-card'), await count('#inventoryList .deck-group'), await count('#inventoryList .is-used-up')], [3, 0, 1]);
     assert.ok(await site.run("$('bagItemNames').options.length") < offered / 4);
     assert.equal(await site.run("$('inventoryAddLabel').textContent"), 'ITEM · MEDICINE');
     // Raising a quantity keeps the focus on its button, and an item used up comes back.
     await site.run("document.querySelector('.is-used-up [data-inventory-step=\"1\"]').focus()");
     await click('.is-used-up [data-inventory-step="1"]');
-    assert.deepEqual([await count('.bag-list .is-used-up'), await site.run('document.activeElement.dataset.inventoryStep')], [0, '1']);
-    await click('.bag-list .deck-card-head');
-    assert.match(await site.run("document.querySelector('.bag-list .deck-details').textContent"), /Heals 20 Hit Points[\s\S]*\$200/);
+    assert.deepEqual([await count('#inventoryList .is-used-up'), await site.run('document.activeElement.dataset.inventoryStep')], [0, '1']);
+    await click('#inventoryList .deck-card-head');
+    assert.match(await site.run("document.querySelector('#inventoryList .deck-details').textContent"), /Heals 20 Hit Points[\s\S]*\$200/);
     // A picture that can't be loaded leaves its icon.
-    await site.run("document.querySelector('.bag-list .gear-picture').dispatchEvent(new Event('error'))");
-    assert.ok(await site.run("document.querySelector('.bag-list .deck-medal .game-icon').getClientRects().length"));
+    await site.run("document.querySelector('#inventoryList .gear-picture').dispatchEvent(new Event('error'))");
+    assert.ok(await site.run("document.querySelector('#inventoryList .deck-medal .game-icon').getClientRects().length"));
     await open('itemsGear', 390);
-    const [first, fourth, fifth] = await places('.bag-tabs .deck-tab:nth-child(1)', '.bag-tabs .deck-tab:nth-child(4)', '.bag-tabs .deck-tab:nth-child(5)');
+    const [first, fourth, fifth] = await places('#inventoryTabs .deck-tab:nth-child(1)', '#inventoryTabs .deck-tab:nth-child(4)', '#inventoryTabs .deck-tab:nth-child(5)');
     assert.ok(beside(first, fourth) && below(first, fifth), 'two lines of categories on a phone');
     await site.load(trainer);
   });
@@ -435,7 +435,7 @@ test('the page in a browser', { skip }, async t => {
     for (const [tab, selector, size] of [
       ['trainerHud', '.system-nav a', 13], ['trainerHud', '.skill-name', 13], ['trainerHud', '.skill-rank-readout', 11], ['trainerHud', '.derived-metric span', 12], ['trainerHud', '.derived-group-title', 12],
       ['trainerClasses', '.tree-node-state', 11], ['trainerClasses', '.tree-node-activation', 11], ['skillsAndEdges', '.deck-line', 13],
-      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.socket-copy small', 11], ['equipmentMoves', '.socket-copy strong', 13], ['itemsGear', '.bag-tabs .deck-tab', 13]
+      ['equipmentMoves', '.equipment-panel-head h2', 20], ['equipmentMoves', '.socket-copy small', 11], ['equipmentMoves', '.socket-copy strong', 13], ['itemsGear', '#inventoryTabs .deck-tab', 13]
     ]) for (const width of [1440, 390]) {
       await open(tab, width);
       const found = parseFloat((await style(selector, 'fontSize')).fontSize);
@@ -702,6 +702,39 @@ test('the page in a browser', { skip }, async t => {
     assert.match((await style('body', 'backgroundImage', '::after')).backgroundImage, /gradient/);
   });
 
+  await t.test('the notes are sorted in tabs, and typing in one is never interrupted', async () => {
+    await site.load(trainer);await open('itemsGear', 1440);
+    const click = selector => site.run(`document.querySelector(${JSON.stringify(selector)}).click()`);
+    const count = selector => site.run(`document.querySelectorAll(${JSON.stringify(selector)}).length`);
+    const type = async (selector, text) => {
+      await site.run(`(field=>{field.focus();field.select();})(document.querySelector(${JSON.stringify(selector)}))`);
+      await site.send('Input.insertText', { text });
+    };
+    const notes = await site.run('state.notes.length');
+    assert.deepEqual([await count('#trainerNoteList .deck-card'), await count('#trainerNoteList .deck-group'), await count('#noteCategory input')], [notes, 3, 0]);
+    // A note is written in the tab opened. Its title is that of its card at once.
+    await click('#noteTabs [data-deck-category=quests]');
+    await click('[data-add-note]');
+    assert.equal(await site.run("document.activeElement.matches('[data-note-title]')"), true);
+    await site.send('Input.insertText', { text: 'Find the map' });
+    assert.equal(await site.run("document.querySelector('#trainerNoteList .is-open strong').textContent"), 'Find the map');
+    assert.equal(await site.run('state.notes.at(-1).category'), 'quests');
+    // A category of the player: its tab follows the name while it is typed, and the field keeps the focus.
+    await click('[data-add-note-category]');
+    await type('[data-note-category-name]', 'Factions');
+    assert.equal(await site.run("document.activeElement.matches('[data-note-category-name]')"), true);
+    assert.match(await site.run("document.querySelector('#noteTabs .is-active').textContent"), /FACTIONS\s*0 NOTES/);
+    // Nothing goes out of the panel, at any width.
+    for (const width of [1440, 1000, 390]) {
+      await site.resize(width);
+      assert.deepEqual(await site.run(`[...document.querySelectorAll('.trainer-notes-panel :is(.deck-tab,.deck-card,input,button)')]
+        .filter(one=>one.scrollWidth>one.clientWidth+1&&one.tagName!=='INPUT').map(one=>one.textContent.trim())`), [], String(width));
+    }
+    // Another Trainer doesn't have this category: every note is shown.
+    await site.load(trainer);
+    assert.equal(await count('#trainerNoteList .deck-card'), notes);
+  });
+
   await t.test('Enter confirms what is typed in a field', async () => {
     // Types a text in a field with the keyboard, then Enter, and waits for what it does.
     async function enter(selector, text) {
@@ -739,6 +772,7 @@ test('the page in a browser', { skip }, async t => {
     const items = await site.run('state.equipmentInventory.length');
     await enter('#inventoryAddName', 'Antidote');
     assert.equal(await site.run('state.equipmentInventory.length'), items + 1);
+    await site.run("unfoldCard('0',{dataset:{deck:'notes'}});undefined");
     await enter('[data-note-text]', 'First line');
     assert.equal(await site.run('state.notes[0].text'), 'First line\n');
     // A long name wraps in its field, but stays one line: Enter confirms it.

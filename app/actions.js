@@ -26,6 +26,11 @@ document.addEventListener('input',({target})=>runAction('input',target));
 // Enter confirms the field it is typed in. A form with a submit button already does it, and a text area keeps Enter for its new lines,
 // except one marked data-one-line: a text of one line that wraps, such as a long name.
 const TYPED_FIELDS='input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea[data-one-line]';
+// What is typed in such a text area: a pasted line break is a space.
+function oneLine(field){
+ if(/\n/.test(field.value))field.value=field.value.replace(/\s*\n\s*/g,' ');
+ return field.value;
+}
 function confirmField(field){
  const addButton=field.closest('.build-add')?.querySelector('button');
  // The list is drawn again: the new field is ready for the next name.

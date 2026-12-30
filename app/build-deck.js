@@ -1,13 +1,13 @@
 /* What a list drawn as a deck shows: the slots used, a tab for each category, and cards that unfold in place. The Edges and the General
- * Features are two of them. The gear cards (app/equipment/cards.js) and the bag (app/inventory.js) use its parts. */
+ * Features are two of them. The gear cards (app/equipment/cards.js), the bag (app/inventory.js) and the notes (app/notes.js) use its parts. */
 
 /* What the player looks at in each deck, which is never saved. category: the tab, `All` or a category of the book. open: the cards
- * unfolded, by what cardKey() gives, by the id of a gear card, or by the item of the bag. search: the text typed in the
+ * unfolded, by what cardKey() gives, by the id of a gear card, or by the item of the bag or the note. search: the text typed in the
  * search of the gear cards. drawnFor: what the field that adds an element was last drawn for. */
 const deckView=()=>({category:'All',search:'',open:new Set(),drawnFor:''});
-const DECK_VIEWS={edges:deckView(),features:deckView(),gear:deckView(),equipmentInventory:deckView()};
+const DECK_VIEWS={edges:deckView(),features:deckView(),gear:deckView(),equipmentInventory:deckView(),notes:deckView()};
 // How the decks that aren't lists of entries are drawn.
-const DECK_DRAWS={gear:()=>renderCustomEquipmentInventory(),equipmentInventory:()=>renderInventory()};
+const DECK_DRAWS={gear:()=>renderCustomEquipmentInventory(),equipmentInventory:()=>renderInventory(),notes:()=>renderNotes()};
 // Draws again what the player looks at, the page staying where it is.
 function redrawDeck(type){
  if(!DECK_DRAWS[type]){renderEntries(type);return;}
@@ -71,17 +71,18 @@ function noCards({category,label},unit){
 // ---------- The tabs
 
 /* tabs: [{category, label, icon, tone, entries, alert, art}], the first one with all of them. art: what is drawn instead of the icon.
- * unit: what an entry is called. */
-function deckTabs(type,tabs,unit){
+ * unit: what an entry is called. extra: a button after the tabs. */
+function deckTabs(type,tabs,unit,extra=''){
  const current=DECK_VIEWS[type].category;
  return `<div class="deck-tabs-track" role="group" aria-label="Categories">${tabs.map(({category,label,icon,tone,entries,alert,art})=>{
   const isCurrent=category===current;
   const mark=alert?'<b class="deck-alert" title="Something is wrong here">!<span class="visually-hidden"> to fix</span></b>':'';
   return `<button type="button" class="${classNames('deck-tab',`tone-${tone}`,isCurrent&&'is-active')}" data-deck-category="${esc(category)}"
    data-deck="${type}" data-focus-key="${type}-tab-${esc(category)}" aria-pressed="${isCurrent}">${art||gameIcon(icon)}
-   <span class="deck-tab-copy"><span>${esc(label)}${mark}</span><small>${entries.length} ${unit}${entries.length===1?'':'S'}</small></span></button>`;
- }).join('')}</div>`;
+   <span class="deck-tab-copy"><span>${esc(label)}${mark}</span><small>${unitCount(entries,unit)}</small></span></button>`;
+ }).join('')}${extra}</div>`;
 }
+function unitCount({length},unit){return `${length} ${unit}${length===1?'':'S'}`;}
 function showDeckCategory(type,category){
  DECK_VIEWS[type].category=category;
  redrawDeck(type);
@@ -110,7 +111,7 @@ const DECK_STATUS={
  review:{look:'needs-review',mark:cardMark('?','To choose or confirm')},invalid:{look:'is-invalid',mark:cardMark('⚠','Something is wrong')}
 };
 /* A card. address: what cardAddress() gives, or a text of its own. icon, tone: its drawing and its colours. kicker: the small line above
- * the name. line: under the name, while it is folded. aside: always shown beside. details: once unfolded.
+ * the name, if any. line: under the name, while it is folded. aside: always shown beside. details: once unfolded.
  * status: valid, invalid, review or gear, or worn and stored for a gear card. art: what is drawn instead of the icon.
  * drag: the data attribute of a card that can be dragged. Its head can't be a <button>, as Firefox never drags one. */
 function deckCard({type,address,key,icon,tone,kicker,name,line,aside='',details,status='valid',look='',art,drag=''}){
@@ -121,7 +122,7 @@ function deckCard({type,address,key,icon,tone,kicker,name,line,aside='',details,
   <${head} class="deck-card-head" data-unfold="${esc(address)}" data-deck="${type}" data-focus-key="${type}-card-${esc(address)}"
    aria-expanded="${isOpen}">
    <span class="deck-medal">${art||gameIcon(icon)}</span>
-   <span class="deck-copy"><small>${esc(kicker)}</small><strong>${esc(name)}</strong>${isOpen?'':line}</span>
+   <span class="deck-copy">${kicker?`<small>${esc(kicker)}</small>`:''}<strong>${esc(name)}</strong>${isOpen?'':line}</span>
    <span class="deck-mark">${state.mark}</span>
    <span class="deck-fold" aria-hidden="true">${isOpen?'▴':'▾'}</span>
   </${end}>${aside}${isOpen?`<div class="deck-details">${details()}</div>`:''}
@@ -181,6 +182,12 @@ function entryDetails(judged,fields){
 }
 function deckCards(cards){return cards.length?`<div class="deck-cards">${cards.join('')}</div>`:'';}
 function deckTitle(text){return `<h3 class="deck-title">${text}</h3>`;}
+// With every category shown, each one that holds something has its title. It takes a tab, and its cards.
+function deckGroup({label,tone,icon,art,entries},unit,cards){
+ if(!entries.length)return '';
+ return `<section class="deck-group tone-${tone}"><h3 class="deck-title">${art||gameIcon(icon)}${esc(label)}
+  <small>${unitCount(entries,unit)}</small></h3>${cards}</section>`;
+}
 function deckEmpty(title,hint){return `<div class="deck-empty"><strong>${esc(title)}</strong><small>${esc(hint)}</small></div>`;}
 
 /* Shows the entry just added: in its tab, and unfolded when it asks for something. */

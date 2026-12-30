@@ -19,7 +19,7 @@ const state={
  trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
  equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},
  equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},
- trainerMoves:[],equipmentInventory:[],notes:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],
+ trainerMoves:[],equipmentInventory:[],notes:[],noteCategories:[],pokemon:[],pokemonParty:[],pokemonStorage:[],eggs:[],
  stats:{HP:10,Attack:5,Defense:5,'Special Attack':5,'Special Defense':5,Speed:5}
 };
 

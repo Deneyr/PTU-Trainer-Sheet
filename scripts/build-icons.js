@@ -2,7 +2,7 @@
 
 /* Writes assets/icons/icons.js, the icons that data/icons.yaml names: window.PTU_ICONS = {
  *   interface, edgeCategories, skills, edges, featureCategories, features, classGroups, classes, classFeatures, gearCategories, weapons, gear:
- *   itemCategories, itemSections, items: {id: name of its drawing},
+ *   itemCategories, itemSections, items, noteCategories: {id: name of its drawing},
  *   gallery: the names that the player can choose from for a gear card,
  *   drawings: {name: the path of its SVG, in a square of 512},
  *   authors: who drew them, as their licence asks (CC BY 3.0) }
@@ -15,7 +15,7 @@ const { parse } = require('yaml');
 const root = path.resolve(__dirname, '..');
 const FILE = 'assets/icons/icons.js';
 const SOURCE = 'https://raw.githubusercontent.com/game-icons/icons/master';
-const GROUPS = ['interface', 'edgeCategories', 'skills', 'edges', 'featureCategories', 'features', 'classGroups', 'classes', 'classFeatures', 'gearCategories', 'weapons', 'gear', 'itemCategories', 'itemSections', 'items'];
+const GROUPS = ['interface', 'edgeCategories', 'skills', 'edges', 'featureCategories', 'features', 'classGroups', 'classes', 'classFeatures', 'gearCategories', 'weapons', 'gear', 'itemCategories', 'itemSections', 'items', 'noteCategories'];
 // The black square behind every drawing of the collection.
 const BACKGROUND = /^M0 0h512v512H0z$/i;
 

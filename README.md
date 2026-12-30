@@ -12,7 +12,7 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 - Feature-granted Stat bonuses and saved choices where applicable.
 - Create and edit equipment in a separate editor, with a description, socket category and selectable Combat Stat increases.
 - Browse equipment cards by category of socket, or search them by name and by effect, then drag a card onto its matching socket. Empty sockets say how many items could go in them; equipped cards can be removed with the × button. The board lists everything the equipped gear gives. Cards also have an EQUIP button, for touch screens. Assigned bonuses apply to the Trainer's Stats.
-- Inventory & Notes: cash, an inventory bag that knows the items of the books and their prices, and notes.
+- Inventory & Notes: cash, an inventory bag that knows the items of the books and their prices, and notes sorted by category.
 - Existing free-text equipment entries migrate into categorized cards when a profile is loaded. The last socket of a category cannot be hidden or removed while it still contains cards.
 - Import/export of Trainer profiles as JSON.
 - Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.

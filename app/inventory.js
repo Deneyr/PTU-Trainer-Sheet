@@ -1,4 +1,4 @@
-// The Inventory & Notes tab.
+// The Inventory & Notes tab: the cash and the bag. The notes are in app/notes.js.
 
 // The categories of the bag, in the order of their tabs. tone: their colours in the styles.
 const INVENTORY_CATEGORIES=[
@@ -87,19 +87,13 @@ function renderInventory(){
  const own=INVENTORY_CATEGORIES.map(category=>({...bagTab(category),entries:entries.filter(({item})=>item.category===category.id)}));
  const all={category:'All',label:'ALL',tone:'all',icon:iconName('itemCategories','All'),entries};
  $('inventoryTabs').innerHTML=deckTabs(BAG,[all,...own],'ITEM');
- $('inventoryList').innerHTML=shownCategory()==='All'?own.map(bagGroup).join('')||noItems()
+ $('inventoryList').innerHTML=shownCategory()==='All'?own.map(tab=>deckGroup(tab,'ITEM',bagCards(tab))).join('')||noItems()
   :bagCards(own.find(({category})=>category===shownCategory()))||noItems();
  renderItemNames();renderInventorySummary();renderInventoryOffer();
 }
 function bagTab({id,label,tone}){
  const icon=iconName('itemCategories',id),url=window.PTUItemEngine.categoryPictureUrl(rulesCatalog.sprites,id);
  return {category:id,label:label.toUpperCase(),tone,art:pictureOverIcon(url,icon)};
-}
-// With every category shown, each one that holds something has its title.
-function bagGroup(tab){
- const {label,tone,art,entries}=tab,count=`${entries.length} ITEM${entries.length===1?'':'S'}`;
- if(!entries.length)return '';
- return `<section class="bag-group tone-${tone}"><h3 class="deck-title">${art}${esc(label)}<small>${count}</small></h3>${bagCards(tab)}</section>`;
 }
 function bagCards({entries,tone}){return deckCards(entries.map(entry=>bagCard(entry,tone)));}
 function noItems(){
@@ -164,7 +158,7 @@ function itemText(item){
 }
 function ownItemFields(item,index){
  const options=INVENTORY_CATEGORIES.map(({id,label})=>`<option value="${id}" ${id===item.category?'selected':''}>${label}</option>`).join('');
- return `<div class="own-item"><label><span>NAME</span><textarea rows="1" autocomplete="off" placeholder="Item name"
+ return `<div class="card-fields"><label><span>NAME</span><textarea rows="1" autocomplete="off" placeholder="Item name"
    data-inventory-name="${index}" data-one-line>${esc(item.name)}</textarea></label>
   <label><span>CATEGORY</span><select data-inventory-sort="${index}">${options}</select></label></div>
   <p class="deck-text">Not in the books: what it does is up to your Game Master.</p>`;
@@ -174,28 +168,6 @@ function sortInventoryItem(item){
  const known=item&&bookItem(item.name);
  if(known){item.category=known.item.category;showCategoryOf(item);}
  renderInventory();if(known)refreshForItem(item.name);save();
-}
-
-// ---------- Notes
-
-// The two free texts of older saves become notes.
-function normalizeNotes(){
- const old=[['Inventory',state.inventory],['Moves & Abilities',state.movesAbilities]]
-  .filter(([,text])=>String(text||'').trim()).map(([title,text])=>({title,text}));
- const notes=(Array.isArray(state.notes)?state.notes:[]).filter(note=>note&&typeof note==='object');
- state.notes=[...notes,...old].map(note=>({title:String(note.title||''),text:String(note.text||'')}));
- delete state.inventory;delete state.movesAbilities;
-}
-function renderNotes(){
- $('trainerNoteList').innerHTML=state.notes.map(noteCard).join('')
-  ||'<p class="equipment-empty-state">No notes yet. Keep here your quests, contacts and clues.</p>';
-}
-function noteCard(note,index){
- return `<article class="trainer-note">${gameIcon(iconName('interface','note'))}
-  <input type="text" maxlength="80" value="${esc(note.title)}" placeholder="Title" data-note-title="${index}" aria-label="Note title"><button
-   type="button" class="inventory-remove" data-remove-note="${index}" aria-label="Remove the note ${esc(note.title)}">×</button>
-  <textarea rows="4" placeholder="Quests, contacts, clues…" data-note-text="${index}" aria-label="Note text">${esc(note.text)}</textarea>
- </article>`;
 }
 
 // ---------- What the controls do
@@ -244,33 +216,14 @@ function typeQuantity(index,field){
  field.previousElementSibling.disabled=!item.quantity;
  renderInventorySummary();refreshForItem(item.name);save();
 }
-function addNote(){
- state.notes.push({title:'',text:''});
- renderNotes();save();
- document.querySelector(`[data-note-title="${state.notes.length-1}"]`)?.focus();
-}
-function removeNote(index){
- const {title,text}=state.notes[index];
- if(text.trim()&&!confirm(`Remove the note “${title||'Untitled'}”?`))return;
- state.notes.splice(index,1);
- renderNotes();save();
-}
 onAction('click',{
  inventoryStep:(delta,{dataset})=>stepInventoryItem(Number(dataset.inventoryIndex),Number(delta)),
- removeInventoryItem:index=>removeInventoryItem(Number(index)),
- addNote,
- removeNote:index=>removeNote(Number(index))
+ removeInventoryItem:index=>removeInventoryItem(Number(index))
 });
 // What is typed is saved at once. The list is only drawn again once the field is left, so that typing isn't interrupted.
 onAction('input',{
- // The field wraps a long name, but a name has one line: a pasted line break is a space.
- inventoryName:(index,field)=>{
-  if(/\n/.test(field.value))field.value=field.value.replace(/\s*\n\s*/g,' ');
-  state.equipmentInventory[index].name=field.value;save();
- },
- inventoryQuantity:typeQuantity,
- noteTitle:(index,{value})=>{state.notes[index].title=value;save();},
- noteText:(index,{value})=>{state.notes[index].text=value;save();}
+ inventoryName:(index,field)=>{state.equipmentInventory[index].name=oneLine(field);save();},
+ inventoryQuantity:typeQuantity
 });
 onAction('change',{
  inventoryName:index=>sortInventoryItem(state.equipmentInventory[index]),
