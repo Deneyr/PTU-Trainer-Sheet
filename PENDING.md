@@ -14,7 +14,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 ## Once Trainers record their own Moves
 
-- **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count as Moves to review in `knownMoves`.
+- **Dance Form** (Core p. 157): the Trainer creates two Dance Moves, plus one for each other Dancer Feature. They are entered by hand in Trainer Moves. Record them from the printed template, with their Combat Stages and Contest Type, and the template of Beguiling Dance. Check their number. Until then they count once they are marked LEARNED FOR GOOD, and the sheet can't tell their Frequency.
 - **Soul Investment** (GoT p. 54) adds one Novice and one Expert Arcane Weapon Move to the weapon while it is Bound. One Adept and one Master in the homebrew.
 - **Rune Master** (homebrew): a second instance of Hidden Power with 3 Rune Master Features, and a third with 5.
 - **Moves used by other rules**: “Provocateur Moves”, “Rogue Moves”, “Roughneck Moves”, “Tumbler Moves”, “Aura Guardian Moves”, “Sage Moves”, “Telekinetic Moves”, “Herald of Pride Moves”, “Glamour Weaver Moves”, “Druid Moves”, “Prism Moves” and “Apparition Moves” are those taught by its Features. Play Them Like a Fiddle, Cutthroat, Scoundrel's Strike, Fearsome Display, Flip Out, Sword of Body and Soul, Sage's Benediction and Psionic Overload change them (Core pp. 167–191), and so do Rouse the Dragon’s Blood, Enchanting Transformation, Magical Burst, Overgrowth, Prismatic Alignment, Miasmic Spray and Haunted Wounds (GoT pp. 67–87). With Hex Maniac Studies, Curse is used as by a Ghost-Type (Core p. 182).
@@ -54,16 +54,12 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 
 - **Homebrew Features that change Pokémon**: Shrug Off (Walk It Off, as an Ability: only recorded), Flexible Preparations (10 Stat Points and a Move for the day), Ramming Speed (Rock Head also applies to Pass and Dash Moves). Gotta Catch ‘Em All: the Collector Stacks can be spent in the capture window, but the player counts them. This One’s Special changes a hatching Pokémon: the player enters its Level, Ability, Move and Skills, but two Base Stats raised by 2 and a replaced Type have no place on the record. Versatile Wardrobe adds two slots for Accessories or Off-Hand items.
 
-## Homebrew prerequisites left to the Game Master
-
-- **Defensive Hacking** (Edge): `Datajack Augmentation`. The Datajack is a placeholder item that anyone can have installed, and the sheet doesn’t track Augmentations: list those of the Trainer first.
-- **Glitched Existence** (Edge): `Exposure to Glitch Phenomena` and `GM Permission`. Nothing on the sheet can tell.
-- **Gravity Training** and **Psychic Navigator** (Edges) give Capabilities that the reference names without their rules: Gravitic Tolerance, with a range to choose (1-3 or 2-4), and Psychic Navigator.
-
 ## Homebrew rules without their source
 
 The reference names them, but gives no rules for them. Each is a placeholder in `data/04-homebrew`, or has a `dataNote`.
 
+- **Gravity Training** and **Psychic Navigator** (Edges) give Capabilities without rules: Gravitic Tolerance, with a range to choose (1-3 or 2-4), and Psychic Navigator.
+- **Defensive Hacking** (Edge): its “Datajack Augmentation” is met by a Datajack in the inventory, as the sheet doesn’t track the Augmentations installed.
 - **Pokébots** and their Parts (Engineer Research Field), **Augmentations** (Upgrader Research Field), **Cap Cannon** and its ammunition (Capsule Science).
 - **Poké Ball Modifications** (Poké Ball Mods): not even their names.
 - **I Am Error** (Glitch Bender): its chart of Status Afflictions.

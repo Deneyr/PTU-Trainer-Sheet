@@ -1,3 +1,11 @@
+## v0.4.230
+- The sheet leaves much less to check by hand. What only waits for a choice of yours is now TO CHOOSE, with the name of that choice, and TO CONFIRM is kept for what a person must say. In the trees of the Classes, both are violet, PENDING in the legend.
+- A prerequisite about your Pokémon is unmet while none is recorded, instead of being left to check.
+- A Move entered by hand has a box, LEARNED FOR GOOD: only then does it count for prerequisites such as those of Tutoring, Fighter's Versatility and Type Expertise, and can Signature Move choose it. It is unticked on the Moves already entered. The Moves of a Weapon never count.
+- The field of Skill Stunt offers the text that other Features ask for, such as Dowsing. Another text no longer meets them.
+- The Poké Edge Aura Pulse accepts an Aura Guardian, whose Aura Reader gives the Capability for a time.
+- Homebrew: Defensive Hacking looks for a Datajack in the inventory, and Glitched Existence has a box, GM AGREED, to tick once.
+- An Edge with a prerequisite to confirm is amber with a ?, as the Features, instead of red.
 ## v0.4.229
 - The items of the bag are cards, as those of the Edges and the gear: the picture of the item, its name, its price and its quantity, to change without opening it. A card unfolds in place, with what the item does, FULL RULES and REMOVE. An item used up is greyed.
 - The categories are on a band of their own, each with a picture, apart from the items under it. ALL shows the items under the title of their category.

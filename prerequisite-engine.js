@@ -1,36 +1,47 @@
 /* Evaluates prerequisite conditions from catalogue relations (see data/README.md).
  * A condition is an object whose first known key names its kind, for example
  *   {feature:'sage-sage'}  {skill:['Focus','Command'],rank:'Master'}  {any:[…]}
- * Results have three states: ok, invalid (confirmed unmet) and unknown (manual review).
+ * Results have three states: ok, invalid (confirmed unmet) and unknown (it can't be judged yet). They say why: missing is what is unmet,
+ * choose the choices that the player hasn't made, and review what only a person can confirm.
  *
  * The context is what the program knows of the Trainer. Each kind reads only its own members, so a context may leave out those of the
  * kinds it never meets. Ids are those of the catalogue.
  *   feature       featureName(id), hasFeature(id): owned or given by another Feature, featureRank(id): its Rank, or null if unknown
- *   edge          edgeName(id), hasEdge(id), edgeChoices(id): the names chosen with each copy of it, edgeChoiceIsText(id): a free text
+ *   edge          edgeName(id), hasEdge(id), edgeChoices(id): the names chosen with each copy of it, those left empty aside
  *   skill         skillNames: the 17 Skills, skillRank(name): 1 (Pathetic) to 6 (Master)
  *   level         trainerLevel
  *   classFeatures className(id), classFeatureCount(id): the Features of that Class, each Rank counted
  *   taggedFeatures taggedFeatureCount(tag, except): see taggedFeatureCount() below
- *   chosenOption  chosenOptions(classId): {names, label, plural, allowed}: the options chosen with a Class, and how many it allows now
- *   knownMoves    knownMoves(): {learned, written}: Moves {frequency, type}; written ones may be known for a time only.
+ *   chosenOption  chosenOptions(classId): {names, label, plural, allowed}: the options chosen with a Class, and how many it allows now;
+ *                 className(id)
+ *   knownMoves    knownMoves(): the Moves {frequency, type} known for good, without these fields for one that isn't in the catalogue.
  *                 ownChoices: the options chosen with the judged element, such as Types
  *   stat          statValue(name)
  *   specialization, specializationSkill, matchingSpecialization: specialization: {label, count, options: [{name, skills}]} of the
- *                 judged Class entry, or null; classChoices(classId): {taken, options, all}; className(id)
+ *                 judged Class entry, or null; classChoices(classId): {taken, options, all, label}; className(id)
  *   typeLinkedClass linkedTypes(): see linkedTypes() below; edgeChoices(id), edgeName(id), hasEdge(id)
- *   ownedPokemon  ownedPokemon(): [{types, totals, speciesId, abilityKeywords, family, moves}], or undefined when none is recorded;
- *                 speciesName(id); specialization for 'chosen'
+ *   ownedPokemon  ownedPokemon(): [{types, totals, speciesId, abilityKeywords, family, moves}]; speciesName(id); specialization for 'chosen'
+ *   item          hasItem(id), itemName(id)
+ *   gameMaster    gmAgreed: whether the player says that the Game Master agrees to the judged element
  *   pokemonLevel, pokeEdge, capability, trainerCapability, abilityKeyword, investedStat: pokemon: {level, edgeName(id), hasEdge(id),
- *                 hasCapability(name), trainerHas(name): true, false or undefined (for a time), hasAbilityKeyword(name), statPoints(stat)}
+ *                 hasCapability(name), trainerHas(name), hasAbilityKeyword(name), statPoints(stat)}
  */
 (function(root){
   'use strict';
   const RANKS=['Pathetic','Untrained','Novice','Adept','Expert','Master'];
-  const MET=Object.freeze({ok:true,unknown:false,invalid:false,reason:'',missing:[],review:[]});
-  const met=()=>({...MET,missing:[],review:[]});
-  const unmet=(...missing)=>({ok:false,unknown:false,invalid:true,reason:`Unmet prerequisite: ${missing.join('; ')}`,missing,review:[]});
-  const review=(...items)=>({ok:false,unknown:true,invalid:false,reason:'Prerequisite needs manual review',missing:[],review:items});
+  const met=()=>({ok:true,unknown:false,invalid:false,reason:'',missing:[],review:[],choose:[]});
+  const unmet=(...missing)=>({
+    ok:false,unknown:false,invalid:true,reason:`Unmet prerequisite: ${missing.join('; ')}`,missing,review:[],choose:[]
+  });
+  const pending=(review,choose)=>({
+    ok:false,unknown:true,invalid:false,reason:review.length?'Prerequisite needs manual review':'Prerequisite waits for a choice',
+    missing:[],review,choose
+  });
+  const review=(...items)=>pending(items,[]);
+  const toChoose=(...choices)=>pending([],choices);
   const unique=list=>[...new Set(list)];
+  // The choice made with the Class being judged, such as the Type of a Type Ace.
+  const ownChoice=({specialization})=>`${specialization?.label||'Specialization'} of this Class`;
   const judge=(pokemon,label,test)=>!pokemon?review(label):test()?met():unmet(label);
 
   function skillLabel(condition){
@@ -44,14 +55,18 @@
     all:(condition,context)=>{
       const failed=condition.all.map(child=>evaluate(child,context)).filter(result=>!result.ok);
       if(!failed.length)return met();
-      const missing=unique(failed.flatMap(result=>result.missing)),reviewed=unique(failed.flatMap(result=>result.review));
-      return missing.length?{...unmet(...missing),review:reviewed}:review(...reviewed);
+      const [missing,reviewed,choose]=['missing','review','choose'].map(list=>unique(failed.flatMap(result=>result[list])));
+      return missing.length?{...unmet(...missing),review:reviewed,choose}:pending(reviewed,choose);
     },
+    // Once a choice is made, one of the alternatives may be met: until then, only the choices are asked for.
     any:(condition,context)=>{
       const results=condition.any.map(child=>evaluate(child,context));
       if(results.some(result=>result.ok))return met();
-      const alternatives=results.map(result=>[...result.missing,...result.review].join(' + ')),detail=`One of: ${unique(alternatives).join(' / ')}`;
-      return results.some(result=>result.unknown)?review(detail):unmet(detail);
+      const open=results.filter(result=>result.unknown);
+      if(open.length&&open.every(result=>!result.review.length))return toChoose(...unique(open.flatMap(result=>result.choose)));
+      const alternatives=results.map(result=>[...result.missing,...result.review,...result.choose].join(' + '));
+      const detail=`One of: ${unique(alternatives).join(' / ')}`;
+      return open.length?review(detail):unmet(detail);
     },
     feature:({feature,rank=1},context)=>{
       const name=context.featureName(feature),label=rank>1?`${name} Rank ${rank}`:name;
@@ -65,10 +80,11 @@
       const own=choice==='specialization',wanted=own?context.specialization?.options[0]?.name:choice,label=context.edgeName(edge)+(choice?` (${wanted||`Chosen ${context.specialization?.label}`})`:'');
       if(!context.hasEdge(edge))return unmet(label);
       if(!choice)return met();
-      // An Edge such as Skill Stunt can be owned several times. Another wording of a free text may mean the same.
+      if(!wanted)return toChoose(ownChoice(context));
+      // An Edge such as Skill Stunt can be owned several times.
       const selected=context.edgeChoices(edge);
-      if(wanted&&selected.some(name=>name.toLowerCase()===wanted.toLowerCase()))return met();
-      return !wanted||!selected.length||context.edgeChoiceIsText(edge)?review(label):unmet(label);
+      if(selected.some(name=>name.toLowerCase()===wanted.toLowerCase()))return met();
+      return selected.length?unmet(label):toChoose(label);
     },
     skill:(condition,context)=>{
       const names=condition.skill==='any'?context.skillNames:[].concat(condition.skill);
@@ -76,29 +92,32 @@
       return qualified>=(condition.count||1)?met():unmet(skillLabel(condition));
     },
     // The next three read the options chosen for the Class being judged: see specialization-engine.js.
-    specialization:({specialization:wanted},{specialization:chosen})=>{
-      const label=`${wanted} as Chosen ${chosen?.label||'specialization'}`;
+    specialization:({specialization:wanted},context)=>{
+      const {specialization:chosen}=context;
       if(chosen?.options.some(option=>option.name===wanted))return met();
-      return !chosen||chosen.options.length<chosen.count?review(label):unmet(label);
+      return !chosen||chosen.options.length<chosen.count?toChoose(ownChoice(context)):unmet(`${wanted} as Chosen ${chosen.label}`);
     },
     // One of the Skills linked to the chosen option, such as the Type-Linked Skills (Core p. 119).
     specializationSkill:({specializationSkill:rank},context)=>{
       const skills=unique((context.specialization?.options||[]).flatMap(option=>option.skills||[]));
-      return skills.length?evaluate({skill:skills,rank},context):review(`${rank} in a Skill linked to the Chosen ${context.specialization?.label||'specialization'}`);
+      return skills.length?evaluate({skill:skills,rank},context):toChoose(ownChoice(context));
     },
     // Another Class whose chosen option corresponds to this one, such as Style Expert for Stat Ace (Core p. 112).
     matchingSpecialization:({matchingSpecialization:classId},context)=>{
-      const {taken,options,all}=context.classChoices(classId),name=context.className(classId),wanted=context.specialization?.options||[];
+      const {taken,options,all,label:choice}=context.classChoices(classId),name=context.className(classId),wanted=context.specialization?.options||[];
       if(!taken)return unmet(name);
       if(options.some(option=>wanted.some(own=>own.name===option.matches)))return met();
-      const label=`${name} (${all.filter(option=>wanted.some(own=>own.name===option.matches)).map(option=>option.name).join(' or ')||'matching choice'})`;
-      return !wanted.length||options.length<taken?review(label):unmet(label);
+      if(!wanted.length)return toChoose(ownChoice(context));
+      if(options.length<taken)return toChoose(`${choice} of ${name}`);
+      const matching=all.filter(option=>wanted.some(own=>own.name===option.matches)).map(option=>option.name);
+      return unmet(`${name} (${matching.join(' or ')||'matching choice'})`);
     },
     // A Class linked to the Type chosen with an Edge (GoT p. 47).
     typeLinkedClass:({typeLinkedClass:edge},context)=>{
-      const {types,open}=context.linkedTypes(),[wanted]=context.edgeChoices(edge),label=`Class linked to ${wanted||`the Type of ${context.edgeName(edge)}`}`;
+      const {types,open}=context.linkedTypes(),[wanted]=context.edgeChoices(edge),ofEdge=`Type of ${context.edgeName(edge)}`;
       if(wanted&&types.includes(wanted))return met();
-      return open||(types.length&&!wanted&&context.hasEdge(edge))?review(label):unmet(label);
+      if(!wanted&&types.length&&context.hasEdge(edge))return toChoose(ofEdge);
+      return open?toChoose('Type of a Type-Linked Class'):unmet(`Class linked to ${wanted||`the ${ofEdge}`}`);
     },
     level:({level},context)=>context.trainerLevel>=level?met():unmet(`Trainer Level ${level}`),
     classFeatures:({classFeatures,count},context)=>{
@@ -115,39 +134,53 @@
       const {names,label,plural,allowed}=context.chosenOptions(classId);
       const wanted=count>1?`${count} ${plural}`:`a ${label}`,text=is?`${is} as ${wanted}`:rank?`${rank} in ${wanted}`:wanted;
       if(names.filter(name=>(!is||name===is)&&(!rank||context.skillRank(name)>=RANKS.indexOf(rank)+1)).length>=count)return met();
-      return names.length<allowed?review(text):unmet(text);
+      return names.length<allowed?toChoose(`${allowed>1?plural:label} of ${context.className(classId)}`):unmet(text);
     },
-    // Moves learned by the Trainer. The ones written by hand may be known through temporary means (Core p. 63): they only leave
-    // room for review. type 'chosen': a Type chosen with the element, or any Type until then.
+    /* Moves that the Trainer knows for good. One written by hand that isn't in the catalogue has no Frequency nor Type: a condition on
+     * these is left to a person. type 'chosen': a Type chosen with the element, or any Type until then. */
     knownMoves:({knownMoves:count,frequency,type},context)=>{
-      const {learned,written}=context.knownMoves(),chosen=context.ownChoices||[],wanted=frequency?.join(' or ');
-      const fits=move=>!frequency||frequency.some(name=>move.frequency.startsWith(name)),own=learned.filter(fits),open=written.filter(move=>!move.frequency||fits(move));
-      const label=owned=>`${count} known ${wanted?`${wanted} `:''}Move${count>1?'s':''}${type?` of ${chosen.length?'each chosen':'one'} Type`:''} (${owned}/${count})`;
-      if(!type)return own.length>=count?met():own.length+open.length>=count?review(label(own.length)):unmet(label(own.length));
-      const types=chosen.length?chosen:unique([...own,...open].map(move=>move.type).filter(Boolean)),tally=(list,name)=>list.filter(move=>move.type===name).length;
-      const known=types.map(name=>tally(own,name)),possible=types.map(name=>tally(own,name)+open.filter(move=>!move.type||move.type===name).length);
-      const pass=list=>chosen.length?list.every(value=>value>=count):list.some(value=>value>=count),best=chosen.length?Math.min(...known):Math.max(0,...known);
-      return pass(known)?met():pass(possible)||open.filter(move=>!move.type).length>=count?review(label(best)):unmet(label(best));
+      const chosen=context.ownChoices||[],hasFrequency=move=>!frequency||frequency.some(name=>move.frequency?.startsWith(name));
+      const possible=context.knownMoves().filter(move=>hasFrequency(move)||!move.frequency),known=possible.filter(hasFrequency);
+      // How many count, by Type when the condition asks for one: the least among the Types chosen, or the most of any Type.
+      const counted=(list,ofType)=>{
+        if(!type)return list.length;
+        if(chosen.length)return Math.min(...chosen.map(name=>list.filter(ofType(name)).length));
+        const types=unique(list.map(move=>move.type));
+        return Math.max(0,...types.map(name=>list.filter(ofType(name)).length));
+      };
+      const owned=counted(known.filter(move=>!type||move.type),name=>move=>move.type===name);
+      if(owned>=count)return met();
+      const what=[count,'known',frequency?.join(' or '),`Move${count>1?'s':''}`,type&&`of ${chosen.length?'each chosen':'one'} Type`];
+      const label=`${what.filter(Boolean).join(' ')} (${owned}/${count})`;
+      return counted(possible,name=>move=>!move.type||move.type===name)>=count?review(label):unmet(label);
     },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
     /* Pokémon of the Trainer, in the party or in the storage. With sameFamily or sameMove, they must share it. 'chosen' is the option
-     * chosen with the Class. Until one is recorded on the sheet, nothing is confirmed. */
+     * chosen with the Class. Until it is chosen, any Type or Stat may do: too few Pokémon are too few whatever the choice. */
     ownedPokemon:({ownedPokemon:count,type,withStat:stat,min,species,withKeyword:abilityKeyword,sameFamily,sameMove},context)=>{
-      const chosen=context.specialization?.options[0]?.name,resolve=value=>value==='chosen'?chosen:value,wantedType=resolve(type),wantedStat=resolve(stat);
-      const what=[type&&`of the ${wantedType||'chosen'} Type`,stat&&`with ${wantedStat||'the chosen Stat'} at ${min} or more`,abilityKeyword&&`with a ${abilityKeyword} Ability`,sameFamily&&'of the same evolutionary line',sameMove&&'that know the same Move'].filter(Boolean).join(' '),list=context.ownedPokemon?.();
-      const label=owned=>`${count} ${species?context.speciesName?.(species)||species:'Pokémon'}${what?` ${what}`:''}${owned===undefined?'':` (${owned}/${count})`}`;
-      if(!list||(type&&!wantedType)||(stat&&!wantedStat))return review(label());
-      const fits=list.filter(pokemon=>(!type||pokemon.types.includes(wantedType))&&(!stat||pokemon.totals[wantedStat]>=min)&&(!species||pokemon.speciesId===species)&&(!abilityKeyword||pokemon.abilityKeywords.includes(abilityKeyword)));
+      const chosen=context.specialization?.options[0]?.name,resolve=value=>value==='chosen'?chosen:value;
+      const wantedType=resolve(type),wantedStat=resolve(stat),isOpen=Boolean(type&&!wantedType||stat&&!wantedStat);
+      const fits=context.ownedPokemon().filter(pokemon=>(!wantedType||pokemon.types.includes(wantedType))
+        &&(!wantedStat||pokemon.totals[wantedStat]>=min)&&(!species||pokemon.speciesId===species)
+        &&(!abilityKeyword||pokemon.abilityKeywords.includes(abilityKeyword)));
       const most=keys=>{const tally=new Map();for(const key of keys)if(key)tally.set(key,(tally.get(key)||0)+1);return Math.max(0,...tally.values());};
       const owned=sameFamily?most(fits.map(({family})=>family)):sameMove?most(fits.flatMap(({moves})=>[...new Set(moves)])):fits.length;
-      return owned>=count?met():unmet(label(owned));
+      if(owned>=count)return isOpen?toChoose(ownChoice(context)):met();
+      const what=[
+        count,species?context.speciesName?.(species)||species:'Pokémon',type&&`of the ${wantedType||'chosen'} Type`,
+        stat&&`with ${wantedStat||'the chosen Stat'} at ${min} or more`,abilityKeyword&&`with a ${abilityKeyword} Ability`,
+        sameFamily&&'of the same evolutionary line',sameMove&&'that know the same Move'
+      ];
+      return unmet(`${what.filter(Boolean).join(' ')} (${owned}/${count})`);
     },
+    item:({item},context)=>context.hasItem(item)?met():unmet(`${context.itemName(item)} in the inventory`),
+    // What the Game Master decides, and the player confirms once.
+    gameMaster:({gameMaster},{gmAgreed})=>gmAgreed?met():review(gameMaster),
     // Conditions on a Pokémon, for its Poké Edges (Core pp. 204–205). context.pokemon describes it: without one, nothing can be said.
     pokemonLevel:({pokemonLevel},{pokemon})=>judge(pokemon,`Pokémon Level ${pokemonLevel}`,()=>pokemon.level>=pokemonLevel),
     pokeEdge:({pokeEdge},{pokemon})=>judge(pokemon,`Poké Edge ${pokemon?.edgeName(pokeEdge)||pokeEdge}`,()=>pokemon.hasEdge(pokeEdge)),
     capability:({capability},{pokemon})=>judge(pokemon,`${[].concat(capability).join(', ').replace(/, ([^,]+)$/,' or $1')} Capability`,()=>[].concat(capability).some(name=>pokemon.hasCapability(name))),
-    // undefined: the Trainer only has it for a time.
-    trainerCapability:({trainerCapability},{pokemon})=>{const label=`a Trainer with the ${trainerCapability} Capability`,owned=pokemon?.trainerHas(trainerCapability);return owned===undefined?review(label):judge(pokemon,label,()=>owned);},
+    trainerCapability:({trainerCapability},{pokemon})=>judge(pokemon,`a Trainer with the ${trainerCapability} Capability`,()=>pokemon.trainerHas(trainerCapability)),
     abilityKeyword:({abilityKeyword},{pokemon})=>judge(pokemon,`an Ability with the Keyword ${abilityKeyword}`,()=>pokemon.hasAbilityKeyword(abilityKeyword)),
     investedStat:({investedStat,min},{pokemon})=>judge(pokemon,`${min} Level-Up Stat Points in ${investedStat}`,()=>pokemon.statPoints(investedStat)>=min),
     manual:({manual})=>review(manual)
@@ -166,6 +199,11 @@
     if(condition?.all)return Math.max(1,...condition.all.map(requiredLevel));
     if(condition?.any?.length)return Math.min(...condition.any.map(requiredLevel));
     return 1;
+  }
+
+  // The single conditions of a list, those of its groups included.
+  function singleConditions(conditions){
+    return conditions.flatMap(condition=>condition.all||condition.any?singleConditions(condition.all||condition.any):[condition]);
   }
 
   // Every Feature a condition points to, for drawing dependency links.
@@ -212,5 +250,8 @@
     const lists=classes.map(({linkedType,chosen=[]})=>linkedType==='chosen'?chosen:[linkedType]);
     return {types:lists.flat(),open:lists.some(list=>!list.length)};
   }
-  root.PTUPrerequisiteEngine=Object.freeze({evaluate,requiredLevel,featureLinks,conditionsOf,prerequisiteLinks,judgeConditions,taggedFeatureCount,linkedTypes,kinds:Object.freeze(Object.keys(KINDS)),pokemonKinds:Object.freeze(POKEMON_KINDS),RANKS:Object.freeze(RANKS)});
+  root.PTUPrerequisiteEngine=Object.freeze({
+    evaluate,requiredLevel,singleConditions,featureLinks,conditionsOf,prerequisiteLinks,judgeConditions,taggedFeatureCount,linkedTypes,
+    kinds:Object.freeze(Object.keys(KINDS)),pokemonKinds:Object.freeze(POKEMON_KINDS),RANKS:Object.freeze(RANKS)
+  });
 })(typeof window!=='undefined'?window:globalThis);

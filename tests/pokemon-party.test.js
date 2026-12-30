@@ -316,11 +316,11 @@ test('the prerequisites of a Poké Edge are read from the Pokémon', () => {
   assert.ok(!shown({ ...cyndaquil, pokeEdges: [edge('mixed-sweeper', { granted: true })] }).problems.some(text => /^Mixed Sweeper: /.test(text)), 'one given by a Feature has no prerequisites');
 });
 
-test('a Capability the Trainer only has for a time is left to check', () => {
+test('Aura Pulse asks for a Trainer with the Capability', () => {
   const entry = catalog.pokeEdges.find(({ id }) => id === 'aura-pulse-poke-edge'), status = owned => { const page = shown({ id: 'a', speciesId: 'lucario', speciesName: 'Lucario', experience: 9000 }, 'base', { 'Aura Pulse': owned }); return page.pokeEdgeStatus(entry, 1, page.view, page.learning); };
   assert.equal(status(true).ok, true);
   assert.equal(status(false).reason, 'Unmet prerequisite: a Trainer with the Aura Pulse Capability');
-  assert.deepEqual([...status(undefined).review], ['a Trainer with the Aura Pulse Capability']);
+
 });
 
 test('the Poké Edges change the Stats, Skills, Capabilities and Moves', () => {
@@ -708,7 +708,7 @@ function nurserySheet(records, { owned = [], ranks = {}, inventory = [] } = {}) 
     pokemonRoster: () => ({ pokemon: state.pokemon, party: state.pokemonParty, storage: state.pokemonStorage }), setPokemonRoster: ({ pokemon, party, storage }) => Object.assign(state, { pokemon, pokemonParty: party, pokemonStorage: storage }),
     renderPokemonParty() {}, refreshPrerequisiteViews() {}, save() {}, $: () => ({})
   };
-  vm.runInNewContext(between('const nurseryDialog=', 'nurseryDialog.addEventListener(') + ';Object.assign(globalThis,{nursery,eggNeeds,eggParentFacts,changeDraft,hatchEgg,traitRule,eggSource});', context);
+  vm.runInNewContext(declaration('bookItem') + declaration('ownedCount') + between('const nurseryDialog=', 'nurseryDialog.addEventListener(') + ';Object.assign(globalThis,{nursery,eggNeeds,eggParentFacts,changeDraft,hatchEgg,traitRule,eggSource});', context);
   return context;
 }
 

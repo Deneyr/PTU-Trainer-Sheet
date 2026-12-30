@@ -235,7 +235,7 @@ function advanceProblem(judged,edgeProblem=''){
  return problems.map(text=>problemLine(text)).join('')+prerequisiteWarning(judged)+optionWarnings(judged);
 }
 // An element that can't be checked is offered, marked as such: the sheet never turns “unknown” into a refusal.
-function checkNote(check){return check?.unknown?' · TO CHECK':'';}
+function checkNote(check){return check?.unknown?` · ${pendingText(check)}`:'';}
 function advanceSearchField(){
  return '<label class="form-field advance-search"><span>SEARCH</span><input type="search" data-advance-search data-focus-key="search" '
   +`placeholder="Name, category or text" value="${esc(advance.search)}" autocomplete="off"></label>`;
@@ -331,7 +331,7 @@ function takenEdgeRow(judged,edgeProblem){
  const source=entry.grantedBy&&` · given by ${listFeature(entry.grantedBy)?.name||'a Feature'}`;
  return advanceRow({
   id:item.id,name:item.name,facts:`${item.category||'Edge'}${source||''}`,taken:true,look:takenLook(judged,edgeProblem),
-  extra:`${fields}${choiceControl(item,entry,'edges',index)}${advanceProblem(judged,edgeProblem)}`,
+  extra:`${fields}${choiceControl(item,entry,'edges',index)}${gameMasterField(judged)}${advanceProblem(judged,edgeProblem)}`,
   button:takenButton(remove,item.name,`edge-${index}`)
  });
 }
@@ -425,7 +425,7 @@ function generalFeaturesSection(left){
 function takenFeatureRow(judged,left){
  const {entry,index,item}=judged,name=item?.name||entry.name;
  const fields=item?rankControl(item,entry,index,acquisitionContext(entry),left.features>0)+statChoiceControl(item,entry,'features',index)
-  +choiceControl(item,entry,'features',index)+featurePickControls(item,entry,'features'):'';
+  +choiceControl(item,entry,'features',index)+featurePickControls(item,entry,'features')+gameMasterField(judged):'';
  return advanceRow({
   id:item?.id,name,facts:`${entrySourceText(judged)||item?.category||'Feature'}`,taken:true,look:item?takenLook(judged):'has-problem',
   extra:`${fields}${advanceProblem(judged)}`,

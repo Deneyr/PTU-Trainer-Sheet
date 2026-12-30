@@ -83,21 +83,19 @@ function trainerSpecialCapabilities(withGear=true){
   ...(withGear?gearLinks('capability'):[])
  ]);
 }
-// Whether the Trainer has a Special Capability, for a prerequisite: undefined when it is only for a time.
+/* Whether the Trainer has a Special Capability, for a Poké Edge. One that a Feature gives for a time is enough: Aura Pulse only comes that
+ * way, from the Aura Reader of an Aura Guardian (Core p. 177), and the Poké Edge asks for a Trainer who has it. */
 function trainerHasCapability(name){
- const lasting=[...trainerSpecialCapabilities(false).keys()],temporary=trainerLinks('capability',true).map(({element})=>element);
- return window.PTUTrainerEngine.hasCapability(name,lasting,temporary);
+ const forATime=trainerLinks('capability',true).map(({element})=>element);
+ return [...trainerSpecialCapabilities(false).keys(),...forATime].some(element=>element.name===name);
 }
 function capabilityLabel(capability,terrains=[]){return capability.name+(terrains.length?` (${terrains.join(', ')})`:'');}
 
-function isKnownMove(name){
- const {learned,written}=knownMoves();
- return [...learned,...written].some(move=>sameName(move.name,name));
-}
-// For the prerequisites, without what the gear gives. learned: from the sheet.
-// written: those of the equipped Weapons and the ones entered by hand; without a Frequency when unknown.
+function isKnownMove(name){return knownMoves().some(move=>sameName(move.name,name));}
+/* For the prerequisites: what the sheet works out, and what is entered by hand and marked as learned for good, as a Move known for a time
+ * never qualifies (Core p. 63). What gear gives never does (decided by the user), nor do the Moves of a Weapon. */
 function knownMoves(){
- const typed=(state.trainerMoves||[]).map(move=>String(move.name||'').trim());
- const names=[...weaponMoves().map(({move})=>move.name),...typed].filter(Boolean);
- return window.PTUTrainerEngine.knownMoves([...trainerMoves(false).keys()],names.map(name=>listElement('move',{name})||{name}));
+ const written=(state.trainerMoves||[]).filter(({name,learned})=>learned&&nameKey(name));
+ return window.PTUTrainerEngine.knownMoves(
+  [...trainerMoves(false).keys()],written.map(({name})=>listElement('move',{name})||{name:name.trim()}));
 }

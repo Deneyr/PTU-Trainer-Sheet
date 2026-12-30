@@ -37,8 +37,8 @@ test('every Type has its first Feature, then three that need it and the Type-Lin
 
 test('each specialization is a Class entry with its own prerequisites', () => {
   const fire = ace('Fire'), bug = ace('Bug');
-  const sheet = trainer({ classes: [fire, bug], skills: { Focus: 'Novice' } });
-  assert.equal(state(sheet.check('type-ace', { scope: fire })), 'unknown', 'only the Pokémon remain to be checked');
+  const pokemon = [1, 2].map(() => ({ types: ['Fire'] })), sheet = trainer({ classes: [fire, bug], skills: { Focus: 'Novice' }, pokemon });
+  assert.equal(state(sheet.check('type-ace', { scope: fire })), 'ok');
   assert.equal(state(sheet.check('type-ace', { scope: bug })), 'invalid');
   assert.match(missing(sheet.check('type-ace', { scope: bug }))[0], /Novice Command or Survival/);
   assert.deepEqual([sheet.classLabel(fire), sheet.classLabel(bug)], ['Type Ace · Fire', 'Type Ace · Bug']);
@@ -47,8 +47,8 @@ test('each specialization is a Class entry with its own prerequisites', () => {
 test('Elemental Connection must match the specialization', () => {
   const fire = ace('Fire'), bug = ace('Bug');
   const sheet = trainer({ classes: [fire, bug], edges: [{ name: 'Elemental Connection', type: 'Fire' }], skills: { Focus: 'Novice', Command: 'Novice' } });
-  assert.doesNotMatch(sheet.check('type-ace', { scope: fire }).review.join(), /Elemental Connection/);
-  assert.match(sheet.check('type-ace', { scope: bug }).review.join(), /Elemental Connection \(Bug\)/);
+  assert.doesNotMatch(sheet.check('type-ace', { scope: fire }).missing.join(), /Elemental Connection/);
+  assert.match(sheet.check('type-ace', { scope: bug }).missing.join(), /Elemental Connection \(Bug\)/);
 });
 
 test('Features of one specialization never serve another', () => {
@@ -84,12 +84,12 @@ test('a [Branch] Feature taken twice counts as two Features', () => {
 test('Stat Ace accepts the Style Expert whose Contest Stat corresponds (Core p. 112)', () => {
   const check = (choice, contest) => {
     const entry = { name: 'Stat Ace', choice }, classes = [entry, ...(contest === undefined ? [] : [{ name: 'Style Expert', choice: contest }])];
-    const { review } = trainer({ classes, skills: { Focus: 'Novice' } }).check('stat-ace', { scope: entry });
-    return review.join();
+    const { missing: unmet } = trainer({ classes, skills: { Focus: 'Novice' } }).check('stat-ace', { scope: entry });
+    return unmet.join();
   };
   assert.doesNotMatch(check('Special Attack', 'Beauty'), /Style Expert/);
   assert.match(check('Attack', 'Beauty'), /Style Expert \(Cool\)/);
-  assert.match(check('Attack', ''), /Style Expert \(Cool\)/);
+  assert.match(check('Attack', ''), /Contest Stat of Style Expert/, 'the choice that it waits for');
   assert.match(check('Attack'), /One of: Ace Trainer \/ Style Expert/);
 });
 

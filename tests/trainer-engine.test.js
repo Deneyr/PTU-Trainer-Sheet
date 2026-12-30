@@ -79,15 +79,12 @@ test('Special Capabilities gather their sources and terrains, and a Naturewalk t
     { element: naturewalk, source: 'Druid', terrains: [] }, { element: sky, source: 'Jetpack' }
   ]);
   assert.deepEqual([...owned], [[naturewalk, { sources: ['Survivalist', 'Ranger'], terrains: ['Forest', 'Grassland'] }], [sky, { sources: ['Jetpack'], terrains: [] }]]);
-  assert.equal(engine.hasCapability('Sky', [sky], []), true);
-  assert.equal(engine.hasCapability('Sky', [], [sky]), undefined, 'only for a time');
-  assert.equal(engine.hasCapability('Sky', [], []), false);
+
 });
 
 test('the Moves written on the sheet are known once each, and never twice with those learned', () => {
   const pound = { name: 'Pound' }, swift = { name: 'Swift' };
-  const { learned, written } = engine.knownMoves([pound], [pound, swift, { name: ' swift ' }, { name: 'Wild Swing' }]);
-  assert.deepEqual([learned, written], [[pound], [swift, { name: 'Wild Swing' }]]);
+  assert.deepEqual(engine.knownMoves([pound], [pound, swift, { name: ' swift ' }, { name: 'Wild Swing' }]), [pound, swift, { name: 'Wild Swing' }]);
 });
 
 test('effective Stats are the allocation and every bonus given', () => {

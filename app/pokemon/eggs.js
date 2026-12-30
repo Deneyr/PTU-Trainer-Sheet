@@ -9,11 +9,6 @@ function eggCase(){
  const item=catalogFor('items').find(entry=>entry.eggCase);
  return {places:0,speed:1,...item?.eggCase,item};
 }
-// How many of an item the inventory holds, whatever the name typed for it.
-function ownedCount(item){
- const isIt=entry=>item&&window.PTUItemEngine.findItem(catalogFor('items'),entry.name)?.item===item;
- return state.equipmentInventory.reduce((sum,entry)=>sum+(isIt(entry)?Number(entry.quantity)||0:0),0);
-}
 // The species of an egg. One that only another rules version has is still found.
 function eggSpecies({speciesId:id,speciesName:name}){
  return listElement('species',{id,name})||window.PTUVersionEngine.findElement(rulesCatalog,['species'],{id,name});

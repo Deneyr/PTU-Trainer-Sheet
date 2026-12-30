@@ -25,6 +25,29 @@ test('AND needs every condition and reports each failure', () => {
   assert.deepEqual(failed.review, ['Ask the GM']);
 });
 
+test('a choice still to make is told apart from what a person must confirm', () => {
+  const branch = { ...context, specialization: { label: 'Type', count: 1, options: [] } }, fire = { specialization: 'Fire' };
+  const waiting = evaluate({ all: [owned, fire] }, branch);
+  assert.deepEqual([waiting.unknown, waiting.review, waiting.choose], [true, [], ['Type of this Class']]);
+  assert.deepEqual(evaluate({ any: [missing, fire, { specialization: 'Water' }] }, branch).choose, ['Type of this Class'], 'the alternatives wait for the same choice');
+  const both = evaluate({ all: [fire, manual] }, branch);
+  assert.deepEqual([both.unknown, both.review, both.choose], [true, ['Ask the GM'], ['Type of this Class']]);
+  assert.deepEqual(evaluate({ any: [fire, manual] }, branch).choose, [], 'a person may confirm the other alternative');
+  assert.deepEqual(evaluate({ all: [missing, fire] }, branch).missing, ['missing']);
+});
+
+test('an item is looked for in the bag, and the Game Master agrees once', () => {
+  const given = { ...context, hasItem: id => id === 'datajack', itemName: () => 'Enhanced Sight' }, asked = { gameMaster: 'GM Permission' };
+  assert.equal(evaluate({ item: 'datajack' }, given).ok, true);
+  assert.deepEqual(evaluate({ item: 'enhanced-sight' }, given).missing, ['Enhanced Sight in the inventory']);
+  assert.deepEqual(evaluate(asked, given).review, ['GM Permission']);
+  assert.equal(evaluate(asked, { ...given, gmAgreed: true }).ok, true);
+});
+
+test('the single conditions of a list include those of its groups', () => {
+  assert.deepEqual(globalThis.PTUPrerequisiteEngine.singleConditions([owned, { any: [focus, { all: [command, manual] }] }]), [owned, focus, command, manual]);
+});
+
 test('OR needs one condition and reports the alternatives together', () => {
   assert.equal(evaluate({ any: [missing, focus] }, context).ok, true);
   assert.deepEqual(evaluate({ any: [missing, command] }, context).missing, ['One of: missing / Master Command']);
@@ -68,6 +91,7 @@ test('conditions on the Pokémon of the Trainer count those on the sheet', () =>
   assert.equal(judge({ ownedPokemon: 1, type: 'chosen' }, [fact()], 'Fire'), 'ok');
   assert.equal(judge({ ownedPokemon: 2, type: 'chosen' }, [fact(), fact({ types: ['Water'] })], 'Fire'), 'invalid');
   assert.equal(judge({ ownedPokemon: 1, type: 'chosen' }, [fact()]), 'unknown', 'no Type chosen yet');
+  assert.equal(judge({ ownedPokemon: 2, type: 'chosen' }, [fact()]), 'invalid', 'too few whatever the Type');
   assert.equal(judge({ ownedPokemon: 1, withStat: 'chosen', min: 15 }, [fact()], 'Speed'), 'ok');
   assert.equal(judge({ ownedPokemon: 1, withStat: 'chosen', min: 16 }, [fact()], 'Speed'), 'invalid');
   assert.equal(judge({ ownedPokemon: 1, species: 'unown' }, [fact({ speciesId: 'unown' })]), 'ok');
@@ -75,7 +99,7 @@ test('conditions on the Pokémon of the Trainer count those on the sheet', () =>
   assert.equal(judge({ ownedPokemon: 2, sameFamily: true }, [fact(), fact({ speciesId: 'quilava' })]), 'ok');
   assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'dig'] }), fact({ moves: ['dig'] })]), 'ok');
   assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'ember'] }), fact({ moves: ['dig'] })]), 'invalid');
-  assert.equal(judge({ ownedPokemon: 1 }, undefined), 'unknown', 'no Pokémon on the sheet');
+  assert.equal(judge({ ownedPokemon: 1 }, []), 'invalid', 'no Pokémon on the sheet is no Pokémon');
 });
 
 // ---------- The conditions of an element, their waivers, and the facts the context works out

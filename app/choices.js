@@ -56,7 +56,10 @@ function choiceIssue(item,entry){
 // The same for an option that the player writes. needed: what is asked for.
 function writtenChoiceIssue(item,entry,needed){
  if(window.PTUSpecializationEngine.writtenOptions(item,entry).length<choiceCount(item,entry))return `Enter ${needed}`;
- return item.choice.of==='move'&&!isKnownMove(entry.choice)?`${entry.choice} is not a Move the Trainer knows`:'';
+ if(item.choice.of!=='move'||isKnownMove(entry.choice))return '';
+ const isWritten=state.trainerMoves.some(({name})=>sameName(name,entry.choice));
+ return isWritten?`Tick LEARNED FOR GOOD on the card of ${entry.choice}, if the Trainer knows it for good`
+  :`${entry.choice} is not a Move the Trainer knows`;
 }
 function classChoiceIssue(cls,entry){
  if(!cls)return '';
@@ -94,14 +97,21 @@ function choiceControl(item,entry,type,index){
  return keys.map((key,offset)=>{
   const number=keys.length>1?` ${offset+1}`:'',attributes=`data-entry="${type}" data-index="${index}" data-key="${key}"`;
   return `<label class="stat-feature-choice class-choice">
-   <span>${esc(label.toUpperCase())}${number}</span>${field({item,entry,type,keys,key,offset,number,attributes})}
+   <span>${esc(label.toUpperCase())}${number}</span>${field({item,entry,type,index,keys,key,offset,number,attributes})}
   </label>`;
  }).join('');
 }
-function writtenChoiceField({item,entry,key,number,attributes}){
- const {label,of}=item.choice;
- return `<input type="text" autocomplete="off" ${of==='move'?'list="knownMoveNames"':''} ${attributes}
-  aria-label="${esc(item.name)}: ${esc(label)}${number}" placeholder="Enter ${esc(label)}…" value="${esc(entry?.[key])}">`;
+// The field of a free text offers what the prerequisites of other elements ask of it, such as Dowsing for a Skill Stunt: they need this
+// exact text.
+function writtenChoiceField({item,entry,type,index,key,number,attributes}){
+ const {label,of}=item.choice,asked=of==='move'?[]:textsAskedOf(item),listId=`asked-${type}-${index}-${key}`;
+ const list=of==='move'?'list="knownMoveNames"':asked.length?`list="${listId}"`:'';
+ return `<input type="text" autocomplete="off" ${list} ${attributes}
+  aria-label="${esc(item.name)}: ${esc(label)}${number}" placeholder="Enter ${esc(label)}…" value="${esc(entry?.[key])}">`
+  +(asked.length?`<datalist id="${listId}">${asked.map(text=>`<option value="${esc(text)}"></option>`).join('')}</datalist>`:'');
+}
+function textsAskedOf({id}){
+ return [...new Set(catalogConditions().filter(({edge,choice})=>edge===id&&choice).map(({choice})=>choice))];
 }
 function listedChoiceField({item,entry,type,keys,key,offset,number,attributes}){
  const {label,options}=item.choice,{isBranch,choiceRank}=window.PTUSpecializationEngine,isSpecialization=type==='classes'&&isBranch(item);
@@ -122,6 +132,24 @@ function listedChoiceField({item,entry,type,keys,key,offset,number,attributes}){
 // What an option asks for or gives, beside its name: a list of short texts.
 function choiceFacts({rank,classChoice,ability,matches,skills,tags=[]}){
  return [rank&&`Rank ${rank}`,classChoice,ability,matches,skills?.join(' / '),...tags.map(tag=>`[${tag}]`)].filter(Boolean);
+}
+
+// ---------- What the Game Master must agree to
+
+/* The box that the player ticks once the Game Master agrees to what the prerequisites leave to them (`gameMaster` in the data): the sheet
+ * can't know it. It is kept on the entry of the Edge or General Feature. */
+function gameMasterField({type,item,entry,index}){
+ const conditions=prerequisiteConditions(item,window.PTUFeatureEngine.rankOf(item,entry));
+ const asked=window.PTUPrerequisiteEngine.singleConditions(conditions).map(({gameMaster})=>gameMaster).filter(Boolean);
+ if(!asked.length)return '';
+ return `<label class="check-field"><input type="checkbox" data-gm-agreed="${type}" data-index="${index}"
+  data-focus-key="gm-${type}-${index}" ${entry.gmAgreed?'checked':''}> GM AGREED <small>${esc(asked.join(', '))}</small></label>`;
+}
+function setGameMasterAgreement(type,{checked,dataset}){
+ const entry=state[type][Number(dataset.index)];
+ if(checked)entry.gmAgreed=true;
+ else delete entry.gmAgreed;
+ refreshPrerequisiteViews();save();
 }
 
 // ---------- Stats
@@ -165,7 +193,7 @@ function rankControl(item,entry,index,context,canRaise=true){
  if(max<2)return '';
  const next=current<max&&canRaise?prereqStatus(item,{...context,rank:current+1}):null,isBlocked=!next||!next.ok&&!next.unknown;
  const hint=current<max&&!canRaise?'No Feature slot left':!next?'Highest Rank reached':isBlocked?next.reason
-  :`Take Rank ${current+1}${next.unknown?' (needs manual review)':''}`;
+  :`Take Rank ${current+1}${next.unknown?` (${pendingText(next)})`:''}`;
  const name=esc(item.name);
  return `<div class="feature-rank" role="group" aria-label="${name} Rank">
   <button type="button" data-rank-step="-1" data-index="${index}" aria-label="Lower the Rank of ${name}" ${current<=1?'disabled':''}>−</button>
@@ -192,3 +220,4 @@ function stepFeatureRank(index,delta){
 onAction('click',{
  rankStep:(delta,{dataset})=>{stepFeatureRank(Number(dataset.index),Number(delta));refreshPrerequisiteViews();save();}
 });
+onAction('change',{gmAgreed:setGameMasterAgreement});

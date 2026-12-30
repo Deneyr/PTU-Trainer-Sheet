@@ -71,7 +71,7 @@
     requires:
       - {skill: Technology Education, rank: Adept}
       - {skill: Focus, rank: Novice}
-      - manual: Datajack Augmentation
+      - item: datajack
 
 - id: dream-architect
   name: Dream Architect
@@ -133,8 +133,8 @@
   prerequisites: Exposure to Glitch Phenomena, GM Permission
   relations:
     requires:
-      - manual: Exposure to Glitch Phenomena
-      - manual: GM Permission
+      - gameMaster: Exposure to Glitch Phenomena
+      - gameMaster: GM Permission
 
 - id: gravity-training
   name: Gravity Training

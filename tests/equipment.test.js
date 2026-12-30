@@ -71,7 +71,7 @@ test('the layout of a save is checked: ids, sides, labels, places and silhouette
       labels: { head: ' Hat ', body: 'Body', feet: 5 }, positions: { head: { x: 150, y: -4 }, body: { x: 'a', y: 3 } },
       hiddenSlots: ['head', 'head', 'nothing'], cardPositions: { head: { x: 20, y: 20000 }, belt: { y: 3 } }, silhouetteId: 'other'
     },
-    trainerMoves: [{ name: 'Tackle' }, null, { name: 7 }], equipmentInventory: [{ name: 'Potion', category: 'nope', quantity: 1000 }, 'junk']
+    trainerMoves: [{ name: 'Tackle' }, null, { name: 7, learned: 'yes' }, { name: 'Dig', learned: true }], equipmentInventory: [{ name: 'Potion', category: 'nope', quantity: 1000 }, 'junk']
   });
   page.normalizeEquipmentState();
   const { customCards, labels, positions, hiddenSlots, cardPositions, silhouetteId } = page.state.equipmentLayout;
@@ -81,7 +81,7 @@ test('the layout of a save is checked: ids, sides, labels, places and silhouette
   assert.deepEqual(plain({ labels, positions, hiddenSlots, cardPositions, silhouetteId }), {
     labels: { head: 'Hat' }, positions: { head: { x: 100, y: 0 } }, hiddenSlots: ['head'], cardPositions: { head: { x: 20, y: 10000 } }, silhouetteId: 'trainer-a'
   });
-  assert.deepEqual(plain(page.state.trainerMoves), [{ name: 'Tackle', details: '' }, { name: '7', details: '' }]);
+  assert.deepEqual(plain(page.state.trainerMoves), [['Tackle', false], ['7', false], ['Dig', true]].map(([name, learned]) => ({ name, details: '', learned })));
   assert.deepEqual(plain(page.state.equipmentInventory), [{ name: 'Potion', category: 'pokeballs', quantity: 999 }]);
   const all = board({ ...empty, equipmentLayout: { hiddenSlots: ['head', 'body', 'mainHand', 'offHand', 'accessory', 'feet'] } });
   all.normalizeEquipmentState();

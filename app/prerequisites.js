@@ -15,7 +15,6 @@ function prerequisiteContext(cls,scope,knownIds){
   hasEdge:id=>Boolean(acquired(state.edges,id,'edges')),
   edgeName:id=>item('edges',id)?.name||id,
   edgeChoices:id=>state.edges.filter(edge=>acquired([edge],id,'edges')).map(edgeChoice).filter(Boolean),
-  edgeChoiceIsText:id=>Boolean(item('edges',id)?.choice?.text),
   skillNames:SKILLS.map(([name])=>name),
   skillRank:rank,
   trainerLevel:state.level,
@@ -37,8 +36,11 @@ function prerequisiteContext(cls,scope,knownIds){
   },
   classChoices:id=>{
    const other=item('classes',id),entries=state.classes.filter(entry=>classOf(entry)?.id===id);
-   return {taken:entries.length,options:entries.flatMap(entry=>classChoiceOptions(other,entry)),all:other.choice?.options||[]};
+   const {options:all=[],label}=other.choice||{};
+   return {taken:entries.length,options:entries.flatMap(entry=>classChoiceOptions(other,entry)),all,label};
   },
+  itemName:id=>item('items',id)?.name||id,
+  hasItem:id=>ownedCount(item('items',id))>0,
   specialization:window.PTUSpecializationEngine.isBranch(cls)
    ?{label:cls.choice.label,count:cls.choice.count||1,options:classChoiceOptions(cls,scope)}
    :null
@@ -48,7 +50,14 @@ function prerequisiteContext(cls,scope,knownIds){
 function prerequisiteConditions(item,targetRank=1){
  return window.PTUPrerequisiteEngine.conditionsOf(window.PTU_CATALOG?.relations,item?.id,targetRank);
 }
-// context.scope: Class entry the item is judged in; needed for what a [Branch] Class repeats.
+// Every single condition of the catalogue, whatever its element.
+function catalogConditions(){
+ const {requires={},requiresByRank={}}=window.PTU_CATALOG.relations||{};
+ const ofRanks=Object.values(requiresByRank).flatMap(ranks=>Object.values(ranks).flat());
+ return window.PTUPrerequisiteEngine.singleConditions([...Object.values(requires).flat(),...ofRanks]);
+}
+/* context.scope: Class entry the item is judged in; needed for what a [Branch] Class repeats. context.gmAgreed: what the player answered
+ * on the card of the entry (gameMasterField()). */
 function prereqStatus(item,context={}){
  const entry=state.features.find(one=>one.featureId&&one.featureId===item?.id&&inScope(item,one,context.scope));
  const cls=catalogFor('classes').find(({id})=>id===(item?.classId||item?.id));
@@ -56,7 +65,8 @@ function prereqStatus(item,context={}){
  const {waive,requires}='waive' in context?context:acquisitionContext(entry,item);
  const evaluation=prerequisiteContext(cls,scope,context.ownedIds);
  evaluation.ownChoices=item?.choice&&entry?classChoiceOptions(item,entry).map(option=>option.name):[];
- evaluation.ownedPokemon=()=>state.pokemon?.length?ownedPokemonFacts(item):undefined;
+ evaluation.gmAgreed=Boolean(context.gmAgreed);
+ evaluation.ownedPokemon=()=>ownedPokemonFacts(item);
  evaluation.speciesName=id=>catalogFor('species').find(species=>species.id===id)?.name;
  const conditions=requires||prerequisiteConditions(item,Math.max(1,Number(context.rank||entry?.rank)||1));
  return window.PTUPrerequisiteEngine.judgeConditions(conditions,evaluation,waive);
@@ -70,4 +80,12 @@ function prerequisiteList(texts,label,look){
  return items.length?`<div class="${look}"><span>${label}</span>${items.join('')}</div>`:'';
 }
 function missingPrerequisiteMarkup(check){return prerequisiteList(check?.missing,'MISSING','prerequisite-missing');}
-function prerequisiteReviewMarkup(check){return prerequisiteList(check?.review,'TO CONFIRM','prerequisite-review');}
+// What can't be judged yet. isChosen: false when the choices to make are already told beside.
+function prerequisitePendingMarkup(check,isChosen=true){
+ return prerequisiteList(isChosen?check?.choose:[],'TO CHOOSE','prerequisite-review')
+  +prerequisiteList(check?.review,'TO CONFIRM','prerequisite-review');
+}
+// The same in one line. A choice to make is only told alone: there is nothing to confirm in it.
+function pendingText({review=[],choose=[]}){
+ return review.length?`To confirm: ${[...review,...choose].join(', ')}`:`To choose: ${choose.join(', ')}`;
+}

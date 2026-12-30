@@ -4,12 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { trainer, catalog } = require('./helpers/prerequisites.js');
 
-test('a new Trainer qualifies for no Class, and only Pokémon-specific ones need review', () => {
+test('a new Trainer qualifies for no Class, and only the Poffins of a Pokémon need review', () => {
   const beginner = trainer();
   assert.equal(catalog.classes.length, 61);
   const results = Array.from(catalog.classes, item => [item.name, beginner.check(item.id)]);
   assert.deepEqual(results.filter(([, result]) => result.ok).map(([name]) => name), []);
-  assert.deepEqual(results.filter(([, result]) => result.unknown).map(([name]) => name).sort(), ['Style Expert', 'Type Ace']);
+  assert.deepEqual(results.filter(([, result]) => result.unknown).map(([name]) => name).sort(), ['Style Expert']);
 });
 
 test('Arcanist follows Arcane Training', () => {

@@ -118,21 +118,15 @@
     }
     return owned;
   }
-  // Whether the Trainer has a Special Capability: true, false, or undefined when it is only for a time.
-  function hasCapability(name,lasting,temporary){
-    if(lasting.some(element=>element.name===name))return true;
-    return temporary.some(element=>element.name===name)?undefined:false;
-  }
-  /* The Moves the Trainer knows. learned: those the sheet works out. written: those of the equipped Weapons and the ones entered by hand,
-   * each a Move of the catalogue or a bare {name}: once each by name, and none that is already learned. */
+  /* The Moves the Trainer knows for good, once each by name. learned: those the sheet works out. written: those entered by hand, each a
+   * Move of the catalogue or a bare {name}. */
   function knownMoves(learned,written){
-    const isFirst=(move,index,list)=>list.findIndex(other=>sameName(other.name,move.name))===index;
-    return {learned,written:written.filter((move,index,list)=>!learned.includes(move)&&isFirst(move,index,list))};
+    return [...learned,...written].filter((move,index,list)=>list.findIndex(other=>sameName(other.name,move.name))===index);
   }
 
   root.PTUTrainerEngine=Object.freeze({
     STATS,MAX_INJURIES,baseStat,statsOfTag,statTagOptions,statTagBonuses,featureStatBonuses,effectiveStats,
     hitPoints,injuredHitPoints,actionPoints,evasion,
-    ownedLinks,elementSources,withConnections,specialCapabilities,hasCapability,knownMoves
+    ownedLinks,elementSources,withConnections,specialCapabilities,knownMoves
   });
 })(typeof window!=='undefined'?window:globalThis);

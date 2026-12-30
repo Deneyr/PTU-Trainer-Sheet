@@ -20,6 +20,17 @@ function setMoney(value){
  renderInventoryOffer();
 }
 function bookItem(name){return window.PTUItemEngine.findItem(catalogFor('items'),name);}
+// How many of an item the bag holds, whatever the name typed for it.
+function ownedCount(item){
+ const isIt=({name})=>item&&bookItem(name)?.item===item;
+ return state.equipmentInventory.reduce((sum,entry)=>sum+(isIt(entry)?Number(entry.quantity)||0:0),0);
+}
+/* To call once an item of the bag changed: few prerequisites ask for an item, so the lists of the build are only judged again for one of
+ * these. */
+function refreshForItem(name){
+ const id=bookItem(name)?.item.id;
+ if(id&&catalogConditions().some(({item})=>item===id))refreshPrerequisiteViews();
+}
 // A kind the catalogue doesn't list, such as Fossil (Kabuto), only matches the same name.
 function sameItem(a,b){
  const first=bookItem(a),second=bookItem(b);
@@ -162,7 +173,7 @@ function ownItemFields(item,index){
 function sortInventoryItem(item){
  const known=item&&bookItem(item.name);
  if(known){item.category=known.item.category;showCategoryOf(item);}
- renderInventory();save();
+ renderInventory();if(known)refreshForItem(item.name);save();
 }
 
 // ---------- Notes
@@ -197,7 +208,7 @@ function addOrBuyItem(buy){
  addInventoryItem(name,quantity);
  $('inventoryAddName').value='';$('inventoryAddQuantity').value=1;
  if(buy)setMoney(state.money-cost);
- renderInventory();save();$('inventoryAddName').focus();
+ renderInventory();refreshForItem(name);save();$('inventoryAddName').focus();
 }
 // The buttons GAIN and SPEND share the form. Cash never goes below zero.
 function changeFunds(spend){
@@ -219,7 +230,11 @@ $('fundsChange').addEventListener('submit',event=>{
 function stepInventoryItem(index,delta){
  const item=state.equipmentInventory[index];
  item.quantity=clamp(item.quantity+delta,0,999);
- redrawDeck(BAG);save();
+ redrawDeck(BAG);refreshForItem(item.name);save();
+}
+function removeInventoryItem(index){
+ const [{name}]=state.equipmentInventory.splice(index,1);
+ renderInventory();refreshForItem(name);save();
 }
 // Typing a quantity doesn't draw the card again, which would interrupt it.
 function typeQuantity(index,field){
@@ -227,7 +242,7 @@ function typeQuantity(index,field){
  item.quantity=clamp(Math.floor(Number(field.value)||0),0,999);
  field.closest('.deck-card').classList.toggle('is-used-up',!item.quantity);
  field.previousElementSibling.disabled=!item.quantity;
- renderInventorySummary();save();
+ renderInventorySummary();refreshForItem(item.name);save();
 }
 function addNote(){
  state.notes.push({title:'',text:''});
@@ -242,7 +257,7 @@ function removeNote(index){
 }
 onAction('click',{
  inventoryStep:(delta,{dataset})=>stepInventoryItem(Number(dataset.inventoryIndex),Number(delta)),
- removeInventoryItem:index=>{state.equipmentInventory.splice(Number(index),1);renderInventory();save();},
+ removeInventoryItem:index=>removeInventoryItem(Number(index)),
  addNote,
  removeNote:index=>removeNote(Number(index))
 });

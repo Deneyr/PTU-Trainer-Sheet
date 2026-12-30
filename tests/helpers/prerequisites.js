@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const app = require('./app-source.js');
 const { withCalls } = require('./app-functions.js');
 const window = {};
-for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'trainer-engine.js', 'pokemon-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js']) vm.runInNewContext(read(file), { window });
+for (const file of ['catalog.js', 'class-tree-engine.js', 'prerequisite-engine.js', 'specialization-engine.js', 'feature-engine.js', 'equipment-engine.js', 'capability-engine.js', 'progression-engine.js', 'trainer-engine.js', 'pokemon-engine.js', 'skill-creation-engine.js', 'skill-edge-engine.js', 'item-engine.js']) vm.runInNewContext(read(file), { window });
 const catalog = window.PTU_CATALOG;
 
 // What a test can call.
@@ -23,7 +23,7 @@ const API = [
   'equipmentStatBonuses', 'equipmentEffects', 'weaponMoves', 'weaponCards', 'renderTrainerMoves', 'pokemonEngine', 'trainerChoicesLeft', 'trainerProblemGroups', 'edgeIssues', 'featureIssues', 'datedIssues', 'normalizeHistory',
   'gearGifts', 'trainerHasCapability', 'retrainChoices', 'retrainStatus', 'retrainReplacements', 'retrainQuestion', 'retrain',
   'gearEntries', 'featuresGivenByGear', 'gearElements', 'gearChoices', 'gearEdgeProblems', 'skillCheckBonuses', 'trainerStab', 'ownedWith', 'activeOnPokemon',
-  'featurePickControls', 'pickControl', 'picksLeft', 'renderClassTree', 'addFreeFeature', 'addClassFeature'
+  'gameMasterField', 'featurePickControls', 'pickControl', 'picksLeft', 'renderClassTree', 'addFreeFeature', 'addClassFeature'
 ];
 
 const SKILLS = ['Acrobatics', 'Athletics', 'Combat', 'Intimidate', 'Stealth', 'Survival', 'General Education', 'Medicine Education', 'Occult Education', 'Pokémon Education', 'Technology Education', 'Guile', 'Perception', 'Charm', 'Command', 'Focus', 'Intuition'];
@@ -32,12 +32,15 @@ const RANKS = ['Pathetic', 'Untrained', 'Novice', 'Adept', 'Expert', 'Master'];
 
 // Ranks and names are the ones shown in the app; features are catalogue ids. rules: the catalogue of another rules version.
 // realRanks: the Skill Ranks of the sheet, raised by Skill Edges, instead of the ranks given.
-function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], gear = {}, rules = catalog, statLog = [], experience = 0, realRanks = false } = {}) {
+// pokemon: what the prerequisites read of the Pokémon owned, as ownedPokemonFacts() gives it. moves: those written by hand, a name or a
+// record. items: the bag, {name: quantity}.
+function trainer({ level = 1, skills = {}, features = [], edges = [], classes = [], speed = 5, milestones = {}, confirm = () => true, legacy, moves = [], pokemon = [], items = {}, gear = {}, rules = catalog, statLog = [], experience = 0, realRanks = false } = {}) {
   // gear: slot id → card, as saved by the sheet.
   const cards = Object.entries(gear).map(([slotId, card]) => ({ id: slotId, name: slotId, categoryId: slotId, ...card }));
   const state = {
     equipmentCards: window.PTUEquipmentEngine.normalizeCards(cards, GEAR_SLOTS), equipmentLoadout: Object.fromEntries(cards.map(card => [card.categoryId, card.id])),
-    trainerMoves: moves.map(name => ({ name, details: '' })),
+    trainerMoves: moves.map(move => ({ details: '', learned: false, ...(typeof move === 'string' ? { name: move } : move) })),
+    pokemon: [], equipmentInventory: Object.entries(items).map(([name, quantity]) => ({ name, quantity })),
     level, experience, statMilestones: milestones, statLog, stats: { HP: 10, Attack: 5, Defense: 5, 'Special Attack': 5, 'Special Defense': 5, Speed: speed }, classes: classes.map(entry => typeof entry === 'string' ? { name: entry } : entry),
     features: features.map(entry => typeof entry === 'string' ? { featureId: entry } : entry),
     edges: edges.map(entry => typeof entry === 'string' ? { name: entry } : entry)
@@ -50,7 +53,7 @@ function trainer({ level = 1, skills = {}, features = [], edges = [], classes = 
   const context = {
     EQUIPMENT_SLOTS: GEAR_SLOTS.map(id => ({ id })), STAT_NAMES: ['HP', 'Attack', 'Defense', 'Special Attack', 'Special Defense', 'Speed'],
     moveCard: (move, { name, origin }) => `${name}: ${move.type}|${move.damageClass}|AC ${move.ac}|DB ${move.damageBase}|${move.range}${move.stab ? '|STAB' : ''} (${origin})`,
-    confirm, esc: String,
+    confirm, esc: String, ownedPokemonFacts: () => pokemon,
     $: id => page[id] ??= { options: [] }, drawnBadge: String,
     window: { ...window, PTU_CATALOG: rules }, state, SKILLS: SKILLS.map(name => [name]),
     ...(realRanks ? { RANKS } : { rank, effectRanks: () => Object.fromEntries(SKILLS.map(name => [name, rank(name)])) }),

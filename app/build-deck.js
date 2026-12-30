@@ -107,7 +107,7 @@ function unfoldCard(address,{dataset:{deck}}){
 const cardMark=(mark,hidden)=>`${mark}<span class="visually-hidden"> ${hidden}</span>`;
 const DECK_STATUS={
  valid:{look:'',mark:'✓'},worn:{look:'is-worn',mark:''},stored:{look:'',mark:''},gear:{look:'is-gear',mark:'✓'},
- review:{look:'needs-review',mark:cardMark('?','To check')},invalid:{look:'is-invalid',mark:cardMark('⚠','Something is wrong')}
+ review:{look:'needs-review',mark:cardMark('?','To choose or confirm')},invalid:{look:'is-invalid',mark:cardMark('⚠','Something is wrong')}
 };
 /* A card. address: what cardAddress() gives, or a text of its own. icon, tone: its drawing and its colours. kicker: the small line above
  * the name. line: under the name, while it is folded. aside: always shown beside. details: once unfolded.
@@ -161,7 +161,7 @@ function cardProblem(judged){
  if(!item)return 'Not in the catalogue: check its name.';
  if(edgeProblem)return edgeProblem;
  if(orphan)return `${check.reason}.`;
- if(!check.ok)return `${check.unknown?'To check':'Requires'}: ${item.prerequisites}`;
+ if(!check.ok)return check.unknown?pendingText(check):`Requires: ${item.prerequisites}`;
  return tooEarly?`Requires Trainer Level ${requiredLevel(item)}`:options[0]?`${options[0]}.`:'';
 }
 function entryDetails(judged,fields){
@@ -173,7 +173,7 @@ function entryDetails(judged,fields){
  if(!item)return `${name}${outOfRulesNotice(judged)}<div class="deck-actions">${remove}</div>`;
  const fact=(label,text)=>text?`<span><b>${label}</b> ${esc(text)}</span>`:'',tags=(item.tags||[]).map(tag=>`[${tag}]`).join(' ');
  return `${entrySource(judged)}<p class="deck-text">${esc(rulesText(item))}</p>${type==='edges'?edgeNote(item):''}
-  ${entry.gear?gearOptionsLine(judged):fields}
+  ${entry.gear?gearOptionsLine(judged):fields+gameMasterField(judged)}
   <div class="deck-facts">${fact('ACTIVATION',item.activation)}${fact('TRIGGER',item.trigger)}${fact('TARGET',item.target)}
    ${fact('TAGS',tags)}${fact('PREREQUISITES',item.prerequisites)}<span>${esc(pageReference(item))}</span></div>
   ${edgeProblem?problemLine(edgeProblem):''}${prerequisiteWarning(judged)}${levelWarning(judged)}${optionWarnings(judged)}

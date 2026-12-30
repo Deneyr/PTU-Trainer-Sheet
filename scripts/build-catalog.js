@@ -482,6 +482,7 @@ function loadVersion(dataDir, index) {
     capability: value => [].concat(value).map(linkTo(new Set(capabilities.map(({ record }) => record.name)), 'Capability')).find(Boolean) || null,
     trainerCapability: value => VALUES.capability(value),
     ownedPokemon: value => Number.isInteger(value) && value > 0 ? null : 'ownedPokemon must be a whole number',
+    item: linkTo(ids(items), 'item'), gameMaster: value => typeof value === 'string' ? null : 'gameMaster must be text',
     manual: value => typeof value === 'string' ? null : 'manual must be text'
   };
   function checkCondition(condition, where) {
@@ -941,6 +942,8 @@ function loadVersion(dataDir, index) {
     if (own.requires && own.requiresByRank) report(where, 'use either requires or requiresByRank');
     const ownRanks = Number((record.tags || []).find(tag => /^Ranked /.test(tag))?.slice(7) || 1), ownOptions = choices.get(record.classId || record.id) || [];
     for (const kind of kindsIn([own.requires, own.requiresByRank])) if (!['all', 'any', 'manual'].includes(kind) && POKEMON_KINDS.includes(kind) !== pokeEdgeIds.has(record.id)) report(where, `a "${kind}" condition can't be used here`);
+    // The player answers it on the card of the entry, which a Class and its Features don't have.
+    if (kindsIn([own.requires, own.requiresByRank]).includes('gameMaster') && (record.classId || classIds.has(record.id))) report(where, 'only an Edge or a General Feature can have a "gameMaster" condition');
     for (const [name, value] of Object.entries(own)) {
       if (!relations[name]) { report(where, `unknown relation "${name}"`); continue; }
       if (name === 'requires') checkConditions(value, where);

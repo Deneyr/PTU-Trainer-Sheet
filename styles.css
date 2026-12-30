@@ -703,6 +703,7 @@ body::after{background:
 .card-body>p>b{color:var(--white)}
 .card-effect{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;white-space:pre-line}
 .element-card textarea{min-height:42px;resize:vertical;line-height:1.35}
+.element-card .check-field{flex-wrap:wrap}
 /* What is compared from one card to the other is always at the same place. */
 .card-foot{
   display:flex;flex-wrap:wrap;align-items:center;gap:3px 0;padding:7px 12px;border-top:1px solid color-mix(in srgb,var(--edge) 26%,transparent);

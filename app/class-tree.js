@@ -49,7 +49,7 @@ function renderClassTree(classItem,classIndex,{canAdd=true,sources}={}){
 /* What the state of a node shows. Each one has a colour in the styles, for the node, the lines to it and its key in the legend. */
 const TREE_STATES={
  active:{key:'ACTIVE',mark:'✓'},available:{key:'AVAILABLE',mark:'＋'},locked:{key:'LOCKED',icon:'locked'},
- review:{key:'TO CONFIRM',mark:'?'},'active-review':{key:'TO CONFIRM',mark:'?'},'active-invalid':{key:'INVALID',mark:'!'}
+ review:{key:'PENDING',mark:'?'},'active-review':{key:'PENDING',mark:'?'},'active-invalid':{key:'INVALID',mark:'!'}
 };
 function treeMark({mark,icon}){return `<i aria-hidden="true">${icon?gameIcon(iconName('interface',icon)):mark}</i>`;}
 function treeLegend(){
@@ -158,7 +158,9 @@ function nodeState({node,isRoot,status}){
 // What it still needs or what is wrong with it, then the start of its rules, which the problems of an acquired Feature replace.
 function nodeText({node,check,tooEarly,options,status}){
  const missing=[...(check.missing||[]),...(tooEarly?[`Trainer Level ${requiredLevel(node)}`]:[])];
- const facts=[[status==='locked'?'NEEDS':'MISSING',missing],['TO CHOOSE',options],['TO CONFIRM',check.review||[]]];
+ // Its own options come first: they are often what its prerequisites wait for.
+ const choices=options.length?options:check.choose||[];
+ const facts=[[status==='locked'?'NEEDS':'MISSING',missing],['TO CHOOSE',choices],['TO CONFIRM',check.review||[]]];
  const needs=facts.filter(([,texts])=>texts.length)
   .map(([label,texts])=>`<span class="tree-node-need"><b>${label}</b> ${esc(texts.join('; '))}</span>`);
  if(status==='active-invalid')return needs.join('');
@@ -180,7 +182,7 @@ function nodeDetails({node,check,options}){
   line('PREREQUISITES',node.unmapped?'Dependency not explicitly mapped in catalogue':node.prerequisites||'No additional prerequisite'),
   ...(check.missing||[]).map(text=>line('MISSING',text)),
   ...(check.review||[]).map(text=>line('TO CONFIRM',text)),
-  ...options.map(text=>line('TO CHOOSE',text)),
+  ...[...options,...(check.choose||[])].map(text=>line('TO CHOOSE',text)),
   line('SPECIALIZATION',node.specialization),line('SOURCE NOTE',node.dataNote),line('ADDITIONAL RULES',node.specialRules),
   line('TRIGGER',node.trigger),line('TARGET',node.target)
  ].filter(Boolean).join(' | ');
@@ -197,13 +199,13 @@ function freeButton({id,name},{classIndex}){
  return `<button type="button" class="tree-node-free" data-tree-free="${esc(id)}" data-tree-class="${classIndex}" `
   +`title="Take ${esc(name)} for free: it uses no Feature slot">＋ FREE</button>`;
 }
-function nodeAction({node,isRoot,ownedIndex,status},{classIndex,canAdd,free}){
+function nodeAction({node,isRoot,ownedIndex,status,check},{classIndex,canAdd,free}){
  if(isRoot||status==='locked')return '';
  if(ownedIndex>=0){
   return `<button type="button" class="tree-node-action remove" data-remove-feature="${ownedIndex}" title="Remove ${esc(node.name)}">×</button>`;
  }
  if(!canAdd||isFreeNode(node,{free}))return '';
- const hint=status==='review'?'Add: its prerequisites are to confirm':`Add ${node.name}`;
+ const hint=status==='review'?`Add ${node.name}. ${pendingText(check)}`:`Add ${node.name}`;
  return `<button type="button" class="tree-node-action add" data-tree-add="${esc(node.id)}" data-tree-class="${classIndex}" `
   +`title="${esc(hint)}">＋</button>`;
 }
@@ -234,7 +236,7 @@ function recipeList(nodes){
  const recipes=given.filter(item=>item?.category==='Recipe');
  if(!recipes.length)return '';
  const button=item=>{
-  const check=open.has(item.id)?null:prereqStatus(item),needed=check&&[...check.missing,...check.review].join(', ');
+  const check=open.has(item.id)?null:prereqStatus(item),needed=check&&[...check.missing,...check.choose,...check.review].join(', ');
   return `<button type="button" class="${classNames('recipe',check&&'is-locked')}" data-feature-rules="${esc(item.id)}"
    aria-label="Read the rules of ${esc(item.name)}">
    <strong>${esc(item.name)}</strong><small>${check?`NEEDS ${esc(needed)}`:'AVAILABLE'}</small>

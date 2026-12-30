@@ -134,22 +134,24 @@ relations:
 | Condition | Meaning |
 |---|---|
 | `feature: id` | Owns the Feature. Add `rank: 2` for a minimum Rank. For a Class, use its Class Feature |
-| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: specialization` for the one chosen with the Class. An Edge whose choice is free text is left to manual review unless it matches |
+| `edge: id` | Owns the Edge. Add `choice: Psychic` for a given choice, or `choice: specialization` for the one chosen with the Class. When the choice of the Edge is free text, its field offers this exact text, and another one doesn't meet the condition |
 | `skill: Focus`, `rank: Expert` | Has the Skill at that Rank. Use a list for alternatives, `any` for every Skill, and `count: 2` to need several |
 | `typeLinkedClass: elemental-connection` | Owns a Class whose `linkedType` is the Type chosen with that Edge |
 | `level: 20` | Trainer Level |
 | `classFeatures: class-id`, `count: 4` | Owns that many Features of the Class |
 | `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant. `except: [ids]` leaves some out |
 | `chosenOption: mentor` | One of the options chosen with the Class. Add `is: Charm` for a given one, `count: 2` for several, or `rank: Expert` for a minimum Rank when they are Skills |
-| `knownMoves: 2` | Has learned that many Moves. Add `frequency: [Scene, Daily]`, or `type: chosen` for Moves of the Type chosen with the element |
-| `ownedPokemon: 3` | Owns that many Pokémon, in the party or in the storage. Add `type`, `withStat` with `min` (both accept `chosen`, for the option of the Class), `species: unown` or `withKeyword: Defensive` for an Ability keyword. With `sameFamily: true` or `sameMove: true`, they must share an evolutionary line or a Move. It stays in manual review while no Pokémon is recorded |
+| `knownMoves: 2` | Has learned that many Moves for good: those the sheet works out, and those written by hand and marked as learned. Add `frequency: [Scene, Daily]`, or `type: chosen` for Moves of the Type chosen with the element |
+| `ownedPokemon: 3` | Owns that many Pokémon, in the party or in the storage. Add `type`, `withStat` with `min` (both accept `chosen`, for the option of the Class), `species: unown` or `withKeyword: Defensive` for an Ability keyword. With `sameFamily: true` or `sameMove: true`, they must share an evolutionary line or a Move |
+| `item: datajack` | Has the item in the inventory |
 | `stat: Speed`, `min: 20` | Has the Stat total |
 | `specialization: Bug` | Specialization of the `[Branch]` Class the element belongs to |
 | `specializationSkill: Adept` | One of the `skills` of that specialization at this Rank |
 | `matchingSpecialization: style-expert` | Owns that `[Branch]` Class with the option whose `matches` is this specialization |
-| `pokemonLevel: 20`, `pokeEdge: id`, `capability: [Firestarter, Zapper]` (one of them), `trainerCapability: Aura Pulse`, `abilityKeyword: Connection`, `investedStat: Attack` with `min: 5` | Only for Poké Edges: they are about the Pokémon, or its Trainer. Left to manual review without a Pokémon to check, and when the Trainer only has the Capability for a time |
+| `pokemonLevel: 20`, `pokeEdge: id`, `capability: [Firestarter, Zapper]` (one of them), `trainerCapability: Aura Pulse`, `abilityKeyword: Connection`, `investedStat: Attack` with `min: 5` | Only for Poké Edges: they are about the Pokémon, or its Trainer. Left to manual review without a Pokémon to check. A Capability that the Trainer only has for a time counts |
 | `any: [...]`, `all: [...]` | Groups conditions |
-| `manual: text` | The sheet can't check it. It is shown for manual review, and must be listed in `PENDING.md` |
+| `gameMaster: text` | The Game Master decides. The player ticks GM AGREED once on the card. Only for Edges and General Features |
+| `manual: text` | The sheet can't check it, nor ask for it. Use it only until the sheet tracks what it needs. It is shown for manual review, and must be listed in `PENDING.md` |
 
 ## Variants
 

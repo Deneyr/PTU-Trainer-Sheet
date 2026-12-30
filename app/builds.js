@@ -66,16 +66,14 @@ function orphanCheck(entry){
 }
 function entryContext(type,entry){
  if(type==='classes')return {scope:entry};
- return type==='features'||entry.grantedBy?acquisitionContext(entry):{};
+ return {...(type==='features'||entry.grantedBy?acquisitionContext(entry):{}),gmAgreed:entry.gmAgreed};
 }
 function isUnmet({check}){return !check.ok&&!check.unknown;}
 function needsReview({check}){return !check.ok&&Boolean(check.unknown);}
 // Whether it can't be taken as it stands: its prerequisites, its Level, or the rules of the Skill Edges.
 function breaksRules(judged){return Boolean(judged.edgeProblem)||judged.tooEarly||isUnmet(judged);}
-// The same, or an option to choose. An Edge is marked as invalid even when its prerequisites only need a review.
-function isInvalidEntry(judged){
- return breaksRules(judged)||judged.options.length>0||judged.type==='edges'&&!judged.check.ok;
-}
+// The same, or an option to choose.
+function isInvalidEntry(judged){return breaksRules(judged)||judged.options.length>0;}
 function optionWarnings({options}){return options.map(text=>problemLine(`${text}.`)).join('');}
 
 // ---------- The card of an entry
@@ -107,8 +105,8 @@ function outOfRulesNotice({outOfRules}){
 function problemLine(text,look=''){return `<div class="${classNames('validation-item',look)}">${esc(text)}</div>`;}
 function prerequisiteWarning({item,check}){
  if(!item||check.ok)return '';
- const reason=check.unknown&&check.review?.join(', ')||check.reason||item.prerequisites||'See catalogue entry';
- return problemLine(`Prerequisite ${check.unknown?'needs manual review':'not currently met'}: ${reason}`,'prerequisite-alert');
+ const unmet=`Prerequisite not currently met: ${check.reason||item.prerequisites||'See catalogue entry'}`;
+ return problemLine(check.unknown?pendingText(check):unmet,'prerequisite-alert');
 }
 // The rules of the Skill Edges may already have reported the Level.
 function levelWarning({item,tooEarly,edgeProblem}){

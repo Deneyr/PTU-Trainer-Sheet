@@ -134,10 +134,10 @@ function freedStatsMarkup({element,choice},{stats,relations}){
  };
  return `<ul class="freed-stats">${element.choice.options.map(line).join('')}</ul>`;
 }
-// Prerequisites unmet, or to check by hand.
+// Prerequisites unmet, or to confirm.
 function edgeStatusNote(status){
  if(!status||status.ok)return '';
- const text=status.invalid?status.reason:`To check: ${status.review.join('; ')}`;
+ const text=status.invalid?status.reason:pendingText(status);
  return `<small class="${status.invalid?'is-unmet':'is-review'}">${esc(text)}</small>`;
 }
 
@@ -168,10 +168,10 @@ function edgeRowMarkup(edge,view,learning){
   +`＋ ${ranks>1&&rank>1?`RANK ${rank}`:'TAKE'}</button>`;
  return `<li class="learn-row ${own.length?'is-known':''}">${text}${action}</li>`;
 }
-// Whether the prerequisites of a Poké Edge are met, unmet, or to check by hand.
+// Whether the prerequisites of a Poké Edge are met, unmet, or to confirm.
 function edgeNeedsNote(edge,rank,ranks,status){
  const met=`✓ ${esc(ranks>1?`Prerequisites of Rank ${rank}`:edge.prerequisites)}`;
- const text=status.ok?met:status.invalid?`✗ ${esc(status.missing.join('; '))}`:`To check: ${esc(status.review.join('; '))}`;
+ const text=status.ok?met:status.invalid?`✗ ${esc(status.missing.join('; '))}`:esc(pendingText(status));
  return `<small class="${status.ok?'is-met':status.invalid?'is-unmet':'is-review'}">${text}</small>`;
 }
 

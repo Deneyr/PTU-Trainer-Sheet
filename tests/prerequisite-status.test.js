@@ -2,7 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { trainer } = require('./helpers/prerequisites.js');
+require('../version-engine.js');
+const { trainer, catalog } = require('./helpers/prerequisites.js');
 
 const state = result => result.ok ? 'ok' : result.unknown ? 'unknown' : 'invalid';
 
@@ -37,18 +38,34 @@ test('an Elemental Connection must have the required Type', () => {
   assert.equal(state(trainer().check('aura-guardian')), 'invalid');
 });
 
-test('untracked conditions stay in manual review, beside confirmed ones', () => {
-  const ready = trainer({ skills: { 'Occult Education': 'Novice' } }).check('rune-master');
-  assert.equal(state(ready), 'unknown');
-  assert.deepEqual([...ready.review], ['2 Unown']);
-  const unready = trainer().check('rune-master');
-  assert.equal(state(unready), 'invalid');
-  assert.deepEqual([...unready.missing], ['Novice Occult Education']);
+test('Rune Master counts the Unown of the sheet (GoT p. 51)', () => {
+  const unown = { types: ['Psychic'], totals: {}, speciesId: 'unown', abilityKeywords: [], family: 'Unown', moves: [] };
+  const check = (...pokemon) => trainer({ skills: { 'Occult Education': 'Novice' }, pokemon }).check('rune-master');
+  assert.equal(check(unown, unown).ok, true);
+  assert.deepEqual([...check(unown).missing], ['2 Unown (1/2)']);
+  assert.equal(state(check()), 'invalid', 'none is recorded');
 });
 
 test('alternative branches: one that may be met prevents a false failure', () => {
-  assert.equal(state(trainer({ skills: { Command: 'Novice' } }).check('stat-ace')), 'unknown');
-  assert.equal(state(trainer().check('stat-ace')), 'invalid');
+  const strong = { types: ['Fire'], totals: { Speed: 20 }, abilityKeywords: [], family: 'Cyndaquil', moves: [] };
+  const check = skills => trainer({ skills, pokemon: [strong, strong, strong] }).check('stat-ace');
+  assert.deepEqual([...check({ Command: 'Novice' }).choose], ['Stat of this Class']);
+  assert.equal(state(check({})), 'invalid');
+});
+
+test('the Edges of the homebrew that ask for an item or for the Game Master', () => {
+  const rules = globalThis.PTUVersionEngine.catalogAt(catalog, 'homebrew');
+  const hacker = items => trainer({ rules, items, skills: { 'Technology Education': 'Adept', Focus: 'Novice' } }).check('defensive-hacking');
+  assert.equal(hacker({ Datajack: 1 }).ok, true);
+  assert.deepEqual([...hacker({ Datajack: 0 }).missing], ['Datajack in the inventory'], 'a Datajack used up is gone');
+  assert.equal(state(hacker({})), 'invalid');
+  const sheet = trainer({ rules }), item = rules.edges.find(({ id }) => id === 'glitched-existence');
+  assert.deepEqual([...sheet.check('glitched-existence').review], ['Exposure to Glitch Phenomena', 'GM Permission']);
+  assert.equal(sheet.check('glitched-existence', { gmAgreed: true }).ok, true);
+  const field = entry => sheet.gameMasterField({ type: 'edges', item, entry, index: 2 });
+  assert.match(field({}), /data-gm-agreed="edges" data-index="2"[^>]*> GM AGREED <small>Exposure to Glitch Phenomena, GM Permission/);
+  assert.match(field({ gmAgreed: true }), / checked>/);
+  assert.equal(sheet.gameMasterField({ type: 'edges', item: rules.edges.find(({ id }) => id === 'iron-mind'), entry: {}, index: 0 }), '');
 });
 
 test('Class roots, Class Feature counts and tags are counted', () => {

@@ -50,8 +50,8 @@ test('Crystal Resonance recognises the Skill Stunt for Dowsing (Core p. 142)', (
     edges: uses.map(choice => ({ name: 'Skill Stunt', skillName: 'Occult Education', choice }))
   }).check('researcher-crystal-resonance');
   assert.ok(stunts('Climbing', ' dowsing ').ok);
-  assert.ok(stunts('Dowsing for Shards').unknown, 'another wording is left to review');
-  assert.ok(stunts(undefined).unknown);
+  assert.ok(stunts('Dowsing for Shards').invalid, 'another text doesn’t meet it: the field offers the right one');
+  assert.deepEqual([...stunts(undefined).choose], ['Skill Stunt (Dowsing)']);
   assert.ok(stunts().invalid);
 });
 

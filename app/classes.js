@@ -37,7 +37,7 @@ function classStatus(judged){
 
 // ---------- The tabs
 
-const CLASS_MARKS={invalid:['!','Something is wrong'],review:['?','To confirm'],met:['✓','']};
+const CLASS_MARKS={invalid:['!','Something is wrong'],review:['?','To choose or confirm'],met:['✓','']};
 /* A tab: that of a Class, or the first one of the CREATION and LEVEL UP window. attributes: those of its button. detail: under the name.
  * taken, total: the slots of its gauge. status: invalid, review or met. */
 function classTabButton({attributes,tone,emblem,name,detail,taken=0,total=0,status,isActive}){
@@ -179,11 +179,12 @@ function optionSkillsMap({choice}){
  </details>`;
 }
 function classRequirements(judged){
- const {item,check}=judged,status=classStatus(judged),[mark]=CLASS_MARKS[status];
- const text={invalid:'REQUIREMENTS NOT MET',review:'REQUIREMENTS TO CONFIRM',met:'REQUIREMENTS MET'}[status];
- const missing=[...(check.missing||[]),...classProblems(judged)];
+ const {item,check,options}=judged,status=classStatus(judged),[mark]=CLASS_MARKS[status];
+ const pending=check.review?.length?'REQUIREMENTS TO CONFIRM':'REQUIREMENTS WAITING FOR A CHOICE';
+ const text={invalid:'REQUIREMENTS NOT MET',review:pending,met:'REQUIREMENTS MET'}[status];
+ const missing=[...(check.missing||[]),...classProblems(judged)],needs=missingPrerequisiteMarkup({missing});
  return `<div class="class-card-prereq is-${status}"><b>${mark} ${text}</b>
-  <span>Entry: <strong>${esc(item.prerequisites||'None')}</strong></span>${missingPrerequisiteMarkup({missing})}${prerequisiteReviewMarkup(check)}
+  <span>Entry: <strong>${esc(item.prerequisites||'None')}</strong></span>${needs}${prerequisitePendingMarkup(check,!options.length)}
  </div>`;
 }
 function classSourceNote(item){

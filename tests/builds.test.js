@@ -155,11 +155,31 @@ test('the folded card of a Feature tells when it can be used, its Rank, and what
   assert.match(expertise, /COMBAT · RANK 2 \/ 2/);
 });
 
-test('a Feature whose prerequisites the sheet can’t judge is to check, neither right nor wrong', () => {
-  const page = draw('features', { level: 20, skills: { 'General Education': 'Novice' }, features: [{ name: 'Tutoring' }] });
+test('a Feature whose prerequisites the sheet can’t judge is to confirm, neither right nor wrong', () => {
+  // Moves of the player’s own have no Frequency on the sheet, and the Feature asks for Scene or Daily ones.
+  const { name } = window.PTU_CATALOG.features.find(({ id }) => id === 'fighter-s-versatility');
+  const trainerMoves = ['First Dance', 'Second Dance'].map(move => ({ name: move, learned: true }));
+  const page = draw('features', { level: 20, trainerMoves, features: [{ name, statChoice: 'Speed' }] });
   assert.equal(deck(page.featuresList)[0][1], 'needs-review');
-  assert.match(page.featuresList, /deck-line">To check: /);
+  assert.match(page.featuresList, /deck-line">To confirm: 2 known Scene or Daily Moves \(0\/2\)/);
   assert.equal(tabsOf(page.featuresTabs)[0][2], false, 'its tab has no red mark');
+});
+
+test('a choice still to make is named, and never shown as something to confirm', () => {
+  const classes = [{ name: 'Researcher', choice: 'Artificer Research Field' }], crystal = 'researcher-crystal-resonance';
+  const skills = { 'Occult Education': 'Master', 'Technology Education': 'Master' };
+  const features = ['researcher-crystal-artificer', crystal].map(featureId => ({ featureId, name: window.PTU_CATALOG.features.find(({ id }) => id === featureId).name, classId: 'researcher' }));
+  const page = draw('classes', { level: 20, classes, skills, features, edges: [{ name: 'Skill Stunt', skillName: 'Occult Education' }] });
+  const node = page.classesList.split('<div class="tree-node ').find(box => box.includes(`data-feature-rules="${crystal}"`));
+  assert.match(node, /^active-review/);
+  assert.match(node, /<b>TO CHOOSE<\/b> Skill Stunt \(Dowsing\)/);
+  assert.doesNotMatch(node, /TO CONFIRM<\/b>/);
+});
+
+test('the field of a free text offers what other elements ask of it', () => {
+  const list = name => draw('edges', { edges: [{ name }], view: { open: [0] } }).edgesList;
+  assert.match(list('Skill Stunt'), /list="asked-edges-0-choice"[\s\S]*<datalist id="asked-edges-0-choice"><option value="Dowsing">/);
+  assert.doesNotMatch(list('Weapon of Choice'), /<datalist/);
 });
 
 test('a Feature unfolds with its Ranks, its options and its rules', () => {
@@ -207,7 +227,7 @@ test('the nodes of a tree show their state by a mark, and what they still need',
   const locked = list.split('<div class="tree-node ').slice(1).find(box => box.startsWith('locked'));
   assert.match(locked, /icon-padlock[\s\S]*LOCKED[\s\S]*<b>NEEDS<\/b> /);
   const [legend] = /<div class="tree-legend">[\s\S]*/.exec(list);
-  assert.deepEqual([...legend.matchAll(/tree-key [\w-]+">[\s\S]*?<\/i>([^<]*)/g)].map(([, name]) => name), ['ACTIVE', 'AVAILABLE', 'LOCKED', 'TO CONFIRM', 'INVALID']);
+  assert.deepEqual([...legend.matchAll(/tree-key [\w-]+">[\s\S]*?<\/i>([^<]*)/g)].map(([, name]) => name), ['ACTIVE', 'AVAILABLE', 'LOCKED', 'PENDING', 'INVALID']);
 });
 
 test('the player can put a picture in the banner of a Class, and take it back', () => {

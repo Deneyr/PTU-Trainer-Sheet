@@ -309,6 +309,30 @@ test('the page in a browser', { skip }, async t => {
     assert.ok(review.height > 14 && review.bottom <= node.bottom);
   });
 
+  await t.test('the player answers once what only the Game Master knows, and what is learned or owned is judged at once', async () => {
+    await site.load({
+      ...trainer, rulesVersion: 'homebrew', level: 20, skills: { ...trainer.skills, 'Technology Education': 'Adept', Focus: 'Adept' }, equipmentInventory: [],
+      trainerMoves: [{ name: 'Tackle', details: '' }], edges: [{ name: 'Glitched Existence' }, { name: 'Defensive Hacking' }]
+    });
+    const card = name => site.run(`(card=>[card.className.match(/needs-review|is-invalid/)?.[0]||'valid',card.querySelector('.deck-line').innerText])
+      ([...document.querySelectorAll('#edgesList .deck-card')].find(one=>one.innerText.includes(${JSON.stringify(name)})))`);
+    await open('skillsAndEdges', 1440);
+    assert.deepEqual(await card('Glitched Existence'), ['needs-review', 'To confirm: Exposure to Glitch Phenomena, GM Permission']);
+    await site.run("DECK_VIEWS.edges.open.add(state.edges[0]);redrawDeck('edges');document.querySelector('[data-gm-agreed]').focus();document.activeElement.click();undefined");
+    assert.equal(await site.run('state.edges[0].gmAgreed&&document.activeElement.matches("[data-gm-agreed]:checked")'), true, 'the box keeps the focus');
+    await site.run("DECK_VIEWS.edges.open.clear();redrawDeck('edges')");
+    assert.equal((await card('Glitched Existence'))[0], 'valid');
+    assert.equal((await card('Defensive Hacking'))[0], 'is-invalid');
+    await site.run("$('inventoryAddName').value='Datajack';addOrBuyItem(false)");
+    assert.equal((await card('Defensive Hacking'))[0], 'valid', 'the Datajack of the bag');
+    await site.run('removeInventoryItem(0)');
+    assert.equal((await card('Defensive Hacking'))[0], 'is-invalid');
+    await open('equipmentMoves', 1440);
+    await site.run("document.querySelector('[data-trainer-move-learned]').click()");
+    assert.deepEqual(await site.run("[isKnownMove('Tackle'),document.activeElement.dataset.trainerMoveLearned]"), [true, '0']);
+    await site.load(trainer);
+  });
+
   await t.test('in a node, nothing covers anything else: its name, its state or ＋ FREE, its Field and its button', async () => {
     await open('trainerClasses', 1440);
     const covered = await site.run(`(()=>{
@@ -594,7 +618,8 @@ test('the page in a browser', { skip }, async t => {
       { kind: 'edge', name: 'Skill Stunt', id: 'skill-stunt', options: { skillName: 'Charm', choice: 'Haggle' } },
       { kind: 'feature', name: 'Signature Move', id: 'signature-move', options: { statChoice: 'Speed', choice: 'Tackle' } }
     ]);
-    await site.run("equipGearCard('gear-5');activateTab('skillsAndEdges')");
+    // Signature Move chooses a Move that the Trainer knows for good (Core p. 63).
+    await site.run("state.trainerMoves[0].learned=true;equipGearCard('gear-5');activateTab('skillsAndEdges')");
     const cards = list => site.run(`[...document.querySelectorAll('#${list} .is-gear')].map(card=>[card.querySelector('strong'),...card.querySelectorAll('.deck-stat,.deck-line b')].map(text=>text.textContent).join(' · '))`);
     assert.ok((await cards('edgesList')).includes('Skill Stunt · Charm, Haggle'));
     await site.run("[...document.querySelectorAll('#edgesList .is-gear')].find(card=>/Haggle/.test(card.textContent)).querySelector('button').click()");

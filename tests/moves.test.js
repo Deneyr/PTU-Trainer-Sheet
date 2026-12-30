@@ -62,10 +62,16 @@ test('Athletic Moves and Martial Training ask for two Moves at each Rank (Core p
 test('Moves needed by the Features of Core p. 63 are counted', () => {
   const rogue = ['rogue-unexpected-attacks', 'rogue-street-fighter'], status = (id, setup) => { const { ok, unknown, invalid } = trainer(setup).check(id); return ok ? 'ok' : unknown ? 'review' : invalid && 'invalid'; };
   assert.equal(status('signature-move', { classes: ['Rogue'] }), 'invalid');
-  assert.equal(status('signature-move', { classes: ['Rogue'], moves: ['Bash!', 'My own Move'] }), 'review', 'Moves added by hand may be temporary');
+  const learned = (...names) => names.map(name => ({ name, learned: true }));
+  assert.equal(status('signature-move', { classes: ['Rogue'], moves: ['Bash!', 'My own Move', 'Tackle', 'Maul'] }), 'invalid', 'Moves added by hand may be temporary');
+  assert.equal(status('signature-move', { classes: ['Rogue'], moves: learned('Bash!', 'My own Move', 'Tackle', 'Maul') }), 'ok', 'unless the player says they are learned');
   assert.equal(status('signature-move', { classes: ['Rogue'], features: rogue }), 'ok');
-  assert.equal(status('fighter-s-versatility', { moves: ['Tackle', 'Bash!'] }), 'invalid', 'neither is a Scene or Daily Move');
-  assert.equal(status('fighter-s-versatility', { moves: ['Maul', 'Slice'] }), 'review');
+  assert.equal(status('fighter-s-versatility', { moves: learned('Tackle', 'Bash!') }), 'invalid', 'neither is a Scene or Daily Move');
+  assert.equal(status('fighter-s-versatility', { moves: learned('Maul', 'Slice') }), 'ok');
+  assert.equal(status('fighter-s-versatility', { moves: learned('Maul', 'My own Move') }), 'review', 'the Frequency of one of these is unknown');
+  // An Adept Move of the Weapon held is not one the Trainer knows for good.
+  const gear = { mainHand: { weapon: { type: 'Small Melee', moves: { Adept: 'maul', Master: 'slice' } } } };
+  assert.equal(status('fighter-s-versatility', { skills: { Combat: 'Master' }, gear }), 'invalid');
   // All six Rogue Moves are Dark-Type.
   const expert = entry => ({ level: 9, classes: ['Rogue'], features: [...rogue, ...(entry ? [{ featureId: 'type-expertise', ...entry }] : [])] });
   assert.equal(status('type-expertise', expert()), 'ok');
@@ -74,10 +80,11 @@ test('Moves needed by the Features of Core p. 63 are counted', () => {
 });
 
 test('Signature Move must be a known Move', () => {
-  const signature = catalog.features.find(item => item.id === 'signature-move'), sheet = trainer({ classes: ['Rogue'], moves: ['Maul'] });
+  const signature = catalog.features.find(item => item.id === 'signature-move'), sheet = trainer({ classes: ['Rogue'], moves: [{ name: 'Maul', learned: true }, 'Slice'] });
   assert.equal(sheet.choiceIssue(signature, { choice: 'thief' }), '');
   assert.equal(sheet.choiceIssue(signature, { choice: 'Maul' }), '');
   assert.equal(sheet.choiceIssue(signature, { choice: 'Surf' }), 'Surf is not a Move the Trainer knows');
+  assert.match(sheet.choiceIssue(signature, { choice: 'Slice' }), /^Tick LEARNED FOR GOOD on the card of Slice/);
 });
 
 test('Moves grant the Capabilities printed after “Special” (Core p. 338)', () => {

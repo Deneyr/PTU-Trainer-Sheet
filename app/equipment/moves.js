@@ -1,9 +1,10 @@
 // The Moves and Abilities of the Trainer, with the attacks of the equipped Weapons.
 
-// The Moves entered by hand, as an older or edited save may hold them.
+// The Moves entered by hand, as an older or edited save may hold them. learned: the player says that the Trainer knows it for good.
 function normalizeTrainerMoves(){
  const moves=Array.isArray(state.trainerMoves)?state.trainerMoves:[];
- state.trainerMoves=moves.filter(move=>move&&typeof move==='object').map(move=>({name:String(move.name||''),details:String(move.details||'')}));
+ state.trainerMoves=moves.filter(move=>move&&typeof move==='object')
+  .map(({name,details,learned})=>({name:String(name||''),details:String(details||''),learned:learned===true}));
 }
 // Moves granted by the equipped Weapons at the current Ranks, with the figures the Weapon gives them (Core p. 287).
 function weaponMoves(){
@@ -44,11 +45,10 @@ function renderTrainerMoves(){
  $('trainerMoveList').innerHTML=[...learned,...weaponCards(move=>moveRulesButton(move)),...written].join('')
   ||`<p class="equipment-empty-state">${empty}</p>`;
  if(!$('moveNames').options.length)$('moveNames').innerHTML=nameOptions(catalogFor('moves').filter(move=>!move.placeholder));
- const {learned:own,written:other}=knownMoves();
- $('knownMoveNames').innerHTML=nameOptions([...own,...other]);
+ $('knownMoveNames').innerHTML=nameOptions(knownMoves());
 }
-/* A Move entered by hand: its name and its notes are fields. The catalogue gives the rest when it knows the name; the icon is otherwise
- * that of a written one. */
+/* A Move entered by hand: its name and its notes are fields, and the player says whether it is known for good. The catalogue gives the
+ * rest when it knows the name; the icon is otherwise that of a written one. */
 function writtenMoveCard(move,index,stab){
  const known=listElement('move',{name:move.name});
  return moveCard(known?withStab(known,[],stab):{},{
@@ -56,7 +56,9 @@ function writtenMoveCard(move,index,stab){
   name:`<input type="text" list="moveNames" autocomplete="off" value="${esc(move.name)}" placeholder="Move or technique name" `
    +`data-trainer-move-name="${index}" aria-label="Move or technique name">`,
   body:`<textarea rows="2" placeholder="Type, action, range, effect…" `
-   +`data-trainer-move-details="${index}" aria-label="Move details">${esc(move.details)}</textarea>`,
+   +`data-trainer-move-details="${index}" aria-label="Move details">${esc(move.details)}</textarea>`
+   +`<label class="check-field"><input type="checkbox" data-trainer-move-learned="${index}" ${move.learned?'checked':''}> LEARNED FOR GOOD`
+   +`<small>${move.learned?'It counts for prerequisites.':'Tick it to count this Move for prerequisites.'}</small></label>`,
   action:`<button type="button" class="card-remove" data-remove-trainer-move="${index}" aria-label="Remove move">×</button>`
  });
 }
@@ -74,7 +76,7 @@ function trainerAbilityCard([ability,sources]){
 }
 
 function addTrainerMove(){
- state.trainerMoves.push({name:'',details:''});
+ state.trainerMoves.push({name:'',details:'',learned:false});
  renderEquipment();save();
  document.querySelector(`[data-trainer-move-name="${state.trainerMoves.length-1}"]`)?.focus();
 }
@@ -86,4 +88,9 @@ onAction('input',{
  trainerMoveName:(index,{value})=>{state.trainerMoves[index].name=value;save();},
  trainerMoveDetails:(index,{value})=>{state.trainerMoves[index].details=value;save();}
 });
-onAction('change',{trainerMoveName:()=>refreshPrerequisiteViews()});
+function setMoveLearned(index,{checked}){
+ state.trainerMoves[index].learned=checked;
+ refreshPrerequisiteViews();save();
+ document.querySelector(`[data-trainer-move-learned="${index}"]`)?.focus();
+}
+onAction('change',{trainerMoveName:()=>refreshPrerequisiteViews(),trainerMoveLearned:setMoveLearned});
