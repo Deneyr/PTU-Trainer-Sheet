@@ -12,11 +12,13 @@ const YAML = require('yaml');
 
 require('../prerequisite-engine.js');
 require('../capability-engine.js');
+require('../pokemon-engine.js');
 require('../version-engine.js');
 
 const root = path.resolve(__dirname, '..');
 const { kinds: CONDITION_KINDS, pokemonKinds: POKEMON_KINDS, RANKS } = globalThis.PTUPrerequisiteEngine;
 const { CAPABILITIES } = globalThis.PTUCapabilityEngine;
+const { CONTEST_STATS } = globalThis.PTUPokemonEngine;
 const { applyChanges: applyVersion, diff, isCustom, parentOf } = globalThis.PTUVersionEngine;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -142,7 +144,7 @@ const ACTIVATION = new RegExp(`^(?:Static|(?:At-Will|Scene|Daily|Scene x\\d|Dail
 const CONDITION_FIELDS = {
   feature: { rank: 'number' }, edge: { choice: 'string' }, skill: { rank: 'string!', count: 'number' },
   classFeatures: { count: 'number!' }, taggedFeatures: { count: 'number!', except: 'array' }, chosenOption: { is: 'string', rank: 'string', count: 'number' }, stat: { min: 'number!' }, investedStat: { min: 'number!' }, knownMoves: { frequency: 'array', type: 'string' },
-  ownedPokemon: { type: 'string', withStat: 'string', min: 'number', species: 'string', withKeyword: 'string', sameFamily: 'boolean', sameMove: 'boolean' }
+  ownedPokemon: { type: 'string', withStat: 'string', withPoffins: 'string', min: 'number', species: 'string', withKeyword: 'string', sameFamily: 'boolean', sameMove: 'boolean' }
 };
 
 const sameList = (list, expected) => [...list].sort().join('|') === [...expected].sort().join('|');
@@ -502,8 +504,8 @@ function loadVersion(dataDir, index) {
     if (['skill', 'chosenOption'].includes(kind) && condition.rank !== undefined && !RANKS.includes(condition.rank)) report(where, `unknown rank "${condition.rank}"`);
     if (kind === 'chosenOption') checkChosenOption(condition, where);
     if (kind === 'ownedPokemon') {
-      const { type, withStat: stat, min, species: speciesId, withKeyword: abilityKeyword } = condition;
-      if ((type !== undefined && type !== 'chosen' && !TYPES.includes(type)) || (stat !== undefined && stat !== 'chosen' && !STATS.includes(stat)) || (stat === undefined) !== (min === undefined)) report(where, 'invalid ownedPokemon');
+      const { type, withStat: stat, withPoffins: contest, min, species: speciesId, withKeyword: abilityKeyword } = condition;
+      if ((type !== undefined && type !== 'chosen' && !TYPES.includes(type)) || (stat !== undefined && stat !== 'chosen' && !STATS.includes(stat)) || (contest !== undefined && contest !== 'chosen' && !(contest in CONTEST_STATS)) || [stat, contest].filter(value => value !== undefined).length !== (min === undefined ? 0 : 1)) report(where, 'invalid ownedPokemon');
       for (const problem of [speciesId !== undefined && linkTo(ids(species), 'species')(speciesId), abilityKeyword !== undefined && VALUES.abilityKeyword(abilityKeyword)]) if (problem) report(where, problem);
     }
     if (kind === 'taggedFeatures' && [].concat(condition.except || []).some(id => VALUES.feature(id))) report(where, 'unknown Feature in "except"');
@@ -575,7 +577,7 @@ function loadVersion(dataDir, index) {
     tutorPoints: positive, givesTutorPoints: positive, refund: positive, freeFromLevelUp: isTrue, times: positive, lastOnly: isTrue, onlyOne: isTrue,
     choice: 'object', modification: isTrue, natural: value => value === true || listOf(name => MOVE_SOURCES.includes(name))(value), createsMove: isTrue, freesMove: isTrue, changesMoveType: isTrue,
     baseStats: positive, baseStatsAfter: positive, stat: value => value === 'chosen' || STATS.includes(value), statBonus: positive, statPerTenLevels: positive, ignoresRelations: isTrue,
-    moveLimit: positive, taughtLimit: positive, vitaminLimit: positive, abilitySlots: positive,
+    moveLimit: positive, taughtLimit: positive, vitaminLimit: positive, poffinLimit: positive, contestDice: positive, abilitySlots: positive,
     atHatching: value => everything.some(({ record }) => record.id === value && record.egg)
   };
   const ON_POKEMON_CHOICE = { label: value => typeof value === 'string', of: value => ['grant', 'learn', 'known', 'text', 'type', 'baseStats'].includes(value), from: listOf(name => MOVE_SOURCES.includes(name)), options: listOf(knownId(moves)), aheadByChosenSkills: isTrue, type: value => TYPES.includes(value), damageClass: value => DAMAGE_CLASSES.includes(value), spreads: listOf(listOf(positive)) };

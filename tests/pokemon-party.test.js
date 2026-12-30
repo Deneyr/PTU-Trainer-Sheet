@@ -22,7 +22,8 @@ const TESTED = [
   'normalizePokemonRoster', 'pokemonView', 'pokemonLearning', 'pokemonProblems', 'pokemonChoicesLeft', 'ownedPokemonFacts', 'nextEvolutions', 'lineage', 'evolvePokemon', 'speciesArt',
   'partySlotMarkup', 'dossierMarkup', 'pokemonMovesMarkup', 'pokemonAbilitiesMarkup', 'pokemonSkillsMarkup', 'learnListMarkup', 'growthMarkup', 'evolutionMarkup', 'experienceChange',
   'pokeEdgesMarkup', 'edgeListMarkup', 'pokeEdgeOptions', 'pokeEdgeStatus', 'pokeEdgeProblems', 'clickPokeEdge', 'changePokeEdge',
-  'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse', 'inheritanceMarkup'
+  'featureUsesMarkup', 'featureUseOptions', 'featureUseProblems', 'featureListMarkup', 'clickFeatureUse', 'changeFeatureUse', 'inheritanceMarkup',
+  'contestMarkup', 'poffinGaugeMarkup', 'contestFolds'
 ];
 // The part of the application that turns a record into what is shown, without a page. trainer: Capabilities by name.
 // owner: what the Trainer has, as {features: [ids], classes, edges, ranks}.
@@ -763,4 +764,25 @@ test('the eggs have their window, are saved with the Trainer, and get older with
   assert.match(app, /pokemonStorage:\[\],eggs:\[\]/);
   assert.match(line('normalizePokemonRoster'), /normalizeEggs\(state\.eggs\)/);
   assert.match(declaration('newDay'), /trained=false[\s\S]*ageEggs[\s\S]*save\(\)/);
+});
+
+test('the Contest Stats show where their dice come from, and Poffins over the limit are reported (Core pp. 53, 115, 262)', () => {
+  const poffins = { ...charizard, poffins: { Beauty: 4, Cool: 3 } };
+  const plain = shown(poffins), { eaten, limit } = plain.view.contest;
+  assert.deepEqual([eaten, limit], [7, 6]);
+  assert.ok(plain.problems.some(text => text === '7 Poffins eaten. Only 6 have an effect (Core p. 262).'));
+  const owner = { features: ['style-expert-style-expert'], classes: [{ name: 'Style Expert', choice: 'Beauty' }], edges: [{ name: 'Grace' }] };
+  const page = sheet([poffins], 'base', {}, owner), view = page.pokemonView(page.state.pokemon[0]), beauty = view.contest.stats.find(({ name }) => name === 'Beauty');
+  assert.deepEqual([view.contest.limit, beauty.fromPoffins, beauty.given, [...beauty.givenBy]], [8, 4, 2, ['Style Expert']]);
+  assert.ok(!page.pokemonProblems(view).some(text => /Poffins/.test(text)));
+  // Its own dice count as Poffins, but never for its own prerequisites.
+  const facts = item => page.ownedPokemonFacts(item)[0].poffinDice.Beauty;
+  assert.deepEqual([facts({ id: 'style-expert' }), facts({ id: 'x' })], [4, 6]);
+  const html = page.contestMarkup(view);
+  assert.match(html, /title="[^"]*4 from Poffins, 2 from Style Expert"/);
+  assert.match(html, /is-given"[^>]*><\/i> Style Expert/);
+  assert.match(page.poffinGaugeMarkup({ eaten: 9, limit: 8 }), /is-over/);
+  // Folded as long as no Poffin nor Class uses it.
+  const isOpen = (pokemon, trainer) => { const one = sheet([pokemon], 'base', {}, trainer); return /aria-expanded="true"/.test(one.contestMarkup(one.pokemonView(one.state.pokemon[0]))); };
+  assert.deepEqual([isOpen(charizard), isOpen(poffins), isOpen(charizard, owner)], [false, true, true]);
 });

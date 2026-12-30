@@ -46,7 +46,7 @@
       <button class="ghost" id="resetBtn">RESET</button>
       <button class="ghost" id="exportBtn">EXPORT ↗</button>
       <label class="import-label">IMPORT<input id="importInput" type="file" accept="application/json,.json" hidden></label>
-      <span class="version">PTU v1.05 · SHEET v0.4.231</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.232</span>
     </div>
   </header>
   <main class="shell">
@@ -255,10 +255,13 @@
           </section>
         </div>
         <div class="pokemon-party-columns">
-          <section class="pokemon-party-card pokemon-dossier" aria-labelledby="pokemonDossierTitle">
-            <h2 class="pokemon-card-title" id="pokemonDossierTitle">SELECTED POKÉMON DOSSIER <span id="dossierPokemonName"></span></h2>
-            <div class="pokemon-dossier-body" id="pokemonDossier"></div>
-          </section>
+          <div class="pokemon-party-left">
+            <section class="pokemon-party-card pokemon-dossier" aria-labelledby="pokemonDossierTitle">
+              <h2 class="pokemon-card-title" id="pokemonDossierTitle">SELECTED POKÉMON DOSSIER <span id="dossierPokemonName"></span></h2>
+              <div class="pokemon-dossier-body" id="pokemonDossier"></div>
+            </section>
+            <section class="pokemon-party-card pokemon-contest" id="pokemonContest" aria-label="Contest Stats"></section>
+          </div>
           <div class="pokemon-party-right">
             <section class="pokemon-party-card pokemon-moves" aria-labelledby="pokemonMovesTitle">
               <h2 class="pokemon-card-title" id="pokemonMovesTitle">MOVES <small id="pokemonMovesNote"></small><button type="button" class="pokemon-action" data-learn="move" data-focus-key="learn-moves">CHOOSE MOVES</button></h2>
@@ -292,7 +295,7 @@
         <p>Icons by Lorc, Delapouite, DarkZaitzev, sbed and Zajkonur · <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
         <p>Unofficial fan project, not affiliated with the authors of PTU or with Nintendo · Pokémon® is a trademark of Nintendo</p>
       </div>
-      <span>PTU v1.05 · SHEET v0.4.231</span>
+      <span>PTU v1.05 · SHEET v0.4.232</span>
     </footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
@@ -542,6 +545,7 @@
   <script src="app/pokemon/party.js"></script>
   <script src="app/pokemon/dossier.js"></script>
   <script src="app/pokemon/stats.js"></script>
+  <script src="app/pokemon/contest.js"></script>
   <script src="app/pokemon/form.js"></script>
   <script src="app/pokemon/learn.js"></script>
   <script src="app/pokemon/poke-edges.js"></script>

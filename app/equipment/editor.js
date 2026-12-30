@@ -75,7 +75,7 @@ function changeEditorLook({dataset}){
  if(icon)document.querySelector(`[data-editor-icon="${icon}"]`).focus();
 }
 async function readGearPicture(field){
- const image=await compressImage(field.files?.[0],GEAR_PICTURE_SIZE,GEAR_PICTURE_SIZE,'image/png');
+ const image=await compressImage(field.files?.[0],GEAR_PICTURE_SIZE,GEAR_PICTURE_SIZE,{fallback:'image/png'});
  field.value='';
  if(!image)return;
  equipmentEditorLook={icon:'',image,isOpen:false};

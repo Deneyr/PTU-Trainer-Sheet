@@ -200,3 +200,13 @@ test('the other [Branch] Classes deduce their specializations from their Feature
 test('the penalty of Disruption Order is defined (erratum to Core p. 120)', () => {
   assert.match(catalog.features.find(item => item.id === 'type-ace-disruption-order').effect, /-X to Accuracy Rolls, where X is your Type-Linked Skill Rank/);
 });
+
+test('Style Expert asks for 3d6 from Poffins in its own Contest Stat, on one Pokémon with Coordinator (Core p. 115)', () => {
+  const ate = poffinDice => ({ types: [], totals: {}, moves: [], abilityKeywords: [], poffinDice }), cool = [ate({ Cool: 3 })];
+  const check = (pokemon, choice, features = []) => trainer({ classes: [{ name: 'Style Expert', choice }], features, pokemon }).check('style-expert', { scope: { name: 'Style Expert', choice } });
+  assert.equal(check(cool, 'Cool').invalid, true, 'three Pokémon without Coordinator');
+  assert.equal(check(cool, 'Cool', ['coordinator-coordinator']).ok, true);
+  assert.equal(check(cool, 'Cute', ['coordinator-coordinator']).invalid, true);
+  assert.equal(check([...cool, ...cool, ...cool], 'Cool').ok, true);
+  assert.equal(trainer({ pokemon: cool, features: ['coordinator-coordinator'] }).check('style-expert').unknown, true, 'the Contest Stat is still to choose');
+});

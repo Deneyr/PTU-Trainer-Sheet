@@ -1,3 +1,9 @@
+## v0.4.232
+- Under the dossier of a Pokémon, a panel shows its Contest Stats. It stays folded until you open it, it eats a Poffin or you take Style Expert. It counts the Poffins eaten, and shows the dice of each Contest Stat: those of its Combat Stat, of its Poffins and of Style Expert.
+- Poffins over the limit of the Level are reported: one, then one more every 5 Levels, up to 6 at Level 25. Grace adds 2.
+- Style Expert is judged from the Poffins of your Pokémon, in the Contest Stat chosen with the Class, instead of being left to confirm. Its own dice don't count for it.
+- A portrait picture chosen for the banner of a Class is no longer blurred. Choose it again to replace the one already saved.
+- An Edge or a General Feature that isn't valid looks switched off, grey with a red edge and an INVALID mark: its red was that of the Combat ones.
 ## v0.4.231
 - The notes are sorted by category: Characters, Places, Quests, Sessions and Other, each with a tab, an icon and a colour. ALL shows them under the title of their category. The notes already written are in Other.
 - ＋ NEW adds a category of your own, to name as you like. Removing it keeps its notes, in Other.

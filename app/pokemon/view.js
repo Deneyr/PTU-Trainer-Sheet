@@ -36,9 +36,13 @@ function chosenWith(item,entries=entriesOfFeature(item)){
  if(cls)return state.classes.filter(entry=>classOf(entry)?.id===cls.id).flatMap(entry=>classChoiceOptions(cls,entry)).map(option=>option.name);
  return entries.map(entry=>entry.choice).filter(Boolean);
 }
-// The Features of the Trainer that always change their Pokémon: [{element, chosen}].
+// The Features and the Edges of the Trainer that always change their Pokémon: [{element, chosen}]. owned: the ids of the Features.
 function alwaysOnPokemon(owned){
- return [...owned].map(listFeature).filter(item=>item?.onPokemon?.always).map(element=>({element,chosen:chosenWith(element)}));
+ const isAlways=item=>item?.onPokemon?.always,edges=new Set(state.edges.map(({name})=>listElement('edge',{name})).filter(isAlways));
+ return [
+  ...[...owned].map(listFeature).filter(isAlways).map(element=>({element,chosen:chosenWith(element)})),
+  ...[...edges].map(element=>({element,chosen:[]}))
+ ];
 }
 // With those that the gear worn gives.
 function activeOnPokemon(){
@@ -78,6 +82,7 @@ function pokemonView(pokemon,always=activeOnPokemon()){
  return {
   pokemon,edges,effects,uses,useResults,constant,applied,abilities,species,form,formAbility,name,outOfRules:!current,
   types:pokemonEngine.changeTypes(form?.types||species?.types||[],applied.types),nature,progress,level,...figures,
+  contest:pokemonEngine.contest(pokemon,level,figures.totals,applied),
   seen:pokemonEngine.seenFrom(pokemon.seenLevel,level),
   relations:{freed:effects.freed,inflated:applied.inflated,out:window.PTU_CATALOG.pokemonRules.outOfBaseRelations}
  };

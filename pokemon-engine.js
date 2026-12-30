@@ -1,7 +1,7 @@
 /* PTU Pokémon (Core pp. 198-203): level, Stats, Hit Points, Abilities, Moves and the places of a Trainer's Pokémon.
  * A Pokémon only stores what its Trainer or the GM chooses:
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
- *    vitamins: {item id: number used}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
+ *    vitamins: {item id: number used}, poffins: {Contest Stat: number eaten}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
  *    form and formAbility: the form of this Scene, by its name in the species, and the Ability ("id|choice") that replaces one it already had,
  *    trained: whether it had its Experience Training today,
@@ -300,7 +300,7 @@
   /* What Features change on a Pokémon. list: [{element, choice, chosen}], those always there and the active uses. `chosen` holds the options
    * chosen with the Class of the Feature. */
   function featureEffects(list,level){
-    const effects={stats:Object.fromEntries(STATS.map(stat=>[stat,0])),inflated:{},moveLimit:0,taughtLimit:0,vitaminLimit:0,abilitySlots:0,freeMoves:[],moveTypes:{},types:[]};
+    const effects={stats:Object.fromEntries(STATS.map(stat=>[stat,0])),inflated:{},moveLimit:0,taughtLimit:0,vitaminLimit:0,poffinLimit:0,contestDice:{},abilitySlots:0,freeMoves:[],moveTypes:{},types:[]};
     list.forEach(({element,choice='',chosen=[]},index)=>{
       const rules=element.onPokemon,nth=list.slice(0,index+1).filter(other=>other.element.id===element.id).length;
       if(rules.baseStats&&(!rules.baseStatsAfter||nth===rules.baseStatsAfter))for(const stat of STATS)effects.stats[stat]+=rules.baseStats;
@@ -310,7 +310,11 @@
         if(rules.ignoresRelations)addSource(effects.inflated,stat,element.name);
       }
       if(rules.choice?.of==='baseStats')for(const [stat,amount] of parseSpread(choice))effects.stats[stat]+=amount;
-      for(const key of ['moveLimit','taughtLimit','vitaminLimit','abilitySlots'])effects[key]+=rules[key]||0;
+      for(const name of rules.contestDice?chosen:[]){
+        const {dice=0,from=[]}=effects.contestDice[name]||{};
+        effects.contestDice[name]={dice:dice+rules.contestDice,from:[...from,element.name]};
+      }
+      for(const key of ['moveLimit','taughtLimit','vitaminLimit','poffinLimit','abilitySlots'])effects[key]+=rules[key]||0;
       if(rules.freesMove&&rules.choice?.of==='known'&&choice)effects.freeMoves.push(choice);
       if(rules.changesMoveType&&choice&&chosen.length)effects.moveTypes[choice]=chosen[0];
       if(rules.choice?.of==='type'&&choice){const [type,replaced='']=choice.split('|');effects.types.push({type,replaced});}
@@ -373,10 +377,30 @@
       points:statPoints(level)+effects.statPoints,used:STATS.reduce((sum,stat)=>sum+changed[stat].added,0)
     };
   }
-  // What the prerequisites of the Trainer read of a Pokémon (PTUPrerequisiteEngine, ownedPokemon). view: {types, totals, species, abilities}.
-  function prerequisiteFacts({types,totals,species,abilities},pokemon){
+  // The Combat Stat that matches each Contest Stat (Core pp. 112, 262).
+  const CONTEST_STATS={Beauty:'Special Attack',Cool:'Attack',Cute:'Speed',Smart:'Special Defense',Tough:'Defense'};
+  // One Poffin, plus one for every 5 Levels, up to 6 at Level 25 (Core p. 262). extra: what the Trainer adds, such as Grace (Core p. 53).
+  function poffinLimit(level,extra=0){return Math.min(6,1+Math.floor(level/5))+extra;}
+  /* The Contest Stats of a Pokémon, as {eaten, limit, stats}: a die for every 10 points of the matching Combat Stat, up to 3, and one for
+   * each Poffin (Core p. 262). applied: {poffinLimit, contestDice: {name: {dice, from}}} of featureEffects(), whose dice count as if
+   * they came from Poffins (Style Expert, Core p. 115). A Contest Stat never has more dice from Poffins than the limit. */
+  function contest({poffins={}},level,totals,applied){
+    const limit=poffinLimit(level,applied.poffinLimit);
+    const stats=Object.entries(CONTEST_STATS).map(([name,stat])=>{
+      const eaten=poffins[name]||0,{dice:given=0,from:givenBy=[]}=applied.contestDice[name]||{};
+      const fromStat=Math.min(3,Math.floor(totals[stat]/10)),fromPoffins=Math.min(eaten,limit);
+      return {name,stat,total:totals[stat],eaten,fromStat,fromPoffins,given,givenBy,dice:fromStat+fromPoffins+given};
+    });
+    return {eaten:stats.reduce((sum,{eaten})=>sum+eaten,0),limit,stats};
+  }
+  // What the prerequisites of the Trainer read of a Pokémon (PTUPrerequisiteEngine, ownedPokemon).
+  // view: {types, totals, species, abilities, contest}. poffinDice: those of each Contest Stat that count as coming from Poffins.
+  function prerequisiteFacts({types,totals,species,abilities,contest:{stats}},pokemon){
     const abilityKeywords=abilities.flatMap(({element,outOfRules})=>!outOfRules&&element.keywords||[]);
-    return {types,totals,speciesId:species?.id,family:familyOf(species),moves:pokemon.moves.map(move=>move.id||move.name),abilityKeywords};
+    const poffinDice=Object.fromEntries(stats.map(({name,fromPoffins,given})=>[name,fromPoffins+given]));
+    return {
+      types,totals,speciesId:species?.id,family:familyOf(species),moves:pokemon.moves.map(move=>move.id||move.name),abilityKeywords,poffinDice
+    };
   }
 
   // ---------- What a Pokémon learns, and what it can do
@@ -569,6 +593,7 @@
       experience:whole(saved.experience,0,Number.MAX_SAFE_INTEGER),
       statPoints:Object.fromEntries(Object.entries(counts(saved.statPoints,MAX_LEVEL*2)).filter(([name])=>STATS.includes(name))),
       vitamins:counts(saved.vitamins,99),
+      poffins:Object.fromEntries(Object.entries(counts(saved.poffins,99)).filter(([name])=>name in CONTEST_STATS)),
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),
       abilities:normalizeLinks(saved.abilities,['id','name','choice']),moves:normalizeLinks(saved.moves,['id','name']),
@@ -626,7 +651,7 @@
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,relationLimits,relationTiers,heldBackBy,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
     spriteUrl,spriteFit,typeIconUrl,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
-    prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
+    CONTEST_STATS:Object.freeze(CONTEST_STATS),poffinLimit,contest,prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });
 })(typeof window!=='undefined'?window:globalThis);

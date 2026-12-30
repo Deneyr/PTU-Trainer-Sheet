@@ -100,6 +100,12 @@ test('conditions on the Pokémon of the Trainer count those on the sheet', () =>
   assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'dig'] }), fact({ moves: ['dig'] })]), 'ok');
   assert.equal(judge({ ownedPokemon: 2, sameMove: true }, [fact({ moves: ['ember', 'ember'] }), fact({ moves: ['dig'] })]), 'invalid');
   assert.equal(judge({ ownedPokemon: 1 }, []), 'invalid', 'no Pokémon on the sheet is no Pokémon');
+  // Dice from Poffins in the Contest Stat chosen (Core p. 115). Until it is chosen, the Pokémon must still share one.
+  const poffins = { ownedPokemon: 2, withPoffins: 'chosen', min: 3 }, ate = poffinDice => fact({ poffinDice });
+  assert.equal(judge(poffins, [ate({ Cool: 3 }), ate({ Cool: 4, Cute: 1 })], 'Cool'), 'ok');
+  assert.equal(judge(poffins, [ate({ Cool: 3 }), ate({ Cool: 2, Cute: 3 })], 'Cool'), 'invalid');
+  assert.equal(judge(poffins, [ate({ Cool: 3 }), ate({ Cool: 3 })]), 'unknown');
+  assert.equal(judge(poffins, [ate({ Cool: 3 }), ate({ Cute: 3 })]), 'invalid', 'no Contest Stat is shared');
 });
 
 // ---------- The conditions of an element, their waivers, and the facts the context works out

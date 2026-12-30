@@ -35,7 +35,7 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Moves a Pokémon uses through a Feature**, marked `pokemon` in `grants`: Beautiful Ballet and the other Contest Features (Core pp. 115–117), Fairy Lights (Core p. 122), Parfumier, while the Incense is held (Core p. 137).
 - **Abilities given to a Pokémon for a time**, marked `pokemon` and `temporary` in `grants`: Stat Embodiment (Core p. 113), Style Entrainment (Core p. 115), Targeted Profiling (Core p. 134). Observation Party gives the Ability chosen for Travel Archive (Core p. 134): only that one of its two links applies.
 - **Abilities with rules made for a Pokémon**: Color Theory, Fabulous Trim, Poltergeist, Serpent’s Mark and Zen Mode depend on its form or pattern (Core pp. 313–336).
-- **Style Expert**: `1 Pokémon with 3d6 in a specific Contest Stat from Poffins`, `3 Pokémon with 3d6 in a specific Contest Stat from Poffins`.
+- **Poffins** (Core p. 262): Flexible Preparations (Core p. 83) moves up to 2d6 of them until the end of the day: only in the rules. The dice are shown, not used: that waits for Contests.
 - **Rune Master** (GoT p. 51): Rewrite changes the Type of Hidden Power, or the letter of an Unown.
 - **Type Sync** (GoT p. 47): its number of uses by the Trainer, once for each Rank above Untrained of the highest of three Education Skills, isn’t counted.
 - **Features used on a Pokémon** are recorded on it with their cost, limit and effect (`onPokemon`). Their target text isn’t checked (Normal-Type for Extra Ordinary, Fossil for Genetic Memory, “your Pokémon” or not), nor the Trainer’s own limits, AP and frequency. The Abilities and Moves given are listed with the books’ rules.
@@ -45,7 +45,6 @@ Rules that are already transcribed but wait for a part of the sheet that doesn't
 - **Other forms**: Ultra Burst (homebrew) has no rule of its own. Its source also changes the Advanced Ability of Necrozma into Illuminate and gives Glow: not applied. Forms with Base Stats of their own (Rotom, Pumpkaboo, Oricorio, Zen Mode) can only be read in the Pokédex.
 - **Loyalty** (Core pp. 210–212): the Command Check to command a Pokémon at Loyalty 0 or 1, and Beast Master, which uses Intimidate instead (Core p. 53), are only in the rules.
 - **Variants** (GoT pp. 31–36): the TM and Tutor lists of the Re-Cultured Cofagrigus are left to the Game Master by the book, so they stay those of the usual species. The Feature of a Homunculus Reuniclus is shown on its dossier, not applied. With **Living Weapon** (Core p. 305), the Moves given to the wielder are only shown.
-- **Grace** (Core p. 53): 2 more Poffins for each Pokémon.
 - **Pokémon changed by a Feature**, recorded without changing the rest of the sheet: the extra slots of Versatile Wardrobe (Core p. 137), the new Nature of Changing Viewpoints and the Ability exchanged by Versatile Teachings (Core p. 89), which the player edits on the Pokémon. Corrective Learning: remove the Feature or the Poké Edge, which refunds it.
 
 - **Poké Edges given by a Feature**: the player ticks “Given by a Feature” on the three of Empowered Development (Core p. 89). The sheet doesn’t check them.

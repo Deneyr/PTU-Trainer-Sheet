@@ -236,6 +236,7 @@
 - id: grace
   name: Grace
   category: Pokémon Training
+  onPokemon: {always: true, poffinLimit: 2}
   effect: >-
     Your Pokémon may consume and benefit from 2 more Poffins each. If this Pokémon is traded to a Trainer without the Grace
     feature, these extra dice from additional Poffins are not lost, but a Trainer without Grace may not benefit from more

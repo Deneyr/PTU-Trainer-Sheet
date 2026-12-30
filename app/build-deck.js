@@ -108,7 +108,7 @@ function unfoldCard(address,{dataset:{deck}}){
 const cardMark=(mark,hidden)=>`${mark}<span class="visually-hidden"> ${hidden}</span>`;
 const DECK_STATUS={
  valid:{look:'',mark:'✓'},worn:{look:'is-worn',mark:''},stored:{look:'',mark:''},gear:{look:'is-gear',mark:'✓'},
- review:{look:'needs-review',mark:cardMark('?','To choose or confirm')},invalid:{look:'is-invalid',mark:cardMark('⚠','Something is wrong')}
+ review:{look:'needs-review',mark:cardMark('?','To choose or confirm')},invalid:{look:'is-invalid',mark:'⚠ INVALID'}
 };
 /* A card. address: what cardAddress() gives, or a text of its own. icon, tone: its drawing and its colours. kicker: the small line above
  * the name, if any. line: under the name, while it is folded. aside: always shown beside. details: once unfolded.

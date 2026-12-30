@@ -169,6 +169,7 @@ function renderPokemonPanels(view){
  const learning=pokemonLearning(view),lasting=lastingView(view),kept=lasting===view?learning:pokemonLearning(lasting);
  const {moves,tutor}=learning;
  $('pokemonDossier').innerHTML=dossierMarkup(view,learning);
+ $('pokemonContest').innerHTML=contestMarkup(view);
  $('pokemonMoveGrid').innerHTML=pokemonMovesMarkup(view,learning);
  $('pokemonMovesNote').textContent=`${moves.count} / ${moves.limit} · TM/TUTOR ${moves.taught} / ${moves.taughtLimit}`;
  $('pokemonAbilitiesContent').innerHTML=pokemonAbilitiesMarkup(view,learning);
@@ -181,7 +182,8 @@ function clearPokemonPanels(){
  $('pokemonDossier').innerHTML='<div class="pokemon-empty"><strong>No Pokémon yet</strong>'
   +'<p>Choose a species in the Pokédex search, or start from an empty form.</p>'
   +'<button type="button" class="pokemon-action is-primary" data-new-pokemon>＋ NEW POKÉMON</button></div>';
- for(const id of ['pokemonMoveGrid','pokemonAbilitiesContent','pokemonSkillsContent','pokeEdgesContent','pokemonFeaturesContent'])$(id).innerHTML='';
+ const panels=['pokemonContest','pokemonMoveGrid','pokemonAbilitiesContent','pokemonSkillsContent','pokeEdgesContent','pokemonFeaturesContent'];
+ for(const id of panels)$(id).innerHTML='';
  for(const id of ['pokemonMovesNote','pokeEdgesNote'])$(id).textContent='';
 }
 function partySlotMarkup(pokemon,index){

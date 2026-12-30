@@ -208,6 +208,7 @@ function pokemonProblems(view,learning){
   ...catalogFor('items').filter(item=>item.tutorPoints&&pokemon.vitamins[item.id]>1)
    .map(item=>`${item.name}: use only one per Pokémon (Core p. ${item.sourcePage}).`),
   vitamins>vitaminLimit&&`${vitamins} Vitamins used. Only ${vitaminLimit} have an effect (Core p. 299).`,
+  ...contestProblems(view),
   ...abilityProblems(view,abilities),
   ...moveProblems(view,learning),
   ...tooEarly.map(({element,at})=>`${element.name} is learned at Level ${at}: it must come from another effect.`),

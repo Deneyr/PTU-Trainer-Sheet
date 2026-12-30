@@ -494,10 +494,11 @@ test('Base Stats are raised by Poké Edges, Features and Vitamins, and the figur
 
 test('what the prerequisites of the Trainer read of a Pokémon', () => {
   const facts = engine.prerequisiteFacts({ types: ['Fire'], totals: { Speed: 9 }, species: species('Charmeleon'),
-    abilities: [{ element: { keywords: ['Connection'] } }, { element: { keywords: ['Lost'] }, outOfRules: true }] },
+    abilities: [{ element: { keywords: ['Connection'] } }, { element: { keywords: ['Lost'] }, outOfRules: true }],
+    contest: { stats: [{ name: 'Cool', fromStat: 3, fromPoffins: 1, given: 2 }] } },
   { moves: [{ id: 'ember' }, { name: 'Typed by hand' }] });
   assert.deepEqual(facts, { types: ['Fire'], totals: { Speed: 9 }, speciesId: 'charmeleon', family: 'Charmander',
-    moves: ['ember', 'Typed by hand'], abilityKeywords: ['Connection'] });
+    moves: ['ember', 'Typed by hand'], abilityKeywords: ['Connection'], poffinDice: { Cool: 3 } });
 });
 
 test('Moves taught by Connection, by a TM or by a Feature (Core pp. 200, 310)', () => {
@@ -538,4 +539,25 @@ test('a Capability printed by the species is never added again, and what is for 
   const { figures, added } = engine.capabilitiesOf(view, moves, grantsOf, { overland: 'overland' });
   assert.deepEqual([...added], [['sky', ['Fly', 'Wings']], ['glow', ['Savant']]]);
   assert.equal(figures.overland, 6);
+});
+
+test('Contest Stats: a die for every 10 points of the Combat Stat, up to 3, and one for each Poffin (Core p. 262)', () => {
+  const engine = globalThis.PTUPokemonEngine, none = { poffinLimit: 0, contestDice: {} };
+  assert.deepEqual([1, 4, 5, 24, 25, 100].map(level => engine.poffinLimit(level)), [1, 1, 2, 5, 6, 6]);
+  assert.deepEqual([engine.poffinLimit(1, 2), engine.poffinLimit(25, 2)], [3, 8], 'Grace (Core p. 53)');
+  const totals = { HP: 50, Attack: 9, Defense: 10, 'Special Attack': 29, 'Special Defense': 30, Speed: 47 };
+  const dice = result => Object.fromEntries(result.stats.map(({ name, dice }) => [name, dice]));
+  assert.deepEqual(dice(engine.contest({}, 25, totals, none)), { Beauty: 2, Cool: 0, Cute: 3, Smart: 3, Tough: 1 });
+  const expert = engine.contest({ poffins: { Beauty: 3, Cool: 9 } }, 25, totals, { poffinLimit: 0, contestDice: { Beauty: { dice: 2, from: ['Style Expert'] } } });
+  assert.deepEqual([expert.eaten, expert.limit, dice(expert).Beauty, dice(expert).Cool], [12, 6, 7, 6], 'Poffins past the limit have no effect');
+  // The names are those of the items made for one Contest Stat.
+  const window = {};
+  require('node:vm').runInNewContext(require('node:fs').readFileSync('item-engine.js', 'utf8'), { window });
+  const itemNames = items => [...window.PTUItemEngine.itemNames(items)];
+  assert.deepEqual(itemNames([{ name: 'Clothes', variants: 'Contest Stat' }]).filter(name => /\(/.test(name)).map(name => /\((.*)\)/.exec(name)[1]).sort(), Object.keys(engine.CONTEST_STATS).sort());
+});
+
+test('a save keeps the Poffins of the five Contest Stats only', () => {
+  const eaten = poffins => globalThis.PTUPokemonEngine.normalizeRoster({ pokemon: [{ speciesId: 'mew', poffins }] }).pokemon[0].poffins;
+  assert.deepEqual([eaten(undefined), eaten({ Cool: '2', Beauty: 0, HP: 3, Cute: -1 })], [{}, { Cool: 2 }]);
 });

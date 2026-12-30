@@ -57,7 +57,7 @@ test('a Druid Oath saved before Class choices were shared is kept', () => {
 
 test('only a picture that a save can hold is kept on a Class', () => {
   const { applyTrainerData, state } = sheet(), kept = 'data:image/webp;base64,AAAA';
-  const images = [kept, 'https://a.b/c.png', "data:image/png;base64,AA')", `data:image/png;base64,${'A'.repeat(400000)}`];
+  const images = [kept, 'https://a.b/c.png', "data:image/png;base64,AA')", `data:image/png;base64,${'A'.repeat(600000)}`];
   applyTrainerData({ classes: images.map(image => ({ name: 'Rider', image })) });
   assert.deepEqual(Array.from(state.classes, ({ image }) => image), [kept, undefined, undefined, undefined]);
 });

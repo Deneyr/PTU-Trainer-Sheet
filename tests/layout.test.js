@@ -303,9 +303,12 @@ test('the page in a browser', { skip }, async t => {
 
   await t.test('a prerequisite to confirm can be read in its node', async () => {
     await open('trainerClasses', 1440);
-    await site.run("window.classesBefore=state.classes;state.classes=[{name:'Style Expert',choice:'Beauty'}];selectedClassIndex=0;renderEntries('classes');undefined");
+    // No Class of the books waits for a person any more, so the test gives such a condition to one.
+    const root = "PTU_CATALOG.classFeatureTrees['style-expert'][0]";
+    await site.run(`window.requiredBefore=PTU_CATALOG.relations.requires[${root}];PTU_CATALOG.relations.requires[${root}]=[{gameMaster:'Won a Contest before three judges'}];
+      window.classesBefore=state.classes;state.classes=[{name:'Style Expert',choice:'Beauty'}];selectedClassIndex=0;renderEntries('classes');undefined`);
     const [node, review] = await places('.tree-node.active-review', '.tree-node.active-review .tree-node-need');
-    await site.run("state.classes=classesBefore;refreshPrerequisiteViews()");
+    await site.run(`PTU_CATALOG.relations.requires[${root}]=requiredBefore;state.classes=classesBefore;refreshPrerequisiteViews()`);
     assert.ok(review.height > 14 && review.bottom <= node.bottom);
   });
 
@@ -403,6 +406,19 @@ test('the page in a browser', { skip }, async t => {
     const plate = async selector => (await style(selector, 'backgroundImage')).backgroundImage;
     const [invalid, valid] = [await plate('.general-features-panel .deck-card.is-invalid'), await plate('.general-features-panel .deck-card:not(.is-invalid):not(.needs-review)')];
     assert.notEqual(invalid, valid);
+    // Red is the colour of the Combat category: what isn't valid is grey, whatever its category.
+    const medal = async selector => (await style(`.general-features-panel .deck-card${selector} .deck-medal`, 'color')).color;
+    assert.notEqual(await medal('.is-invalid'), await medal('.tone-combat:not(.is-invalid)'));
+    // Its mark is on the card, and covers no text.
+    for (const width of [1440, 320]) {
+      await site.resize(width);
+      const crossed = await site.run(`[...document.querySelectorAll('.general-features-panel .deck-card.is-invalid')].some(card=>{
+        const mark=card.querySelector('.deck-mark').getBoundingClientRect(),text=document.createRange(),{top,bottom}=card.getBoundingClientRect();
+        if(!mark.height||mark.top<top||mark.bottom>bottom)return true;
+        return [...card.querySelectorAll('.deck-copy>*')].some(line=>{text.selectNodeContents(line);
+          return [...text.getClientRects()].some(({right,top})=>right>mark.left&&top<mark.bottom-2);});})`);
+      assert.equal(crossed, false, `the mark at ${width}px`);
+    }
     await open('trainerHud', 1440);
     const { backgroundColor, borderLeftWidth } = await style('#statsValidation', ['backgroundColor', 'borderLeftWidth']);
     assert.ok(backgroundColor !== 'rgba(0, 0, 0, 0)' && borderLeftWidth !== '0px', 'what is wrong in the Combat Stats');
@@ -686,6 +702,29 @@ test('the page in a browser', { skip }, async t => {
       const share = await onTwoLines(place);
       assert.ok(share < 0.4, `${place} at ${width}: ${share}`);
     }
+  });
+
+  await t.test('the Contest Stats are folded until they are used or opened, in tiles, then in lines on a phone', async () => {
+    await site.load(trainer);await open('partyManagement', 1440);
+    const seen = selector => site.run(`Boolean(document.querySelector(${JSON.stringify(selector)})?.checkVisibility())`);
+    assert.deepEqual([await seen('.pokemon-contest .poffin-gauge'), await seen('.contest-stat')], [true, false]);
+    await site.run("document.querySelector('[data-contest-fold]').click()");
+    assert.equal(await seen('.contest-stat'), true);
+    await site.run("(button=>{button.focus();button.click();})(document.querySelector('[data-poffin=Cute][data-delta=\"1\"]'))");
+    assert.deepEqual([await seen('.contest-stat'), await site.run('selectedPokemon().poffins.Cute'), await site.run('document.activeElement.dataset.poffin')], [true, 1, 'Cute']);
+    for (const [width, lines] of [[1440, 1], [390, 5], [320, 5]]) {
+      await site.resize(width);
+      assert.equal(await site.run("new Set([...document.querySelectorAll('.contest-stat')].map(one=>one.getBoundingClientRect().top)).size"), lines, String(width));
+      assert.equal(await site.run("[...document.querySelectorAll('.contest-stat,[data-contest-fold]')].some(one=>one.scrollWidth>one.clientWidth+1)"), false, String(width));
+    }
+    // Once it is used, the panel opens by itself, and the player can still fold it. The dossier keeps its height, and so its scenery.
+    const dossierHeight = () => site.run("document.querySelector('.pokemon-dossier').offsetHeight");
+    await site.run("contestFolds.clear();renderPokemonParty()");
+    assert.equal(await seen('.contest-stat'), true);
+    const height = await dossierHeight();
+    await site.run("document.querySelector('[data-contest-fold]').click()");
+    assert.deepEqual([await seen('.contest-stat'), await dossierHeight()], [false, height]);
+    await site.load(trainer);
   });
 
   await t.test('the Background field takes the whole width of the form', async () => {

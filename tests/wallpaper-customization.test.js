@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const js = require('./helpers/app-source.js');
+const { withCalls } = require('./helpers/app-functions.js');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('wallpaper customization is exposed through a dedicated dialog', () => {
@@ -24,6 +25,15 @@ test('wallpaper is resized, compressed and persisted locally, separately from tr
   assert.match(js, /localStorage\.setItem\(WALLPAPER_KEY/);
   assert.match(js, /localStorage\.removeItem\(WALLPAPER_KEY\)/);
   assert.match(js, /loadWallpaper\(\)/);
+});
+
+test('a reduced picture is kept whole, or fills its size around its centre, and is never enlarged', () => {
+  const frame = new Function(`${withCalls(['pictureFrame'])};return pictureFrame;`)(), portrait = { width: 1024, height: 1536 };
+  assert.deepEqual(frame(portrait, 960, 540, false), { width: 360, height: 540, drawnWidth: 360, drawnHeight: 540, left: 0, top: 0 });
+  // A portrait keeps the whole width of the banner of a Class: stretched afterwards, it would be blurred.
+  assert.deepEqual(frame(portrait, 960, 540, true), { width: 960, height: 540, drawnWidth: 960, drawnHeight: 1440, left: 0, top: -450 });
+  assert.deepEqual(frame({ width: 1920, height: 540 }, 960, 540, true), { width: 960, height: 540, drawnWidth: 1920, drawnHeight: 540, left: -480, top: 0 });
+  assert.deepEqual(frame({ width: 300, height: 200 }, 960, 540, true), { width: 300, height: 200, drawnWidth: 300, drawnHeight: 200, left: 0, top: 0 });
 });
 
 test('wallpaper intensity spans 0–100%', () => {

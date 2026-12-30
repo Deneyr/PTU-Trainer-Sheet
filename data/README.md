@@ -142,7 +142,7 @@ relations:
 | `taggedFeatures: Orders`, `count: 2` | Owns that many Features with the tag, including what they grant. `except: [ids]` leaves some out |
 | `chosenOption: mentor` | One of the options chosen with the Class. Add `is: Charm` for a given one, `count: 2` for several, or `rank: Expert` for a minimum Rank when they are Skills |
 | `knownMoves: 2` | Has learned that many Moves for good: those the sheet works out, and those written by hand and marked as learned. Add `frequency: [Scene, Daily]`, or `type: chosen` for Moves of the Type chosen with the element |
-| `ownedPokemon: 3` | Owns that many Pokémon, in the party or in the storage. Add `type`, `withStat` with `min` (both accept `chosen`, for the option of the Class), `species: unown` or `withKeyword: Defensive` for an Ability keyword. With `sameFamily: true` or `sameMove: true`, they must share an evolutionary line or a Move |
+| `ownedPokemon: 3` | Owns that many Pokémon, in the party or in the storage. Add `type`, `withStat` with `min` (both accept `chosen`, for the option of the Class), `withPoffins` with `min` for the dice that a Contest Stat has from Poffins (`chosen` too), `species: unown` or `withKeyword: Defensive` for an Ability keyword. With `sameFamily: true` or `sameMove: true`, they must share an evolutionary line or a Move |
 | `item: datajack` | Has the item in the inventory |
 | `stat: Speed`, `min: 20` | Has the Stat total |
 | `specialization: Bug` | Specialization of the `[Branch]` Class the element belongs to |
@@ -173,7 +173,7 @@ The evolution is worked out. Stages with the same variant `id` follow each other
 
 ## Features and Pokémon
 
-`onPokemon` on a Feature says what it changes for good on the record of a Pokémon. The sheet reads it: no code is written for a given Feature. Effects for a time, or in combat, stay in `effect`.
+`onPokemon` on a Feature says what it changes for good on the record of a Pokémon. The sheet reads it: no code is written for a given Feature. An Edge can only have one with `always: true`. Effects for a time, or in combat, stay in `effect`.
 
 With `always: true`, it applies to every Pokémon of the Trainer, and nothing is stored. `species: unown` keeps it to one species, and `chosenFamily: true` to the evolutionary line typed with the Feature. Its `grants` with `pokemon: true` or `pokeEdge` are given too.
 
@@ -194,7 +194,7 @@ Without `always`, the player uses it on one Pokémon, which keeps a record of ea
 | `natural: true` or `[egg]` | The Move learned doesn't count as taught, or not from these sources |
 | `createsMove`, `freesMove`, `changesMoveType`, `modification` | The Move is a new one, takes no Move Slot, becomes of the chosen Type, or gets one of the modifications in `details` |
 
-Effects, for both kinds: `baseStats: 1` for each Base Stat (`baseStatsAfter: 4` for the fourth use only), `stat` (`chosen` or a name) with `statBonus`, `statPerTenLevels` and `ignoresRelations`, `moveLimit`, `taughtLimit`, `vitaminLimit` and `abilitySlots`. A use without a `choice` gives the only Ability of its `grants` with `pokemon: true`.
+Effects, for both kinds: `baseStats: 1` for each Base Stat (`baseStatsAfter: 4` for the fourth use only), `stat` (`chosen` or a name) with `statBonus`, `statPerTenLevels` and `ignoresRelations`, `moveLimit`, `taughtLimit`, `vitaminLimit`, `poffinLimit`, `abilitySlots`, and `contestDice` for the Contest Stats chosen with the Class. A use without a `choice` gives the only Ability of its `grants` with `pokemon: true`.
 
 ## Picks
 

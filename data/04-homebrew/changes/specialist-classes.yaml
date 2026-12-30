@@ -7,12 +7,12 @@ changes:
       prerequisites: 3 Pokémon with 3d6 in a specific certain Contest Stat from Poffins; OR Fashionista or Coordinator, 1 Pokémon with 3d6 in a specific certain Contest Stat from Poffins
     requires:
       - any:
-          - manual: 3 Pokémon with 3d6 in a specific Contest Stat from Poffins
+          - {ownedPokemon: 3, withPoffins: chosen, min: 3}
           - all:
               - any:
                   - feature: fashionista-fashionista
                   - feature: coordinator-coordinator
-              - manual: 1 Pokémon with 3d6 in a specific Contest Stat from Poffins
+              - {ownedPokemon: 1, withPoffins: chosen, min: 3}
 
   - type: feature
     id: style-expert-style-expert

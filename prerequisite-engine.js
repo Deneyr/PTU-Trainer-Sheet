@@ -20,7 +20,8 @@
  *   specialization, specializationSkill, matchingSpecialization: specialization: {label, count, options: [{name, skills}]} of the
  *                 judged Class entry, or null; classChoices(classId): {taken, options, all, label}; className(id)
  *   typeLinkedClass linkedTypes(): see linkedTypes() below; edgeChoices(id), edgeName(id), hasEdge(id)
- *   ownedPokemon  ownedPokemon(): [{types, totals, speciesId, abilityKeywords, family, moves}]; speciesName(id); specialization for 'chosen'
+ *   ownedPokemon  ownedPokemon(): [{types, totals, speciesId, abilityKeywords, family, moves,
+ *                 poffinDice}]; speciesName(id); specialization for 'chosen'
  *   item          hasItem(id), itemName(id)
  *   gameMaster    gmAgreed: whether the player says that the Game Master agrees to the judged element
  *   pokemonLevel, pokeEdge, capability, trainerCapability, abilityKeyword, investedStat: pokemon: {level, edgeName(id), hasEdge(id),
@@ -155,20 +156,27 @@
       return counted(possible,name=>move=>!move.type||move.type===name)>=count?review(label):unmet(label);
     },
     stat:({stat,min},context)=>context.statValue(stat)>=min?met():unmet(`${min} ${stat} Stat`),
-    /* Pokémon of the Trainer, in the party or in the storage. With sameFamily or sameMove, they must share it. 'chosen' is the option
-     * chosen with the Class. Until it is chosen, any Type or Stat may do: too few Pokémon are too few whatever the choice. */
-    ownedPokemon:({ownedPokemon:count,type,withStat:stat,min,species,withKeyword:abilityKeyword,sameFamily,sameMove},context)=>{
+    /* Pokémon of the Trainer, in the party or in the storage. With sameFamily or sameMove, they must share it. withPoffins: a Contest
+     * Stat with at least min dice from Poffins. 'chosen' is the option chosen with the Class. Until it is chosen, any Type or Stat may
+     * do: too few Pokémon are too few whatever the choice. */
+    ownedPokemon:(condition,context)=>{
+      const {ownedPokemon:count,type,withStat:stat,withPoffins:contest,min,species,withKeyword:abilityKeyword,sameFamily,sameMove}=condition;
       const chosen=context.specialization?.options[0]?.name,resolve=value=>value==='chosen'?chosen:value;
-      const wantedType=resolve(type),wantedStat=resolve(stat),isOpen=Boolean(type&&!wantedType||stat&&!wantedStat);
+      const wantedType=resolve(type),wantedStat=resolve(stat),wantedContest=resolve(contest);
+      const isOpen=Boolean(type&&!wantedType||stat&&!wantedStat||contest&&!wantedContest);
+      const ready=({poffinDice={}})=>Object.keys(poffinDice).filter(name=>poffinDice[name]>=min);
       const fits=context.ownedPokemon().filter(pokemon=>(!wantedType||pokemon.types.includes(wantedType))
         &&(!wantedStat||pokemon.totals[wantedStat]>=min)&&(!species||pokemon.speciesId===species)
+        &&(!wantedContest||ready(pokemon).includes(wantedContest))
         &&(!abilityKeyword||pokemon.abilityKeywords.includes(abilityKeyword)));
       const most=keys=>{const tally=new Map();for(const key of keys)if(key)tally.set(key,(tally.get(key)||0)+1);return Math.max(0,...tally.values());};
-      const owned=sameFamily?most(fits.map(({family})=>family)):sameMove?most(fits.flatMap(({moves})=>[...new Set(moves)])):fits.length;
+      const owned=sameFamily?most(fits.map(({family})=>family)):sameMove?most(fits.flatMap(({moves})=>[...new Set(moves)]))
+        :contest&&!wantedContest?most(fits.flatMap(ready)):fits.length;
       if(owned>=count)return isOpen?toChoose(ownChoice(context)):met();
       const what=[
         count,species?context.speciesName?.(species)||species:'Pokémon',type&&`of the ${wantedType||'chosen'} Type`,
-        stat&&`with ${wantedStat||'the chosen Stat'} at ${min} or more`,abilityKeyword&&`with a ${abilityKeyword} Ability`,
+        stat&&`with ${wantedStat||'the chosen Stat'} at ${min} or more`,
+        contest&&`with ${min}d6 in ${wantedContest||'one Contest Stat'} from Poffins`,abilityKeyword&&`with a ${abilityKeyword} Ability`,
         sameFamily&&'of the same evolutionary line',sameMove&&'that know the same Move'
       ];
       return unmet(`${what.filter(Boolean).join(' ')} (${owned}/${count})`);

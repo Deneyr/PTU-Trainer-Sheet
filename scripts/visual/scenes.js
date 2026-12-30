@@ -26,6 +26,11 @@ const IMPORT_REPORT = `pokemonImportReport={rows:[{...PTUPokemonImportEngine.pok
   + 'openImportReport()';
 
 // The first Pokémon with a Stat freed from the Base Relations.
+// The first Pokémon of the party ate Poffins, one too many, and its Trainer has Grace and Style Expert.
+const CONTEST = {
+  ...trainer, edges: [...trainer.edges, { name: 'Grace' }], classes: [...trainer.classes.slice(1), { name: 'Style Expert', classId: 'style-expert', choice: 'Beauty' }],
+  pokemon: trainer.pokemon.map((pokemon, index) => index ? pokemon : { ...pokemon, poffins: { Beauty: 4, Cool: 3, Tough: 2 } })
+};
 const FREED = { ...trainer, pokemon: trainer.pokemon.map((pokemon, index) => index ? pokemon
   : { ...pokemon, pokeEdges: [{ id: 'attack-conflict', name: 'Attack Conflict', choice: 'Special Attack' }] }) };
 
@@ -52,7 +57,7 @@ const DIALOGS = {
     + 'retraining.pick=0;retraining.confirmed=true;renderRetrainDialog()'
 };
 // Goes back to the start between two scenes: no window open, the first Class and the first Pokémon selected.
-const RESET = "for(const type of Object.keys(DECK_VIEWS)){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});redrawDeck(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
+const RESET = "for(const type of Object.keys(DECK_VIEWS)){Object.assign(DECK_VIEWS[type],{category:'All',search:'',open:new Set()});redrawDeck(type);}if(selectedClassIndex){selectedClassIndex=0;renderEntries('classes');}document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());contestFolds.clear();if(state.pokemonParty[0])selectPokemon(state.pokemonParty[0])";
 
 const tabs = Object.entries(TABS);
 const scenes = [
@@ -70,6 +75,7 @@ const scenes = [
   { name: 'notes-open', save: trainer, open: `${show('itemsGear')};showDeckCategory('notes','own-1');unfoldCard('2',{dataset:{deck:'notes'}})`, full: true, widths: FEW_WIDTHS },
   ...Object.entries(DIALOGS).map(([name, open]) => ({ name: `dialog-${name}`, save: trainer, open, full: false, widths: [1440, 700, 390] })),
   ...tabs.map(([name, tab]) => ({ name: `new-${name}`, save: null, open: show(tab), full: true, widths: FEW_WIDTHS })),
+  { name: 'party-contest', save: CONTEST, open: show('partyManagement'), full: true, widths: FEW_WIDTHS },
   { name: 'party-relations', save: FREED, open: show('partyManagement'), full: true, widths: FEW_WIDTHS },
   // A new Trainer opens the CREATION window on its first step.
   { name: 'new-creation', save: null, open: `${show('trainerHud')};openAdvance()`, full: false, widths: FEW_WIDTHS },

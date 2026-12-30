@@ -70,20 +70,28 @@ function loadWallpaper(){
 }
 // Resizes and compresses an image in the browser so that it fits in localStorage. Returns '' after telling the user why it failed.
 // fallback: the format for a browser that can't write WebP. It gives a PNG by itself, which is far heavier but may be transparent.
-async function compressImage(file,maxWidth,maxHeight,fallback='image/jpeg'){
+// fill: the image fills the size, cut around its centre, instead of being kept whole within it.
+async function compressImage(file,maxWidth,maxHeight,{fallback='image/jpeg',fill=false}={}){
  if(!file)return '';
  if(!file.type.startsWith('image/')){alert('Please select an image file.');return '';}
  if(file.size>15*1024*1024){alert('Please choose an image smaller than 15 MB.');return '';}
  try{
-  const bitmap=await createImageBitmap(file),scale=Math.min(1,maxWidth/bitmap.width,maxHeight/bitmap.height);
-  const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const bitmap=await createImageBitmap(file),frame=pictureFrame(bitmap,maxWidth,maxHeight,fill);
+  const canvas=document.createElement('canvas'),context=canvas.getContext('2d');
+  canvas.width=frame.width;canvas.height=frame.height;
+  context.imageSmoothingQuality='high';
+  context.drawImage(bitmap,frame.left,frame.top,frame.drawnWidth,frame.drawnHeight);
   bitmap.close?.();
   const dataUrl=canvas.toDataURL('image/webp',.76);
   return dataUrl.startsWith('data:image/webp')?dataUrl:canvas.toDataURL(fallback,.78);
  }catch{alert('This image could not be processed by the browser.');return '';}
+}
+// The size of the reduced image, and where the original is drawn in it. It is never enlarged.
+function pictureFrame({width,height},maxWidth,maxHeight,fill){
+ const ratios=[maxWidth/width,maxHeight/height],scale=Math.min(1,fill?Math.max(...ratios):Math.min(...ratios));
+ const drawnWidth=Math.max(1,Math.round(width*scale)),drawnHeight=Math.max(1,Math.round(height*scale));
+ const frame={width:Math.min(maxWidth,drawnWidth),height:Math.min(maxHeight,drawnHeight),drawnWidth,drawnHeight};
+ return {...frame,left:(frame.width-drawnWidth)/2,top:(frame.height-drawnHeight)/2};
 }
 function chooseWallpaper(path){
  wallpaper={...wallpaper,dataUrl:'',imagePath:path};

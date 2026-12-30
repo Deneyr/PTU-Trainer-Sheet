@@ -122,8 +122,9 @@ function classPictureControls(entry,index){
  return `<label class="class-picture-button">${entry.image?'CHANGE PICTURE':'＋ PICTURE'}<input type="file" class="visually-hidden"
   accept="image/png,image/jpeg,image/webp" data-class-picture="${index}"></label>${entry.image?remove:''}`;
 }
-// A picture of the player is made small, as it is kept in the save. The limit is above what compressImage() gives at this size.
-const CLASS_PICTURE={width:640,height:360,maxLength:300000};
+// A picture of the player is made small, as it is kept in the save. It fills this size, wider than the banner ever shows it: kept whole, a
+// portrait would be much narrower, and blurred once stretched. The limit is above what compressImage() gives at this size.
+const CLASS_PICTURE={width:960,height:540,maxLength:500000};
 function normalizeClassPictures(){
  state.classes.forEach(entry=>{
   const image=window.PTUEquipmentEngine.pictureOf(entry.image,CLASS_PICTURE.maxLength);
@@ -132,7 +133,8 @@ function normalizeClassPictures(){
  });
 }
 async function readClassPicture(index,field){
- const entry=state.classes[Number(index)],image=await compressImage(field.files?.[0],CLASS_PICTURE.width,CLASS_PICTURE.height);
+ const entry=state.classes[Number(index)],{width,height}=CLASS_PICTURE;
+ const image=await compressImage(field.files?.[0],width,height,{fill:true});
  field.value='';
  if(image)setClassPicture(entry,image);
 }

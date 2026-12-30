@@ -39,15 +39,17 @@ prerequisites: 3 Pokémon with 3d6 in a specific certain Contest Stat from Poffi
 relations:
   requires:
     - any:
-        - manual: 3 Pokémon with 3d6 in a specific Contest Stat from Poffins
+        # The Contest Stat is the one chosen with the Class (decided by the user: the book doesn't say which one).
+        - {ownedPokemon: 3, withPoffins: chosen, min: 3}
         - all:
             - feature: coordinator-coordinator
-            - manual: 1 Pokémon with 3d6 in a specific Contest Stat from Poffins
+            - {ownedPokemon: 1, withPoffins: chosen, min: 3}
 features:
   - id: style-expert-style-expert
     name: Style Expert
     tags: [Class, Branch]
     activation: Static
+    onPokemon: {always: true, contestDice: 2}
     effect: Your Pokémon gain +2d6 to your chosen Contest Stat. These dice are counted as if coming from Poffins.
     note: >-
       When you take Style Expert, choose from Beauty, Cool, Cute, Smart, or Tough. This becomes your Chosen Contest Stat.
