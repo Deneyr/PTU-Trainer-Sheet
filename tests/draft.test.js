@@ -15,7 +15,7 @@ function sheet() {
     level: 4, experience: 12, money: 500, guidedLevel: 0, name: 'Alex', classes: [{ name: 'Ace Trainer' }], edges: [{ name: 'Iron Mind' }],
     features: [], skills: { Charm: 'Novice' }, stats: { HP: 12 }, statLog: [], statMilestones: {}
   };
-  const views = ['render', 'renderAdvanceDialog', 'renderBuild', 'renderTrainerMoves', 'renderTrainerAbilities', 'renderStats', 'renderDerived', 'renderAdvance', 'renderProfile'];
+  const views = ['render', 'renderAdvanceDialog', 'renderBuild', 'renderTrainerMoves', 'renderTrainerAbilities', 'renderStats', 'renderDerived', 'renderAdvance', 'renderProfile', 'trainerChanged'];
   const context = {
     state, structuredClone, $: id => fields[id], TRAINER_TEXT_FIELDS: [], TRAINER_KEY: 'trainer', saveFailureReported: false, alert: () => {},
     localStorage: { setItem: (key, text) => { storage[key] = text; } }, selectedClassIndex: 0,

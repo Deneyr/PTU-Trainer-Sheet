@@ -15,8 +15,8 @@ The repository has no licence file yet. The catalogue holds the text of the PTU 
 | Part | Files | State |
 |---|---|---|
 | Rules data | `catalog.js` (browser), `catalog.json` (plain JSON) | Usable |
-| Rules engines | the fifteen `*-engine.js` at the root | Usable, pure functions |
-| Saved Trainer | the JSON that EXPORT writes | Usable, not yet versioned |
+| Rules engines | the sixteen `*-engine.js` at the root | Usable, pure functions |
+| Saved Trainer | the JSON file that SAVE writes | Usable, not yet versioned |
 | Panels (markup and styles) | `app/`, `styles.css` | **Planned**: not separable yet |
 | Who may change what | `app/actions.js` | **Planned** |
 
@@ -70,7 +70,7 @@ The context of prerequisites (`app/prerequisites.js`) reads the sheet's Trainer,
 
 ## The saved Trainer
 
-EXPORT writes the whole Trainer as JSON, and IMPORT reads it back. The same object is kept in the browser's `localStorage` under `ptu-trainer-sheet-v1`. Its fields and their meaning are those of `state` in `app/state.js`; `CLAUDE.md` explains those that must not be confused (base and effective Skill Ranks, Stat allocation and effective Stats, acquisitions, picks).
+SAVE writes the whole Trainer as a JSON file, and LOAD reads it back. The Trainer as it is now is the file itself, and its `saves` field holds the earlier ones: a program that only wants the Trainer can ignore it. `PTUSaveEngine` (`save-engine.js`, format at its top) reads and writes this file (`readFile`, `writeFile`) and says what changed between two Trainers (`changes`). The same object, without `saves`, is kept in the browser's `localStorage` under `ptu-trainer-sheet-v1`. Its fields and their meaning are those of `state` in `app/state.js`; `CLAUDE.md` explains those that must not be confused (base and effective Skill Ranks, Stat allocation and effective Stats, acquisitions, picks).
 
 A single Pokémon can also come from the JSON file of another site, through ⇪ IMPORT on the party tab. `PTUPokemonImportEngine.pokemonFromFile(data, catalog)` returns a Pokémon record (format at the top of `pokemon-engine.js`) with what it took, assumed and left out, or a refusal.
 

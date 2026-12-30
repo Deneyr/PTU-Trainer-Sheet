@@ -14,9 +14,9 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 - Browse equipment cards by category of socket, or search them by name and by effect, then drag a card onto its matching socket. Empty sockets say how many items could go in them; equipped cards can be removed with the × button. The board lists everything the equipped gear gives. Cards also have an EQUIP button, for touch screens. Assigned bonuses apply to the Trainer's Stats.
 - Inventory & Notes: cash, an inventory bag that knows the items of the books and their prices, and notes sorted by category.
 - Existing free-text equipment entries migrate into categorized cards when a profile is loaded. The last socket of a category cannot be hidden or removed while it still contains cards.
-- Import/export of Trainer profiles as JSON.
+- Trainers saved as files in a folder of the disk, with their last 11 saves, what each one changed, and a way back to any of them.
 - Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.
-- Browser-local persistence. The application does not currently provide accounts or cloud synchronization.
+- Every change is also kept in the browser. The application does not currently provide accounts or cloud synchronization.
 
 ## Run locally
 
@@ -138,6 +138,7 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── feature-engine.js            # Feature Ranks, granted Features and picks
 ├── class-tree-engine.js         # Links and places of the Features in a Class tree
 ├── capture-engine.js            # Capture Rate, Poké Balls and Capture Rolls
+├── save-engine.js               # Saves of a Trainer and what changed between two of them
 ├── index.html
 └── styles.css
 ```
@@ -148,9 +149,10 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 
 ## Data, privacy and limitations
 
-- Trainer profiles and personal wallpaper settings are stored in the current browser's local storage.
-- Export a JSON backup regularly. Clearing browser data or switching browsers/devices does not transfer the profile.
-- Import/export files are handled in the browser; this project does not send them to a server.
+- In Chrome and Edge on a computer, SAVE asks once for a folder of the disk. Each Trainer is a JSON file there, and every change is written in it. The browser can ask to allow the folder again at a later visit.
+- Firefox, Safari and phones don't give a page a folder: SAVE downloads the file, and LOAD opens one. Between two saves, the changes are only in the browser, and clearing its data loses them.
+- Personal wallpaper settings are only in the browser.
+- The files are handled in the browser; this project does not send them to a server.
 - The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, as those of the items, and the icons of the Types from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. Without a connection, the icon of the Type shows instead.
 - GitHub Pages is static hosting. Accounts, online synchronization and shared campaign storage would require a separate backend.
 - A public GitHub repository makes its committed source and assets visible to everyone. Never commit personal character sheets, secrets or private files.

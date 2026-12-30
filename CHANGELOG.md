@@ -1,3 +1,11 @@
+## v0.4.234
+- SAVE, LOAD and RESET replace EXPORT, IMPORT and the former RESET. Trainers are now files in a folder of your disk, chosen once, and no longer depend on the data of the browser:
+  - Every change is written in the file by itself. SAVE adds a save to its history, and the last one and the 10 before it are kept in the file.
+  - LOAD lists the Trainers of the folder, and opens any other file, including the former exports.
+  - RESET goes back to the last save. NEW TRAINER, in the windows of the saves, starts an empty sheet.
+  - The top bar shows the file and the number of changes to save. It opens the list of the saves, with what each one changed, and any of them can come back on the sheet.
+  - When another computer changed the same file, the sheet follows it, or asks which one to keep if both changed.
+  - Browsers that can't write in a folder (Firefox, Safari, phones) download and open the file instead.
 ## v0.4.233
 - The homebrew follows the third release of its reference:
   - The Wind Moves show the keyword in their Range, and Sandstorm Sear is now called Sandsear Storm. A Pokémon that knows it keeps it.

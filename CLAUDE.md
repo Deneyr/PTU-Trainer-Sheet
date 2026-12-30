@@ -35,7 +35,7 @@ Node 22+, and Google Chrome for the layout test and the visual comparison. On th
 
 Classic scripts share one global scope. Load order in `index.html` matters:
 
-`assets/backgrounds/manifest.js` → `assets/icons/icons.js` → `catalog.js` → the fifteen engines → `app/` (`state.js` first, `start.js` last)
+`assets/backgrounds/manifest.js` → `assets/icons/icons.js` → `catalog.js` → the sixteen engines → `app/` (`state.js` first, `start.js` last)
 
 The functions of one file can call those of any other, as everything is loaded before `app/start.js` starts the page. Only what runs while a file loads (constants, `addEventListener`) needs the files before it.
 
@@ -61,7 +61,8 @@ The functions of one file can call those of any other, as everything is loaded b
 | `pokemon-import-engine.js` | `PTUPokemonImportEngine`: a Pokémon from the JSON file of another site, through the catalogue given (`pokemonFromFile`) |
 | `class-tree-engine.js` | `PTUClassTreeEngine`: links between the Features of a Class, and the place of each one in its tree |
 | `capture-engine.js` | `PTUCaptureEngine`: Capture Rate of a wild Pokémon, modifiers of the Balls, items and Features, Accuracy and Capture Rolls |
-| `app/state.js` | Names of the rules, `state`, the small helpers (`$()`, `esc()`, `classNames()`, `optionTag()`, `optionTags()`, `windowFooter()`), and how the Trainer is saved, loaded and imported |
+| `save-engine.js` | `PTUSaveEngine`: the file of a Trainer and its saves, and what changed between two Trainers (`changes()`, one row for each) |
+| `app/state.js` | Names of the rules, `state`, the small helpers (`$()`, `esc()`, `classNames()`, `optionTag()`, `optionTags()`, `windowFooter()`), and how the Trainer is kept in the browser and put on the sheet (`save()`, `applyTrainerData()`) |
 | `app/actions.js` | `onAction()`: the table of what the buttons and the fields do, filled by each file, and the Enter key |
 | `app/lookups.js` | Finds the elements of the catalogue, in the rules version of the Trainer: `useRules()`, `catalogFor()`, `listElement()`, and `byId()` and `byName()`, which index each list |
 | `app/icons.js` | `gameIcon()`: the icons of the Skills, Edges, Features, Classes, gear and items, from game-icons.net (`data/icons.yaml`), and `pictureOverIcon()`, a picture over the icon that shows when it can't be loaded. Their licence asks to name their authors, at the foot of the page |
@@ -93,6 +94,7 @@ The functions of one file can call those of any other, as everything is loaded b
 | `app/pokemon/dossier.js` | The dossier of the selected Pokémon: profile, forms of a Scene, problems, and the panels of its Moves, Abilities and Skills |
 | `app/pokemon/form.js`, `learn.js`, `growth.js`, `training.js`, `eggs.js`, `capture.js`, `import.js` | One window each: the form of a Pokémon, its Abilities and Moves, Experience and evolution, training, eggs, captures, and the report of an import |
 | `app/pokemon/poke-edges.js`, `features.js` | Poké Edges, and Features used on a Pokémon: shown in the dossier and in the window of `learn.js` |
+| `app/save-folder.js`, `saves.js`, `saves-window.js` | The folder of the disk; SAVE, LOAD, RESET, the file and its history, and the top bar; their two windows |
 | `app/start.js` | `activateTab()` and the start of the page. Always the last script |
 | `styles.css` | All styling |
 | `scripts/build-pages.js` | Copies `index.html`, the styles, the scripts and the assets to `dist/` (git-ignored; never edit it) |
@@ -107,7 +109,8 @@ The functions of one file can call those of any other, as everything is loaded b
 There is one mutable global, `state`, saved to localStorage under `ptu-trainer-sheet-v1`. The wallpaper has its own key, `ptu-trainer-wallpaper-v1`.
 
 - **Rules version:** `state.rulesVersion` is the id of a version of `data/trunk.yaml`. `catalog.js` holds the first version in full and the `changes` of each other one from its parent. A custom version has a `from` (a trunk version): it stands beside the trunk, nothing builds on it, and it is never the default by itself. `useRules()` sets `window.PTU_CATALOG` to the catalogue of the Trainer's version, and `rulesCatalog` keeps the published one: call it after changing the version, before rendering. A save without a version is on the first one. The default for new Trainers has its own key, `ptu-default-rules-v1`. An entry that only another version has is never deleted: `isOutOfRules()` flags it and it has no effect.
-- **Startup:** `load()` → `applyTrainerData()`, which resets `state` to its defaults, applies the save, then runs `normalizeSpecializations()` → `normalizeTrainerProgression()` → `normalizeEquipmentState()` → `render()`. JSON import uses the same function. Old saves must keep loading, so any change to the state shape needs a migration there.
+- **Saves** (decided by the user: the sheet mustn't depend on the data of the browser). The file in the folder is the reference: `save()` calls `trainerChanged()`, which writes it after a short delay, with the Trainer as it is now and its saves. The browser keeps the same things (`ptu-trainer-saves-v1` for the saves, `ptu-trainer-file-v1` for the name and date of the file, and the folder in IndexedDB) for when the folder can't be used. A save is a whole Trainer, never a list of changes: they are derived by `changes()`. A new field of `state` needs its line in `PARTS` of `save-engine.js`; without it, it is reported as “Other”. SAVE is the only thing that adds a save, except the choice between two versions of a file (`resolveConflict()`), which keeps both. An earlier save comes back as a change. Everything that touches the disk goes through `inTurn()`, one at a time. A file is never overwritten when something else changed it (`adoptFile()`). `sheetTrainer()` gives the Trainer behind the window of the Level up.
+- **Startup:** `load()` → `applyTrainerData()`, which resets `state` to its defaults, applies the save, then runs `normalizeSpecializations()` → `normalizeTrainerProgression()` → `normalizeEquipmentState()` → `render()`, then `startSaves()`. LOAD uses the same function. Old saves must keep loading, so any change to the state shape needs a migration there.
 - **Change:** a file registers what its controls do by data attribute, `onAction('click',{statStep:…})` for `data-stat-step` → a small function changes `state` → calls the relevant `render*()` → `save()`. Rendering replaces `innerHTML`. Don't add a listener on `document` for a button; an element has one action of each kind. The windows of the Pokémon and the gear editor have listeners of their own.
 - `refreshPrerequisiteViews()` re-renders everything that depends on prerequisites. Call it after changing level, Skills, Edges, Features or Classes.
 - Store only player choices. Derive everything else on render.

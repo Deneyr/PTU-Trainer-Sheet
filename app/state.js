@@ -15,7 +15,7 @@ const state={
  // guidedLevel: the Level last chosen in the window of the creation or the Level up (app/advance.js), else 0.
  // statLog: the Stat points spent while their Level was guided, as {stat, level} (app/history.js).
  // hpMax: the maximum the current Hit Points were last counted with (app/trainer.js), 0 in a save from before.
- level:1,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,hpMax:0,classes:[],edges:[],features:[],statMilestones:{},statLog:[],skills:{},
+ level:1,experience:0,guidedLevel:0,money:5000,injuries:0,ap:5,hp:42,hpMax:0,classes:[],edges:[],features:[],statMilestones:{},statLog:[],skills:{},
  trainerId:'#PTU-00001',region:'KANTO',sex:'',age:'',height:'',weight:'',background:'',avatarData:'',
  equipmentSlots:{},equipmentCards:[],equipmentLoadout:{},
  equipmentLayout:{positions:{},customCards:[],labels:{},hiddenSlots:[],cardPositions:{},silhouetteId:'trainer-a'},
@@ -63,9 +63,10 @@ function save(){
  try{localStorage.setItem(TRAINER_KEY,JSON.stringify(state));saveFailureReported=false;}
  catch{
   // Once is enough: every change would report it.
-  if(!saveFailureReported)alert('This Trainer could not be saved in the browser: storage is full or blocked. Export the sheet to keep your changes.');
+  if(!saveFailureReported)alert('This Trainer could not be saved in the browser: storage is full or blocked. Press SAVE to keep it on your disk.');
   saveFailureReported=true;
  }
+ trainerChanged();
 }
 // Puts other data in place of the whole Trainer. The last source wins.
 function replaceTrainer(...sources){
@@ -96,37 +97,13 @@ function applyTrainerData(data){
  }
 }
 
+// Returns what was stored, as it was.
 function load(){
  let saved=null;
  try{saved=JSON.parse(localStorage.getItem(TRAINER_KEY));}catch{}
  applyTrainerData(saved||{});
+ return saved;
 }
 
-$('importInput').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;
- const previous=structuredClone(state);
- try{
-  const data=JSON.parse(await file.text());
-  if(!data?.skills||!data.stats)throw Error('Invalid PTU Trainer file');
-  applyTrainerData(data);save();
- }catch(err){applyTrainerData(previous);alert('Could not import file: '+err.message)}
- e.target.value='';
-});
-
-function exportTrainer(){
- save();
- const file=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),link=document.createElement('a');
- link.href=URL.createObjectURL(file);
- link.download='ptu-trainer.json';
- link.click();
- URL.revokeObjectURL(link.href);
-}
-function resetTrainer(){
- if(!confirm('Reset this Trainer profile?'))return;
- localStorage.removeItem(TRAINER_KEY);
- location.reload();
-}
-$('exportBtn').addEventListener('click',exportTrainer);
-$('resetBtn').addEventListener('click',resetTrainer);
 // save() reads these fields itself.
 TRAINER_TEXT_FIELDS.forEach(id=>$(id)?.addEventListener('input',save));

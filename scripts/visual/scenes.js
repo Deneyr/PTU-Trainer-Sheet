@@ -34,6 +34,15 @@ const CONTEST = {
 const FREED = { ...trainer, pokemon: trainer.pokemon.map((pokemon, index) => index ? pokemon
   : { ...pokemon, pokeEdges: [{ id: 'attack-conflict', name: 'Attack Conflict', choice: 'Special Attack' }] }) };
 
+/* The saves of the Trainer and its folder, without writing on the disk nor in the browser. The bar shows them until the page is
+ * loaded again. */
+const SAVES = `if(!trainerSaves.length){const trainer=trainerCopy();
+  trainerSaves=[{at:'2026-12-27T22:41:00Z',trainer:{...trainer,money:9000,injuries:0}},{at:'2026-12-20T22:58:00Z',trainer:{...trainer,level:19,edges:trainer.edges.slice(1),
+    pokemon:trainer.pokemon.map((one,index)=>index?one:{...one,experience:30000,moves:one.moves.slice(1)}),notes:trainer.notes.slice(1),equipmentInventory:trainer.equipmentInventory.slice(2)}},
+    {at:'2026-12-13T22:20:00Z',trainer:{...trainer,level:18}}];
+  trainerFile.name='Alexandra.json';Object.assign(saveFolder,{handle:{name:'PTU Trainers'},access:''});renderSaveBar();}
+  folderTrainers=['Alexandra','Bastien'].map(name=>({file:{name:name+'.json'},trainer:{...state,name},saves:trainerSaves}))`;
+
 // Each window of the site, with the expression that opens it.
 const DIALOGS = {
   'pokemon-form': inParty('openPokemonForm(selectedPokemon())'),
@@ -49,6 +58,8 @@ const DIALOGS = {
   'feature-rules': `${show('trainerClasses')};openFeatureRules('elite-trainer-ace-trainer')`,
   'species-entry': inParty("openSpecies('Charizard')"),
   wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`,
+  saves: `${show('trainerHud')};${SAVES};openSaves()`,
+  load: `${show('trainerHud')};${SAVES};renderLoad();loadDialog.showModal()`,
   // After Level 1, the window of the Level up. Its step of Features has the longest lists.
   creation: `${show('trainerHud')};openAdvance();showAdvanceStep(2)`,
   level: `${show('trainerHud')};openLevel()`,

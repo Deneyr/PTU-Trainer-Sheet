@@ -1111,6 +1111,46 @@ body::after{background:
 .window .is-unmet,.poke-edge-card .is-unmet{color:var(--red-82)}
 .window .is-review,.poke-edge-card .is-review{color:var(--amber-88)}
 
+/* The saves of the Trainer, and the Trainers to load. */
+.saves-window{--window-width:960px}
+.saves-content{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
+.save-folder{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px 12px;border:1px solid var(--slate-54);border-left:3px solid var(--green-71);border-radius:5px;background:var(--slate-29)}
+.save-folder.is-late{border-left-color:var(--amber-77)}
+.save-folder svg{flex:none;width:26px;height:26px;fill:var(--amber-80)}
+.save-folder p{flex:1 1 200px;min-width:0;margin:0}
+.save-folder strong{display:block;margin-bottom:2px;font:700 15px var(--display);overflow-wrap:anywhere}
+.save-folder small{color:var(--slate-84);font:500 13px/1.35 var(--display)}
+.save-files{display:grid;gap:5px}
+.save-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:8px 11px;border-left:3px solid var(--slate-59);text-align:left;text-transform:none}
+.save-line strong{font:700 14px var(--display);overflow-wrap:anywhere}
+.save-line b{color:var(--amber-88);font:700 13px var(--display)}
+.save-line small{grid-column:1/-1;color:var(--slate-84);font:500 12px var(--display);overflow-wrap:anywhere}
+.save-line.is-changed{border-left-color:var(--amber-77)}
+.save-line[aria-pressed=true]{border-color:var(--amber-77);background:color-mix(in srgb,var(--amber-77) 16%,var(--slate-35));color:var(--slate-96)}
+/* The saves on the left, and the changes of the one selected beside all of them. The last row takes the height that is left. */
+.save-history{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:repeat(var(--saves),auto) 1fr;gap:5px 14px}
+.save-history .save-line{grid-column:1}
+.save-history .save-changes{grid-column:2;grid-row:1/-1}
+.save-changes{display:grid;gap:12px;align-content:start;min-width:0;padding:12px 14px;border:1px solid var(--slate-54);border-radius:5px;background:var(--slate-35)}
+.save-changes header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.save-changes h3{margin:0;font:700 17px var(--display)}
+.save-changes h4{margin:0 0 5px;color:var(--teal-79);font:700 12px var(--display);letter-spacing:.7px;text-transform:uppercase}
+.save-changes ul{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.save-back{border-color:var(--amber-67);background:linear-gradient(135deg,var(--amber-45),var(--slate-39));color:var(--amber-96)}
+.save-compare{display:flex}
+.save-compare button{border-radius:0;font-size:12px}
+.save-compare [aria-pressed=true]{border-color:var(--amber-77);background:var(--slate-44);color:var(--amber-88)}
+.save-change{--change:var(--amber-80);display:flex;align-items:baseline;gap:4px 9px;padding:5px 9px;border-left:3px solid var(--change);background:var(--slate-29);font:500 14px/1.25 var(--display)}
+.save-change.is-added{--change:var(--green-79)}
+.save-change.is-removed{--change:var(--red-73)}
+.save-change i{flex:none;width:16px;color:var(--change);font:800 15px/1 var(--display);text-align:center}
+.save-change>span{flex:1 1 38%;min-width:0;overflow-wrap:anywhere}
+.save-change small{flex:0 1 auto;min-width:0;color:var(--slate-84);font-size:13px;text-align:right;overflow-wrap:anywhere}
+@media(max-width:700px){
+  .save-history{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .save-history .save-changes{grid-column:1;grid-row:auto}
+}
+
 /* Editor of a gear card. */
 .gear-look{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .gear-look>div:first-of-type{flex:1 1 170px}
@@ -2051,21 +2091,35 @@ body::after{background:
 /* ==== Frame of the site: top bar and tabs ==== */
 
 .shell{margin:auto;max-width:1800px;padding:12px clamp(14px,2.3vw,34px)}
+/* The buttons go to a second row when they don't fit beside the title. */
 .topbar{
-  position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;height:60px;
-  padding:0 clamp(16px,2.4vw,36px);border-bottom:1px solid var(--slate-48);
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:60px;
+  padding:5px clamp(16px,2.4vw,36px);border-bottom:1px solid var(--slate-48);
   background:color-mix(in srgb,var(--slate-29) 90%,transparent);backdrop-filter:blur(14px);
 }
 .brand{display:flex;align-items:center;gap:11px}
 .site-logo{flex:none;width:48px;height:48px}
 .brand-title{font:700 25px/1 var(--display);letter-spacing:.1px;color:var(--slate-96)}
 .brand-title i{font-style:normal;color:var(--slate-78)}
-.top-actions{display:flex;flex:none;align-items:center;gap:6px}
-.top-actions button,.top-actions .import-label{
+.top-actions{display:flex;flex:0 1 auto;align-items:center;gap:6px;min-width:0}
+.top-actions button{
   padding:7px 10px;border:1px solid var(--slate-48);border-radius:3px;background:transparent;color:var(--slate-78);
   font:600 13px var(--display);letter-spacing:.3px;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s;
 }
-.top-actions button:hover,.top-actions .import-label:hover{border-color:var(--amber-77);color:var(--amber-88)}
+.top-actions button{flex:none}
+.top-actions button:hover:not(:disabled){border-color:var(--amber-77);color:var(--amber-88)}
+.top-actions button:disabled{opacity:.45;cursor:default}
+/* The file of the Trainer: green when it is saved, orange with changes to save, red when the disk isn't up to date. */
+.save-bar{--save-state:var(--green-71);display:flex;align-items:center;gap:6px;min-width:0;padding-right:12px;margin-right:6px;border-right:1px solid var(--slate-54)}
+.save-bar.is-changed{--save-state:var(--amber-77)}
+.save-bar.is-late{--save-state:var(--red-73)}
+.top-actions .save-file{display:flex;flex:0 1 auto;align-items:center;gap:8px;min-width:0;padding:7px 6px;border-color:transparent;color:var(--slate-89);text-transform:none}
+.save-file i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--save-state)}
+.save-file strong{min-width:40px;max-width:220px;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.save-file span{flex:none;color:var(--slate-84);font:500 12px var(--display)}
+.save-bar.is-changed .save-file span{color:var(--amber-84)}
+.save-bar.is-late .save-file span{color:var(--red-82)}
+.top-actions .is-primary:not(:disabled){border-color:var(--amber-77);background:linear-gradient(var(--amber-58),var(--amber-49));color:var(--amber-96)}
 .version{margin-left:10px;font:500 12px var(--display);color:var(--slate-84);white-space:nowrap}
 /* The tabs go to a second row when they don't fit, so that all of them stay in sight. */
 .system-nav{
@@ -2089,7 +2143,7 @@ body::after{background:
 .system-credits{flex:1 1 300px;min-width:0}
 .system-credits p{margin:0 0 3px;line-height:1.4}
 @media(max-width:1100px){
-  .topbar{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;height:auto;padding:8px 12px}
+  .topbar{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:8px;padding:8px 12px}
   .system-nav{gap:0}
   .brand-title{overflow-wrap:anywhere;line-height:1.1}
   .top-actions{flex-wrap:wrap;gap:5px}
@@ -2102,6 +2156,9 @@ body::after{background:
 }
 @media(max-width:620px){
   .brand-title{font-size:17px}
+  .save-bar{flex:1 1 100%;flex-wrap:wrap;margin:0;padding:0;border:0}
+  .top-actions .save-file{flex:1 1 100%}
+  .save-bar button:not(.save-file){flex:1 1 0}
 }
 
 /* ==== Trainer tab: place of the panels ====

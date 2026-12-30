@@ -20,7 +20,7 @@ function sheet({ stored = null, full = false } = {}) {
   const context = {
     state, structuredClone, TRAINER_KEY: 'key', TRAINER_TEXT_FIELDS: ['name'],
     DEFAULT_STATE: { avatarData: '', classes: [], skills: { Combat: 'Untrained', Command: 'Untrained' } },
-    $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {},
+    $: id => inputs[id], alert: message => alerts.push(message), render() {}, renderProfile() {}, trainerChanged() {},
     DEFAULT_RULES_KEY: 'rules', rulesCatalog: { versions: [{ id: 'base' }] }, window: { PTUVersionEngine: globalThis.PTUVersionEngine, PTUEquipmentEngine: engines.PTUEquipmentEngine }, useRules() {},
     normalizeSpecializations() {}, normalizeTrainerProgression() {}, normalizeGrantedPicks() {}, normalizeEquipmentState: () => 0, normalizePokemonRoster() {}, normalizeNotes() {},
     localStorage: {
