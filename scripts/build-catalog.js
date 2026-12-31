@@ -994,19 +994,26 @@ function areItemPictures({ source, ids, names = {}, kinds = {}, discs = {}, cate
   return isAddress(source) && Array.isArray(ids) && ids.every(isName) && pictures.every(value => isName(value) || isAddress(value)) && !Object.keys(unknown).length;
 }
 
+// The large illustrations: those named apart, and those left out, are of a picture that the species or their forms use.
+function isArtwork({ source, except = [], names = {}, ...unknown }, isAddress, numbers) {
+  const isName = name => typeof name === 'string' && /^\d{4}(-[A-Za-z0-9]+)+$/.test(name);
+  return isAddress(source) && [...except.map(String), ...Object.keys(names)].every(number => numbers.has(number)) && Object.values(names).every(isName) && !Object.keys(unknown).length;
+}
+
 // Pictures of the species and the items, shared by every version: see data/sprites.yaml.
 function loadSprites(dataDir) {
   const file = path.join(dataDir, 'sprites.yaml');
   if (!fs.existsSync(file)) return null;
-  const { source, species, forms = {}, frames = {}, types, items, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
+  const { source, species, forms = {}, frames = {}, types, items, artwork, ...unknown } = YAML.parse(fs.readFileSync(file, 'utf8')), isAddress = value => /^https:\/\/\S+$/.test(value);
   const pictures = [...Object.entries(species || {}), ...Object.entries(forms).flatMap(([id, list]) => Object.entries(list).map(([name, picture]) => [`${id} ${name}`, picture]))];
   const wrong = pictures.filter(([, picture]) => !(Number.isInteger(picture) ? picture > 0 : isAddress(picture))).map(([id]) => id);
   const numbers = new Set(pictures.map(([, picture]) => String(picture))), inside = (start, size) => [start, size].every(Number.isInteger) && start >= 0 && size > 0 && start + size <= 96;
   wrong.push(...Object.entries(frames).filter(([number, [left, top, width, height, ...more]]) => !numbers.has(number) || more.length || !inside(left, width) || !inside(top, height)).map(([number]) => `frame ${number}`));
   if (types && !(isAddress(types.source) && Object.values(types.numbers || {}).every(number => Number.isInteger(number) && number > 0))) wrong.push('types');
   if (items && !areItemPictures(items, isAddress)) wrong.push('items');
+  if (artwork && !isArtwork(artwork, isAddress, numbers)) wrong.push('artwork');
   if (!isAddress(source) || Object.keys(unknown).length || wrong.length) throw new Error(`sprites.yaml: invalid ${wrong.join(', ') || 'source or field'}`);
-  return { source, species, forms, frames, ...(types && { types }), ...(items && { items }) };
+  return { source, species, forms, frames, ...(types && { types }), ...(items && { items }), ...(artwork && { artwork }) };
 }
 
 // The first version in full, then what each other one changes. Every version is checked as a whole, but a draft isn't published.

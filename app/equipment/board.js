@@ -11,6 +11,7 @@ const EQUIPMENT_SILHOUETTES=[
  {id:'trainer-a',label:'Trainer silhouette A',src:'assets/equipment/trainer-silhouette-a.webp'},
  {id:'trainer-b',label:'Trainer silhouette B',src:'assets/equipment/trainer-silhouette-b.webp'}
 ];
+function chosenSilhouette(){return EQUIPMENT_SILHOUETTES.find(({id})=>id===state.equipmentLayout.silhouetteId)||EQUIPMENT_SILHOUETTES[0];}
 /* The sizes of the board, in pixels. Every card has the same height, whatever its gear gives, so that wearing an item moves nothing.
  * On a phone, the silhouette stands under the cards, in a place of its own. */
 const EQUIPMENT_BOARD={cardHeight:112,margin:14,gap:14,phoneGap:10,phoneSilhouette:300,minRows:3};
@@ -370,7 +371,7 @@ function setEquipmentBoardHeights(cards){
 }
 // The silhouette, and the controls that only the layout editor shows.
 function renderEquipmentEditorControls(){
- const silhouette=EQUIPMENT_SILHOUETTES.find(item=>item.id===state.equipmentLayout.silhouetteId)||EQUIPMENT_SILHOUETTES[0];
+ const silhouette=chosenSilhouette();
  const silhouetteImage=$('equipmentSilhouette');
  silhouetteImage.src=silhouette.src;
  silhouetteImage.alt=silhouette.label;

@@ -380,6 +380,20 @@ test('every species of the trunk has a picture, at a fixed version of the collec
   assert.equal(spriteUrl(undefined, 'cyndaquil'), '');
 });
 
+test('every species and form has a large illustration, except those that show something else', () => {
+  const { artworkUrl } = globalThis.PTUPokemonEngine, { sprites } = catalog, { source } = sprites.artwork;
+  assert.match(source, /^https:\/\/raw\.githubusercontent\.com\/HybridShivam\/Pokemon\/[0-9a-f]{40}\//, 'at a fixed version of the collection');
+  assert.deepEqual(Object.keys(sprites.species).filter(id => !artworkUrl(sprites, id)), ['unown']);
+  const forms = Object.entries(sprites.forms).flatMap(([id, list]) => Object.keys(list).map(name => [id, name]));
+  assert.deepEqual(forms.filter(([id, name]) => !artworkUrl(sprites, id, name)), [['meowstic-f', 'Mega Evolution']]);
+  assert.equal(artworkUrl(sprites, 'charizard'), `${source}/0006.png`);
+  assert.equal(artworkUrl(sprites, 'charizard', 'Mega Evolution Y'), `${source}/0006-Mega-Y.png`);
+  assert.equal(artworkUrl(sprites, 'arcanine-hisui'), `${source}/0059-Hisui.png`);
+  assert.equal(artworkUrl(sprites, 'kabutops-outsider-ghost'), `${source}/0141.png`);
+  assert.equal(artworkUrl({ source: 'x', species: { own: 'https://a.b/c.png' }, artwork: { source: 'y' } }, 'own'), '');
+  assert.equal(artworkUrl(undefined, 'charizard'), '');
+});
+
 test('a small picture is framed so that the Pokémon is whole, centred and fills its place', () => {
   const { spriteFit } = globalThis.PTUPokemonEngine, { sprites } = catalog;
   for (const [id, number] of Object.entries(sprites.species)) {

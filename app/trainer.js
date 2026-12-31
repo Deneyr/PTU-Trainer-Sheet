@@ -79,8 +79,8 @@ function renderRadar(){
  const effective=effectiveStats(),entries=STAT_NAMES.map(stat=>({label:STAT_LABELS[stat],value:Number(effective[stat])||0}));
  $('statRadar').innerHTML=radarMarkup(entries,'Combat stats radar chart');
 }
-// Radar of the six Stats, scaled on the highest one. entries: [{label, value}]
-function radarMarkup(entries,title){
+// Radar of the six Stats, scaled on the highest one. entries: [{label, value}]. hasFigures: the value is written over each label.
+function radarMarkup(entries,title,{hasFigures=false}={}){
  const centerX=120,centerY=108,radius=76,highest=Math.max(1,...entries.map(({value})=>value));
  const shares=entries.map(({value})=>Math.max(0,value)/highest);
  // The first Stat is at the top. scale: 1 is the edge of the radar.
@@ -92,10 +92,11 @@ function radarMarkup(entries,title){
   const points=entries.map((_,index)=>point(index,scaleOf(index)).join(',')).join(' ');
   return `<polygon class="${look}" points="${points}"/>`;
  };
- const axis=({label},index)=>{
-  const [x,y]=point(index,1),[labelX,labelY]=point(index,1.19);
+ const axis=({label,value},index)=>{
+  const [x,y]=point(index,1),[labelX,labelY]=point(index,1.19),figure=hasFigures?`<text class="radar-figure" x="${labelX}" y="${labelY}"
+   text-anchor="middle">${value}</text>`:'';
   return `<line class="radar-axis" x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}"/>
-   <text class="radar-label" x="${labelX}" y="${labelY}" text-anchor="middle" dominant-baseline="middle">${esc(label)}</text>`;
+   <text class="radar-label" x="${labelX}" y="${labelY}" text-anchor="middle" dominant-baseline="middle">${esc(label)}</text>${figure}`;
  };
  const dot=(scale,index)=>{
   const [x,y]=point(index,scale);

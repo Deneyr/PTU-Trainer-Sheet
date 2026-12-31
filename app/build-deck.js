@@ -43,17 +43,19 @@ function renderSlotGauges(){
  * categories: {category: {label, tone}} in the order they are shown, tone being its colours in the styles. What is in none of them goes
  *   in the last one. icons: the group of their icons. unit: what an entry is called, EDGE or FEATURE.
  * field: the field that adds an element, as addByNameControl() takes it, with every element it can add.
- * cards(entries, category): the cards, or an empty text when none is shown. */
+ * cards(entries, category): the cards, or an empty text when none is shown. category is the tab opened: with `All`, it is called for each
+ *   category, under its title. */
 function drawDeck(type,entries,{categories,icons,unit,field,cards}){
  const names=Object.keys(categories),categoryOf=({item})=>categories[item?.category]?item.category:names.at(-1);
  const own=names.map(category=>({...categories[category],category,entries:entries.filter(judged=>categoryOf(judged)===category)}));
  const all={category:'All',label:'ALL',tone:'all',entries:own.flatMap(tab=>tab.entries)};
  const isWrong=judged=>cardStatus(judged)==='invalid';
  const tabs=[all,...own].map(tab=>({...tab,icon:iconName(icons,tab.category),alert:tab.entries.some(isWrong)}));
- const shown=tabs.find(({category})=>category===DECK_VIEWS[type].category);
+ const shown=tabs.find(({category})=>category===DECK_VIEWS[type].category),isAll=shown.category==='All';
+ const groups=()=>tabs.slice(1).map(tab=>deckGroup(tab,unit,cards(tab.entries,'All'))).join('');
  $(`${type}Tabs`).innerHTML=deckTabs(type,tabs,unit);
  drawDeckField(type,shown,field);
- $(`${type}List`).innerHTML=cards(shown.entries,shown.category)||noCards(shown,unit);
+ $(`${type}List`).innerHTML=(isAll?groups():cards(shown.entries,shown.category))||noCards(shown,unit);
 }
 // The field offers the elements of the tab. It is only drawn again for another tab or rules version, so that it keeps what is typed in it.
 function drawDeckField(type,{category,label},{items,...field}){

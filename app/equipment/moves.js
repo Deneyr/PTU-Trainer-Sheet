@@ -15,8 +15,9 @@ function weaponMoves(){
    .filter(entry=>entry.move)
    .map(entry=>({...entry,attack:{...entry.move,...engine.weaponAttack(entry.move,card.weapon,category)}})));
 }
-// The cards of each equipped Weapon: its Struggle Attack, then its Moves. button: the link to the rules of a Move.
-function weaponCards(button){
+/* The attacks of each equipped Weapon: its Struggle Attack, then its Moves: [{title, move, attack, source}]. attack: with the figures of the
+ * Weapon. */
+function weaponAttacks(){
  const engine=window.PTUEquipmentEngine,moves=weaponMoves();
  return equippedGear().filter(({card})=>card.weapon).flatMap(({card,category})=>{
   const {weapon,name}=card,offHand=category==='offHand'&&!engine.isTwoHanded(card),note=offHand?' · Off-Hand: −2 to Accuracy Rolls':'';
@@ -26,9 +27,13 @@ function weaponCards(button){
   };
   // An Arcane Weapon gives its own Type to its attacks (GoT p. 44).
   const ownMoves=moves.filter(entry=>entry.card===card).map(({move,attack,needed})=>
-   [button(move),weapon.arcane?{...attack,type:''}:attack,`${name} · ${needed}`]);
-  return [['Struggle Attack',struggle,name],...ownMoves].map(([title,attack,source])=>moveCard(attack,{name:title,origin:source+note}));
+   ({title:move.name,move,attack:weapon.arcane?{...attack,type:''}:attack,source:`${name} · ${needed}${note}`}));
+  return [{title:'Struggle Attack',attack:struggle,source:name+note},...ownMoves];
  });
+}
+// button: the link to the rules of a Move.
+function weaponCards(button){
+ return weaponAttacks().map(({title,move,attack,source})=>moveCard(attack,{name:move?button(move):title,origin:source}));
 }
 function moveRulesButton(move,label=move.name){
  return `<button type="button" class="feature-rules-link" data-move-rules="${esc(move.id)}"

@@ -135,7 +135,7 @@ async function openSite(folder) {
     on('Page.javascriptDialogOpening', () => send('Page.handleJavaScriptDialog', { accept: true }));
     // Pictures of Pokémon come from another site: one local picture stands for them all, so that nothing depends on the network.
     const picture = fs.readFileSync(path.join(root, 'assets', 'logo', 'favicon.png')).toString('base64');
-    on('Fetch.requestPaused', ({ requestId }) => send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'image/png' }], body: picture }));
+    on('Fetch.requestPaused', ({ requestId }) => send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'image/png' }, { name: 'Access-Control-Allow-Origin', value: '*' }], body: picture }));
     for (const domain of ['Page', 'Runtime', 'Network', 'DOM', 'CSS']) await send(`${domain}.enable`);
     await send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] });
     await send('Page.addScriptToEvaluateOnNewDocument', { source: SAME_EVERY_TIME });

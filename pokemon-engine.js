@@ -563,6 +563,8 @@
     return (Array.isArray(saved)?saved:[]).filter(use=>isObject(use)&&(text(use.id)||text(use.name))).map(use=>Object.fromEntries(['id','name','choice','choice2'].map(field=>[field,text(use[field])])));
   }
   const isAddress=value=>/^https:\/\/\S+$/i.test(value);
+  // From this number on, the pictures are those of the forms: they aren't numbers of the Pokédex.
+  const FIRST_FORM=10000;
   // A form without a picture of its own has that of its species.
   function pictureOf(sprites,id,form){return sprites?.forms?.[id]?.[form]??sprites?.species[id];}
   /* Address of the picture of a species, or '' without one. sprites: {source, species: {id: number or address}}.
@@ -570,6 +572,14 @@
   function spriteUrl(sprites,id,{shiny=false,small=false,form=''}={}){
     const picture=pictureOf(sprites,id,form);
     return typeof picture==='string'?picture:picture?`${sprites.source}/${small?'':'other/home/'}${shiny?'shiny/':''}${picture}.png`:'';
+  }
+  /* Address of the large illustration of a species, or '' without one: they are only of the usual colours. sprites.artwork: {source,
+   * except: [numbers without one], names: {number: name of its file}}, the name being otherwise the number in four digits. */
+  function artworkUrl(sprites,id,form=''){
+    const picture=pictureOf(sprites,id,form),{source,except=[],names={}}=sprites?.artwork||{};
+    if(!source||typeof picture!=='number'||except.includes(picture))return '';
+    const file=names[picture]||(picture<FIRST_FORM&&String(picture).padStart(4,'0'));
+    return file?`${source}/${file}.png`:'';
   }
   // Address of the round icon of a Type, or '' without one. sprites.types: {source, numbers: {Type: number}}.
   function typeIconUrl(sprites,type){
@@ -650,7 +660,7 @@
     STATS:Object.freeze(STATS),MAX_LEVEL,PARTY_LIMIT,VITAMIN_LIMIT,MAX_INJURIES,MOVE_LIMIT,TAUGHT_LIMIT,MOVE_GROUPS:Object.freeze(MOVE_GROUPS),FIRST_INHERITANCE,ABILITY_TIERS:Object.freeze(ABILITY_TIERS),LOYALTY:Object.freeze(LOYALTY),
     experienceFor,levelFor,progress,statPoints,abilitySlots,hitPoints,injuredHitPoints,currentHitPoints,evasion,natureChanges,flavors,stats,relationProblems,relationLimits,relationTiers,heldBackBy,rollNature,genders,
     sameAbility,abilityOptions,abilityPlan,moveSources,inheritanceLimit,inheritMoves,inheritanceList,movePlan,latestMoves,damageBase,
-    spriteUrl,spriteFit,typeIconUrl,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
+    spriteUrl,artworkUrl,spriteFit,typeIconUrl,sceneForms,isMega,changeStats,formAbility,stoneFits,trainingRules,trainingExperience,experiencePercent,raisedExperience,encounterExperience,shareExperience,edgeEffects,featureUses,featureEffects,familyOf,inChosenFamily,concernsSpecies,pokemonGrants,grantedAbility,givenAbilities,raisedBaseStats,figures,
     CONTEST_STATS:Object.freeze(CONTEST_STATS),poffinLimit,contest,prerequisiteFacts,connectedMoves,tmMovesKnown,moveGroups,taughtMove,featureLessons,lessonLists,capabilitiesOf,changeTypes,spreadOptions,misplacedPoints,capabilityFigures,skillRolls,backgroundProblem,tutorLedger,tutorPoints,levelGains,seenFrom,seenAfter,choicesLeft,evolveAbilities,evolutionMoves,
     rollDie,eggParent,rolledGender,rolledShiny,breedingNeeds,ageEggs,normalizeEggs,normalizeRoster,add,release,move
   });

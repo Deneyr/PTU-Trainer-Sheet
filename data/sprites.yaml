@@ -4,10 +4,46 @@
 # frames: where the Pokémon stands in its small picture of 96 × 96 pixels, normal and shiny together: number: [left, top, width, height].
 # types: the round icon of each Type: the folder and its numbers. It comes from GitHub, as jsDelivr no longer serves every file of the
 #   collection, which is over its limit of 50 MB.
+# artwork: the large illustrations of the PDF, from another collection, at a fixed commit too. A species has the file of its number in
+#   four digits, unless `names` gives another one, by number. except: those whose illustration isn't the form of the sheet (Unown).
 # items: the items that have a picture of their own there. Only the exact item, when its picture can be made out: the other ones have an icon
 #   (icons.yaml). A picture is the name of its file, or its https address when jsDelivr refuses it. All were served in December 2026.
 #   ids: the items named as their picture. names: those with another name. kinds: the pictures of the kinds of an item, by id then by kind.
 #   discs: a TM or an HM, by the Type of its Move. categories: what stands for each category of the bag.
+artwork:
+  source: https://raw.githubusercontent.com/HybridShivam/Pokemon/ad7b70aa3d163c5998da9f4af70fac89ead517a9/assets/imagesHQ
+  except: [201]
+  names: {
+    10001: 0386-Attack, 10002: 0386-Defense, 10003: 0386-Speed, 10004: 0413-Sandy, 10005: 0413-Trash, 10006: 0492-Sky, 10007: 0487-Origin,
+    10018: 0648-Pirouette, 10019: 0641-Therian, 10020: 0642-Therian, 10021: 0645-Therian, 10022: 0646-Black, 10023: 0646-White,
+    10025: 0678-Female, 10033: 0003-Mega, 10034: 0006-Mega-X, 10035: 0006-Mega-Y, 10036: 0009-Mega, 10037: 0065-Mega, 10038: 0094-Mega,
+    10039: 0115-Mega, 10040: 0127-Mega, 10041: 0130-Mega, 10042: 0142-Mega, 10043: 0150-Mega-X, 10044: 0150-Mega-Y, 10045: 0181-Mega,
+    10046: 0212-Mega, 10047: 0214-Mega, 10048: 0229-Mega, 10049: 0248-Mega, 10050: 0257-Mega, 10051: 0282-Mega, 10052: 0303-Mega,
+    10053: 0306-Mega, 10054: 0308-Mega, 10055: 0310-Mega, 10056: 0354-Mega, 10057: 0359-Mega, 10058: 0445-Mega, 10059: 0448-Mega,
+    10060: 0460-Mega, 10062: 0380-Mega, 10063: 0381-Mega, 10064: 0260-Mega, 10065: 0254-Mega, 10066: 0302-Mega, 10067: 0334-Mega,
+    10068: 0475-Mega, 10069: 0531-Mega, 10070: 0319-Mega, 10071: 0080-Mega, 10072: 0208-Mega, 10073: 0018-Mega, 10074: 0362-Mega,
+    10075: 0719-Mega, 10076: 0376-Mega, 10077: 0382-Primal, 10078: 0383-Primal, 10079: 0384-Mega, 10086: 0720-Unbound, 10087: 0323-Mega,
+    10088: 0428-Mega, 10089: 0373-Mega, 10090: 0015-Mega, 10091: 0019-Alola, 10092: 0020-Alola, 10100: 0026-Alola, 10101: 0027-Alola,
+    10102: 0028-Alola, 10103: 0037-Alola, 10104: 0038-Alola, 10105: 0050-Alola, 10106: 0051-Alola, 10107: 0052-Alola, 10108: 0053-Alola,
+    10109: 0074-Alola, 10110: 0075-Alola, 10111: 0076-Alola, 10112: 0088-Alola, 10113: 0089-Alola, 10114: 0103-Alola, 10115: 0105-Alola,
+    10120: 0718-Complete, 10126: 0745-Midnight, 10127: 0746-School, 10136: 0774-Red, 10152: 0745-Dusk, 10155: 0800-Dusk, 10156: 0800-Dawn,
+    10157: 0800-Ultra, 10161: 0052-Galar, 10162: 0077-Galar, 10163: 0078-Galar, 10164: 0079-Galar, 10165: 0080-Galar, 10166: 0083-Galar,
+    10167: 0110-Galar, 10168: 0122-Galar, 10169: 0144-Galar, 10170: 0145-Galar, 10171: 0146-Galar, 10172: 0199-Galar, 10173: 0222-Galar,
+    10174: 0263-Galar, 10175: 0264-Galar, 10176: 0554-Galar, 10177: 0555-Galar-Standard, 10179: 0562-Galar, 10180: 0618-Galar,
+    10181: 0718-10, 10185: 0875-Noice, 10186: 0876-Female, 10188: 0888-Crowned, 10189: 0889-Crowned, 10191: 0892-Rapid-Strike,
+    10193: 0898-Ice, 10194: 0898-Shadow, 10229: 0058-Hisui, 10230: 0059-Hisui, 10231: 0100-Hisui, 10232: 0101-Hisui, 10233: 0157-Hisui,
+    10234: 0211-Hisui, 10235: 0215-Hisui, 10236: 0503-Hisui, 10237: 0549-Hisui, 10238: 0570-Hisui, 10239: 0571-Hisui, 10240: 0628-Hisui,
+    10241: 0705-Hisui, 10242: 0706-Hisui, 10243: 0713-Hisui, 10244: 0724-Hisui, 10245: 0483-Origin, 10246: 0484-Origin,
+    10248: 0902-Female, 10249: 0905-Therian, 10250: 0128-Paldea-Combat-Breed, 10251: 0128-Paldea-Blaze-Breed,
+    10252: 0128-Paldea-Aqua-Breed, 10253: 0194-Paldea, 10254: 0916-Female, 10256: 0964-Hero, 10272: 0901-Bloodmoon, 10278: 0036-Mega,
+    10279: 0071-Mega, 10280: 0121-Mega, 10281: 0149-Mega, 10282: 0154-Mega, 10283: 0160-Mega, 10284: 0227-Mega, 10285: 0478-Mega,
+    10286: 0500-Mega, 10287: 0530-Mega, 10288: 0545-Mega, 10289: 0560-Mega, 10290: 0604-Mega, 10291: 0609-Mega, 10292: 0652-Mega,
+    10293: 0655-Mega, 10294: 0658-Mega, 10295: 0668-Mega, 10296: 0670-Mega, 10297: 0687-Mega, 10298: 0689-Mega, 10299: 0691-Mega,
+    10300: 0701-Mega, 10301: 0718-Mega, 10302: 0780-Mega, 10303: 0870-Mega, 10304: 0026-Mega-X, 10305: 0026-Mega-Y, 10306: 0358-Mega,
+    10307: 0359-Mega-Z, 10308: 0398-Mega, 10309: 0445-Mega-Z, 10310: 0448-Mega-Z, 10311: 0485-Mega, 10312: 0491-Mega, 10313: 0623-Mega,
+    10314: 0678-Mega, 10315: 0740-Mega, 10316: 0768-Mega, 10317: 0801-Mega, 10319: 0807-Mega, 10320: 0952-Mega, 10321: 0970-Mega,
+    10322: 0978-Curly-Mega, 10325: 0998-Mega
+  }
 items:
   source: https://cdn.jsdelivr.net/gh/PokeAPI/sprites@d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/items
   ids: [

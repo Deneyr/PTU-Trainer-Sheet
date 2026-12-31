@@ -15,7 +15,19 @@ test('the saves of a Trainer', { skip }, async t => {
   t.after(() => site.close());
   // The folder chosen: `name`, in the private folder of the site.
   const choose = name => site.run(`window.showDirectoryPicker=async()=>(await navigator.storage.getDirectory()).getDirectoryHandle('${name}',{create:true});undefined`);
-  const press = async selector => { await site.run(`document.querySelector('${selector}').click();new Promise(done=>setTimeout(done,50)).then(()=>diskWriting).then(()=>{})`); await site.run('diskWriting.then(()=>new Promise(done=>setTimeout(done,50)))'); };
+  // Presses a button, then waits for all it started: a fixed delay is too short on a busy machine. Counts the async functions at work.
+  const press = selector => site.run(`(async()=>{
+    if(!window.atWork){
+      window.atWork=new Set();
+      for(const name of Object.getOwnPropertyNames(window)){
+        const act=Object.getOwnPropertyDescriptor(window,name).value;
+        if(act?.constructor?.name!=='AsyncFunction')continue;
+        window[name]=(...given)=>{const work=act(...given),over=()=>atWork.delete(work);atWork.add(work);work.then(over,over);return work;};
+      }
+    }
+    document.querySelector('${selector}').click();
+    for(let quiet=0;quiet<3;quiet=atWork.size?0:quiet+1){await diskWriting;await new Promise(done=>setTimeout(done,20));}
+  })()`);
   const files = () => site.run('folderFileNames().then(names=>names.sort())');
   const file = name => site.run(`folderFile('${name}').then(one=>one.text()).then(JSON.parse)`);
   const bar = () => site.run("[$('saveFileName').textContent,$('saveFileState').textContent.replace(/·.*/,'·'),$('saveBtn').disabled,$('resetBtn').disabled]");

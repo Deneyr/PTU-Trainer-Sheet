@@ -29,9 +29,12 @@ test('Pages build contains only runtime files and preserves relative asset paths
   assert.equal(result.status, 0, result.stderr || result.stdout);
 
   const output = path.join(root, 'dist');
+  // The fonts and pictures that the styles of the PDF name.
+  const pdfFiles = [...read('pdf.css').matchAll(/url\('([^']+)'\)/g)].map(([, file]) => file);
+  assert.ok(pdfFiles.length > 3);
   for (const file of [
-    'index.html', 'styles.css', ...scripts,
-    'assets/fonts/RobotoCondensed-Regular.ttf', '.nojekyll'
+    'index.html', 'styles.css', 'pdf.css', ...scripts,
+    'assets/fonts/RobotoCondensed-Regular.ttf', '.nojekyll', ...pdfFiles
   ]) {
     assert.ok(fs.existsSync(path.join(output, file)), `missing published file: ${file}`);
   }

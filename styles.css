@@ -504,8 +504,9 @@ body::after{background:
 .band-tabs .deck-tab.is-active small{color:var(--amber-92)}
 .band-tabs .gear-picture{width:34px;height:34px}
 .band-tabs .deck-tab .game-icon{width:32px;height:34px}
-.small-cards{display:grid;gap:18px;padding:15px 11px 12px}
+.small-cards{padding:15px 11px 12px}
 .small-cards .deck-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:8px}
+.deck-group+.deck-group{margin-top:18px}
 .deck-group .deck-title{gap:8px;margin-bottom:8px;color:var(--tone);font-size:16px;letter-spacing:.8px}
 .deck-group .deck-title::after{height:2px;background:linear-gradient(90deg,var(--tone),transparent)}
 .deck-group .deck-title small{order:1;color:var(--slate-84);font:700 11px var(--display);letter-spacing:.4px}
@@ -1373,6 +1374,15 @@ body::after{background:
 .capture-result:empty{display:none}
 .capture-result.is-caught{color:var(--green-84)}
 .capture-result.is-free{color:var(--red-82)}
+
+/* The PDF: its pages to choose, and the frame it is made in, outside the screen but as wide as a page (app/pdf/). */
+.pdf-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
+.pdf-parts .check-field{width:auto;padding:8px 10px;border:1px solid var(--slate-54);border-radius:5px;background:var(--slate-29)}
+.pdf-parts .check-field:has(:checked){border-color:var(--amber-67)}
+.pdf-parts span{min-width:0;overflow-wrap:anywhere}
+.pdf-parts small{display:block}
+.pdf-help{margin:0;color:var(--slate-84);font:14px/1.45 var(--display)}
+.pdf-frame{position:fixed;top:0;left:-2000px;width:794px;height:1123px;border:0;pointer-events:none}
 
 /* Wallpaper: the one in use, the library, then the player's own image and how strong it is. */
 .wallpaper-dialog{--window-width:520px}

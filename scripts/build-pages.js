@@ -5,7 +5,7 @@ const path = require('node:path');
 const { root, scripts } = require('./site-files.js');
 
 const output = path.join(root, 'dist');
-const files = ['index.html', 'styles.css', ...scripts];
+const files = ['index.html', 'styles.css', 'pdf.css', ...scripts];
 
 function copyRequiredFile(relativePath) {
   const source = path.join(root, relativePath);

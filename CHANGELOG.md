@@ -1,3 +1,10 @@
+## v0.4.235
+- PDF, in the top bar, makes an illustrated dossier of the Trainer, ready to print or to keep:
+  - A cover with the Trainer and the party, the Stats and Skills, the Classes with the full text of their Features, a page for each Pokémon of the party, then the gear, the bag, the notes and the storage.
+  - A window chooses the pages. What is too long goes on to another page, and nothing is cut.
+  - It goes through the print window of the browser: choose “Save as PDF” there. The text can be selected and searched.
+  - The Pokémon have large illustrations, loaded from the internet. A Shiny one keeps its 3D picture, in its own colours.
+- With ALL shown, the Edges and the General Features have a title for each category, as the inventory does.
 ## v0.4.234
 - SAVE, LOAD and RESET replace EXPORT, IMPORT and the former RESET. Trainers are now files in a folder of your disk, chosen once, and no longer depend on the data of the browser:
   - Every change is written in the file by itself. SAVE adds a save to its history, and the last one and the 10 before it are kept in the file.

@@ -59,6 +59,7 @@ const DIALOGS = {
   'species-entry': inParty("openSpecies('Charizard')"),
   wallpaper: `${show('trainerHud')};$('wallpaperBtn').click()`,
   saves: `${show('trainerHud')};${SAVES};openSaves()`,
+  pdf: `${show('trainerHud')};openPdf()`,
   load: `${show('trainerHud')};${SAVES};renderLoad();loadDialog.showModal()`,
   // After Level 1, the window of the Level up. Its step of Features has the longest lists.
   creation: `${show('trainerHud')};openAdvance();showAdvanceStep(2)`,

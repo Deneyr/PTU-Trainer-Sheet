@@ -15,6 +15,7 @@ A browser-based Trainer character sheet for **Pokémon Tabletop United 1.05**. T
 - Inventory & Notes: cash, an inventory bag that knows the items of the books and their prices, and notes sorted by category.
 - Existing free-text equipment entries migrate into categorized cards when a profile is loaded. The last socket of a category cannot be hidden or removed while it still contains cards.
 - Trainers saved as files in a folder of the disk, with their last 11 saves, what each one changed, and a way back to any of them.
+- An illustrated PDF of the Trainer, the party, the gear and the notes, made by the browser.
 - Custom wallpaper picker, a bundled default wallpaper, a searchable built-in wallpaper manifest and local personal-image import.
 - Every change is also kept in the browser. The application does not currently provide accounts or cloud synchronization.
 
@@ -126,6 +127,7 @@ GitHub Actions will publish the new version automatically after the checks pass.
 │   ├── state.js                 # The Trainer, and how it is saved and loaded (first script of the folder)
 │   ├── equipment/               # Equipment & Moves
 │   ├── pokemon/                 # Pokémons & Party, with its windows
+│   ├── pdf/                     # The PDF of the Trainer
 │   └── start.js                 # Tabs and start of the page (last script)
 ├── catalog.js / catalog.json    # Generated from data/; do not edit
 ├── prerequisite-engine.js       # Prerequisite evaluation
@@ -140,6 +142,7 @@ GitHub Actions will publish the new version automatically after the checks pass.
 ├── capture-engine.js            # Capture Rate, Poké Balls and Capture Rolls
 ├── save-engine.js               # Saves of a Trainer and what changed between two of them
 ├── index.html
+├── pdf.css                      # Styles of the PDF
 └── styles.css
 ```
 
@@ -153,7 +156,7 @@ Place images directly in `assets/backgrounds/` and register them in `assets/back
 - Firefox, Safari and phones don't give a page a folder: SAVE downloads the file, and LOAD opens one. Between two saves, the changes are only in the browser, and clearing its data loses them.
 - Personal wallpaper settings are only in the browser.
 - The files are handled in the browser; this project does not send them to a server.
-- The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, as those of the items, and the icons of the Types from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. Without a connection, the icon of the Type shows instead.
+- The pictures of the Pokémon come from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) collection, loaded from jsDelivr when they are shown, as those of the items, and the icons of the Types from the same collection on GitHub. These services see the visitor's IP address and the pictures asked for, never the sheet. A picture chosen by the player is loaded from its own address. The large illustrations of the PDF come from the [HybridShivam/Pokemon](https://github.com/HybridShivam/Pokemon) collection on GitHub, only when a PDF is made. Without a connection, the icon of the Type shows instead.
 - GitHub Pages is static hosting. Accounts, online synchronization and shared campaign storage would require a separate backend.
 - A public GitHub repository makes its committed source and assets visible to everyone. Never commit personal character sheets, secrets or private files.
 

@@ -230,6 +230,16 @@ test('the page in a browser', { skip }, async t => {
     }
     await open('skillsAndEdges', 1440);
     assert.equal(await columns('#edgesList .deck-cards'), 2);
+    // Each category that holds something has its title, with as many cards as its tab says.
+    const titles = type => site.run(`[...document.querySelectorAll('#${type}List .deck-group .deck-title')].map(title=>title.textContent.replace(/\\s+/g,''))`);
+    const tabs = type => site.run(`[...document.querySelectorAll('#${type}Tabs .deck-tab')].slice(1).map(tab=>tab.textContent.replace('! to fix','').replace(/\\s+/g,'')).filter(text=>!/\\D0\\D/.test(text))`);
+    for (const type of ['edges', 'features']) {
+      assert.ok((await titles(type)).length > 1);
+      assert.deepEqual(await titles(type), await tabs(type));
+    }
+    await site.run("showDeckCategory('edges','Combat')");
+    assert.deepEqual(await titles('edges'), []);
+    await site.run("showDeckCategory('edges','All')");
     for (const width of [900, 390]) {
       await open('skillsAndEdges', width);
       assert.equal(await columns('#edgesList .deck-cards'), 1, `Edges at ${width}`);

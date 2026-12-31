@@ -50,9 +50,10 @@
         <button type="button" id="resetBtn" data-reset-trainer title="Back to the last save" disabled>RESET</button>
         <input id="importInput" type="file" accept="application/json,.json" aria-label="File of a Trainer" hidden>
       </div>
+      <button class="ghost" type="button" data-open-pdf aria-haspopup="dialog" title="The sheet as a PDF, to print or to keep">PDF</button>
       <button class="ghost" id="rulesBtn" type="button" aria-haspopup="dialog">RULES</button>
       <button class="ghost" id="wallpaperBtn" type="button" aria-haspopup="dialog">WALLPAPER</button>
-      <span class="version">PTU v1.05 · SHEET v0.4.234</span>
+      <span class="version">PTU v1.05 · SHEET v0.4.235</span>
     </div>
   </header>
   <main class="shell">
@@ -301,7 +302,7 @@
         <p>Icons by Lorc, Delapouite, DarkZaitzev, sbed and Zajkonur · <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
         <p>Unofficial fan project, not affiliated with the authors of PTU or with Nintendo · Pokémon® is a trademark of Nintendo</p>
       </div>
-      <span>PTU v1.05 · SHEET v0.4.234</span>
+      <span>PTU v1.05 · SHEET v0.4.235</span>
     </footer>
   </main>
   <dialog id="equipmentCardDialog" class="window" aria-labelledby="equipmentCardDialogTitle">
@@ -491,6 +492,15 @@
       <div id="loadContent" class="saves-content"></div>
     </div>
   </dialog>
+  <dialog id="pdfDialog" class="window" aria-labelledby="pdfTitle">
+    <div class="window-body">
+      <header class="window-head">
+        <div><span class="eyebrow">TRAINER DOSSIER</span><h2 id="pdfTitle">Create a PDF</h2></div>
+        <button class="window-close" type="button" data-close-pdf aria-label="Close">×</button>
+      </header>
+      <div id="pdfContent" class="saves-content"></div>
+    </div>
+  </dialog>
   <dialog id="wallpaperDialog" class="window wallpaper-dialog" aria-labelledby="wallpaperTitle">
     <div class="window-body">
       <form method="dialog" class="window-head"><div><span class="eyebrow">INTERFACE CUSTOMIZATION</span><h2 id="wallpaperTitle">Background image</h2></div><button class="window-close" value="close" aria-label="Close">×</button></form>
@@ -583,6 +593,15 @@
   <script src="app/save-folder.js"></script>
   <script src="app/saves.js"></script>
   <script src="app/saves-window.js"></script>
+  <script src="app/pdf/parts.js"></script>
+  <script src="app/pdf/pictures.js"></script>
+  <script src="app/pdf/layout.js"></script>
+  <script src="app/pdf/cover.js"></script>
+  <script src="app/pdf/trainer.js"></script>
+  <script src="app/pdf/features.js"></script>
+  <script src="app/pdf/pokemon.js"></script>
+  <script src="app/pdf/journal.js"></script>
+  <script src="app/pdf/window.js"></script>
   <script src="app/start.js"></script>
 </body>
 </html>
