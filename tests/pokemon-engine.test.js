@@ -496,6 +496,13 @@ test('Base Stats are raised by Poké Edges, Features and Vitamins, and the figur
   const raised = engine.raisedBaseStats({ vitamins: { protein: 2, oran: 1 } }, { baseStats: 1 }, { stats: { ...none, Speed: 3 } },
     id => (id === 'protein' ? 'Attack' : undefined));
   assert.deepEqual(raised, { HP: 1, Attack: 3, Defense: 1, 'Special Attack': 1, 'Special Defense': 1, Speed: 4 });
+  // Stat Suppressants lower them (Core p. 299), never under 1, whatever the Vitamins.
+  const lowered = engine.raisedBaseStats({ vitamins: { protein: 2 }, suppressants: { Attack: 1, Speed: 9 } }, { baseStats: 0 }, { stats: none },
+    id => (id === 'protein' ? 'Attack' : undefined));
+  assert.deepEqual([lowered.Attack, lowered.Speed, lowered.HP], [1, -9, 0]);
+  assert.deepEqual(bases(engine.stats({ baseStats: statPoints(5, 5, 5, 5, 5, 5), raised: lowered })), [5, 6, 5, 5, 5, 1]);
+  const kept = engine.normalizeRoster({ pokemon: [{ speciesId: 'mew', suppressants: { Speed: '2', HP: 0, Luck: 3 } }, { speciesId: 'mew' }] }).pokemon;
+  assert.deepEqual(kept.map(({ suppressants }) => suppressants), [{ Speed: 2 }, {}]);
   const pokemon = { statPoints: { HP: 2 }, damage: 5, injuries: 1 }, charmander = species('Charmander');
   const figures = engine.figures({ pokemon, species: charmander, level: 10, raised: none, effects: { statPoints: 1 },
     abilities: [{ element: { evasionBonus: 2 } }, { element: { evasionBonus: 5 }, outOfRules: true }] });

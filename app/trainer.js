@@ -22,21 +22,23 @@ function statCardsMarkup(allocation){
 // values: the bonuses and totals of every Stat. The bar stacks the points, the Features and the gear.
 function statCard(stat,{features,gear,effective,highest},{limits,canRaise}){
  const points=allocatedStatValue(stat),extra=allocatedStatExtra(stat),isInvalid=extra<0||extra>limits[stat];
- const [pointFill,featureFill,gearFill]=[points,features[stat],gear[stat]].map(value=>Math.max(0,value||0)/highest*100);
+ // The bar is as long as the Stat, and each part takes its share of it.
+ const parts=[['user',points],['feature',features[stat]],['equipment',gear[stat]]].map(([name,value])=>[name,Math.max(0,value||0)]);
+ const filled=parts.reduce((sum,[,value])=>sum+value,0)/highest*100;
  const label=stat.toUpperCase().replace('SPECIAL','SP.');
  const sources=[`${points} allocated`,features[stat]&&`+${features[stat]} from Features`,gear[stat]&&`+${gear[stat]} from equipped gear`];
  const step=(delta,verb,sign,isOpen)=>`<button type="button" data-stat-step="${stat}" data-delta="${delta}"
   aria-label="${verb} ${stat}" ${isOpen?'':'disabled'}>${sign}</button>`;
- return `<div class="${classNames('combat-stat',isInvalid&&'invalid')}" style="--stat-fill:${pointFill+featureFill+gearFill}%">
+ return `<div class="${classNames('combat-stat',isInvalid&&'invalid')}">
   <div class="combat-stat-top">
    <label>${label}</label><strong title="Stat points: ${sources.filter(Boolean).join(', ')}">${effective[stat]}</strong>
   </div>
   <div class="stat-control-row">
    <div class="stat-track" role="meter" aria-valuemin="0" aria-valuemax="${highest}" aria-valuenow="${effective[stat]}"
     aria-label="${stat} effective value; ${points} allocated, ${features[stat]} from Features, and ${gear[stat]} from equipped gear">
-    <span class="stat-user-fill" style="width:${pointFill}%"></span>
-    <span class="stat-feature-fill" style="left:${pointFill}%;width:${featureFill}%"></span>
-    <span class="stat-equipment-fill" style="left:${pointFill+featureFill}%;width:${gearFill}%"></span>
+    <div class="stat-fill" style="width:${filled}%">
+     ${parts.map(([name,value])=>`<span class="stat-${name}-fill" style="flex-grow:${value}"></span>`).join('')}
+    </div>
    </div>
    <div class="stat-stepper">${step(-1,'Decrease','−',extra>0)}${step(1,'Increase','+',canRaise(stat))}</div>
   </div>

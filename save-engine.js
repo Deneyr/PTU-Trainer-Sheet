@@ -142,7 +142,7 @@
   // What is said of each field of a Pokémon. Those that aren't here are “other details”.
   const POKEMON_LISTS={moves:['learned','forgot'],abilities:['has','lost'],pokeEdges:['has','lost'],features:['has','lost']};
   const POKEMON_VALUES={nickname:'Name',gender:'Gender',nature:'Nature',heldItem:'Item',loyalty:'Loyalty',damage:'Damage',injuries:'Injuries',form:'Form'};
-  const POKEMON_GROUPS={statPoints:'Stat points',vitamins:'Vitamins',poffins:'Poffins',notes:'Notes',skills:'Skills',background:'Background',
+  const POKEMON_GROUPS={statPoints:'Stat points',vitamins:'Vitamins',suppressants:'Stat Suppressants',poffins:'Poffins',notes:'Notes',skills:'Skills',background:'Background',
     inheritance:'Inheritance Moves',image:'Picture',shiny:'Shiny'};
   // Two names of the same thing, or a mark without anything to say.
   const POKEMON_SILENT=new Set(['speciesId','seenLevel']);

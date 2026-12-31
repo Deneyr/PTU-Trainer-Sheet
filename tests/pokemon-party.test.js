@@ -398,6 +398,10 @@ test('the Features that always apply change every Pokémon of the Trainer', () =
   assert.deepEqual([limits.limit, limits.taughtLimit], [7, 4]);
   const vitamins = { ...charizard, vitamins: { protein: 5, carbos: 2 } };
   assert.ok(shown(vitamins).problems.some(text => /Vitamins used\. Only 5/.test(text)));
+  // Suppressants don't count in the 5 Vitamins (decided by the user), and change the Base Relations.
+  const suppressed = shown({ ...charizard, vitamins: { protein: 5 }, suppressants: { Attack: 3, Speed: 1 } });
+  assert.ok(!suppressed.problems.some(text => /Vitamins used/.test(text)));
+  assert.equal(suppressed.view.stats.Speed.base, shown({ ...charizard, vitamins: { protein: 5 } }).view.stats.Speed.base - 1);
   assert.ok(!by(['dietician-chef'], {}, 'base', vitamins).problems.some(text => /Vitamins used/.test(text)));
   assert.ok(by(['rune-master-rune-master'], {}, 'base', { id: 'a', speciesId: 'unown', speciesName: 'Unown' }).learning.capabilities.added.has('letter-press'));
   assert.ok(!by(['rune-master-rune-master']).learning.capabilities.added.has('letter-press'));

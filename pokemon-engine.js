@@ -1,7 +1,7 @@
 /* PTU Pokémon (Core pp. 198-203): level, Stats, Hit Points, Abilities, Moves and the places of a Trainer's Pokémon.
  * A Pokémon only stores what its Trainer or the GM chooses:
  *   {id, speciesId, speciesName, nickname, gender, shiny, nature, experience, statPoints: {HP: 2, …},
- *    vitamins: {item id: number used}, poffins: {Contest Stat: number eaten}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
+ *    vitamins: {item id: number used}, suppressants: {Stat: number used}, poffins: {Contest Stat: number eaten}, loyalty, heldItem, notes, image (https address of a picture chosen by the player), damage, injuries,
  *    abilities: [{id, name, choice}], moves: [{id, name}], pokeEdges: [{id, name, rank, choice, species, granted}],
  *    form and formAbility: the form of this Scene, by its name in the species, and the Ability ("id|choice") that replaces one it already had,
  *    trained: whether it had its Experience Training today,
@@ -61,12 +61,12 @@
   // The flavor a Pokémon likes and the one it dislikes, from its Nature (Core p. 200). A neutral one has no preference.
   const FLAVORS={HP:'Salty',Attack:'Spicy',Defense:'Sour','Special Attack':'Dry','Special Defense':'Bitter',Speed:'Sweet'};
   function flavors(nature){return nature&&nature.raise!==nature.lower?{likes:FLAVORS[nature.raise],dislikes:FLAVORS[nature.lower]}:null;}
-  /* Base, added and total value of each Stat. `raised` holds what Vitamins add to the Base Stats: it comes after the Nature,
-   * as when a Pokémon evolves (Core p. 202). */
+  /* Base, added and total value of each Stat. `raised` holds what changes the Base Stats (raisedBaseStats()): it comes after the Nature,
+   * as when a Pokémon evolves (Core p. 202). Neither the Nature nor the Suppressants take one under 1. */
   function stats({baseStats={},nature,raised={},statPoints:points={}}){
     const changes=natureChanges(nature);
     return Object.fromEntries(STATS.map(name=>{
-      const base=Math.max(1,(Number(baseStats[name])||0)+(changes[name]||0))+(raised[name]||0),added=whole(points[name],0,Infinity);
+      const natural=Math.max(1,(Number(baseStats[name])||0)+(changes[name]||0)),base=Math.max(1,natural+(raised[name]||0)),added=whole(points[name],0,Infinity);
       return [name,{base,added,total:base+added}];
     }));
   }
@@ -355,7 +355,8 @@
     const given=[...fromEdges,...useResults.flatMap(use=>grantedAbility(use,grantsOf(use.element.id)))];
     return given.filter((ability,index)=>!isKnown(ability,[...pokemon.abilities,...given.slice(0,index)]));
   }
-  /* What raises the Base Stats: Poké Edges (effects of edgeEffects()), Features (applied, of featureEffects()) and Vitamins.
+  /* What changes the Base Stats: Poké Edges (effects of edgeEffects()), Features (applied, of featureEffects()) and Vitamins raise them. A
+   * Stat Suppressant, or a Suppressant Berry, lowers one by 1 (Core pp. 283, 299): they aren't Vitamins, and have no limit.
    * vitaminStat(id): the Stat that an item raises, if it is a Vitamin. */
   function raisedBaseStats(pokemon,effects,applied,vitaminStat){
     const raised=Object.fromEntries(STATS.map(stat=>[stat,effects.baseStats+applied.stats[stat]]));
@@ -363,6 +364,7 @@
       const stat=vitaminStat(id);
       if(stat)raised[stat]=(raised[stat]||0)+count;
     }
+    for(const [stat,count] of Object.entries(pokemon.suppressants||{}))raised[stat]-=count;
     return raised;
   }
   /* The figures of a Pokémon from what raises its Stats, and its form of the Scene if any: Stats, Hit Points, Evasion and Stat points.
@@ -596,13 +598,14 @@
   }
   function normalizePokemon(saved,id){
     const names=list=>(Array.isArray(list)?list:[]).filter(name=>typeof name==='string'&&name),background=isObject(saved.background)?saved.background:{};
+    const ofStats=(source,limit)=>Object.fromEntries(Object.entries(counts(source,limit)).filter(([name])=>STATS.includes(name)));
     const counts=(source,limit)=>Object.fromEntries(Object.entries(isObject(source)?source:{}).map(([key,value])=>[key,whole(value,0,limit)]).filter(([,value])=>value));
     return {
       id,speciesId:text(saved.speciesId),speciesName:text(saved.speciesName),nickname:text(saved.nickname),
       gender:GENDERS.includes(saved.gender)?saved.gender:'',shiny:saved.shiny===true,nature:text(saved.nature),
       experience:whole(saved.experience,0,Number.MAX_SAFE_INTEGER),
-      statPoints:Object.fromEntries(Object.entries(counts(saved.statPoints,MAX_LEVEL*2)).filter(([name])=>STATS.includes(name))),
-      vitamins:counts(saved.vitamins,99),
+      statPoints:ofStats(saved.statPoints,MAX_LEVEL*2),
+      vitamins:counts(saved.vitamins,99),suppressants:ofStats(saved.suppressants,99),
       poffins:Object.fromEntries(Object.entries(counts(saved.poffins,99)).filter(([name])=>name in CONTEST_STATS)),
       loyalty:whole(saved.loyalty,LOYALTY.min,LOYALTY.max,LOYALTY.start),heldItem:text(saved.heldItem),notes:text(saved.notes),image:isAddress(text(saved.image))?text(saved.image):'',
       damage:whole(saved.damage,0,99999),injuries:whole(saved.injuries,0,MAX_INJURIES),

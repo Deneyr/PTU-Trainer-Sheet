@@ -1194,6 +1194,8 @@ body::after{background:
 .equipment-editor-error{margin:0;padding:8px;border:1px solid var(--red-58);border-radius:4px;background:var(--red-36);color:var(--red-92);font:13px/1.4 var(--display)}
 
 /* Form of a Pokémon. */
+.form-section-note{margin:12px 0 8px;color:var(--slate-84);font:13px/1.4 var(--display)}
+.form-section-note strong{color:var(--slate-96)}
 .pokemon-vitamins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .pokemon-background{margin:12px 0}
 #pokemonAssigned .pokemon-vitamins{margin-top:8px}
@@ -2430,12 +2432,13 @@ body::after{background:
 .combat-stat-top strong{font:700 18px/1 var(--display);color:var(--white);cursor:help}
 .combat-stat.invalid strong{color:var(--red-82)}
 .stat-control-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
-.stat-track{position:relative;height:9px;overflow:hidden;border-radius:7px;background:var(--slate-35);box-shadow:inset 0 1px 2px var(--black-a35)}
-/* Allocated points, then those of the Features, then those of the gear. app.js gives each its place and width. */
-.stat-track span{position:absolute;top:0;bottom:0;border-radius:0 7px 7px 0;transition:width .15s ease}
-.stat-track .stat-user-fill{left:0;border-radius:7px 0 0 7px;background:linear-gradient(90deg,var(--amber-72),var(--amber-80))}
-.stat-track .stat-feature-fill{background:linear-gradient(90deg,var(--green-66),var(--green-84))}
-.stat-track .stat-equipment-fill{background:var(--gear-fill)}
+.stat-track{height:9px;overflow:hidden;border-radius:7px;background:var(--slate-35);box-shadow:inset 0 1px 2px var(--black-a35)}
+/* One bar, only round at its end: allocated points, then those of the Features, then those of the gear, without a gap. */
+.stat-fill{display:flex;height:100%;overflow:hidden;border-radius:7px;transition:width .15s ease}
+.stat-fill span{flex:0 1 0;transition:flex-grow .15s ease}
+.stat-fill .stat-user-fill{background:linear-gradient(90deg,var(--amber-72),var(--amber-80))}
+.stat-fill .stat-feature-fill{background:linear-gradient(90deg,var(--green-66),var(--green-84))}
+.stat-fill .stat-equipment-fill{background:var(--gear-fill)}
 .allocation-footer{
   display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:4px 10px;border-top:1px solid var(--slate-48);
   color:var(--slate-84);font:12px/1.45 var(--display);

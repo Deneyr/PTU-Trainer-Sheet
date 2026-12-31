@@ -619,6 +619,12 @@ test('the page in a browser', { skip }, async t => {
     const fill = part => site.run(`getComputedStyle(document.querySelector('${part}')).backgroundImage`);
     await site.run("$('equipmentCardDialog').close();equipGearCard('gear-5');activateTab('trainerHud')");
     assert.equal(await fill('.is-gear-boosted'), await fill('.stat-equipment-fill'), 'the gear has one colour, on the Skills and the Stats');
+    // The parts of the bar of a Stat follow each other without a gap, up to its value.
+    const bars = await site.run(`[...document.querySelectorAll('#combatStats .stat-fill')].map(bar=>{const box=one=>one.getBoundingClientRect();
+      const ends=[box(bar).left,...[...bar.children].flatMap(part=>[box(part).left,box(part).right]),box(bar).right];
+      return [0,2,4,6].every(index=>Math.abs(ends[index]-ends[index+1])<.1)&&box(bar).width/box(bar.parentElement).width;})`);
+    const effective = await site.run('STAT_NAMES.map(stat=>effectiveStats()[stat])'), highest = Math.max(...effective);
+    bars.forEach((share, index) => assert.ok(Math.abs(share - effective[index] / highest) < .01, `bar ${index}: ${share}`));
     await site.run("unequipSlot('feet');state.equipmentCards=cardsBefore;renderEquipment();undefined");
   });
 

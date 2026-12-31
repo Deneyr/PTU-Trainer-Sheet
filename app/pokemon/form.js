@@ -23,6 +23,7 @@ function openPokemonForm(pokemon,speciesName=''){
  const natures=catalogFor('natures').map(nature=>`<option value="${esc(nature.id)}">${esc(natureLabel(nature))}</option>`).join('');
  fields.nature.innerHTML=`<option value="">Choose a Nature…</option>${natures}`;
  $('pokemonVitamins').innerHTML=catalogFor('items').filter(item=>item.baseStat||item.tutorPoints).map(item=>vitaminField(item,pokemon)).join('');
+ $('pokemonSuppressants').innerHTML=STAT_NAMES.map(stat=>suppressantField(stat,pokemon)).join('');
  const values={
   species:pokemon?pokemonView(pokemon).name:speciesName,nickname:pokemon?.nickname??'',level:pokemonEngine.levelFor(chart,experience),experience,
   nature:pokemon?.nature??'',loyalty:pokemon?.loyalty??pokemonEngine.LOYALTY.start,heldItem:pokemon?.heldItem??'',image:pokemon?.image??'',
@@ -40,8 +41,15 @@ function openPokemonForm(pokemon,speciesName=''){
 // Vitamins raise a Base Stat, and Heart Booster gives Tutor Points (Core p. 299).
 function vitaminField(item,pokemon){
  const gives=item.baseStat?esc(STAT_LABELS[item.baseStat]):`${item.tutorPoints} TP`;
- return `<label class="form-field"><span>${esc(item.name)} · ${gives}</span><input type="number" inputmode="numeric" min="0" max="99"
-  data-vitamin="${esc(item.id)}" value="${Number(pokemon?.vitamins[item.id])||0}"></label>`;
+ return usedCountField(`${esc(item.name)} · ${gives}`,`data-vitamin="${esc(item.id)}"`,pokemon?.vitamins[item.id]);
+}
+function suppressantField(stat,pokemon){
+ return usedCountField(`${esc(STAT_LABELS[stat])} −1`,`data-suppressant="${esc(stat)}"`,pokemon?.suppressants[stat]);
+}
+// How many of something were used. data: the attribute that says of what.
+function usedCountField(label,data,count){
+ return `<label class="form-field"><span>${label}</span><input type="number" inputmode="numeric" min="0" max="99"
+  ${data} value="${Number(count)||0}"></label>`;
 }
 // Skill Background, and the Skills the Game Master assigns (Core p. 201).
 function fillPokemonSkills(pokemon){
@@ -139,6 +147,7 @@ function pokemonFormValues(){
  const assigned=[...pokemonForm.querySelectorAll('[data-assigned-skill]')],wrong=assigned.find(field=>!field.checkValidity());
  if(wrong){$('pokemonAssigned').open=true;wrong.reportValidity();return null;}
  const chosen=name=>[...pokemonForm.querySelectorAll(`[name=${name}]`)].map(field=>field.value).filter(Boolean);
+ const used=kind=>Object.fromEntries([...pokemonForm.querySelectorAll(`[data-${kind}]`)].map(field=>[field.dataset[kind],field.value]));
  return {
   skills:Object.fromEntries(assigned.filter(field=>field.value).map(field=>[field.dataset.assignedSkill,field.value])),
   background:{name:fields.backgroundName.value.trim(),raised:chosen('raised'),lowered:chosen('lowered')},
@@ -146,7 +155,7 @@ function pokemonFormValues(){
   inheritance:readInheritance(pokemonForm),
   firstInheritance:fields.firstInheritance?.checked?fields.firstInheritance.value:pokemonEngine.FIRST_INHERITANCE,
   ...Object.fromEntries(['nickname','nature','experience','loyalty','heldItem','image','notes'].map(name=>[name,fields[name].value.trim()])),
-  vitamins:Object.fromEntries([...pokemonForm.querySelectorAll('[data-vitamin]')].map(field=>[field.dataset.vitamin,field.value]))
+  vitamins:used('vitamin'),suppressants:used('suppressant')
  };
 }
 function savePokemonForm(){

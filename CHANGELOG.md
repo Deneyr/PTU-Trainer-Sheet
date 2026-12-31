@@ -1,3 +1,6 @@
+## v0.4.236
+- The Stat Suppressants and Suppressant Berries that a Pokémon took are entered in its EDIT window. Each one lowers a Base Stat by 1, down to 1 at the least, and changes its Base Relations. They don’t count in the 5 Vitamins.
+- The bar of each Trainer Stat is continuous: the points, the Features and the gear follow each other without a gap, and only its end is round.
 ## v0.4.235
 - PDF, in the top bar, makes an illustrated dossier of the Trainer, ready to print or to keep:
   - A cover with the Trainer and the party, the Stats and Skills, the Classes with the full text of their Features, a page for each Pokémon of the party, then the gear, the bag, the notes and the storage.
